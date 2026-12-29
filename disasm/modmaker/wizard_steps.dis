@@ -1,0 +1,2235 @@
+"""Blood FX wizard order.
+
+The page list in ``web/ui-kit/wizard-steps.js`` is the only copy. This module
+reads that file so the bridge and the tests stay on the same order.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Blood FX wizard order.\n\nThe page list in ``web/ui-kit/wizard-steps.js`` is the only copy. This module\nreads that file so the bridge and the tests stay on the same order.\n')
+              4 STORE_NAME               0 (__doc__)
+
+  6           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  8          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (json)
+             24 STORE_NAME               3 (json)
+
+  9          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (os)
+             32 STORE_NAME               4 (os)
+
+ 10          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (re)
+             40 STORE_NAME               5 (re)
+
+ 11          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               4 (('Any', 'Dict', 'List'))
+             46 IMPORT_NAME              6 (typing)
+             48 IMPORT_FROM              7 (Any)
+             50 STORE_NAME               7 (Any)
+             52 IMPORT_FROM              8 (Dict)
+             54 STORE_NAME               8 (Dict)
+             56 IMPORT_FROM              9 (List)
+             58 STORE_NAME               9 (List)
+             60 POP_TOP
+
+ 13          62 LOAD_NAME                4 (os)
+             64 LOAD_ATTR               20 (path)
+             84 LOAD_ATTR               23 (NULL|self + dirname)
+            104 LOAD_NAME                4 (os)
+            106 LOAD_ATTR               20 (path)
+            126 LOAD_ATTR               25 (NULL|self + abspath)
+            146 LOAD_NAME               13 (__file__)
+            148 CALL                     1
+            156 CALL                     1
+            164 STORE_NAME              14 (_HERE)
+
+ 14         166 LOAD_NAME                4 (os)
+            168 LOAD_ATTR               20 (path)
+            188 LOAD_ATTR               31 (NULL|self + join)
+            208 LOAD_NAME                4 (os)
+            210 LOAD_ATTR               20 (path)
+            230 LOAD_ATTR               23 (NULL|self + dirname)
+            250 LOAD_NAME               14 (_HERE)
+            252 CALL                     1
+            260 LOAD_CONST               5 ('web')
+            262 LOAD_CONST               6 ('ui-kit')
+            264 LOAD_CONST               7 ('wizard-steps.js')
+            266 CALL                     4
+            274 STORE_NAME              16 (_JS)
+
+ 15         276 PUSH_NULL
+            278 LOAD_NAME                5 (re)
+            280 LOAD_ATTR               34 (compile)
+            300 LOAD_CONST               8 ('MM_WIZARD_STEPS\\s*=\\s*(\\[[\\s\\S]*?\\])\\s*;')
+            302 CALL                     1
+            310 STORE_NAME              18 (_ARRAY)
+
+ 18         312 LOAD_CONST              19 (('',))
+            314 LOAD_CONST              20 (('path', 'str', 'return', 'List[Dict[str, Any]]'))
+            316 LOAD_CONST               9 (<code object load at 0x000001EFB871AC30, file "modmaker\wizard_steps.py", line 18>)
+            318 MAKE_FUNCTION            5 (defaults, annotations)
+            320 STORE_NAME              19 (load)
+
+ 31         322 LOAD_CONST              21 (('return', 'List[str]'))
+            324 LOAD_CONST              10 (<code object ids at 0x000001EFB87BB730, file "modmaker\wizard_steps.py", line 31>)
+            326 MAKE_FUNCTION            4 (annotations)
+            328 STORE_NAME              20 (ids)
+
+ 35         330 LOAD_CONST              21 (('return', 'List[str]'))
+            332 LOAD_CONST              11 (<code object events at 0x000001EFB87B8CB0, file "modmaker\wizard_steps.py", line 35>)
+            334 MAKE_FUNCTION            4 (annotations)
+            336 STORE_NAME              21 (events)
+
+ 39         338 LOAD_CONST              12 (('wizard-burst', 'wizard-smoke', 'wizard-smoke-big', 'wizard-flash', 'wizard-spark'))
+            340 STORE_NAME              22 (AMOUNT_KEYS)
+
+ 48         342 LOAD_CONST              22 (('ui', 'Dict[str, Any]', 'key', 'str'))
+            344 LOAD_CONST              13 (<code object _amount at 0x000001EFB8BCE330, file "modmaker\wizard_steps.py", line 48>)
+            346 MAKE_FUNCTION            4 (annotations)
+            348 STORE_NAME              23 (_amount)
+
+ 58         350 LOAD_CONST              23 (('ui', 'Dict[str, Any]', 'return', 'str'))
+            352 LOAD_CONST              14 (<code object _picture_path at 0x000001EFB89BC2D0, file "modmaker\wizard_steps.py", line 58>)
+            354 MAKE_FUNCTION            4 (annotations)
+            356 STORE_NAME              24 (_picture_path)
+
+ 71         358 LOAD_CONST              23 (('ui', 'Dict[str, Any]', 'return', 'str'))
+            360 LOAD_CONST              15 (<code object restore_picture at 0x000001EFB8A53BD0, file "modmaker\wizard_steps.py", line 71>)
+            362 MAKE_FUNCTION            4 (annotations)
+            364 STORE_NAME              25 (restore_picture)
+
+111         366 LOAD_CONST              16 ('My picture is selected, but its PNG is gone (moved or deleted). Upload it again on the Glitter step, or switch the burst to Glitter. Nothing was exported.')
+            368 STORE_NAME              26 (PICTURE_MISSING)
+
+115         370 LOAD_CONST              24 (('ui', 'Dict[str, Any]', 'return', 'bool'))
+            372 LOAD_CONST              17 (<code object picture_missing at 0x000001EFB8A965B0, file "modmaker\wizard_steps.py", line 115>)
+            374 MAKE_FUNCTION            4 (annotations)
+            376 STORE_NAME              27 (picture_missing)
+
+126         378 LOAD_CONST              25 (('ui', 'Dict[str, Any]'))
+            380 LOAD_CONST              18 (<code object apply_amounts at 0x000001EFB89A8CE0, file "modmaker\wizard_steps.py", line 126>)
+            382 MAKE_FUNCTION            4 (annotations)
+            384 STORE_NAME              28 (apply_amounts)
+            386 RETURN_CONST             3 (None)
+
+Disassembly of <code object load at 0x000001EFB871AC30, file "modmaker\wizard_steps.py", line 18>:
+ 18           0 RESUME                   0
+
+ 20           2 LOAD_GLOBAL              1 (NULL + open)
+             12 LOAD_FAST                0 (path)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         6 (to 30)
+             18 POP_TOP
+             20 LOAD_GLOBAL              2 (_JS)
+        >>   30 LOAD_CONST               1 ('utf-8')
+             32 KW_NAMES                 2 (('encoding',))
+             34 CALL                     2
+             42 BEFORE_WITH
+             44 STORE_FAST               1 (handle)
+
+ 21          46 LOAD_FAST                1 (handle)
+             48 LOAD_ATTR                5 (NULL|self + read)
+             68 CALL                     0
+             76 STORE_FAST               2 (text)
+
+ 20          78 LOAD_CONST               3 (None)
+             80 LOAD_CONST               3 (None)
+             82 LOAD_CONST               3 (None)
+             84 CALL                     2
+             92 POP_TOP
+
+ 22     >>   94 LOAD_GLOBAL              6 (_ARRAY)
+            104 LOAD_ATTR                9 (NULL|self + search)
+            124 LOAD_FAST_CHECK          2 (text)
+            126 CALL                     1
+            134 STORE_FAST               3 (found)
+
+ 23         136 LOAD_FAST                3 (found)
+            138 POP_JUMP_IF_TRUE        11 (to 162)
+
+ 24         140 LOAD_GLOBAL             11 (NULL + ValueError)
+            150 LOAD_CONST               4 ('wizard-steps.js has no MM_WIZARD_STEPS list')
+            152 CALL                     1
+            160 RAISE_VARARGS            1
+
+ 25     >>  162 LOAD_GLOBAL             13 (NULL + json)
+            172 LOAD_ATTR               14 (loads)
+            192 LOAD_FAST                3 (found)
+            194 LOAD_ATTR               17 (NULL|self + group)
+            214 LOAD_CONST               5 (1)
+            216 CALL                     1
+            224 CALL                     1
+            232 STORE_FAST               4 (rows)
+
+ 26         234 LOAD_GLOBAL             19 (NULL + isinstance)
+            244 LOAD_FAST                4 (rows)
+            246 LOAD_GLOBAL             20 (list)
+            256 CALL                     2
+            264 POP_JUMP_IF_FALSE        2 (to 270)
+            266 LOAD_FAST                4 (rows)
+            268 POP_JUMP_IF_TRUE        11 (to 292)
+
+ 27     >>  270 LOAD_GLOBAL             11 (NULL + ValueError)
+            280 LOAD_CONST               6 ('wizard-steps.js list is empty')
+            282 CALL                     1
+            290 RAISE_VARARGS            1
+
+ 28     >>  292 LOAD_FAST                4 (rows)
+            294 RETURN_VALUE
+
+ 20     >>  296 PUSH_EXC_INFO
+            298 WITH_EXCEPT_START
+            300 POP_JUMP_IF_TRUE         1 (to 304)
+            302 RERAISE                  2
+        >>  304 POP_TOP
+            306 POP_EXCEPT
+            308 POP_TOP
+            310 POP_TOP
+            312 JUMP_BACKWARD          110 (to 94)
+        >>  314 COPY                     3
+            316 POP_EXCEPT
+            318 RERAISE                  1
+ExceptionTable:
+  44 to 76 -> 296 [1] lasti
+  296 to 304 -> 314 [3] lasti
+
+Disassembly of <code object ids at 0x000001EFB87BB730, file "modmaker\wizard_steps.py", line 31>:
+ 31           0 RESUME                   0
+
+ 32           2 LOAD_GLOBAL              1 (NULL + load)
+             12 CALL                     0
+             20 GET_ITER
+             22 LOAD_FAST_AND_CLEAR      0 (row)
+             24 SWAP                     2
+             26 BUILD_LIST               0
+             28 SWAP                     2
+        >>   30 FOR_ITER                32 (to 98)
+             34 STORE_FAST               0 (row)
+             36 LOAD_GLOBAL              3 (NULL + str)
+             46 LOAD_FAST                0 (row)
+             48 LOAD_ATTR                5 (NULL|self + get)
+             68 LOAD_CONST               1 ('id')
+             70 CALL                     1
+             78 COPY                     1
+             80 POP_JUMP_IF_TRUE         2 (to 86)
+             82 POP_TOP
+             84 LOAD_CONST               2 ('')
+        >>   86 CALL                     1
+             94 LIST_APPEND              2
+             96 JUMP_BACKWARD           34 (to 30)
+        >>   98 END_FOR
+            100 SWAP                     2
+            102 STORE_FAST               0 (row)
+            104 RETURN_VALUE
+        >>  106 SWAP                     2
+            108 POP_TOP
+            110 SWAP                     2
+            112 STORE_FAST               0 (row)
+            114 RERAISE                  0
+ExceptionTable:
+  26 to 98 -> 106 [2]
+
+Disassembly of <code object events at 0x000001EFB87B8CB0, file "modmaker\wizard_steps.py", line 35>:
+ 35           0 RESUME                   0
+
+ 36           2 LOAD_GLOBAL              1 (NULL + load)
+             12 CALL                     0
+             20 GET_ITER
+             22 LOAD_FAST_AND_CLEAR      0 (row)
+             24 SWAP                     2
+             26 BUILD_LIST               0
+             28 SWAP                     2
+        >>   30 FOR_ITER                32 (to 98)
+             34 STORE_FAST               0 (row)
+             36 LOAD_GLOBAL              3 (NULL + str)
+             46 LOAD_FAST                0 (row)
+             48 LOAD_ATTR                5 (NULL|self + get)
+             68 LOAD_CONST               1 ('event')
+             70 CALL                     1
+             78 COPY                     1
+             80 POP_JUMP_IF_TRUE         2 (to 86)
+             82 POP_TOP
+             84 LOAD_CONST               2 ('')
+        >>   86 CALL                     1
+             94 LIST_APPEND              2
+             96 JUMP_BACKWARD           34 (to 30)
+        >>   98 END_FOR
+            100 SWAP                     2
+            102 STORE_FAST               0 (row)
+            104 RETURN_VALUE
+        >>  106 SWAP                     2
+            108 POP_TOP
+            110 SWAP                     2
+            112 STORE_FAST               0 (row)
+            114 RERAISE                  0
+ExceptionTable:
+  26 to 98 -> 106 [2]
+
+Disassembly of <code object _amount at 0x000001EFB8BCE330, file "modmaker\wizard_steps.py", line 48>:
+ 48           0 RESUME                   0
+
+ 50           2 LOAD_FAST                1 (key)
+              4 LOAD_FAST                0 (ui)
+              6 CONTAINS_OP              1
+              8 POP_JUMP_IF_TRUE        17 (to 44)
+             10 LOAD_FAST                0 (ui)
+             12 LOAD_ATTR                1 (NULL|self + get)
+             32 LOAD_FAST                1 (key)
+             34 CALL                     1
+             42 POP_JUMP_IF_NOT_NONE     1 (to 46)
+
+ 51     >>   44 RETURN_CONST             1 (None)
+
+ 52     >>   46 NOP
+
+ 53          48 LOAD_GLOBAL              3 (NULL + float)
+             58 LOAD_FAST                0 (ui)
+             60 LOAD_FAST                1 (key)
+             62 BINARY_SUBSCR
+             66 CALL                     1
+             74 RETURN_VALUE
+        >>   76 PUSH_EXC_INFO
+
+ 54          78 LOAD_GLOBAL              4 (TypeError)
+             88 LOAD_GLOBAL              6 (ValueError)
+             98 BUILD_TUPLE              2
+            100 CHECK_EXC_MATCH
+            102 POP_JUMP_IF_FALSE        3 (to 110)
+            104 POP_TOP
+
+ 55         106 POP_EXCEPT
+            108 RETURN_CONST             1 (None)
+
+ 54     >>  110 RERAISE                  0
+        >>  112 COPY                     3
+            114 POP_EXCEPT
+            116 RERAISE                  1
+ExceptionTable:
+  48 to 72 -> 76 [0]
+  76 to 104 -> 112 [1] lasti
+  110 to 110 -> 112 [1] lasti
+
+Disassembly of <code object _picture_path at 0x000001EFB89BC2D0, file "modmaker\wizard_steps.py", line 58>:
+ 58           0 RESUME                   0
+
+ 59           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               0 (None)
+              6 IMPORT_NAME              0 (os)
+              8 STORE_FAST               1 (os)
+
+ 60          10 LOAD_FAST                0 (ui)
+             12 LOAD_ATTR                3 (NULL|self + get)
+             32 LOAD_CONST               2 ('glitter-png')
+             34 CALL                     1
+             42 STORE_FAST               2 (direct)
+
+ 61          44 LOAD_GLOBAL              5 (NULL + isinstance)
+             54 LOAD_FAST                2 (direct)
+             56 LOAD_GLOBAL              6 (str)
+             66 CALL                     2
+             74 POP_JUMP_IF_FALSE       31 (to 138)
+             76 LOAD_FAST                2 (direct)
+             78 POP_JUMP_IF_FALSE       29 (to 138)
+             80 LOAD_FAST                1 (os)
+             82 LOAD_ATTR                8 (path)
+            102 LOAD_ATTR               11 (NULL|self + isfile)
+            122 LOAD_FAST                2 (direct)
+            124 CALL                     1
+            132 POP_JUMP_IF_FALSE        2 (to 138)
+
+ 62         134 LOAD_FAST                2 (direct)
+            136 RETURN_VALUE
+
+ 63     >>  138 LOAD_FAST                0 (ui)
+            140 LOAD_ATTR                3 (NULL|self + get)
+            160 LOAD_CONST               3 ('particle-png')
+            162 CALL                     1
+            170 STORE_FAST               3 (png)
+
+ 64         172 LOAD_GLOBAL              5 (NULL + isinstance)
+            182 LOAD_FAST                3 (png)
+            184 LOAD_GLOBAL             12 (dict)
+            194 CALL                     2
+            202 POP_JUMP_IF_FALSE       61 (to 326)
+
+ 65         204 LOAD_GLOBAL              7 (NULL + str)
+            214 LOAD_FAST                3 (png)
+            216 LOAD_ATTR                3 (NULL|self + get)
+            236 LOAD_CONST               4 ('path')
+            238 CALL                     1
+            246 COPY                     1
+            248 POP_JUMP_IF_TRUE         2 (to 254)
+            250 POP_TOP
+            252 LOAD_CONST               5 ('')
+        >>  254 CALL                     1
+            262 STORE_FAST               4 (path)
+
+ 66         264 LOAD_FAST                4 (path)
+            266 POP_JUMP_IF_FALSE       29 (to 326)
+            268 LOAD_FAST                1 (os)
+            270 LOAD_ATTR                8 (path)
+            290 LOAD_ATTR               11 (NULL|self + isfile)
+            310 LOAD_FAST                4 (path)
+            312 CALL                     1
+            320 POP_JUMP_IF_FALSE        2 (to 326)
+
+ 67         322 LOAD_FAST                4 (path)
+            324 RETURN_VALUE
+
+ 68     >>  326 RETURN_CONST             5 ('')
+
+Disassembly of <code object restore_picture at 0x000001EFB8A53BD0, file "modmaker\wizard_steps.py", line 71>:
+ 71           0 RESUME                   0
+
+ 77           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (None)
+              6 IMPORT_NAME              0 (os)
+              8 STORE_FAST               1 (os)
+
+ 78          10 LOAD_FAST                0 (ui)
+             12 COPY                     1
+             14 POP_JUMP_IF_TRUE         2 (to 20)
+             16 POP_TOP
+             18 BUILD_MAP                0
+        >>   20 LOAD_ATTR                3 (NULL|self + get)
+             40 LOAD_CONST               3 ('particle-png')
+             42 CALL                     1
+             50 STORE_FAST               2 (png)
+
+ 79          52 LOAD_GLOBAL              5 (NULL + set)
+             62 CALL                     0
+             70 STORE_FAST               3 (names)
+
+ 80          72 LOAD_GLOBAL              7 (NULL + isinstance)
+             82 LOAD_FAST                2 (png)
+             84 LOAD_GLOBAL              8 (dict)
+             94 CALL                     2
+            102 POP_JUMP_IF_FALSE       93 (to 290)
+
+ 81         104 LOAD_CONST               4 (('name', 'path'))
+            106 GET_ITER
+        >>  108 FOR_ITER                88 (to 288)
+            112 STORE_FAST               4 (key)
+
+ 82         114 LOAD_FAST                2 (png)
+            116 LOAD_ATTR                3 (NULL|self + get)
+            136 LOAD_FAST                4 (key)
+            138 CALL                     1
+            146 POP_JUMP_IF_TRUE         1 (to 150)
+            148 JUMP_BACKWARD           21 (to 108)
+
+ 83     >>  150 LOAD_FAST                3 (names)
+            152 LOAD_ATTR               11 (NULL|self + add)
+            172 LOAD_FAST                1 (os)
+            174 LOAD_ATTR               12 (path)
+            194 LOAD_ATTR               15 (NULL|self + basename)
+            214 LOAD_GLOBAL             17 (NULL + str)
+            224 LOAD_FAST                2 (png)
+            226 LOAD_FAST                4 (key)
+            228 BINARY_SUBSCR
+            232 CALL                     1
+            240 CALL                     1
+            248 LOAD_ATTR               19 (NULL|self + casefold)
+            268 CALL                     0
+            276 CALL                     1
+            284 POP_TOP
+            286 JUMP_BACKWARD           90 (to 108)
+
+ 81     >>  288 END_FOR
+
+ 84     >>  290 LOAD_FAST                0 (ui)
+            292 COPY                     1
+            294 POP_JUMP_IF_TRUE         2 (to 300)
+            296 POP_TOP
+            298 BUILD_MAP                0
+        >>  300 LOAD_ATTR                3 (NULL|self + get)
+            320 LOAD_CONST               5 ('glitter-png')
+            322 CALL                     1
+            330 STORE_FAST               5 (direct)
+
+ 85         332 LOAD_GLOBAL              7 (NULL + isinstance)
+            342 LOAD_FAST                5 (direct)
+            344 LOAD_GLOBAL              8 (dict)
+            354 CALL                     2
+            362 POP_JUMP_IF_FALSE       17 (to 398)
+
+ 86         364 LOAD_FAST                5 (direct)
+            366 LOAD_ATTR                3 (NULL|self + get)
+            386 LOAD_CONST               6 ('path')
+            388 CALL                     1
+            396 STORE_FAST               5 (direct)
+
+ 87     >>  398 LOAD_GLOBAL              7 (NULL + isinstance)
+            408 LOAD_FAST                5 (direct)
+            410 LOAD_GLOBAL             16 (str)
+            420 CALL                     2
+            428 POP_JUMP_IF_FALSE       58 (to 546)
+            430 LOAD_FAST                5 (direct)
+            432 POP_JUMP_IF_FALSE       56 (to 546)
+
+ 88         434 LOAD_FAST                3 (names)
+            436 LOAD_ATTR               11 (NULL|self + add)
+            456 LOAD_FAST                1 (os)
+            458 LOAD_ATTR               12 (path)
+            478 LOAD_ATTR               15 (NULL|self + basename)
+            498 LOAD_FAST                5 (direct)
+            500 CALL                     1
+            508 LOAD_ATTR               19 (NULL|self + casefold)
+            528 CALL                     0
+            536 CALL                     1
+            544 POP_TOP
+
+ 89     >>  546 LOAD_FAST                3 (names)
+            548 LOAD_ATTR               21 (NULL|self + discard)
+            568 LOAD_CONST               7 ('')
+            570 CALL                     1
+            578 POP_TOP
+
+ 90         580 LOAD_FAST                3 (names)
+            582 POP_JUMP_IF_TRUE         1 (to 586)
+
+ 91         584 RETURN_CONST             7 ('')
+
+ 92     >>  586 NOP
+
+ 93         588 LOAD_CONST               1 (0)
+            590 LOAD_CONST               8 (('particle_library',))
+            592 IMPORT_NAME             11 (modmaker)
+            594 IMPORT_FROM             12 (particle_library)
+            596 STORE_FAST               6 (particle_library)
+            598 POP_TOP
+
+ 94         600 LOAD_FAST                6 (particle_library)
+            602 LOAD_ATTR               27 (NULL|self + list_items)
+            622 CALL                     0
+            630 STORE_FAST               7 (rows)
+
+ 97         632 LOAD_FAST                7 (rows)
+            634 GET_ITER
+            636 LOAD_FAST_AND_CLEAR      8 (row)
+            638 SWAP                     2
+            640 BUILD_LIST               0
+            642 SWAP                     2
+        >>  644 FOR_ITER                51 (to 750)
+            648 STORE_FAST               8 (row)
+            650 LOAD_GLOBAL             17 (NULL + str)
+            660 LOAD_FAST                8 (row)
+            662 LOAD_ATTR                3 (NULL|self + get)
+            682 LOAD_CONST               9 ('name')
+            684 CALL                     1
+            692 COPY                     1
+            694 POP_JUMP_IF_TRUE         2 (to 700)
+            696 POP_TOP
+            698 LOAD_CONST               7 ('')
+        >>  700 CALL                     1
+            708 LOAD_ATTR               19 (NULL|self + casefold)
+            728 CALL                     0
+            736 LOAD_FAST                3 (names)
+            738 CONTAINS_OP              0
+            740 POP_JUMP_IF_TRUE         1 (to 744)
+            742 JUMP_BACKWARD           50 (to 644)
+        >>  744 LOAD_FAST                8 (row)
+            746 LIST_APPEND              2
+            748 JUMP_BACKWARD           53 (to 644)
+        >>  750 END_FOR
+            752 STORE_FAST               9 (hits)
+            754 STORE_FAST               8 (row)
+
+ 98         756 LOAD_GLOBAL             31 (NULL + len)
+            766 LOAD_FAST                9 (hits)
+            768 CALL                     1
+            776 LOAD_CONST              10 (1)
+            778 COMPARE_OP              55 (!=)
+            782 POP_JUMP_IF_FALSE        1 (to 786)
+
+ 99         784 RETURN_CONST             7 ('')
+
+100     >>  786 LOAD_FAST                9 (hits)
+            788 LOAD_CONST               1 (0)
+            790 BINARY_SUBSCR
+            794 STORE_FAST               8 (row)
+
+101         796 LOAD_GLOBAL             17 (NULL + str)
+            806 LOAD_FAST                8 (row)
+            808 LOAD_ATTR                3 (NULL|self + get)
+            828 LOAD_CONST               6 ('path')
+            830 CALL                     1
+            838 COPY                     1
+            840 POP_JUMP_IF_TRUE         2 (to 846)
+            842 POP_TOP
+            844 LOAD_CONST               7 ('')
+        >>  846 CALL                     1
+            854 STORE_FAST              10 (path)
+
+102         856 LOAD_FAST               10 (path)
+            858 POP_JUMP_IF_FALSE       27 (to 914)
+            860 LOAD_FAST                1 (os)
+            862 LOAD_ATTR               12 (path)
+            882 LOAD_ATTR               33 (NULL|self + isfile)
+            902 LOAD_FAST               10 (path)
+            904 CALL                     1
+            912 POP_JUMP_IF_TRUE         1 (to 916)
+
+103     >>  914 RETURN_CONST             7 ('')
+
+104     >>  916 LOAD_GLOBAL              7 (NULL + isinstance)
+            926 LOAD_FAST                2 (png)
+            928 LOAD_GLOBAL              8 (dict)
+            938 CALL                     2
+            946 POP_JUMP_IF_FALSE       11 (to 970)
+            948 LOAD_GLOBAL              9 (NULL + dict)
+            958 LOAD_FAST                2 (png)
+            960 CALL                     1
+            968 JUMP_FORWARD             1 (to 972)
+        >>  970 BUILD_MAP                0
+        >>  972 STORE_FAST              11 (file)
+
+105         974 LOAD_FAST               11 (file)
+            976 LOAD_ATTR               35 (NULL|self + update)
+            996 LOAD_FAST                8 (row)
+            998 LOAD_ATTR                3 (NULL|self + get)
+           1018 LOAD_CONST               9 ('name')
+           1020 CALL                     1
+           1028 COPY                     1
+           1030 POP_JUMP_IF_TRUE        27 (to 1086)
+           1032 POP_TOP
+           1034 LOAD_FAST                1 (os)
+           1036 LOAD_ATTR               12 (path)
+           1056 LOAD_ATTR               15 (NULL|self + basename)
+           1076 LOAD_FAST               10 (path)
+           1078 CALL                     1
+        >> 1086 LOAD_FAST               10 (path)
+           1088 LOAD_CONST               4 (('name', 'path'))
+           1090 BUILD_CONST_KEY_MAP      2
+           1092 CALL                     1
+           1100 POP_TOP
+
+106        1102 LOAD_FAST               11 (file)
+           1104 LOAD_FAST                0 (ui)
+           1106 LOAD_CONST               3 ('particle-png')
+           1108 STORE_SUBSCR
+
+107        1112 LOAD_FAST               10 (path)
+           1114 LOAD_FAST                0 (ui)
+           1116 LOAD_CONST               5 ('glitter-png')
+           1118 STORE_SUBSCR
+
+108        1122 LOAD_FAST               10 (path)
+           1124 RETURN_VALUE
+        >> 1126 PUSH_EXC_INFO
+
+ 95        1128 LOAD_GLOBAL             28 (Exception)
+           1138 CHECK_EXC_MATCH
+           1140 POP_JUMP_IF_FALSE        3 (to 1148)
+           1142 POP_TOP
+
+ 96        1144 POP_EXCEPT
+           1146 RETURN_CONST             7 ('')
+
+ 95     >> 1148 RERAISE                  0
+        >> 1150 COPY                     3
+           1152 POP_EXCEPT
+           1154 RERAISE                  1
+        >> 1156 SWAP                     2
+           1158 POP_TOP
+
+ 97        1160 SWAP                     2
+           1162 STORE_FAST               8 (row)
+           1164 RERAISE                  0
+ExceptionTable:
+  588 to 630 -> 1126 [0]
+  640 to 740 -> 1156 [2]
+  744 to 750 -> 1156 [2]
+  1126 to 1142 -> 1150 [1] lasti
+  1148 to 1148 -> 1150 [1] lasti
+
+Disassembly of <code object picture_missing at 0x000001EFB8A965B0, file "modmaker\wizard_steps.py", line 115>:
+115           0 RESUME                   0
+
+117           2 LOAD_FAST                0 (ui)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE         2 (to 12)
+              8 POP_TOP
+             10 BUILD_MAP                0
+        >>   12 LOAD_ATTR                1 (NULL|self + get)
+             32 LOAD_CONST               1 ('glitter-kind')
+             34 CALL                     1
+             42 COPY                     1
+             44 POP_JUMP_IF_TRUE        21 (to 88)
+             46 POP_TOP
+             48 LOAD_FAST                0 (ui)
+             50 COPY                     1
+             52 POP_JUMP_IF_TRUE         2 (to 58)
+             54 POP_TOP
+             56 BUILD_MAP                0
+        >>   58 LOAD_ATTR                1 (NULL|self + get)
+             78 LOAD_CONST               2 ('glitter-layer')
+             80 CALL                     1
+        >>   88 STORE_FAST               1 (raw)
+
+118          90 LOAD_GLOBAL              3 (NULL + str)
+            100 LOAD_FAST                1 (raw)
+            102 COPY                     1
+            104 POP_JUMP_IF_TRUE         2 (to 110)
+            106 POP_TOP
+            108 LOAD_CONST               3 ('')
+        >>  110 CALL                     1
+            118 LOAD_CONST               4 ('png')
+            120 COMPARE_OP              55 (!=)
+            124 POP_JUMP_IF_FALSE        1 (to 128)
+
+119         126 RETURN_CONST             5 (False)
+
+120     >>  128 LOAD_GLOBAL              5 (NULL + _amount)
+            138 LOAD_FAST                0 (ui)
+            140 COPY                     1
+            142 POP_JUMP_IF_TRUE         2 (to 148)
+            144 POP_TOP
+            146 BUILD_MAP                0
+        >>  148 LOAD_CONST               6 ('wizard-burst')
+            150 CALL                     2
+            158 STORE_FAST               2 (burst)
+
+121         160 LOAD_FAST                2 (burst)
+            162 POP_JUMP_IF_NONE         6 (to 176)
+            164 LOAD_FAST                2 (burst)
+            166 LOAD_CONST               7 (0)
+            168 COMPARE_OP              26 (<=)
+            172 POP_JUMP_IF_FALSE        1 (to 176)
+
+122         174 RETURN_CONST             5 (False)
+
+123     >>  176 LOAD_GLOBAL              7 (NULL + _picture_path)
+            186 LOAD_FAST                0 (ui)
+            188 COPY                     1
+            190 POP_JUMP_IF_TRUE         2 (to 196)
+            192 POP_TOP
+            194 BUILD_MAP                0
+        >>  196 CALL                     1
+            204 UNARY_NOT
+            206 RETURN_VALUE
+
+Disassembly of <code object apply_amounts at 0x000001EFB89A8CE0, file "modmaker\wizard_steps.py", line 126>:
+126           0 RESUME                   0
+
+135           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('apply_flags',))
+              6 IMPORT_NAME              0 (modmaker.step_layers)
+              8 IMPORT_FROM              1 (apply_flags)
+             10 STORE_FAST               1 (apply_flags)
+             12 POP_TOP
+
+137          14 PUSH_NULL
+             16 LOAD_FAST                1 (apply_flags)
+             18 LOAD_FAST                0 (ui)
+             20 COPY                     1
+             22 POP_JUMP_IF_TRUE         2 (to 28)
+             24 POP_TOP
+             26 BUILD_MAP                0
+        >>   28 CALL                     1
+             36 STORE_FAST               2 (out)
+
+138          38 BUILD_LIST               0
+             40 STORE_FAST               3 (omit)
+
+140          42 LOAD_FAST                2 (out)
+             44 LOAD_ATTR                5 (NULL|self + get)
+             64 LOAD_CONST               3 ('sign-on')
+             66 CALL                     1
+             74 LOAD_CONST               4 (False)
+             76 IS_OP                    0
+             78 POP_JUMP_IF_FALSE       17 (to 114)
+
+141          80 LOAD_FAST                3 (omit)
+             82 LOAD_ATTR                7 (NULL|self + append)
+            102 LOAD_CONST               5 ('sp_sign')
+            104 CALL                     1
+            112 POP_TOP
+
+142     >>  114 LOAD_FAST                2 (out)
+            116 LOAD_ATTR                5 (NULL|self + get)
+            136 LOAD_CONST               6 ('glitter-kind')
+            138 CALL                     1
+            146 STORE_FAST               4 (kind_raw)
+
+143         148 LOAD_FAST                2 (out)
+            150 LOAD_ATTR                5 (NULL|self + get)
+            170 LOAD_CONST               7 ('glitter-layer')
+            172 CALL                     1
+            180 STORE_FAST               5 (layer_raw)
+
+145         182 LOAD_FAST                4 (kind_raw)
+            184 LOAD_CONST               8 ((None, ''))
+            186 CONTAINS_OP              1
+            188 POP_JUMP_IF_FALSE       22 (to 234)
+
+146         190 LOAD_FAST                5 (layer_raw)
+            192 LOAD_CONST               8 ((None, ''))
+            194 CONTAINS_OP              0
+            196 POP_JUMP_IF_TRUE        15 (to 228)
+            198 LOAD_FAST                4 (kind_raw)
+            200 LOAD_FAST                5 (layer_raw)
+            202 COMPARE_OP              40 (==)
+            206 POP_JUMP_IF_TRUE        10 (to 228)
+
+147         208 LOAD_FAST                5 (layer_raw)
+            210 LOAD_CONST               9 ('glitter')
+            212 COMPARE_OP              40 (==)
+            216 POP_JUMP_IF_FALSE        8 (to 234)
+            218 LOAD_FAST                4 (kind_raw)
+            220 LOAD_CONST               9 ('glitter')
+            222 COMPARE_OP              55 (!=)
+            226 POP_JUMP_IF_FALSE        3 (to 234)
+
+149     >>  228 LOAD_FAST                4 (kind_raw)
+            230 STORE_FAST               6 (chosen)
+            232 JUMP_FORWARD            10 (to 254)
+
+151     >>  234 LOAD_FAST                5 (layer_raw)
+            236 COPY                     1
+            238 POP_JUMP_IF_TRUE         6 (to 252)
+            240 POP_TOP
+            242 LOAD_FAST                4 (kind_raw)
+            244 COPY                     1
+            246 POP_JUMP_IF_TRUE         2 (to 252)
+            248 POP_TOP
+            250 LOAD_CONST               9 ('glitter')
+        >>  252 STORE_FAST               6 (chosen)
+
+152     >>  254 LOAD_CONST               1 (0)
+            256 LOAD_CONST              10 (('export_id',))
+            258 IMPORT_NAME              4 (modmaker.glitter_layer)
+            260 IMPORT_FROM              5 (export_id)
+            262 STORE_FAST               7 (export_id)
+            264 POP_TOP
+
+153         266 PUSH_NULL
+            268 LOAD_FAST                7 (export_id)
+            270 LOAD_FAST                6 (chosen)
+            272 CALL                     1
+            280 STORE_FAST               8 (kind)
+
+154         282 LOAD_GLOBAL             13 (NULL + _amount)
+            292 LOAD_FAST                2 (out)
+            294 LOAD_CONST              11 ('wizard-burst')
+            296 CALL                     2
+            304 STORE_FAST               9 (burst)
+
+155         306 LOAD_CONST              12 (None)
+            308 STORE_FAST              10 (post)
+
+156         310 LOAD_CONST              13 ('')
+            312 STORE_FAST              11 (png_path)
+
+157         314 LOAD_CONST              13 ('')
+            316 STORE_FAST              12 (note)
+
+165         318 LOAD_FAST                8 (kind)
+            320 LOAD_CONST              14 ('png')
+            322 COMPARE_OP              40 (==)
+            326 POP_JUMP_IF_FALSE      109 (to 546)
+
+166         328 LOAD_GLOBAL             15 (NULL + _picture_path)
+            338 LOAD_FAST                2 (out)
+            340 CALL                     1
+            348 STORE_FAST              11 (png_path)
+
+167         350 LOAD_FAST               11 (png_path)
+            352 POP_JUMP_IF_TRUE         5 (to 364)
+
+168         354 LOAD_CONST               9 ('glitter')
+            356 STORE_FAST               8 (kind)
+
+169         358 LOAD_CONST              15 ('Add a PNG on My picture. Glitter was used instead.')
+            360 STORE_FAST              12 (note)
+            362 JUMP_FORWARD            91 (to 546)
+
+171     >>  364 LOAD_FAST                9 (burst)
+            366 POP_JUMP_IF_NOT_NONE    43 (to 454)
+
+174         368 NOP
+
+175         370 LOAD_GLOBAL             17 (NULL + float)
+            380 LOAD_FAST                2 (out)
+            382 LOAD_ATTR                5 (NULL|self + get)
+            402 LOAD_CONST              16 ('glitter-amount')
+            404 CALL                     1
+            412 COPY                     1
+            414 POP_JUMP_IF_TRUE         2 (to 420)
+            416 POP_TOP
+            418 LOAD_CONST               1 (0)
+        >>  420 CALL                     1
+            428 STORE_FAST              13 (saved)
+
+178     >>  430 LOAD_FAST               13 (saved)
+            432 LOAD_CONST               1 (0)
+            434 COMPARE_OP              68 (>)
+            438 POP_JUMP_IF_FALSE        2 (to 444)
+            440 LOAD_FAST               13 (saved)
+            442 JUMP_FORWARD             1 (to 446)
+        >>  444 LOAD_CONST              18 (100.0)
+        >>  446 LOAD_FAST                2 (out)
+            448 LOAD_CONST              11 ('wizard-burst')
+            450 STORE_SUBSCR
+
+179     >>  454 LOAD_CONST              19 (100)
+            456 LOAD_FAST                2 (out)
+            458 LOAD_CONST              16 ('glitter-amount')
+            460 STORE_SUBSCR
+
+180         464 LOAD_CONST              19 (100)
+            466 LOAD_FAST                2 (out)
+            468 LOAD_CONST              20 ('glitter-size')
+            470 STORE_SUBSCR
+
+183         474 LOAD_FAST                2 (out)
+            476 LOAD_ATTR                5 (NULL|self + get)
+            496 LOAD_CONST              21 ('glitter-on')
+            498 CALL                     1
+            506 LOAD_CONST              22 (True)
+            508 IS_OP                    1
+            510 POP_JUMP_IF_FALSE       17 (to 546)
+
+184         512 LOAD_FAST                3 (omit)
+            514 LOAD_ATTR                7 (NULL|self + append)
+            534 LOAD_CONST              23 ('sp_glitter')
+            536 CALL                     1
+            544 POP_TOP
+
+185     >>  546 LOAD_FAST                8 (kind)
+            548 LOAD_CONST              14 ('png')
+            550 COMPARE_OP              55 (!=)
+            554 POP_JUMP_IF_FALSE       56 (to 668)
+            556 LOAD_FAST                9 (burst)
+            558 POP_JUMP_IF_NONE        54 (to 668)
+
+186         560 LOAD_FAST                9 (burst)
+            562 LOAD_CONST               1 (0)
+            564 COMPARE_OP              26 (<=)
+            568 POP_JUMP_IF_FALSE        2 (to 574)
+            570 LOAD_CONST               1 (0)
+            572 JUMP_FORWARD            21 (to 616)
+        >>  574 LOAD_GLOBAL             23 (NULL + min)
+            584 LOAD_CONST              24 (200.0)
+            586 LOAD_GLOBAL             25 (NULL + max)
+            596 LOAD_CONST              17 (0.0)
+            598 LOAD_FAST                9 (burst)
+            600 CALL                     2
+            608 CALL                     2
+        >>  616 LOAD_FAST                2 (out)
+            618 LOAD_CONST              16 ('glitter-amount')
+            620 STORE_SUBSCR
+
+187         624 LOAD_FAST                9 (burst)
+            626 LOAD_CONST               1 (0)
+            628 COMPARE_OP              26 (<=)
+            632 POP_JUMP_IF_FALSE       17 (to 668)
+
+188         634 LOAD_FAST                3 (omit)
+            636 LOAD_ATTR                7 (NULL|self + append)
+            656 LOAD_CONST              23 ('sp_glitter')
+            658 CALL                     1
+            666 POP_TOP
+
+190     >>  668 LOAD_FAST                2 (out)
+            670 LOAD_ATTR                5 (NULL|self + get)
+            690 LOAD_CONST              21 ('glitter-on')
+            692 CALL                     1
+            700 LOAD_CONST               4 (False)
+            702 IS_OP                    0
+            704 POP_JUMP_IF_FALSE       21 (to 748)
+            706 LOAD_CONST              23 ('sp_glitter')
+            708 LOAD_FAST                3 (omit)
+            710 CONTAINS_OP              1
+            712 POP_JUMP_IF_FALSE       17 (to 748)
+
+191         714 LOAD_FAST                3 (omit)
+            716 LOAD_ATTR                7 (NULL|self + append)
+            736 LOAD_CONST              23 ('sp_glitter')
+            738 CALL                     1
+            746 POP_TOP
+
+192     >>  748 LOAD_GLOBAL             13 (NULL + _amount)
+            758 LOAD_FAST                2 (out)
+            760 LOAD_CONST              25 ('wizard-smoke')
+            762 CALL                     2
+            770 STORE_FAST              14 (smoke)
+
+193         772 LOAD_GLOBAL             13 (NULL + _amount)
+            782 LOAD_FAST                2 (out)
+            784 LOAD_CONST              26 ('wizard-smoke-big')
+            786 CALL                     2
+            794 STORE_FAST              15 (big)
+
+197         796 LOAD_FAST               15 (big)
+            798 POP_JUMP_IF_NONE        19 (to 838)
+            800 LOAD_FAST               15 (big)
+            802 LOAD_CONST               1 (0)
+            804 COMPARE_OP              68 (>)
+            808 POP_JUMP_IF_FALSE       14 (to 838)
+            810 LOAD_FAST               14 (smoke)
+            812 POP_JUMP_IF_NONE         5 (to 824)
+            814 LOAD_FAST               14 (smoke)
+            816 LOAD_CONST               1 (0)
+            818 COMPARE_OP              26 (<=)
+            822 POP_JUMP_IF_FALSE        7 (to 838)
+
+198     >>  824 LOAD_FAST               15 (big)
+            826 LOAD_FAST                2 (out)
+            828 LOAD_CONST              25 ('wizard-smoke')
+            830 STORE_SUBSCR
+
+199         834 LOAD_FAST               15 (big)
+            836 STORE_FAST              14 (smoke)
+
+200     >>  838 LOAD_FAST               14 (smoke)
+            840 POP_JUMP_IF_NOT_NONE     2 (to 846)
+            842 LOAD_FAST               15 (big)
+            844 POP_JUMP_IF_NONE        52 (to 950)
+
+201     >>  846 LOAD_FAST                3 (omit)
+            848 LOAD_ATTR                7 (NULL|self + append)
+            868 LOAD_CONST              27 ('sp_smoke_big')
+            870 CALL                     1
+            878 POP_TOP
+
+202         880 LOAD_FAST               14 (smoke)
+            882 POP_JUMP_IF_NONE         5 (to 894)
+            884 LOAD_FAST               14 (smoke)
+            886 LOAD_CONST               1 (0)
+            888 COMPARE_OP              26 (<=)
+            892 POP_JUMP_IF_FALSE       23 (to 940)
+
+203     >>  894 LOAD_FAST                3 (omit)
+            896 LOAD_ATTR                7 (NULL|self + append)
+            916 LOAD_CONST              28 ('sp_smoke')
+            918 CALL                     1
+            926 POP_TOP
+
+204         928 LOAD_CONST               4 (False)
+            930 LOAD_FAST                2 (out)
+            932 LOAD_CONST              29 ('smoke-on')
+            934 STORE_SUBSCR
+            938 JUMP_FORWARD             5 (to 950)
+
+206     >>  940 LOAD_CONST              22 (True)
+            942 LOAD_FAST                2 (out)
+            944 LOAD_CONST              29 ('smoke-on')
+            946 STORE_SUBSCR
+
+207     >>  950 LOAD_GLOBAL             13 (NULL + _amount)
+            960 LOAD_FAST                2 (out)
+            962 LOAD_CONST              30 ('wizard-flash')
+            964 CALL                     2
+            972 STORE_FAST              16 (flash)
+
+208         974 LOAD_FAST               16 (flash)
+            976 POP_JUMP_IF_NONE        54 (to 1086)
+
+209         978 LOAD_FAST               16 (flash)
+            980 LOAD_CONST               1 (0)
+            982 COMPARE_OP              26 (<=)
+            986 POP_JUMP_IF_FALSE        2 (to 992)
+            988 LOAD_CONST               1 (0)
+            990 JUMP_FORWARD            21 (to 1034)
+        >>  992 LOAD_GLOBAL             23 (NULL + min)
+           1002 LOAD_CONST              18 (100.0)
+           1004 LOAD_GLOBAL             25 (NULL + max)
+           1014 LOAD_CONST              17 (0.0)
+           1016 LOAD_FAST               16 (flash)
+           1018 CALL                     2
+           1026 CALL                     2
+        >> 1034 LOAD_FAST                2 (out)
+           1036 LOAD_CONST              31 ('flash-strength')
+           1038 STORE_SUBSCR
+
+210        1042 LOAD_FAST               16 (flash)
+           1044 LOAD_CONST               1 (0)
+           1046 COMPARE_OP              26 (<=)
+           1050 POP_JUMP_IF_FALSE       17 (to 1086)
+
+211        1052 LOAD_FAST                3 (omit)
+           1054 LOAD_ATTR                7 (NULL|self + append)
+           1074 LOAD_CONST              32 ('sp_flash')
+           1076 CALL                     1
+           1084 POP_TOP
+
+212     >> 1086 LOAD_GLOBAL             13 (NULL + _amount)
+           1096 LOAD_FAST                2 (out)
+           1098 LOAD_CONST              33 ('wizard-spark')
+           1100 CALL                     2
+           1108 STORE_FAST              17 (spark)
+
+213        1110 LOAD_FAST               17 (spark)
+           1112 POP_JUMP_IF_NONE        58 (to 1230)
+
+214        1114 LOAD_FAST               17 (spark)
+           1116 LOAD_CONST               1 (0)
+           1118 COMPARE_OP              26 (<=)
+           1122 POP_JUMP_IF_FALSE       23 (to 1170)
+
+215        1124 LOAD_CONST               4 (False)
+           1126 LOAD_FAST                2 (out)
+           1128 LOAD_CONST              34 ('sparks-on')
+           1130 STORE_SUBSCR
+
+216        1134 LOAD_FAST                3 (omit)
+           1136 LOAD_ATTR                7 (NULL|self + append)
+           1156 LOAD_CONST              35 ('sp_sparks')
+           1158 CALL                     1
+           1166 POP_TOP
+           1168 JUMP_FORWARD            30 (to 1230)
+
+218     >> 1170 LOAD_CONST              22 (True)
+           1172 LOAD_FAST                2 (out)
+           1174 LOAD_CONST              34 ('sparks-on')
+           1176 STORE_SUBSCR
+
+219        1180 LOAD_GLOBAL             23 (NULL + min)
+           1190 LOAD_CONST              24 (200.0)
+           1192 LOAD_GLOBAL             25 (NULL + max)
+           1202 LOAD_CONST              36 (10.0)
+           1204 LOAD_FAST               17 (spark)
+           1206 CALL                     2
+           1214 CALL                     2
+           1222 LOAD_FAST                2 (out)
+           1224 LOAD_CONST              37 ('spark-amount')
+           1226 STORE_SUBSCR
+
+220     >> 1230 LOAD_CONST              23 ('sp_glitter')
+           1232 LOAD_FAST                3 (omit)
+           1234 CONTAINS_OP              0
+           1236 POP_JUMP_IF_FALSE       11 (to 1260)
+           1238 LOAD_FAST                8 (kind)
+           1240 LOAD_CONST              14 ('png')
+           1242 COMPARE_OP              55 (!=)
+           1246 POP_JUMP_IF_FALSE        6 (to 1260)
+
+221        1248 LOAD_CONST               9 ('glitter')
+           1250 STORE_FAST               8 (kind)
+
+222        1252 LOAD_CONST              12 (None)
+           1254 STORE_FAST              10 (post)
+
+223        1256 LOAD_CONST              13 ('')
+           1258 STORE_FAST              11 (png_path)
+
+224     >> 1260 LOAD_FAST                8 (kind)
+           1262 LOAD_FAST                2 (out)
+           1264 LOAD_CONST               7 ('glitter-layer')
+           1266 STORE_SUBSCR
+
+225        1270 LOAD_FAST                8 (kind)
+           1272 LOAD_FAST                2 (out)
+           1274 LOAD_CONST               6 ('glitter-kind')
+           1276 STORE_SUBSCR
+
+226        1280 LOAD_FAST                2 (out)
+           1282 LOAD_FAST                3 (omit)
+           1284 LOAD_FAST               10 (post)
+           1286 LOAD_FAST               11 (png_path)
+           1288 COPY                     1
+           1290 POP_JUMP_IF_TRUE         2 (to 1296)
+           1292 POP_TOP
+           1294 LOAD_CONST              12 (None)
+        >> 1296 LOAD_FAST                8 (kind)
+           1298 LOAD_FAST               12 (note)
+           1300 BUILD_TUPLE              6
+           1302 RETURN_VALUE
+        >> 1304 PUSH_EXC_INFO
+
+176        1306 LOAD_GLOBAL             18 (TypeError)
+           1316 LOAD_GLOBAL             20 (ValueError)
+           1326 BUILD_TUPLE              2
+           1328 CHECK_EXC_MATCH
+           1330 POP_JUMP_IF_FALSE        6 (to 1344)
+           1332 POP_TOP
+
+177        1334 LOAD_CONST              17 (0.0)
+           1336 STORE_FAST              13 (saved)
+           1338 POP_EXCEPT
+           1340 EXTENDED_ARG             1
+           1342 JUMP_BACKWARD          457 (to 430)
+
+176     >> 1344 RERAISE                  0
+        >> 1346 COPY                     3
+           1348 POP_EXCEPT
+           1350 RERAISE                  1
+ExceptionTable:
+  370 to 428 -> 1304 [0]
+  1304 to 1336 -> 1346 [1] lasti
+  1344 to 1344 -> 1346 [1] lasti
+
+======================================================================
+NESTED: load
+======================================================================
+ 18           0 RESUME                   0
+
+ 20           2 LOAD_GLOBAL              1 (NULL + open)
+             12 LOAD_FAST                0 (path)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         6 (to 30)
+             18 POP_TOP
+             20 LOAD_GLOBAL              2 (_JS)
+        >>   30 LOAD_CONST               1 ('utf-8')
+             32 KW_NAMES                 2 (('encoding',))
+             34 CALL                     2
+             42 BEFORE_WITH
+             44 STORE_FAST               1 (handle)
+
+ 21          46 LOAD_FAST                1 (handle)
+             48 LOAD_ATTR                5 (NULL|self + read)
+             68 CALL                     0
+             76 STORE_FAST               2 (text)
+
+ 20          78 LOAD_CONST               3 (None)
+             80 LOAD_CONST               3 (None)
+             82 LOAD_CONST               3 (None)
+             84 CALL                     2
+             92 POP_TOP
+
+ 22     >>   94 LOAD_GLOBAL              6 (_ARRAY)
+            104 LOAD_ATTR                9 (NULL|self + search)
+            124 LOAD_FAST_CHECK          2 (text)
+            126 CALL                     1
+            134 STORE_FAST               3 (found)
+
+ 23         136 LOAD_FAST                3 (found)
+            138 POP_JUMP_IF_TRUE        11 (to 162)
+
+ 24         140 LOAD_GLOBAL             11 (NULL + ValueError)
+            150 LOAD_CONST               4 ('wizard-steps.js has no MM_WIZARD_STEPS list')
+            152 CALL                     1
+            160 RAISE_VARARGS            1
+
+ 25     >>  162 LOAD_GLOBAL             13 (NULL + json)
+            172 LOAD_ATTR               14 (loads)
+            192 LOAD_FAST                3 (found)
+            194 LOAD_ATTR               17 (NULL|self + group)
+            214 LOAD_CONST               5 (1)
+            216 CALL                     1
+            224 CALL                     1
+            232 STORE_FAST               4 (rows)
+
+ 26         234 LOAD_GLOBAL             19 (NULL + isinstance)
+            244 LOAD_FAST                4 (rows)
+            246 LOAD_GLOBAL             20 (list)
+            256 CALL                     2
+            264 POP_JUMP_IF_FALSE        2 (to 270)
+            266 LOAD_FAST                4 (rows)
+            268 POP_JUMP_IF_TRUE        11 (to 292)
+
+ 27     >>  270 LOAD_GLOBAL             11 (NULL + ValueError)
+            280 LOAD_CONST               6 ('wizard-steps.js list is empty')
+            282 CALL                     1
+            290 RAISE_VARARGS            1
+
+ 28     >>  292 LOAD_FAST                4 (rows)
+            294 RETURN_VALUE
+
+ 20     >>  296 PUSH_EXC_INFO
+            298 WITH_EXCEPT_START
+            300 POP_JUMP_IF_TRUE         1 (to 304)
+            302 RERAISE                  2
+        >>  304 POP_TOP
+            306 POP_EXCEPT
+            308 POP_TOP
+            310 POP_TOP
+            312 JUMP_BACKWARD          110 (to 94)
+        >>  314 COPY                     3
+            316 POP_EXCEPT
+            318 RERAISE                  1
+ExceptionTable:
+  44 to 76 -> 296 [1] lasti
+  296 to 304 -> 314 [3] lasti
+
+======================================================================
+NESTED: ids
+======================================================================
+ 31           0 RESUME                   0
+
+ 32           2 LOAD_GLOBAL              1 (NULL + load)
+             12 CALL                     0
+             20 GET_ITER
+             22 LOAD_FAST_AND_CLEAR      0 (row)
+             24 SWAP                     2
+             26 BUILD_LIST               0
+             28 SWAP                     2
+        >>   30 FOR_ITER                32 (to 98)
+             34 STORE_FAST               0 (row)
+             36 LOAD_GLOBAL              3 (NULL + str)
+             46 LOAD_FAST                0 (row)
+             48 LOAD_ATTR                5 (NULL|self + get)
+             68 LOAD_CONST               1 ('id')
+             70 CALL                     1
+             78 COPY                     1
+             80 POP_JUMP_IF_TRUE         2 (to 86)
+             82 POP_TOP
+             84 LOAD_CONST               2 ('')
+        >>   86 CALL                     1
+             94 LIST_APPEND              2
+             96 JUMP_BACKWARD           34 (to 30)
+        >>   98 END_FOR
+            100 SWAP                     2
+            102 STORE_FAST               0 (row)
+            104 RETURN_VALUE
+        >>  106 SWAP                     2
+            108 POP_TOP
+            110 SWAP                     2
+            112 STORE_FAST               0 (row)
+            114 RERAISE                  0
+ExceptionTable:
+  26 to 98 -> 106 [2]
+
+======================================================================
+NESTED: events
+======================================================================
+ 35           0 RESUME                   0
+
+ 36           2 LOAD_GLOBAL              1 (NULL + load)
+             12 CALL                     0
+             20 GET_ITER
+             22 LOAD_FAST_AND_CLEAR      0 (row)
+             24 SWAP                     2
+             26 BUILD_LIST               0
+             28 SWAP                     2
+        >>   30 FOR_ITER                32 (to 98)
+             34 STORE_FAST               0 (row)
+             36 LOAD_GLOBAL              3 (NULL + str)
+             46 LOAD_FAST                0 (row)
+             48 LOAD_ATTR                5 (NULL|self + get)
+             68 LOAD_CONST               1 ('event')
+             70 CALL                     1
+             78 COPY                     1
+             80 POP_JUMP_IF_TRUE         2 (to 86)
+             82 POP_TOP
+             84 LOAD_CONST               2 ('')
+        >>   86 CALL                     1
+             94 LIST_APPEND              2
+             96 JUMP_BACKWARD           34 (to 30)
+        >>   98 END_FOR
+            100 SWAP                     2
+            102 STORE_FAST               0 (row)
+            104 RETURN_VALUE
+        >>  106 SWAP                     2
+            108 POP_TOP
+            110 SWAP                     2
+            112 STORE_FAST               0 (row)
+            114 RERAISE                  0
+ExceptionTable:
+  26 to 98 -> 106 [2]
+
+======================================================================
+NESTED: _amount
+======================================================================
+ 48           0 RESUME                   0
+
+ 50           2 LOAD_FAST                1 (key)
+              4 LOAD_FAST                0 (ui)
+              6 CONTAINS_OP              1
+              8 POP_JUMP_IF_TRUE        17 (to 44)
+             10 LOAD_FAST                0 (ui)
+             12 LOAD_ATTR                1 (NULL|self + get)
+             32 LOAD_FAST                1 (key)
+             34 CALL                     1
+             42 POP_JUMP_IF_NOT_NONE     1 (to 46)
+
+ 51     >>   44 RETURN_CONST             1 (None)
+
+ 52     >>   46 NOP
+
+ 53          48 LOAD_GLOBAL              3 (NULL + float)
+             58 LOAD_FAST                0 (ui)
+             60 LOAD_FAST                1 (key)
+             62 BINARY_SUBSCR
+             66 CALL                     1
+             74 RETURN_VALUE
+        >>   76 PUSH_EXC_INFO
+
+ 54          78 LOAD_GLOBAL              4 (TypeError)
+             88 LOAD_GLOBAL              6 (ValueError)
+             98 BUILD_TUPLE              2
+            100 CHECK_EXC_MATCH
+            102 POP_JUMP_IF_FALSE        3 (to 110)
+            104 POP_TOP
+
+ 55         106 POP_EXCEPT
+            108 RETURN_CONST             1 (None)
+
+ 54     >>  110 RERAISE                  0
+        >>  112 COPY                     3
+            114 POP_EXCEPT
+            116 RERAISE                  1
+ExceptionTable:
+  48 to 72 -> 76 [0]
+  76 to 104 -> 112 [1] lasti
+  110 to 110 -> 112 [1] lasti
+
+======================================================================
+NESTED: _picture_path
+======================================================================
+ 58           0 RESUME                   0
+
+ 59           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               0 (None)
+              6 IMPORT_NAME              0 (os)
+              8 STORE_FAST               1 (os)
+
+ 60          10 LOAD_FAST                0 (ui)
+             12 LOAD_ATTR                3 (NULL|self + get)
+             32 LOAD_CONST               2 ('glitter-png')
+             34 CALL                     1
+             42 STORE_FAST               2 (direct)
+
+ 61          44 LOAD_GLOBAL              5 (NULL + isinstance)
+             54 LOAD_FAST                2 (direct)
+             56 LOAD_GLOBAL              6 (str)
+             66 CALL                     2
+             74 POP_JUMP_IF_FALSE       31 (to 138)
+             76 LOAD_FAST                2 (direct)
+             78 POP_JUMP_IF_FALSE       29 (to 138)
+             80 LOAD_FAST                1 (os)
+             82 LOAD_ATTR                8 (path)
+            102 LOAD_ATTR               11 (NULL|self + isfile)
+            122 LOAD_FAST                2 (direct)
+            124 CALL                     1
+            132 POP_JUMP_IF_FALSE        2 (to 138)
+
+ 62         134 LOAD_FAST                2 (direct)
+            136 RETURN_VALUE
+
+ 63     >>  138 LOAD_FAST                0 (ui)
+            140 LOAD_ATTR                3 (NULL|self + get)
+            160 LOAD_CONST               3 ('particle-png')
+            162 CALL                     1
+            170 STORE_FAST               3 (png)
+
+ 64         172 LOAD_GLOBAL              5 (NULL + isinstance)
+            182 LOAD_FAST                3 (png)
+            184 LOAD_GLOBAL             12 (dict)
+            194 CALL                     2
+            202 POP_JUMP_IF_FALSE       61 (to 326)
+
+ 65         204 LOAD_GLOBAL              7 (NULL + str)
+            214 LOAD_FAST                3 (png)
+            216 LOAD_ATTR                3 (NULL|self + get)
+            236 LOAD_CONST               4 ('path')
+            238 CALL                     1
+            246 COPY                     1
+            248 POP_JUMP_IF_TRUE         2 (to 254)
+            250 POP_TOP
+            252 LOAD_CONST               5 ('')
+        >>  254 CALL                     1
+            262 STORE_FAST               4 (path)
+
+ 66         264 LOAD_FAST                4 (path)
+            266 POP_JUMP_IF_FALSE       29 (to 326)
+            268 LOAD_FAST                1 (os)
+            270 LOAD_ATTR                8 (path)
+            290 LOAD_ATTR               11 (NULL|self + isfile)
+            310 LOAD_FAST                4 (path)
+            312 CALL                     1
+            320 POP_JUMP_IF_FALSE        2 (to 326)
+
+ 67         322 LOAD_FAST                4 (path)
+            324 RETURN_VALUE
+
+ 68     >>  326 RETURN_CONST             5 ('')
+
+======================================================================
+NESTED: restore_picture
+======================================================================
+ 71           0 RESUME                   0
+
+ 77           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (None)
+              6 IMPORT_NAME              0 (os)
+              8 STORE_FAST               1 (os)
+
+ 78          10 LOAD_FAST                0 (ui)
+             12 COPY                     1
+             14 POP_JUMP_IF_TRUE         2 (to 20)
+             16 POP_TOP
+             18 BUILD_MAP                0
+        >>   20 LOAD_ATTR                3 (NULL|self + get)
+             40 LOAD_CONST               3 ('particle-png')
+             42 CALL                     1
+             50 STORE_FAST               2 (png)
+
+ 79          52 LOAD_GLOBAL              5 (NULL + set)
+             62 CALL                     0
+             70 STORE_FAST               3 (names)
+
+ 80          72 LOAD_GLOBAL              7 (NULL + isinstance)
+             82 LOAD_FAST                2 (png)
+             84 LOAD_GLOBAL              8 (dict)
+             94 CALL                     2
+            102 POP_JUMP_IF_FALSE       93 (to 290)
+
+ 81         104 LOAD_CONST               4 (('name', 'path'))
+            106 GET_ITER
+        >>  108 FOR_ITER                88 (to 288)
+            112 STORE_FAST               4 (key)
+
+ 82         114 LOAD_FAST                2 (png)
+            116 LOAD_ATTR                3 (NULL|self + get)
+            136 LOAD_FAST                4 (key)
+            138 CALL                     1
+            146 POP_JUMP_IF_TRUE         1 (to 150)
+            148 JUMP_BACKWARD           21 (to 108)
+
+ 83     >>  150 LOAD_FAST                3 (names)
+            152 LOAD_ATTR               11 (NULL|self + add)
+            172 LOAD_FAST                1 (os)
+            174 LOAD_ATTR               12 (path)
+            194 LOAD_ATTR               15 (NULL|self + basename)
+            214 LOAD_GLOBAL             17 (NULL + str)
+            224 LOAD_FAST                2 (png)
+            226 LOAD_FAST                4 (key)
+            228 BINARY_SUBSCR
+            232 CALL                     1
+            240 CALL                     1
+            248 LOAD_ATTR               19 (NULL|self + casefold)
+            268 CALL                     0
+            276 CALL                     1
+            284 POP_TOP
+            286 JUMP_BACKWARD           90 (to 108)
+
+ 81     >>  288 END_FOR
+
+ 84     >>  290 LOAD_FAST                0 (ui)
+            292 COPY                     1
+            294 POP_JUMP_IF_TRUE         2 (to 300)
+            296 POP_TOP
+            298 BUILD_MAP                0
+        >>  300 LOAD_ATTR                3 (NULL|self + get)
+            320 LOAD_CONST               5 ('glitter-png')
+            322 CALL                     1
+            330 STORE_FAST               5 (direct)
+
+ 85         332 LOAD_GLOBAL              7 (NULL + isinstance)
+            342 LOAD_FAST                5 (direct)
+            344 LOAD_GLOBAL              8 (dict)
+            354 CALL                     2
+            362 POP_JUMP_IF_FALSE       17 (to 398)
+
+ 86         364 LOAD_FAST                5 (direct)
+            366 LOAD_ATTR                3 (NULL|self + get)
+            386 LOAD_CONST               6 ('path')
+            388 CALL                     1
+            396 STORE_FAST               5 (direct)
+
+ 87     >>  398 LOAD_GLOBAL              7 (NULL + isinstance)
+            408 LOAD_FAST                5 (direct)
+            410 LOAD_GLOBAL             16 (str)
+            420 CALL                     2
+            428 POP_JUMP_IF_FALSE       58 (to 546)
+            430 LOAD_FAST                5 (direct)
+            432 POP_JUMP_IF_FALSE       56 (to 546)
+
+ 88         434 LOAD_FAST                3 (names)
+            436 LOAD_ATTR               11 (NULL|self + add)
+            456 LOAD_FAST                1 (os)
+            458 LOAD_ATTR               12 (path)
+            478 LOAD_ATTR               15 (NULL|self + basename)
+            498 LOAD_FAST                5 (direct)
+            500 CALL                     1
+            508 LOAD_ATTR               19 (NULL|self + casefold)
+            528 CALL                     0
+            536 CALL                     1
+            544 POP_TOP
+
+ 89     >>  546 LOAD_FAST                3 (names)
+            548 LOAD_ATTR               21 (NULL|self + discard)
+            568 LOAD_CONST               7 ('')
+            570 CALL                     1
+            578 POP_TOP
+
+ 90         580 LOAD_FAST                3 (names)
+            582 POP_JUMP_IF_TRUE         1 (to 586)
+
+ 91         584 RETURN_CONST             7 ('')
+
+ 92     >>  586 NOP
+
+ 93         588 LOAD_CONST               1 (0)
+            590 LOAD_CONST               8 (('particle_library',))
+            592 IMPORT_NAME             11 (modmaker)
+            594 IMPORT_FROM             12 (particle_library)
+            596 STORE_FAST               6 (particle_library)
+            598 POP_TOP
+
+ 94         600 LOAD_FAST                6 (particle_library)
+            602 LOAD_ATTR               27 (NULL|self + list_items)
+            622 CALL                     0
+            630 STORE_FAST               7 (rows)
+
+ 97         632 LOAD_FAST                7 (rows)
+            634 GET_ITER
+            636 LOAD_FAST_AND_CLEAR      8 (row)
+            638 SWAP                     2
+            640 BUILD_LIST               0
+            642 SWAP                     2
+        >>  644 FOR_ITER                51 (to 750)
+            648 STORE_FAST               8 (row)
+            650 LOAD_GLOBAL             17 (NULL + str)
+            660 LOAD_FAST                8 (row)
+            662 LOAD_ATTR                3 (NULL|self + get)
+            682 LOAD_CONST               9 ('name')
+            684 CALL                     1
+            692 COPY                     1
+            694 POP_JUMP_IF_TRUE         2 (to 700)
+            696 POP_TOP
+            698 LOAD_CONST               7 ('')
+        >>  700 CALL                     1
+            708 LOAD_ATTR               19 (NULL|self + casefold)
+            728 CALL                     0
+            736 LOAD_FAST                3 (names)
+            738 CONTAINS_OP              0
+            740 POP_JUMP_IF_TRUE         1 (to 744)
+            742 JUMP_BACKWARD           50 (to 644)
+        >>  744 LOAD_FAST                8 (row)
+            746 LIST_APPEND              2
+            748 JUMP_BACKWARD           53 (to 644)
+        >>  750 END_FOR
+            752 STORE_FAST               9 (hits)
+            754 STORE_FAST               8 (row)
+
+ 98         756 LOAD_GLOBAL             31 (NULL + len)
+            766 LOAD_FAST                9 (hits)
+            768 CALL                     1
+            776 LOAD_CONST              10 (1)
+            778 COMPARE_OP              55 (!=)
+            782 POP_JUMP_IF_FALSE        1 (to 786)
+
+ 99         784 RETURN_CONST             7 ('')
+
+100     >>  786 LOAD_FAST                9 (hits)
+            788 LOAD_CONST               1 (0)
+            790 BINARY_SUBSCR
+            794 STORE_FAST               8 (row)
+
+101         796 LOAD_GLOBAL             17 (NULL + str)
+            806 LOAD_FAST                8 (row)
+            808 LOAD_ATTR                3 (NULL|self + get)
+            828 LOAD_CONST               6 ('path')
+            830 CALL                     1
+            838 COPY                     1
+            840 POP_JUMP_IF_TRUE         2 (to 846)
+            842 POP_TOP
+            844 LOAD_CONST               7 ('')
+        >>  846 CALL                     1
+            854 STORE_FAST              10 (path)
+
+102         856 LOAD_FAST               10 (path)
+            858 POP_JUMP_IF_FALSE       27 (to 914)
+            860 LOAD_FAST                1 (os)
+            862 LOAD_ATTR               12 (path)
+            882 LOAD_ATTR               33 (NULL|self + isfile)
+            902 LOAD_FAST               10 (path)
+            904 CALL                     1
+            912 POP_JUMP_IF_TRUE         1 (to 916)
+
+103     >>  914 RETURN_CONST             7 ('')
+
+104     >>  916 LOAD_GLOBAL              7 (NULL + isinstance)
+            926 LOAD_FAST                2 (png)
+            928 LOAD_GLOBAL              8 (dict)
+            938 CALL                     2
+            946 POP_JUMP_IF_FALSE       11 (to 970)
+            948 LOAD_GLOBAL              9 (NULL + dict)
+            958 LOAD_FAST                2 (png)
+            960 CALL                     1
+            968 JUMP_FORWARD             1 (to 972)
+        >>  970 BUILD_MAP                0
+        >>  972 STORE_FAST              11 (file)
+
+105         974 LOAD_FAST               11 (file)
+            976 LOAD_ATTR               35 (NULL|self + update)
+            996 LOAD_FAST                8 (row)
+            998 LOAD_ATTR                3 (NULL|self + get)
+           1018 LOAD_CONST               9 ('name')
+           1020 CALL                     1
+           1028 COPY                     1
+           1030 POP_JUMP_IF_TRUE        27 (to 1086)
+           1032 POP_TOP
+           1034 LOAD_FAST                1 (os)
+           1036 LOAD_ATTR               12 (path)
+           1056 LOAD_ATTR               15 (NULL|self + basename)
+           1076 LOAD_FAST               10 (path)
+           1078 CALL                     1
+        >> 1086 LOAD_FAST               10 (path)
+           1088 LOAD_CONST               4 (('name', 'path'))
+           1090 BUILD_CONST_KEY_MAP      2
+           1092 CALL                     1
+           1100 POP_TOP
+
+106        1102 LOAD_FAST               11 (file)
+           1104 LOAD_FAST                0 (ui)
+           1106 LOAD_CONST               3 ('particle-png')
+           1108 STORE_SUBSCR
+
+107        1112 LOAD_FAST               10 (path)
+           1114 LOAD_FAST                0 (ui)
+           1116 LOAD_CONST               5 ('glitter-png')
+           1118 STORE_SUBSCR
+
+108        1122 LOAD_FAST               10 (path)
+           1124 RETURN_VALUE
+        >> 1126 PUSH_EXC_INFO
+
+ 95        1128 LOAD_GLOBAL             28 (Exception)
+           1138 CHECK_EXC_MATCH
+           1140 POP_JUMP_IF_FALSE        3 (to 1148)
+           1142 POP_TOP
+
+ 96        1144 POP_EXCEPT
+           1146 RETURN_CONST             7 ('')
+
+ 95     >> 1148 RERAISE                  0
+        >> 1150 COPY                     3
+           1152 POP_EXCEPT
+           1154 RERAISE                  1
+        >> 1156 SWAP                     2
+           1158 POP_TOP
+
+ 97        1160 SWAP                     2
+           1162 STORE_FAST               8 (row)
+           1164 RERAISE                  0
+ExceptionTable:
+  588 to 630 -> 1126 [0]
+  640 to 740 -> 1156 [2]
+  744 to 750 -> 1156 [2]
+  1126 to 1142 -> 1150 [1] lasti
+  1148 to 1148 -> 1150 [1] lasti
+
+======================================================================
+NESTED: picture_missing
+======================================================================
+115           0 RESUME                   0
+
+117           2 LOAD_FAST                0 (ui)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE         2 (to 12)
+              8 POP_TOP
+             10 BUILD_MAP                0
+        >>   12 LOAD_ATTR                1 (NULL|self + get)
+             32 LOAD_CONST               1 ('glitter-kind')
+             34 CALL                     1
+             42 COPY                     1
+             44 POP_JUMP_IF_TRUE        21 (to 88)
+             46 POP_TOP
+             48 LOAD_FAST                0 (ui)
+             50 COPY                     1
+             52 POP_JUMP_IF_TRUE         2 (to 58)
+             54 POP_TOP
+             56 BUILD_MAP                0
+        >>   58 LOAD_ATTR                1 (NULL|self + get)
+             78 LOAD_CONST               2 ('glitter-layer')
+             80 CALL                     1
+        >>   88 STORE_FAST               1 (raw)
+
+118          90 LOAD_GLOBAL              3 (NULL + str)
+            100 LOAD_FAST                1 (raw)
+            102 COPY                     1
+            104 POP_JUMP_IF_TRUE         2 (to 110)
+            106 POP_TOP
+            108 LOAD_CONST               3 ('')
+        >>  110 CALL                     1
+            118 LOAD_CONST               4 ('png')
+            120 COMPARE_OP              55 (!=)
+            124 POP_JUMP_IF_FALSE        1 (to 128)
+
+119         126 RETURN_CONST             5 (False)
+
+120     >>  128 LOAD_GLOBAL              5 (NULL + _amount)
+            138 LOAD_FAST                0 (ui)
+            140 COPY                     1
+            142 POP_JUMP_IF_TRUE         2 (to 148)
+            144 POP_TOP
+            146 BUILD_MAP                0
+        >>  148 LOAD_CONST               6 ('wizard-burst')
+            150 CALL                     2
+            158 STORE_FAST               2 (burst)
+
+121         160 LOAD_FAST                2 (burst)
+            162 POP_JUMP_IF_NONE         6 (to 176)
+            164 LOAD_FAST                2 (burst)
+            166 LOAD_CONST               7 (0)
+            168 COMPARE_OP              26 (<=)
+            172 POP_JUMP_IF_FALSE        1 (to 176)
+
+122         174 RETURN_CONST             5 (False)
+
+123     >>  176 LOAD_GLOBAL              7 (NULL + _picture_path)
+            186 LOAD_FAST                0 (ui)
+            188 COPY                     1
+            190 POP_JUMP_IF_TRUE         2 (to 196)
+            192 POP_TOP
+            194 BUILD_MAP                0
+        >>  196 CALL                     1
+            204 UNARY_NOT
+            206 RETURN_VALUE
+
+======================================================================
+NESTED: apply_amounts
+======================================================================
+126           0 RESUME                   0
+
+135           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('apply_flags',))
+              6 IMPORT_NAME              0 (modmaker.step_layers)
+              8 IMPORT_FROM              1 (apply_flags)
+             10 STORE_FAST               1 (apply_flags)
+             12 POP_TOP
+
+137          14 PUSH_NULL
+             16 LOAD_FAST                1 (apply_flags)
+             18 LOAD_FAST                0 (ui)
+             20 COPY                     1
+             22 POP_JUMP_IF_TRUE         2 (to 28)
+             24 POP_TOP
+             26 BUILD_MAP                0
+        >>   28 CALL                     1
+             36 STORE_FAST               2 (out)
+
+138          38 BUILD_LIST               0
+             40 STORE_FAST               3 (omit)
+
+140          42 LOAD_FAST                2 (out)
+             44 LOAD_ATTR                5 (NULL|self + get)
+             64 LOAD_CONST               3 ('sign-on')
+             66 CALL                     1
+             74 LOAD_CONST               4 (False)
+             76 IS_OP                    0
+             78 POP_JUMP_IF_FALSE       17 (to 114)
+
+141          80 LOAD_FAST                3 (omit)
+             82 LOAD_ATTR                7 (NULL|self + append)
+            102 LOAD_CONST               5 ('sp_sign')
+            104 CALL                     1
+            112 POP_TOP
+
+142     >>  114 LOAD_FAST                2 (out)
+            116 LOAD_ATTR                5 (NULL|self + get)
+            136 LOAD_CONST               6 ('glitter-kind')
+            138 CALL                     1
+            146 STORE_FAST               4 (kind_raw)
+
+143         148 LOAD_FAST                2 (out)
+            150 LOAD_ATTR                5 (NULL|self + get)
+            170 LOAD_CONST               7 ('glitter-layer')
+            172 CALL                     1
+            180 STORE_FAST               5 (layer_raw)
+
+145         182 LOAD_FAST                4 (kind_raw)
+            184 LOAD_CONST               8 ((None, ''))
+            186 CONTAINS_OP              1
+            188 POP_JUMP_IF_FALSE       22 (to 234)
+
+146         190 LOAD_FAST                5 (layer_raw)
+            192 LOAD_CONST               8 ((None, ''))
+            194 CONTAINS_OP              0
+            196 POP_JUMP_IF_TRUE        15 (to 228)
+            198 LOAD_FAST                4 (kind_raw)
+            200 LOAD_FAST                5 (layer_raw)
+            202 COMPARE_OP              40 (==)
+            206 POP_JUMP_IF_TRUE        10 (to 228)
+
+147         208 LOAD_FAST                5 (layer_raw)
+            210 LOAD_CONST               9 ('glitter')
+            212 COMPARE_OP              40 (==)
+            216 POP_JUMP_IF_FALSE        8 (to 234)
+            218 LOAD_FAST                4 (kind_raw)
+            220 LOAD_CONST               9 ('glitter')
+            222 COMPARE_OP              55 (!=)
+            226 POP_JUMP_IF_FALSE        3 (to 234)
+
+149     >>  228 LOAD_FAST                4 (kind_raw)
+            230 STORE_FAST               6 (chosen)
+            232 JUMP_FORWARD            10 (to 254)
+
+151     >>  234 LOAD_FAST                5 (layer_raw)
+            236 COPY                     1
+            238 POP_JUMP_IF_TRUE         6 (to 252)
+            240 POP_TOP
+            242 LOAD_FAST                4 (kind_raw)
+            244 COPY                     1
+            246 POP_JUMP_IF_TRUE         2 (to 252)
+            248 POP_TOP
+            250 LOAD_CONST               9 ('glitter')
+        >>  252 STORE_FAST               6 (chosen)
+
+152     >>  254 LOAD_CONST               1 (0)
+            256 LOAD_CONST              10 (('export_id',))
+            258 IMPORT_NAME              4 (modmaker.glitter_layer)
+            260 IMPORT_FROM              5 (export_id)
+            262 STORE_FAST               7 (export_id)
+            264 POP_TOP
+
+153         266 PUSH_NULL
+            268 LOAD_FAST                7 (export_id)
+            270 LOAD_FAST                6 (chosen)
+            272 CALL                     1
+            280 STORE_FAST               8 (kind)
+
+154         282 LOAD_GLOBAL             13 (NULL + _amount)
+            292 LOAD_FAST                2 (out)
+            294 LOAD_CONST              11 ('wizard-burst')
+            296 CALL                     2
+            304 STORE_FAST               9 (burst)
+
+155         306 LOAD_CONST              12 (None)
+            308 STORE_FAST              10 (post)
+
+156         310 LOAD_CONST              13 ('')
+            312 STORE_FAST              11 (png_path)
+
+157         314 LOAD_CONST              13 ('')
+            316 STORE_FAST              12 (note)
+
+165         318 LOAD_FAST                8 (kind)
+            320 LOAD_CONST              14 ('png')
+            322 COMPARE_OP              40 (==)
+            326 POP_JUMP_IF_FALSE      109 (to 546)
+
+166         328 LOAD_GLOBAL             15 (NULL + _picture_path)
+            338 LOAD_FAST                2 (out)
+            340 CALL                     1
+            348 STORE_FAST              11 (png_path)
+
+167         350 LOAD_FAST               11 (png_path)
+            352 POP_JUMP_IF_TRUE         5 (to 364)
+
+168         354 LOAD_CONST               9 ('glitter')
+            356 STORE_FAST               8 (kind)
+
+169         358 LOAD_CONST              15 ('Add a PNG on My picture. Glitter was used instead.')
+            360 STORE_FAST              12 (note)
+            362 JUMP_FORWARD            91 (to 546)
+
+171     >>  364 LOAD_FAST                9 (burst)
+            366 POP_JUMP_IF_NOT_NONE    43 (to 454)
+
+174         368 NOP
+
+175         370 LOAD_GLOBAL             17 (NULL + float)
+            380 LOAD_FAST                2 (out)
+            382 LOAD_ATTR                5 (NULL|self + get)
+            402 LOAD_CONST              16 ('glitter-amount')
+            404 CALL                     1
+            412 COPY                     1
+            414 POP_JUMP_IF_TRUE         2 (to 420)
+            416 POP_TOP
+            418 LOAD_CONST               1 (0)
+        >>  420 CALL                     1
+            428 STORE_FAST              13 (saved)
+
+178     >>  430 LOAD_FAST               13 (saved)
+            432 LOAD_CONST               1 (0)
+            434 COMPARE_OP              68 (>)
+            438 POP_JUMP_IF_FALSE        2 (to 444)
+            440 LOAD_FAST               13 (saved)
+            442 JUMP_FORWARD             1 (to 446)
+        >>  444 LOAD_CONST              18 (100.0)
+        >>  446 LOAD_FAST                2 (out)
+            448 LOAD_CONST              11 ('wizard-burst')
+            450 STORE_SUBSCR
+
+179     >>  454 LOAD_CONST              19 (100)
+            456 LOAD_FAST                2 (out)
+            458 LOAD_CONST              16 ('glitter-amount')
+            460 STORE_SUBSCR
+
+180         464 LOAD_CONST              19 (100)
+            466 LOAD_FAST                2 (out)
+            468 LOAD_CONST              20 ('glitter-size')
+            470 STORE_SUBSCR
+
+183         474 LOAD_FAST                2 (out)
+            476 LOAD_ATTR                5 (NULL|self + get)
+            496 LOAD_CONST              21 ('glitter-on')
+            498 CALL                     1
+            506 LOAD_CONST              22 (True)
+            508 IS_OP                    1
+            510 POP_JUMP_IF_FALSE       17 (to 546)
+
+184         512 LOAD_FAST                3 (omit)
+            514 LOAD_ATTR                7 (NULL|self + append)
+            534 LOAD_CONST              23 ('sp_glitter')
+            536 CALL                     1
+            544 POP_TOP
+
+185     >>  546 LOAD_FAST                8 (kind)
+            548 LOAD_CONST              14 ('png')
+            550 COMPARE_OP              55 (!=)
+            554 POP_JUMP_IF_FALSE       56 (to 668)
+            556 LOAD_FAST                9 (burst)
+            558 POP_JUMP_IF_NONE        54 (to 668)
+
+186         560 LOAD_FAST                9 (burst)
+            562 LOAD_CONST               1 (0)
+            564 COMPARE_OP              26 (<=)
+            568 POP_JUMP_IF_FALSE        2 (to 574)
+            570 LOAD_CONST               1 (0)
+            572 JUMP_FORWARD            21 (to 616)
+        >>  574 LOAD_GLOBAL             23 (NULL + min)
+            584 LOAD_CONST              24 (200.0)
+            586 LOAD_GLOBAL             25 (NULL + max)
+            596 LOAD_CONST              17 (0.0)
+            598 LOAD_FAST                9 (burst)
+            600 CALL                     2
+            608 CALL                     2
+        >>  616 LOAD_FAST                2 (out)
+            618 LOAD_CONST              16 ('glitter-amount')
+            620 STORE_SUBSCR
+
+187         624 LOAD_FAST                9 (burst)
+            626 LOAD_CONST               1 (0)
+            628 COMPARE_OP              26 (<=)
+            632 POP_JUMP_IF_FALSE       17 (to 668)
+
+188         634 LOAD_FAST                3 (omit)
+            636 LOAD_ATTR                7 (NULL|self + append)
+            656 LOAD_CONST              23 ('sp_glitter')
+            658 CALL                     1
+            666 POP_TOP
+
+190     >>  668 LOAD_FAST                2 (out)
+            670 LOAD_ATTR                5 (NULL|self + get)
+            690 LOAD_CONST              21 ('glitter-on')
+            692 CALL                     1
+            700 LOAD_CONST               4 (False)
+            702 IS_OP                    0
+            704 POP_JUMP_IF_FALSE       21 (to 748)
+            706 LOAD_CONST              23 ('sp_glitter')
+            708 LOAD_FAST                3 (omit)
+            710 CONTAINS_OP              1
+            712 POP_JUMP_IF_FALSE       17 (to 748)
+
+191         714 LOAD_FAST                3 (omit)
+            716 LOAD_ATTR                7 (NULL|self + append)
+            736 LOAD_CONST              23 ('sp_glitter')
+            738 CALL                     1
+            746 POP_TOP
+
+192     >>  748 LOAD_GLOBAL             13 (NULL + _amount)
+            758 LOAD_FAST                2 (out)
+            760 LOAD_CONST              25 ('wizard-smoke')
+            762 CALL                     2
+            770 STORE_FAST              14 (smoke)
+
+193         772 LOAD_GLOBAL             13 (NULL + _amount)
+            782 LOAD_FAST                2 (out)
+            784 LOAD_CONST              26 ('wizard-smoke-big')
+            786 CALL                     2
+            794 STORE_FAST              15 (big)
+
+197         796 LOAD_FAST               15 (big)
+            798 POP_JUMP_IF_NONE        19 (to 838)
+            800 LOAD_FAST               15 (big)
+            802 LOAD_CONST               1 (0)
+            804 COMPARE_OP              68 (>)
+            808 POP_JUMP_IF_FALSE       14 (to 838)
+            810 LOAD_FAST               14 (smoke)
+            812 POP_JUMP_IF_NONE         5 (to 824)
+            814 LOAD_FAST               14 (smoke)
+            816 LOAD_CONST               1 (0)
+            818 COMPARE_OP              26 (<=)
+            822 POP_JUMP_IF_FALSE        7 (to 838)
+
+198     >>  824 LOAD_FAST               15 (big)
+            826 LOAD_FAST                2 (out)
+            828 LOAD_CONST              25 ('wizard-smoke')
+            830 STORE_SUBSCR
+
+199         834 LOAD_FAST               15 (big)
+            836 STORE_FAST              14 (smoke)
+
+200     >>  838 LOAD_FAST               14 (smoke)
+            840 POP_JUMP_IF_NOT_NONE     2 (to 846)
+            842 LOAD_FAST               15 (big)
+            844 POP_JUMP_IF_NONE        52 (to 950)
+
+201     >>  846 LOAD_FAST                3 (omit)
+            848 LOAD_ATTR                7 (NULL|self + append)
+            868 LOAD_CONST              27 ('sp_smoke_big')
+            870 CALL                     1
+            878 POP_TOP
+
+202         880 LOAD_FAST               14 (smoke)
+            882 POP_JUMP_IF_NONE         5 (to 894)
+            884 LOAD_FAST               14 (smoke)
+            886 LOAD_CONST               1 (0)
+            888 COMPARE_OP              26 (<=)
+            892 POP_JUMP_IF_FALSE       23 (to 940)
+
+203     >>  894 LOAD_FAST                3 (omit)
+            896 LOAD_ATTR                7 (NULL|self + append)
+            916 LOAD_CONST              28 ('sp_smoke')
+            918 CALL                     1
+            926 POP_TOP
+
+204         928 LOAD_CONST               4 (False)
+            930 LOAD_FAST                2 (out)
+            932 LOAD_CONST              29 ('smoke-on')
+            934 STORE_SUBSCR
+            938 JUMP_FORWARD             5 (to 950)
+
+206     >>  940 LOAD_CONST              22 (True)
+            942 LOAD_FAST                2 (out)
+            944 LOAD_CONST              29 ('smoke-on')
+            946 STORE_SUBSCR
+
+207     >>  950 LOAD_GLOBAL             13 (NULL + _amount)
+            960 LOAD_FAST                2 (out)
+            962 LOAD_CONST              30 ('wizard-flash')
+            964 CALL                     2
+            972 STORE_FAST              16 (flash)
+
+208         974 LOAD_FAST               16 (flash)
+            976 POP_JUMP_IF_NONE        54 (to 1086)
+
+209         978 LOAD_FAST               16 (flash)
+            980 LOAD_CONST               1 (0)
+            982 COMPARE_OP              26 (<=)
+            986 POP_JUMP_IF_FALSE        2 (to 992)
+            988 LOAD_CONST               1 (0)
+            990 JUMP_FORWARD            21 (to 1034)
+        >>  992 LOAD_GLOBAL             23 (NULL + min)
+           1002 LOAD_CONST              18 (100.0)
+           1004 LOAD_GLOBAL             25 (NULL + max)
+           1014 LOAD_CONST              17 (0.0)
+           1016 LOAD_FAST               16 (flash)
+           1018 CALL                     2
+           1026 CALL                     2
+        >> 1034 LOAD_FAST                2 (out)
+           1036 LOAD_CONST              31 ('flash-strength')
+           1038 STORE_SUBSCR
+
+210        1042 LOAD_FAST               16 (flash)
+           1044 LOAD_CONST               1 (0)
+           1046 COMPARE_OP              26 (<=)
+           1050 POP_JUMP_IF_FALSE       17 (to 1086)
+
+211        1052 LOAD_FAST                3 (omit)
+           1054 LOAD_ATTR                7 (NULL|self + append)
+           1074 LOAD_CONST              32 ('sp_flash')
+           1076 CALL                     1
+           1084 POP_TOP
+
+212     >> 1086 LOAD_GLOBAL             13 (NULL + _amount)
+           1096 LOAD_FAST                2 (out)
+           1098 LOAD_CONST              33 ('wizard-spark')
+           1100 CALL                     2
+           1108 STORE_FAST              17 (spark)
+
+213        1110 LOAD_FAST               17 (spark)
+           1112 POP_JUMP_IF_NONE        58 (to 1230)
+
+214        1114 LOAD_FAST               17 (spark)
+           1116 LOAD_CONST               1 (0)
+           1118 COMPARE_OP              26 (<=)
+           1122 POP_JUMP_IF_FALSE       23 (to 1170)
+
+215        1124 LOAD_CONST               4 (False)
+           1126 LOAD_FAST                2 (out)
+           1128 LOAD_CONST              34 ('sparks-on')
+           1130 STORE_SUBSCR
+
+216        1134 LOAD_FAST                3 (omit)
+           1136 LOAD_ATTR                7 (NULL|self + append)
+           1156 LOAD_CONST              35 ('sp_sparks')
+           1158 CALL                     1
+           1166 POP_TOP
+           1168 JUMP_FORWARD            30 (to 1230)
+
+218     >> 1170 LOAD_CONST              22 (True)
+           1172 LOAD_FAST                2 (out)
+           1174 LOAD_CONST              34 ('sparks-on')
+           1176 STORE_SUBSCR
+
+219        1180 LOAD_GLOBAL             23 (NULL + min)
+           1190 LOAD_CONST              24 (200.0)
+           1192 LOAD_GLOBAL             25 (NULL + max)
+           1202 LOAD_CONST              36 (10.0)
+           1204 LOAD_FAST               17 (spark)
+           1206 CALL                     2
+           1214 CALL                     2
+           1222 LOAD_FAST                2 (out)
+           1224 LOAD_CONST              37 ('spark-amount')
+           1226 STORE_SUBSCR
+
+220     >> 1230 LOAD_CONST              23 ('sp_glitter')
+           1232 LOAD_FAST                3 (omit)
+           1234 CONTAINS_OP              0
+           1236 POP_JUMP_IF_FALSE       11 (to 1260)
+           1238 LOAD_FAST                8 (kind)
+           1240 LOAD_CONST              14 ('png')
+           1242 COMPARE_OP              55 (!=)
+           1246 POP_JUMP_IF_FALSE        6 (to 1260)
+
+221        1248 LOAD_CONST               9 ('glitter')
+           1250 STORE_FAST               8 (kind)
+
+222        1252 LOAD_CONST              12 (None)
+           1254 STORE_FAST              10 (post)
+
+223        1256 LOAD_CONST              13 ('')
+           1258 STORE_FAST              11 (png_path)
+
+224     >> 1260 LOAD_FAST                8 (kind)
+           1262 LOAD_FAST                2 (out)
+           1264 LOAD_CONST               7 ('glitter-layer')
+           1266 STORE_SUBSCR
+
+225        1270 LOAD_FAST                8 (kind)
+           1272 LOAD_FAST                2 (out)
+           1274 LOAD_CONST               6 ('glitter-kind')
+           1276 STORE_SUBSCR
+
+226        1280 LOAD_FAST                2 (out)
+           1282 LOAD_FAST                3 (omit)
+           1284 LOAD_FAST               10 (post)
+           1286 LOAD_FAST               11 (png_path)
+           1288 COPY                     1
+           1290 POP_JUMP_IF_TRUE         2 (to 1296)
+           1292 POP_TOP
+           1294 LOAD_CONST              12 (None)
+        >> 1296 LOAD_FAST                8 (kind)
+           1298 LOAD_FAST               12 (note)
+           1300 BUILD_TUPLE              6
+           1302 RETURN_VALUE
+        >> 1304 PUSH_EXC_INFO
+
+176        1306 LOAD_GLOBAL             18 (TypeError)
+           1316 LOAD_GLOBAL             20 (ValueError)
+           1326 BUILD_TUPLE              2
+           1328 CHECK_EXC_MATCH
+           1330 POP_JUMP_IF_FALSE        6 (to 1344)
+           1332 POP_TOP
+
+177        1334 LOAD_CONST              17 (0.0)
+           1336 STORE_FAST              13 (saved)
+           1338 POP_EXCEPT
+           1340 EXTENDED_ARG             1
+           1342 JUMP_BACKWARD          457 (to 430)
+
+176     >> 1344 RERAISE                  0
+        >> 1346 COPY                     3
+           1348 POP_EXCEPT
+           1350 RERAISE                  1
+ExceptionTable:
+  370 to 428 -> 1304 [0]
+  1304 to 1336 -> 1346 [1] lasti
+  1344 to 1344 -> 1346 [1] lasti

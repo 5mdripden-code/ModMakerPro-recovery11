@@ -1,0 +1,4086 @@
+"""Colour picker widgets for ModMaker.
+
+Pure QPainter colour wheel and vertical value strip matching the
+``02-colour-wheel`` mockup. No platform colour dialog is used here.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Colour picker widgets for ModMaker.\n\nPure QPainter colour wheel and vertical value strip matching the\n``02-colour-wheel`` mockup. No platform colour dialog is used here.\n')
+              4 STORE_NAME               0 (__doc__)
+
+  7           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (None)
+             10 IMPORT_NAME              1 (math)
+             12 STORE_NAME               1 (math)
+
+  8          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               3 (('Optional', 'Tuple'))
+             18 IMPORT_NAME              2 (typing)
+             20 IMPORT_FROM              3 (Optional)
+             22 STORE_NAME               3 (Optional)
+             24 IMPORT_FROM              4 (Tuple)
+             26 STORE_NAME               4 (Tuple)
+             28 POP_TOP
+
+ 10          30 LOAD_CONST               1 (0)
+             32 LOAD_CONST               4 (('QPointF', 'QRectF', 'Qt', 'Signal'))
+             34 IMPORT_NAME              5 (PySide6.QtCore)
+             36 IMPORT_FROM              6 (QPointF)
+             38 STORE_NAME               6 (QPointF)
+             40 IMPORT_FROM              7 (QRectF)
+             42 STORE_NAME               7 (QRectF)
+             44 IMPORT_FROM              8 (Qt)
+             46 STORE_NAME               8 (Qt)
+             48 IMPORT_FROM              9 (Signal)
+             50 STORE_NAME               9 (Signal)
+             52 POP_TOP
+
+ 11          54 LOAD_CONST               1 (0)
+             56 LOAD_CONST               5 (('QColor', 'QConicalGradient', 'QLinearGradient', 'QPainter', 'QPainterPath', 'QPen', 'QRadialGradient'))
+             58 IMPORT_NAME             10 (PySide6.QtGui)
+             60 IMPORT_FROM             11 (QColor)
+             62 STORE_NAME              11 (QColor)
+             64 IMPORT_FROM             12 (QConicalGradient)
+             66 STORE_NAME              12 (QConicalGradient)
+             68 IMPORT_FROM             13 (QLinearGradient)
+             70 STORE_NAME              13 (QLinearGradient)
+             72 IMPORT_FROM             14 (QPainter)
+             74 STORE_NAME              14 (QPainter)
+             76 IMPORT_FROM             15 (QPainterPath)
+             78 STORE_NAME              15 (QPainterPath)
+             80 IMPORT_FROM             16 (QPen)
+             82 STORE_NAME              16 (QPen)
+             84 IMPORT_FROM             17 (QRadialGradient)
+             86 STORE_NAME              17 (QRadialGradient)
+             88 POP_TOP
+
+ 20          90 LOAD_CONST               1 (0)
+             92 LOAD_CONST               6 (('QSizePolicy', 'QWidget'))
+             94 IMPORT_NAME             18 (PySide6.QtWidgets)
+             96 IMPORT_FROM             19 (QSizePolicy)
+             98 STORE_NAME              19 (QSizePolicy)
+            100 IMPORT_FROM             20 (QWidget)
+            102 STORE_NAME              20 (QWidget)
+            104 POP_TOP
+
+ 22         106 LOAD_CONST               1 (0)
+            108 LOAD_CONST               7 (('load_tokens',))
+            110 IMPORT_NAME             21 (modmaker.theme)
+            112 IMPORT_FROM             22 (load_tokens)
+            114 STORE_NAME              22 (load_tokens)
+            116 POP_TOP
+
+ 25         118 LOAD_CONST               8 ('return')
+            120 LOAD_NAME               23 (dict)
+            122 BUILD_TUPLE              2
+            124 LOAD_CONST               9 (<code object _load_tokens at 0x000001EFB87BFDF0, file "modmaker\colorwheel.py", line 25>)
+            126 MAKE_FUNCTION            4 (annotations)
+            128 STORE_NAME              24 (_load_tokens)
+
+ 34         130 PUSH_NULL
+            132 LOAD_NAME               24 (_load_tokens)
+            134 CALL                     0
+            142 STORE_NAME              25 (_TOKENS)
+
+ 37         144 LOAD_CONST              10 ('path')
+            146 LOAD_NAME               26 (str)
+            148 LOAD_CONST               8 ('return')
+            150 LOAD_NAME               26 (str)
+            152 BUILD_TUPLE              4
+            154 LOAD_CONST              11 (<code object _token at 0x000001EFB8BFDD10, file "modmaker\colorwheel.py", line 37>)
+            156 MAKE_FUNCTION            4 (annotations)
+            158 STORE_NAME              27 (_token)
+
+ 49         160 LOAD_CONST              10 ('path')
+            162 LOAD_NAME               26 (str)
+            164 LOAD_CONST               8 ('return')
+            166 LOAD_NAME               11 (QColor)
+            168 BUILD_TUPLE              4
+            170 LOAD_CONST              12 (<code object _token_color at 0x000001EFB8BFE100, file "modmaker\colorwheel.py", line 49>)
+            172 MAKE_FUNCTION            4 (annotations)
+            174 STORE_NAME              28 (_token_color)
+
+ 60         176 LOAD_CONST               8 ('return')
+            178 LOAD_NAME               29 (float)
+            180 BUILD_TUPLE              2
+            182 LOAD_CONST              13 (<code object _pill_radius at 0x000001EFB87B8CB0, file "modmaker\colorwheel.py", line 60>)
+            184 MAKE_FUNCTION            4 (annotations)
+            186 STORE_NAME              30 (_pill_radius)
+
+ 70         188 LOAD_CONST              14 ('painter')
+            190 LOAD_NAME               14 (QPainter)
+            192 LOAD_CONST               8 ('return')
+            194 LOAD_CONST               2 (None)
+            196 BUILD_TUPLE              4
+            198 LOAD_CONST              15 (<code object _end at 0x000001EFB8C3D9B0, file "modmaker\colorwheel.py", line 70>)
+            200 MAKE_FUNCTION            4 (annotations)
+            202 STORE_NAME              31 (_end)
+
+ 76         204 PUSH_NULL
+            206 LOAD_BUILD_CLASS
+            208 LOAD_CONST              16 (<code object ColorWheel at 0x000001EFB8BEF550, file "modmaker\colorwheel.py", line 76>)
+            210 MAKE_FUNCTION            0
+            212 LOAD_CONST              17 ('ColorWheel')
+            214 LOAD_NAME               20 (QWidget)
+            216 CALL                     3
+            224 STORE_NAME              32 (ColorWheel)
+
+208         226 PUSH_NULL
+            228 LOAD_BUILD_CLASS
+            230 LOAD_CONST              18 (<code object ValueStrip at 0x000001EFB8733CB0, file "modmaker\colorwheel.py", line 208>)
+            232 MAKE_FUNCTION            0
+            234 LOAD_CONST              19 ('ValueStrip')
+            236 LOAD_NAME               20 (QWidget)
+            238 CALL                     3
+            246 STORE_NAME              33 (ValueStrip)
+            248 RETURN_CONST             2 (None)
+
+Disassembly of <code object _load_tokens at 0x000001EFB87BFDF0, file "modmaker\colorwheel.py", line 25>:
+ 25           0 RESUME                   0
+
+ 27           2 NOP
+
+ 28           4 LOAD_GLOBAL              1 (NULL + load_tokens)
+             14 CALL                     0
+             22 STORE_FAST               0 (data)
+
+ 31          24 LOAD_GLOBAL              7 (NULL + isinstance)
+             34 LOAD_FAST                0 (data)
+             36 LOAD_GLOBAL              8 (dict)
+             46 CALL                     2
+             54 POP_JUMP_IF_FALSE        2 (to 60)
+             56 LOAD_FAST                0 (data)
+             58 RETURN_VALUE
+        >>   60 BUILD_MAP                0
+             62 RETURN_VALUE
+        >>   64 PUSH_EXC_INFO
+
+ 29          66 LOAD_GLOBAL              2 (OSError)
+             76 LOAD_GLOBAL              4 (ValueError)
+             86 BUILD_TUPLE              2
+             88 CHECK_EXC_MATCH
+             90 POP_JUMP_IF_FALSE        5 (to 102)
+             92 POP_TOP
+
+ 30          94 BUILD_MAP                0
+             96 SWAP                     2
+             98 POP_EXCEPT
+            100 RETURN_VALUE
+
+ 29     >>  102 RERAISE                  0
+        >>  104 COPY                     3
+            106 POP_EXCEPT
+            108 RERAISE                  1
+ExceptionTable:
+  4 to 22 -> 64 [0]
+  64 to 96 -> 104 [1] lasti
+  102 to 102 -> 104 [1] lasti
+
+Disassembly of <code object _token at 0x000001EFB8BFDD10, file "modmaker\colorwheel.py", line 37>:
+ 37           0 RESUME                   0
+
+ 38           2 LOAD_GLOBAL              0 (_TOKENS)
+             12 STORE_FAST               1 (node)
+
+ 39          14 NOP
+
+ 40          16 LOAD_FAST                0 (path)
+             18 GET_ITER
+        >>   20 FOR_ITER                 7 (to 38)
+             24 STORE_FAST               2 (key)
+
+ 41          26 LOAD_FAST                1 (node)
+             28 LOAD_FAST                2 (key)
+             30 BINARY_SUBSCR
+             34 STORE_FAST               1 (node)
+             36 JUMP_BACKWARD            9 (to 20)
+
+ 40     >>   38 END_FOR
+
+ 42          40 LOAD_GLOBAL              3 (NULL + isinstance)
+             50 LOAD_FAST                1 (node)
+             52 LOAD_GLOBAL              4 (str)
+             62 CALL                     2
+             70 POP_JUMP_IF_FALSE        2 (to 76)
+
+ 43          72 LOAD_FAST                1 (node)
+             74 RETURN_VALUE
+
+ 44     >>   76 LOAD_FAST                1 (node)
+             78 LOAD_CONST               1 ('value')
+             80 BINARY_SUBSCR
+             84 RETURN_VALUE
+        >>   86 PUSH_EXC_INFO
+
+ 45          88 LOAD_GLOBAL              6 (KeyError)
+             98 LOAD_GLOBAL              8 (TypeError)
+            108 LOAD_GLOBAL             10 (AttributeError)
+            118 BUILD_TUPLE              3
+            120 CHECK_EXC_MATCH
+            122 POP_JUMP_IF_FALSE        3 (to 130)
+            124 POP_TOP
+
+ 46         126 POP_EXCEPT
+            128 RETURN_CONST             2 ('')
+
+ 45     >>  130 RERAISE                  0
+        >>  132 COPY                     3
+            134 POP_EXCEPT
+            136 RERAISE                  1
+ExceptionTable:
+  16 to 72 -> 86 [0]
+  76 to 82 -> 86 [0]
+  86 to 124 -> 132 [1] lasti
+  130 to 130 -> 132 [1] lasti
+
+Disassembly of <code object _token_color at 0x000001EFB8BFE100, file "modmaker\colorwheel.py", line 49>:
+ 49           0 RESUME                   0
+
+ 50           2 LOAD_GLOBAL              1 (NULL + QColor)
+             12 LOAD_GLOBAL              3 (NULL + _token)
+             22 LOAD_FAST                0 (path)
+             24 CALL_FUNCTION_EX         0
+             26 CALL                     1
+             34 STORE_FAST               1 (color)
+
+ 51          36 LOAD_FAST                1 (color)
+             38 LOAD_ATTR                5 (NULL|self + isValid)
+             58 CALL                     0
+             66 POP_JUMP_IF_FALSE        2 (to 72)
+
+ 52          68 LOAD_FAST                1 (color)
+             70 RETURN_VALUE
+
+ 55     >>   72 LOAD_FAST                0 (path)
+             74 LOAD_CONST               1 (('color', 'text'))
+             76 COMPARE_OP              40 (==)
+             80 POP_JUMP_IF_FALSE       13 (to 108)
+
+ 56          82 LOAD_GLOBAL              1 (NULL + QColor)
+             92 LOAD_CONST               2 (255)
+             94 LOAD_CONST               2 (255)
+             96 LOAD_CONST               2 (255)
+             98 CALL                     3
+            106 RETURN_VALUE
+
+ 57     >>  108 LOAD_GLOBAL              1 (NULL + QColor)
+            118 LOAD_CONST               3 (0)
+            120 LOAD_CONST               3 (0)
+            122 LOAD_CONST               3 (0)
+            124 CALL                     3
+            132 RETURN_VALUE
+
+Disassembly of <code object _pill_radius at 0x000001EFB87B8CB0, file "modmaker\colorwheel.py", line 60>:
+ 60           0 RESUME                   0
+
+ 61           2 NOP
+
+ 62           4 LOAD_GLOBAL              1 (NULL + float)
+             14 LOAD_GLOBAL              2 (_TOKENS)
+             24 LOAD_CONST               1 ('radius')
+             26 BINARY_SUBSCR
+             30 LOAD_CONST               2 ('pill')
+             32 BINARY_SUBSCR
+             36 CALL                     1
+             44 STORE_FAST               0 (radius)
+
+ 65          46 LOAD_FAST                0 (radius)
+             48 LOAD_FAST                0 (radius)
+             50 COMPARE_OP              55 (!=)
+             54 POP_JUMP_IF_TRUE         5 (to 66)
+             56 LOAD_FAST                0 (radius)
+             58 LOAD_CONST               4 (0)
+             60 COMPARE_OP               2 (<)
+             64 POP_JUMP_IF_FALSE        1 (to 68)
+
+ 66     >>   66 RETURN_CONST             3 (8.0)
+
+ 67     >>   68 LOAD_FAST                0 (radius)
+             70 RETURN_VALUE
+        >>   72 PUSH_EXC_INFO
+
+ 63          74 LOAD_GLOBAL              4 (KeyError)
+             84 LOAD_GLOBAL              6 (TypeError)
+             94 LOAD_GLOBAL              8 (ValueError)
+            104 BUILD_TUPLE              3
+            106 CHECK_EXC_MATCH
+            108 POP_JUMP_IF_FALSE        3 (to 116)
+            110 POP_TOP
+
+ 64         112 POP_EXCEPT
+            114 RETURN_CONST             3 (8.0)
+
+ 63     >>  116 RERAISE                  0
+        >>  118 COPY                     3
+            120 POP_EXCEPT
+            122 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 72 [0]
+  72 to 110 -> 118 [1] lasti
+  116 to 116 -> 118 [1] lasti
+
+Disassembly of <code object _end at 0x000001EFB8C3D9B0, file "modmaker\colorwheel.py", line 70>:
+ 70           0 RESUME                   0
+
+ 72           2 LOAD_FAST                0 (painter)
+              4 LOAD_ATTR                1 (NULL|self + isActive)
+             24 CALL                     0
+             32 POP_JUMP_IF_FALSE       17 (to 68)
+
+ 73          34 LOAD_FAST                0 (painter)
+             36 LOAD_ATTR                3 (NULL|self + end)
+             56 CALL                     0
+             64 POP_TOP
+             66 RETURN_CONST             1 (None)
+
+ 72     >>   68 RETURN_CONST             1 (None)
+
+Disassembly of <code object ColorWheel at 0x000001EFB8BEF550, file "modmaker\colorwheel.py", line 76>:
+              0 MAKE_CELL                0 (__class__)
+
+ 76           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('ColorWheel')
+             10 STORE_NAME               2 (__qualname__)
+
+ 77          12 LOAD_CONST               1 ('Hue/saturation disc picker.\n\n    Hue is the angle measured from the +x axis, increasing counter-clockwise.\n    Saturation is the normalised distance from the centre.\n\n    Parameters\n    ----------\n    parent:\n        Optional parent widget.\n    ')
+             14 STORE_NAME               3 (__doc__)
+
+ 88          16 PUSH_NULL
+             18 LOAD_NAME                4 (Signal)
+             20 LOAD_NAME                5 (QColor)
+             22 CALL                     1
+             30 STORE_NAME               6 (colorChanged)
+
+ 90          32 LOAD_CONST              20 ((None,))
+             34 LOAD_CONST               3 ('parent')
+             36 LOAD_NAME                7 (Optional)
+             38 LOAD_NAME                8 (QWidget)
+             40 BINARY_SUBSCR
+             44 LOAD_CONST               4 ('return')
+             46 LOAD_CONST               2 (None)
+             48 BUILD_TUPLE              4
+             50 LOAD_CLOSURE             0 (__class__)
+             52 BUILD_TUPLE              1
+             54 LOAD_CONST               5 (<code object __init__ at 0x000001EFB8993050, file "modmaker\colorwheel.py", line 90>)
+             56 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             58 STORE_NAME               9 (__init__)
+
+102          60 LOAD_CONST              21 (('return', None))
+             62 LOAD_CONST               6 (<code object _update_geometry at 0x000001EFB8BEF0A0, file "modmaker\colorwheel.py", line 102>)
+             64 MAKE_FUNCTION            4 (annotations)
+             66 STORE_NAME              10 (_update_geometry)
+
+106          68 LOAD_CONST              21 (('return', None))
+             70 LOAD_CLOSURE             0 (__class__)
+             72 BUILD_TUPLE              1
+             74 LOAD_CONST               7 (<code object resizeEvent at 0x000001EFB8C3E010, file "modmaker\colorwheel.py", line 106>)
+             76 MAKE_FUNCTION           12 (annotations, closure)
+             78 STORE_NAME              11 (resizeEvent)
+
+110          80 LOAD_CONST               8 ('x')
+             82 LOAD_NAME               12 (float)
+             84 LOAD_CONST               9 ('y')
+             86 LOAD_NAME               12 (float)
+             88 LOAD_CONST               4 ('return')
+             90 LOAD_NAME                7 (Optional)
+             92 LOAD_NAME               13 (Tuple)
+             94 LOAD_NAME               14 (int)
+             96 LOAD_NAME               14 (int)
+             98 BUILD_TUPLE              2
+            100 BINARY_SUBSCR
+            104 BINARY_SUBSCR
+            108 BUILD_TUPLE              6
+            110 LOAD_CONST              10 (<code object hsv_at at 0x000001EFB85391A0, file "modmaker\colorwheel.py", line 110>)
+            112 MAKE_FUNCTION            4 (annotations)
+            114 STORE_NAME              15 (hsv_at)
+
+127         116 LOAD_CONST              11 ('color')
+            118 LOAD_NAME                5 (QColor)
+            120 LOAD_CONST               4 ('return')
+            122 LOAD_NAME               16 (QPointF)
+            124 BUILD_TUPLE              4
+            126 LOAD_CONST              12 (<code object pos_for at 0x000001EFB89A4EE0, file "modmaker\colorwheel.py", line 127>)
+            128 MAKE_FUNCTION            4 (annotations)
+            130 STORE_NAME              17 (pos_for)
+
+139         132 LOAD_CONST               4 ('return')
+            134 LOAD_NAME                5 (QColor)
+            136 BUILD_TUPLE              2
+            138 LOAD_CONST              13 (<code object color at 0x000001EFB8C39E30, file "modmaker\colorwheel.py", line 139>)
+            140 MAKE_FUNCTION            4 (annotations)
+            142 STORE_NAME              18 (color)
+
+143         144 LOAD_CONST              11 ('color')
+            146 LOAD_NAME                5 (QColor)
+            148 LOAD_CONST               4 ('return')
+            150 LOAD_CONST               2 (None)
+            152 BUILD_TUPLE              4
+            154 LOAD_CONST              14 (<code object setColor at 0x000001EFB8994160, file "modmaker\colorwheel.py", line 143>)
+            156 MAKE_FUNCTION            4 (annotations)
+            158 STORE_NAME              19 (setColor)
+
+156         160 LOAD_CONST              21 (('return', None))
+            162 LOAD_CONST              15 (<code object mousePressEvent at 0x000001EFB8C3DBD0, file "modmaker\colorwheel.py", line 156>)
+            164 MAKE_FUNCTION            4 (annotations)
+            166 STORE_NAME              20 (mousePressEvent)
+
+159         168 LOAD_CONST              21 (('return', None))
+            170 LOAD_CONST              16 (<code object mouseMoveEvent at 0x000001EFB8C4CC10, file "modmaker\colorwheel.py", line 159>)
+            172 MAKE_FUNCTION            4 (annotations)
+            174 STORE_NAME              21 (mouseMoveEvent)
+
+163         176 LOAD_CONST              17 ('pos')
+            178 LOAD_NAME               16 (QPointF)
+            180 LOAD_CONST               4 ('return')
+            182 LOAD_CONST               2 (None)
+            184 BUILD_TUPLE              4
+            186 LOAD_CONST              18 (<code object _handle_mouse at 0x000001EFB8D3E380, file "modmaker\colorwheel.py", line 163>)
+            188 MAKE_FUNCTION            4 (annotations)
+            190 STORE_NAME              22 (_handle_mouse)
+
+172         192 LOAD_CONST              21 (('return', None))
+            194 LOAD_CONST              19 (<code object paintEvent at 0x000001EFB8A62870, file "modmaker\colorwheel.py", line 172>)
+            196 MAKE_FUNCTION            4 (annotations)
+            198 STORE_NAME              23 (paintEvent)
+            200 LOAD_CLOSURE             0 (__class__)
+            202 COPY                     1
+            204 STORE_NAME              24 (__classcell__)
+            206 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001EFB8993050, file "modmaker\colorwheel.py", line 90>:
+              0 COPY_FREE_VARS           1
+
+ 90           2 RESUME                   0
+
+ 91           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               2 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                1 (parent)
+             24 CALL                     1
+             32 POP_TOP
+
+ 92          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + setObjectName)
+             56 LOAD_CONST               1 ('color_wheel')
+             58 CALL                     1
+             66 POP_TOP
+
+ 93          68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                7 (NULL|self + setFixedSize)
+             90 LOAD_CONST               2 (220)
+             92 LOAD_CONST               2 (220)
+             94 CALL                     2
+            102 POP_TOP
+
+ 94         104 LOAD_FAST                0 (self)
+            106 LOAD_ATTR                9 (NULL|self + setSizePolicy)
+            126 LOAD_GLOBAL             10 (QSizePolicy)
+            136 LOAD_ATTR               12 (Fixed)
+            156 LOAD_GLOBAL             10 (QSizePolicy)
+            166 LOAD_ATTR               12 (Fixed)
+            186 CALL                     2
+            194 POP_TOP
+
+ 95         196 LOAD_FAST                0 (self)
+            198 LOAD_ATTR               15 (NULL|self + setCursor)
+            218 LOAD_GLOBAL             16 (Qt)
+            228 LOAD_ATTR               18 (CursorShape)
+            248 LOAD_ATTR               20 (CrossCursor)
+            268 CALL                     1
+            276 POP_TOP
+
+ 97         278 LOAD_GLOBAL             23 (NULL + QColor)
+            288 LOAD_ATTR               24 (fromHsv)
+            308 LOAD_CONST               3 (0)
+            310 LOAD_CONST               4 (255)
+            312 LOAD_CONST               4 (255)
+            314 CALL                     3
+            322 LOAD_FAST                0 (self)
+            324 STORE_ATTR              13 (_color)
+
+ 98         334 LOAD_GLOBAL             29 (NULL + QPointF)
+            344 CALL                     0
+            352 LOAD_FAST                0 (self)
+            354 STORE_ATTR              15 (_center)
+
+ 99         364 LOAD_CONST               5 (0.0)
+            366 LOAD_FAST                0 (self)
+            368 STORE_ATTR              16 (_radius)
+
+100         378 LOAD_FAST                0 (self)
+            380 LOAD_ATTR               35 (NULL|self + _update_geometry)
+            400 CALL                     0
+            408 POP_TOP
+            410 RETURN_CONST             0 (None)
+
+Disassembly of <code object _update_geometry at 0x000001EFB8BEF0A0, file "modmaker\colorwheel.py", line 102>:
+102           0 RESUME                   0
+
+103           2 LOAD_GLOBAL              1 (NULL + QPointF)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + width)
+             34 CALL                     0
+             42 LOAD_CONST               1 (2.0)
+             44 BINARY_OP               11 (/)
+             48 LOAD_FAST                0 (self)
+             50 LOAD_ATTR                5 (NULL|self + height)
+             70 CALL                     0
+             78 LOAD_CONST               1 (2.0)
+             80 BINARY_OP               11 (/)
+             84 CALL                     2
+             92 LOAD_FAST                0 (self)
+             94 STORE_ATTR               3 (_center)
+
+104         104 LOAD_GLOBAL              9 (NULL + min)
+            114 LOAD_FAST                0 (self)
+            116 LOAD_ATTR                3 (NULL|self + width)
+            136 CALL                     0
+            144 LOAD_FAST                0 (self)
+            146 LOAD_ATTR                5 (NULL|self + height)
+            166 CALL                     0
+            174 CALL                     2
+            182 LOAD_CONST               1 (2.0)
+            184 BINARY_OP               11 (/)
+            188 LOAD_FAST                0 (self)
+            190 STORE_ATTR               5 (_radius)
+            200 RETURN_CONST             0 (None)
+
+Disassembly of <code object resizeEvent at 0x000001EFB8C3E010, file "modmaker\colorwheel.py", line 106>:
+              0 COPY_FREE_VARS           1
+
+106           2 RESUME                   0
+
+107           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                1 (NULL|self + _update_geometry)
+             26 CALL                     0
+             34 POP_TOP
+
+108          36 LOAD_GLOBAL              2 (super)
+             46 LOAD_DEREF               2 (__class__)
+             48 LOAD_FAST                0 (self)
+             50 LOAD_SUPER_ATTR          9 (NULL|self + resizeEvent)
+             54 LOAD_FAST                1 (event)
+             56 CALL                     1
+             64 POP_TOP
+             66 RETURN_CONST             0 (None)
+
+Disassembly of <code object hsv_at at 0x000001EFB85391A0, file "modmaker\colorwheel.py", line 110>:
+110           0 RESUME                   0
+
+116           2 LOAD_GLOBAL              1 (NULL + float)
+             12 LOAD_FAST                1 (x)
+             14 CALL                     1
+             22 LOAD_FAST                0 (self)
+             24 LOAD_ATTR                2 (_center)
+             44 LOAD_ATTR                5 (NULL|self + x)
+             64 CALL                     0
+             72 BINARY_OP               10 (-)
+             76 STORE_FAST               3 (dx)
+
+117          78 LOAD_GLOBAL              1 (NULL + float)
+             88 LOAD_FAST                2 (y)
+             90 CALL                     1
+             98 LOAD_FAST                0 (self)
+            100 LOAD_ATTR                2 (_center)
+            120 LOAD_ATTR                7 (NULL|self + y)
+            140 CALL                     0
+            148 BINARY_OP               10 (-)
+            152 STORE_FAST               4 (dy)
+
+118         154 LOAD_GLOBAL              9 (NULL + math)
+            164 LOAD_ATTR               10 (hypot)
+            184 LOAD_FAST                3 (dx)
+            186 LOAD_FAST                4 (dy)
+            188 CALL                     2
+            196 STORE_FAST               5 (distance)
+
+119         198 LOAD_FAST                5 (distance)
+            200 LOAD_FAST                0 (self)
+            202 LOAD_ATTR               12 (_radius)
+            222 COMPARE_OP              68 (>)
+            226 POP_JUMP_IF_FALSE        1 (to 230)
+
+120         228 RETURN_CONST             1 (None)
+
+122     >>  230 LOAD_GLOBAL              9 (NULL + math)
+            240 LOAD_ATTR               14 (degrees)
+            260 LOAD_GLOBAL              9 (NULL + math)
+            270 LOAD_ATTR               16 (atan2)
+            290 LOAD_FAST                4 (dy)
+            292 UNARY_NEGATIVE
+            294 LOAD_FAST                3 (dx)
+            296 CALL                     2
+            304 CALL                     1
+            312 STORE_FAST               6 (angle)
+
+123         314 LOAD_GLOBAL             19 (NULL + int)
+            324 LOAD_GLOBAL             21 (NULL + round)
+            334 LOAD_FAST                6 (angle)
+            336 CALL                     1
+            344 CALL                     1
+            352 LOAD_CONST               2 (360)
+            354 BINARY_OP                6 (%)
+            358 STORE_FAST               7 (hue)
+
+124         360 LOAD_GLOBAL             23 (NULL + min)
+            370 LOAD_CONST               3 (255)
+            372 LOAD_GLOBAL             19 (NULL + int)
+            382 LOAD_GLOBAL             21 (NULL + round)
+            392 LOAD_FAST                5 (distance)
+            394 LOAD_FAST                0 (self)
+            396 LOAD_ATTR               12 (_radius)
+            416 BINARY_OP               11 (/)
+            420 LOAD_CONST               3 (255)
+            422 BINARY_OP                5 (*)
+            426 CALL                     1
+            434 CALL                     1
+            442 CALL                     2
+            450 STORE_FAST               8 (saturation)
+
+125         452 LOAD_FAST                7 (hue)
+            454 LOAD_FAST                8 (saturation)
+            456 BUILD_TUPLE              2
+            458 RETURN_VALUE
+
+Disassembly of <code object pos_for at 0x000001EFB89A4EE0, file "modmaker\colorwheel.py", line 127>:
+127           0 RESUME                   0
+
+129           2 LOAD_FAST                1 (color)
+              4 LOAD_ATTR                1 (NULL|self + hsvHue)
+             24 CALL                     0
+             32 STORE_FAST               2 (hue)
+
+130          34 LOAD_FAST                1 (color)
+             36 LOAD_ATTR                3 (NULL|self + hsvSaturation)
+             56 CALL                     0
+             64 STORE_FAST               3 (saturation)
+
+131          66 LOAD_FAST                2 (hue)
+             68 LOAD_CONST               1 (0)
+             70 COMPARE_OP               2 (<)
+             74 POP_JUMP_IF_FALSE        2 (to 80)
+
+132          76 LOAD_CONST               1 (0)
+             78 STORE_FAST               2 (hue)
+
+133     >>   80 LOAD_GLOBAL              5 (NULL + math)
+             90 LOAD_ATTR                6 (radians)
+            110 LOAD_FAST                2 (hue)
+            112 CALL                     1
+            120 STORE_FAST               4 (angle)
+
+134         122 LOAD_FAST                3 (saturation)
+            124 LOAD_CONST               2 (255.0)
+            126 BINARY_OP               11 (/)
+            130 LOAD_FAST                0 (self)
+            132 LOAD_ATTR                8 (_radius)
+            152 BINARY_OP                5 (*)
+            156 STORE_FAST               5 (distance)
+
+135         158 LOAD_FAST                0 (self)
+            160 LOAD_ATTR               10 (_center)
+            180 LOAD_ATTR               13 (NULL|self + x)
+            200 CALL                     0
+            208 LOAD_FAST                5 (distance)
+            210 LOAD_GLOBAL              5 (NULL + math)
+            220 LOAD_ATTR               14 (cos)
+            240 LOAD_FAST                4 (angle)
+            242 CALL                     1
+            250 BINARY_OP                5 (*)
+            254 BINARY_OP                0 (+)
+            258 STORE_FAST               6 (x)
+
+136         260 LOAD_FAST                0 (self)
+            262 LOAD_ATTR               10 (_center)
+            282 LOAD_ATTR               17 (NULL|self + y)
+            302 CALL                     0
+            310 LOAD_FAST                5 (distance)
+            312 LOAD_GLOBAL              5 (NULL + math)
+            322 LOAD_ATTR               18 (sin)
+            342 LOAD_FAST                4 (angle)
+            344 CALL                     1
+            352 BINARY_OP                5 (*)
+            356 BINARY_OP               10 (-)
+            360 STORE_FAST               7 (y)
+
+137         362 LOAD_GLOBAL             21 (NULL + QPointF)
+            372 LOAD_FAST                6 (x)
+            374 LOAD_FAST                7 (y)
+            376 CALL                     2
+            384 RETURN_VALUE
+
+Disassembly of <code object color at 0x000001EFB8C39E30, file "modmaker\colorwheel.py", line 139>:
+139           0 RESUME                   0
+
+141           2 LOAD_GLOBAL              1 (NULL + QColor)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (_color)
+             34 CALL                     1
+             42 RETURN_VALUE
+
+Disassembly of <code object setColor at 0x000001EFB8994160, file "modmaker\colorwheel.py", line 143>:
+143           0 RESUME                   0
+
+145           2 LOAD_FAST                1 (color)
+              4 LOAD_ATTR                1 (NULL|self + hsvHue)
+             24 CALL                     0
+             32 STORE_FAST               2 (hue)
+
+146          34 LOAD_FAST                2 (hue)
+             36 LOAD_CONST               1 (0)
+             38 COMPARE_OP               2 (<)
+             42 POP_JUMP_IF_FALSE       33 (to 110)
+
+147          44 LOAD_FAST                0 (self)
+             46 LOAD_ATTR                2 (_color)
+             66 LOAD_ATTR                1 (NULL|self + hsvHue)
+             86 CALL                     0
+             94 STORE_FAST               2 (hue)
+
+148          96 LOAD_FAST                2 (hue)
+             98 LOAD_CONST               1 (0)
+            100 COMPARE_OP               2 (<)
+            104 POP_JUMP_IF_FALSE        2 (to 110)
+
+149         106 LOAD_CONST               1 (0)
+            108 STORE_FAST               2 (hue)
+
+150     >>  110 LOAD_GLOBAL              5 (NULL + max)
+            120 LOAD_CONST               1 (0)
+            122 LOAD_GLOBAL              7 (NULL + min)
+            132 LOAD_CONST               2 (255)
+            134 LOAD_FAST                1 (color)
+            136 LOAD_ATTR                9 (NULL|self + hsvSaturation)
+            156 CALL                     0
+            164 CALL                     2
+            172 CALL                     2
+            180 STORE_FAST               3 (saturation)
+
+151         182 LOAD_FAST                0 (self)
+            184 LOAD_ATTR                2 (_color)
+            204 LOAD_ATTR               11 (NULL|self + value)
+            224 CALL                     0
+            232 STORE_FAST               4 (value)
+
+152         234 LOAD_GLOBAL             13 (NULL + QColor)
+            244 LOAD_ATTR               14 (fromHsv)
+            264 LOAD_FAST                2 (hue)
+            266 LOAD_CONST               3 (360)
+            268 BINARY_OP                6 (%)
+            272 LOAD_FAST                3 (saturation)
+            274 LOAD_FAST                4 (value)
+            276 CALL                     3
+            284 LOAD_FAST                0 (self)
+            286 STORE_ATTR               1 (_color)
+
+153         296 LOAD_FAST                0 (self)
+            298 LOAD_ATTR               17 (NULL|self + update)
+            318 CALL                     0
+            326 POP_TOP
+
+154         328 LOAD_FAST                0 (self)
+            330 LOAD_ATTR               18 (colorChanged)
+            350 LOAD_ATTR               21 (NULL|self + emit)
+            370 LOAD_GLOBAL             13 (NULL + QColor)
+            380 LOAD_FAST                0 (self)
+            382 LOAD_ATTR                2 (_color)
+            402 CALL                     1
+            410 CALL                     1
+            418 POP_TOP
+            420 RETURN_CONST             4 (None)
+
+Disassembly of <code object mousePressEvent at 0x000001EFB8C3DBD0, file "modmaker\colorwheel.py", line 156>:
+156           0 RESUME                   0
+
+157           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _handle_mouse)
+             24 LOAD_FAST                1 (event)
+             26 LOAD_ATTR                3 (NULL|self + position)
+             46 CALL                     0
+             54 CALL                     1
+             62 POP_TOP
+             64 RETURN_CONST             0 (None)
+
+Disassembly of <code object mouseMoveEvent at 0x000001EFB8C4CC10, file "modmaker\colorwheel.py", line 159>:
+159           0 RESUME                   0
+
+160           2 LOAD_FAST                1 (event)
+              4 LOAD_ATTR                1 (NULL|self + buttons)
+             24 CALL                     0
+             32 POP_JUMP_IF_FALSE       32 (to 98)
+
+161          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                3 (NULL|self + _handle_mouse)
+             56 LOAD_FAST                1 (event)
+             58 LOAD_ATTR                5 (NULL|self + position)
+             78 CALL                     0
+             86 CALL                     1
+             94 POP_TOP
+             96 RETURN_CONST             0 (None)
+
+160     >>   98 RETURN_CONST             0 (None)
+
+Disassembly of <code object _handle_mouse at 0x000001EFB8D3E380, file "modmaker\colorwheel.py", line 163>:
+163           0 RESUME                   0
+
+164           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + hsv_at)
+             24 LOAD_FAST                1 (pos)
+             26 LOAD_ATTR                3 (NULL|self + x)
+             46 CALL                     0
+             54 LOAD_FAST                1 (pos)
+             56 LOAD_ATTR                5 (NULL|self + y)
+             76 CALL                     0
+             84 CALL                     2
+             92 STORE_FAST               2 (hsv)
+
+165          94 LOAD_FAST                2 (hsv)
+             96 POP_JUMP_IF_NOT_NONE     1 (to 100)
+
+166          98 RETURN_CONST             0 (None)
+
+167     >>  100 LOAD_FAST                2 (hsv)
+            102 UNPACK_SEQUENCE          2
+            106 STORE_FAST               3 (hue)
+            108 STORE_FAST               4 (saturation)
+
+168         110 LOAD_GLOBAL              7 (NULL + QColor)
+            120 LOAD_ATTR                8 (fromHsv)
+            140 LOAD_FAST                3 (hue)
+            142 LOAD_FAST                4 (saturation)
+            144 LOAD_FAST                0 (self)
+            146 LOAD_ATTR               10 (_color)
+            166 LOAD_ATTR               13 (NULL|self + value)
+            186 CALL                     0
+            194 CALL                     3
+            202 LOAD_FAST                0 (self)
+            204 STORE_ATTR               5 (_color)
+
+169         214 LOAD_FAST                0 (self)
+            216 LOAD_ATTR               14 (colorChanged)
+            236 LOAD_ATTR               17 (NULL|self + emit)
+            256 LOAD_GLOBAL              7 (NULL + QColor)
+            266 LOAD_FAST                0 (self)
+            268 LOAD_ATTR               10 (_color)
+            288 CALL                     1
+            296 CALL                     1
+            304 POP_TOP
+
+170         306 LOAD_FAST                0 (self)
+            308 LOAD_ATTR               19 (NULL|self + update)
+            328 CALL                     0
+            336 POP_TOP
+            338 RETURN_CONST             0 (None)
+
+Disassembly of <code object paintEvent at 0x000001EFB8A62870, file "modmaker\colorwheel.py", line 172>:
+172           0 RESUME                   0
+
+173           2 LOAD_GLOBAL              1 (NULL + QPainter)
+             12 LOAD_FAST                0 (self)
+             14 CALL                     1
+             22 STORE_FAST               2 (painter)
+
+174          24 NOP
+
+175          26 LOAD_FAST                2 (painter)
+             28 LOAD_ATTR                3 (NULL|self + setRenderHint)
+             48 LOAD_GLOBAL              0 (QPainter)
+             58 LOAD_ATTR                4 (RenderHint)
+             78 LOAD_ATTR                6 (Antialiasing)
+             98 CALL                     1
+            106 POP_TOP
+
+177         108 LOAD_GLOBAL              9 (NULL + QPainterPath)
+            118 CALL                     0
+            126 STORE_FAST               3 (disc)
+
+178         128 LOAD_FAST                3 (disc)
+            130 LOAD_ATTR               11 (NULL|self + addEllipse)
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR               12 (_center)
+            172 LOAD_FAST                0 (self)
+            174 LOAD_ATTR               14 (_radius)
+            194 LOAD_FAST                0 (self)
+            196 LOAD_ATTR               14 (_radius)
+            216 CALL                     3
+            224 POP_TOP
+
+179         226 LOAD_FAST                2 (painter)
+            228 LOAD_ATTR               17 (NULL|self + setClipPath)
+            248 LOAD_FAST                3 (disc)
+            250 CALL                     1
+            258 POP_TOP
+
+182         260 LOAD_GLOBAL             19 (NULL + QConicalGradient)
+            270 LOAD_FAST                0 (self)
+            272 LOAD_ATTR               12 (_center)
+            292 LOAD_CONST               1 (0.0)
+            294 CALL                     2
+            302 STORE_FAST               4 (conic)
+
+183         304 LOAD_CONST               2 ((0, 60, 120, 180, 240, 300))
+            306 GET_ITER
+        >>  308 FOR_ITER                44 (to 400)
+            312 STORE_FAST               5 (hue)
+
+184         314 LOAD_FAST                4 (conic)
+            316 LOAD_ATTR               21 (NULL|self + setColorAt)
+            336 LOAD_FAST                5 (hue)
+            338 LOAD_CONST               3 (360.0)
+            340 BINARY_OP               11 (/)
+            344 LOAD_GLOBAL             23 (NULL + QColor)
+            354 LOAD_ATTR               24 (fromHsv)
+            374 LOAD_FAST                5 (hue)
+            376 LOAD_CONST               4 (255)
+            378 LOAD_CONST               4 (255)
+            380 CALL                     3
+            388 CALL                     2
+            396 POP_TOP
+            398 JUMP_BACKWARD           46 (to 308)
+
+183     >>  400 END_FOR
+
+185         402 LOAD_FAST                4 (conic)
+            404 LOAD_ATTR               21 (NULL|self + setColorAt)
+            424 LOAD_CONST               5 (1.0)
+            426 LOAD_GLOBAL             23 (NULL + QColor)
+            436 LOAD_ATTR               24 (fromHsv)
+            456 LOAD_CONST               6 (0)
+            458 LOAD_CONST               4 (255)
+            460 LOAD_CONST               4 (255)
+            462 CALL                     3
+            470 CALL                     2
+            478 POP_TOP
+
+186         480 LOAD_FAST                2 (painter)
+            482 LOAD_ATTR               27 (NULL|self + fillRect)
+            502 LOAD_FAST                0 (self)
+            504 LOAD_ATTR               29 (NULL|self + rect)
+            524 CALL                     0
+            532 LOAD_FAST                4 (conic)
+            534 CALL                     2
+            542 POP_TOP
+
+189         544 LOAD_GLOBAL             31 (NULL + QRadialGradient)
+            554 LOAD_FAST                0 (self)
+            556 LOAD_ATTR               12 (_center)
+            576 LOAD_FAST                0 (self)
+            578 LOAD_ATTR               14 (_radius)
+            598 CALL                     2
+            606 STORE_FAST               6 (radial)
+
+190         608 LOAD_FAST                6 (radial)
+            610 LOAD_ATTR               21 (NULL|self + setColorAt)
+            630 LOAD_CONST               1 (0.0)
+            632 LOAD_GLOBAL             33 (NULL + _token_color)
+            642 LOAD_CONST               7 ('color')
+            644 LOAD_CONST               8 ('text')
+            646 CALL                     2
+            654 CALL                     2
+            662 POP_TOP
+
+191         664 LOAD_FAST                6 (radial)
+            666 LOAD_ATTR               21 (NULL|self + setColorAt)
+            686 LOAD_CONST               5 (1.0)
+            688 LOAD_GLOBAL             23 (NULL + QColor)
+            698 LOAD_CONST               4 (255)
+            700 LOAD_CONST               4 (255)
+            702 LOAD_CONST               4 (255)
+            704 LOAD_CONST               6 (0)
+            706 CALL                     4
+            714 CALL                     2
+            722 POP_TOP
+
+192         724 LOAD_FAST                2 (painter)
+            726 LOAD_ATTR               27 (NULL|self + fillRect)
+            746 LOAD_FAST                0 (self)
+            748 LOAD_ATTR               29 (NULL|self + rect)
+            768 CALL                     0
+            776 LOAD_FAST                6 (radial)
+            778 CALL                     2
+            786 POP_TOP
+
+194         788 LOAD_FAST                2 (painter)
+            790 LOAD_ATTR               35 (NULL|self + setClipping)
+            810 LOAD_CONST               9 (False)
+            812 CALL                     1
+            820 POP_TOP
+
+197         822 LOAD_FAST                0 (self)
+            824 LOAD_ATTR               37 (NULL|self + pos_for)
+            844 LOAD_FAST                0 (self)
+            846 LOAD_ATTR               38 (_color)
+            866 CALL                     1
+            874 STORE_FAST               7 (pos)
+
+198         876 LOAD_CONST              10 (11.0)
+            878 STORE_FAST               8 (marker_radius)
+
+199         880 LOAD_CONST              11 (3.0)
+            882 STORE_FAST               9 (marker_pen_width)
+
+201         884 LOAD_FAST                2 (painter)
+            886 LOAD_ATTR               41 (NULL|self + setPen)
+            906 LOAD_GLOBAL             43 (NULL + QPen)
+            916 LOAD_GLOBAL             33 (NULL + _token_color)
+            926 LOAD_CONST               7 ('color')
+            928 LOAD_CONST               8 ('text')
+            930 CALL                     2
+            938 LOAD_FAST                9 (marker_pen_width)
+            940 CALL                     2
+            948 CALL                     1
+            956 POP_TOP
+
+202         958 LOAD_FAST                2 (painter)
+            960 LOAD_ATTR               45 (NULL|self + setBrush)
+            980 LOAD_GLOBAL             46 (Qt)
+            990 LOAD_ATTR               48 (BrushStyle)
+           1010 LOAD_ATTR               50 (NoBrush)
+           1030 CALL                     1
+           1038 POP_TOP
+
+203        1040 LOAD_FAST                2 (painter)
+           1042 LOAD_ATTR               53 (NULL|self + drawEllipse)
+           1062 LOAD_FAST                7 (pos)
+           1064 LOAD_FAST                8 (marker_radius)
+           1066 LOAD_FAST                8 (marker_radius)
+           1068 CALL                     3
+           1076 POP_TOP
+
+205        1078 LOAD_GLOBAL             55 (NULL + _end)
+           1088 LOAD_FAST                2 (painter)
+           1090 CALL                     1
+           1098 POP_TOP
+           1100 RETURN_CONST             0 (None)
+        >> 1102 PUSH_EXC_INFO
+           1104 LOAD_GLOBAL             55 (NULL + _end)
+           1114 LOAD_FAST                2 (painter)
+           1116 CALL                     1
+           1124 POP_TOP
+           1126 RERAISE                  0
+        >> 1128 COPY                     3
+           1130 POP_EXCEPT
+           1132 RERAISE                  1
+ExceptionTable:
+  26 to 1076 -> 1102 [0]
+  1102 to 1126 -> 1128 [1] lasti
+
+Disassembly of <code object ValueStrip at 0x000001EFB8733CB0, file "modmaker\colorwheel.py", line 208>:
+              0 MAKE_CELL                0 (__class__)
+
+208           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('ValueStrip')
+             10 STORE_NAME               2 (__qualname__)
+
+209          12 LOAD_CONST               1 ('Vertical value/brightness strip.\n\n    Shows a gradient from the current colour at the top to black at the\n    bottom, with a slider marker. Emits ``valueChanged`` when the user\n    interacts with the strip.\n\n    Parameters\n    ----------\n    parent:\n        Optional parent widget.\n    ')
+             14 STORE_NAME               3 (__doc__)
+
+221          16 PUSH_NULL
+             18 LOAD_NAME                4 (Signal)
+             20 LOAD_NAME                5 (int)
+             22 CALL                     1
+             30 STORE_NAME               6 (valueChanged)
+
+223          32 LOAD_CONST              16 ((None,))
+             34 LOAD_CONST               3 ('parent')
+             36 LOAD_NAME                7 (Optional)
+             38 LOAD_NAME                8 (QWidget)
+             40 BINARY_SUBSCR
+             44 LOAD_CONST               4 ('return')
+             46 LOAD_CONST               2 (None)
+             48 BUILD_TUPLE              4
+             50 LOAD_CLOSURE             0 (__class__)
+             52 BUILD_TUPLE              1
+             54 LOAD_CONST               5 (<code object __init__ at 0x000001EFB8572F90, file "modmaker\colorwheel.py", line 223>)
+             56 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             58 STORE_NAME               9 (__init__)
+
+233          60 LOAD_CONST               4 ('return')
+             62 LOAD_NAME                5 (int)
+             64 BUILD_TUPLE              2
+             66 LOAD_CONST               6 (<code object value at 0x000001EFB8BAFBB0, file "modmaker\colorwheel.py", line 233>)
+             68 MAKE_FUNCTION            4 (annotations)
+             70 STORE_NAME              10 (value)
+
+237          72 LOAD_CONST               7 ('value')
+             74 LOAD_NAME                5 (int)
+             76 LOAD_CONST               4 ('return')
+             78 LOAD_CONST               2 (None)
+             80 BUILD_TUPLE              4
+             82 LOAD_CONST               8 (<code object setValue at 0x000001EFB872F770, file "modmaker\colorwheel.py", line 237>)
+             84 MAKE_FUNCTION            4 (annotations)
+             86 STORE_NAME              11 (setValue)
+
+245          88 LOAD_CONST               9 ('color')
+             90 LOAD_NAME               12 (QColor)
+             92 LOAD_CONST               4 ('return')
+             94 LOAD_CONST               2 (None)
+             96 BUILD_TUPLE              4
+             98 LOAD_CONST              10 (<code object setColor at 0x000001EFB8C3DDF0, file "modmaker\colorwheel.py", line 245>)
+            100 MAKE_FUNCTION            4 (annotations)
+            102 STORE_NAME              13 (setColor)
+
+250         104 LOAD_CONST              17 (('return', None))
+            106 LOAD_CONST              11 (<code object mousePressEvent at 0x000001EFB8C557D0, file "modmaker\colorwheel.py", line 250>)
+            108 MAKE_FUNCTION            4 (annotations)
+            110 STORE_NAME              14 (mousePressEvent)
+
+253         112 LOAD_CONST              17 (('return', None))
+            114 LOAD_CONST              12 (<code object mouseMoveEvent at 0x000001EFB8BCDCF0, file "modmaker\colorwheel.py", line 253>)
+            116 MAKE_FUNCTION            4 (annotations)
+            118 STORE_NAME              15 (mouseMoveEvent)
+
+257         120 LOAD_CONST              13 ('y')
+            122 LOAD_NAME               16 (float)
+            124 LOAD_CONST               4 ('return')
+            126 LOAD_CONST               2 (None)
+            128 BUILD_TUPLE              4
+            130 LOAD_CONST              14 (<code object _handle_mouse at 0x000001EFB87CEC10, file "modmaker\colorwheel.py", line 257>)
+            132 MAKE_FUNCTION            4 (annotations)
+            134 STORE_NAME              17 (_handle_mouse)
+
+263         136 LOAD_CONST              17 (('return', None))
+            138 LOAD_CONST              15 (<code object paintEvent at 0x000001EFB8A5F9E0, file "modmaker\colorwheel.py", line 263>)
+            140 MAKE_FUNCTION            4 (annotations)
+            142 STORE_NAME              18 (paintEvent)
+            144 LOAD_CLOSURE             0 (__class__)
+            146 COPY                     1
+            148 STORE_NAME              19 (__classcell__)
+            150 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001EFB8572F90, file "modmaker\colorwheel.py", line 223>:
+              0 COPY_FREE_VARS           1
+
+223           2 RESUME                   0
+
+224           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               2 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                1 (parent)
+             24 CALL                     1
+             32 POP_TOP
+
+225          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + setObjectName)
+             56 LOAD_CONST               1 ('value_strip')
+             58 CALL                     1
+             66 POP_TOP
+
+226          68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                7 (NULL|self + setMinimumWidth)
+             90 LOAD_CONST               2 (24)
+             92 CALL                     1
+            100 POP_TOP
+
+227         102 LOAD_FAST                0 (self)
+            104 LOAD_ATTR                9 (NULL|self + setSizePolicy)
+            124 LOAD_GLOBAL             10 (QSizePolicy)
+            134 LOAD_ATTR               12 (Fixed)
+            154 LOAD_GLOBAL             10 (QSizePolicy)
+            164 LOAD_ATTR               14 (Expanding)
+            184 CALL                     2
+            192 POP_TOP
+
+228         194 LOAD_FAST                0 (self)
+            196 LOAD_ATTR               17 (NULL|self + setCursor)
+            216 LOAD_GLOBAL             18 (Qt)
+            226 LOAD_ATTR               20 (CursorShape)
+            246 LOAD_ATTR               22 (PointingHandCursor)
+            266 CALL                     1
+            274 POP_TOP
+
+230         276 LOAD_CONST               3 (255)
+            278 LOAD_FAST                0 (self)
+            280 STORE_ATTR              12 (_value)
+
+231         290 LOAD_GLOBAL             27 (NULL + QColor)
+            300 LOAD_ATTR               28 (fromHsv)
+            320 LOAD_CONST               4 (0)
+            322 LOAD_CONST               3 (255)
+            324 LOAD_CONST               3 (255)
+            326 CALL                     3
+            334 LOAD_FAST                0 (self)
+            336 STORE_ATTR              15 (_color)
+            346 RETURN_CONST             0 (None)
+
+Disassembly of <code object value at 0x000001EFB8BAFBB0, file "modmaker\colorwheel.py", line 233>:
+233           0 RESUME                   0
+
+235           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_value)
+             24 RETURN_VALUE
+
+Disassembly of <code object setValue at 0x000001EFB872F770, file "modmaker\colorwheel.py", line 237>:
+237           0 RESUME                   0
+
+239           2 LOAD_GLOBAL              1 (NULL + max)
+             12 LOAD_CONST               1 (0)
+             14 LOAD_GLOBAL              3 (NULL + min)
+             24 LOAD_CONST               2 (255)
+             26 LOAD_GLOBAL              5 (NULL + int)
+             36 LOAD_FAST                1 (value)
+             38 CALL                     1
+             46 CALL                     2
+             54 CALL                     2
+             62 STORE_FAST               1 (value)
+
+240          64 LOAD_FAST                1 (value)
+             66 LOAD_FAST                0 (self)
+             68 LOAD_ATTR                6 (_value)
+             88 COMPARE_OP              55 (!=)
+             92 POP_JUMP_IF_FALSE       61 (to 216)
+
+241          94 LOAD_FAST                1 (value)
+             96 LOAD_FAST                0 (self)
+             98 STORE_ATTR               3 (_value)
+
+242         108 LOAD_FAST                0 (self)
+            110 LOAD_ATTR                8 (valueChanged)
+            130 LOAD_ATTR               11 (NULL|self + emit)
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR                6 (_value)
+            172 CALL                     1
+            180 POP_TOP
+
+243         182 LOAD_FAST                0 (self)
+            184 LOAD_ATTR               13 (NULL|self + update)
+            204 CALL                     0
+            212 POP_TOP
+            214 RETURN_CONST             3 (None)
+
+240     >>  216 RETURN_CONST             3 (None)
+
+Disassembly of <code object setColor at 0x000001EFB8C3DDF0, file "modmaker\colorwheel.py", line 245>:
+245           0 RESUME                   0
+
+247           2 LOAD_GLOBAL              1 (NULL + QColor)
+             12 LOAD_FAST                1 (color)
+             14 CALL                     1
+             22 LOAD_FAST                0 (self)
+             24 STORE_ATTR               1 (_color)
+
+248          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + update)
+             56 CALL                     0
+             64 POP_TOP
+             66 RETURN_CONST             1 (None)
+
+Disassembly of <code object mousePressEvent at 0x000001EFB8C557D0, file "modmaker\colorwheel.py", line 250>:
+250           0 RESUME                   0
+
+251           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _handle_mouse)
+             24 LOAD_FAST                1 (event)
+             26 LOAD_ATTR                3 (NULL|self + position)
+             46 CALL                     0
+             54 LOAD_ATTR                5 (NULL|self + y)
+             74 CALL                     0
+             82 CALL                     1
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
+
+Disassembly of <code object mouseMoveEvent at 0x000001EFB8BCDCF0, file "modmaker\colorwheel.py", line 253>:
+253           0 RESUME                   0
+
+254           2 LOAD_FAST                1 (event)
+              4 LOAD_ATTR                1 (NULL|self + buttons)
+             24 CALL                     0
+             32 POP_JUMP_IF_FALSE       46 (to 126)
+
+255          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                3 (NULL|self + _handle_mouse)
+             56 LOAD_FAST                1 (event)
+             58 LOAD_ATTR                5 (NULL|self + position)
+             78 CALL                     0
+             86 LOAD_ATTR                7 (NULL|self + y)
+            106 CALL                     0
+            114 CALL                     1
+            122 POP_TOP
+            124 RETURN_CONST             0 (None)
+
+254     >>  126 RETURN_CONST             0 (None)
+
+Disassembly of <code object _handle_mouse at 0x000001EFB87CEC10, file "modmaker\colorwheel.py", line 257>:
+257           0 RESUME                   0
+
+258           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + height)
+             24 CALL                     0
+             32 LOAD_CONST               1 (0)
+             34 COMPARE_OP              26 (<=)
+             38 POP_JUMP_IF_FALSE        1 (to 42)
+
+259          40 RETURN_CONST             0 (None)
+
+260     >>   42 LOAD_CONST               2 (255)
+             44 LOAD_GLOBAL              3 (NULL + int)
+             54 LOAD_GLOBAL              5 (NULL + round)
+             64 LOAD_GLOBAL              7 (NULL + max)
+             74 LOAD_CONST               3 (0.0)
+             76 LOAD_GLOBAL              9 (NULL + min)
+             86 LOAD_FAST                0 (self)
+             88 LOAD_ATTR                1 (NULL|self + height)
+            108 CALL                     0
+            116 LOAD_FAST                1 (y)
+            118 CALL                     2
+            126 CALL                     2
+            134 LOAD_FAST                0 (self)
+            136 LOAD_ATTR                1 (NULL|self + height)
+            156 CALL                     0
+            164 BINARY_OP               11 (/)
+            168 LOAD_CONST               2 (255)
+            170 BINARY_OP                5 (*)
+            174 CALL                     1
+            182 CALL                     1
+            190 BINARY_OP               10 (-)
+            194 STORE_FAST               2 (value)
+
+261         196 LOAD_FAST                0 (self)
+            198 LOAD_ATTR               11 (NULL|self + setValue)
+            218 LOAD_FAST                2 (value)
+            220 CALL                     1
+            228 POP_TOP
+            230 RETURN_CONST             0 (None)
+
+Disassembly of <code object paintEvent at 0x000001EFB8A5F9E0, file "modmaker\colorwheel.py", line 263>:
+263           0 RESUME                   0
+
+264           2 LOAD_GLOBAL              1 (NULL + QPainter)
+             12 LOAD_FAST                0 (self)
+             14 CALL                     1
+             22 STORE_FAST               2 (painter)
+
+265          24 NOP
+
+266          26 LOAD_FAST                2 (painter)
+             28 LOAD_ATTR                3 (NULL|self + setRenderHint)
+             48 LOAD_GLOBAL              0 (QPainter)
+             58 LOAD_ATTR                4 (RenderHint)
+             78 LOAD_ATTR                6 (Antialiasing)
+             98 CALL                     1
+            106 POP_TOP
+
+268         108 LOAD_FAST                0 (self)
+            110 LOAD_ATTR                9 (NULL|self + rect)
+            130 CALL                     0
+            138 LOAD_ATTR               11 (NULL|self + adjusted)
+            158 LOAD_CONST               1 (4)
+            160 LOAD_CONST               2 (0)
+            162 LOAD_CONST               3 (-4)
+            164 LOAD_CONST               2 (0)
+            166 CALL                     4
+            174 STORE_FAST               3 (rect)
+
+269         176 LOAD_FAST                3 (rect)
+            178 LOAD_ATTR               13 (NULL|self + width)
+            198 CALL                     0
+            206 LOAD_CONST               2 (0)
+            208 COMPARE_OP              26 (<=)
+            212 POP_JUMP_IF_TRUE        19 (to 252)
+            214 LOAD_FAST                3 (rect)
+            216 LOAD_ATTR               15 (NULL|self + height)
+            236 CALL                     0
+            244 LOAD_CONST               2 (0)
+            246 COMPARE_OP              26 (<=)
+            250 POP_JUMP_IF_FALSE       13 (to 278)
+
+270     >>  252 NOP
+
+292         254 LOAD_GLOBAL             17 (NULL + _end)
+            264 LOAD_FAST                2 (painter)
+            266 CALL                     1
+            274 POP_TOP
+            276 RETURN_CONST             0 (None)
+
+272     >>  278 LOAD_GLOBAL             19 (NULL + _pill_radius)
+            288 CALL                     0
+            296 STORE_FAST               4 (radius)
+
+273         298 LOAD_GLOBAL             21 (NULL + QPainterPath)
+            308 CALL                     0
+            316 STORE_FAST               5 (clip)
+
+274         318 LOAD_FAST                5 (clip)
+            320 LOAD_ATTR               23 (NULL|self + addRoundedRect)
+            340 LOAD_FAST                3 (rect)
+            342 LOAD_GLOBAL             25 (NULL + min)
+            352 LOAD_FAST                4 (radius)
+            354 LOAD_FAST                3 (rect)
+            356 LOAD_ATTR               13 (NULL|self + width)
+            376 CALL                     0
+            384 LOAD_CONST               4 (2.0)
+            386 BINARY_OP               11 (/)
+            390 CALL                     2
+            398 LOAD_GLOBAL             25 (NULL + min)
+            408 LOAD_FAST                4 (radius)
+            410 LOAD_FAST                3 (rect)
+            412 LOAD_ATTR               13 (NULL|self + width)
+            432 CALL                     0
+            440 LOAD_CONST               4 (2.0)
+            442 BINARY_OP               11 (/)
+            446 CALL                     2
+            454 CALL                     3
+            462 POP_TOP
+
+275         464 LOAD_FAST                2 (painter)
+            466 LOAD_ATTR               27 (NULL|self + setClipPath)
+            486 LOAD_FAST                5 (clip)
+            488 CALL                     1
+            496 POP_TOP
+
+277         498 LOAD_GLOBAL             29 (NULL + QLinearGradient)
+            508 LOAD_FAST                3 (rect)
+            510 LOAD_ATTR               31 (NULL|self + topLeft)
+            530 CALL                     0
+            538 LOAD_FAST                3 (rect)
+            540 LOAD_ATTR               33 (NULL|self + bottomLeft)
+            560 CALL                     0
+            568 CALL                     2
+            576 STORE_FAST               6 (gradient)
+
+278         578 LOAD_FAST                6 (gradient)
+            580 LOAD_ATTR               35 (NULL|self + setColorAt)
+            600 LOAD_CONST               5 (0.0)
+            602 LOAD_FAST                0 (self)
+            604 LOAD_ATTR               36 (_color)
+            624 CALL                     2
+            632 POP_TOP
+
+279         634 LOAD_FAST                6 (gradient)
+            636 LOAD_ATTR               35 (NULL|self + setColorAt)
+            656 LOAD_CONST               6 (1.0)
+            658 LOAD_GLOBAL             39 (NULL + QColor)
+            668 LOAD_CONST               2 (0)
+            670 LOAD_CONST               2 (0)
+            672 LOAD_CONST               2 (0)
+            674 CALL                     3
+            682 CALL                     2
+            690 POP_TOP
+
+280         692 LOAD_FAST                2 (painter)
+            694 LOAD_ATTR               41 (NULL|self + fillRect)
+            714 LOAD_FAST                3 (rect)
+            716 LOAD_FAST                6 (gradient)
+            718 CALL                     2
+            726 POP_TOP
+
+282         728 LOAD_FAST                2 (painter)
+            730 LOAD_ATTR               43 (NULL|self + setClipping)
+            750 LOAD_CONST               7 (False)
+            752 CALL                     1
+            760 POP_TOP
+
+285         762 LOAD_CONST               8 (10.0)
+            764 STORE_FAST               7 (marker_height)
+
+286         766 LOAD_FAST                3 (rect)
+            768 LOAD_ATTR               45 (NULL|self + top)
+            788 CALL                     0
+            796 LOAD_CONST               9 (255)
+            798 LOAD_FAST                0 (self)
+            800 LOAD_ATTR               46 (_value)
+            820 BINARY_OP               10 (-)
+            824 LOAD_CONST              10 (255.0)
+            826 BINARY_OP               11 (/)
+            830 LOAD_FAST                3 (rect)
+            832 LOAD_ATTR               15 (NULL|self + height)
+            852 CALL                     0
+            860 BINARY_OP                5 (*)
+            864 BINARY_OP                0 (+)
+            868 STORE_FAST               8 (y)
+
+287         870 LOAD_GLOBAL             49 (NULL + QRectF)
+            880 LOAD_FAST                3 (rect)
+            882 LOAD_ATTR               51 (NULL|self + left)
+            902 CALL                     0
+            910 LOAD_CONST               1 (4)
+            912 BINARY_OP               10 (-)
+            916 LOAD_FAST                8 (y)
+            918 LOAD_FAST                7 (marker_height)
+            920 LOAD_CONST               4 (2.0)
+            922 BINARY_OP               11 (/)
+            926 BINARY_OP               10 (-)
+            930 LOAD_FAST                3 (rect)
+            932 LOAD_ATTR               13 (NULL|self + width)
+            952 CALL                     0
+            960 LOAD_CONST              11 (8)
+            962 BINARY_OP                0 (+)
+            966 LOAD_FAST                7 (marker_height)
+            968 CALL                     4
+            976 STORE_FAST               9 (marker_rect)
+
+288         978 LOAD_FAST                2 (painter)
+            980 LOAD_ATTR               53 (NULL|self + setPen)
+           1000 LOAD_GLOBAL             55 (NULL + QPen)
+           1010 LOAD_GLOBAL             57 (NULL + _token_color)
+           1020 LOAD_CONST              12 ('color')
+           1022 LOAD_CONST              13 ('ink')
+           1024 CALL                     2
+           1032 LOAD_CONST               6 (1.0)
+           1034 CALL                     2
+           1042 CALL                     1
+           1050 POP_TOP
+
+289        1052 LOAD_FAST                2 (painter)
+           1054 LOAD_ATTR               59 (NULL|self + setBrush)
+           1074 LOAD_GLOBAL             57 (NULL + _token_color)
+           1084 LOAD_CONST              12 ('color')
+           1086 LOAD_CONST              14 ('text')
+           1088 CALL                     2
+           1096 CALL                     1
+           1104 POP_TOP
+
+290        1106 LOAD_FAST                2 (painter)
+           1108 LOAD_ATTR               61 (NULL|self + drawRoundedRect)
+           1128 LOAD_FAST                9 (marker_rect)
+           1130 LOAD_FAST                7 (marker_height)
+           1132 LOAD_CONST               4 (2.0)
+           1134 BINARY_OP               11 (/)
+           1138 LOAD_FAST                7 (marker_height)
+           1140 LOAD_CONST               4 (2.0)
+           1142 BINARY_OP               11 (/)
+           1146 CALL                     3
+           1154 POP_TOP
+
+292        1156 LOAD_GLOBAL             17 (NULL + _end)
+           1166 LOAD_FAST                2 (painter)
+           1168 CALL                     1
+           1176 POP_TOP
+           1178 RETURN_CONST             0 (None)
+        >> 1180 PUSH_EXC_INFO
+           1182 LOAD_GLOBAL             17 (NULL + _end)
+           1192 LOAD_FAST                2 (painter)
+           1194 CALL                     1
+           1202 POP_TOP
+           1204 RERAISE                  0
+        >> 1206 COPY                     3
+           1208 POP_EXCEPT
+           1210 RERAISE                  1
+ExceptionTable:
+  26 to 250 -> 1180 [0]
+  278 to 1154 -> 1180 [0]
+  1180 to 1204 -> 1206 [1] lasti
+
+======================================================================
+NESTED: _load_tokens
+======================================================================
+ 25           0 RESUME                   0
+
+ 27           2 NOP
+
+ 28           4 LOAD_GLOBAL              1 (NULL + load_tokens)
+             14 CALL                     0
+             22 STORE_FAST               0 (data)
+
+ 31          24 LOAD_GLOBAL              7 (NULL + isinstance)
+             34 LOAD_FAST                0 (data)
+             36 LOAD_GLOBAL              8 (dict)
+             46 CALL                     2
+             54 POP_JUMP_IF_FALSE        2 (to 60)
+             56 LOAD_FAST                0 (data)
+             58 RETURN_VALUE
+        >>   60 BUILD_MAP                0
+             62 RETURN_VALUE
+        >>   64 PUSH_EXC_INFO
+
+ 29          66 LOAD_GLOBAL              2 (OSError)
+             76 LOAD_GLOBAL              4 (ValueError)
+             86 BUILD_TUPLE              2
+             88 CHECK_EXC_MATCH
+             90 POP_JUMP_IF_FALSE        5 (to 102)
+             92 POP_TOP
+
+ 30          94 BUILD_MAP                0
+             96 SWAP                     2
+             98 POP_EXCEPT
+            100 RETURN_VALUE
+
+ 29     >>  102 RERAISE                  0
+        >>  104 COPY                     3
+            106 POP_EXCEPT
+            108 RERAISE                  1
+ExceptionTable:
+  4 to 22 -> 64 [0]
+  64 to 96 -> 104 [1] lasti
+  102 to 102 -> 104 [1] lasti
+
+======================================================================
+NESTED: _token
+======================================================================
+ 37           0 RESUME                   0
+
+ 38           2 LOAD_GLOBAL              0 (_TOKENS)
+             12 STORE_FAST               1 (node)
+
+ 39          14 NOP
+
+ 40          16 LOAD_FAST                0 (path)
+             18 GET_ITER
+        >>   20 FOR_ITER                 7 (to 38)
+             24 STORE_FAST               2 (key)
+
+ 41          26 LOAD_FAST                1 (node)
+             28 LOAD_FAST                2 (key)
+             30 BINARY_SUBSCR
+             34 STORE_FAST               1 (node)
+             36 JUMP_BACKWARD            9 (to 20)
+
+ 40     >>   38 END_FOR
+
+ 42          40 LOAD_GLOBAL              3 (NULL + isinstance)
+             50 LOAD_FAST                1 (node)
+             52 LOAD_GLOBAL              4 (str)
+             62 CALL                     2
+             70 POP_JUMP_IF_FALSE        2 (to 76)
+
+ 43          72 LOAD_FAST                1 (node)
+             74 RETURN_VALUE
+
+ 44     >>   76 LOAD_FAST                1 (node)
+             78 LOAD_CONST               1 ('value')
+             80 BINARY_SUBSCR
+             84 RETURN_VALUE
+        >>   86 PUSH_EXC_INFO
+
+ 45          88 LOAD_GLOBAL              6 (KeyError)
+             98 LOAD_GLOBAL              8 (TypeError)
+            108 LOAD_GLOBAL             10 (AttributeError)
+            118 BUILD_TUPLE              3
+            120 CHECK_EXC_MATCH
+            122 POP_JUMP_IF_FALSE        3 (to 130)
+            124 POP_TOP
+
+ 46         126 POP_EXCEPT
+            128 RETURN_CONST             2 ('')
+
+ 45     >>  130 RERAISE                  0
+        >>  132 COPY                     3
+            134 POP_EXCEPT
+            136 RERAISE                  1
+ExceptionTable:
+  16 to 72 -> 86 [0]
+  76 to 82 -> 86 [0]
+  86 to 124 -> 132 [1] lasti
+  130 to 130 -> 132 [1] lasti
+
+======================================================================
+NESTED: _token_color
+======================================================================
+ 49           0 RESUME                   0
+
+ 50           2 LOAD_GLOBAL              1 (NULL + QColor)
+             12 LOAD_GLOBAL              3 (NULL + _token)
+             22 LOAD_FAST                0 (path)
+             24 CALL_FUNCTION_EX         0
+             26 CALL                     1
+             34 STORE_FAST               1 (color)
+
+ 51          36 LOAD_FAST                1 (color)
+             38 LOAD_ATTR                5 (NULL|self + isValid)
+             58 CALL                     0
+             66 POP_JUMP_IF_FALSE        2 (to 72)
+
+ 52          68 LOAD_FAST                1 (color)
+             70 RETURN_VALUE
+
+ 55     >>   72 LOAD_FAST                0 (path)
+             74 LOAD_CONST               1 (('color', 'text'))
+             76 COMPARE_OP              40 (==)
+             80 POP_JUMP_IF_FALSE       13 (to 108)
+
+ 56          82 LOAD_GLOBAL              1 (NULL + QColor)
+             92 LOAD_CONST               2 (255)
+             94 LOAD_CONST               2 (255)
+             96 LOAD_CONST               2 (255)
+             98 CALL                     3
+            106 RETURN_VALUE
+
+ 57     >>  108 LOAD_GLOBAL              1 (NULL + QColor)
+            118 LOAD_CONST               3 (0)
+            120 LOAD_CONST               3 (0)
+            122 LOAD_CONST               3 (0)
+            124 CALL                     3
+            132 RETURN_VALUE
+
+======================================================================
+NESTED: _pill_radius
+======================================================================
+ 60           0 RESUME                   0
+
+ 61           2 NOP
+
+ 62           4 LOAD_GLOBAL              1 (NULL + float)
+             14 LOAD_GLOBAL              2 (_TOKENS)
+             24 LOAD_CONST               1 ('radius')
+             26 BINARY_SUBSCR
+             30 LOAD_CONST               2 ('pill')
+             32 BINARY_SUBSCR
+             36 CALL                     1
+             44 STORE_FAST               0 (radius)
+
+ 65          46 LOAD_FAST                0 (radius)
+             48 LOAD_FAST                0 (radius)
+             50 COMPARE_OP              55 (!=)
+             54 POP_JUMP_IF_TRUE         5 (to 66)
+             56 LOAD_FAST                0 (radius)
+             58 LOAD_CONST               4 (0)
+             60 COMPARE_OP               2 (<)
+             64 POP_JUMP_IF_FALSE        1 (to 68)
+
+ 66     >>   66 RETURN_CONST             3 (8.0)
+
+ 67     >>   68 LOAD_FAST                0 (radius)
+             70 RETURN_VALUE
+        >>   72 PUSH_EXC_INFO
+
+ 63          74 LOAD_GLOBAL              4 (KeyError)
+             84 LOAD_GLOBAL              6 (TypeError)
+             94 LOAD_GLOBAL              8 (ValueError)
+            104 BUILD_TUPLE              3
+            106 CHECK_EXC_MATCH
+            108 POP_JUMP_IF_FALSE        3 (to 116)
+            110 POP_TOP
+
+ 64         112 POP_EXCEPT
+            114 RETURN_CONST             3 (8.0)
+
+ 63     >>  116 RERAISE                  0
+        >>  118 COPY                     3
+            120 POP_EXCEPT
+            122 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 72 [0]
+  72 to 110 -> 118 [1] lasti
+  116 to 116 -> 118 [1] lasti
+
+======================================================================
+NESTED: _end
+======================================================================
+ 70           0 RESUME                   0
+
+ 72           2 LOAD_FAST                0 (painter)
+              4 LOAD_ATTR                1 (NULL|self + isActive)
+             24 CALL                     0
+             32 POP_JUMP_IF_FALSE       17 (to 68)
+
+ 73          34 LOAD_FAST                0 (painter)
+             36 LOAD_ATTR                3 (NULL|self + end)
+             56 CALL                     0
+             64 POP_TOP
+             66 RETURN_CONST             1 (None)
+
+ 72     >>   68 RETURN_CONST             1 (None)
+
+======================================================================
+NESTED: ColorWheel
+======================================================================
+              0 MAKE_CELL                0 (__class__)
+
+ 76           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('ColorWheel')
+             10 STORE_NAME               2 (__qualname__)
+
+ 77          12 LOAD_CONST               1 ('Hue/saturation disc picker.\n\n    Hue is the angle measured from the +x axis, increasing counter-clockwise.\n    Saturation is the normalised distance from the centre.\n\n    Parameters\n    ----------\n    parent:\n        Optional parent widget.\n    ')
+             14 STORE_NAME               3 (__doc__)
+
+ 88          16 PUSH_NULL
+             18 LOAD_NAME                4 (Signal)
+             20 LOAD_NAME                5 (QColor)
+             22 CALL                     1
+             30 STORE_NAME               6 (colorChanged)
+
+ 90          32 LOAD_CONST              20 ((None,))
+             34 LOAD_CONST               3 ('parent')
+             36 LOAD_NAME                7 (Optional)
+             38 LOAD_NAME                8 (QWidget)
+             40 BINARY_SUBSCR
+             44 LOAD_CONST               4 ('return')
+             46 LOAD_CONST               2 (None)
+             48 BUILD_TUPLE              4
+             50 LOAD_CLOSURE             0 (__class__)
+             52 BUILD_TUPLE              1
+             54 LOAD_CONST               5 (<code object __init__ at 0x000001EFB8993050, file "modmaker\colorwheel.py", line 90>)
+             56 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             58 STORE_NAME               9 (__init__)
+
+102          60 LOAD_CONST              21 (('return', None))
+             62 LOAD_CONST               6 (<code object _update_geometry at 0x000001EFB8BEF0A0, file "modmaker\colorwheel.py", line 102>)
+             64 MAKE_FUNCTION            4 (annotations)
+             66 STORE_NAME              10 (_update_geometry)
+
+106          68 LOAD_CONST              21 (('return', None))
+             70 LOAD_CLOSURE             0 (__class__)
+             72 BUILD_TUPLE              1
+             74 LOAD_CONST               7 (<code object resizeEvent at 0x000001EFB8C3E010, file "modmaker\colorwheel.py", line 106>)
+             76 MAKE_FUNCTION           12 (annotations, closure)
+             78 STORE_NAME              11 (resizeEvent)
+
+110          80 LOAD_CONST               8 ('x')
+             82 LOAD_NAME               12 (float)
+             84 LOAD_CONST               9 ('y')
+             86 LOAD_NAME               12 (float)
+             88 LOAD_CONST               4 ('return')
+             90 LOAD_NAME                7 (Optional)
+             92 LOAD_NAME               13 (Tuple)
+             94 LOAD_NAME               14 (int)
+             96 LOAD_NAME               14 (int)
+             98 BUILD_TUPLE              2
+            100 BINARY_SUBSCR
+            104 BINARY_SUBSCR
+            108 BUILD_TUPLE              6
+            110 LOAD_CONST              10 (<code object hsv_at at 0x000001EFB85391A0, file "modmaker\colorwheel.py", line 110>)
+            112 MAKE_FUNCTION            4 (annotations)
+            114 STORE_NAME              15 (hsv_at)
+
+127         116 LOAD_CONST              11 ('color')
+            118 LOAD_NAME                5 (QColor)
+            120 LOAD_CONST               4 ('return')
+            122 LOAD_NAME               16 (QPointF)
+            124 BUILD_TUPLE              4
+            126 LOAD_CONST              12 (<code object pos_for at 0x000001EFB89A4EE0, file "modmaker\colorwheel.py", line 127>)
+            128 MAKE_FUNCTION            4 (annotations)
+            130 STORE_NAME              17 (pos_for)
+
+139         132 LOAD_CONST               4 ('return')
+            134 LOAD_NAME                5 (QColor)
+            136 BUILD_TUPLE              2
+            138 LOAD_CONST              13 (<code object color at 0x000001EFB8C39E30, file "modmaker\colorwheel.py", line 139>)
+            140 MAKE_FUNCTION            4 (annotations)
+            142 STORE_NAME              18 (color)
+
+143         144 LOAD_CONST              11 ('color')
+            146 LOAD_NAME                5 (QColor)
+            148 LOAD_CONST               4 ('return')
+            150 LOAD_CONST               2 (None)
+            152 BUILD_TUPLE              4
+            154 LOAD_CONST              14 (<code object setColor at 0x000001EFB8994160, file "modmaker\colorwheel.py", line 143>)
+            156 MAKE_FUNCTION            4 (annotations)
+            158 STORE_NAME              19 (setColor)
+
+156         160 LOAD_CONST              21 (('return', None))
+            162 LOAD_CONST              15 (<code object mousePressEvent at 0x000001EFB8C3DBD0, file "modmaker\colorwheel.py", line 156>)
+            164 MAKE_FUNCTION            4 (annotations)
+            166 STORE_NAME              20 (mousePressEvent)
+
+159         168 LOAD_CONST              21 (('return', None))
+            170 LOAD_CONST              16 (<code object mouseMoveEvent at 0x000001EFB8C4CC10, file "modmaker\colorwheel.py", line 159>)
+            172 MAKE_FUNCTION            4 (annotations)
+            174 STORE_NAME              21 (mouseMoveEvent)
+
+163         176 LOAD_CONST              17 ('pos')
+            178 LOAD_NAME               16 (QPointF)
+            180 LOAD_CONST               4 ('return')
+            182 LOAD_CONST               2 (None)
+            184 BUILD_TUPLE              4
+            186 LOAD_CONST              18 (<code object _handle_mouse at 0x000001EFB8D3E380, file "modmaker\colorwheel.py", line 163>)
+            188 MAKE_FUNCTION            4 (annotations)
+            190 STORE_NAME              22 (_handle_mouse)
+
+172         192 LOAD_CONST              21 (('return', None))
+            194 LOAD_CONST              19 (<code object paintEvent at 0x000001EFB8A62870, file "modmaker\colorwheel.py", line 172>)
+            196 MAKE_FUNCTION            4 (annotations)
+            198 STORE_NAME              23 (paintEvent)
+            200 LOAD_CLOSURE             0 (__class__)
+            202 COPY                     1
+            204 STORE_NAME              24 (__classcell__)
+            206 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001EFB8993050, file "modmaker\colorwheel.py", line 90>:
+              0 COPY_FREE_VARS           1
+
+ 90           2 RESUME                   0
+
+ 91           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               2 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                1 (parent)
+             24 CALL                     1
+             32 POP_TOP
+
+ 92          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + setObjectName)
+             56 LOAD_CONST               1 ('color_wheel')
+             58 CALL                     1
+             66 POP_TOP
+
+ 93          68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                7 (NULL|self + setFixedSize)
+             90 LOAD_CONST               2 (220)
+             92 LOAD_CONST               2 (220)
+             94 CALL                     2
+            102 POP_TOP
+
+ 94         104 LOAD_FAST                0 (self)
+            106 LOAD_ATTR                9 (NULL|self + setSizePolicy)
+            126 LOAD_GLOBAL             10 (QSizePolicy)
+            136 LOAD_ATTR               12 (Fixed)
+            156 LOAD_GLOBAL             10 (QSizePolicy)
+            166 LOAD_ATTR               12 (Fixed)
+            186 CALL                     2
+            194 POP_TOP
+
+ 95         196 LOAD_FAST                0 (self)
+            198 LOAD_ATTR               15 (NULL|self + setCursor)
+            218 LOAD_GLOBAL             16 (Qt)
+            228 LOAD_ATTR               18 (CursorShape)
+            248 LOAD_ATTR               20 (CrossCursor)
+            268 CALL                     1
+            276 POP_TOP
+
+ 97         278 LOAD_GLOBAL             23 (NULL + QColor)
+            288 LOAD_ATTR               24 (fromHsv)
+            308 LOAD_CONST               3 (0)
+            310 LOAD_CONST               4 (255)
+            312 LOAD_CONST               4 (255)
+            314 CALL                     3
+            322 LOAD_FAST                0 (self)
+            324 STORE_ATTR              13 (_color)
+
+ 98         334 LOAD_GLOBAL             29 (NULL + QPointF)
+            344 CALL                     0
+            352 LOAD_FAST                0 (self)
+            354 STORE_ATTR              15 (_center)
+
+ 99         364 LOAD_CONST               5 (0.0)
+            366 LOAD_FAST                0 (self)
+            368 STORE_ATTR              16 (_radius)
+
+100         378 LOAD_FAST                0 (self)
+            380 LOAD_ATTR               35 (NULL|self + _update_geometry)
+            400 CALL                     0
+            408 POP_TOP
+            410 RETURN_CONST             0 (None)
+
+Disassembly of <code object _update_geometry at 0x000001EFB8BEF0A0, file "modmaker\colorwheel.py", line 102>:
+102           0 RESUME                   0
+
+103           2 LOAD_GLOBAL              1 (NULL + QPointF)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + width)
+             34 CALL                     0
+             42 LOAD_CONST               1 (2.0)
+             44 BINARY_OP               11 (/)
+             48 LOAD_FAST                0 (self)
+             50 LOAD_ATTR                5 (NULL|self + height)
+             70 CALL                     0
+             78 LOAD_CONST               1 (2.0)
+             80 BINARY_OP               11 (/)
+             84 CALL                     2
+             92 LOAD_FAST                0 (self)
+             94 STORE_ATTR               3 (_center)
+
+104         104 LOAD_GLOBAL              9 (NULL + min)
+            114 LOAD_FAST                0 (self)
+            116 LOAD_ATTR                3 (NULL|self + width)
+            136 CALL                     0
+            144 LOAD_FAST                0 (self)
+            146 LOAD_ATTR                5 (NULL|self + height)
+            166 CALL                     0
+            174 CALL                     2
+            182 LOAD_CONST               1 (2.0)
+            184 BINARY_OP               11 (/)
+            188 LOAD_FAST                0 (self)
+            190 STORE_ATTR               5 (_radius)
+            200 RETURN_CONST             0 (None)
+
+Disassembly of <code object resizeEvent at 0x000001EFB8C3E010, file "modmaker\colorwheel.py", line 106>:
+              0 COPY_FREE_VARS           1
+
+106           2 RESUME                   0
+
+107           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                1 (NULL|self + _update_geometry)
+             26 CALL                     0
+             34 POP_TOP
+
+108          36 LOAD_GLOBAL              2 (super)
+             46 LOAD_DEREF               2 (__class__)
+             48 LOAD_FAST                0 (self)
+             50 LOAD_SUPER_ATTR          9 (NULL|self + resizeEvent)
+             54 LOAD_FAST                1 (event)
+             56 CALL                     1
+             64 POP_TOP
+             66 RETURN_CONST             0 (None)
+
+Disassembly of <code object hsv_at at 0x000001EFB85391A0, file "modmaker\colorwheel.py", line 110>:
+110           0 RESUME                   0
+
+116           2 LOAD_GLOBAL              1 (NULL + float)
+             12 LOAD_FAST                1 (x)
+             14 CALL                     1
+             22 LOAD_FAST                0 (self)
+             24 LOAD_ATTR                2 (_center)
+             44 LOAD_ATTR                5 (NULL|self + x)
+             64 CALL                     0
+             72 BINARY_OP               10 (-)
+             76 STORE_FAST               3 (dx)
+
+117          78 LOAD_GLOBAL              1 (NULL + float)
+             88 LOAD_FAST                2 (y)
+             90 CALL                     1
+             98 LOAD_FAST                0 (self)
+            100 LOAD_ATTR                2 (_center)
+            120 LOAD_ATTR                7 (NULL|self + y)
+            140 CALL                     0
+            148 BINARY_OP               10 (-)
+            152 STORE_FAST               4 (dy)
+
+118         154 LOAD_GLOBAL              9 (NULL + math)
+            164 LOAD_ATTR               10 (hypot)
+            184 LOAD_FAST                3 (dx)
+            186 LOAD_FAST                4 (dy)
+            188 CALL                     2
+            196 STORE_FAST               5 (distance)
+
+119         198 LOAD_FAST                5 (distance)
+            200 LOAD_FAST                0 (self)
+            202 LOAD_ATTR               12 (_radius)
+            222 COMPARE_OP              68 (>)
+            226 POP_JUMP_IF_FALSE        1 (to 230)
+
+120         228 RETURN_CONST             1 (None)
+
+122     >>  230 LOAD_GLOBAL              9 (NULL + math)
+            240 LOAD_ATTR               14 (degrees)
+            260 LOAD_GLOBAL              9 (NULL + math)
+            270 LOAD_ATTR               16 (atan2)
+            290 LOAD_FAST                4 (dy)
+            292 UNARY_NEGATIVE
+            294 LOAD_FAST                3 (dx)
+            296 CALL                     2
+            304 CALL                     1
+            312 STORE_FAST               6 (angle)
+
+123         314 LOAD_GLOBAL             19 (NULL + int)
+            324 LOAD_GLOBAL             21 (NULL + round)
+            334 LOAD_FAST                6 (angle)
+            336 CALL                     1
+            344 CALL                     1
+            352 LOAD_CONST               2 (360)
+            354 BINARY_OP                6 (%)
+            358 STORE_FAST               7 (hue)
+
+124         360 LOAD_GLOBAL             23 (NULL + min)
+            370 LOAD_CONST               3 (255)
+            372 LOAD_GLOBAL             19 (NULL + int)
+            382 LOAD_GLOBAL             21 (NULL + round)
+            392 LOAD_FAST                5 (distance)
+            394 LOAD_FAST                0 (self)
+            396 LOAD_ATTR               12 (_radius)
+            416 BINARY_OP               11 (/)
+            420 LOAD_CONST               3 (255)
+            422 BINARY_OP                5 (*)
+            426 CALL                     1
+            434 CALL                     1
+            442 CALL                     2
+            450 STORE_FAST               8 (saturation)
+
+125         452 LOAD_FAST                7 (hue)
+            454 LOAD_FAST                8 (saturation)
+            456 BUILD_TUPLE              2
+            458 RETURN_VALUE
+
+Disassembly of <code object pos_for at 0x000001EFB89A4EE0, file "modmaker\colorwheel.py", line 127>:
+127           0 RESUME                   0
+
+129           2 LOAD_FAST                1 (color)
+              4 LOAD_ATTR                1 (NULL|self + hsvHue)
+             24 CALL                     0
+             32 STORE_FAST               2 (hue)
+
+130          34 LOAD_FAST                1 (color)
+             36 LOAD_ATTR                3 (NULL|self + hsvSaturation)
+             56 CALL                     0
+             64 STORE_FAST               3 (saturation)
+
+131          66 LOAD_FAST                2 (hue)
+             68 LOAD_CONST               1 (0)
+             70 COMPARE_OP               2 (<)
+             74 POP_JUMP_IF_FALSE        2 (to 80)
+
+132          76 LOAD_CONST               1 (0)
+             78 STORE_FAST               2 (hue)
+
+133     >>   80 LOAD_GLOBAL              5 (NULL + math)
+             90 LOAD_ATTR                6 (radians)
+            110 LOAD_FAST                2 (hue)
+            112 CALL                     1
+            120 STORE_FAST               4 (angle)
+
+134         122 LOAD_FAST                3 (saturation)
+            124 LOAD_CONST               2 (255.0)
+            126 BINARY_OP               11 (/)
+            130 LOAD_FAST                0 (self)
+            132 LOAD_ATTR                8 (_radius)
+            152 BINARY_OP                5 (*)
+            156 STORE_FAST               5 (distance)
+
+135         158 LOAD_FAST                0 (self)
+            160 LOAD_ATTR               10 (_center)
+            180 LOAD_ATTR               13 (NULL|self + x)
+            200 CALL                     0
+            208 LOAD_FAST                5 (distance)
+            210 LOAD_GLOBAL              5 (NULL + math)
+            220 LOAD_ATTR               14 (cos)
+            240 LOAD_FAST                4 (angle)
+            242 CALL                     1
+            250 BINARY_OP                5 (*)
+            254 BINARY_OP                0 (+)
+            258 STORE_FAST               6 (x)
+
+136         260 LOAD_FAST                0 (self)
+            262 LOAD_ATTR               10 (_center)
+            282 LOAD_ATTR               17 (NULL|self + y)
+            302 CALL                     0
+            310 LOAD_FAST                5 (distance)
+            312 LOAD_GLOBAL              5 (NULL + math)
+            322 LOAD_ATTR               18 (sin)
+            342 LOAD_FAST                4 (angle)
+            344 CALL                     1
+            352 BINARY_OP                5 (*)
+            356 BINARY_OP               10 (-)
+            360 STORE_FAST               7 (y)
+
+137         362 LOAD_GLOBAL             21 (NULL + QPointF)
+            372 LOAD_FAST                6 (x)
+            374 LOAD_FAST                7 (y)
+            376 CALL                     2
+            384 RETURN_VALUE
+
+Disassembly of <code object color at 0x000001EFB8C39E30, file "modmaker\colorwheel.py", line 139>:
+139           0 RESUME                   0
+
+141           2 LOAD_GLOBAL              1 (NULL + QColor)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (_color)
+             34 CALL                     1
+             42 RETURN_VALUE
+
+Disassembly of <code object setColor at 0x000001EFB8994160, file "modmaker\colorwheel.py", line 143>:
+143           0 RESUME                   0
+
+145           2 LOAD_FAST                1 (color)
+              4 LOAD_ATTR                1 (NULL|self + hsvHue)
+             24 CALL                     0
+             32 STORE_FAST               2 (hue)
+
+146          34 LOAD_FAST                2 (hue)
+             36 LOAD_CONST               1 (0)
+             38 COMPARE_OP               2 (<)
+             42 POP_JUMP_IF_FALSE       33 (to 110)
+
+147          44 LOAD_FAST                0 (self)
+             46 LOAD_ATTR                2 (_color)
+             66 LOAD_ATTR                1 (NULL|self + hsvHue)
+             86 CALL                     0
+             94 STORE_FAST               2 (hue)
+
+148          96 LOAD_FAST                2 (hue)
+             98 LOAD_CONST               1 (0)
+            100 COMPARE_OP               2 (<)
+            104 POP_JUMP_IF_FALSE        2 (to 110)
+
+149         106 LOAD_CONST               1 (0)
+            108 STORE_FAST               2 (hue)
+
+150     >>  110 LOAD_GLOBAL              5 (NULL + max)
+            120 LOAD_CONST               1 (0)
+            122 LOAD_GLOBAL              7 (NULL + min)
+            132 LOAD_CONST               2 (255)
+            134 LOAD_FAST                1 (color)
+            136 LOAD_ATTR                9 (NULL|self + hsvSaturation)
+            156 CALL                     0
+            164 CALL                     2
+            172 CALL                     2
+            180 STORE_FAST               3 (saturation)
+
+151         182 LOAD_FAST                0 (self)
+            184 LOAD_ATTR                2 (_color)
+            204 LOAD_ATTR               11 (NULL|self + value)
+            224 CALL                     0
+            232 STORE_FAST               4 (value)
+
+152         234 LOAD_GLOBAL             13 (NULL + QColor)
+            244 LOAD_ATTR               14 (fromHsv)
+            264 LOAD_FAST                2 (hue)
+            266 LOAD_CONST               3 (360)
+            268 BINARY_OP                6 (%)
+            272 LOAD_FAST                3 (saturation)
+            274 LOAD_FAST                4 (value)
+            276 CALL                     3
+            284 LOAD_FAST                0 (self)
+            286 STORE_ATTR               1 (_color)
+
+153         296 LOAD_FAST                0 (self)
+            298 LOAD_ATTR               17 (NULL|self + update)
+            318 CALL                     0
+            326 POP_TOP
+
+154         328 LOAD_FAST                0 (self)
+            330 LOAD_ATTR               18 (colorChanged)
+            350 LOAD_ATTR               21 (NULL|self + emit)
+            370 LOAD_GLOBAL             13 (NULL + QColor)
+            380 LOAD_FAST                0 (self)
+            382 LOAD_ATTR                2 (_color)
+            402 CALL                     1
+            410 CALL                     1
+            418 POP_TOP
+            420 RETURN_CONST             4 (None)
+
+Disassembly of <code object mousePressEvent at 0x000001EFB8C3DBD0, file "modmaker\colorwheel.py", line 156>:
+156           0 RESUME                   0
+
+157           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _handle_mouse)
+             24 LOAD_FAST                1 (event)
+             26 LOAD_ATTR                3 (NULL|self + position)
+             46 CALL                     0
+             54 CALL                     1
+             62 POP_TOP
+             64 RETURN_CONST             0 (None)
+
+Disassembly of <code object mouseMoveEvent at 0x000001EFB8C4CC10, file "modmaker\colorwheel.py", line 159>:
+159           0 RESUME                   0
+
+160           2 LOAD_FAST                1 (event)
+              4 LOAD_ATTR                1 (NULL|self + buttons)
+             24 CALL                     0
+             32 POP_JUMP_IF_FALSE       32 (to 98)
+
+161          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                3 (NULL|self + _handle_mouse)
+             56 LOAD_FAST                1 (event)
+             58 LOAD_ATTR                5 (NULL|self + position)
+             78 CALL                     0
+             86 CALL                     1
+             94 POP_TOP
+             96 RETURN_CONST             0 (None)
+
+160     >>   98 RETURN_CONST             0 (None)
+
+Disassembly of <code object _handle_mouse at 0x000001EFB8D3E380, file "modmaker\colorwheel.py", line 163>:
+163           0 RESUME                   0
+
+164           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + hsv_at)
+             24 LOAD_FAST                1 (pos)
+             26 LOAD_ATTR                3 (NULL|self + x)
+             46 CALL                     0
+             54 LOAD_FAST                1 (pos)
+             56 LOAD_ATTR                5 (NULL|self + y)
+             76 CALL                     0
+             84 CALL                     2
+             92 STORE_FAST               2 (hsv)
+
+165          94 LOAD_FAST                2 (hsv)
+             96 POP_JUMP_IF_NOT_NONE     1 (to 100)
+
+166          98 RETURN_CONST             0 (None)
+
+167     >>  100 LOAD_FAST                2 (hsv)
+            102 UNPACK_SEQUENCE          2
+            106 STORE_FAST               3 (hue)
+            108 STORE_FAST               4 (saturation)
+
+168         110 LOAD_GLOBAL              7 (NULL + QColor)
+            120 LOAD_ATTR                8 (fromHsv)
+            140 LOAD_FAST                3 (hue)
+            142 LOAD_FAST                4 (saturation)
+            144 LOAD_FAST                0 (self)
+            146 LOAD_ATTR               10 (_color)
+            166 LOAD_ATTR               13 (NULL|self + value)
+            186 CALL                     0
+            194 CALL                     3
+            202 LOAD_FAST                0 (self)
+            204 STORE_ATTR               5 (_color)
+
+169         214 LOAD_FAST                0 (self)
+            216 LOAD_ATTR               14 (colorChanged)
+            236 LOAD_ATTR               17 (NULL|self + emit)
+            256 LOAD_GLOBAL              7 (NULL + QColor)
+            266 LOAD_FAST                0 (self)
+            268 LOAD_ATTR               10 (_color)
+            288 CALL                     1
+            296 CALL                     1
+            304 POP_TOP
+
+170         306 LOAD_FAST                0 (self)
+            308 LOAD_ATTR               19 (NULL|self + update)
+            328 CALL                     0
+            336 POP_TOP
+            338 RETURN_CONST             0 (None)
+
+Disassembly of <code object paintEvent at 0x000001EFB8A62870, file "modmaker\colorwheel.py", line 172>:
+172           0 RESUME                   0
+
+173           2 LOAD_GLOBAL              1 (NULL + QPainter)
+             12 LOAD_FAST                0 (self)
+             14 CALL                     1
+             22 STORE_FAST               2 (painter)
+
+174          24 NOP
+
+175          26 LOAD_FAST                2 (painter)
+             28 LOAD_ATTR                3 (NULL|self + setRenderHint)
+             48 LOAD_GLOBAL              0 (QPainter)
+             58 LOAD_ATTR                4 (RenderHint)
+             78 LOAD_ATTR                6 (Antialiasing)
+             98 CALL                     1
+            106 POP_TOP
+
+177         108 LOAD_GLOBAL              9 (NULL + QPainterPath)
+            118 CALL                     0
+            126 STORE_FAST               3 (disc)
+
+178         128 LOAD_FAST                3 (disc)
+            130 LOAD_ATTR               11 (NULL|self + addEllipse)
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR               12 (_center)
+            172 LOAD_FAST                0 (self)
+            174 LOAD_ATTR               14 (_radius)
+            194 LOAD_FAST                0 (self)
+            196 LOAD_ATTR               14 (_radius)
+            216 CALL                     3
+            224 POP_TOP
+
+179         226 LOAD_FAST                2 (painter)
+            228 LOAD_ATTR               17 (NULL|self + setClipPath)
+            248 LOAD_FAST                3 (disc)
+            250 CALL                     1
+            258 POP_TOP
+
+182         260 LOAD_GLOBAL             19 (NULL + QConicalGradient)
+            270 LOAD_FAST                0 (self)
+            272 LOAD_ATTR               12 (_center)
+            292 LOAD_CONST               1 (0.0)
+            294 CALL                     2
+            302 STORE_FAST               4 (conic)
+
+183         304 LOAD_CONST               2 ((0, 60, 120, 180, 240, 300))
+            306 GET_ITER
+        >>  308 FOR_ITER                44 (to 400)
+            312 STORE_FAST               5 (hue)
+
+184         314 LOAD_FAST                4 (conic)
+            316 LOAD_ATTR               21 (NULL|self + setColorAt)
+            336 LOAD_FAST                5 (hue)
+            338 LOAD_CONST               3 (360.0)
+            340 BINARY_OP               11 (/)
+            344 LOAD_GLOBAL             23 (NULL + QColor)
+            354 LOAD_ATTR               24 (fromHsv)
+            374 LOAD_FAST                5 (hue)
+            376 LOAD_CONST               4 (255)
+            378 LOAD_CONST               4 (255)
+            380 CALL                     3
+            388 CALL                     2
+            396 POP_TOP
+            398 JUMP_BACKWARD           46 (to 308)
+
+183     >>  400 END_FOR
+
+185         402 LOAD_FAST                4 (conic)
+            404 LOAD_ATTR               21 (NULL|self + setColorAt)
+            424 LOAD_CONST               5 (1.0)
+            426 LOAD_GLOBAL             23 (NULL + QColor)
+            436 LOAD_ATTR               24 (fromHsv)
+            456 LOAD_CONST               6 (0)
+            458 LOAD_CONST               4 (255)
+            460 LOAD_CONST               4 (255)
+            462 CALL                     3
+            470 CALL                     2
+            478 POP_TOP
+
+186         480 LOAD_FAST                2 (painter)
+            482 LOAD_ATTR               27 (NULL|self + fillRect)
+            502 LOAD_FAST                0 (self)
+            504 LOAD_ATTR               29 (NULL|self + rect)
+            524 CALL                     0
+            532 LOAD_FAST                4 (conic)
+            534 CALL                     2
+            542 POP_TOP
+
+189         544 LOAD_GLOBAL             31 (NULL + QRadialGradient)
+            554 LOAD_FAST                0 (self)
+            556 LOAD_ATTR               12 (_center)
+            576 LOAD_FAST                0 (self)
+            578 LOAD_ATTR               14 (_radius)
+            598 CALL                     2
+            606 STORE_FAST               6 (radial)
+
+190         608 LOAD_FAST                6 (radial)
+            610 LOAD_ATTR               21 (NULL|self + setColorAt)
+            630 LOAD_CONST               1 (0.0)
+            632 LOAD_GLOBAL             33 (NULL + _token_color)
+            642 LOAD_CONST               7 ('color')
+            644 LOAD_CONST               8 ('text')
+            646 CALL                     2
+            654 CALL                     2
+            662 POP_TOP
+
+191         664 LOAD_FAST                6 (radial)
+            666 LOAD_ATTR               21 (NULL|self + setColorAt)
+            686 LOAD_CONST               5 (1.0)
+            688 LOAD_GLOBAL             23 (NULL + QColor)
+            698 LOAD_CONST               4 (255)
+            700 LOAD_CONST               4 (255)
+            702 LOAD_CONST               4 (255)
+            704 LOAD_CONST               6 (0)
+            706 CALL                     4
+            714 CALL                     2
+            722 POP_TOP
+
+192         724 LOAD_FAST                2 (painter)
+            726 LOAD_ATTR               27 (NULL|self + fillRect)
+            746 LOAD_FAST                0 (self)
+            748 LOAD_ATTR               29 (NULL|self + rect)
+            768 CALL                     0
+            776 LOAD_FAST                6 (radial)
+            778 CALL                     2
+            786 POP_TOP
+
+194         788 LOAD_FAST                2 (painter)
+            790 LOAD_ATTR               35 (NULL|self + setClipping)
+            810 LOAD_CONST               9 (False)
+            812 CALL                     1
+            820 POP_TOP
+
+197         822 LOAD_FAST                0 (self)
+            824 LOAD_ATTR               37 (NULL|self + pos_for)
+            844 LOAD_FAST                0 (self)
+            846 LOAD_ATTR               38 (_color)
+            866 CALL                     1
+            874 STORE_FAST               7 (pos)
+
+198         876 LOAD_CONST              10 (11.0)
+            878 STORE_FAST               8 (marker_radius)
+
+199         880 LOAD_CONST              11 (3.0)
+            882 STORE_FAST               9 (marker_pen_width)
+
+201         884 LOAD_FAST                2 (painter)
+            886 LOAD_ATTR               41 (NULL|self + setPen)
+            906 LOAD_GLOBAL             43 (NULL + QPen)
+            916 LOAD_GLOBAL             33 (NULL + _token_color)
+            926 LOAD_CONST               7 ('color')
+            928 LOAD_CONST               8 ('text')
+            930 CALL                     2
+            938 LOAD_FAST                9 (marker_pen_width)
+            940 CALL                     2
+            948 CALL                     1
+            956 POP_TOP
+
+202         958 LOAD_FAST                2 (painter)
+            960 LOAD_ATTR               45 (NULL|self + setBrush)
+            980 LOAD_GLOBAL             46 (Qt)
+            990 LOAD_ATTR               48 (BrushStyle)
+           1010 LOAD_ATTR               50 (NoBrush)
+           1030 CALL                     1
+           1038 POP_TOP
+
+203        1040 LOAD_FAST                2 (painter)
+           1042 LOAD_ATTR               53 (NULL|self + drawEllipse)
+           1062 LOAD_FAST                7 (pos)
+           1064 LOAD_FAST                8 (marker_radius)
+           1066 LOAD_FAST                8 (marker_radius)
+           1068 CALL                     3
+           1076 POP_TOP
+
+205        1078 LOAD_GLOBAL             55 (NULL + _end)
+           1088 LOAD_FAST                2 (painter)
+           1090 CALL                     1
+           1098 POP_TOP
+           1100 RETURN_CONST             0 (None)
+        >> 1102 PUSH_EXC_INFO
+           1104 LOAD_GLOBAL             55 (NULL + _end)
+           1114 LOAD_FAST                2 (painter)
+           1116 CALL                     1
+           1124 POP_TOP
+           1126 RERAISE                  0
+        >> 1128 COPY                     3
+           1130 POP_EXCEPT
+           1132 RERAISE                  1
+ExceptionTable:
+  26 to 1076 -> 1102 [0]
+  1102 to 1126 -> 1128 [1] lasti
+
+======================================================================
+NESTED: ColorWheel.ColorWheel.__init__
+======================================================================
+              0 COPY_FREE_VARS           1
+
+ 90           2 RESUME                   0
+
+ 91           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               2 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                1 (parent)
+             24 CALL                     1
+             32 POP_TOP
+
+ 92          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + setObjectName)
+             56 LOAD_CONST               1 ('color_wheel')
+             58 CALL                     1
+             66 POP_TOP
+
+ 93          68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                7 (NULL|self + setFixedSize)
+             90 LOAD_CONST               2 (220)
+             92 LOAD_CONST               2 (220)
+             94 CALL                     2
+            102 POP_TOP
+
+ 94         104 LOAD_FAST                0 (self)
+            106 LOAD_ATTR                9 (NULL|self + setSizePolicy)
+            126 LOAD_GLOBAL             10 (QSizePolicy)
+            136 LOAD_ATTR               12 (Fixed)
+            156 LOAD_GLOBAL             10 (QSizePolicy)
+            166 LOAD_ATTR               12 (Fixed)
+            186 CALL                     2
+            194 POP_TOP
+
+ 95         196 LOAD_FAST                0 (self)
+            198 LOAD_ATTR               15 (NULL|self + setCursor)
+            218 LOAD_GLOBAL             16 (Qt)
+            228 LOAD_ATTR               18 (CursorShape)
+            248 LOAD_ATTR               20 (CrossCursor)
+            268 CALL                     1
+            276 POP_TOP
+
+ 97         278 LOAD_GLOBAL             23 (NULL + QColor)
+            288 LOAD_ATTR               24 (fromHsv)
+            308 LOAD_CONST               3 (0)
+            310 LOAD_CONST               4 (255)
+            312 LOAD_CONST               4 (255)
+            314 CALL                     3
+            322 LOAD_FAST                0 (self)
+            324 STORE_ATTR              13 (_color)
+
+ 98         334 LOAD_GLOBAL             29 (NULL + QPointF)
+            344 CALL                     0
+            352 LOAD_FAST                0 (self)
+            354 STORE_ATTR              15 (_center)
+
+ 99         364 LOAD_CONST               5 (0.0)
+            366 LOAD_FAST                0 (self)
+            368 STORE_ATTR              16 (_radius)
+
+100         378 LOAD_FAST                0 (self)
+            380 LOAD_ATTR               35 (NULL|self + _update_geometry)
+            400 CALL                     0
+            408 POP_TOP
+            410 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ColorWheel.ColorWheel._update_geometry
+======================================================================
+102           0 RESUME                   0
+
+103           2 LOAD_GLOBAL              1 (NULL + QPointF)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + width)
+             34 CALL                     0
+             42 LOAD_CONST               1 (2.0)
+             44 BINARY_OP               11 (/)
+             48 LOAD_FAST                0 (self)
+             50 LOAD_ATTR                5 (NULL|self + height)
+             70 CALL                     0
+             78 LOAD_CONST               1 (2.0)
+             80 BINARY_OP               11 (/)
+             84 CALL                     2
+             92 LOAD_FAST                0 (self)
+             94 STORE_ATTR               3 (_center)
+
+104         104 LOAD_GLOBAL              9 (NULL + min)
+            114 LOAD_FAST                0 (self)
+            116 LOAD_ATTR                3 (NULL|self + width)
+            136 CALL                     0
+            144 LOAD_FAST                0 (self)
+            146 LOAD_ATTR                5 (NULL|self + height)
+            166 CALL                     0
+            174 CALL                     2
+            182 LOAD_CONST               1 (2.0)
+            184 BINARY_OP               11 (/)
+            188 LOAD_FAST                0 (self)
+            190 STORE_ATTR               5 (_radius)
+            200 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ColorWheel.ColorWheel.resizeEvent
+======================================================================
+              0 COPY_FREE_VARS           1
+
+106           2 RESUME                   0
+
+107           4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                1 (NULL|self + _update_geometry)
+             26 CALL                     0
+             34 POP_TOP
+
+108          36 LOAD_GLOBAL              2 (super)
+             46 LOAD_DEREF               2 (__class__)
+             48 LOAD_FAST                0 (self)
+             50 LOAD_SUPER_ATTR          9 (NULL|self + resizeEvent)
+             54 LOAD_FAST                1 (event)
+             56 CALL                     1
+             64 POP_TOP
+             66 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ColorWheel.ColorWheel.hsv_at
+======================================================================
+110           0 RESUME                   0
+
+116           2 LOAD_GLOBAL              1 (NULL + float)
+             12 LOAD_FAST                1 (x)
+             14 CALL                     1
+             22 LOAD_FAST                0 (self)
+             24 LOAD_ATTR                2 (_center)
+             44 LOAD_ATTR                5 (NULL|self + x)
+             64 CALL                     0
+             72 BINARY_OP               10 (-)
+             76 STORE_FAST               3 (dx)
+
+117          78 LOAD_GLOBAL              1 (NULL + float)
+             88 LOAD_FAST                2 (y)
+             90 CALL                     1
+             98 LOAD_FAST                0 (self)
+            100 LOAD_ATTR                2 (_center)
+            120 LOAD_ATTR                7 (NULL|self + y)
+            140 CALL                     0
+            148 BINARY_OP               10 (-)
+            152 STORE_FAST               4 (dy)
+
+118         154 LOAD_GLOBAL              9 (NULL + math)
+            164 LOAD_ATTR               10 (hypot)
+            184 LOAD_FAST                3 (dx)
+            186 LOAD_FAST                4 (dy)
+            188 CALL                     2
+            196 STORE_FAST               5 (distance)
+
+119         198 LOAD_FAST                5 (distance)
+            200 LOAD_FAST                0 (self)
+            202 LOAD_ATTR               12 (_radius)
+            222 COMPARE_OP              68 (>)
+            226 POP_JUMP_IF_FALSE        1 (to 230)
+
+120         228 RETURN_CONST             1 (None)
+
+122     >>  230 LOAD_GLOBAL              9 (NULL + math)
+            240 LOAD_ATTR               14 (degrees)
+            260 LOAD_GLOBAL              9 (NULL + math)
+            270 LOAD_ATTR               16 (atan2)
+            290 LOAD_FAST                4 (dy)
+            292 UNARY_NEGATIVE
+            294 LOAD_FAST                3 (dx)
+            296 CALL                     2
+            304 CALL                     1
+            312 STORE_FAST               6 (angle)
+
+123         314 LOAD_GLOBAL             19 (NULL + int)
+            324 LOAD_GLOBAL             21 (NULL + round)
+            334 LOAD_FAST                6 (angle)
+            336 CALL                     1
+            344 CALL                     1
+            352 LOAD_CONST               2 (360)
+            354 BINARY_OP                6 (%)
+            358 STORE_FAST               7 (hue)
+
+124         360 LOAD_GLOBAL             23 (NULL + min)
+            370 LOAD_CONST               3 (255)
+            372 LOAD_GLOBAL             19 (NULL + int)
+            382 LOAD_GLOBAL             21 (NULL + round)
+            392 LOAD_FAST                5 (distance)
+            394 LOAD_FAST                0 (self)
+            396 LOAD_ATTR               12 (_radius)
+            416 BINARY_OP               11 (/)
+            420 LOAD_CONST               3 (255)
+            422 BINARY_OP                5 (*)
+            426 CALL                     1
+            434 CALL                     1
+            442 CALL                     2
+            450 STORE_FAST               8 (saturation)
+
+125         452 LOAD_FAST                7 (hue)
+            454 LOAD_FAST                8 (saturation)
+            456 BUILD_TUPLE              2
+            458 RETURN_VALUE
+
+======================================================================
+NESTED: ColorWheel.ColorWheel.pos_for
+======================================================================
+127           0 RESUME                   0
+
+129           2 LOAD_FAST                1 (color)
+              4 LOAD_ATTR                1 (NULL|self + hsvHue)
+             24 CALL                     0
+             32 STORE_FAST               2 (hue)
+
+130          34 LOAD_FAST                1 (color)
+             36 LOAD_ATTR                3 (NULL|self + hsvSaturation)
+             56 CALL                     0
+             64 STORE_FAST               3 (saturation)
+
+131          66 LOAD_FAST                2 (hue)
+             68 LOAD_CONST               1 (0)
+             70 COMPARE_OP               2 (<)
+             74 POP_JUMP_IF_FALSE        2 (to 80)
+
+132          76 LOAD_CONST               1 (0)
+             78 STORE_FAST               2 (hue)
+
+133     >>   80 LOAD_GLOBAL              5 (NULL + math)
+             90 LOAD_ATTR                6 (radians)
+            110 LOAD_FAST                2 (hue)
+            112 CALL                     1
+            120 STORE_FAST               4 (angle)
+
+134         122 LOAD_FAST                3 (saturation)
+            124 LOAD_CONST               2 (255.0)
+            126 BINARY_OP               11 (/)
+            130 LOAD_FAST                0 (self)
+            132 LOAD_ATTR                8 (_radius)
+            152 BINARY_OP                5 (*)
+            156 STORE_FAST               5 (distance)
+
+135         158 LOAD_FAST                0 (self)
+            160 LOAD_ATTR               10 (_center)
+            180 LOAD_ATTR               13 (NULL|self + x)
+            200 CALL                     0
+            208 LOAD_FAST                5 (distance)
+            210 LOAD_GLOBAL              5 (NULL + math)
+            220 LOAD_ATTR               14 (cos)
+            240 LOAD_FAST                4 (angle)
+            242 CALL                     1
+            250 BINARY_OP                5 (*)
+            254 BINARY_OP                0 (+)
+            258 STORE_FAST               6 (x)
+
+136         260 LOAD_FAST                0 (self)
+            262 LOAD_ATTR               10 (_center)
+            282 LOAD_ATTR               17 (NULL|self + y)
+            302 CALL                     0
+            310 LOAD_FAST                5 (distance)
+            312 LOAD_GLOBAL              5 (NULL + math)
+            322 LOAD_ATTR               18 (sin)
+            342 LOAD_FAST                4 (angle)
+            344 CALL                     1
+            352 BINARY_OP                5 (*)
+            356 BINARY_OP               10 (-)
+            360 STORE_FAST               7 (y)
+
+137         362 LOAD_GLOBAL             21 (NULL + QPointF)
+            372 LOAD_FAST                6 (x)
+            374 LOAD_FAST                7 (y)
+            376 CALL                     2
+            384 RETURN_VALUE
+
+======================================================================
+NESTED: ColorWheel.ColorWheel.color
+======================================================================
+139           0 RESUME                   0
+
+141           2 LOAD_GLOBAL              1 (NULL + QColor)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                2 (_color)
+             34 CALL                     1
+             42 RETURN_VALUE
+
+======================================================================
+NESTED: ColorWheel.ColorWheel.setColor
+======================================================================
+143           0 RESUME                   0
+
+145           2 LOAD_FAST                1 (color)
+              4 LOAD_ATTR                1 (NULL|self + hsvHue)
+             24 CALL                     0
+             32 STORE_FAST               2 (hue)
+
+146          34 LOAD_FAST                2 (hue)
+             36 LOAD_CONST               1 (0)
+             38 COMPARE_OP               2 (<)
+             42 POP_JUMP_IF_FALSE       33 (to 110)
+
+147          44 LOAD_FAST                0 (self)
+             46 LOAD_ATTR                2 (_color)
+             66 LOAD_ATTR                1 (NULL|self + hsvHue)
+             86 CALL                     0
+             94 STORE_FAST               2 (hue)
+
+148          96 LOAD_FAST                2 (hue)
+             98 LOAD_CONST               1 (0)
+            100 COMPARE_OP               2 (<)
+            104 POP_JUMP_IF_FALSE        2 (to 110)
+
+149         106 LOAD_CONST               1 (0)
+            108 STORE_FAST               2 (hue)
+
+150     >>  110 LOAD_GLOBAL              5 (NULL + max)
+            120 LOAD_CONST               1 (0)
+            122 LOAD_GLOBAL              7 (NULL + min)
+            132 LOAD_CONST               2 (255)
+            134 LOAD_FAST                1 (color)
+            136 LOAD_ATTR                9 (NULL|self + hsvSaturation)
+            156 CALL                     0
+            164 CALL                     2
+            172 CALL                     2
+            180 STORE_FAST               3 (saturation)
+
+151         182 LOAD_FAST                0 (self)
+            184 LOAD_ATTR                2 (_color)
+            204 LOAD_ATTR               11 (NULL|self + value)
+            224 CALL                     0
+            232 STORE_FAST               4 (value)
+
+152         234 LOAD_GLOBAL             13 (NULL + QColor)
+            244 LOAD_ATTR               14 (fromHsv)
+            264 LOAD_FAST                2 (hue)
+            266 LOAD_CONST               3 (360)
+            268 BINARY_OP                6 (%)
+            272 LOAD_FAST                3 (saturation)
+            274 LOAD_FAST                4 (value)
+            276 CALL                     3
+            284 LOAD_FAST                0 (self)
+            286 STORE_ATTR               1 (_color)
+
+153         296 LOAD_FAST                0 (self)
+            298 LOAD_ATTR               17 (NULL|self + update)
+            318 CALL                     0
+            326 POP_TOP
+
+154         328 LOAD_FAST                0 (self)
+            330 LOAD_ATTR               18 (colorChanged)
+            350 LOAD_ATTR               21 (NULL|self + emit)
+            370 LOAD_GLOBAL             13 (NULL + QColor)
+            380 LOAD_FAST                0 (self)
+            382 LOAD_ATTR                2 (_color)
+            402 CALL                     1
+            410 CALL                     1
+            418 POP_TOP
+            420 RETURN_CONST             4 (None)
+
+======================================================================
+NESTED: ColorWheel.ColorWheel.mousePressEvent
+======================================================================
+156           0 RESUME                   0
+
+157           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _handle_mouse)
+             24 LOAD_FAST                1 (event)
+             26 LOAD_ATTR                3 (NULL|self + position)
+             46 CALL                     0
+             54 CALL                     1
+             62 POP_TOP
+             64 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ColorWheel.ColorWheel.mouseMoveEvent
+======================================================================
+159           0 RESUME                   0
+
+160           2 LOAD_FAST                1 (event)
+              4 LOAD_ATTR                1 (NULL|self + buttons)
+             24 CALL                     0
+             32 POP_JUMP_IF_FALSE       32 (to 98)
+
+161          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                3 (NULL|self + _handle_mouse)
+             56 LOAD_FAST                1 (event)
+             58 LOAD_ATTR                5 (NULL|self + position)
+             78 CALL                     0
+             86 CALL                     1
+             94 POP_TOP
+             96 RETURN_CONST             0 (None)
+
+160     >>   98 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ColorWheel.ColorWheel._handle_mouse
+======================================================================
+163           0 RESUME                   0
+
+164           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + hsv_at)
+             24 LOAD_FAST                1 (pos)
+             26 LOAD_ATTR                3 (NULL|self + x)
+             46 CALL                     0
+             54 LOAD_FAST                1 (pos)
+             56 LOAD_ATTR                5 (NULL|self + y)
+             76 CALL                     0
+             84 CALL                     2
+             92 STORE_FAST               2 (hsv)
+
+165          94 LOAD_FAST                2 (hsv)
+             96 POP_JUMP_IF_NOT_NONE     1 (to 100)
+
+166          98 RETURN_CONST             0 (None)
+
+167     >>  100 LOAD_FAST                2 (hsv)
+            102 UNPACK_SEQUENCE          2
+            106 STORE_FAST               3 (hue)
+            108 STORE_FAST               4 (saturation)
+
+168         110 LOAD_GLOBAL              7 (NULL + QColor)
+            120 LOAD_ATTR                8 (fromHsv)
+            140 LOAD_FAST                3 (hue)
+            142 LOAD_FAST                4 (saturation)
+            144 LOAD_FAST                0 (self)
+            146 LOAD_ATTR               10 (_color)
+            166 LOAD_ATTR               13 (NULL|self + value)
+            186 CALL                     0
+            194 CALL                     3
+            202 LOAD_FAST                0 (self)
+            204 STORE_ATTR               5 (_color)
+
+169         214 LOAD_FAST                0 (self)
+            216 LOAD_ATTR               14 (colorChanged)
+            236 LOAD_ATTR               17 (NULL|self + emit)
+            256 LOAD_GLOBAL              7 (NULL + QColor)
+            266 LOAD_FAST                0 (self)
+            268 LOAD_ATTR               10 (_color)
+            288 CALL                     1
+            296 CALL                     1
+            304 POP_TOP
+
+170         306 LOAD_FAST                0 (self)
+            308 LOAD_ATTR               19 (NULL|self + update)
+            328 CALL                     0
+            336 POP_TOP
+            338 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ColorWheel.ColorWheel.paintEvent
+======================================================================
+172           0 RESUME                   0
+
+173           2 LOAD_GLOBAL              1 (NULL + QPainter)
+             12 LOAD_FAST                0 (self)
+             14 CALL                     1
+             22 STORE_FAST               2 (painter)
+
+174          24 NOP
+
+175          26 LOAD_FAST                2 (painter)
+             28 LOAD_ATTR                3 (NULL|self + setRenderHint)
+             48 LOAD_GLOBAL              0 (QPainter)
+             58 LOAD_ATTR                4 (RenderHint)
+             78 LOAD_ATTR                6 (Antialiasing)
+             98 CALL                     1
+            106 POP_TOP
+
+177         108 LOAD_GLOBAL              9 (NULL + QPainterPath)
+            118 CALL                     0
+            126 STORE_FAST               3 (disc)
+
+178         128 LOAD_FAST                3 (disc)
+            130 LOAD_ATTR               11 (NULL|self + addEllipse)
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR               12 (_center)
+            172 LOAD_FAST                0 (self)
+            174 LOAD_ATTR               14 (_radius)
+            194 LOAD_FAST                0 (self)
+            196 LOAD_ATTR               14 (_radius)
+            216 CALL                     3
+            224 POP_TOP
+
+179         226 LOAD_FAST                2 (painter)
+            228 LOAD_ATTR               17 (NULL|self + setClipPath)
+            248 LOAD_FAST                3 (disc)
+            250 CALL                     1
+            258 POP_TOP
+
+182         260 LOAD_GLOBAL             19 (NULL + QConicalGradient)
+            270 LOAD_FAST                0 (self)
+            272 LOAD_ATTR               12 (_center)
+            292 LOAD_CONST               1 (0.0)
+            294 CALL                     2
+            302 STORE_FAST               4 (conic)
+
+183         304 LOAD_CONST               2 ((0, 60, 120, 180, 240, 300))
+            306 GET_ITER
+        >>  308 FOR_ITER                44 (to 400)
+            312 STORE_FAST               5 (hue)
+
+184         314 LOAD_FAST                4 (conic)
+            316 LOAD_ATTR               21 (NULL|self + setColorAt)
+            336 LOAD_FAST                5 (hue)
+            338 LOAD_CONST               3 (360.0)
+            340 BINARY_OP               11 (/)
+            344 LOAD_GLOBAL             23 (NULL + QColor)
+            354 LOAD_ATTR               24 (fromHsv)
+            374 LOAD_FAST                5 (hue)
+            376 LOAD_CONST               4 (255)
+            378 LOAD_CONST               4 (255)
+            380 CALL                     3
+            388 CALL                     2
+            396 POP_TOP
+            398 JUMP_BACKWARD           46 (to 308)
+
+183     >>  400 END_FOR
+
+185         402 LOAD_FAST                4 (conic)
+            404 LOAD_ATTR               21 (NULL|self + setColorAt)
+            424 LOAD_CONST               5 (1.0)
+            426 LOAD_GLOBAL             23 (NULL + QColor)
+            436 LOAD_ATTR               24 (fromHsv)
+            456 LOAD_CONST               6 (0)
+            458 LOAD_CONST               4 (255)
+            460 LOAD_CONST               4 (255)
+            462 CALL                     3
+            470 CALL                     2
+            478 POP_TOP
+
+186         480 LOAD_FAST                2 (painter)
+            482 LOAD_ATTR               27 (NULL|self + fillRect)
+            502 LOAD_FAST                0 (self)
+            504 LOAD_ATTR               29 (NULL|self + rect)
+            524 CALL                     0
+            532 LOAD_FAST                4 (conic)
+            534 CALL                     2
+            542 POP_TOP
+
+189         544 LOAD_GLOBAL             31 (NULL + QRadialGradient)
+            554 LOAD_FAST                0 (self)
+            556 LOAD_ATTR               12 (_center)
+            576 LOAD_FAST                0 (self)
+            578 LOAD_ATTR               14 (_radius)
+            598 CALL                     2
+            606 STORE_FAST               6 (radial)
+
+190         608 LOAD_FAST                6 (radial)
+            610 LOAD_ATTR               21 (NULL|self + setColorAt)
+            630 LOAD_CONST               1 (0.0)
+            632 LOAD_GLOBAL             33 (NULL + _token_color)
+            642 LOAD_CONST               7 ('color')
+            644 LOAD_CONST               8 ('text')
+            646 CALL                     2
+            654 CALL                     2
+            662 POP_TOP
+
+191         664 LOAD_FAST                6 (radial)
+            666 LOAD_ATTR               21 (NULL|self + setColorAt)
+            686 LOAD_CONST               5 (1.0)
+            688 LOAD_GLOBAL             23 (NULL + QColor)
+            698 LOAD_CONST               4 (255)
+            700 LOAD_CONST               4 (255)
+            702 LOAD_CONST               4 (255)
+            704 LOAD_CONST               6 (0)
+            706 CALL                     4
+            714 CALL                     2
+            722 POP_TOP
+
+192         724 LOAD_FAST                2 (painter)
+            726 LOAD_ATTR               27 (NULL|self + fillRect)
+            746 LOAD_FAST                0 (self)
+            748 LOAD_ATTR               29 (NULL|self + rect)
+            768 CALL                     0
+            776 LOAD_FAST                6 (radial)
+            778 CALL                     2
+            786 POP_TOP
+
+194         788 LOAD_FAST                2 (painter)
+            790 LOAD_ATTR               35 (NULL|self + setClipping)
+            810 LOAD_CONST               9 (False)
+            812 CALL                     1
+            820 POP_TOP
+
+197         822 LOAD_FAST                0 (self)
+            824 LOAD_ATTR               37 (NULL|self + pos_for)
+            844 LOAD_FAST                0 (self)
+            846 LOAD_ATTR               38 (_color)
+            866 CALL                     1
+            874 STORE_FAST               7 (pos)
+
+198         876 LOAD_CONST              10 (11.0)
+            878 STORE_FAST               8 (marker_radius)
+
+199         880 LOAD_CONST              11 (3.0)
+            882 STORE_FAST               9 (marker_pen_width)
+
+201         884 LOAD_FAST                2 (painter)
+            886 LOAD_ATTR               41 (NULL|self + setPen)
+            906 LOAD_GLOBAL             43 (NULL + QPen)
+            916 LOAD_GLOBAL             33 (NULL + _token_color)
+            926 LOAD_CONST               7 ('color')
+            928 LOAD_CONST               8 ('text')
+            930 CALL                     2
+            938 LOAD_FAST                9 (marker_pen_width)
+            940 CALL                     2
+            948 CALL                     1
+            956 POP_TOP
+
+202         958 LOAD_FAST                2 (painter)
+            960 LOAD_ATTR               45 (NULL|self + setBrush)
+            980 LOAD_GLOBAL             46 (Qt)
+            990 LOAD_ATTR               48 (BrushStyle)
+           1010 LOAD_ATTR               50 (NoBrush)
+           1030 CALL                     1
+           1038 POP_TOP
+
+203        1040 LOAD_FAST                2 (painter)
+           1042 LOAD_ATTR               53 (NULL|self + drawEllipse)
+           1062 LOAD_FAST                7 (pos)
+           1064 LOAD_FAST                8 (marker_radius)
+           1066 LOAD_FAST                8 (marker_radius)
+           1068 CALL                     3
+           1076 POP_TOP
+
+205        1078 LOAD_GLOBAL             55 (NULL + _end)
+           1088 LOAD_FAST                2 (painter)
+           1090 CALL                     1
+           1098 POP_TOP
+           1100 RETURN_CONST             0 (None)
+        >> 1102 PUSH_EXC_INFO
+           1104 LOAD_GLOBAL             55 (NULL + _end)
+           1114 LOAD_FAST                2 (painter)
+           1116 CALL                     1
+           1124 POP_TOP
+           1126 RERAISE                  0
+        >> 1128 COPY                     3
+           1130 POP_EXCEPT
+           1132 RERAISE                  1
+ExceptionTable:
+  26 to 1076 -> 1102 [0]
+  1102 to 1126 -> 1128 [1] lasti
+
+======================================================================
+NESTED: ValueStrip
+======================================================================
+              0 MAKE_CELL                0 (__class__)
+
+208           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('ValueStrip')
+             10 STORE_NAME               2 (__qualname__)
+
+209          12 LOAD_CONST               1 ('Vertical value/brightness strip.\n\n    Shows a gradient from the current colour at the top to black at the\n    bottom, with a slider marker. Emits ``valueChanged`` when the user\n    interacts with the strip.\n\n    Parameters\n    ----------\n    parent:\n        Optional parent widget.\n    ')
+             14 STORE_NAME               3 (__doc__)
+
+221          16 PUSH_NULL
+             18 LOAD_NAME                4 (Signal)
+             20 LOAD_NAME                5 (int)
+             22 CALL                     1
+             30 STORE_NAME               6 (valueChanged)
+
+223          32 LOAD_CONST              16 ((None,))
+             34 LOAD_CONST               3 ('parent')
+             36 LOAD_NAME                7 (Optional)
+             38 LOAD_NAME                8 (QWidget)
+             40 BINARY_SUBSCR
+             44 LOAD_CONST               4 ('return')
+             46 LOAD_CONST               2 (None)
+             48 BUILD_TUPLE              4
+             50 LOAD_CLOSURE             0 (__class__)
+             52 BUILD_TUPLE              1
+             54 LOAD_CONST               5 (<code object __init__ at 0x000001EFB8572F90, file "modmaker\colorwheel.py", line 223>)
+             56 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             58 STORE_NAME               9 (__init__)
+
+233          60 LOAD_CONST               4 ('return')
+             62 LOAD_NAME                5 (int)
+             64 BUILD_TUPLE              2
+             66 LOAD_CONST               6 (<code object value at 0x000001EFB8BAFBB0, file "modmaker\colorwheel.py", line 233>)
+             68 MAKE_FUNCTION            4 (annotations)
+             70 STORE_NAME              10 (value)
+
+237          72 LOAD_CONST               7 ('value')
+             74 LOAD_NAME                5 (int)
+             76 LOAD_CONST               4 ('return')
+             78 LOAD_CONST               2 (None)
+             80 BUILD_TUPLE              4
+             82 LOAD_CONST               8 (<code object setValue at 0x000001EFB872F770, file "modmaker\colorwheel.py", line 237>)
+             84 MAKE_FUNCTION            4 (annotations)
+             86 STORE_NAME              11 (setValue)
+
+245          88 LOAD_CONST               9 ('color')
+             90 LOAD_NAME               12 (QColor)
+             92 LOAD_CONST               4 ('return')
+             94 LOAD_CONST               2 (None)
+             96 BUILD_TUPLE              4
+             98 LOAD_CONST              10 (<code object setColor at 0x000001EFB8C3DDF0, file "modmaker\colorwheel.py", line 245>)
+            100 MAKE_FUNCTION            4 (annotations)
+            102 STORE_NAME              13 (setColor)
+
+250         104 LOAD_CONST              17 (('return', None))
+            106 LOAD_CONST              11 (<code object mousePressEvent at 0x000001EFB8C557D0, file "modmaker\colorwheel.py", line 250>)
+            108 MAKE_FUNCTION            4 (annotations)
+            110 STORE_NAME              14 (mousePressEvent)
+
+253         112 LOAD_CONST              17 (('return', None))
+            114 LOAD_CONST              12 (<code object mouseMoveEvent at 0x000001EFB8BCDCF0, file "modmaker\colorwheel.py", line 253>)
+            116 MAKE_FUNCTION            4 (annotations)
+            118 STORE_NAME              15 (mouseMoveEvent)
+
+257         120 LOAD_CONST              13 ('y')
+            122 LOAD_NAME               16 (float)
+            124 LOAD_CONST               4 ('return')
+            126 LOAD_CONST               2 (None)
+            128 BUILD_TUPLE              4
+            130 LOAD_CONST              14 (<code object _handle_mouse at 0x000001EFB87CEC10, file "modmaker\colorwheel.py", line 257>)
+            132 MAKE_FUNCTION            4 (annotations)
+            134 STORE_NAME              17 (_handle_mouse)
+
+263         136 LOAD_CONST              17 (('return', None))
+            138 LOAD_CONST              15 (<code object paintEvent at 0x000001EFB8A5F9E0, file "modmaker\colorwheel.py", line 263>)
+            140 MAKE_FUNCTION            4 (annotations)
+            142 STORE_NAME              18 (paintEvent)
+            144 LOAD_CLOSURE             0 (__class__)
+            146 COPY                     1
+            148 STORE_NAME              19 (__classcell__)
+            150 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001EFB8572F90, file "modmaker\colorwheel.py", line 223>:
+              0 COPY_FREE_VARS           1
+
+223           2 RESUME                   0
+
+224           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               2 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                1 (parent)
+             24 CALL                     1
+             32 POP_TOP
+
+225          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + setObjectName)
+             56 LOAD_CONST               1 ('value_strip')
+             58 CALL                     1
+             66 POP_TOP
+
+226          68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                7 (NULL|self + setMinimumWidth)
+             90 LOAD_CONST               2 (24)
+             92 CALL                     1
+            100 POP_TOP
+
+227         102 LOAD_FAST                0 (self)
+            104 LOAD_ATTR                9 (NULL|self + setSizePolicy)
+            124 LOAD_GLOBAL             10 (QSizePolicy)
+            134 LOAD_ATTR               12 (Fixed)
+            154 LOAD_GLOBAL             10 (QSizePolicy)
+            164 LOAD_ATTR               14 (Expanding)
+            184 CALL                     2
+            192 POP_TOP
+
+228         194 LOAD_FAST                0 (self)
+            196 LOAD_ATTR               17 (NULL|self + setCursor)
+            216 LOAD_GLOBAL             18 (Qt)
+            226 LOAD_ATTR               20 (CursorShape)
+            246 LOAD_ATTR               22 (PointingHandCursor)
+            266 CALL                     1
+            274 POP_TOP
+
+230         276 LOAD_CONST               3 (255)
+            278 LOAD_FAST                0 (self)
+            280 STORE_ATTR              12 (_value)
+
+231         290 LOAD_GLOBAL             27 (NULL + QColor)
+            300 LOAD_ATTR               28 (fromHsv)
+            320 LOAD_CONST               4 (0)
+            322 LOAD_CONST               3 (255)
+            324 LOAD_CONST               3 (255)
+            326 CALL                     3
+            334 LOAD_FAST                0 (self)
+            336 STORE_ATTR              15 (_color)
+            346 RETURN_CONST             0 (None)
+
+Disassembly of <code object value at 0x000001EFB8BAFBB0, file "modmaker\colorwheel.py", line 233>:
+233           0 RESUME                   0
+
+235           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_value)
+             24 RETURN_VALUE
+
+Disassembly of <code object setValue at 0x000001EFB872F770, file "modmaker\colorwheel.py", line 237>:
+237           0 RESUME                   0
+
+239           2 LOAD_GLOBAL              1 (NULL + max)
+             12 LOAD_CONST               1 (0)
+             14 LOAD_GLOBAL              3 (NULL + min)
+             24 LOAD_CONST               2 (255)
+             26 LOAD_GLOBAL              5 (NULL + int)
+             36 LOAD_FAST                1 (value)
+             38 CALL                     1
+             46 CALL                     2
+             54 CALL                     2
+             62 STORE_FAST               1 (value)
+
+240          64 LOAD_FAST                1 (value)
+             66 LOAD_FAST                0 (self)
+             68 LOAD_ATTR                6 (_value)
+             88 COMPARE_OP              55 (!=)
+             92 POP_JUMP_IF_FALSE       61 (to 216)
+
+241          94 LOAD_FAST                1 (value)
+             96 LOAD_FAST                0 (self)
+             98 STORE_ATTR               3 (_value)
+
+242         108 LOAD_FAST                0 (self)
+            110 LOAD_ATTR                8 (valueChanged)
+            130 LOAD_ATTR               11 (NULL|self + emit)
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR                6 (_value)
+            172 CALL                     1
+            180 POP_TOP
+
+243         182 LOAD_FAST                0 (self)
+            184 LOAD_ATTR               13 (NULL|self + update)
+            204 CALL                     0
+            212 POP_TOP
+            214 RETURN_CONST             3 (None)
+
+240     >>  216 RETURN_CONST             3 (None)
+
+Disassembly of <code object setColor at 0x000001EFB8C3DDF0, file "modmaker\colorwheel.py", line 245>:
+245           0 RESUME                   0
+
+247           2 LOAD_GLOBAL              1 (NULL + QColor)
+             12 LOAD_FAST                1 (color)
+             14 CALL                     1
+             22 LOAD_FAST                0 (self)
+             24 STORE_ATTR               1 (_color)
+
+248          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + update)
+             56 CALL                     0
+             64 POP_TOP
+             66 RETURN_CONST             1 (None)
+
+Disassembly of <code object mousePressEvent at 0x000001EFB8C557D0, file "modmaker\colorwheel.py", line 250>:
+250           0 RESUME                   0
+
+251           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _handle_mouse)
+             24 LOAD_FAST                1 (event)
+             26 LOAD_ATTR                3 (NULL|self + position)
+             46 CALL                     0
+             54 LOAD_ATTR                5 (NULL|self + y)
+             74 CALL                     0
+             82 CALL                     1
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
+
+Disassembly of <code object mouseMoveEvent at 0x000001EFB8BCDCF0, file "modmaker\colorwheel.py", line 253>:
+253           0 RESUME                   0
+
+254           2 LOAD_FAST                1 (event)
+              4 LOAD_ATTR                1 (NULL|self + buttons)
+             24 CALL                     0
+             32 POP_JUMP_IF_FALSE       46 (to 126)
+
+255          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                3 (NULL|self + _handle_mouse)
+             56 LOAD_FAST                1 (event)
+             58 LOAD_ATTR                5 (NULL|self + position)
+             78 CALL                     0
+             86 LOAD_ATTR                7 (NULL|self + y)
+            106 CALL                     0
+            114 CALL                     1
+            122 POP_TOP
+            124 RETURN_CONST             0 (None)
+
+254     >>  126 RETURN_CONST             0 (None)
+
+Disassembly of <code object _handle_mouse at 0x000001EFB87CEC10, file "modmaker\colorwheel.py", line 257>:
+257           0 RESUME                   0
+
+258           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + height)
+             24 CALL                     0
+             32 LOAD_CONST               1 (0)
+             34 COMPARE_OP              26 (<=)
+             38 POP_JUMP_IF_FALSE        1 (to 42)
+
+259          40 RETURN_CONST             0 (None)
+
+260     >>   42 LOAD_CONST               2 (255)
+             44 LOAD_GLOBAL              3 (NULL + int)
+             54 LOAD_GLOBAL              5 (NULL + round)
+             64 LOAD_GLOBAL              7 (NULL + max)
+             74 LOAD_CONST               3 (0.0)
+             76 LOAD_GLOBAL              9 (NULL + min)
+             86 LOAD_FAST                0 (self)
+             88 LOAD_ATTR                1 (NULL|self + height)
+            108 CALL                     0
+            116 LOAD_FAST                1 (y)
+            118 CALL                     2
+            126 CALL                     2
+            134 LOAD_FAST                0 (self)
+            136 LOAD_ATTR                1 (NULL|self + height)
+            156 CALL                     0
+            164 BINARY_OP               11 (/)
+            168 LOAD_CONST               2 (255)
+            170 BINARY_OP                5 (*)
+            174 CALL                     1
+            182 CALL                     1
+            190 BINARY_OP               10 (-)
+            194 STORE_FAST               2 (value)
+
+261         196 LOAD_FAST                0 (self)
+            198 LOAD_ATTR               11 (NULL|self + setValue)
+            218 LOAD_FAST                2 (value)
+            220 CALL                     1
+            228 POP_TOP
+            230 RETURN_CONST             0 (None)
+
+Disassembly of <code object paintEvent at 0x000001EFB8A5F9E0, file "modmaker\colorwheel.py", line 263>:
+263           0 RESUME                   0
+
+264           2 LOAD_GLOBAL              1 (NULL + QPainter)
+             12 LOAD_FAST                0 (self)
+             14 CALL                     1
+             22 STORE_FAST               2 (painter)
+
+265          24 NOP
+
+266          26 LOAD_FAST                2 (painter)
+             28 LOAD_ATTR                3 (NULL|self + setRenderHint)
+             48 LOAD_GLOBAL              0 (QPainter)
+             58 LOAD_ATTR                4 (RenderHint)
+             78 LOAD_ATTR                6 (Antialiasing)
+             98 CALL                     1
+            106 POP_TOP
+
+268         108 LOAD_FAST                0 (self)
+            110 LOAD_ATTR                9 (NULL|self + rect)
+            130 CALL                     0
+            138 LOAD_ATTR               11 (NULL|self + adjusted)
+            158 LOAD_CONST               1 (4)
+            160 LOAD_CONST               2 (0)
+            162 LOAD_CONST               3 (-4)
+            164 LOAD_CONST               2 (0)
+            166 CALL                     4
+            174 STORE_FAST               3 (rect)
+
+269         176 LOAD_FAST                3 (rect)
+            178 LOAD_ATTR               13 (NULL|self + width)
+            198 CALL                     0
+            206 LOAD_CONST               2 (0)
+            208 COMPARE_OP              26 (<=)
+            212 POP_JUMP_IF_TRUE        19 (to 252)
+            214 LOAD_FAST                3 (rect)
+            216 LOAD_ATTR               15 (NULL|self + height)
+            236 CALL                     0
+            244 LOAD_CONST               2 (0)
+            246 COMPARE_OP              26 (<=)
+            250 POP_JUMP_IF_FALSE       13 (to 278)
+
+270     >>  252 NOP
+
+292         254 LOAD_GLOBAL             17 (NULL + _end)
+            264 LOAD_FAST                2 (painter)
+            266 CALL                     1
+            274 POP_TOP
+            276 RETURN_CONST             0 (None)
+
+272     >>  278 LOAD_GLOBAL             19 (NULL + _pill_radius)
+            288 CALL                     0
+            296 STORE_FAST               4 (radius)
+
+273         298 LOAD_GLOBAL             21 (NULL + QPainterPath)
+            308 CALL                     0
+            316 STORE_FAST               5 (clip)
+
+274         318 LOAD_FAST                5 (clip)
+            320 LOAD_ATTR               23 (NULL|self + addRoundedRect)
+            340 LOAD_FAST                3 (rect)
+            342 LOAD_GLOBAL             25 (NULL + min)
+            352 LOAD_FAST                4 (radius)
+            354 LOAD_FAST                3 (rect)
+            356 LOAD_ATTR               13 (NULL|self + width)
+            376 CALL                     0
+            384 LOAD_CONST               4 (2.0)
+            386 BINARY_OP               11 (/)
+            390 CALL                     2
+            398 LOAD_GLOBAL             25 (NULL + min)
+            408 LOAD_FAST                4 (radius)
+            410 LOAD_FAST                3 (rect)
+            412 LOAD_ATTR               13 (NULL|self + width)
+            432 CALL                     0
+            440 LOAD_CONST               4 (2.0)
+            442 BINARY_OP               11 (/)
+            446 CALL                     2
+            454 CALL                     3
+            462 POP_TOP
+
+275         464 LOAD_FAST                2 (painter)
+            466 LOAD_ATTR               27 (NULL|self + setClipPath)
+            486 LOAD_FAST                5 (clip)
+            488 CALL                     1
+            496 POP_TOP
+
+277         498 LOAD_GLOBAL             29 (NULL + QLinearGradient)
+            508 LOAD_FAST                3 (rect)
+            510 LOAD_ATTR               31 (NULL|self + topLeft)
+            530 CALL                     0
+            538 LOAD_FAST                3 (rect)
+            540 LOAD_ATTR               33 (NULL|self + bottomLeft)
+            560 CALL                     0
+            568 CALL                     2
+            576 STORE_FAST               6 (gradient)
+
+278         578 LOAD_FAST                6 (gradient)
+            580 LOAD_ATTR               35 (NULL|self + setColorAt)
+            600 LOAD_CONST               5 (0.0)
+            602 LOAD_FAST                0 (self)
+            604 LOAD_ATTR               36 (_color)
+            624 CALL                     2
+            632 POP_TOP
+
+279         634 LOAD_FAST                6 (gradient)
+            636 LOAD_ATTR               35 (NULL|self + setColorAt)
+            656 LOAD_CONST               6 (1.0)
+            658 LOAD_GLOBAL             39 (NULL + QColor)
+            668 LOAD_CONST               2 (0)
+            670 LOAD_CONST               2 (0)
+            672 LOAD_CONST               2 (0)
+            674 CALL                     3
+            682 CALL                     2
+            690 POP_TOP
+
+280         692 LOAD_FAST                2 (painter)
+            694 LOAD_ATTR               41 (NULL|self + fillRect)
+            714 LOAD_FAST                3 (rect)
+            716 LOAD_FAST                6 (gradient)
+            718 CALL                     2
+            726 POP_TOP
+
+282         728 LOAD_FAST                2 (painter)
+            730 LOAD_ATTR               43 (NULL|self + setClipping)
+            750 LOAD_CONST               7 (False)
+            752 CALL                     1
+            760 POP_TOP
+
+285         762 LOAD_CONST               8 (10.0)
+            764 STORE_FAST               7 (marker_height)
+
+286         766 LOAD_FAST                3 (rect)
+            768 LOAD_ATTR               45 (NULL|self + top)
+            788 CALL                     0
+            796 LOAD_CONST               9 (255)
+            798 LOAD_FAST                0 (self)
+            800 LOAD_ATTR               46 (_value)
+            820 BINARY_OP               10 (-)
+            824 LOAD_CONST              10 (255.0)
+            826 BINARY_OP               11 (/)
+            830 LOAD_FAST                3 (rect)
+            832 LOAD_ATTR               15 (NULL|self + height)
+            852 CALL                     0
+            860 BINARY_OP                5 (*)
+            864 BINARY_OP                0 (+)
+            868 STORE_FAST               8 (y)
+
+287         870 LOAD_GLOBAL             49 (NULL + QRectF)
+            880 LOAD_FAST                3 (rect)
+            882 LOAD_ATTR               51 (NULL|self + left)
+            902 CALL                     0
+            910 LOAD_CONST               1 (4)
+            912 BINARY_OP               10 (-)
+            916 LOAD_FAST                8 (y)
+            918 LOAD_FAST                7 (marker_height)
+            920 LOAD_CONST               4 (2.0)
+            922 BINARY_OP               11 (/)
+            926 BINARY_OP               10 (-)
+            930 LOAD_FAST                3 (rect)
+            932 LOAD_ATTR               13 (NULL|self + width)
+            952 CALL                     0
+            960 LOAD_CONST              11 (8)
+            962 BINARY_OP                0 (+)
+            966 LOAD_FAST                7 (marker_height)
+            968 CALL                     4
+            976 STORE_FAST               9 (marker_rect)
+
+288         978 LOAD_FAST                2 (painter)
+            980 LOAD_ATTR               53 (NULL|self + setPen)
+           1000 LOAD_GLOBAL             55 (NULL + QPen)
+           1010 LOAD_GLOBAL             57 (NULL + _token_color)
+           1020 LOAD_CONST              12 ('color')
+           1022 LOAD_CONST              13 ('ink')
+           1024 CALL                     2
+           1032 LOAD_CONST               6 (1.0)
+           1034 CALL                     2
+           1042 CALL                     1
+           1050 POP_TOP
+
+289        1052 LOAD_FAST                2 (painter)
+           1054 LOAD_ATTR               59 (NULL|self + setBrush)
+           1074 LOAD_GLOBAL             57 (NULL + _token_color)
+           1084 LOAD_CONST              12 ('color')
+           1086 LOAD_CONST              14 ('text')
+           1088 CALL                     2
+           1096 CALL                     1
+           1104 POP_TOP
+
+290        1106 LOAD_FAST                2 (painter)
+           1108 LOAD_ATTR               61 (NULL|self + drawRoundedRect)
+           1128 LOAD_FAST                9 (marker_rect)
+           1130 LOAD_FAST                7 (marker_height)
+           1132 LOAD_CONST               4 (2.0)
+           1134 BINARY_OP               11 (/)
+           1138 LOAD_FAST                7 (marker_height)
+           1140 LOAD_CONST               4 (2.0)
+           1142 BINARY_OP               11 (/)
+           1146 CALL                     3
+           1154 POP_TOP
+
+292        1156 LOAD_GLOBAL             17 (NULL + _end)
+           1166 LOAD_FAST                2 (painter)
+           1168 CALL                     1
+           1176 POP_TOP
+           1178 RETURN_CONST             0 (None)
+        >> 1180 PUSH_EXC_INFO
+           1182 LOAD_GLOBAL             17 (NULL + _end)
+           1192 LOAD_FAST                2 (painter)
+           1194 CALL                     1
+           1202 POP_TOP
+           1204 RERAISE                  0
+        >> 1206 COPY                     3
+           1208 POP_EXCEPT
+           1210 RERAISE                  1
+ExceptionTable:
+  26 to 250 -> 1180 [0]
+  278 to 1154 -> 1180 [0]
+  1180 to 1204 -> 1206 [1] lasti
+
+======================================================================
+NESTED: ValueStrip.ValueStrip.__init__
+======================================================================
+              0 COPY_FREE_VARS           1
+
+223           2 RESUME                   0
+
+224           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               2 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                1 (parent)
+             24 CALL                     1
+             32 POP_TOP
+
+225          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + setObjectName)
+             56 LOAD_CONST               1 ('value_strip')
+             58 CALL                     1
+             66 POP_TOP
+
+226          68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                7 (NULL|self + setMinimumWidth)
+             90 LOAD_CONST               2 (24)
+             92 CALL                     1
+            100 POP_TOP
+
+227         102 LOAD_FAST                0 (self)
+            104 LOAD_ATTR                9 (NULL|self + setSizePolicy)
+            124 LOAD_GLOBAL             10 (QSizePolicy)
+            134 LOAD_ATTR               12 (Fixed)
+            154 LOAD_GLOBAL             10 (QSizePolicy)
+            164 LOAD_ATTR               14 (Expanding)
+            184 CALL                     2
+            192 POP_TOP
+
+228         194 LOAD_FAST                0 (self)
+            196 LOAD_ATTR               17 (NULL|self + setCursor)
+            216 LOAD_GLOBAL             18 (Qt)
+            226 LOAD_ATTR               20 (CursorShape)
+            246 LOAD_ATTR               22 (PointingHandCursor)
+            266 CALL                     1
+            274 POP_TOP
+
+230         276 LOAD_CONST               3 (255)
+            278 LOAD_FAST                0 (self)
+            280 STORE_ATTR              12 (_value)
+
+231         290 LOAD_GLOBAL             27 (NULL + QColor)
+            300 LOAD_ATTR               28 (fromHsv)
+            320 LOAD_CONST               4 (0)
+            322 LOAD_CONST               3 (255)
+            324 LOAD_CONST               3 (255)
+            326 CALL                     3
+            334 LOAD_FAST                0 (self)
+            336 STORE_ATTR              15 (_color)
+            346 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ValueStrip.ValueStrip.value
+======================================================================
+233           0 RESUME                   0
+
+235           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_value)
+             24 RETURN_VALUE
+
+======================================================================
+NESTED: ValueStrip.ValueStrip.setValue
+======================================================================
+237           0 RESUME                   0
+
+239           2 LOAD_GLOBAL              1 (NULL + max)
+             12 LOAD_CONST               1 (0)
+             14 LOAD_GLOBAL              3 (NULL + min)
+             24 LOAD_CONST               2 (255)
+             26 LOAD_GLOBAL              5 (NULL + int)
+             36 LOAD_FAST                1 (value)
+             38 CALL                     1
+             46 CALL                     2
+             54 CALL                     2
+             62 STORE_FAST               1 (value)
+
+240          64 LOAD_FAST                1 (value)
+             66 LOAD_FAST                0 (self)
+             68 LOAD_ATTR                6 (_value)
+             88 COMPARE_OP              55 (!=)
+             92 POP_JUMP_IF_FALSE       61 (to 216)
+
+241          94 LOAD_FAST                1 (value)
+             96 LOAD_FAST                0 (self)
+             98 STORE_ATTR               3 (_value)
+
+242         108 LOAD_FAST                0 (self)
+            110 LOAD_ATTR                8 (valueChanged)
+            130 LOAD_ATTR               11 (NULL|self + emit)
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR                6 (_value)
+            172 CALL                     1
+            180 POP_TOP
+
+243         182 LOAD_FAST                0 (self)
+            184 LOAD_ATTR               13 (NULL|self + update)
+            204 CALL                     0
+            212 POP_TOP
+            214 RETURN_CONST             3 (None)
+
+240     >>  216 RETURN_CONST             3 (None)
+
+======================================================================
+NESTED: ValueStrip.ValueStrip.setColor
+======================================================================
+245           0 RESUME                   0
+
+247           2 LOAD_GLOBAL              1 (NULL + QColor)
+             12 LOAD_FAST                1 (color)
+             14 CALL                     1
+             22 LOAD_FAST                0 (self)
+             24 STORE_ATTR               1 (_color)
+
+248          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                5 (NULL|self + update)
+             56 CALL                     0
+             64 POP_TOP
+             66 RETURN_CONST             1 (None)
+
+======================================================================
+NESTED: ValueStrip.ValueStrip.mousePressEvent
+======================================================================
+250           0 RESUME                   0
+
+251           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _handle_mouse)
+             24 LOAD_FAST                1 (event)
+             26 LOAD_ATTR                3 (NULL|self + position)
+             46 CALL                     0
+             54 LOAD_ATTR                5 (NULL|self + y)
+             74 CALL                     0
+             82 CALL                     1
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ValueStrip.ValueStrip.mouseMoveEvent
+======================================================================
+253           0 RESUME                   0
+
+254           2 LOAD_FAST                1 (event)
+              4 LOAD_ATTR                1 (NULL|self + buttons)
+             24 CALL                     0
+             32 POP_JUMP_IF_FALSE       46 (to 126)
+
+255          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                3 (NULL|self + _handle_mouse)
+             56 LOAD_FAST                1 (event)
+             58 LOAD_ATTR                5 (NULL|self + position)
+             78 CALL                     0
+             86 LOAD_ATTR                7 (NULL|self + y)
+            106 CALL                     0
+            114 CALL                     1
+            122 POP_TOP
+            124 RETURN_CONST             0 (None)
+
+254     >>  126 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ValueStrip.ValueStrip._handle_mouse
+======================================================================
+257           0 RESUME                   0
+
+258           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + height)
+             24 CALL                     0
+             32 LOAD_CONST               1 (0)
+             34 COMPARE_OP              26 (<=)
+             38 POP_JUMP_IF_FALSE        1 (to 42)
+
+259          40 RETURN_CONST             0 (None)
+
+260     >>   42 LOAD_CONST               2 (255)
+             44 LOAD_GLOBAL              3 (NULL + int)
+             54 LOAD_GLOBAL              5 (NULL + round)
+             64 LOAD_GLOBAL              7 (NULL + max)
+             74 LOAD_CONST               3 (0.0)
+             76 LOAD_GLOBAL              9 (NULL + min)
+             86 LOAD_FAST                0 (self)
+             88 LOAD_ATTR                1 (NULL|self + height)
+            108 CALL                     0
+            116 LOAD_FAST                1 (y)
+            118 CALL                     2
+            126 CALL                     2
+            134 LOAD_FAST                0 (self)
+            136 LOAD_ATTR                1 (NULL|self + height)
+            156 CALL                     0
+            164 BINARY_OP               11 (/)
+            168 LOAD_CONST               2 (255)
+            170 BINARY_OP                5 (*)
+            174 CALL                     1
+            182 CALL                     1
+            190 BINARY_OP               10 (-)
+            194 STORE_FAST               2 (value)
+
+261         196 LOAD_FAST                0 (self)
+            198 LOAD_ATTR               11 (NULL|self + setValue)
+            218 LOAD_FAST                2 (value)
+            220 CALL                     1
+            228 POP_TOP
+            230 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ValueStrip.ValueStrip.paintEvent
+======================================================================
+263           0 RESUME                   0
+
+264           2 LOAD_GLOBAL              1 (NULL + QPainter)
+             12 LOAD_FAST                0 (self)
+             14 CALL                     1
+             22 STORE_FAST               2 (painter)
+
+265          24 NOP
+
+266          26 LOAD_FAST                2 (painter)
+             28 LOAD_ATTR                3 (NULL|self + setRenderHint)
+             48 LOAD_GLOBAL              0 (QPainter)
+             58 LOAD_ATTR                4 (RenderHint)
+             78 LOAD_ATTR                6 (Antialiasing)
+             98 CALL                     1
+            106 POP_TOP
+
+268         108 LOAD_FAST                0 (self)
+            110 LOAD_ATTR                9 (NULL|self + rect)
+            130 CALL                     0
+            138 LOAD_ATTR               11 (NULL|self + adjusted)
+            158 LOAD_CONST               1 (4)
+            160 LOAD_CONST               2 (0)
+            162 LOAD_CONST               3 (-4)
+            164 LOAD_CONST               2 (0)
+            166 CALL                     4
+            174 STORE_FAST               3 (rect)
+
+269         176 LOAD_FAST                3 (rect)
+            178 LOAD_ATTR               13 (NULL|self + width)
+            198 CALL                     0
+            206 LOAD_CONST               2 (0)
+            208 COMPARE_OP              26 (<=)
+            212 POP_JUMP_IF_TRUE        19 (to 252)
+            214 LOAD_FAST                3 (rect)
+            216 LOAD_ATTR               15 (NULL|self + height)
+            236 CALL                     0
+            244 LOAD_CONST               2 (0)
+            246 COMPARE_OP              26 (<=)
+            250 POP_JUMP_IF_FALSE       13 (to 278)
+
+270     >>  252 NOP
+
+292         254 LOAD_GLOBAL             17 (NULL + _end)
+            264 LOAD_FAST                2 (painter)
+            266 CALL                     1
+            274 POP_TOP
+            276 RETURN_CONST             0 (None)
+
+272     >>  278 LOAD_GLOBAL             19 (NULL + _pill_radius)
+            288 CALL                     0
+            296 STORE_FAST               4 (radius)
+
+273         298 LOAD_GLOBAL             21 (NULL + QPainterPath)
+            308 CALL                     0
+            316 STORE_FAST               5 (clip)
+
+274         318 LOAD_FAST                5 (clip)
+            320 LOAD_ATTR               23 (NULL|self + addRoundedRect)
+            340 LOAD_FAST                3 (rect)
+            342 LOAD_GLOBAL             25 (NULL + min)
+            352 LOAD_FAST                4 (radius)
+            354 LOAD_FAST                3 (rect)
+            356 LOAD_ATTR               13 (NULL|self + width)
+            376 CALL                     0
+            384 LOAD_CONST               4 (2.0)
+            386 BINARY_OP               11 (/)
+            390 CALL                     2
+            398 LOAD_GLOBAL             25 (NULL + min)
+            408 LOAD_FAST                4 (radius)
+            410 LOAD_FAST                3 (rect)
+            412 LOAD_ATTR               13 (NULL|self + width)
+            432 CALL                     0
+            440 LOAD_CONST               4 (2.0)
+            442 BINARY_OP               11 (/)
+            446 CALL                     2
+            454 CALL                     3
+            462 POP_TOP
+
+275         464 LOAD_FAST                2 (painter)
+            466 LOAD_ATTR               27 (NULL|self + setClipPath)
+            486 LOAD_FAST                5 (clip)
+            488 CALL                     1
+            496 POP_TOP
+
+277         498 LOAD_GLOBAL             29 (NULL + QLinearGradient)
+            508 LOAD_FAST                3 (rect)
+            510 LOAD_ATTR               31 (NULL|self + topLeft)
+            530 CALL                     0
+            538 LOAD_FAST                3 (rect)
+            540 LOAD_ATTR               33 (NULL|self + bottomLeft)
+            560 CALL                     0
+            568 CALL                     2
+            576 STORE_FAST               6 (gradient)
+
+278         578 LOAD_FAST                6 (gradient)
+            580 LOAD_ATTR               35 (NULL|self + setColorAt)
+            600 LOAD_CONST               5 (0.0)
+            602 LOAD_FAST                0 (self)
+            604 LOAD_ATTR               36 (_color)
+            624 CALL                     2
+            632 POP_TOP
+
+279         634 LOAD_FAST                6 (gradient)
+            636 LOAD_ATTR               35 (NULL|self + setColorAt)
+            656 LOAD_CONST               6 (1.0)
+            658 LOAD_GLOBAL             39 (NULL + QColor)
+            668 LOAD_CONST               2 (0)
+            670 LOAD_CONST               2 (0)
+            672 LOAD_CONST               2 (0)
+            674 CALL                     3
+            682 CALL                     2
+            690 POP_TOP
+
+280         692 LOAD_FAST                2 (painter)
+            694 LOAD_ATTR               41 (NULL|self + fillRect)
+            714 LOAD_FAST                3 (rect)
+            716 LOAD_FAST                6 (gradient)
+            718 CALL                     2
+            726 POP_TOP
+
+282         728 LOAD_FAST                2 (painter)
+            730 LOAD_ATTR               43 (NULL|self + setClipping)
+            750 LOAD_CONST               7 (False)
+            752 CALL                     1
+            760 POP_TOP
+
+285         762 LOAD_CONST               8 (10.0)
+            764 STORE_FAST               7 (marker_height)
+
+286         766 LOAD_FAST                3 (rect)
+            768 LOAD_ATTR               45 (NULL|self + top)
+            788 CALL                     0
+            796 LOAD_CONST               9 (255)
+            798 LOAD_FAST                0 (self)
+            800 LOAD_ATTR               46 (_value)
+            820 BINARY_OP               10 (-)
+            824 LOAD_CONST              10 (255.0)
+            826 BINARY_OP               11 (/)
+            830 LOAD_FAST                3 (rect)
+            832 LOAD_ATTR               15 (NULL|self + height)
+            852 CALL                     0
+            860 BINARY_OP                5 (*)
+            864 BINARY_OP                0 (+)
+            868 STORE_FAST               8 (y)
+
+287         870 LOAD_GLOBAL             49 (NULL + QRectF)
+            880 LOAD_FAST                3 (rect)
+            882 LOAD_ATTR               51 (NULL|self + left)
+            902 CALL                     0
+            910 LOAD_CONST               1 (4)
+            912 BINARY_OP               10 (-)
+            916 LOAD_FAST                8 (y)
+            918 LOAD_FAST                7 (marker_height)
+            920 LOAD_CONST               4 (2.0)
+            922 BINARY_OP               11 (/)
+            926 BINARY_OP               10 (-)
+            930 LOAD_FAST                3 (rect)
+            932 LOAD_ATTR               13 (NULL|self + width)
+            952 CALL                     0
+            960 LOAD_CONST              11 (8)
+            962 BINARY_OP                0 (+)
+            966 LOAD_FAST                7 (marker_height)
+            968 CALL                     4
+            976 STORE_FAST               9 (marker_rect)
+
+288         978 LOAD_FAST                2 (painter)
+            980 LOAD_ATTR               53 (NULL|self + setPen)
+           1000 LOAD_GLOBAL             55 (NULL + QPen)
+           1010 LOAD_GLOBAL             57 (NULL + _token_color)
+           1020 LOAD_CONST              12 ('color')
+           1022 LOAD_CONST              13 ('ink')
+           1024 CALL                     2
+           1032 LOAD_CONST               6 (1.0)
+           1034 CALL                     2
+           1042 CALL                     1
+           1050 POP_TOP
+
+289        1052 LOAD_FAST                2 (painter)
+           1054 LOAD_ATTR               59 (NULL|self + setBrush)
+           1074 LOAD_GLOBAL             57 (NULL + _token_color)
+           1084 LOAD_CONST              12 ('color')
+           1086 LOAD_CONST              14 ('text')
+           1088 CALL                     2
+           1096 CALL                     1
+           1104 POP_TOP
+
+290        1106 LOAD_FAST                2 (painter)
+           1108 LOAD_ATTR               61 (NULL|self + drawRoundedRect)
+           1128 LOAD_FAST                9 (marker_rect)
+           1130 LOAD_FAST                7 (marker_height)
+           1132 LOAD_CONST               4 (2.0)
+           1134 BINARY_OP               11 (/)
+           1138 LOAD_FAST                7 (marker_height)
+           1140 LOAD_CONST               4 (2.0)
+           1142 BINARY_OP               11 (/)
+           1146 CALL                     3
+           1154 POP_TOP
+
+292        1156 LOAD_GLOBAL             17 (NULL + _end)
+           1166 LOAD_FAST                2 (painter)
+           1168 CALL                     1
+           1176 POP_TOP
+           1178 RETURN_CONST             0 (None)
+        >> 1180 PUSH_EXC_INFO
+           1182 LOAD_GLOBAL             17 (NULL + _end)
+           1192 LOAD_FAST                2 (painter)
+           1194 CALL                     1
+           1202 POP_TOP
+           1204 RERAISE                  0
+        >> 1206 COPY                     3
+           1208 POP_EXCEPT
+           1210 RERAISE                  1
+ExceptionTable:
+  26 to 250 -> 1180 [0]
+  278 to 1154 -> 1180 [0]
+  1180 to 1204 -> 1206 [1] lasti

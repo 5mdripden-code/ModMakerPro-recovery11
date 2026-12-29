@@ -1,0 +1,2139 @@
+"""Read and edit GTA V's settings.xml (FiveM keeps its own copy, gta5_settings.xml, in the same format).
+
+Reading uses a real XML parser, so a broken or foreign file is refused before anything is written. Editing is done on
+the text itself: only the value="..." of the chosen <graphics> lines changes, so every other byte (the declaration,
+comments, spacing, line endings, the other sections) stays exactly as the game wrote it. The edited text is parsed again
+before it is handed back, so a bad edit ca"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Read and edit GTA V\'s settings.xml (FiveM keeps its own copy, gta5_settings.xml, in the same format).\n\nReading uses a real XML parser, so a broken or foreign file is refused before anything is written. Editing is done on\nthe text itself: only the value="..." of the chosen <graphics> lines changes, so every other byte (the declaration,\ncomments, spacing, line endings, the other sections) stays exactly as the game wrote it. The edited text is parsed again\nbefore it is handed back, so a bad edit can never reach the disk.\n')
+              4 STORE_NAME               0 (__doc__)
+
+  8           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 10          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (difflib)
+             24 STORE_NAME               3 (difflib)
+
+ 11          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (re)
+             32 STORE_NAME               4 (re)
+
+ 12          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (xml.etree.ElementTree)
+             40 IMPORT_FROM              6 (etree)
+             42 SWAP                     2
+             44 POP_TOP
+             46 IMPORT_FROM              7 (ElementTree)
+             48 STORE_NAME               8 (ET)
+             50 POP_TOP
+
+ 13          52 LOAD_CONST               1 (0)
+             54 LOAD_CONST               4 (('Any', 'Dict', 'List', 'Optional', 'Tuple'))
+             56 IMPORT_NAME              9 (typing)
+             58 IMPORT_FROM             10 (Any)
+             60 STORE_NAME              10 (Any)
+             62 IMPORT_FROM             11 (Dict)
+             64 STORE_NAME              11 (Dict)
+             66 IMPORT_FROM             12 (List)
+             68 STORE_NAME              12 (List)
+             70 IMPORT_FROM             13 (Optional)
+             72 STORE_NAME              13 (Optional)
+             74 IMPORT_FROM             14 (Tuple)
+             76 STORE_NAME              14 (Tuple)
+             78 POP_TOP
+
+ 15          80 LOAD_CONST               1 (0)
+             82 LOAD_CONST               5 (('presets',))
+             84 IMPORT_NAME             15 (modmaker.fps)
+             86 IMPORT_FROM             16 (presets)
+             88 STORE_NAME              16 (presets)
+             90 POP_TOP
+
+ 17          92 LOAD_CONST               6 (2097152)
+             94 STORE_NAME              17 (MAX_BYTES)
+
+ 18          96 LOAD_CONST               7 (b'\xef\xbb\xbf')
+             98 STORE_NAME              18 (_BOM)
+
+ 19         100 PUSH_NULL
+            102 LOAD_NAME                4 (re)
+            104 LOAD_ATTR               38 (compile)
+            124 LOAD_CONST               8 ('<graphics\\b[^>]*>(.*?)</graphics\\s*>')
+            126 LOAD_NAME                4 (re)
+            128 LOAD_ATTR               40 (S)
+            148 CALL                     2
+            156 STORE_NAME              21 (_GRAPHICS)
+
+ 22         158 PUSH_NULL
+            160 LOAD_BUILD_CLASS
+            162 LOAD_CONST               9 (<code object SettingsError at 0x000001EFB8ADFF00, file "modmaker\fps\settings_xml.py", line 22>)
+            164 MAKE_FUNCTION            0
+            166 LOAD_CONST              10 ('SettingsError')
+            168 LOAD_NAME               22 (Exception)
+            170 CALL                     3
+            178 STORE_NAME              23 (SettingsError)
+
+ 30         180 PUSH_NULL
+            182 LOAD_BUILD_CLASS
+            184 LOAD_CONST              11 (<code object SettingsFile at 0x000001EFB8C3E230, file "modmaker\fps\settings_xml.py", line 30>)
+            186 MAKE_FUNCTION            0
+            188 LOAD_CONST              12 ('SettingsFile')
+            190 CALL                     2
+            198 STORE_NAME              24 (SettingsFile)
+
+120         200 LOAD_CONST              14 (('before', 'bytes', 'after', 'bytes', 'name', 'str', 'return', 'str'))
+            202 LOAD_CONST              13 (<code object unified_diff at 0x000001EFB87CE8B0, file "modmaker\fps\settings_xml.py", line 120>)
+            204 MAKE_FUNCTION            4 (annotations)
+            206 STORE_NAME              25 (unified_diff)
+            208 RETURN_CONST             3 (None)
+
+Disassembly of <code object SettingsError at 0x000001EFB8ADFF00, file "modmaker\fps\settings_xml.py", line 22>:
+              0 MAKE_CELL                0 (__class__)
+
+ 22           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('SettingsError')
+             10 STORE_NAME               2 (__qualname__)
+
+ 23          12 LOAD_CONST               1 ("The file can't be used. ``code`` is what the page shows (copyable), ``message`` the plain words.")
+             14 STORE_NAME               3 (__doc__)
+
+ 25          16 LOAD_CONST               3 (('',))
+             18 LOAD_CONST               4 (('code', 'str', 'message', 'str', 'detail', 'str', 'return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__ at 0x000001EFB8C3DCE0, file "modmaker\fps\settings_xml.py", line 25>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+             30 LOAD_CLOSURE             0 (__class__)
+             32 COPY                     1
+             34 STORE_NAME               5 (__classcell__)
+             36 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001EFB8C3DCE0, file "modmaker\fps\settings_xml.py", line 25>:
+              0 COPY_FREE_VARS           1
+
+ 25           2 RESUME                   0
+
+ 26           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               4 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                2 (message)
+             24 CALL                     1
+             32 POP_TOP
+
+ 27          34 LOAD_FAST                1 (code)
+             36 LOAD_FAST                2 (message)
+             38 LOAD_FAST                3 (detail)
+             40 SWAP                     3
+             42 LOAD_FAST                0 (self)
+             44 STORE_ATTR               2 (code)
+             54 LOAD_FAST                0 (self)
+             56 STORE_ATTR               3 (message)
+             66 LOAD_FAST                0 (self)
+             68 STORE_ATTR               4 (detail)
+             78 RETURN_CONST             0 (None)
+
+Disassembly of <code object SettingsFile at 0x000001EFB8C3E230, file "modmaker\fps\settings_xml.py", line 30>:
+ 30           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('SettingsFile')
+              8 STORE_NAME               2 (__qualname__)
+
+ 31          10 LOAD_CONST               1 ('One settings.xml held in memory: its raw bytes, its text and the <graphics> values it has.')
+             12 STORE_NAME               3 (__doc__)
+
+ 33          14 LOAD_CONST              10 (('raw', 'bytes', 'return', 'None'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB89A90C0, file "modmaker\fps\settings_xml.py", line 33>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+ 59          22 LOAD_CONST              11 (('key', 'str', 'return', 'Optional[str]'))
+             24 LOAD_CONST               3 (<code object raw_value at 0x000001EFB8C4C030, file "modmaker\fps\settings_xml.py", line 59>)
+             26 MAKE_FUNCTION            4 (annotations)
+             28 STORE_NAME               5 (raw_value)
+
+ 63          30 LOAD_CONST              12 (('key', 'str', 'return', 'Optional[Any]'))
+             32 LOAD_CONST               4 (<code object value at 0x000001EFB87B8CB0, file "modmaker\fps\settings_xml.py", line 63>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               6 (value)
+
+ 66          38 LOAD_CONST              13 (('return', 'Dict[str, Any]'))
+             40 LOAD_CONST               5 (<code object values at 0x000001EFB8C4CD40, file "modmaker\fps\settings_xml.py", line 66>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               7 (values)
+
+ 70          46 LOAD_CONST              14 (('caps', 'Dict[str, Any]', 'return', 'Tuple[List[Dict[str, Any]], List[str], List[str]]'))
+             48 LOAD_CONST               6 (<code object changes at 0x000001EFB8D3B160, file "modmaker\fps\settings_xml.py", line 70>)
+             50 MAKE_FUNCTION            4 (annotations)
+             52 STORE_NAME               8 (changes)
+
+ 89          54 LOAD_CONST              15 (('key', 'str', 'return', 'Optional[Tuple[int, int]]'))
+             56 LOAD_CONST               7 (<code object _span at 0x000001EFB85391A0, file "modmaker\fps\settings_xml.py", line 89>)
+             58 MAKE_FUNCTION            4 (annotations)
+             60 STORE_NAME               9 (_span)
+
+100          62 LOAD_CONST              16 (('changes', 'List[Dict[str, Any]]', 'return', 'bytes'))
+             64 LOAD_CONST               8 (<code object edited at 0x000001EFB89C6740, file "modmaker\fps\settings_xml.py", line 100>)
+             66 MAKE_FUNCTION            4 (annotations)
+             68 STORE_NAME              10 (edited)
+             70 RETURN_CONST             9 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB89A90C0, file "modmaker\fps\settings_xml.py", line 33>:
+ 33           0 RESUME                   0
+
+ 34           2 LOAD_GLOBAL              1 (NULL + len)
+             12 LOAD_FAST                1 (raw)
+             14 CALL                     1
+             22 LOAD_GLOBAL              2 (MAX_BYTES)
+             32 COMPARE_OP              68 (>)
+             36 POP_JUMP_IF_FALSE       12 (to 62)
+
+ 35          38 LOAD_GLOBAL              5 (NULL + SettingsError)
+             48 LOAD_CONST               1 ('settings_too_big')
+             50 LOAD_CONST               2 ("This doesn't look like a GTA V settings file (it is far too big).")
+             52 CALL                     2
+             60 RAISE_VARARGS            1
+
+ 36     >>   62 LOAD_FAST                1 (raw)
+             64 LOAD_FAST                0 (self)
+             66 STORE_ATTR               3 (raw)
+
+ 37          76 LOAD_FAST                1 (raw)
+             78 LOAD_ATTR                9 (NULL|self + startswith)
+             98 LOAD_GLOBAL             10 (_BOM)
+            108 CALL                     1
+            116 LOAD_FAST                0 (self)
+            118 STORE_ATTR               6 (bom)
+
+ 38         128 LOAD_FAST                0 (self)
+            130 LOAD_ATTR               12 (bom)
+            150 POP_JUMP_IF_FALSE       18 (to 188)
+            152 LOAD_FAST                1 (raw)
+            154 LOAD_GLOBAL              1 (NULL + len)
+            164 LOAD_GLOBAL             10 (_BOM)
+            174 CALL                     1
+            182 LOAD_CONST               0 (None)
+            184 BINARY_SLICE
+            186 JUMP_FORWARD             1 (to 190)
+        >>  188 LOAD_FAST                1 (raw)
+        >>  190 STORE_FAST               2 (body)
+
+ 39         192 LOAD_FAST                2 (body)
+            194 LOAD_ATTR               15 (NULL|self + strip)
+            214 CALL                     0
+            222 POP_JUMP_IF_TRUE        12 (to 248)
+
+ 40         224 LOAD_GLOBAL              5 (NULL + SettingsError)
+            234 LOAD_CONST               3 ('settings_empty')
+            236 LOAD_CONST               4 ('The settings file is empty. Start the game once so it writes a new one.')
+            238 CALL                     2
+            246 RAISE_VARARGS            1
+
+ 41     >>  248 NOP
+
+ 42         250 LOAD_FAST                2 (body)
+            252 LOAD_ATTR               17 (NULL|self + decode)
+            272 LOAD_CONST               5 ('utf-8')
+            274 CALL                     1
+            282 LOAD_FAST                0 (self)
+            284 STORE_ATTR               9 (text)
+
+ 45         294 NOP
+
+ 46         296 LOAD_GLOBAL             25 (NULL + ET)
+            306 LOAD_ATTR               26 (fromstring)
+            326 LOAD_FAST                2 (body)
+            328 CALL                     1
+            336 STORE_FAST               4 (root)
+
+ 50         338 LOAD_FAST                4 (root)
+            340 LOAD_ATTR               30 (tag)
+            360 LOAD_CONST              10 ('Settings')
+            362 COMPARE_OP              55 (!=)
+            366 POP_JUMP_IF_FALSE       26 (to 420)
+
+ 51         368 LOAD_GLOBAL              5 (NULL + SettingsError)
+            378 LOAD_CONST              11 ('settings_not_gta')
+            380 LOAD_CONST              12 ("This isn't a GTA V settings file, so nothing was changed.")
+
+ 52         382 LOAD_CONST              13 ('root element <%s>')
+            384 LOAD_FAST                4 (root)
+            386 LOAD_ATTR               30 (tag)
+            406 BINARY_OP                6 (%)
+
+ 51         410 CALL                     3
+            418 RAISE_VARARGS            1
+
+ 53     >>  420 LOAD_FAST                4 (root)
+            422 LOAD_ATTR               33 (NULL|self + find)
+            442 LOAD_CONST              14 ('graphics')
+            444 CALL                     1
+            452 LOAD_FAST                0 (self)
+            454 STORE_ATTR              17 (graphics)
+
+ 54         464 LOAD_FAST                0 (self)
+            466 LOAD_ATTR               34 (graphics)
+            486 POP_JUMP_IF_NONE        31 (to 550)
+            488 LOAD_GLOBAL             36 (_GRAPHICS)
+            498 LOAD_ATTR               39 (NULL|self + search)
+            518 LOAD_FAST                0 (self)
+            520 LOAD_ATTR               18 (text)
+            540 CALL                     1
+            548 POP_JUMP_IF_TRUE        12 (to 574)
+
+ 55     >>  550 LOAD_GLOBAL              5 (NULL + SettingsError)
+            560 LOAD_CONST              15 ('settings_no_graphics')
+            562 LOAD_CONST              16 ('The settings file has no graphics section, so nothing was changed. Start the game once so it writes a full one.')
+            564 CALL                     2
+            572 RAISE_VARARGS            1
+
+ 54     >>  574 RETURN_CONST             0 (None)
+        >>  576 PUSH_EXC_INFO
+
+ 43         578 LOAD_GLOBAL             20 (UnicodeDecodeError)
+            588 CHECK_EXC_MATCH
+            590 POP_JUMP_IF_FALSE       27 (to 646)
+            592 STORE_FAST               3 (exc)
+
+ 44         594 LOAD_GLOBAL              5 (NULL + SettingsError)
+            604 LOAD_CONST               6 ('settings_unreadable')
+            606 LOAD_CONST               7 ("The settings file couldn't be read (it isn't UTF-8 text).")
+            608 LOAD_GLOBAL             23 (NULL + str)
+            618 LOAD_FAST                3 (exc)
+            620 CALL                     1
+            628 CALL                     3
+            636 RAISE_VARARGS            1
+        >>  638 LOAD_CONST               0 (None)
+            640 STORE_FAST               3 (exc)
+            642 DELETE_FAST              3 (exc)
+            644 RERAISE                  1
+
+ 43     >>  646 RERAISE                  0
+        >>  648 COPY                     3
+            650 POP_EXCEPT
+            652 RERAISE                  1
+        >>  654 PUSH_EXC_INFO
+
+ 47         656 LOAD_GLOBAL             24 (ET)
+            666 LOAD_ATTR               28 (ParseError)
+            686 CHECK_EXC_MATCH
+            688 POP_JUMP_IF_FALSE       27 (to 744)
+            690 STORE_FAST               3 (exc)
+
+ 48         692 LOAD_GLOBAL              5 (NULL + SettingsError)
+            702 LOAD_CONST               8 ('settings_malformed')
+            704 LOAD_CONST               9 ('The settings file is damaged, so nothing was changed. Start the game once so it writes a new one.')
+
+ 49         706 LOAD_GLOBAL             23 (NULL + str)
+            716 LOAD_FAST                3 (exc)
+            718 CALL                     1
+
+ 48         726 CALL                     3
+            734 RAISE_VARARGS            1
+        >>  736 LOAD_CONST               0 (None)
+            738 STORE_FAST               3 (exc)
+            740 DELETE_FAST              3 (exc)
+            742 RERAISE                  1
+
+ 47     >>  744 RERAISE                  0
+        >>  746 COPY                     3
+            748 POP_EXCEPT
+            750 RERAISE                  1
+ExceptionTable:
+  250 to 292 -> 576 [0]
+  296 to 336 -> 654 [0]
+  576 to 592 -> 648 [1] lasti
+  594 to 636 -> 638 [1] lasti
+  638 to 646 -> 648 [1] lasti
+  654 to 690 -> 746 [1] lasti
+  692 to 734 -> 736 [1] lasti
+  736 to 744 -> 746 [1] lasti
+
+Disassembly of <code object raw_value at 0x000001EFB8C4C030, file "modmaker\fps\settings_xml.py", line 59>:
+ 59           0 RESUME                   0
+
+ 60           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (graphics)
+             24 LOAD_ATTR                3 (NULL|self + find)
+             44 LOAD_FAST                1 (key)
+             46 CALL                     1
+             54 STORE_FAST               2 (el)
+
+ 61          56 LOAD_FAST                2 (el)
+             58 POP_JUMP_IF_NOT_NONE     2 (to 64)
+             60 LOAD_CONST               0 (None)
+             62 RETURN_VALUE
+        >>   64 LOAD_FAST                2 (el)
+             66 LOAD_ATTR                5 (NULL|self + get)
+             86 LOAD_CONST               1 ('value')
+             88 CALL                     1
+             96 RETURN_VALUE
+
+Disassembly of <code object value at 0x000001EFB87B8CB0, file "modmaker\fps\settings_xml.py", line 63>:
+ 63           0 RESUME                   0
+
+ 64           2 LOAD_GLOBAL              1 (NULL + presets)
+             12 LOAD_ATTR                2 (parse_value)
+             32 LOAD_GLOBAL              1 (NULL + presets)
+             42 LOAD_ATTR                4 (spec)
+             62 LOAD_FAST                1 (key)
+             64 CALL                     1
+             72 LOAD_CONST               1 (2)
+             74 BINARY_SUBSCR
+             78 LOAD_FAST                0 (self)
+             80 LOAD_ATTR                7 (NULL|self + raw_value)
+            100 LOAD_FAST                1 (key)
+            102 CALL                     1
+            110 CALL                     2
+            118 RETURN_VALUE
+
+Disassembly of <code object values at 0x000001EFB8C4CD40, file "modmaker\fps\settings_xml.py", line 66>:
+ 66           0 RESUME                   0
+
+ 67           2 LOAD_GLOBAL              0 (presets)
+             12 LOAD_ATTR                2 (KEYS)
+             32 GET_ITER
+             34 LOAD_FAST_AND_CLEAR      1 (k)
+             36 SWAP                     2
+             38 BUILD_MAP                0
+             40 SWAP                     2
+        >>   42 FOR_ITER                20 (to 86)
+             46 STORE_FAST               1 (k)
+             48 LOAD_FAST                1 (k)
+             50 LOAD_FAST                0 (self)
+             52 LOAD_ATTR                5 (NULL|self + value)
+             72 LOAD_FAST                1 (k)
+             74 CALL                     1
+             82 MAP_ADD                  2
+             84 JUMP_BACKWARD           22 (to 42)
+        >>   86 END_FOR
+             88 SWAP                     2
+             90 STORE_FAST               1 (k)
+             92 RETURN_VALUE
+        >>   94 SWAP                     2
+             96 POP_TOP
+             98 SWAP                     2
+            100 STORE_FAST               1 (k)
+            102 RERAISE                  0
+ExceptionTable:
+  38 to 86 -> 94 [2]
+
+Disassembly of <code object changes at 0x000001EFB8D3B160, file "modmaker\fps\settings_xml.py", line 70>:
+ 70           0 RESUME                   0
+
+ 72           2 BUILD_LIST               0
+              4 BUILD_LIST               0
+              6 BUILD_LIST               0
+              8 STORE_FAST               4 (missing)
+             10 STORE_FAST               3 (fine)
+             12 STORE_FAST               2 (changes)
+
+ 73          14 LOAD_FAST                1 (caps)
+             16 LOAD_ATTR                1 (NULL|self + items)
+             36 CALL                     0
+             44 GET_ITER
+        >>   46 EXTENDED_ARG             1
+             48 FOR_ITER               275 (to 602)
+             52 UNPACK_SEQUENCE          2
+             56 STORE_FAST               5 (key)
+             58 STORE_FAST               6 (cap)
+
+ 74          60 LOAD_GLOBAL              3 (NULL + presets)
+             70 LOAD_ATTR                4 (spec)
+             90 LOAD_FAST                5 (key)
+             92 CALL                     1
+            100 UNPACK_SEQUENCE          5
+            104 STORE_FAST               7 (group)
+            106 STORE_FAST               8 (label)
+            108 STORE_FAST               9 (kind)
+            110 STORE_FAST              10 (_names)
+            112 STORE_FAST              11 (_range)
+
+ 75         114 LOAD_FAST                0 (self)
+            116 LOAD_ATTR                7 (NULL|self + value)
+            136 LOAD_FAST                5 (key)
+            138 CALL                     1
+            146 STORE_FAST              12 (now)
+
+ 76         148 LOAD_FAST               12 (now)
+            150 POP_JUMP_IF_NONE        17 (to 186)
+            152 LOAD_FAST                0 (self)
+            154 LOAD_ATTR                9 (NULL|self + _span)
+            174 LOAD_FAST                5 (key)
+            176 CALL                     1
+            184 POP_JUMP_IF_NOT_NONE    18 (to 222)
+
+ 77     >>  186 LOAD_FAST                4 (missing)
+            188 LOAD_ATTR               11 (NULL|self + append)
+            208 LOAD_FAST                5 (key)
+            210 CALL                     1
+            218 POP_TOP
+
+ 78         220 JUMP_BACKWARD           88 (to 46)
+
+ 79     >>  222 LOAD_GLOBAL              3 (NULL + presets)
+            232 LOAD_ATTR               12 (capped)
+            252 LOAD_FAST                5 (key)
+            254 LOAD_FAST               12 (now)
+            256 LOAD_FAST                6 (cap)
+            258 CALL                     3
+            266 STORE_FAST              13 (new)
+
+ 80         268 LOAD_GLOBAL              3 (NULL + presets)
+            278 LOAD_ATTR               14 (format_value)
+            298 LOAD_FAST                9 (kind)
+            300 LOAD_FAST               13 (new)
+            302 CALL                     2
+            310 LOAD_GLOBAL              3 (NULL + presets)
+            320 LOAD_ATTR               14 (format_value)
+            340 LOAD_FAST                9 (kind)
+            342 LOAD_FAST               12 (now)
+            344 CALL                     2
+            352 COMPARE_OP              40 (==)
+            356 POP_JUMP_IF_FALSE       18 (to 394)
+
+ 81         358 LOAD_FAST                3 (fine)
+            360 LOAD_ATTR               11 (NULL|self + append)
+            380 LOAD_FAST                5 (key)
+            382 CALL                     1
+            390 POP_TOP
+
+ 82         392 JUMP_BACKWARD          174 (to 46)
+
+ 83     >>  394 LOAD_FAST                2 (changes)
+            396 LOAD_ATTR               11 (NULL|self + append)
+            416 LOAD_FAST                5 (key)
+            418 LOAD_FAST                7 (group)
+            420 LOAD_FAST                8 (label)
+
+ 84         422 LOAD_FAST               12 (now)
+            424 LOAD_FAST               13 (new)
+
+ 85         426 LOAD_FAST                0 (self)
+            428 LOAD_ATTR               17 (NULL|self + raw_value)
+            448 LOAD_FAST                5 (key)
+            450 CALL                     1
+            458 LOAD_GLOBAL              3 (NULL + presets)
+            468 LOAD_ATTR               14 (format_value)
+            488 LOAD_FAST                9 (kind)
+            490 LOAD_FAST               13 (new)
+            492 CALL                     2
+
+ 86         500 LOAD_GLOBAL              3 (NULL + presets)
+            510 LOAD_ATTR               18 (describe)
+            530 LOAD_FAST                5 (key)
+            532 LOAD_FAST               12 (now)
+            534 CALL                     2
+            542 LOAD_GLOBAL              3 (NULL + presets)
+            552 LOAD_ATTR               18 (describe)
+            572 LOAD_FAST                5 (key)
+            574 LOAD_FAST               13 (new)
+            576 CALL                     2
+
+ 83         584 LOAD_CONST               1 (('key', 'group', 'label', 'before', 'after', 'beforeRaw', 'afterRaw', 'beforeText', 'afterText'))
+            586 BUILD_CONST_KEY_MAP      9
+            588 CALL                     1
+            596 POP_TOP
+            598 EXTENDED_ARG             1
+            600 JUMP_BACKWARD          278 (to 46)
+
+ 73     >>  602 END_FOR
+
+ 87         604 LOAD_FAST                2 (changes)
+            606 LOAD_FAST                3 (fine)
+            608 LOAD_FAST                4 (missing)
+            610 BUILD_TUPLE              3
+            612 RETURN_VALUE
+
+Disassembly of <code object _span at 0x000001EFB85391A0, file "modmaker\fps\settings_xml.py", line 89>:
+ 89           0 RESUME                   0
+
+ 91           2 LOAD_GLOBAL              0 (_GRAPHICS)
+             12 LOAD_ATTR                3 (NULL|self + search)
+             32 LOAD_FAST                0 (self)
+             34 LOAD_ATTR                4 (text)
+             54 CALL                     1
+             62 STORE_FAST               2 (block)
+
+ 92          64 LOAD_FAST                2 (block)
+             66 POP_JUMP_IF_TRUE         1 (to 70)
+
+ 93          68 RETURN_CONST             1 (None)
+
+ 94     >>   70 LOAD_GLOBAL              7 (NULL + re)
+             80 LOAD_ATTR                8 (compile)
+            100 LOAD_CONST               2 ('<%s\\s+value\\s*=\\s*\\"([^\\"]*)\\"')
+            102 LOAD_GLOBAL              7 (NULL + re)
+            112 LOAD_ATTR               10 (escape)
+            132 LOAD_FAST                1 (key)
+            134 CALL                     1
+            142 BINARY_OP                6 (%)
+            146 CALL                     1
+            154 STORE_FAST               3 (pat)
+
+ 95         156 LOAD_GLOBAL             13 (NULL + list)
+            166 LOAD_FAST                3 (pat)
+            168 LOAD_ATTR               15 (NULL|self + finditer)
+            188 LOAD_FAST                0 (self)
+            190 LOAD_ATTR                4 (text)
+            210 LOAD_FAST                2 (block)
+            212 LOAD_ATTR               17 (NULL|self + start)
+            232 LOAD_CONST               3 (1)
+            234 CALL                     1
+            242 LOAD_FAST                2 (block)
+            244 LOAD_ATTR               19 (NULL|self + end)
+            264 LOAD_CONST               3 (1)
+            266 CALL                     1
+            274 CALL                     3
+            282 CALL                     1
+            290 STORE_FAST               4 (hits)
+
+ 96         292 LOAD_GLOBAL             21 (NULL + len)
+            302 LOAD_FAST                4 (hits)
+            304 CALL                     1
+            312 LOAD_CONST               3 (1)
+            314 COMPARE_OP              55 (!=)
+            318 POP_JUMP_IF_FALSE        1 (to 322)
+
+ 97         320 RETURN_CONST             1 (None)
+
+ 98     >>  322 LOAD_FAST                4 (hits)
+            324 LOAD_CONST               4 (0)
+            326 BINARY_SUBSCR
+            330 LOAD_ATTR               17 (NULL|self + start)
+            350 LOAD_CONST               3 (1)
+            352 CALL                     1
+            360 LOAD_FAST                4 (hits)
+            362 LOAD_CONST               4 (0)
+            364 BINARY_SUBSCR
+            368 LOAD_ATTR               19 (NULL|self + end)
+            388 LOAD_CONST               3 (1)
+            390 CALL                     1
+            398 BUILD_TUPLE              2
+            400 RETURN_VALUE
+
+Disassembly of <code object edited at 0x000001EFB89C6740, file "modmaker\fps\settings_xml.py", line 100>:
+100           0 RESUME                   0
+
+102           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (text)
+             24 STORE_FAST               2 (text)
+
+103          26 BUILD_LIST               0
+             28 STORE_FAST               3 (spans)
+
+104          30 LOAD_FAST                1 (changes)
+             32 GET_ITER
+        >>   34 FOR_ITER                58 (to 154)
+             38 STORE_FAST               4 (ch)
+
+105          40 LOAD_FAST                0 (self)
+             42 LOAD_ATTR                3 (NULL|self + _span)
+             62 LOAD_FAST                4 (ch)
+             64 LOAD_CONST               1 ('key')
+             66 BINARY_SUBSCR
+             70 CALL                     1
+             78 STORE_FAST               5 (span)
+
+106          80 LOAD_FAST                5 (span)
+             82 POP_JUMP_IF_NOT_NONE    12 (to 108)
+
+107          84 LOAD_GLOBAL              5 (NULL + SettingsError)
+             94 LOAD_CONST               3 ('settings_changed')
+             96 LOAD_CONST               4 ('The settings file changed while it was open. Look at the preview again.')
+             98 CALL                     2
+            106 RAISE_VARARGS            1
+
+108     >>  108 LOAD_FAST                3 (spans)
+            110 LOAD_ATTR                7 (NULL|self + append)
+            130 LOAD_FAST                5 (span)
+            132 LOAD_FAST                4 (ch)
+            134 LOAD_CONST               5 ('afterRaw')
+            136 BINARY_SUBSCR
+            140 BUILD_TUPLE              2
+            142 CALL                     1
+            150 POP_TOP
+            152 JUMP_BACKWARD           60 (to 34)
+
+104     >>  154 END_FOR
+
+109         156 LOAD_GLOBAL              9 (NULL + sorted)
+            166 LOAD_FAST                3 (spans)
+            168 LOAD_CONST               6 (<code object <lambda> at 0x000001EFB8BAFE50, file "modmaker\fps\settings_xml.py", line 109>)
+            170 MAKE_FUNCTION            0
+            172 LOAD_CONST               7 (True)
+            174 KW_NAMES                 8 (('key', 'reverse'))
+            176 CALL                     3
+            184 GET_ITER
+        >>  186 FOR_ITER                22 (to 234)
+            190 UNPACK_SEQUENCE          2
+            194 UNPACK_SEQUENCE          2
+            198 STORE_FAST               6 (start)
+            200 STORE_FAST               7 (end)
+            202 STORE_FAST               8 (new)
+
+110         204 LOAD_FAST                2 (text)
+            206 LOAD_CONST               2 (None)
+            208 LOAD_FAST                6 (start)
+            210 BINARY_SLICE
+            212 LOAD_FAST                8 (new)
+            214 BINARY_OP                0 (+)
+            218 LOAD_FAST                2 (text)
+            220 LOAD_FAST                7 (end)
+            222 LOAD_CONST               2 (None)
+            224 BINARY_SLICE
+            226 BINARY_OP                0 (+)
+            230 STORE_FAST               2 (text)
+            232 JUMP_BACKWARD           24 (to 186)
+
+109     >>  234 END_FOR
+
+111         236 LOAD_FAST                0 (self)
+            238 LOAD_ATTR               10 (bom)
+            258 POP_JUMP_IF_FALSE        6 (to 272)
+            260 LOAD_GLOBAL             12 (_BOM)
+            270 JUMP_FORWARD             1 (to 274)
+        >>  272 LOAD_CONST               9 (b'')
+        >>  274 LOAD_FAST                2 (text)
+            276 LOAD_ATTR               15 (NULL|self + encode)
+            296 LOAD_CONST              10 ('utf-8')
+            298 CALL                     1
+            306 BINARY_OP                0 (+)
+            310 STORE_FAST               9 (out)
+
+112         312 LOAD_GLOBAL             17 (NULL + SettingsFile)
+            322 LOAD_FAST                9 (out)
+            324 CALL                     1
+            332 STORE_FAST              10 (check)
+
+113         334 LOAD_FAST                1 (changes)
+            336 GET_ITER
+        >>  338 FOR_ITER                44 (to 430)
+            342 STORE_FAST               4 (ch)
+
+114         344 LOAD_FAST               10 (check)
+            346 LOAD_ATTR               19 (NULL|self + raw_value)
+            366 LOAD_FAST                4 (ch)
+            368 LOAD_CONST               1 ('key')
+            370 BINARY_SUBSCR
+            374 CALL                     1
+            382 LOAD_FAST                4 (ch)
+            384 LOAD_CONST               5 ('afterRaw')
+            386 BINARY_SUBSCR
+            390 COMPARE_OP              55 (!=)
+            394 POP_JUMP_IF_TRUE         1 (to 398)
+            396 JUMP_BACKWARD           30 (to 338)
+
+115     >>  398 LOAD_GLOBAL              5 (NULL + SettingsError)
+            408 LOAD_CONST              11 ('edit_failed')
+            410 LOAD_CONST              12 ("ModMaker couldn't make that change safely, so nothing was written.")
+
+116         412 LOAD_FAST                4 (ch)
+            414 LOAD_CONST               1 ('key')
+            416 BINARY_SUBSCR
+
+115         420 CALL                     3
+            428 RAISE_VARARGS            1
+
+113     >>  430 END_FOR
+
+117         432 LOAD_FAST                9 (out)
+            434 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8BAFE50, file "modmaker\fps\settings_xml.py", line 109>:
+109           0 RESUME                   0
+              2 LOAD_FAST                0 (s)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_CONST               1 (0)
+             12 BINARY_SUBSCR
+             16 RETURN_VALUE
+
+Disassembly of <code object unified_diff at 0x000001EFB87CE8B0, file "modmaker\fps\settings_xml.py", line 120>:
+120           0 RESUME                   0
+
+122           2 LOAD_FAST                0 (before)
+              4 LOAD_ATTR                1 (NULL|self + decode)
+             24 LOAD_CONST               1 ('utf-8-sig')
+             26 LOAD_CONST               2 ('replace')
+             28 CALL                     2
+             36 LOAD_ATTR                3 (NULL|self + splitlines)
+             56 CALL                     0
+             64 STORE_FAST               3 (a)
+
+123          66 LOAD_FAST                1 (after)
+             68 LOAD_ATTR                1 (NULL|self + decode)
+             88 LOAD_CONST               1 ('utf-8-sig')
+             90 LOAD_CONST               2 ('replace')
+             92 CALL                     2
+            100 LOAD_ATTR                3 (NULL|self + splitlines)
+            120 CALL                     0
+            128 STORE_FAST               4 (b)
+
+124         130 LOAD_CONST               3 ('\n')
+            132 LOAD_ATTR                5 (NULL|self + join)
+            152 LOAD_GLOBAL              7 (NULL + difflib)
+            162 LOAD_ATTR                8 (unified_diff)
+            182 LOAD_FAST                3 (a)
+            184 LOAD_FAST                4 (b)
+            186 LOAD_FAST                2 (name)
+            188 LOAD_CONST               4 (' (now)')
+            190 BINARY_OP                0 (+)
+            194 LOAD_FAST                2 (name)
+            196 LOAD_CONST               5 (' (after)')
+            198 BINARY_OP                0 (+)
+            202 LOAD_CONST               6 ('')
+            204 LOAD_CONST               7 (1)
+            206 KW_NAMES                 8 (('lineterm', 'n'))
+            208 CALL                     6
+            216 CALL                     1
+            224 RETURN_VALUE
+
+======================================================================
+NESTED: SettingsError
+======================================================================
+              0 MAKE_CELL                0 (__class__)
+
+ 22           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('SettingsError')
+             10 STORE_NAME               2 (__qualname__)
+
+ 23          12 LOAD_CONST               1 ("The file can't be used. ``code`` is what the page shows (copyable), ``message`` the plain words.")
+             14 STORE_NAME               3 (__doc__)
+
+ 25          16 LOAD_CONST               3 (('',))
+             18 LOAD_CONST               4 (('code', 'str', 'message', 'str', 'detail', 'str', 'return', 'None'))
+             20 LOAD_CLOSURE             0 (__class__)
+             22 BUILD_TUPLE              1
+             24 LOAD_CONST               2 (<code object __init__ at 0x000001EFB8C3DCE0, file "modmaker\fps\settings_xml.py", line 25>)
+             26 MAKE_FUNCTION           13 (defaults, annotations, closure)
+             28 STORE_NAME               4 (__init__)
+             30 LOAD_CLOSURE             0 (__class__)
+             32 COPY                     1
+             34 STORE_NAME               5 (__classcell__)
+             36 RETURN_VALUE
+
+Disassembly of <code object __init__ at 0x000001EFB8C3DCE0, file "modmaker\fps\settings_xml.py", line 25>:
+              0 COPY_FREE_VARS           1
+
+ 25           2 RESUME                   0
+
+ 26           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               4 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                2 (message)
+             24 CALL                     1
+             32 POP_TOP
+
+ 27          34 LOAD_FAST                1 (code)
+             36 LOAD_FAST                2 (message)
+             38 LOAD_FAST                3 (detail)
+             40 SWAP                     3
+             42 LOAD_FAST                0 (self)
+             44 STORE_ATTR               2 (code)
+             54 LOAD_FAST                0 (self)
+             56 STORE_ATTR               3 (message)
+             66 LOAD_FAST                0 (self)
+             68 STORE_ATTR               4 (detail)
+             78 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: SettingsError.SettingsError.__init__
+======================================================================
+              0 COPY_FREE_VARS           1
+
+ 25           2 RESUME                   0
+
+ 26           4 LOAD_GLOBAL              0 (super)
+             14 LOAD_DEREF               4 (__class__)
+             16 LOAD_FAST                0 (self)
+             18 LOAD_SUPER_ATTR          5 (NULL|self + __init__)
+             22 LOAD_FAST                2 (message)
+             24 CALL                     1
+             32 POP_TOP
+
+ 27          34 LOAD_FAST                1 (code)
+             36 LOAD_FAST                2 (message)
+             38 LOAD_FAST                3 (detail)
+             40 SWAP                     3
+             42 LOAD_FAST                0 (self)
+             44 STORE_ATTR               2 (code)
+             54 LOAD_FAST                0 (self)
+             56 STORE_ATTR               3 (message)
+             66 LOAD_FAST                0 (self)
+             68 STORE_ATTR               4 (detail)
+             78 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: SettingsFile
+======================================================================
+ 30           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('SettingsFile')
+              8 STORE_NAME               2 (__qualname__)
+
+ 31          10 LOAD_CONST               1 ('One settings.xml held in memory: its raw bytes, its text and the <graphics> values it has.')
+             12 STORE_NAME               3 (__doc__)
+
+ 33          14 LOAD_CONST              10 (('raw', 'bytes', 'return', 'None'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB89A90C0, file "modmaker\fps\settings_xml.py", line 33>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+ 59          22 LOAD_CONST              11 (('key', 'str', 'return', 'Optional[str]'))
+             24 LOAD_CONST               3 (<code object raw_value at 0x000001EFB8C4C030, file "modmaker\fps\settings_xml.py", line 59>)
+             26 MAKE_FUNCTION            4 (annotations)
+             28 STORE_NAME               5 (raw_value)
+
+ 63          30 LOAD_CONST              12 (('key', 'str', 'return', 'Optional[Any]'))
+             32 LOAD_CONST               4 (<code object value at 0x000001EFB87B8CB0, file "modmaker\fps\settings_xml.py", line 63>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               6 (value)
+
+ 66          38 LOAD_CONST              13 (('return', 'Dict[str, Any]'))
+             40 LOAD_CONST               5 (<code object values at 0x000001EFB8C4CD40, file "modmaker\fps\settings_xml.py", line 66>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               7 (values)
+
+ 70          46 LOAD_CONST              14 (('caps', 'Dict[str, Any]', 'return', 'Tuple[List[Dict[str, Any]], List[str], List[str]]'))
+             48 LOAD_CONST               6 (<code object changes at 0x000001EFB8D3B160, file "modmaker\fps\settings_xml.py", line 70>)
+             50 MAKE_FUNCTION            4 (annotations)
+             52 STORE_NAME               8 (changes)
+
+ 89          54 LOAD_CONST              15 (('key', 'str', 'return', 'Optional[Tuple[int, int]]'))
+             56 LOAD_CONST               7 (<code object _span at 0x000001EFB85391A0, file "modmaker\fps\settings_xml.py", line 89>)
+             58 MAKE_FUNCTION            4 (annotations)
+             60 STORE_NAME               9 (_span)
+
+100          62 LOAD_CONST              16 (('changes', 'List[Dict[str, Any]]', 'return', 'bytes'))
+             64 LOAD_CONST               8 (<code object edited at 0x000001EFB89C6740, file "modmaker\fps\settings_xml.py", line 100>)
+             66 MAKE_FUNCTION            4 (annotations)
+             68 STORE_NAME              10 (edited)
+             70 RETURN_CONST             9 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB89A90C0, file "modmaker\fps\settings_xml.py", line 33>:
+ 33           0 RESUME                   0
+
+ 34           2 LOAD_GLOBAL              1 (NULL + len)
+             12 LOAD_FAST                1 (raw)
+             14 CALL                     1
+             22 LOAD_GLOBAL              2 (MAX_BYTES)
+             32 COMPARE_OP              68 (>)
+             36 POP_JUMP_IF_FALSE       12 (to 62)
+
+ 35          38 LOAD_GLOBAL              5 (NULL + SettingsError)
+             48 LOAD_CONST               1 ('settings_too_big')
+             50 LOAD_CONST               2 ("This doesn't look like a GTA V settings file (it is far too big).")
+             52 CALL                     2
+             60 RAISE_VARARGS            1
+
+ 36     >>   62 LOAD_FAST                1 (raw)
+             64 LOAD_FAST                0 (self)
+             66 STORE_ATTR               3 (raw)
+
+ 37          76 LOAD_FAST                1 (raw)
+             78 LOAD_ATTR                9 (NULL|self + startswith)
+             98 LOAD_GLOBAL             10 (_BOM)
+            108 CALL                     1
+            116 LOAD_FAST                0 (self)
+            118 STORE_ATTR               6 (bom)
+
+ 38         128 LOAD_FAST                0 (self)
+            130 LOAD_ATTR               12 (bom)
+            150 POP_JUMP_IF_FALSE       18 (to 188)
+            152 LOAD_FAST                1 (raw)
+            154 LOAD_GLOBAL              1 (NULL + len)
+            164 LOAD_GLOBAL             10 (_BOM)
+            174 CALL                     1
+            182 LOAD_CONST               0 (None)
+            184 BINARY_SLICE
+            186 JUMP_FORWARD             1 (to 190)
+        >>  188 LOAD_FAST                1 (raw)
+        >>  190 STORE_FAST               2 (body)
+
+ 39         192 LOAD_FAST                2 (body)
+            194 LOAD_ATTR               15 (NULL|self + strip)
+            214 CALL                     0
+            222 POP_JUMP_IF_TRUE        12 (to 248)
+
+ 40         224 LOAD_GLOBAL              5 (NULL + SettingsError)
+            234 LOAD_CONST               3 ('settings_empty')
+            236 LOAD_CONST               4 ('The settings file is empty. Start the game once so it writes a new one.')
+            238 CALL                     2
+            246 RAISE_VARARGS            1
+
+ 41     >>  248 NOP
+
+ 42         250 LOAD_FAST                2 (body)
+            252 LOAD_ATTR               17 (NULL|self + decode)
+            272 LOAD_CONST               5 ('utf-8')
+            274 CALL                     1
+            282 LOAD_FAST                0 (self)
+            284 STORE_ATTR               9 (text)
+
+ 45         294 NOP
+
+ 46         296 LOAD_GLOBAL             25 (NULL + ET)
+            306 LOAD_ATTR               26 (fromstring)
+            326 LOAD_FAST                2 (body)
+            328 CALL                     1
+            336 STORE_FAST               4 (root)
+
+ 50         338 LOAD_FAST                4 (root)
+            340 LOAD_ATTR               30 (tag)
+            360 LOAD_CONST              10 ('Settings')
+            362 COMPARE_OP              55 (!=)
+            366 POP_JUMP_IF_FALSE       26 (to 420)
+
+ 51         368 LOAD_GLOBAL              5 (NULL + SettingsError)
+            378 LOAD_CONST              11 ('settings_not_gta')
+            380 LOAD_CONST              12 ("This isn't a GTA V settings file, so nothing was changed.")
+
+ 52         382 LOAD_CONST              13 ('root element <%s>')
+            384 LOAD_FAST                4 (root)
+            386 LOAD_ATTR               30 (tag)
+            406 BINARY_OP                6 (%)
+
+ 51         410 CALL                     3
+            418 RAISE_VARARGS            1
+
+ 53     >>  420 LOAD_FAST                4 (root)
+            422 LOAD_ATTR               33 (NULL|self + find)
+            442 LOAD_CONST              14 ('graphics')
+            444 CALL                     1
+            452 LOAD_FAST                0 (self)
+            454 STORE_ATTR              17 (graphics)
+
+ 54         464 LOAD_FAST                0 (self)
+            466 LOAD_ATTR               34 (graphics)
+            486 POP_JUMP_IF_NONE        31 (to 550)
+            488 LOAD_GLOBAL             36 (_GRAPHICS)
+            498 LOAD_ATTR               39 (NULL|self + search)
+            518 LOAD_FAST                0 (self)
+            520 LOAD_ATTR               18 (text)
+            540 CALL                     1
+            548 POP_JUMP_IF_TRUE        12 (to 574)
+
+ 55     >>  550 LOAD_GLOBAL              5 (NULL + SettingsError)
+            560 LOAD_CONST              15 ('settings_no_graphics')
+            562 LOAD_CONST              16 ('The settings file has no graphics section, so nothing was changed. Start the game once so it writes a full one.')
+            564 CALL                     2
+            572 RAISE_VARARGS            1
+
+ 54     >>  574 RETURN_CONST             0 (None)
+        >>  576 PUSH_EXC_INFO
+
+ 43         578 LOAD_GLOBAL             20 (UnicodeDecodeError)
+            588 CHECK_EXC_MATCH
+            590 POP_JUMP_IF_FALSE       27 (to 646)
+            592 STORE_FAST               3 (exc)
+
+ 44         594 LOAD_GLOBAL              5 (NULL + SettingsError)
+            604 LOAD_CONST               6 ('settings_unreadable')
+            606 LOAD_CONST               7 ("The settings file couldn't be read (it isn't UTF-8 text).")
+            608 LOAD_GLOBAL             23 (NULL + str)
+            618 LOAD_FAST                3 (exc)
+            620 CALL                     1
+            628 CALL                     3
+            636 RAISE_VARARGS            1
+        >>  638 LOAD_CONST               0 (None)
+            640 STORE_FAST               3 (exc)
+            642 DELETE_FAST              3 (exc)
+            644 RERAISE                  1
+
+ 43     >>  646 RERAISE                  0
+        >>  648 COPY                     3
+            650 POP_EXCEPT
+            652 RERAISE                  1
+        >>  654 PUSH_EXC_INFO
+
+ 47         656 LOAD_GLOBAL             24 (ET)
+            666 LOAD_ATTR               28 (ParseError)
+            686 CHECK_EXC_MATCH
+            688 POP_JUMP_IF_FALSE       27 (to 744)
+            690 STORE_FAST               3 (exc)
+
+ 48         692 LOAD_GLOBAL              5 (NULL + SettingsError)
+            702 LOAD_CONST               8 ('settings_malformed')
+            704 LOAD_CONST               9 ('The settings file is damaged, so nothing was changed. Start the game once so it writes a new one.')
+
+ 49         706 LOAD_GLOBAL             23 (NULL + str)
+            716 LOAD_FAST                3 (exc)
+            718 CALL                     1
+
+ 48         726 CALL                     3
+            734 RAISE_VARARGS            1
+        >>  736 LOAD_CONST               0 (None)
+            738 STORE_FAST               3 (exc)
+            740 DELETE_FAST              3 (exc)
+            742 RERAISE                  1
+
+ 47     >>  744 RERAISE                  0
+        >>  746 COPY                     3
+            748 POP_EXCEPT
+            750 RERAISE                  1
+ExceptionTable:
+  250 to 292 -> 576 [0]
+  296 to 336 -> 654 [0]
+  576 to 592 -> 648 [1] lasti
+  594 to 636 -> 638 [1] lasti
+  638 to 646 -> 648 [1] lasti
+  654 to 690 -> 746 [1] lasti
+  692 to 734 -> 736 [1] lasti
+  736 to 744 -> 746 [1] lasti
+
+Disassembly of <code object raw_value at 0x000001EFB8C4C030, file "modmaker\fps\settings_xml.py", line 59>:
+ 59           0 RESUME                   0
+
+ 60           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (graphics)
+             24 LOAD_ATTR                3 (NULL|self + find)
+             44 LOAD_FAST                1 (key)
+             46 CALL                     1
+             54 STORE_FAST               2 (el)
+
+ 61          56 LOAD_FAST                2 (el)
+             58 POP_JUMP_IF_NOT_NONE     2 (to 64)
+             60 LOAD_CONST               0 (None)
+             62 RETURN_VALUE
+        >>   64 LOAD_FAST                2 (el)
+             66 LOAD_ATTR                5 (NULL|self + get)
+             86 LOAD_CONST               1 ('value')
+             88 CALL                     1
+             96 RETURN_VALUE
+
+Disassembly of <code object value at 0x000001EFB87B8CB0, file "modmaker\fps\settings_xml.py", line 63>:
+ 63           0 RESUME                   0
+
+ 64           2 LOAD_GLOBAL              1 (NULL + presets)
+             12 LOAD_ATTR                2 (parse_value)
+             32 LOAD_GLOBAL              1 (NULL + presets)
+             42 LOAD_ATTR                4 (spec)
+             62 LOAD_FAST                1 (key)
+             64 CALL                     1
+             72 LOAD_CONST               1 (2)
+             74 BINARY_SUBSCR
+             78 LOAD_FAST                0 (self)
+             80 LOAD_ATTR                7 (NULL|self + raw_value)
+            100 LOAD_FAST                1 (key)
+            102 CALL                     1
+            110 CALL                     2
+            118 RETURN_VALUE
+
+Disassembly of <code object values at 0x000001EFB8C4CD40, file "modmaker\fps\settings_xml.py", line 66>:
+ 66           0 RESUME                   0
+
+ 67           2 LOAD_GLOBAL              0 (presets)
+             12 LOAD_ATTR                2 (KEYS)
+             32 GET_ITER
+             34 LOAD_FAST_AND_CLEAR      1 (k)
+             36 SWAP                     2
+             38 BUILD_MAP                0
+             40 SWAP                     2
+        >>   42 FOR_ITER                20 (to 86)
+             46 STORE_FAST               1 (k)
+             48 LOAD_FAST                1 (k)
+             50 LOAD_FAST                0 (self)
+             52 LOAD_ATTR                5 (NULL|self + value)
+             72 LOAD_FAST                1 (k)
+             74 CALL                     1
+             82 MAP_ADD                  2
+             84 JUMP_BACKWARD           22 (to 42)
+        >>   86 END_FOR
+             88 SWAP                     2
+             90 STORE_FAST               1 (k)
+             92 RETURN_VALUE
+        >>   94 SWAP                     2
+             96 POP_TOP
+             98 SWAP                     2
+            100 STORE_FAST               1 (k)
+            102 RERAISE                  0
+ExceptionTable:
+  38 to 86 -> 94 [2]
+
+Disassembly of <code object changes at 0x000001EFB8D3B160, file "modmaker\fps\settings_xml.py", line 70>:
+ 70           0 RESUME                   0
+
+ 72           2 BUILD_LIST               0
+              4 BUILD_LIST               0
+              6 BUILD_LIST               0
+              8 STORE_FAST               4 (missing)
+             10 STORE_FAST               3 (fine)
+             12 STORE_FAST               2 (changes)
+
+ 73          14 LOAD_FAST                1 (caps)
+             16 LOAD_ATTR                1 (NULL|self + items)
+             36 CALL                     0
+             44 GET_ITER
+        >>   46 EXTENDED_ARG             1
+             48 FOR_ITER               275 (to 602)
+             52 UNPACK_SEQUENCE          2
+             56 STORE_FAST               5 (key)
+             58 STORE_FAST               6 (cap)
+
+ 74          60 LOAD_GLOBAL              3 (NULL + presets)
+             70 LOAD_ATTR                4 (spec)
+             90 LOAD_FAST                5 (key)
+             92 CALL                     1
+            100 UNPACK_SEQUENCE          5
+            104 STORE_FAST               7 (group)
+            106 STORE_FAST               8 (label)
+            108 STORE_FAST               9 (kind)
+            110 STORE_FAST              10 (_names)
+            112 STORE_FAST              11 (_range)
+
+ 75         114 LOAD_FAST                0 (self)
+            116 LOAD_ATTR                7 (NULL|self + value)
+            136 LOAD_FAST                5 (key)
+            138 CALL                     1
+            146 STORE_FAST              12 (now)
+
+ 76         148 LOAD_FAST               12 (now)
+            150 POP_JUMP_IF_NONE        17 (to 186)
+            152 LOAD_FAST                0 (self)
+            154 LOAD_ATTR                9 (NULL|self + _span)
+            174 LOAD_FAST                5 (key)
+            176 CALL                     1
+            184 POP_JUMP_IF_NOT_NONE    18 (to 222)
+
+ 77     >>  186 LOAD_FAST                4 (missing)
+            188 LOAD_ATTR               11 (NULL|self + append)
+            208 LOAD_FAST                5 (key)
+            210 CALL                     1
+            218 POP_TOP
+
+ 78         220 JUMP_BACKWARD           88 (to 46)
+
+ 79     >>  222 LOAD_GLOBAL              3 (NULL + presets)
+            232 LOAD_ATTR               12 (capped)
+            252 LOAD_FAST                5 (key)
+            254 LOAD_FAST               12 (now)
+            256 LOAD_FAST                6 (cap)
+            258 CALL                     3
+            266 STORE_FAST              13 (new)
+
+ 80         268 LOAD_GLOBAL              3 (NULL + presets)
+            278 LOAD_ATTR               14 (format_value)
+            298 LOAD_FAST                9 (kind)
+            300 LOAD_FAST               13 (new)
+            302 CALL                     2
+            310 LOAD_GLOBAL              3 (NULL + presets)
+            320 LOAD_ATTR               14 (format_value)
+            340 LOAD_FAST                9 (kind)
+            342 LOAD_FAST               12 (now)
+            344 CALL                     2
+            352 COMPARE_OP              40 (==)
+            356 POP_JUMP_IF_FALSE       18 (to 394)
+
+ 81         358 LOAD_FAST                3 (fine)
+            360 LOAD_ATTR               11 (NULL|self + append)
+            380 LOAD_FAST                5 (key)
+            382 CALL                     1
+            390 POP_TOP
+
+ 82         392 JUMP_BACKWARD          174 (to 46)
+
+ 83     >>  394 LOAD_FAST                2 (changes)
+            396 LOAD_ATTR               11 (NULL|self + append)
+            416 LOAD_FAST                5 (key)
+            418 LOAD_FAST                7 (group)
+            420 LOAD_FAST                8 (label)
+
+ 84         422 LOAD_FAST               12 (now)
+            424 LOAD_FAST               13 (new)
+
+ 85         426 LOAD_FAST                0 (self)
+            428 LOAD_ATTR               17 (NULL|self + raw_value)
+            448 LOAD_FAST                5 (key)
+            450 CALL                     1
+            458 LOAD_GLOBAL              3 (NULL + presets)
+            468 LOAD_ATTR               14 (format_value)
+            488 LOAD_FAST                9 (kind)
+            490 LOAD_FAST               13 (new)
+            492 CALL                     2
+
+ 86         500 LOAD_GLOBAL              3 (NULL + presets)
+            510 LOAD_ATTR               18 (describe)
+            530 LOAD_FAST                5 (key)
+            532 LOAD_FAST               12 (now)
+            534 CALL                     2
+            542 LOAD_GLOBAL              3 (NULL + presets)
+            552 LOAD_ATTR               18 (describe)
+            572 LOAD_FAST                5 (key)
+            574 LOAD_FAST               13 (new)
+            576 CALL                     2
+
+ 83         584 LOAD_CONST               1 (('key', 'group', 'label', 'before', 'after', 'beforeRaw', 'afterRaw', 'beforeText', 'afterText'))
+            586 BUILD_CONST_KEY_MAP      9
+            588 CALL                     1
+            596 POP_TOP
+            598 EXTENDED_ARG             1
+            600 JUMP_BACKWARD          278 (to 46)
+
+ 73     >>  602 END_FOR
+
+ 87         604 LOAD_FAST                2 (changes)
+            606 LOAD_FAST                3 (fine)
+            608 LOAD_FAST                4 (missing)
+            610 BUILD_TUPLE              3
+            612 RETURN_VALUE
+
+Disassembly of <code object _span at 0x000001EFB85391A0, file "modmaker\fps\settings_xml.py", line 89>:
+ 89           0 RESUME                   0
+
+ 91           2 LOAD_GLOBAL              0 (_GRAPHICS)
+             12 LOAD_ATTR                3 (NULL|self + search)
+             32 LOAD_FAST                0 (self)
+             34 LOAD_ATTR                4 (text)
+             54 CALL                     1
+             62 STORE_FAST               2 (block)
+
+ 92          64 LOAD_FAST                2 (block)
+             66 POP_JUMP_IF_TRUE         1 (to 70)
+
+ 93          68 RETURN_CONST             1 (None)
+
+ 94     >>   70 LOAD_GLOBAL              7 (NULL + re)
+             80 LOAD_ATTR                8 (compile)
+            100 LOAD_CONST               2 ('<%s\\s+value\\s*=\\s*\\"([^\\"]*)\\"')
+            102 LOAD_GLOBAL              7 (NULL + re)
+            112 LOAD_ATTR               10 (escape)
+            132 LOAD_FAST                1 (key)
+            134 CALL                     1
+            142 BINARY_OP                6 (%)
+            146 CALL                     1
+            154 STORE_FAST               3 (pat)
+
+ 95         156 LOAD_GLOBAL             13 (NULL + list)
+            166 LOAD_FAST                3 (pat)
+            168 LOAD_ATTR               15 (NULL|self + finditer)
+            188 LOAD_FAST                0 (self)
+            190 LOAD_ATTR                4 (text)
+            210 LOAD_FAST                2 (block)
+            212 LOAD_ATTR               17 (NULL|self + start)
+            232 LOAD_CONST               3 (1)
+            234 CALL                     1
+            242 LOAD_FAST                2 (block)
+            244 LOAD_ATTR               19 (NULL|self + end)
+            264 LOAD_CONST               3 (1)
+            266 CALL                     1
+            274 CALL                     3
+            282 CALL                     1
+            290 STORE_FAST               4 (hits)
+
+ 96         292 LOAD_GLOBAL             21 (NULL + len)
+            302 LOAD_FAST                4 (hits)
+            304 CALL                     1
+            312 LOAD_CONST               3 (1)
+            314 COMPARE_OP              55 (!=)
+            318 POP_JUMP_IF_FALSE        1 (to 322)
+
+ 97         320 RETURN_CONST             1 (None)
+
+ 98     >>  322 LOAD_FAST                4 (hits)
+            324 LOAD_CONST               4 (0)
+            326 BINARY_SUBSCR
+            330 LOAD_ATTR               17 (NULL|self + start)
+            350 LOAD_CONST               3 (1)
+            352 CALL                     1
+            360 LOAD_FAST                4 (hits)
+            362 LOAD_CONST               4 (0)
+            364 BINARY_SUBSCR
+            368 LOAD_ATTR               19 (NULL|self + end)
+            388 LOAD_CONST               3 (1)
+            390 CALL                     1
+            398 BUILD_TUPLE              2
+            400 RETURN_VALUE
+
+Disassembly of <code object edited at 0x000001EFB89C6740, file "modmaker\fps\settings_xml.py", line 100>:
+100           0 RESUME                   0
+
+102           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (text)
+             24 STORE_FAST               2 (text)
+
+103          26 BUILD_LIST               0
+             28 STORE_FAST               3 (spans)
+
+104          30 LOAD_FAST                1 (changes)
+             32 GET_ITER
+        >>   34 FOR_ITER                58 (to 154)
+             38 STORE_FAST               4 (ch)
+
+105          40 LOAD_FAST                0 (self)
+             42 LOAD_ATTR                3 (NULL|self + _span)
+             62 LOAD_FAST                4 (ch)
+             64 LOAD_CONST               1 ('key')
+             66 BINARY_SUBSCR
+             70 CALL                     1
+             78 STORE_FAST               5 (span)
+
+106          80 LOAD_FAST                5 (span)
+             82 POP_JUMP_IF_NOT_NONE    12 (to 108)
+
+107          84 LOAD_GLOBAL              5 (NULL + SettingsError)
+             94 LOAD_CONST               3 ('settings_changed')
+             96 LOAD_CONST               4 ('The settings file changed while it was open. Look at the preview again.')
+             98 CALL                     2
+            106 RAISE_VARARGS            1
+
+108     >>  108 LOAD_FAST                3 (spans)
+            110 LOAD_ATTR                7 (NULL|self + append)
+            130 LOAD_FAST                5 (span)
+            132 LOAD_FAST                4 (ch)
+            134 LOAD_CONST               5 ('afterRaw')
+            136 BINARY_SUBSCR
+            140 BUILD_TUPLE              2
+            142 CALL                     1
+            150 POP_TOP
+            152 JUMP_BACKWARD           60 (to 34)
+
+104     >>  154 END_FOR
+
+109         156 LOAD_GLOBAL              9 (NULL + sorted)
+            166 LOAD_FAST                3 (spans)
+            168 LOAD_CONST               6 (<code object <lambda> at 0x000001EFB8BAFE50, file "modmaker\fps\settings_xml.py", line 109>)
+            170 MAKE_FUNCTION            0
+            172 LOAD_CONST               7 (True)
+            174 KW_NAMES                 8 (('key', 'reverse'))
+            176 CALL                     3
+            184 GET_ITER
+        >>  186 FOR_ITER                22 (to 234)
+            190 UNPACK_SEQUENCE          2
+            194 UNPACK_SEQUENCE          2
+            198 STORE_FAST               6 (start)
+            200 STORE_FAST               7 (end)
+            202 STORE_FAST               8 (new)
+
+110         204 LOAD_FAST                2 (text)
+            206 LOAD_CONST               2 (None)
+            208 LOAD_FAST                6 (start)
+            210 BINARY_SLICE
+            212 LOAD_FAST                8 (new)
+            214 BINARY_OP                0 (+)
+            218 LOAD_FAST                2 (text)
+            220 LOAD_FAST                7 (end)
+            222 LOAD_CONST               2 (None)
+            224 BINARY_SLICE
+            226 BINARY_OP                0 (+)
+            230 STORE_FAST               2 (text)
+            232 JUMP_BACKWARD           24 (to 186)
+
+109     >>  234 END_FOR
+
+111         236 LOAD_FAST                0 (self)
+            238 LOAD_ATTR               10 (bom)
+            258 POP_JUMP_IF_FALSE        6 (to 272)
+            260 LOAD_GLOBAL             12 (_BOM)
+            270 JUMP_FORWARD             1 (to 274)
+        >>  272 LOAD_CONST               9 (b'')
+        >>  274 LOAD_FAST                2 (text)
+            276 LOAD_ATTR               15 (NULL|self + encode)
+            296 LOAD_CONST              10 ('utf-8')
+            298 CALL                     1
+            306 BINARY_OP                0 (+)
+            310 STORE_FAST               9 (out)
+
+112         312 LOAD_GLOBAL             17 (NULL + SettingsFile)
+            322 LOAD_FAST                9 (out)
+            324 CALL                     1
+            332 STORE_FAST              10 (check)
+
+113         334 LOAD_FAST                1 (changes)
+            336 GET_ITER
+        >>  338 FOR_ITER                44 (to 430)
+            342 STORE_FAST               4 (ch)
+
+114         344 LOAD_FAST               10 (check)
+            346 LOAD_ATTR               19 (NULL|self + raw_value)
+            366 LOAD_FAST                4 (ch)
+            368 LOAD_CONST               1 ('key')
+            370 BINARY_SUBSCR
+            374 CALL                     1
+            382 LOAD_FAST                4 (ch)
+            384 LOAD_CONST               5 ('afterRaw')
+            386 BINARY_SUBSCR
+            390 COMPARE_OP              55 (!=)
+            394 POP_JUMP_IF_TRUE         1 (to 398)
+            396 JUMP_BACKWARD           30 (to 338)
+
+115     >>  398 LOAD_GLOBAL              5 (NULL + SettingsError)
+            408 LOAD_CONST              11 ('edit_failed')
+            410 LOAD_CONST              12 ("ModMaker couldn't make that change safely, so nothing was written.")
+
+116         412 LOAD_FAST                4 (ch)
+            414 LOAD_CONST               1 ('key')
+            416 BINARY_SUBSCR
+
+115         420 CALL                     3
+            428 RAISE_VARARGS            1
+
+113     >>  430 END_FOR
+
+117         432 LOAD_FAST                9 (out)
+            434 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8BAFE50, file "modmaker\fps\settings_xml.py", line 109>:
+109           0 RESUME                   0
+              2 LOAD_FAST                0 (s)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_CONST               1 (0)
+             12 BINARY_SUBSCR
+             16 RETURN_VALUE
+
+======================================================================
+NESTED: SettingsFile.SettingsFile.__init__
+======================================================================
+ 33           0 RESUME                   0
+
+ 34           2 LOAD_GLOBAL              1 (NULL + len)
+             12 LOAD_FAST                1 (raw)
+             14 CALL                     1
+             22 LOAD_GLOBAL              2 (MAX_BYTES)
+             32 COMPARE_OP              68 (>)
+             36 POP_JUMP_IF_FALSE       12 (to 62)
+
+ 35          38 LOAD_GLOBAL              5 (NULL + SettingsError)
+             48 LOAD_CONST               1 ('settings_too_big')
+             50 LOAD_CONST               2 ("This doesn't look like a GTA V settings file (it is far too big).")
+             52 CALL                     2
+             60 RAISE_VARARGS            1
+
+ 36     >>   62 LOAD_FAST                1 (raw)
+             64 LOAD_FAST                0 (self)
+             66 STORE_ATTR               3 (raw)
+
+ 37          76 LOAD_FAST                1 (raw)
+             78 LOAD_ATTR                9 (NULL|self + startswith)
+             98 LOAD_GLOBAL             10 (_BOM)
+            108 CALL                     1
+            116 LOAD_FAST                0 (self)
+            118 STORE_ATTR               6 (bom)
+
+ 38         128 LOAD_FAST                0 (self)
+            130 LOAD_ATTR               12 (bom)
+            150 POP_JUMP_IF_FALSE       18 (to 188)
+            152 LOAD_FAST                1 (raw)
+            154 LOAD_GLOBAL              1 (NULL + len)
+            164 LOAD_GLOBAL             10 (_BOM)
+            174 CALL                     1
+            182 LOAD_CONST               0 (None)
+            184 BINARY_SLICE
+            186 JUMP_FORWARD             1 (to 190)
+        >>  188 LOAD_FAST                1 (raw)
+        >>  190 STORE_FAST               2 (body)
+
+ 39         192 LOAD_FAST                2 (body)
+            194 LOAD_ATTR               15 (NULL|self + strip)
+            214 CALL                     0
+            222 POP_JUMP_IF_TRUE        12 (to 248)
+
+ 40         224 LOAD_GLOBAL              5 (NULL + SettingsError)
+            234 LOAD_CONST               3 ('settings_empty')
+            236 LOAD_CONST               4 ('The settings file is empty. Start the game once so it writes a new one.')
+            238 CALL                     2
+            246 RAISE_VARARGS            1
+
+ 41     >>  248 NOP
+
+ 42         250 LOAD_FAST                2 (body)
+            252 LOAD_ATTR               17 (NULL|self + decode)
+            272 LOAD_CONST               5 ('utf-8')
+            274 CALL                     1
+            282 LOAD_FAST                0 (self)
+            284 STORE_ATTR               9 (text)
+
+ 45         294 NOP
+
+ 46         296 LOAD_GLOBAL             25 (NULL + ET)
+            306 LOAD_ATTR               26 (fromstring)
+            326 LOAD_FAST                2 (body)
+            328 CALL                     1
+            336 STORE_FAST               4 (root)
+
+ 50         338 LOAD_FAST                4 (root)
+            340 LOAD_ATTR               30 (tag)
+            360 LOAD_CONST              10 ('Settings')
+            362 COMPARE_OP              55 (!=)
+            366 POP_JUMP_IF_FALSE       26 (to 420)
+
+ 51         368 LOAD_GLOBAL              5 (NULL + SettingsError)
+            378 LOAD_CONST              11 ('settings_not_gta')
+            380 LOAD_CONST              12 ("This isn't a GTA V settings file, so nothing was changed.")
+
+ 52         382 LOAD_CONST              13 ('root element <%s>')
+            384 LOAD_FAST                4 (root)
+            386 LOAD_ATTR               30 (tag)
+            406 BINARY_OP                6 (%)
+
+ 51         410 CALL                     3
+            418 RAISE_VARARGS            1
+
+ 53     >>  420 LOAD_FAST                4 (root)
+            422 LOAD_ATTR               33 (NULL|self + find)
+            442 LOAD_CONST              14 ('graphics')
+            444 CALL                     1
+            452 LOAD_FAST                0 (self)
+            454 STORE_ATTR              17 (graphics)
+
+ 54         464 LOAD_FAST                0 (self)
+            466 LOAD_ATTR               34 (graphics)
+            486 POP_JUMP_IF_NONE        31 (to 550)
+            488 LOAD_GLOBAL             36 (_GRAPHICS)
+            498 LOAD_ATTR               39 (NULL|self + search)
+            518 LOAD_FAST                0 (self)
+            520 LOAD_ATTR               18 (text)
+            540 CALL                     1
+            548 POP_JUMP_IF_TRUE        12 (to 574)
+
+ 55     >>  550 LOAD_GLOBAL              5 (NULL + SettingsError)
+            560 LOAD_CONST              15 ('settings_no_graphics')
+            562 LOAD_CONST              16 ('The settings file has no graphics section, so nothing was changed. Start the game once so it writes a full one.')
+            564 CALL                     2
+            572 RAISE_VARARGS            1
+
+ 54     >>  574 RETURN_CONST             0 (None)
+        >>  576 PUSH_EXC_INFO
+
+ 43         578 LOAD_GLOBAL             20 (UnicodeDecodeError)
+            588 CHECK_EXC_MATCH
+            590 POP_JUMP_IF_FALSE       27 (to 646)
+            592 STORE_FAST               3 (exc)
+
+ 44         594 LOAD_GLOBAL              5 (NULL + SettingsError)
+            604 LOAD_CONST               6 ('settings_unreadable')
+            606 LOAD_CONST               7 ("The settings file couldn't be read (it isn't UTF-8 text).")
+            608 LOAD_GLOBAL             23 (NULL + str)
+            618 LOAD_FAST                3 (exc)
+            620 CALL                     1
+            628 CALL                     3
+            636 RAISE_VARARGS            1
+        >>  638 LOAD_CONST               0 (None)
+            640 STORE_FAST               3 (exc)
+            642 DELETE_FAST              3 (exc)
+            644 RERAISE                  1
+
+ 43     >>  646 RERAISE                  0
+        >>  648 COPY                     3
+            650 POP_EXCEPT
+            652 RERAISE                  1
+        >>  654 PUSH_EXC_INFO
+
+ 47         656 LOAD_GLOBAL             24 (ET)
+            666 LOAD_ATTR               28 (ParseError)
+            686 CHECK_EXC_MATCH
+            688 POP_JUMP_IF_FALSE       27 (to 744)
+            690 STORE_FAST               3 (exc)
+
+ 48         692 LOAD_GLOBAL              5 (NULL + SettingsError)
+            702 LOAD_CONST               8 ('settings_malformed')
+            704 LOAD_CONST               9 ('The settings file is damaged, so nothing was changed. Start the game once so it writes a new one.')
+
+ 49         706 LOAD_GLOBAL             23 (NULL + str)
+            716 LOAD_FAST                3 (exc)
+            718 CALL                     1
+
+ 48         726 CALL                     3
+            734 RAISE_VARARGS            1
+        >>  736 LOAD_CONST               0 (None)
+            738 STORE_FAST               3 (exc)
+            740 DELETE_FAST              3 (exc)
+            742 RERAISE                  1
+
+ 47     >>  744 RERAISE                  0
+        >>  746 COPY                     3
+            748 POP_EXCEPT
+            750 RERAISE                  1
+ExceptionTable:
+  250 to 292 -> 576 [0]
+  296 to 336 -> 654 [0]
+  576 to 592 -> 648 [1] lasti
+  594 to 636 -> 638 [1] lasti
+  638 to 646 -> 648 [1] lasti
+  654 to 690 -> 746 [1] lasti
+  692 to 734 -> 736 [1] lasti
+  736 to 744 -> 746 [1] lasti
+
+======================================================================
+NESTED: SettingsFile.SettingsFile.raw_value
+======================================================================
+ 59           0 RESUME                   0
+
+ 60           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (graphics)
+             24 LOAD_ATTR                3 (NULL|self + find)
+             44 LOAD_FAST                1 (key)
+             46 CALL                     1
+             54 STORE_FAST               2 (el)
+
+ 61          56 LOAD_FAST                2 (el)
+             58 POP_JUMP_IF_NOT_NONE     2 (to 64)
+             60 LOAD_CONST               0 (None)
+             62 RETURN_VALUE
+        >>   64 LOAD_FAST                2 (el)
+             66 LOAD_ATTR                5 (NULL|self + get)
+             86 LOAD_CONST               1 ('value')
+             88 CALL                     1
+             96 RETURN_VALUE
+
+======================================================================
+NESTED: SettingsFile.SettingsFile.value
+======================================================================
+ 63           0 RESUME                   0
+
+ 64           2 LOAD_GLOBAL              1 (NULL + presets)
+             12 LOAD_ATTR                2 (parse_value)
+             32 LOAD_GLOBAL              1 (NULL + presets)
+             42 LOAD_ATTR                4 (spec)
+             62 LOAD_FAST                1 (key)
+             64 CALL                     1
+             72 LOAD_CONST               1 (2)
+             74 BINARY_SUBSCR
+             78 LOAD_FAST                0 (self)
+             80 LOAD_ATTR                7 (NULL|self + raw_value)
+            100 LOAD_FAST                1 (key)
+            102 CALL                     1
+            110 CALL                     2
+            118 RETURN_VALUE
+
+======================================================================
+NESTED: SettingsFile.SettingsFile.values
+======================================================================
+ 66           0 RESUME                   0
+
+ 67           2 LOAD_GLOBAL              0 (presets)
+             12 LOAD_ATTR                2 (KEYS)
+             32 GET_ITER
+             34 LOAD_FAST_AND_CLEAR      1 (k)
+             36 SWAP                     2
+             38 BUILD_MAP                0
+             40 SWAP                     2
+        >>   42 FOR_ITER                20 (to 86)
+             46 STORE_FAST               1 (k)
+             48 LOAD_FAST                1 (k)
+             50 LOAD_FAST                0 (self)
+             52 LOAD_ATTR                5 (NULL|self + value)
+             72 LOAD_FAST                1 (k)
+             74 CALL                     1
+             82 MAP_ADD                  2
+             84 JUMP_BACKWARD           22 (to 42)
+        >>   86 END_FOR
+             88 SWAP                     2
+             90 STORE_FAST               1 (k)
+             92 RETURN_VALUE
+        >>   94 SWAP                     2
+             96 POP_TOP
+             98 SWAP                     2
+            100 STORE_FAST               1 (k)
+            102 RERAISE                  0
+ExceptionTable:
+  38 to 86 -> 94 [2]
+
+======================================================================
+NESTED: SettingsFile.SettingsFile.changes
+======================================================================
+ 70           0 RESUME                   0
+
+ 72           2 BUILD_LIST               0
+              4 BUILD_LIST               0
+              6 BUILD_LIST               0
+              8 STORE_FAST               4 (missing)
+             10 STORE_FAST               3 (fine)
+             12 STORE_FAST               2 (changes)
+
+ 73          14 LOAD_FAST                1 (caps)
+             16 LOAD_ATTR                1 (NULL|self + items)
+             36 CALL                     0
+             44 GET_ITER
+        >>   46 EXTENDED_ARG             1
+             48 FOR_ITER               275 (to 602)
+             52 UNPACK_SEQUENCE          2
+             56 STORE_FAST               5 (key)
+             58 STORE_FAST               6 (cap)
+
+ 74          60 LOAD_GLOBAL              3 (NULL + presets)
+             70 LOAD_ATTR                4 (spec)
+             90 LOAD_FAST                5 (key)
+             92 CALL                     1
+            100 UNPACK_SEQUENCE          5
+            104 STORE_FAST               7 (group)
+            106 STORE_FAST               8 (label)
+            108 STORE_FAST               9 (kind)
+            110 STORE_FAST              10 (_names)
+            112 STORE_FAST              11 (_range)
+
+ 75         114 LOAD_FAST                0 (self)
+            116 LOAD_ATTR                7 (NULL|self + value)
+            136 LOAD_FAST                5 (key)
+            138 CALL                     1
+            146 STORE_FAST              12 (now)
+
+ 76         148 LOAD_FAST               12 (now)
+            150 POP_JUMP_IF_NONE        17 (to 186)
+            152 LOAD_FAST                0 (self)
+            154 LOAD_ATTR                9 (NULL|self + _span)
+            174 LOAD_FAST                5 (key)
+            176 CALL                     1
+            184 POP_JUMP_IF_NOT_NONE    18 (to 222)
+
+ 77     >>  186 LOAD_FAST                4 (missing)
+            188 LOAD_ATTR               11 (NULL|self + append)
+            208 LOAD_FAST                5 (key)
+            210 CALL                     1
+            218 POP_TOP
+
+ 78         220 JUMP_BACKWARD           88 (to 46)
+
+ 79     >>  222 LOAD_GLOBAL              3 (NULL + presets)
+            232 LOAD_ATTR               12 (capped)
+            252 LOAD_FAST                5 (key)
+            254 LOAD_FAST               12 (now)
+            256 LOAD_FAST                6 (cap)
+            258 CALL                     3
+            266 STORE_FAST              13 (new)
+
+ 80         268 LOAD_GLOBAL              3 (NULL + presets)
+            278 LOAD_ATTR               14 (format_value)
+            298 LOAD_FAST                9 (kind)
+            300 LOAD_FAST               13 (new)
+            302 CALL                     2
+            310 LOAD_GLOBAL              3 (NULL + presets)
+            320 LOAD_ATTR               14 (format_value)
+            340 LOAD_FAST                9 (kind)
+            342 LOAD_FAST               12 (now)
+            344 CALL                     2
+            352 COMPARE_OP              40 (==)
+            356 POP_JUMP_IF_FALSE       18 (to 394)
+
+ 81         358 LOAD_FAST                3 (fine)
+            360 LOAD_ATTR               11 (NULL|self + append)
+            380 LOAD_FAST                5 (key)
+            382 CALL                     1
+            390 POP_TOP
+
+ 82         392 JUMP_BACKWARD          174 (to 46)
+
+ 83     >>  394 LOAD_FAST                2 (changes)
+            396 LOAD_ATTR               11 (NULL|self + append)
+            416 LOAD_FAST                5 (key)
+            418 LOAD_FAST                7 (group)
+            420 LOAD_FAST                8 (label)
+
+ 84         422 LOAD_FAST               12 (now)
+            424 LOAD_FAST               13 (new)
+
+ 85         426 LOAD_FAST                0 (self)
+            428 LOAD_ATTR               17 (NULL|self + raw_value)
+            448 LOAD_FAST                5 (key)
+            450 CALL                     1
+            458 LOAD_GLOBAL              3 (NULL + presets)
+            468 LOAD_ATTR               14 (format_value)
+            488 LOAD_FAST                9 (kind)
+            490 LOAD_FAST               13 (new)
+            492 CALL                     2
+
+ 86         500 LOAD_GLOBAL              3 (NULL + presets)
+            510 LOAD_ATTR               18 (describe)
+            530 LOAD_FAST                5 (key)
+            532 LOAD_FAST               12 (now)
+            534 CALL                     2
+            542 LOAD_GLOBAL              3 (NULL + presets)
+            552 LOAD_ATTR               18 (describe)
+            572 LOAD_FAST                5 (key)
+            574 LOAD_FAST               13 (new)
+            576 CALL                     2
+
+ 83         584 LOAD_CONST               1 (('key', 'group', 'label', 'before', 'after', 'beforeRaw', 'afterRaw', 'beforeText', 'afterText'))
+            586 BUILD_CONST_KEY_MAP      9
+            588 CALL                     1
+            596 POP_TOP
+            598 EXTENDED_ARG             1
+            600 JUMP_BACKWARD          278 (to 46)
+
+ 73     >>  602 END_FOR
+
+ 87         604 LOAD_FAST                2 (changes)
+            606 LOAD_FAST                3 (fine)
+            608 LOAD_FAST                4 (missing)
+            610 BUILD_TUPLE              3
+            612 RETURN_VALUE
+
+======================================================================
+NESTED: SettingsFile.SettingsFile._span
+======================================================================
+ 89           0 RESUME                   0
+
+ 91           2 LOAD_GLOBAL              0 (_GRAPHICS)
+             12 LOAD_ATTR                3 (NULL|self + search)
+             32 LOAD_FAST                0 (self)
+             34 LOAD_ATTR                4 (text)
+             54 CALL                     1
+             62 STORE_FAST               2 (block)
+
+ 92          64 LOAD_FAST                2 (block)
+             66 POP_JUMP_IF_TRUE         1 (to 70)
+
+ 93          68 RETURN_CONST             1 (None)
+
+ 94     >>   70 LOAD_GLOBAL              7 (NULL + re)
+             80 LOAD_ATTR                8 (compile)
+            100 LOAD_CONST               2 ('<%s\\s+value\\s*=\\s*\\"([^\\"]*)\\"')
+            102 LOAD_GLOBAL              7 (NULL + re)
+            112 LOAD_ATTR               10 (escape)
+            132 LOAD_FAST                1 (key)
+            134 CALL                     1
+            142 BINARY_OP                6 (%)
+            146 CALL                     1
+            154 STORE_FAST               3 (pat)
+
+ 95         156 LOAD_GLOBAL             13 (NULL + list)
+            166 LOAD_FAST                3 (pat)
+            168 LOAD_ATTR               15 (NULL|self + finditer)
+            188 LOAD_FAST                0 (self)
+            190 LOAD_ATTR                4 (text)
+            210 LOAD_FAST                2 (block)
+            212 LOAD_ATTR               17 (NULL|self + start)
+            232 LOAD_CONST               3 (1)
+            234 CALL                     1
+            242 LOAD_FAST                2 (block)
+            244 LOAD_ATTR               19 (NULL|self + end)
+            264 LOAD_CONST               3 (1)
+            266 CALL                     1
+            274 CALL                     3
+            282 CALL                     1
+            290 STORE_FAST               4 (hits)
+
+ 96         292 LOAD_GLOBAL             21 (NULL + len)
+            302 LOAD_FAST                4 (hits)
+            304 CALL                     1
+            312 LOAD_CONST               3 (1)
+            314 COMPARE_OP              55 (!=)
+            318 POP_JUMP_IF_FALSE        1 (to 322)
+
+ 97         320 RETURN_CONST             1 (None)
+
+ 98     >>  322 LOAD_FAST                4 (hits)
+            324 LOAD_CONST               4 (0)
+            326 BINARY_SUBSCR
+            330 LOAD_ATTR               17 (NULL|self + start)
+            350 LOAD_CONST               3 (1)
+            352 CALL                     1
+            360 LOAD_FAST                4 (hits)
+            362 LOAD_CONST               4 (0)
+            364 BINARY_SUBSCR
+            368 LOAD_ATTR               19 (NULL|self + end)
+            388 LOAD_CONST               3 (1)
+            390 CALL                     1
+            398 BUILD_TUPLE              2
+            400 RETURN_VALUE
+
+======================================================================
+NESTED: SettingsFile.SettingsFile.edited
+======================================================================
+100           0 RESUME                   0
+
+102           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (text)
+             24 STORE_FAST               2 (text)
+
+103          26 BUILD_LIST               0
+             28 STORE_FAST               3 (spans)
+
+104          30 LOAD_FAST                1 (changes)
+             32 GET_ITER
+        >>   34 FOR_ITER                58 (to 154)
+             38 STORE_FAST               4 (ch)
+
+105          40 LOAD_FAST                0 (self)
+             42 LOAD_ATTR                3 (NULL|self + _span)
+             62 LOAD_FAST                4 (ch)
+             64 LOAD_CONST               1 ('key')
+             66 BINARY_SUBSCR
+             70 CALL                     1
+             78 STORE_FAST               5 (span)
+
+106          80 LOAD_FAST                5 (span)
+             82 POP_JUMP_IF_NOT_NONE    12 (to 108)
+
+107          84 LOAD_GLOBAL              5 (NULL + SettingsError)
+             94 LOAD_CONST               3 ('settings_changed')
+             96 LOAD_CONST               4 ('The settings file changed while it was open. Look at the preview again.')
+             98 CALL                     2
+            106 RAISE_VARARGS            1
+
+108     >>  108 LOAD_FAST                3 (spans)
+            110 LOAD_ATTR                7 (NULL|self + append)
+            130 LOAD_FAST                5 (span)
+            132 LOAD_FAST                4 (ch)
+            134 LOAD_CONST               5 ('afterRaw')
+            136 BINARY_SUBSCR
+            140 BUILD_TUPLE              2
+            142 CALL                     1
+            150 POP_TOP
+            152 JUMP_BACKWARD           60 (to 34)
+
+104     >>  154 END_FOR
+
+109         156 LOAD_GLOBAL              9 (NULL + sorted)
+            166 LOAD_FAST                3 (spans)
+            168 LOAD_CONST               6 (<code object <lambda> at 0x000001EFB8BAFE50, file "modmaker\fps\settings_xml.py", line 109>)
+            170 MAKE_FUNCTION            0
+            172 LOAD_CONST               7 (True)
+            174 KW_NAMES                 8 (('key', 'reverse'))
+            176 CALL                     3
+            184 GET_ITER
+        >>  186 FOR_ITER                22 (to 234)
+            190 UNPACK_SEQUENCE          2
+            194 UNPACK_SEQUENCE          2
+            198 STORE_FAST               6 (start)
+            200 STORE_FAST               7 (end)
+            202 STORE_FAST               8 (new)
+
+110         204 LOAD_FAST                2 (text)
+            206 LOAD_CONST               2 (None)
+            208 LOAD_FAST                6 (start)
+            210 BINARY_SLICE
+            212 LOAD_FAST                8 (new)
+            214 BINARY_OP                0 (+)
+            218 LOAD_FAST                2 (text)
+            220 LOAD_FAST                7 (end)
+            222 LOAD_CONST               2 (None)
+            224 BINARY_SLICE
+            226 BINARY_OP                0 (+)
+            230 STORE_FAST               2 (text)
+            232 JUMP_BACKWARD           24 (to 186)
+
+109     >>  234 END_FOR
+
+111         236 LOAD_FAST                0 (self)
+            238 LOAD_ATTR               10 (bom)
+            258 POP_JUMP_IF_FALSE        6 (to 272)
+            260 LOAD_GLOBAL             12 (_BOM)
+            270 JUMP_FORWARD             1 (to 274)
+        >>  272 LOAD_CONST               9 (b'')
+        >>  274 LOAD_FAST                2 (text)
+            276 LOAD_ATTR               15 (NULL|self + encode)
+            296 LOAD_CONST              10 ('utf-8')
+            298 CALL                     1
+            306 BINARY_OP                0 (+)
+            310 STORE_FAST               9 (out)
+
+112         312 LOAD_GLOBAL             17 (NULL + SettingsFile)
+            322 LOAD_FAST                9 (out)
+            324 CALL                     1
+            332 STORE_FAST              10 (check)
+
+113         334 LOAD_FAST                1 (changes)
+            336 GET_ITER
+        >>  338 FOR_ITER                44 (to 430)
+            342 STORE_FAST               4 (ch)
+
+114         344 LOAD_FAST               10 (check)
+            346 LOAD_ATTR               19 (NULL|self + raw_value)
+            366 LOAD_FAST                4 (ch)
+            368 LOAD_CONST               1 ('key')
+            370 BINARY_SUBSCR
+            374 CALL                     1
+            382 LOAD_FAST                4 (ch)
+            384 LOAD_CONST               5 ('afterRaw')
+            386 BINARY_SUBSCR
+            390 COMPARE_OP              55 (!=)
+            394 POP_JUMP_IF_TRUE         1 (to 398)
+            396 JUMP_BACKWARD           30 (to 338)
+
+115     >>  398 LOAD_GLOBAL              5 (NULL + SettingsError)
+            408 LOAD_CONST              11 ('edit_failed')
+            410 LOAD_CONST              12 ("ModMaker couldn't make that change safely, so nothing was written.")
+
+116         412 LOAD_FAST                4 (ch)
+            414 LOAD_CONST               1 ('key')
+            416 BINARY_SUBSCR
+
+115         420 CALL                     3
+            428 RAISE_VARARGS            1
+
+113     >>  430 END_FOR
+
+117         432 LOAD_FAST                9 (out)
+            434 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8BAFE50, file "modmaker\fps\settings_xml.py", line 109>:
+109           0 RESUME                   0
+              2 LOAD_FAST                0 (s)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_CONST               1 (0)
+             12 BINARY_SUBSCR
+             16 RETURN_VALUE
+
+======================================================================
+NESTED: SettingsFile.edited.SettingsFile.edited.<locals>.<lambda>
+======================================================================
+109           0 RESUME                   0
+              2 LOAD_FAST                0 (s)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_CONST               1 (0)
+             12 BINARY_SUBSCR
+             16 RETURN_VALUE
+
+======================================================================
+NESTED: unified_diff
+======================================================================
+120           0 RESUME                   0
+
+122           2 LOAD_FAST                0 (before)
+              4 LOAD_ATTR                1 (NULL|self + decode)
+             24 LOAD_CONST               1 ('utf-8-sig')
+             26 LOAD_CONST               2 ('replace')
+             28 CALL                     2
+             36 LOAD_ATTR                3 (NULL|self + splitlines)
+             56 CALL                     0
+             64 STORE_FAST               3 (a)
+
+123          66 LOAD_FAST                1 (after)
+             68 LOAD_ATTR                1 (NULL|self + decode)
+             88 LOAD_CONST               1 ('utf-8-sig')
+             90 LOAD_CONST               2 ('replace')
+             92 CALL                     2
+            100 LOAD_ATTR                3 (NULL|self + splitlines)
+            120 CALL                     0
+            128 STORE_FAST               4 (b)
+
+124         130 LOAD_CONST               3 ('\n')
+            132 LOAD_ATTR                5 (NULL|self + join)
+            152 LOAD_GLOBAL              7 (NULL + difflib)
+            162 LOAD_ATTR                8 (unified_diff)
+            182 LOAD_FAST                3 (a)
+            184 LOAD_FAST                4 (b)
+            186 LOAD_FAST                2 (name)
+            188 LOAD_CONST               4 (' (now)')
+            190 BINARY_OP                0 (+)
+            194 LOAD_FAST                2 (name)
+            196 LOAD_CONST               5 (' (after)')
+            198 BINARY_OP                0 (+)
+            202 LOAD_CONST               6 ('')
+            204 LOAD_CONST               7 (1)
+            206 KW_NAMES                 8 (('lineterm', 'n'))
+            208 CALL                     6
+            216 CALL                     1
+            224 RETURN_VALUE

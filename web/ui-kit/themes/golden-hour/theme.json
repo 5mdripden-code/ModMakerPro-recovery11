@@ -1,0 +1,13 @@
+{
+  "id": "golden-hour",
+  "label": "Golden hour",
+  "version": 1,
+  "light": "day",
+  "plate": { "w": 1152, "h": 864, "horizon": 0.55 },
+  "layers": [
+    { "slot": "plate", "type": "image", "src": "plate.webp", "anchorY": 0.6 },
+    { "slot": "grade", "type": "vignette", "strength": 0.35 },
+    { "slot": "particles", "type": "dust", "count": 40, "speed": 6, "size": [0.6, 1.6] }
+  ],
+  "tracers": { "target": { "x": 0.56, "foot": 0.73 }, "cameraHeightM": 1.5, "muzzle": { "x": 0.1, "y": 0.8 } }
+}

@@ -1,0 +1,55 @@
+/* ModMaker Pro UI kit — StreamProofed black & silver override (rebrand kit 2026-10-30).
+   Load AFTER app.css, stepper.css, export-options.css, sky/sky.css and ../tokens.css:
+     <link rel="stylesheet" href="brand/tokens.css"><link rel="stylesheet" href="brand/rebrand-override.css">
+   Mockup-grade: covers the main screen. Cursor should fold these into app.css proper (see apply-notes.md). */
+:root{
+  /* old kit token -> new brand token */
+  --bg:var(--sp-bg); --panel:var(--sp-surface); --glass:var(--sp-glass); --glass-solid:var(--sp-surface);
+  --raise:rgba(255,255,255,.035); --raise-hi:rgba(255,255,255,.07); --field:var(--sp-field);
+  --edge:var(--sp-border); --edge-hi:var(--sp-border-hi);
+  --text:var(--sp-text); --text-2:var(--sp-text-2); --muted:var(--sp-muted); --dim:var(--sp-dim); --disabled:var(--sp-disabled);
+  --accent:var(--sp-silver-300); --accent-hover:var(--sp-silver-100); --accent-press:var(--sp-silver-500); --ink:var(--sp-accent-ink);
+  --accent-soft:var(--sp-accent-soft); --accent-edge:var(--sp-accent-edge); --ring:rgba(230,232,236,.22);
+  --rose:#e8a0b4; --danger:var(--sp-danger); --danger-soft:var(--sp-danger-soft); --warn:var(--sp-warn);
+  --shadow:var(--sp-shadow);
+  /* stepper.css / sky.css violet-pink set -> chrome */
+  --sp-violet:#a9adb6; --sp-pink:#e6e8ec; --sp-violet-text:#d4d7dd; --sp-grad:var(--sp-grad-satin);
+  --lime:var(--sp-silver-300);
+}
+.win{background:var(--sp-grad-vignette),linear-gradient(180deg,#0c0c0f 0%,var(--sp-bg) 40%,#050506 100%)}
+.tb{background:#050506}
+.hd{border-bottom:1px solid var(--sp-border)}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--sp-grad-edge);opacity:.5}
+.hd .logo{border-radius:8px;background:#000}
+.hd .name{font-family:var(--sp-font-display);font-weight:400;font-size:26px;letter-spacing:.01em;background:var(--sp-grad-chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pro{background:var(--sp-grad-satin);color:var(--sp-accent-ink);-webkit-text-fill-color:var(--sp-accent-ink);font-family:var(--sp-font-ui)}
+.plan .pl-tag{background:var(--sp-grad-satin);color:var(--sp-accent-ink)}
+.hd .modesw button.on,.stp.done .nb,#sky-main .fdone .nb,#sky-main .xc.sel .oci2,#dlg-xo .oc.sel .oci{color:var(--sp-accent-ink);box-shadow:0 0 14px rgba(220,224,232,.25)}
+.stp-bar span.cur{background:var(--sp-silver-100);box-shadow:0 0 10px rgba(230,232,236,.6)}
+.lk.sel .th{box-shadow:0 0 0 2px var(--sp-silver-100),0 0 14px rgba(230,232,236,.35)}
+.tl .fill{background:linear-gradient(90deg,#6c707a,var(--sp-silver-100))}
+.rb.play{box-shadow:0 0 18px rgba(230,232,236,.18)}
+.sl .track:hover .k,.sl .track.drag .k{box-shadow:0 1px 3px rgba(0,0,0,.6),0 0 0 5px rgba(230,232,236,.14)}
+.drop,.src.up{border-color:rgba(212,215,221,.35);background:rgba(212,215,221,.03)}
+.drop.over,.src.up.over,.drop.dz:hover{background:rgba(212,215,221,.08)}
+.shp.on,.fonts button.on,.pcard,.addon.on,#pop-presets .mi.sel{background:rgba(212,215,221,.05)}
+.upd-i,#dlg-xo .k.bak,#dlg-xo .k.res{background:rgba(212,215,221,.1)}
+/* guided buttons (Next / Create pack / primary) = satin silver (COLOUR-AUDIT, black-and-silver kit) */
+.btn.primary,.stp-nav .next{background:var(--sp-grad-satin);color:var(--sp-accent-ink);border-color:var(--sp-accent);box-shadow:0 0 24px rgba(212,215,221,.18)}
+.btn.primary:hover,.stp-nav .next:hover{background:var(--sp-accent-hover);border-color:var(--sp-accent-hover)}
+.btn.primary:active,.stp-nav .next:active{background:var(--sp-accent-press)}
+/* test4c: build-done and the switch state boxes are silver, not green (Jay: silver everywhere) */
+#dlg-xo .done{background:rgba(212,215,221,.08)} #dlg-xo .done .ok{background:var(--sp-grad-satin);color:var(--sp-accent-ink)}
+.wiz-smoke.is-on .wiz-smoke-state{color:var(--sp-silver-100);background:rgba(212,215,221,.10);box-shadow:inset 0 0 0 1px rgba(212,215,221,.32)}
+:focus-visible{box-shadow:var(--sp-focus-ring)!important}
+.stp .sth:focus-visible{outline-color:var(--sp-focus)}
+h1,h2,.stp .sth b,.stp-prog .r1 b{font-family:var(--sp-font-ui)}
+/* stepper leftovers (hard-coded violet/pink in stepper.css) */
+.stp-lbl button.cur{color:var(--sp-silver-100)}
+.stp-all .stp-bar span{background:rgba(212,215,221,.3)}
+.look{background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--sp-border-hi)}
+.stp.open{box-shadow:inset 0 0 0 1px var(--sp-border-hi)}
+.stp .ni{color:var(--sp-silver-100);background:var(--sp-grad-brushed);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.stp .ni svg{filter:none}
+.plan.tagged{border-color:var(--sp-accent-edge);background:rgba(212,215,221,.05)}
+.tc-tag{color:var(--sp-silver-300);border-color:var(--sp-accent-edge);background:rgba(212,215,221,.08)}

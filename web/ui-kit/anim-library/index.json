@@ -1,0 +1,27 @@
+{
+ "schema": "modmaker.texlib.index/1",
+ "version": 1,
+ "categories": [
+  {
+   "id": "animated",
+   "manifest": "animated/manifest.json",
+   "count": 26,
+   "version": 1,
+   "sha256": "c5cc97ba5c95f45d64baf24294639d06c33e35c04fdc9c58a515cce2f7f65393"
+  },
+  {
+   "id": "smoke",
+   "manifest": "smoke/manifest.json",
+   "count": 4,
+   "version": 1,
+   "sha256": "bb9374ab1431ba1f6c28a7017c8b6337b26238803d24114878eb07a3f6ea4afe"
+  },
+  {
+   "id": "flash",
+   "manifest": "flash/manifest.json",
+   "count": 5,
+   "version": 1,
+   "sha256": "75dbe645dd21f581bca343b7341a5792f967ea9c2ba7b735a1d222589ca88330"
+  }
+ ]
+}

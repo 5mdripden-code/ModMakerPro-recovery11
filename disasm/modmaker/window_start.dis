@@ -1,0 +1,341 @@
+"""Where this process's own window opens.
+
+No process list and no other window is moved. MODMAKER_WINDOW=offscreen or
+hidden keeps this window off the desktop from the first show.
+MODMAKER_WINDOW=minimized starts it minimized. MODMAKER_WINDOW=normal shows it.
+An isolated render-guard child (MODMAKER_HOME set and MODMAKER_RENDER_CHILD set)
+starts off-screen unless the flag says normal.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ("Where this process's own window opens.\n\nNo process list and no other window is moved. MODMAKER_WINDOW=offscreen or\nhidden keeps this window off the desktop from the first show.\nMODMAKER_WINDOW=minimized starts it minimized. MODMAKER_WINDOW=normal shows it.\nAn isolated render-guard child (MODMAKER_HOME set and MODMAKER_RENDER_CHILD set)\nstarts off-screen unless the flag says normal.\n")
+              4 STORE_NAME               0 (__doc__)
+
+  9           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 11          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (os)
+             24 STORE_NAME               3 (os)
+
+ 12          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               4 (('Mapping', 'Optional'))
+             30 IMPORT_NAME              4 (typing)
+             32 IMPORT_FROM              5 (Mapping)
+             34 STORE_NAME               5 (Mapping)
+             36 IMPORT_FROM              6 (Optional)
+             38 STORE_NAME               6 (Optional)
+             40 POP_TOP
+
+ 15          42 LOAD_CONST               7 ((None,))
+             44 LOAD_CONST               8 (('env', 'Optional[Mapping[str, str]]', 'return', 'str'))
+             46 LOAD_CONST               5 (<code object mode at 0x000001EFB870E470, file "modmaker\window_start.py", line 15>)
+             48 MAKE_FUNCTION            5 (defaults, annotations)
+             50 STORE_NAME               7 (mode)
+
+ 29          52 LOAD_CONST               7 ((None,))
+             54 LOAD_CONST               8 (('env', 'Optional[Mapping[str, str]]', 'return', 'str'))
+             56 LOAD_CONST               6 (<code object present at 0x000001EFB87B2EB0, file "modmaker\window_start.py", line 29>)
+             58 MAKE_FUNCTION            5 (defaults, annotations)
+             60 STORE_NAME               8 (present)
+             62 RETURN_CONST             3 (None)
+
+Disassembly of <code object mode at 0x000001EFB870E470, file "modmaker\window_start.py", line 15>:
+ 15           0 RESUME                   0
+
+ 16           2 LOAD_FAST                0 (env)
+              4 POP_JUMP_IF_NOT_NONE    16 (to 38)
+              6 LOAD_GLOBAL              0 (os)
+             16 LOAD_ATTR                2 (environ)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 LOAD_FAST                0 (env)
+        >>   40 STORE_FAST               0 (env)
+
+ 17          42 LOAD_GLOBAL              5 (NULL + str)
+             52 LOAD_FAST                0 (env)
+             54 LOAD_ATTR                7 (NULL|self + get)
+             74 LOAD_CONST               1 ('MODMAKER_WINDOW')
+             76 CALL                     1
+             84 COPY                     1
+             86 POP_JUMP_IF_TRUE         2 (to 92)
+             88 POP_TOP
+             90 LOAD_CONST               2 ('')
+        >>   92 CALL                     1
+            100 LOAD_ATTR                9 (NULL|self + strip)
+            120 CALL                     0
+            128 LOAD_ATTR               11 (NULL|self + lower)
+            148 CALL                     0
+            156 STORE_FAST               1 (value)
+
+ 18         158 LOAD_FAST                1 (value)
+            160 LOAD_CONST               3 (('normal', 'show', 'visible'))
+            162 CONTAINS_OP              0
+            164 POP_JUMP_IF_FALSE        1 (to 168)
+
+ 19         166 RETURN_CONST             2 ('')
+
+ 20     >>  168 LOAD_FAST                1 (value)
+            170 LOAD_CONST               4 (('minimized', 'min', 'minimize'))
+            172 CONTAINS_OP              0
+            174 POP_JUMP_IF_FALSE        1 (to 178)
+
+ 21         176 RETURN_CONST             5 ('minimized')
+
+ 22     >>  178 LOAD_FAST                1 (value)
+            180 LOAD_CONST               6 (('offscreen', 'hidden', 'off-screen'))
+            182 CONTAINS_OP              0
+            184 POP_JUMP_IF_FALSE        1 (to 188)
+
+ 23         186 RETURN_CONST             7 ('offscreen')
+
+ 24     >>  188 LOAD_FAST                0 (env)
+            190 LOAD_ATTR                7 (NULL|self + get)
+            210 LOAD_CONST               8 ('MODMAKER_HOME')
+            212 CALL                     1
+            220 POP_JUMP_IF_FALSE       18 (to 258)
+            222 LOAD_FAST                0 (env)
+            224 LOAD_ATTR                7 (NULL|self + get)
+            244 LOAD_CONST               9 ('MODMAKER_RENDER_CHILD')
+            246 CALL                     1
+            254 POP_JUMP_IF_FALSE        1 (to 258)
+
+ 25         256 RETURN_CONST             7 ('offscreen')
+
+ 26     >>  258 RETURN_CONST             2 ('')
+
+Disassembly of <code object present at 0x000001EFB87B2EB0, file "modmaker\window_start.py", line 29>:
+ 29           0 RESUME                   0
+
+ 30           2 LOAD_GLOBAL              1 (NULL + mode)
+             12 LOAD_FAST                1 (env)
+             14 CALL                     1
+             22 STORE_FAST               2 (chosen)
+
+ 31          24 LOAD_FAST                2 (chosen)
+             26 LOAD_CONST               1 ('minimized')
+             28 COMPARE_OP              40 (==)
+             32 POP_JUMP_IF_FALSE       17 (to 68)
+
+ 32          34 LOAD_FAST                0 (window)
+             36 LOAD_ATTR                3 (NULL|self + showMinimized)
+             56 CALL                     0
+             64 POP_TOP
+
+ 33          66 RETURN_CONST             1 ('minimized')
+
+ 34     >>   68 LOAD_FAST                2 (chosen)
+             70 LOAD_CONST               2 ('offscreen')
+             72 COMPARE_OP              40 (==)
+             76 POP_JUMP_IF_FALSE       80 (to 238)
+
+ 35          78 NOP
+
+ 36          80 LOAD_CONST               3 (0)
+             82 LOAD_CONST               4 (('Qt',))
+             84 IMPORT_NAME              2 (PySide6.QtCore)
+             86 IMPORT_FROM              3 (Qt)
+             88 STORE_FAST               3 (Qt)
+             90 POP_TOP
+
+ 37          92 LOAD_FAST                0 (window)
+             94 LOAD_ATTR                9 (NULL|self + setAttribute)
+            114 LOAD_FAST                3 (Qt)
+            116 LOAD_ATTR               10 (WidgetAttribute)
+            136 LOAD_ATTR               12 (WA_DontShowOnScreen)
+            156 LOAD_CONST               5 (True)
+            158 CALL                     2
+            166 POP_TOP
+
+ 40     >>  168 LOAD_FAST                0 (window)
+            170 LOAD_ATTR               17 (NULL|self + move)
+            190 LOAD_CONST               6 (-20000)
+            192 LOAD_CONST               6 (-20000)
+            194 CALL                     2
+            202 POP_TOP
+
+ 41         204 LOAD_FAST                0 (window)
+            206 LOAD_ATTR               19 (NULL|self + show)
+            226 CALL                     0
+            234 POP_TOP
+
+ 42         236 RETURN_CONST             2 ('offscreen')
+
+ 43     >>  238 LOAD_FAST                0 (window)
+            240 LOAD_ATTR               19 (NULL|self + show)
+            260 CALL                     0
+            268 POP_TOP
+
+ 44         270 RETURN_CONST             7 ('')
+        >>  272 PUSH_EXC_INFO
+
+ 38         274 LOAD_GLOBAL             14 (Exception)
+            284 CHECK_EXC_MATCH
+            286 POP_JUMP_IF_FALSE        3 (to 294)
+            288 POP_TOP
+
+ 39         290 POP_EXCEPT
+            292 JUMP_BACKWARD           63 (to 168)
+
+ 38     >>  294 RERAISE                  0
+        >>  296 COPY                     3
+            298 POP_EXCEPT
+            300 RERAISE                  1
+ExceptionTable:
+  80 to 166 -> 272 [0]
+  272 to 288 -> 296 [1] lasti
+  294 to 294 -> 296 [1] lasti
+
+======================================================================
+NESTED: mode
+======================================================================
+ 15           0 RESUME                   0
+
+ 16           2 LOAD_FAST                0 (env)
+              4 POP_JUMP_IF_NOT_NONE    16 (to 38)
+              6 LOAD_GLOBAL              0 (os)
+             16 LOAD_ATTR                2 (environ)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 LOAD_FAST                0 (env)
+        >>   40 STORE_FAST               0 (env)
+
+ 17          42 LOAD_GLOBAL              5 (NULL + str)
+             52 LOAD_FAST                0 (env)
+             54 LOAD_ATTR                7 (NULL|self + get)
+             74 LOAD_CONST               1 ('MODMAKER_WINDOW')
+             76 CALL                     1
+             84 COPY                     1
+             86 POP_JUMP_IF_TRUE         2 (to 92)
+             88 POP_TOP
+             90 LOAD_CONST               2 ('')
+        >>   92 CALL                     1
+            100 LOAD_ATTR                9 (NULL|self + strip)
+            120 CALL                     0
+            128 LOAD_ATTR               11 (NULL|self + lower)
+            148 CALL                     0
+            156 STORE_FAST               1 (value)
+
+ 18         158 LOAD_FAST                1 (value)
+            160 LOAD_CONST               3 (('normal', 'show', 'visible'))
+            162 CONTAINS_OP              0
+            164 POP_JUMP_IF_FALSE        1 (to 168)
+
+ 19         166 RETURN_CONST             2 ('')
+
+ 20     >>  168 LOAD_FAST                1 (value)
+            170 LOAD_CONST               4 (('minimized', 'min', 'minimize'))
+            172 CONTAINS_OP              0
+            174 POP_JUMP_IF_FALSE        1 (to 178)
+
+ 21         176 RETURN_CONST             5 ('minimized')
+
+ 22     >>  178 LOAD_FAST                1 (value)
+            180 LOAD_CONST               6 (('offscreen', 'hidden', 'off-screen'))
+            182 CONTAINS_OP              0
+            184 POP_JUMP_IF_FALSE        1 (to 188)
+
+ 23         186 RETURN_CONST             7 ('offscreen')
+
+ 24     >>  188 LOAD_FAST                0 (env)
+            190 LOAD_ATTR                7 (NULL|self + get)
+            210 LOAD_CONST               8 ('MODMAKER_HOME')
+            212 CALL                     1
+            220 POP_JUMP_IF_FALSE       18 (to 258)
+            222 LOAD_FAST                0 (env)
+            224 LOAD_ATTR                7 (NULL|self + get)
+            244 LOAD_CONST               9 ('MODMAKER_RENDER_CHILD')
+            246 CALL                     1
+            254 POP_JUMP_IF_FALSE        1 (to 258)
+
+ 25         256 RETURN_CONST             7 ('offscreen')
+
+ 26     >>  258 RETURN_CONST             2 ('')
+
+======================================================================
+NESTED: present
+======================================================================
+ 29           0 RESUME                   0
+
+ 30           2 LOAD_GLOBAL              1 (NULL + mode)
+             12 LOAD_FAST                1 (env)
+             14 CALL                     1
+             22 STORE_FAST               2 (chosen)
+
+ 31          24 LOAD_FAST                2 (chosen)
+             26 LOAD_CONST               1 ('minimized')
+             28 COMPARE_OP              40 (==)
+             32 POP_JUMP_IF_FALSE       17 (to 68)
+
+ 32          34 LOAD_FAST                0 (window)
+             36 LOAD_ATTR                3 (NULL|self + showMinimized)
+             56 CALL                     0
+             64 POP_TOP
+
+ 33          66 RETURN_CONST             1 ('minimized')
+
+ 34     >>   68 LOAD_FAST                2 (chosen)
+             70 LOAD_CONST               2 ('offscreen')
+             72 COMPARE_OP              40 (==)
+             76 POP_JUMP_IF_FALSE       80 (to 238)
+
+ 35          78 NOP
+
+ 36          80 LOAD_CONST               3 (0)
+             82 LOAD_CONST               4 (('Qt',))
+             84 IMPORT_NAME              2 (PySide6.QtCore)
+             86 IMPORT_FROM              3 (Qt)
+             88 STORE_FAST               3 (Qt)
+             90 POP_TOP
+
+ 37          92 LOAD_FAST                0 (window)
+             94 LOAD_ATTR                9 (NULL|self + setAttribute)
+            114 LOAD_FAST                3 (Qt)
+            116 LOAD_ATTR               10 (WidgetAttribute)
+            136 LOAD_ATTR               12 (WA_DontShowOnScreen)
+            156 LOAD_CONST               5 (True)
+            158 CALL                     2
+            166 POP_TOP
+
+ 40     >>  168 LOAD_FAST                0 (window)
+            170 LOAD_ATTR               17 (NULL|self + move)
+            190 LOAD_CONST               6 (-20000)
+            192 LOAD_CONST               6 (-20000)
+            194 CALL                     2
+            202 POP_TOP
+
+ 41         204 LOAD_FAST                0 (window)
+            206 LOAD_ATTR               19 (NULL|self + show)
+            226 CALL                     0
+            234 POP_TOP
+
+ 42         236 RETURN_CONST             2 ('offscreen')
+
+ 43     >>  238 LOAD_FAST                0 (window)
+            240 LOAD_ATTR               19 (NULL|self + show)
+            260 CALL                     0
+            268 POP_TOP
+
+ 44         270 RETURN_CONST             7 ('')
+        >>  272 PUSH_EXC_INFO
+
+ 38         274 LOAD_GLOBAL             14 (Exception)
+            284 CHECK_EXC_MATCH
+            286 POP_JUMP_IF_FALSE        3 (to 294)
+            288 POP_TOP
+
+ 39         290 POP_EXCEPT
+            292 JUMP_BACKWARD           63 (to 168)
+
+ 38     >>  294 RERAISE                  0
+        >>  296 COPY                     3
+            298 POP_EXCEPT
+            300 RERAISE                  1
+ExceptionTable:
+  80 to 166 -> 272 [0]
+  272 to 288 -> 296 [1] lasti
+  294 to 294 -> 296 [1] lasti

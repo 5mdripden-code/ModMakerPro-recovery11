@@ -1,0 +1,21 @@
+/* 1.5.2 cards. The classic builder is unchanged when this layout is off. */
+.bfx-cardlayout .bfx-core{margin:8px 0;}
+.bfx-colours{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.bfx-colour{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.45);padding:0;cursor:pointer;}
+.bfx-colour:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+.bfx-addons{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
+.bfx-addon{display:flex;align-items:center;gap:8px;}
+.bfx-addon[aria-disabled="true"]{opacity:.45;}
+.bfx-addon-body{margin:0 0 8px 22px;}
+.bfx-lib-drop{display:flex;align-items:center;gap:8px;margin:8px 0;}
+.bfx-lib-drop{position:relative;}
+.bfx-lib-drop select.bfx-lib-native{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0;}
+.bfx-lib-menu{position:relative;min-width:180px;}
+.bfx-lib-face,.bfx-lib-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:4px 8px;cursor:pointer;}
+.bfx-lib-list{position:absolute;z-index:6;left:0;right:0;top:100%;margin-top:4px;background:#1b1d22;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:4px;}
+.bfx-lib-list[hidden]{display:none;}
+.bfx-lib-menu .bfx-ph,.bfx-lib-menu img,.bfx-lib-menu .bfx-mask{width:28px;height:28px;flex:none;object-fit:contain;border-radius:4px;}
+.bfx-lib-menu .bfx-ph{display:inline-block;background:rgba(255,255,255,.12);}
+.bfx-addon-body{min-width:0;}
+.bfx-addon-body .tr-row{flex-wrap:wrap;min-width:0;}
+#bfx-layout{margin-left:8px;}

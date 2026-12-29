@@ -1,0 +1,29 @@
+/* 1.3.0: inside the app the window chrome (title bar, header, mod tabs, mock footer) is the app's own. */
+html.embed,html.embed body,html.embed .win{background:transparent}
+html.embed .tb,html.embed .hd,html.embed .mt,html.embed .foot,html.embed .sp-crests{display:none}
+html.embed .main{padding:0 0 6px}
+.cr-status{margin-top:6px}.cr-status.err{border-color:var(--warn-edge);color:var(--sp-warn)}
+.cr-pick{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+.drop.over{outline:2px dashed var(--sp-border-hi)}
+
+/* 1.3.0 RC1c: embedded in Blood FX panel — hide the kit's own preview; keep controls full-width.
+   Blood FX sim keeps its size; this frame only fills the Headshot layers section. */
+html.embed.bloodfx-embed .main{display:block;padding:0;gap:0;min-height:0}
+html.embed.bloodfx-embed .pv{display:none!important}
+html.embed.bloodfx-embed .side{width:100%;max-width:none;border:0;box-shadow:none;background:transparent;padding:0}
+html.embed.bloodfx-embed .side-h{padding:0 0 8px}
+html.embed.bloodfx-embed .side-b{padding:0}
+html.embed.bloodfx-embed .win{min-height:0;height:auto}
+html.embed.bloodfx-embed{overflow:auto}
+/* RC1c: the Blood FX panel is narrow (~300 px): one column, compact knobs, no overlap */
+html.embed.bloodfx-embed .stack{columns:1}
+html.embed.bloodfx-embed .pcards{grid-template-columns:1fr}
+html.embed.bloodfx-embed .ly .knob,html.embed.bloodfx-embed .knob{grid-template-columns:minmax(0,92px) minmax(0,1fr) minmax(0,64px);gap:6px}
+html.embed.bloodfx-embed .ly{break-inside:avoid;min-width:0}
+html.embed.bloodfx-embed .side-h{flex-wrap:wrap;gap:6px}
+/* RC1d cascade */
+.cc{display:flex;flex-direction:column;gap:8px}.cc-h{font-weight:600}.cc-list{display:flex;flex-direction:column;gap:6px}
+.cc-row,.cc-opt{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--sp-line,#333);border-radius:8px;background:rgba(255,255,255,.03);color:inherit;text-align:left;cursor:pointer;font:inherit}
+.cc-opt:hover,.cc-row:hover{border-color:var(--sp-accent,#c0001a)}.cc-opt.grey{opacity:.45;cursor:not-allowed;flex-wrap:wrap}.cc-opt .bdg{margin-left:auto}
+.cc-row .dim{font-size:11px}.cc-empty{opacity:.75;font-size:12px}.cc-add{align-self:flex-start}
+.cc-foot .btn{white-space:nowrap;flex:0 0 auto}

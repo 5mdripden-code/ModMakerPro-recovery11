@@ -1,0 +1,740 @@
+"""Lime / yellow-green with a high glow clips to yellow in game.
+
+#AAFF00 at emissive about 36-54 is the case that showed up yellow. Spark glow
+1.2 times the template's ~30 emissive is the start of that band.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ("Lime / yellow-green with a high glow clips to yellow in game.\n\n#AAFF00 at emissive about 36-54 is the case that showed up yellow. Spark glow\n1.2 times the template's ~30 emissive is the start of that band.\n")
+              4 STORE_NAME               0 (__doc__)
+
+  6           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  8          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('Any', 'Dict', 'Optional'))
+             22 IMPORT_NAME              3 (typing)
+             24 IMPORT_FROM              4 (Any)
+             26 STORE_NAME               4 (Any)
+             28 IMPORT_FROM              5 (Dict)
+             30 STORE_NAME               5 (Dict)
+             32 IMPORT_FROM              6 (Optional)
+             34 STORE_NAME               6 (Optional)
+             36 POP_TOP
+
+ 11          38 LOAD_CONST               8 (('value', 'Any', 'return', 'Optional[tuple]'))
+             40 LOAD_CONST               4 (<code object _rgb at 0x000001EFB8A965B0, file "modmaker\colour_warn.py", line 11>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               7 (_rgb)
+
+ 21          46 LOAD_CONST               9 (('value', 'Any', 'return', 'bool'))
+             48 LOAD_CONST               5 (<code object is_lime at 0x000001EFB8C1CB10, file "modmaker\colour_warn.py", line 21>)
+             50 MAKE_FUNCTION            4 (annotations)
+             52 STORE_NAME               8 (is_lime)
+
+ 41          54 LOAD_CONST              10 (('ui', 'Dict[str, Any]', 'return', 'str'))
+             56 LOAD_CONST               6 (<code object warning at 0x000001EFB8779C50, file "modmaker\colour_warn.py", line 41>)
+             58 MAKE_FUNCTION            4 (annotations)
+             60 STORE_NAME               9 (warning)
+             62 RETURN_CONST             7 (None)
+
+Disassembly of <code object _rgb at 0x000001EFB8A965B0, file "modmaker\colour_warn.py", line 11>:
+              0 MAKE_CELL                1 (text)
+
+ 11           2 RESUME                   0
+
+ 12           4 LOAD_GLOBAL              1 (NULL + str)
+             14 LOAD_FAST                0 (value)
+             16 COPY                     1
+             18 POP_JUMP_IF_TRUE         2 (to 24)
+             20 POP_TOP
+             22 LOAD_CONST               1 ('')
+        >>   24 CALL                     1
+             32 LOAD_ATTR                3 (NULL|self + strip)
+             52 CALL                     0
+             60 LOAD_ATTR                5 (NULL|self + lstrip)
+             80 LOAD_CONST               2 ('#')
+             82 CALL                     1
+             90 STORE_DEREF              1 (text)
+
+ 13          92 LOAD_GLOBAL              7 (NULL + len)
+            102 LOAD_DEREF               1 (text)
+            104 CALL                     1
+            112 LOAD_CONST               3 (6)
+            114 COMPARE_OP              55 (!=)
+            118 POP_JUMP_IF_FALSE        1 (to 122)
+
+ 14         120 RETURN_CONST             0 (None)
+
+ 15     >>  122 NOP
+
+ 16         124 LOAD_GLOBAL              9 (NULL + tuple)
+            134 LOAD_CLOSURE             1 (text)
+            136 BUILD_TUPLE              1
+            138 LOAD_CONST               4 (<code object <genexpr> at 0x000001EFB8C3DAC0, file "modmaker\colour_warn.py", line 16>)
+            140 MAKE_FUNCTION            8 (closure)
+            142 LOAD_CONST               5 ((0, 2, 4))
+            144 GET_ITER
+            146 CALL                     0
+            154 CALL                     1
+            162 RETURN_VALUE
+        >>  164 PUSH_EXC_INFO
+
+ 17         166 LOAD_GLOBAL             10 (ValueError)
+            176 CHECK_EXC_MATCH
+            178 POP_JUMP_IF_FALSE        3 (to 186)
+            180 POP_TOP
+
+ 18         182 POP_EXCEPT
+            184 RETURN_CONST             0 (None)
+
+ 17     >>  186 RERAISE                  0
+        >>  188 COPY                     3
+            190 POP_EXCEPT
+            192 RERAISE                  1
+ExceptionTable:
+  124 to 160 -> 164 [0]
+  164 to 180 -> 188 [1] lasti
+  186 to 186 -> 188 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C3DAC0, file "modmaker\colour_warn.py", line 16>:
+              0 COPY_FREE_VARS           1
+
+ 16           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                25 (to 64)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + int)
+             26 LOAD_DEREF               2 (text)
+             28 LOAD_FAST                1 (i)
+             30 LOAD_FAST                1 (i)
+             32 LOAD_CONST               0 (2)
+             34 BINARY_OP                0 (+)
+             38 BINARY_SLICE
+             40 LOAD_CONST               1 (16)
+             42 CALL                     2
+             50 LOAD_CONST               2 (255.0)
+             52 BINARY_OP               11 (/)
+             56 YIELD_VALUE              1
+             58 RESUME                   1
+             60 POP_TOP
+             62 JUMP_BACKWARD           27 (to 10)
+        >>   64 END_FOR
+             66 RETURN_CONST             3 (None)
+        >>   68 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             70 RERAISE                  1
+ExceptionTable:
+  6 to 66 -> 68 [0] lasti
+
+Disassembly of <code object is_lime at 0x000001EFB8C1CB10, file "modmaker\colour_warn.py", line 21>:
+ 21           0 RESUME                   0
+
+ 23           2 LOAD_GLOBAL              1 (NULL + _rgb)
+             12 LOAD_FAST                0 (value)
+             14 CALL                     1
+             22 STORE_FAST               1 (rgb)
+
+ 24          24 LOAD_FAST                1 (rgb)
+             26 POP_JUMP_IF_TRUE         1 (to 30)
+
+ 25          28 RETURN_CONST             1 (False)
+
+ 26     >>   30 LOAD_FAST                1 (rgb)
+             32 UNPACK_SEQUENCE          3
+             36 STORE_FAST               2 (r)
+             38 STORE_FAST               3 (g)
+             40 STORE_FAST               4 (b)
+
+ 27          42 LOAD_GLOBAL              3 (NULL + max)
+             52 LOAD_FAST                1 (rgb)
+             54 CALL                     1
+             62 LOAD_GLOBAL              5 (NULL + min)
+             72 LOAD_FAST                1 (rgb)
+             74 CALL                     1
+             82 STORE_FAST               6 (mn)
+             84 STORE_FAST               5 (mx)
+
+ 28          86 LOAD_FAST                5 (mx)
+             88 LOAD_CONST               2 (0.65)
+             90 COMPARE_OP               2 (<)
+             94 POP_JUMP_IF_TRUE        11 (to 118)
+             96 LOAD_FAST                5 (mx)
+             98 LOAD_FAST                6 (mn)
+            100 BINARY_OP               10 (-)
+            104 LOAD_CONST               3 (0.45)
+            106 LOAD_FAST                5 (mx)
+            108 BINARY_OP                5 (*)
+            112 COMPARE_OP               2 (<)
+            116 POP_JUMP_IF_FALSE        1 (to 120)
+
+ 29     >>  118 RETURN_CONST             1 (False)
+
+ 30     >>  120 LOAD_FAST                5 (mx)
+            122 LOAD_FAST                6 (mn)
+            124 BINARY_OP               10 (-)
+            128 STORE_FAST               7 (d)
+
+ 31         130 LOAD_FAST                5 (mx)
+            132 LOAD_FAST                2 (r)
+            134 COMPARE_OP              40 (==)
+            138 POP_JUMP_IF_FALSE       12 (to 164)
+
+ 32         140 LOAD_FAST                3 (g)
+            142 LOAD_FAST                4 (b)
+            144 BINARY_OP               10 (-)
+            148 LOAD_FAST                7 (d)
+            150 BINARY_OP               11 (/)
+            154 LOAD_CONST               4 (6)
+            156 BINARY_OP                6 (%)
+            160 STORE_FAST               8 (h)
+            162 JUMP_FORWARD            28 (to 220)
+
+ 33     >>  164 LOAD_FAST                5 (mx)
+            166 LOAD_FAST                3 (g)
+            168 COMPARE_OP              40 (==)
+            172 POP_JUMP_IF_FALSE       12 (to 198)
+
+ 34         174 LOAD_FAST                4 (b)
+            176 LOAD_FAST                2 (r)
+            178 BINARY_OP               10 (-)
+            182 LOAD_FAST                7 (d)
+            184 BINARY_OP               11 (/)
+            188 LOAD_CONST               5 (2)
+            190 BINARY_OP                0 (+)
+            194 STORE_FAST               8 (h)
+            196 JUMP_FORWARD            11 (to 220)
+
+ 36     >>  198 LOAD_FAST                2 (r)
+            200 LOAD_FAST                3 (g)
+            202 BINARY_OP               10 (-)
+            206 LOAD_FAST                7 (d)
+            208 BINARY_OP               11 (/)
+            212 LOAD_CONST               6 (4)
+            214 BINARY_OP                0 (+)
+            218 STORE_FAST               8 (h)
+
+ 37     >>  220 LOAD_FAST                8 (h)
+            222 LOAD_CONST               7 (60)
+            224 BINARY_OP               18 (*=)
+            228 STORE_FAST               8 (h)
+
+ 38         230 LOAD_CONST               8 (50.0)
+            232 LOAD_FAST                8 (h)
+            234 SWAP                     2
+            236 COPY                     2
+            238 COMPARE_OP              26 (<=)
+            242 COPY                     1
+            244 POP_JUMP_IF_FALSE        5 (to 256)
+            246 POP_TOP
+            248 LOAD_CONST               9 (105.0)
+            250 COMPARE_OP              26 (<=)
+            254 RETURN_VALUE
+        >>  256 SWAP                     2
+            258 POP_TOP
+            260 RETURN_VALUE
+
+Disassembly of <code object warning at 0x000001EFB8779C50, file "modmaker\colour_warn.py", line 41>:
+ 41           0 RESUME                   0
+
+ 43           2 NOP
+
+ 44           4 LOAD_GLOBAL              1 (NULL + float)
+             14 LOAD_FAST                0 (ui)
+             16 COPY                     1
+             18 POP_JUMP_IF_TRUE         2 (to 24)
+             20 POP_TOP
+             22 BUILD_MAP                0
+        >>   24 LOAD_ATTR                3 (NULL|self + get)
+             44 LOAD_CONST               1 ('spark-glow')
+             46 CALL                     1
+             54 POP_JUMP_IF_NOT_NONE     2 (to 60)
+             56 LOAD_CONST               2 (1)
+             58 JUMP_FORWARD            20 (to 100)
+        >>   60 LOAD_FAST                0 (ui)
+             62 COPY                     1
+             64 POP_JUMP_IF_TRUE         2 (to 70)
+             66 POP_TOP
+             68 BUILD_MAP                0
+        >>   70 LOAD_ATTR                3 (NULL|self + get)
+             90 LOAD_CONST               1 ('spark-glow')
+             92 CALL                     1
+        >>  100 CALL                     1
+            108 STORE_FAST               1 (glow)
+
+ 47     >>  110 LOAD_FAST                1 (glow)
+            112 LOAD_CONST               4 (1.2)
+            114 COMPARE_OP               2 (<)
+            118 POP_JUMP_IF_FALSE        1 (to 122)
+
+ 48         120 RETURN_CONST             5 ('')
+
+ 49     >>  122 LOAD_CONST               6 (('colour-sparks', 'colour-glitter', 'colour-flash'))
+            124 GET_ITER
+            126 LOAD_FAST_AND_CLEAR      2 (key)
+            128 SWAP                     2
+            130 BUILD_LIST               0
+            132 SWAP                     2
+        >>  134 FOR_ITER                23 (to 184)
+            138 STORE_FAST               2 (key)
+            140 LOAD_FAST                0 (ui)
+            142 COPY                     1
+            144 POP_JUMP_IF_TRUE         2 (to 150)
+            146 POP_TOP
+            148 BUILD_MAP                0
+        >>  150 LOAD_ATTR                3 (NULL|self + get)
+            170 LOAD_FAST                2 (key)
+            172 CALL                     1
+            180 LIST_APPEND              2
+            182 JUMP_BACKWARD           25 (to 134)
+        >>  184 END_FOR
+            186 STORE_FAST               3 (colours)
+            188 STORE_FAST               2 (key)
+
+ 50         190 LOAD_GLOBAL              9 (NULL + any)
+            200 LOAD_CONST               7 (<code object <genexpr> at 0x000001EFB8C59330, file "modmaker\colour_warn.py", line 50>)
+            202 MAKE_FUNCTION            0
+            204 LOAD_FAST                3 (colours)
+            206 GET_ITER
+            208 CALL                     0
+            216 CALL                     1
+            224 POP_JUMP_IF_TRUE         1 (to 228)
+
+ 51         226 RETURN_CONST             5 ('')
+
+ 52     >>  228 RETURN_CONST             8 ('Lime and yellow-green with a high glow clips to yellow in game. Turn Spark glow down, or pick a colour with less green.')
+        >>  230 PUSH_EXC_INFO
+
+ 45         232 LOAD_GLOBAL              4 (TypeError)
+            242 LOAD_GLOBAL              6 (ValueError)
+            252 BUILD_TUPLE              2
+            254 CHECK_EXC_MATCH
+            256 POP_JUMP_IF_FALSE        5 (to 268)
+            258 POP_TOP
+
+ 46         260 LOAD_CONST               3 (1.0)
+            262 STORE_FAST               1 (glow)
+            264 POP_EXCEPT
+            266 JUMP_BACKWARD           79 (to 110)
+
+ 45     >>  268 RERAISE                  0
+        >>  270 COPY                     3
+            272 POP_EXCEPT
+            274 RERAISE                  1
+        >>  276 SWAP                     2
+            278 POP_TOP
+
+ 49         280 SWAP                     2
+            282 STORE_FAST               2 (key)
+            284 RERAISE                  0
+ExceptionTable:
+  4 to 108 -> 230 [0]
+  130 to 184 -> 276 [2]
+  230 to 262 -> 270 [1] lasti
+  268 to 268 -> 270 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C59330, file "modmaker\colour_warn.py", line 50>:
+ 50           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (colour)
+             14 LOAD_GLOBAL              1 (NULL + is_lime)
+             24 LOAD_FAST                1 (colour)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+======================================================================
+NESTED: _rgb
+======================================================================
+              0 MAKE_CELL                1 (text)
+
+ 11           2 RESUME                   0
+
+ 12           4 LOAD_GLOBAL              1 (NULL + str)
+             14 LOAD_FAST                0 (value)
+             16 COPY                     1
+             18 POP_JUMP_IF_TRUE         2 (to 24)
+             20 POP_TOP
+             22 LOAD_CONST               1 ('')
+        >>   24 CALL                     1
+             32 LOAD_ATTR                3 (NULL|self + strip)
+             52 CALL                     0
+             60 LOAD_ATTR                5 (NULL|self + lstrip)
+             80 LOAD_CONST               2 ('#')
+             82 CALL                     1
+             90 STORE_DEREF              1 (text)
+
+ 13          92 LOAD_GLOBAL              7 (NULL + len)
+            102 LOAD_DEREF               1 (text)
+            104 CALL                     1
+            112 LOAD_CONST               3 (6)
+            114 COMPARE_OP              55 (!=)
+            118 POP_JUMP_IF_FALSE        1 (to 122)
+
+ 14         120 RETURN_CONST             0 (None)
+
+ 15     >>  122 NOP
+
+ 16         124 LOAD_GLOBAL              9 (NULL + tuple)
+            134 LOAD_CLOSURE             1 (text)
+            136 BUILD_TUPLE              1
+            138 LOAD_CONST               4 (<code object <genexpr> at 0x000001EFB8C3DAC0, file "modmaker\colour_warn.py", line 16>)
+            140 MAKE_FUNCTION            8 (closure)
+            142 LOAD_CONST               5 ((0, 2, 4))
+            144 GET_ITER
+            146 CALL                     0
+            154 CALL                     1
+            162 RETURN_VALUE
+        >>  164 PUSH_EXC_INFO
+
+ 17         166 LOAD_GLOBAL             10 (ValueError)
+            176 CHECK_EXC_MATCH
+            178 POP_JUMP_IF_FALSE        3 (to 186)
+            180 POP_TOP
+
+ 18         182 POP_EXCEPT
+            184 RETURN_CONST             0 (None)
+
+ 17     >>  186 RERAISE                  0
+        >>  188 COPY                     3
+            190 POP_EXCEPT
+            192 RERAISE                  1
+ExceptionTable:
+  124 to 160 -> 164 [0]
+  164 to 180 -> 188 [1] lasti
+  186 to 186 -> 188 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C3DAC0, file "modmaker\colour_warn.py", line 16>:
+              0 COPY_FREE_VARS           1
+
+ 16           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                25 (to 64)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + int)
+             26 LOAD_DEREF               2 (text)
+             28 LOAD_FAST                1 (i)
+             30 LOAD_FAST                1 (i)
+             32 LOAD_CONST               0 (2)
+             34 BINARY_OP                0 (+)
+             38 BINARY_SLICE
+             40 LOAD_CONST               1 (16)
+             42 CALL                     2
+             50 LOAD_CONST               2 (255.0)
+             52 BINARY_OP               11 (/)
+             56 YIELD_VALUE              1
+             58 RESUME                   1
+             60 POP_TOP
+             62 JUMP_BACKWARD           27 (to 10)
+        >>   64 END_FOR
+             66 RETURN_CONST             3 (None)
+        >>   68 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             70 RERAISE                  1
+ExceptionTable:
+  6 to 66 -> 68 [0] lasti
+
+======================================================================
+NESTED: _rgb._rgb.<locals>.<genexpr>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+ 16           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                25 (to 64)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + int)
+             26 LOAD_DEREF               2 (text)
+             28 LOAD_FAST                1 (i)
+             30 LOAD_FAST                1 (i)
+             32 LOAD_CONST               0 (2)
+             34 BINARY_OP                0 (+)
+             38 BINARY_SLICE
+             40 LOAD_CONST               1 (16)
+             42 CALL                     2
+             50 LOAD_CONST               2 (255.0)
+             52 BINARY_OP               11 (/)
+             56 YIELD_VALUE              1
+             58 RESUME                   1
+             60 POP_TOP
+             62 JUMP_BACKWARD           27 (to 10)
+        >>   64 END_FOR
+             66 RETURN_CONST             3 (None)
+        >>   68 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             70 RERAISE                  1
+ExceptionTable:
+  6 to 66 -> 68 [0] lasti
+
+======================================================================
+NESTED: is_lime
+======================================================================
+ 21           0 RESUME                   0
+
+ 23           2 LOAD_GLOBAL              1 (NULL + _rgb)
+             12 LOAD_FAST                0 (value)
+             14 CALL                     1
+             22 STORE_FAST               1 (rgb)
+
+ 24          24 LOAD_FAST                1 (rgb)
+             26 POP_JUMP_IF_TRUE         1 (to 30)
+
+ 25          28 RETURN_CONST             1 (False)
+
+ 26     >>   30 LOAD_FAST                1 (rgb)
+             32 UNPACK_SEQUENCE          3
+             36 STORE_FAST               2 (r)
+             38 STORE_FAST               3 (g)
+             40 STORE_FAST               4 (b)
+
+ 27          42 LOAD_GLOBAL              3 (NULL + max)
+             52 LOAD_FAST                1 (rgb)
+             54 CALL                     1
+             62 LOAD_GLOBAL              5 (NULL + min)
+             72 LOAD_FAST                1 (rgb)
+             74 CALL                     1
+             82 STORE_FAST               6 (mn)
+             84 STORE_FAST               5 (mx)
+
+ 28          86 LOAD_FAST                5 (mx)
+             88 LOAD_CONST               2 (0.65)
+             90 COMPARE_OP               2 (<)
+             94 POP_JUMP_IF_TRUE        11 (to 118)
+             96 LOAD_FAST                5 (mx)
+             98 LOAD_FAST                6 (mn)
+            100 BINARY_OP               10 (-)
+            104 LOAD_CONST               3 (0.45)
+            106 LOAD_FAST                5 (mx)
+            108 BINARY_OP                5 (*)
+            112 COMPARE_OP               2 (<)
+            116 POP_JUMP_IF_FALSE        1 (to 120)
+
+ 29     >>  118 RETURN_CONST             1 (False)
+
+ 30     >>  120 LOAD_FAST                5 (mx)
+            122 LOAD_FAST                6 (mn)
+            124 BINARY_OP               10 (-)
+            128 STORE_FAST               7 (d)
+
+ 31         130 LOAD_FAST                5 (mx)
+            132 LOAD_FAST                2 (r)
+            134 COMPARE_OP              40 (==)
+            138 POP_JUMP_IF_FALSE       12 (to 164)
+
+ 32         140 LOAD_FAST                3 (g)
+            142 LOAD_FAST                4 (b)
+            144 BINARY_OP               10 (-)
+            148 LOAD_FAST                7 (d)
+            150 BINARY_OP               11 (/)
+            154 LOAD_CONST               4 (6)
+            156 BINARY_OP                6 (%)
+            160 STORE_FAST               8 (h)
+            162 JUMP_FORWARD            28 (to 220)
+
+ 33     >>  164 LOAD_FAST                5 (mx)
+            166 LOAD_FAST                3 (g)
+            168 COMPARE_OP              40 (==)
+            172 POP_JUMP_IF_FALSE       12 (to 198)
+
+ 34         174 LOAD_FAST                4 (b)
+            176 LOAD_FAST                2 (r)
+            178 BINARY_OP               10 (-)
+            182 LOAD_FAST                7 (d)
+            184 BINARY_OP               11 (/)
+            188 LOAD_CONST               5 (2)
+            190 BINARY_OP                0 (+)
+            194 STORE_FAST               8 (h)
+            196 JUMP_FORWARD            11 (to 220)
+
+ 36     >>  198 LOAD_FAST                2 (r)
+            200 LOAD_FAST                3 (g)
+            202 BINARY_OP               10 (-)
+            206 LOAD_FAST                7 (d)
+            208 BINARY_OP               11 (/)
+            212 LOAD_CONST               6 (4)
+            214 BINARY_OP                0 (+)
+            218 STORE_FAST               8 (h)
+
+ 37     >>  220 LOAD_FAST                8 (h)
+            222 LOAD_CONST               7 (60)
+            224 BINARY_OP               18 (*=)
+            228 STORE_FAST               8 (h)
+
+ 38         230 LOAD_CONST               8 (50.0)
+            232 LOAD_FAST                8 (h)
+            234 SWAP                     2
+            236 COPY                     2
+            238 COMPARE_OP              26 (<=)
+            242 COPY                     1
+            244 POP_JUMP_IF_FALSE        5 (to 256)
+            246 POP_TOP
+            248 LOAD_CONST               9 (105.0)
+            250 COMPARE_OP              26 (<=)
+            254 RETURN_VALUE
+        >>  256 SWAP                     2
+            258 POP_TOP
+            260 RETURN_VALUE
+
+======================================================================
+NESTED: warning
+======================================================================
+ 41           0 RESUME                   0
+
+ 43           2 NOP
+
+ 44           4 LOAD_GLOBAL              1 (NULL + float)
+             14 LOAD_FAST                0 (ui)
+             16 COPY                     1
+             18 POP_JUMP_IF_TRUE         2 (to 24)
+             20 POP_TOP
+             22 BUILD_MAP                0
+        >>   24 LOAD_ATTR                3 (NULL|self + get)
+             44 LOAD_CONST               1 ('spark-glow')
+             46 CALL                     1
+             54 POP_JUMP_IF_NOT_NONE     2 (to 60)
+             56 LOAD_CONST               2 (1)
+             58 JUMP_FORWARD            20 (to 100)
+        >>   60 LOAD_FAST                0 (ui)
+             62 COPY                     1
+             64 POP_JUMP_IF_TRUE         2 (to 70)
+             66 POP_TOP
+             68 BUILD_MAP                0
+        >>   70 LOAD_ATTR                3 (NULL|self + get)
+             90 LOAD_CONST               1 ('spark-glow')
+             92 CALL                     1
+        >>  100 CALL                     1
+            108 STORE_FAST               1 (glow)
+
+ 47     >>  110 LOAD_FAST                1 (glow)
+            112 LOAD_CONST               4 (1.2)
+            114 COMPARE_OP               2 (<)
+            118 POP_JUMP_IF_FALSE        1 (to 122)
+
+ 48         120 RETURN_CONST             5 ('')
+
+ 49     >>  122 LOAD_CONST               6 (('colour-sparks', 'colour-glitter', 'colour-flash'))
+            124 GET_ITER
+            126 LOAD_FAST_AND_CLEAR      2 (key)
+            128 SWAP                     2
+            130 BUILD_LIST               0
+            132 SWAP                     2
+        >>  134 FOR_ITER                23 (to 184)
+            138 STORE_FAST               2 (key)
+            140 LOAD_FAST                0 (ui)
+            142 COPY                     1
+            144 POP_JUMP_IF_TRUE         2 (to 150)
+            146 POP_TOP
+            148 BUILD_MAP                0
+        >>  150 LOAD_ATTR                3 (NULL|self + get)
+            170 LOAD_FAST                2 (key)
+            172 CALL                     1
+            180 LIST_APPEND              2
+            182 JUMP_BACKWARD           25 (to 134)
+        >>  184 END_FOR
+            186 STORE_FAST               3 (colours)
+            188 STORE_FAST               2 (key)
+
+ 50         190 LOAD_GLOBAL              9 (NULL + any)
+            200 LOAD_CONST               7 (<code object <genexpr> at 0x000001EFB8C59330, file "modmaker\colour_warn.py", line 50>)
+            202 MAKE_FUNCTION            0
+            204 LOAD_FAST                3 (colours)
+            206 GET_ITER
+            208 CALL                     0
+            216 CALL                     1
+            224 POP_JUMP_IF_TRUE         1 (to 228)
+
+ 51         226 RETURN_CONST             5 ('')
+
+ 52     >>  228 RETURN_CONST             8 ('Lime and yellow-green with a high glow clips to yellow in game. Turn Spark glow down, or pick a colour with less green.')
+        >>  230 PUSH_EXC_INFO
+
+ 45         232 LOAD_GLOBAL              4 (TypeError)
+            242 LOAD_GLOBAL              6 (ValueError)
+            252 BUILD_TUPLE              2
+            254 CHECK_EXC_MATCH
+            256 POP_JUMP_IF_FALSE        5 (to 268)
+            258 POP_TOP
+
+ 46         260 LOAD_CONST               3 (1.0)
+            262 STORE_FAST               1 (glow)
+            264 POP_EXCEPT
+            266 JUMP_BACKWARD           79 (to 110)
+
+ 45     >>  268 RERAISE                  0
+        >>  270 COPY                     3
+            272 POP_EXCEPT
+            274 RERAISE                  1
+        >>  276 SWAP                     2
+            278 POP_TOP
+
+ 49         280 SWAP                     2
+            282 STORE_FAST               2 (key)
+            284 RERAISE                  0
+ExceptionTable:
+  4 to 108 -> 230 [0]
+  130 to 184 -> 276 [2]
+  230 to 262 -> 270 [1] lasti
+  268 to 268 -> 270 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C59330, file "modmaker\colour_warn.py", line 50>:
+ 50           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (colour)
+             14 LOAD_GLOBAL              1 (NULL + is_lime)
+             24 LOAD_FAST                1 (colour)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+======================================================================
+NESTED: warning.warning.<locals>.<genexpr>
+======================================================================
+ 50           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (colour)
+             14 LOAD_GLOBAL              1 (NULL + is_lime)
+             24 LOAD_FAST                1 (colour)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti

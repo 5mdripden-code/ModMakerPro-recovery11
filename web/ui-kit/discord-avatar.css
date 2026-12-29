@@ -1,0 +1,7 @@
+/* 1.7.6 the Discord avatar as the profile picture (discord-avatar.js). Size and shape only: no colours, so the
+   orange reskin (reskin-orange.css, loaded after this) still owns every colour. Without a picture nothing here applies. */
+#acct-chip img.mm-dav-chip{width:18px;height:18px;border-radius:50%;object-fit:cover;flex:none;display:block}
+#acct-chip.mm-dav-on>svg.ic{display:none}
+#pop-license .rs-av.mm-dav-on{position:relative;overflow:hidden}
+#pop-license .rs-av img.mm-dav-tile{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+#mm-account img.mm-dav-acct{width:22px;height:22px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;margin:-2px 8px 0 0}

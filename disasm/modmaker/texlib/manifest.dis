@@ -1,0 +1,3309 @@
+"""Texture-library manifest schema (``modmaker.texlib/1``) and index (``modmaker.texlib.index/1``).
+
+Server / folder layout (paths are relative to the file that names them, never absolute, never ``..``)::
+
+    index.json                       {"schema": "modmaker.texlib.index/1", "version": 7,
+                                      "categories": [{"id": "flash", "manifest": "flash/manifest.json",
+                                                      "count": 6, "version": 3, "sha256": "<of manifest>"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Texture-library manifest schema (``modmaker.texlib/1``) and index (``modmaker.texlib.index/1``).\n\nServer / folder layout (paths are relative to the file that names them, never absolute, never ``..``)::\n\n    index.json                       {"schema": "modmaker.texlib.index/1", "version": 7,\n                                      "categories": [{"id": "flash", "manifest": "flash/manifest.json",\n                                                      "count": 6, "version": 3, "sha256": "<of manifest>"}]}\n    flash/manifest.json              {"schema": "modmaker.texlib/1", "category": "flash", "version": 3,\n                                      "entries": [ENTRY, ...], "next": "manifest-2.json"}   (next: optional page)\n    flash/png/<id>.png               the texture (white / grey art; fixed-colour art for kind "fixed")\n    flash/thumb/<id>.png             128 px thumbnail (lazy: only fetched when the grid shows it)\n\nENTRY::\n\n    {"id": "soft-burst", "label": "Soft burst", "kind": "tintable" | "fixed", "frames": 1,\n     "blend": "additive" | "alpha", "source": "png/soft-burst.png", "sha256": "<64 hex>", "bytes": 12345,\n     "thumb": "thumb/soft-burst.png", "thumbSha256": "<64 hex>", "tags": ["burst", "soft"], "version": 1}\n\nA bad entry is dropped with a plain sentence; the rest of the manifest stays usable. Nothing in a manifest is code.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 21           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 23          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (json)
+             24 STORE_NAME               3 (json)
+
+ 24          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (posixpath)
+             32 STORE_NAME               4 (posixpath)
+
+ 25          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (re)
+             40 STORE_NAME               5 (re)
+
+ 26          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               4 (('Any', 'Dict', 'List', 'Optional', 'Tuple'))
+             46 IMPORT_NAME              6 (typing)
+             48 IMPORT_FROM              7 (Any)
+             50 STORE_NAME               7 (Any)
+             52 IMPORT_FROM              8 (Dict)
+             54 STORE_NAME               8 (Dict)
+             56 IMPORT_FROM              9 (List)
+             58 STORE_NAME               9 (List)
+             60 IMPORT_FROM             10 (Optional)
+             62 STORE_NAME              10 (Optional)
+             64 IMPORT_FROM             11 (Tuple)
+             66 STORE_NAME              11 (Tuple)
+             68 POP_TOP
+
+ 28          70 LOAD_CONST               1 (0)
+             72 LOAD_CONST               5 (('effects',))
+             74 IMPORT_NAME             12 (modmaker.texlib)
+             76 IMPORT_FROM             13 (effects)
+             78 STORE_NAME              13 (effects)
+             80 POP_TOP
+
+ 30          82 LOAD_CONST               6 ('modmaker.texlib/1')
+             84 STORE_NAME              14 (SCHEMA)
+
+ 31          86 LOAD_CONST               7 ('modmaker.texlib.index/1')
+             88 STORE_NAME              15 (INDEX_SCHEMA)
+
+ 32          90 LOAD_CONST               8 (4194304)
+             92 STORE_NAME              16 (MAX_MANIFEST_BYTES)
+
+ 33          94 LOAD_CONST               9 (262144)
+             96 STORE_NAME              17 (MAX_INDEX_BYTES)
+
+ 34          98 LOAD_CONST              10 (5000)
+            100 STORE_NAME              18 (MAX_ENTRIES_PER_PAGE)
+
+ 35         102 LOAD_CONST              11 (40)
+            104 STORE_NAME              19 (MAX_PAGES)
+
+ 36         106 LOAD_CONST               8 (4194304)
+            108 STORE_NAME              20 (MAX_PNG_BYTES)
+
+ 37         110 LOAD_CONST               9 (262144)
+            112 STORE_NAME              21 (MAX_THUMB_BYTES)
+
+ 38         114 LOAD_CONST              12 (12)
+            116 STORE_NAME              22 (MAX_TAGS)
+
+ 39         118 LOAD_CONST              13 (64)
+            120 STORE_NAME              23 (MAX_FRAMES)
+
+ 41         122 PUSH_NULL
+            124 LOAD_NAME                5 (re)
+            126 LOAD_ATTR               48 (compile)
+            146 LOAD_CONST              14 ('^[a-z0-9][a-z0-9-]{0,63}$')
+            148 CALL                     1
+            156 STORE_NAME              25 (_ID)
+
+ 42         158 PUSH_NULL
+            160 LOAD_NAME                5 (re)
+            162 LOAD_ATTR               48 (compile)
+            182 LOAD_CONST              15 ('^[a-z0-9][a-z0-9-]{0,23}$')
+            184 CALL                     1
+            192 STORE_NAME              26 (_TAG)
+
+ 43         194 PUSH_NULL
+            196 LOAD_NAME                5 (re)
+            198 LOAD_ATTR               48 (compile)
+            218 LOAD_CONST              16 ('^[0-9a-f]{64}$')
+            220 CALL                     1
+            228 STORE_NAME              27 (_HEX)
+
+ 44         230 LOAD_NAME               13 (effects)
+            232 LOAD_ATTR               56 (TINTABLE)
+            252 LOAD_NAME               13 (effects)
+            254 LOAD_ATTR               58 (FIXED)
+            274 BUILD_TUPLE              2
+            276 STORE_NAME              30 (KINDS)
+
+ 45         278 LOAD_NAME               13 (effects)
+            280 LOAD_ATTR               62 (ADDITIVE)
+            300 LOAD_NAME               13 (effects)
+            302 LOAD_ATTR               64 (ALPHA)
+            322 BUILD_TUPLE              2
+            324 STORE_NAME              33 (BLENDS)
+
+ 48         326 PUSH_NULL
+            328 LOAD_BUILD_CLASS
+            330 LOAD_CONST              17 (<code object ManifestError at 0x000001EFB8C2A660, file "modmaker\texlib\manifest.py", line 48>)
+            332 MAKE_FUNCTION            0
+            334 LOAD_CONST              18 ('ManifestError')
+            336 LOAD_NAME               34 (ValueError)
+            338 CALL                     3
+            346 STORE_NAME              35 (ManifestError)
+
+ 52         348 LOAD_CONST              28 (('value', 'Any', 'return', 'Optional[str]'))
+            350 LOAD_CONST              19 (<code object clean_id at 0x000001EFB8BFDBC0, file "modmaker\texlib\manifest.py", line 52>)
+            352 MAKE_FUNCTION            4 (annotations)
+            354 STORE_NAME              36 (clean_id)
+
+ 57         356 LOAD_CONST              28 (('value', 'Any', 'return', 'Optional[str]'))
+            358 LOAD_CONST              20 (<code object clean_rel at 0x000001EFB871AC30, file "modmaker\texlib\manifest.py", line 57>)
+            360 MAKE_FUNCTION            4 (annotations)
+            362 STORE_NAME              37 (clean_rel)
+
+ 70         364 LOAD_CONST              29 (('value', 'Any', 'fallback', 'str', 'return', 'str'))
+            366 LOAD_CONST              21 (<code object _label at 0x000001EFB8733050, file "modmaker\texlib\manifest.py", line 70>)
+            368 MAKE_FUNCTION            4 (annotations)
+            370 STORE_NAME              38 (_label)
+
+ 76         372 LOAD_CONST              30 (('raw', 'Any', 'category', 'str', 'where', 'str', 'return', 'Tuple[Optional[Dict[str, Any]], List[str]]'))
+            374 LOAD_CONST              22 (<code object read_entry at 0x000001EFB8D8A560, file "modmaker\texlib\manifest.py", line 76>)
+            376 MAKE_FUNCTION            4 (annotations)
+            378 STORE_NAME              39 (read_entry)
+
+147         380 LOAD_CONST              31 (('text', 'Any', 'limit', 'int', 'what', 'str', 'return', 'Dict[str, Any]'))
+            382 LOAD_CONST              23 (<code object _json at 0x000001EFB8A59370, file "modmaker\texlib\manifest.py", line 147>)
+            384 MAKE_FUNCTION            4 (annotations)
+            386 STORE_NAME              40 (_json)
+
+165         388 LOAD_CONST              32 ((None,))
+            390 LOAD_CONST              33 (('text', 'Any', 'category', 'Optional[str]', 'return', 'Dict[str, Any]'))
+            392 LOAD_CONST              24 (<code object read_manifest at 0x000001EFB89A7EF0, file "modmaker\texlib\manifest.py", line 165>)
+            394 MAKE_FUNCTION            5 (defaults, annotations)
+            396 STORE_NAME              41 (read_manifest)
+
+202         398 LOAD_CONST              34 (('text', 'Any', 'return', 'Dict[str, Any]'))
+            400 LOAD_CONST              25 (<code object read_index at 0x000001EFB8A53BD0, file "modmaker\texlib\manifest.py", line 202>)
+            402 MAKE_FUNCTION            4 (annotations)
+            404 STORE_NAME              42 (read_index)
+
+238         406 LOAD_CONST              35 ((1, None))
+            408 LOAD_CONST              36 (('category', 'str', 'entries', 'List[Dict[str, Any]]', 'version', 'int', 'nxt', 'Optional[str]', 'return', 'str'))
+            410 LOAD_CONST              26 (<code object manifest_text at 0x000001EFB872F770, file "modmaker\texlib\manifest.py", line 238>)
+            412 MAKE_FUNCTION            5 (defaults, annotations)
+            414 STORE_NAME              43 (manifest_text)
+
+249         416 LOAD_CONST              37 ((1,))
+            418 LOAD_CONST              38 (('rows', 'List[Dict[str, Any]]', 'version', 'int', 'return', 'str'))
+            420 LOAD_CONST              27 (<code object index_text at 0x000001EFB8C557D0, file "modmaker\texlib\manifest.py", line 249>)
+            422 MAKE_FUNCTION            5 (defaults, annotations)
+            424 STORE_NAME              44 (index_text)
+            426 RETURN_CONST             3 (None)
+
+Disassembly of <code object ManifestError at 0x000001EFB8C2A660, file "modmaker\texlib\manifest.py", line 48>:
+ 48           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ManifestError')
+              8 STORE_NAME               2 (__qualname__)
+
+ 49          10 LOAD_CONST               1 ('The whole file is unusable (not JSON, wrong schema, too big).')
+             12 STORE_NAME               3 (__doc__)
+             14 RETURN_CONST             2 (None)
+
+Disassembly of <code object clean_id at 0x000001EFB8BFDBC0, file "modmaker\texlib\manifest.py", line 52>:
+ 52           0 RESUME                   0
+
+ 53           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (value)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + strip)
+             50 CALL                     0
+             58 LOAD_ATTR                5 (NULL|self + lower)
+             78 CALL                     0
+             86 STORE_FAST               1 (s)
+
+ 54          88 LOAD_GLOBAL              6 (_ID)
+             98 LOAD_ATTR                9 (NULL|self + match)
+            118 LOAD_FAST                1 (s)
+            120 CALL                     1
+            128 POP_JUMP_IF_FALSE        2 (to 134)
+            130 LOAD_FAST                1 (s)
+            132 RETURN_VALUE
+        >>  134 LOAD_CONST               0 (None)
+            136 RETURN_VALUE
+
+Disassembly of <code object clean_rel at 0x000001EFB871AC30, file "modmaker\texlib\manifest.py", line 57>:
+ 57           0 RESUME                   0
+
+ 59           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (value)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + strip)
+             50 CALL                     0
+             58 LOAD_ATTR                5 (NULL|self + replace)
+             78 LOAD_CONST               2 ('\\')
+             80 LOAD_CONST               3 ('/')
+             82 CALL                     2
+             90 STORE_FAST               1 (s)
+
+ 60          92 LOAD_FAST                1 (s)
+             94 POP_JUMP_IF_FALSE       29 (to 154)
+             96 LOAD_FAST                1 (s)
+             98 LOAD_ATTR                7 (NULL|self + startswith)
+            118 LOAD_CONST               3 ('/')
+            120 CALL                     1
+            128 POP_JUMP_IF_TRUE        12 (to 154)
+            130 LOAD_CONST               4 (':')
+            132 LOAD_FAST                1 (s)
+            134 CONTAINS_OP              0
+            136 POP_JUMP_IF_TRUE         8 (to 154)
+            138 LOAD_CONST               5 ('?')
+            140 LOAD_FAST                1 (s)
+            142 CONTAINS_OP              0
+            144 POP_JUMP_IF_TRUE         4 (to 154)
+            146 LOAD_CONST               6 ('#')
+            148 LOAD_FAST                1 (s)
+            150 CONTAINS_OP              0
+            152 POP_JUMP_IF_FALSE        1 (to 156)
+
+ 61     >>  154 RETURN_CONST             7 (None)
+
+ 62     >>  156 LOAD_GLOBAL              9 (NULL + posixpath)
+            166 LOAD_ATTR               10 (normpath)
+            186 LOAD_FAST                1 (s)
+            188 CALL                     1
+            196 STORE_FAST               2 (norm)
+
+ 63         198 LOAD_FAST                2 (norm)
+            200 LOAD_ATTR                7 (NULL|self + startswith)
+            220 LOAD_CONST               8 ('..')
+            222 CALL                     1
+            230 POP_JUMP_IF_TRUE        14 (to 260)
+            232 LOAD_CONST               9 ('/../')
+            234 LOAD_CONST               3 ('/')
+            236 LOAD_FAST                2 (norm)
+            238 BINARY_OP                0 (+)
+            242 LOAD_CONST               3 ('/')
+            244 BINARY_OP                0 (+)
+            248 CONTAINS_OP              0
+            250 POP_JUMP_IF_TRUE         4 (to 260)
+            252 LOAD_FAST                2 (norm)
+            254 LOAD_CONST              10 (('.', ''))
+            256 CONTAINS_OP              0
+            258 POP_JUMP_IF_FALSE        1 (to 262)
+
+ 64     >>  260 RETURN_CONST             7 (None)
+
+ 65     >>  262 LOAD_GLOBAL             13 (NULL + re)
+            272 LOAD_ATTR               14 (match)
+            292 LOAD_CONST              11 ('^[A-Za-z0-9._/-]+$')
+            294 LOAD_FAST                2 (norm)
+            296 CALL                     2
+            304 POP_JUMP_IF_TRUE         1 (to 308)
+
+ 66         306 RETURN_CONST             7 (None)
+
+ 67     >>  308 LOAD_FAST                2 (norm)
+            310 RETURN_VALUE
+
+Disassembly of <code object _label at 0x000001EFB8733050, file "modmaker\texlib\manifest.py", line 70>:
+ 70           0 RESUME                   0
+
+ 71           2 LOAD_CONST               1 (' ')
+              4 LOAD_ATTR                1 (NULL|self + join)
+             24 LOAD_GLOBAL              3 (NULL + str)
+             34 LOAD_FAST                0 (value)
+             36 COPY                     1
+             38 POP_JUMP_IF_TRUE         2 (to 44)
+             40 POP_TOP
+             42 LOAD_CONST               2 ('')
+        >>   44 CALL                     1
+             52 LOAD_ATTR                5 (NULL|self + split)
+             72 CALL                     0
+             80 CALL                     1
+             88 STORE_FAST               2 (s)
+
+ 72          90 LOAD_GLOBAL              7 (NULL + re)
+            100 LOAD_ATTR                8 (sub)
+            120 LOAD_CONST               3 ('[<>\\"`]')
+            122 LOAD_CONST               2 ('')
+            124 LOAD_FAST                2 (s)
+            126 CALL                     3
+            134 STORE_FAST               2 (s)
+
+ 73         136 LOAD_FAST                2 (s)
+            138 LOAD_CONST               0 (None)
+            140 LOAD_CONST               4 (60)
+            142 BINARY_SLICE
+            144 COPY                     1
+            146 POP_JUMP_IF_TRUE         2 (to 152)
+            148 POP_TOP
+            150 LOAD_FAST                1 (fallback)
+        >>  152 RETURN_VALUE
+
+Disassembly of <code object read_entry at 0x000001EFB8D8A560, file "modmaker\texlib\manifest.py", line 76>:
+ 76           0 RESUME                   0
+
+ 78           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (raw)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_TRUE         8 (to 50)
+
+ 79          34 LOAD_CONST               1 (None)
+             36 LOAD_FAST                2 (where)
+             38 FORMAT_VALUE             0
+             40 LOAD_CONST               2 (' is not an object')
+             42 BUILD_STRING             2
+             44 BUILD_LIST               1
+             46 BUILD_TUPLE              2
+             48 RETURN_VALUE
+
+ 80     >>   50 LOAD_GLOBAL              5 (NULL + clean_id)
+             60 LOAD_FAST                0 (raw)
+             62 LOAD_ATTR                7 (NULL|self + get)
+             82 LOAD_CONST               3 ('id')
+             84 CALL                     1
+             92 CALL                     1
+            100 STORE_FAST               3 (tid)
+
+ 81         102 LOAD_FAST                3 (tid)
+            104 POP_JUMP_IF_TRUE         8 (to 122)
+
+ 82         106 LOAD_CONST               1 (None)
+            108 LOAD_FAST                2 (where)
+            110 FORMAT_VALUE             0
+            112 LOAD_CONST               4 (': the id must be 1-64 lowercase letters, digits or dashes')
+            114 BUILD_STRING             2
+            116 BUILD_LIST               1
+            118 BUILD_TUPLE              2
+            120 RETURN_VALUE
+
+ 83     >>  122 LOAD_FAST                2 (where)
+            124 FORMAT_VALUE             0
+            126 LOAD_CONST               5 (' (')
+            128 LOAD_FAST                3 (tid)
+            130 FORMAT_VALUE             0
+            132 LOAD_CONST               6 (')')
+            134 BUILD_STRING             4
+            136 STORE_FAST               2 (where)
+
+ 84         138 BUILD_LIST               0
+            140 STORE_FAST               4 (problems)
+
+ 85         142 LOAD_GLOBAL              9 (NULL + str)
+            152 LOAD_FAST                0 (raw)
+            154 LOAD_ATTR                7 (NULL|self + get)
+            174 LOAD_CONST               7 ('kind')
+            176 CALL                     1
+            184 COPY                     1
+            186 POP_JUMP_IF_TRUE        16 (to 220)
+            188 POP_TOP
+            190 LOAD_GLOBAL             10 (effects)
+            200 LOAD_ATTR               12 (TINTABLE)
+        >>  220 CALL                     1
+            228 LOAD_ATTR               15 (NULL|self + strip)
+            248 CALL                     0
+            256 LOAD_ATTR               17 (NULL|self + lower)
+            276 CALL                     0
+            284 STORE_FAST               5 (kind)
+
+ 86         286 LOAD_FAST                5 (kind)
+            288 LOAD_GLOBAL             18 (KINDS)
+            298 CONTAINS_OP              1
+            300 POP_JUMP_IF_FALSE        8 (to 318)
+
+ 87         302 LOAD_CONST               1 (None)
+            304 LOAD_FAST                2 (where)
+            306 FORMAT_VALUE             0
+            308 LOAD_CONST               8 (': kind must be tintable or fixed')
+            310 BUILD_STRING             2
+            312 BUILD_LIST               1
+            314 BUILD_TUPLE              2
+            316 RETURN_VALUE
+
+ 88     >>  318 LOAD_GLOBAL             11 (NULL + effects)
+            328 LOAD_ATTR               20 (category)
+            348 LOAD_FAST                1 (category)
+            350 CALL                     1
+            358 STORE_FAST               6 (cat)
+
+ 89         360 LOAD_FAST                6 (cat)
+            362 POP_JUMP_IF_FALSE       31 (to 426)
+            364 LOAD_GLOBAL             11 (NULL + effects)
+            374 LOAD_ATTR               22 (slot)
+            394 LOAD_FAST                6 (cat)
+            396 LOAD_ATTR               22 (slot)
+            416 CALL                     1
+            424 JUMP_FORWARD             1 (to 428)
+        >>  426 LOAD_CONST               1 (None)
+        >>  428 STORE_FAST               7 (slot)
+
+ 90         430 LOAD_GLOBAL              9 (NULL + str)
+            440 LOAD_FAST                0 (raw)
+            442 LOAD_ATTR                7 (NULL|self + get)
+            462 LOAD_CONST               9 ('blend')
+            464 CALL                     1
+            472 COPY                     1
+            474 POP_JUMP_IF_TRUE        30 (to 536)
+            476 POP_TOP
+            478 LOAD_FAST                7 (slot)
+            480 POP_JUMP_IF_FALSE       12 (to 506)
+            482 LOAD_FAST                7 (slot)
+            484 LOAD_ATTR               24 (blend)
+            504 JUMP_FORWARD            15 (to 536)
+        >>  506 LOAD_GLOBAL             10 (effects)
+            516 LOAD_ATTR               26 (ADDITIVE)
+        >>  536 CALL                     1
+            544 LOAD_ATTR               15 (NULL|self + strip)
+            564 CALL                     0
+            572 LOAD_ATTR               17 (NULL|self + lower)
+            592 CALL                     0
+            600 STORE_FAST               8 (blend)
+
+ 91         602 LOAD_FAST                8 (blend)
+            604 LOAD_GLOBAL             28 (BLENDS)
+            614 CONTAINS_OP              1
+            616 POP_JUMP_IF_FALSE        8 (to 634)
+
+ 92         618 LOAD_CONST               1 (None)
+            620 LOAD_FAST                2 (where)
+            622 FORMAT_VALUE             0
+            624 LOAD_CONST              10 (': blend must be additive or alpha')
+            626 BUILD_STRING             2
+            628 BUILD_LIST               1
+            630 BUILD_TUPLE              2
+            632 RETURN_VALUE
+
+ 93     >>  634 NOP
+
+ 94         636 LOAD_GLOBAL             31 (NULL + int)
+            646 LOAD_FAST                0 (raw)
+            648 LOAD_ATTR                7 (NULL|self + get)
+            668 LOAD_CONST              11 ('frames')
+            670 LOAD_CONST              12 (1)
+            672 CALL                     2
+            680 CALL                     1
+            688 STORE_FAST               9 (frames)
+
+ 97     >>  690 LOAD_CONST              12 (1)
+            692 LOAD_FAST                9 (frames)
+            694 SWAP                     2
+            696 COPY                     2
+            698 COMPARE_OP              26 (<=)
+            702 POP_JUMP_IF_FALSE        9 (to 722)
+            704 LOAD_GLOBAL             36 (MAX_FRAMES)
+            714 COMPARE_OP              26 (<=)
+            718 POP_JUMP_IF_TRUE        16 (to 752)
+            720 JUMP_FORWARD             1 (to 724)
+        >>  722 POP_TOP
+
+ 98     >>  724 LOAD_CONST               1 (None)
+            726 LOAD_FAST                2 (where)
+            728 FORMAT_VALUE             0
+            730 LOAD_CONST              14 (': frames must be 1 to ')
+            732 LOAD_GLOBAL             36 (MAX_FRAMES)
+            742 FORMAT_VALUE             0
+            744 BUILD_STRING             3
+            746 BUILD_LIST               1
+            748 BUILD_TUPLE              2
+            750 RETURN_VALUE
+
+ 99     >>  752 LOAD_GLOBAL             39 (NULL + clean_rel)
+            762 LOAD_FAST                0 (raw)
+            764 LOAD_ATTR                7 (NULL|self + get)
+            784 LOAD_CONST              15 ('source')
+            786 CALL                     1
+            794 CALL                     1
+            802 STORE_FAST              10 (source)
+
+100         804 LOAD_FAST               10 (source)
+            806 POP_JUMP_IF_FALSE       31 (to 870)
+            808 LOAD_FAST               10 (source)
+            810 LOAD_ATTR               17 (NULL|self + lower)
+            830 CALL                     0
+            838 LOAD_ATTR               41 (NULL|self + endswith)
+            858 LOAD_CONST              16 ('.png')
+            860 CALL                     1
+            868 POP_JUMP_IF_TRUE         8 (to 886)
+
+101     >>  870 LOAD_CONST               1 (None)
+            872 LOAD_FAST                2 (where)
+            874 FORMAT_VALUE             0
+            876 LOAD_CONST              17 (': source must be a .png path inside the library')
+            878 BUILD_STRING             2
+            880 BUILD_LIST               1
+            882 BUILD_TUPLE              2
+            884 RETURN_VALUE
+
+102     >>  886 LOAD_GLOBAL              9 (NULL + str)
+            896 LOAD_FAST                0 (raw)
+            898 LOAD_ATTR                7 (NULL|self + get)
+            918 LOAD_CONST              18 ('sha256')
+            920 CALL                     1
+            928 COPY                     1
+            930 POP_JUMP_IF_TRUE         2 (to 936)
+            932 POP_TOP
+            934 LOAD_CONST              19 ('')
+        >>  936 CALL                     1
+            944 LOAD_ATTR               15 (NULL|self + strip)
+            964 CALL                     0
+            972 LOAD_ATTR               17 (NULL|self + lower)
+            992 CALL                     0
+           1000 STORE_FAST              11 (sha)
+
+103        1002 LOAD_GLOBAL             42 (_HEX)
+           1012 LOAD_ATTR               45 (NULL|self + match)
+           1032 LOAD_FAST               11 (sha)
+           1034 CALL                     1
+           1042 POP_JUMP_IF_TRUE         8 (to 1060)
+
+104        1044 LOAD_CONST               1 (None)
+           1046 LOAD_FAST                2 (where)
+           1048 FORMAT_VALUE             0
+           1050 LOAD_CONST              20 (': sha256 must be 64 hex characters')
+           1052 BUILD_STRING             2
+           1054 BUILD_LIST               1
+           1056 BUILD_TUPLE              2
+           1058 RETURN_VALUE
+
+105     >> 1060 NOP
+
+106        1062 LOAD_GLOBAL             31 (NULL + int)
+           1072 LOAD_FAST                0 (raw)
+           1074 LOAD_ATTR                7 (NULL|self + get)
+           1094 LOAD_CONST              21 ('bytes')
+           1096 CALL                     1
+           1104 COPY                     1
+           1106 POP_JUMP_IF_TRUE         2 (to 1112)
+           1108 POP_TOP
+           1110 LOAD_CONST              13 (0)
+        >> 1112 CALL                     1
+           1120 STORE_FAST              12 (size)
+
+109     >> 1122 LOAD_CONST              13 (0)
+           1124 LOAD_FAST               12 (size)
+           1126 SWAP                     2
+           1128 COPY                     2
+           1130 COMPARE_OP               2 (<)
+           1134 POP_JUMP_IF_FALSE        9 (to 1154)
+           1136 LOAD_GLOBAL             46 (MAX_PNG_BYTES)
+           1146 COMPARE_OP              26 (<=)
+           1150 POP_JUMP_IF_TRUE        16 (to 1184)
+           1152 JUMP_FORWARD             1 (to 1156)
+        >> 1154 POP_TOP
+
+110     >> 1156 LOAD_CONST               1 (None)
+           1158 LOAD_FAST                2 (where)
+           1160 FORMAT_VALUE             0
+           1162 LOAD_CONST              22 (': bytes must be 1 to ')
+           1164 LOAD_GLOBAL             46 (MAX_PNG_BYTES)
+           1174 FORMAT_VALUE             0
+           1176 BUILD_STRING             3
+           1178 BUILD_LIST               1
+           1180 BUILD_TUPLE              2
+           1182 RETURN_VALUE
+
+111     >> 1184 NOP
+
+112        1186 LOAD_GLOBAL             31 (NULL + int)
+           1196 LOAD_FAST                0 (raw)
+           1198 LOAD_ATTR                7 (NULL|self + get)
+           1218 LOAD_CONST              23 ('version')
+           1220 LOAD_CONST              12 (1)
+           1222 CALL                     2
+           1230 CALL                     1
+           1238 STORE_FAST              13 (version)
+
+115     >> 1240 LOAD_FAST               13 (version)
+           1242 LOAD_CONST              12 (1)
+           1244 COMPARE_OP               2 (<)
+           1248 POP_JUMP_IF_FALSE        8 (to 1266)
+
+116        1250 LOAD_CONST               1 (None)
+           1252 LOAD_FAST                2 (where)
+           1254 FORMAT_VALUE             0
+           1256 LOAD_CONST              24 (': version must be a whole number from 1')
+           1258 BUILD_STRING             2
+           1260 BUILD_LIST               1
+           1262 BUILD_TUPLE              2
+           1264 RETURN_VALUE
+
+117     >> 1266 LOAD_FAST                3 (tid)
+           1268 LOAD_GLOBAL             49 (NULL + _label)
+           1278 LOAD_FAST                0 (raw)
+           1280 LOAD_ATTR                7 (NULL|self + get)
+           1300 LOAD_CONST              25 ('label')
+           1302 CALL                     1
+           1310 LOAD_FAST                3 (tid)
+           1312 CALL                     2
+           1320 LOAD_FAST                5 (kind)
+           1322 LOAD_FAST                9 (frames)
+
+118        1324 LOAD_FAST                8 (blend)
+           1326 LOAD_FAST               10 (source)
+           1328 LOAD_FAST               11 (sha)
+           1330 LOAD_FAST               12 (size)
+           1332 LOAD_FAST               13 (version)
+
+119        1334 LOAD_FAST                1 (category)
+
+117        1336 LOAD_CONST              26 (('id', 'label', 'kind', 'frames', 'blend', 'source', 'sha256', 'bytes', 'version', 'category'))
+           1338 BUILD_CONST_KEY_MAP     10
+           1340 STORE_FAST              14 (out)
+
+120        1342 LOAD_FAST                0 (raw)
+           1344 LOAD_ATTR                7 (NULL|self + get)
+           1364 LOAD_CONST              27 ('thumb')
+           1366 CALL                     1
+           1374 POP_JUMP_IF_FALSE       26 (to 1428)
+           1376 LOAD_GLOBAL             39 (NULL + clean_rel)
+           1386 LOAD_FAST                0 (raw)
+           1388 LOAD_ATTR                7 (NULL|self + get)
+           1408 LOAD_CONST              27 ('thumb')
+           1410 CALL                     1
+           1418 CALL                     1
+           1426 JUMP_FORWARD             1 (to 1430)
+        >> 1428 LOAD_CONST               1 (None)
+        >> 1430 STORE_FAST              15 (thumb)
+
+121        1432 LOAD_FAST                0 (raw)
+           1434 LOAD_ATTR                7 (NULL|self + get)
+           1454 LOAD_CONST              27 ('thumb')
+           1456 CALL                     1
+           1464 POP_JUMP_IF_FALSE       22 (to 1510)
+           1466 LOAD_FAST               15 (thumb)
+           1468 POP_JUMP_IF_TRUE        20 (to 1510)
+
+122        1470 LOAD_FAST                4 (problems)
+           1472 LOAD_ATTR               51 (NULL|self + append)
+           1492 LOAD_FAST                2 (where)
+           1494 FORMAT_VALUE             0
+           1496 LOAD_CONST              28 (': thumb path ignored (not a path inside the library)')
+           1498 BUILD_STRING             2
+           1500 CALL                     1
+           1508 POP_TOP
+
+123     >> 1510 LOAD_FAST               15 (thumb)
+           1512 POP_JUMP_IF_FALSE       89 (to 1692)
+
+124        1514 LOAD_GLOBAL              9 (NULL + str)
+           1524 LOAD_FAST                0 (raw)
+           1526 LOAD_ATTR                7 (NULL|self + get)
+           1546 LOAD_CONST              29 ('thumbSha256')
+           1548 CALL                     1
+           1556 COPY                     1
+           1558 POP_JUMP_IF_TRUE         2 (to 1564)
+           1560 POP_TOP
+           1562 LOAD_CONST              19 ('')
+        >> 1564 CALL                     1
+           1572 LOAD_ATTR               15 (NULL|self + strip)
+           1592 CALL                     0
+           1600 LOAD_ATTR               17 (NULL|self + lower)
+           1620 CALL                     0
+           1628 STORE_FAST              16 (tsha)
+
+125        1630 LOAD_FAST               15 (thumb)
+           1632 LOAD_FAST               14 (out)
+           1634 LOAD_CONST              27 ('thumb')
+           1636 STORE_SUBSCR
+
+126        1640 LOAD_GLOBAL             42 (_HEX)
+           1650 LOAD_ATTR               45 (NULL|self + match)
+           1670 LOAD_FAST               16 (tsha)
+           1672 CALL                     1
+           1680 POP_JUMP_IF_FALSE        5 (to 1692)
+
+127        1682 LOAD_FAST               16 (tsha)
+           1684 LOAD_FAST               14 (out)
+           1686 LOAD_CONST              29 ('thumbSha256')
+           1688 STORE_SUBSCR
+
+128     >> 1692 BUILD_LIST               0
+           1694 STORE_FAST              17 (tags)
+
+129        1696 LOAD_FAST                0 (raw)
+           1698 LOAD_ATTR                7 (NULL|self + get)
+           1718 LOAD_CONST              30 ('tags')
+           1720 CALL                     1
+           1728 COPY                     1
+           1730 POP_JUMP_IF_TRUE         2 (to 1736)
+           1732 POP_TOP
+           1734 BUILD_LIST               0
+        >> 1736 GET_ITER
+        >> 1738 FOR_ITER               105 (to 1952)
+           1742 STORE_FAST              18 (t)
+
+130        1744 LOAD_GLOBAL              9 (NULL + str)
+           1754 LOAD_FAST               18 (t)
+           1756 COPY                     1
+           1758 POP_JUMP_IF_TRUE         2 (to 1764)
+           1760 POP_TOP
+           1762 LOAD_CONST              19 ('')
+        >> 1764 CALL                     1
+           1772 LOAD_ATTR               15 (NULL|self + strip)
+           1792 CALL                     0
+           1800 LOAD_ATTR               17 (NULL|self + lower)
+           1820 CALL                     0
+           1828 LOAD_ATTR               53 (NULL|self + replace)
+           1848 LOAD_CONST              31 (' ')
+           1850 LOAD_CONST              32 ('-')
+           1852 CALL                     2
+           1860 STORE_FAST              19 (tag)
+
+131        1862 LOAD_GLOBAL             54 (_TAG)
+           1872 LOAD_ATTR               45 (NULL|self + match)
+           1892 LOAD_FAST               19 (tag)
+           1894 CALL                     1
+           1902 POP_JUMP_IF_TRUE         1 (to 1906)
+           1904 JUMP_BACKWARD           84 (to 1738)
+        >> 1906 LOAD_FAST               19 (tag)
+           1908 LOAD_FAST               17 (tags)
+           1910 CONTAINS_OP              1
+           1912 POP_JUMP_IF_TRUE         1 (to 1916)
+           1914 JUMP_BACKWARD           89 (to 1738)
+
+132     >> 1916 LOAD_FAST               17 (tags)
+           1918 LOAD_ATTR               51 (NULL|self + append)
+           1938 LOAD_FAST               19 (tag)
+           1940 CALL                     1
+           1948 POP_TOP
+           1950 JUMP_BACKWARD          107 (to 1738)
+
+129     >> 1952 END_FOR
+
+133        1954 LOAD_GLOBAL             57 (NULL + len)
+           1964 LOAD_FAST               17 (tags)
+           1966 CALL                     1
+           1974 LOAD_GLOBAL             58 (MAX_TAGS)
+           1984 COMPARE_OP              68 (>)
+           1988 POP_JUMP_IF_FALSE       36 (to 2062)
+
+134        1990 LOAD_FAST                4 (problems)
+           1992 LOAD_ATTR               51 (NULL|self + append)
+           2012 LOAD_FAST                2 (where)
+           2014 FORMAT_VALUE             0
+           2016 LOAD_CONST              33 (': only the first ')
+           2018 LOAD_GLOBAL             58 (MAX_TAGS)
+           2028 FORMAT_VALUE             0
+           2030 LOAD_CONST              34 (' tags are kept')
+           2032 BUILD_STRING             4
+           2034 CALL                     1
+           2042 POP_TOP
+
+135        2044 LOAD_FAST               17 (tags)
+           2046 LOAD_CONST               1 (None)
+           2048 LOAD_GLOBAL             58 (MAX_TAGS)
+           2058 BINARY_SLICE
+           2060 STORE_FAST              17 (tags)
+
+136     >> 2062 LOAD_FAST               17 (tags)
+           2064 LOAD_FAST               14 (out)
+           2066 LOAD_CONST              30 ('tags')
+           2068 STORE_SUBSCR
+
+137        2072 LOAD_FAST                1 (category)
+           2074 LOAD_CONST              35 ('tracers')
+           2076 COMPARE_OP              40 (==)
+           2080 POP_JUMP_IF_FALSE       39 (to 2160)
+           2082 LOAD_GLOBAL              1 (NULL + isinstance)
+           2092 LOAD_FAST                0 (raw)
+           2094 LOAD_ATTR                7 (NULL|self + get)
+           2114 LOAD_CONST              36 ('settings')
+           2116 CALL                     1
+           2124 LOAD_GLOBAL              2 (dict)
+           2134 CALL                     2
+           2142 POP_JUMP_IF_FALSE        8 (to 2160)
+
+138        2144 LOAD_FAST                0 (raw)
+           2146 LOAD_CONST              36 ('settings')
+           2148 BINARY_SUBSCR
+           2152 LOAD_FAST               14 (out)
+           2154 LOAD_CONST              36 ('settings')
+           2156 STORE_SUBSCR
+
+139     >> 2160 LOAD_FAST                0 (raw)
+           2162 LOAD_ATTR                7 (NULL|self + get)
+           2182 LOAD_CONST              37 ('width')
+           2184 CALL                     1
+           2192 POP_JUMP_IF_FALSE       57 (to 2308)
+           2194 LOAD_FAST                0 (raw)
+           2196 LOAD_ATTR                7 (NULL|self + get)
+           2216 LOAD_CONST              38 ('height')
+           2218 CALL                     1
+           2226 POP_JUMP_IF_FALSE       40 (to 2308)
+
+140        2228 NOP
+
+141        2230 LOAD_GLOBAL             31 (NULL + int)
+           2240 LOAD_FAST                0 (raw)
+           2242 LOAD_CONST              37 ('width')
+           2244 BINARY_SUBSCR
+           2248 CALL                     1
+           2256 LOAD_GLOBAL             31 (NULL + int)
+           2266 LOAD_FAST                0 (raw)
+           2268 LOAD_CONST              38 ('height')
+           2270 BINARY_SUBSCR
+           2274 CALL                     1
+           2282 SWAP                     2
+           2284 LOAD_FAST               14 (out)
+           2286 LOAD_CONST              37 ('width')
+           2288 STORE_SUBSCR
+           2292 LOAD_FAST               14 (out)
+           2294 LOAD_CONST              38 ('height')
+           2296 STORE_SUBSCR
+
+144        2300 LOAD_FAST               14 (out)
+           2302 LOAD_FAST                4 (problems)
+           2304 BUILD_TUPLE              2
+           2306 RETURN_VALUE
+        >> 2308 LOAD_FAST               14 (out)
+           2310 LOAD_FAST                4 (problems)
+           2312 BUILD_TUPLE              2
+           2314 RETURN_VALUE
+        >> 2316 PUSH_EXC_INFO
+
+ 95        2318 LOAD_GLOBAL             32 (TypeError)
+           2328 LOAD_GLOBAL             34 (ValueError)
+           2338 BUILD_TUPLE              2
+           2340 CHECK_EXC_MATCH
+           2342 POP_JUMP_IF_FALSE        6 (to 2356)
+           2344 POP_TOP
+
+ 96        2346 LOAD_CONST              13 (0)
+           2348 STORE_FAST               9 (frames)
+           2350 POP_EXCEPT
+           2352 EXTENDED_ARG             3
+           2354 JUMP_BACKWARD          833 (to 690)
+
+ 95     >> 2356 RERAISE                  0
+        >> 2358 COPY                     3
+           2360 POP_EXCEPT
+           2362 RERAISE                  1
+        >> 2364 PUSH_EXC_INFO
+
+107        2366 LOAD_GLOBAL             32 (TypeError)
+           2376 LOAD_GLOBAL             34 (ValueError)
+           2386 BUILD_TUPLE              2
+           2388 CHECK_EXC_MATCH
+           2390 POP_JUMP_IF_FALSE        6 (to 2404)
+           2392 POP_TOP
+
+108        2394 LOAD_CONST              13 (0)
+           2396 STORE_FAST              12 (size)
+           2398 POP_EXCEPT
+           2400 EXTENDED_ARG             2
+           2402 JUMP_BACKWARD          641 (to 1122)
+
+107     >> 2404 RERAISE                  0
+        >> 2406 COPY                     3
+           2408 POP_EXCEPT
+           2410 RERAISE                  1
+        >> 2412 PUSH_EXC_INFO
+
+113        2414 LOAD_GLOBAL             32 (TypeError)
+           2424 LOAD_GLOBAL             34 (ValueError)
+           2434 BUILD_TUPLE              2
+           2436 CHECK_EXC_MATCH
+           2438 POP_JUMP_IF_FALSE        6 (to 2452)
+           2440 POP_TOP
+
+114        2442 LOAD_CONST              13 (0)
+           2444 STORE_FAST              13 (version)
+           2446 POP_EXCEPT
+           2448 EXTENDED_ARG             2
+           2450 JUMP_BACKWARD          606 (to 1240)
+
+113     >> 2452 RERAISE                  0
+        >> 2454 COPY                     3
+           2456 POP_EXCEPT
+           2458 RERAISE                  1
+        >> 2460 PUSH_EXC_INFO
+
+142        2462 LOAD_GLOBAL             32 (TypeError)
+           2472 LOAD_GLOBAL             34 (ValueError)
+           2482 BUILD_TUPLE              2
+           2484 CHECK_EXC_MATCH
+           2486 POP_JUMP_IF_FALSE        6 (to 2500)
+           2488 POP_TOP
+
+143        2490 POP_EXCEPT
+
+144        2492 LOAD_FAST               14 (out)
+           2494 LOAD_FAST                4 (problems)
+           2496 BUILD_TUPLE              2
+           2498 RETURN_VALUE
+
+142     >> 2500 RERAISE                  0
+        >> 2502 COPY                     3
+           2504 POP_EXCEPT
+           2506 RERAISE                  1
+ExceptionTable:
+  636 to 688 -> 2316 [0]
+  1062 to 1120 -> 2364 [0]
+  1186 to 1238 -> 2412 [0]
+  2230 to 2298 -> 2460 [0]
+  2316 to 2348 -> 2358 [1] lasti
+  2356 to 2356 -> 2358 [1] lasti
+  2364 to 2396 -> 2406 [1] lasti
+  2404 to 2404 -> 2406 [1] lasti
+  2412 to 2444 -> 2454 [1] lasti
+  2452 to 2452 -> 2454 [1] lasti
+  2460 to 2488 -> 2502 [1] lasti
+  2500 to 2500 -> 2502 [1] lasti
+
+Disassembly of <code object _json at 0x000001EFB8A59370, file "modmaker\texlib\manifest.py", line 147>:
+147           0 RESUME                   0
+
+148           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (text)
+             14 LOAD_GLOBAL              2 (bytes)
+             24 LOAD_GLOBAL              4 (bytearray)
+             34 BUILD_TUPLE              2
+             36 CALL                     2
+             44 POP_JUMP_IF_FALSE       61 (to 168)
+
+149          46 LOAD_GLOBAL              7 (NULL + len)
+             56 LOAD_FAST                0 (text)
+             58 CALL                     1
+             66 LOAD_FAST                1 (limit)
+             68 COMPARE_OP              68 (>)
+             72 POP_JUMP_IF_FALSE       18 (to 110)
+
+150          74 LOAD_GLOBAL              9 (NULL + ManifestError)
+             84 LOAD_CONST               1 ('the ')
+             86 LOAD_FAST                2 (what)
+             88 FORMAT_VALUE             0
+             90 LOAD_CONST               2 (' is over ')
+             92 LOAD_FAST                1 (limit)
+             94 FORMAT_VALUE             0
+             96 LOAD_CONST               3 (' bytes')
+             98 BUILD_STRING             5
+            100 CALL                     1
+            108 RAISE_VARARGS            1
+
+151     >>  110 LOAD_GLOBAL              3 (NULL + bytes)
+            120 LOAD_FAST                0 (text)
+            122 CALL                     1
+            130 LOAD_ATTR               11 (NULL|self + decode)
+            150 LOAD_CONST               4 ('utf-8-sig')
+            152 LOAD_CONST               5 ('replace')
+            154 KW_NAMES                 6 (('errors',))
+            156 CALL                     2
+            164 STORE_FAST               0 (text)
+            166 JUMP_FORWARD            48 (to 264)
+
+152     >>  168 LOAD_GLOBAL              1 (NULL + isinstance)
+            178 LOAD_FAST                0 (text)
+            180 LOAD_GLOBAL             12 (str)
+            190 CALL                     2
+            198 POP_JUMP_IF_FALSE       32 (to 264)
+            200 LOAD_GLOBAL              7 (NULL + len)
+            210 LOAD_FAST                0 (text)
+            212 CALL                     1
+            220 LOAD_FAST                1 (limit)
+            222 COMPARE_OP              68 (>)
+            226 POP_JUMP_IF_FALSE       18 (to 264)
+
+153         228 LOAD_GLOBAL              9 (NULL + ManifestError)
+            238 LOAD_CONST               1 ('the ')
+            240 LOAD_FAST                2 (what)
+            242 FORMAT_VALUE             0
+            244 LOAD_CONST               2 (' is over ')
+            246 LOAD_FAST                1 (limit)
+            248 FORMAT_VALUE             0
+            250 LOAD_CONST               3 (' bytes')
+            252 BUILD_STRING             5
+            254 CALL                     1
+            262 RAISE_VARARGS            1
+
+154     >>  264 LOAD_GLOBAL              1 (NULL + isinstance)
+            274 LOAD_FAST                0 (text)
+            276 LOAD_GLOBAL             14 (dict)
+            286 CALL                     2
+            294 POP_JUMP_IF_FALSE        2 (to 300)
+
+155         296 LOAD_FAST                0 (text)
+            298 RETURN_VALUE
+
+156     >>  300 NOP
+
+157         302 LOAD_GLOBAL             17 (NULL + json)
+            312 LOAD_ATTR               18 (loads)
+            332 LOAD_FAST                0 (text)
+            334 CALL                     1
+            342 STORE_FAST               3 (data)
+
+160         344 LOAD_GLOBAL              1 (NULL + isinstance)
+            354 LOAD_FAST                3 (data)
+            356 LOAD_GLOBAL             14 (dict)
+            366 CALL                     2
+            374 POP_JUMP_IF_TRUE        15 (to 406)
+
+161         376 LOAD_GLOBAL              9 (NULL + ManifestError)
+            386 LOAD_CONST               1 ('the ')
+            388 LOAD_FAST                2 (what)
+            390 FORMAT_VALUE             0
+            392 LOAD_CONST               8 (' is not a JSON object')
+            394 BUILD_STRING             3
+            396 CALL                     1
+            404 RAISE_VARARGS            1
+
+162     >>  406 LOAD_FAST                3 (data)
+            408 RETURN_VALUE
+        >>  410 PUSH_EXC_INFO
+
+158         412 LOAD_GLOBAL             20 (TypeError)
+            422 LOAD_GLOBAL             22 (ValueError)
+            432 BUILD_TUPLE              2
+            434 CHECK_EXC_MATCH
+            436 POP_JUMP_IF_FALSE       17 (to 472)
+            438 POP_TOP
+
+159         440 LOAD_GLOBAL              9 (NULL + ManifestError)
+            450 LOAD_CONST               1 ('the ')
+            452 LOAD_FAST                2 (what)
+            454 FORMAT_VALUE             0
+            456 LOAD_CONST               7 (' is not valid JSON')
+            458 BUILD_STRING             3
+            460 CALL                     1
+            468 LOAD_CONST               0 (None)
+            470 RAISE_VARARGS            2
+
+158     >>  472 RERAISE                  0
+        >>  474 COPY                     3
+            476 POP_EXCEPT
+            478 RERAISE                  1
+ExceptionTable:
+  302 to 342 -> 410 [0]
+  410 to 472 -> 474 [1] lasti
+
+Disassembly of <code object read_manifest at 0x000001EFB89A7EF0, file "modmaker\texlib\manifest.py", line 165>:
+165           0 RESUME                   0
+
+167           2 LOAD_GLOBAL              1 (NULL + _json)
+             12 LOAD_FAST                0 (text)
+             14 LOAD_GLOBAL              2 (MAX_MANIFEST_BYTES)
+             24 LOAD_CONST               1 ('manifest')
+             26 CALL                     3
+             34 STORE_FAST               2 (data)
+
+168          36 LOAD_FAST                2 (data)
+             38 LOAD_ATTR                5 (NULL|self + get)
+             58 LOAD_CONST               2 ('schema')
+             60 CALL                     1
+             68 LOAD_GLOBAL              6 (SCHEMA)
+             78 COMPARE_OP              55 (!=)
+             82 POP_JUMP_IF_FALSE       36 (to 156)
+
+169          84 LOAD_GLOBAL              9 (NULL + ManifestError)
+             94 LOAD_CONST               3 ('the manifest schema is ')
+             96 LOAD_FAST                2 (data)
+             98 LOAD_ATTR                5 (NULL|self + get)
+            118 LOAD_CONST               2 ('schema')
+            120 CALL                     1
+            128 FORMAT_VALUE             2 (repr)
+            130 LOAD_CONST               4 (', expected ')
+            132 LOAD_GLOBAL              6 (SCHEMA)
+            142 FORMAT_VALUE             0
+            144 BUILD_STRING             4
+            146 CALL                     1
+            154 RAISE_VARARGS            1
+
+170     >>  156 LOAD_GLOBAL             11 (NULL + clean_id)
+            166 LOAD_FAST                2 (data)
+            168 LOAD_ATTR                5 (NULL|self + get)
+            188 LOAD_CONST               5 ('category')
+            190 CALL                     1
+            198 CALL                     1
+            206 STORE_FAST               3 (cat)
+
+171         208 LOAD_FAST                3 (cat)
+            210 POP_JUMP_IF_FALSE       21 (to 254)
+            212 LOAD_GLOBAL             13 (NULL + effects)
+            222 LOAD_ATTR               14 (category)
+            242 LOAD_FAST                3 (cat)
+            244 CALL                     1
+            252 POP_JUMP_IF_TRUE        30 (to 314)
+
+172     >>  254 LOAD_GLOBAL              9 (NULL + ManifestError)
+            264 LOAD_CONST               6 ('the manifest category ')
+            266 LOAD_FAST                2 (data)
+            268 LOAD_ATTR                5 (NULL|self + get)
+            288 LOAD_CONST               5 ('category')
+            290 CALL                     1
+            298 FORMAT_VALUE             2 (repr)
+            300 LOAD_CONST               7 (' is not a known library')
+            302 BUILD_STRING             3
+            304 CALL                     1
+            312 RAISE_VARARGS            1
+
+173     >>  314 LOAD_FAST                1 (category)
+            316 POP_JUMP_IF_FALSE       22 (to 362)
+            318 LOAD_FAST                3 (cat)
+            320 LOAD_FAST                1 (category)
+            322 COMPARE_OP              55 (!=)
+            326 POP_JUMP_IF_FALSE       17 (to 362)
+
+174         328 LOAD_GLOBAL              9 (NULL + ManifestError)
+            338 LOAD_CONST               8 ('the manifest is for ')
+            340 LOAD_FAST                3 (cat)
+            342 FORMAT_VALUE             0
+            344 LOAD_CONST               4 (', expected ')
+            346 LOAD_FAST                1 (category)
+            348 FORMAT_VALUE             0
+            350 BUILD_STRING             4
+            352 CALL                     1
+            360 RAISE_VARARGS            1
+
+175     >>  362 LOAD_FAST                2 (data)
+            364 LOAD_ATTR                5 (NULL|self + get)
+            384 LOAD_CONST               9 ('entries')
+            386 CALL                     1
+            394 STORE_FAST               4 (raw)
+
+176         396 LOAD_GLOBAL             17 (NULL + isinstance)
+            406 LOAD_FAST                4 (raw)
+            408 LOAD_GLOBAL             18 (list)
+            418 CALL                     2
+            426 POP_JUMP_IF_TRUE        11 (to 450)
+
+177         428 LOAD_GLOBAL              9 (NULL + ManifestError)
+            438 LOAD_CONST              10 ('the manifest has no entries list')
+            440 CALL                     1
+            448 RAISE_VARARGS            1
+
+178     >>  450 BUILD_LIST               0
+            452 STORE_FAST               5 (problems)
+
+179         454 LOAD_GLOBAL             21 (NULL + len)
+            464 LOAD_FAST                4 (raw)
+            466 CALL                     1
+            474 LOAD_GLOBAL             22 (MAX_ENTRIES_PER_PAGE)
+            484 COMPARE_OP              68 (>)
+            488 POP_JUMP_IF_FALSE       34 (to 558)
+
+180         490 LOAD_FAST                5 (problems)
+            492 LOAD_ATTR               25 (NULL|self + append)
+            512 LOAD_CONST              11 ('only the first ')
+            514 LOAD_GLOBAL             22 (MAX_ENTRIES_PER_PAGE)
+            524 FORMAT_VALUE             0
+            526 LOAD_CONST              12 (' entries of this page are read')
+            528 BUILD_STRING             3
+            530 CALL                     1
+            538 POP_TOP
+
+181         540 LOAD_FAST                4 (raw)
+            542 LOAD_CONST              13 (None)
+            544 LOAD_GLOBAL             22 (MAX_ENTRIES_PER_PAGE)
+            554 BINARY_SLICE
+            556 STORE_FAST               4 (raw)
+
+182     >>  558 BUILD_LIST               0
+            560 STORE_FAST               6 (entries)
+
+183         562 LOAD_GLOBAL             27 (NULL + set)
+            572 CALL                     0
+            580 STORE_FAST               7 (seen)
+
+184         582 LOAD_GLOBAL             29 (NULL + enumerate)
+            592 LOAD_FAST                4 (raw)
+            594 CALL                     1
+            602 GET_ITER
+        >>  604 FOR_ITER               110 (to 828)
+            608 UNPACK_SEQUENCE          2
+            612 STORE_FAST               8 (i)
+            614 STORE_FAST               9 (item)
+
+185         616 LOAD_GLOBAL             31 (NULL + read_entry)
+            626 LOAD_FAST                9 (item)
+            628 LOAD_FAST                3 (cat)
+            630 LOAD_CONST              14 ('entry ')
+            632 LOAD_FAST                8 (i)
+            634 LOAD_CONST              15 (1)
+            636 BINARY_OP                0 (+)
+            640 FORMAT_VALUE             0
+            642 BUILD_STRING             2
+            644 CALL                     3
+            652 UNPACK_SEQUENCE          2
+            656 STORE_FAST              10 (entry)
+            658 STORE_FAST              11 (p)
+
+186         660 LOAD_FAST                5 (problems)
+            662 LOAD_FAST               11 (p)
+            664 BINARY_OP               13 (+=)
+            668 STORE_FAST               5 (problems)
+
+187         670 LOAD_FAST               10 (entry)
+            672 POP_JUMP_IF_NOT_NONE     1 (to 676)
+
+188         674 JUMP_BACKWARD           36 (to 604)
+
+189     >>  676 LOAD_FAST               10 (entry)
+            678 LOAD_CONST              16 ('id')
+            680 BINARY_SUBSCR
+            684 LOAD_FAST                7 (seen)
+            686 CONTAINS_OP              0
+            688 POP_JUMP_IF_FALSE       31 (to 752)
+
+190         690 LOAD_FAST                5 (problems)
+            692 LOAD_ATTR               25 (NULL|self + append)
+            712 LOAD_CONST              14 ('entry ')
+            714 LOAD_FAST                8 (i)
+            716 LOAD_CONST              15 (1)
+            718 BINARY_OP                0 (+)
+            722 FORMAT_VALUE             0
+            724 LOAD_CONST              17 (' (')
+            726 LOAD_FAST               10 (entry)
+            728 LOAD_CONST              16 ('id')
+            730 BINARY_SUBSCR
+            734 FORMAT_VALUE             0
+            736 LOAD_CONST              18 ('): the id is used twice, the first one is kept')
+            738 BUILD_STRING             5
+            740 CALL                     1
+            748 POP_TOP
+
+191         750 JUMP_BACKWARD           74 (to 604)
+
+192     >>  752 LOAD_FAST                7 (seen)
+            754 LOAD_ATTR               33 (NULL|self + add)
+            774 LOAD_FAST               10 (entry)
+            776 LOAD_CONST              16 ('id')
+            778 BINARY_SUBSCR
+            782 CALL                     1
+            790 POP_TOP
+
+193         792 LOAD_FAST                6 (entries)
+            794 LOAD_ATTR               25 (NULL|self + append)
+            814 LOAD_FAST               10 (entry)
+            816 CALL                     1
+            824 POP_TOP
+            826 JUMP_BACKWARD          112 (to 604)
+
+184     >>  828 END_FOR
+
+194         830 NOP
+
+195         832 LOAD_GLOBAL             35 (NULL + max)
+            842 LOAD_CONST              15 (1)
+            844 LOAD_GLOBAL             37 (NULL + int)
+            854 LOAD_FAST                2 (data)
+            856 LOAD_ATTR                5 (NULL|self + get)
+            876 LOAD_CONST              19 ('version')
+            878 LOAD_CONST              15 (1)
+            880 CALL                     2
+            888 CALL                     1
+            896 CALL                     2
+            904 STORE_FAST              12 (version)
+
+198     >>  906 LOAD_FAST                2 (data)
+            908 LOAD_ATTR                5 (NULL|self + get)
+            928 LOAD_CONST              20 ('next')
+            930 CALL                     1
+            938 POP_JUMP_IF_FALSE       26 (to 992)
+            940 LOAD_GLOBAL             43 (NULL + clean_rel)
+            950 LOAD_FAST                2 (data)
+            952 LOAD_ATTR                5 (NULL|self + get)
+            972 LOAD_CONST              20 ('next')
+            974 CALL                     1
+            982 CALL                     1
+            990 JUMP_FORWARD             1 (to 994)
+        >>  992 LOAD_CONST              13 (None)
+        >>  994 STORE_FAST              13 (nxt)
+
+199         996 LOAD_FAST                3 (cat)
+            998 LOAD_FAST               12 (version)
+           1000 LOAD_FAST                6 (entries)
+           1002 LOAD_FAST                5 (problems)
+           1004 LOAD_FAST               13 (nxt)
+           1006 LOAD_CONST              21 (('category', 'version', 'entries', 'problems', 'next'))
+           1008 BUILD_CONST_KEY_MAP      5
+           1010 RETURN_VALUE
+        >> 1012 PUSH_EXC_INFO
+
+196        1014 LOAD_GLOBAL             38 (TypeError)
+           1024 LOAD_GLOBAL             40 (ValueError)
+           1034 BUILD_TUPLE              2
+           1036 CHECK_EXC_MATCH
+           1038 POP_JUMP_IF_FALSE        5 (to 1050)
+           1040 POP_TOP
+
+197        1042 LOAD_CONST              15 (1)
+           1044 STORE_FAST              12 (version)
+           1046 POP_EXCEPT
+           1048 JUMP_BACKWARD           72 (to 906)
+
+196     >> 1050 RERAISE                  0
+        >> 1052 COPY                     3
+           1054 POP_EXCEPT
+           1056 RERAISE                  1
+ExceptionTable:
+  832 to 904 -> 1012 [0]
+  1012 to 1044 -> 1052 [1] lasti
+  1050 to 1050 -> 1052 [1] lasti
+
+Disassembly of <code object read_index at 0x000001EFB8A53BD0, file "modmaker\texlib\manifest.py", line 202>:
+202           0 RESUME                   0
+
+204           2 LOAD_GLOBAL              1 (NULL + _json)
+             12 LOAD_FAST                0 (text)
+             14 LOAD_GLOBAL              2 (MAX_INDEX_BYTES)
+             24 LOAD_CONST               1 ('library index')
+             26 CALL                     3
+             34 STORE_FAST               1 (data)
+
+205          36 LOAD_FAST                1 (data)
+             38 LOAD_ATTR                5 (NULL|self + get)
+             58 LOAD_CONST               2 ('schema')
+             60 CALL                     1
+             68 LOAD_GLOBAL              6 (INDEX_SCHEMA)
+             78 COMPARE_OP              55 (!=)
+             82 POP_JUMP_IF_FALSE       36 (to 156)
+
+206          84 LOAD_GLOBAL              9 (NULL + ManifestError)
+             94 LOAD_CONST               3 ('the library index schema is ')
+             96 LOAD_FAST                1 (data)
+             98 LOAD_ATTR                5 (NULL|self + get)
+            118 LOAD_CONST               2 ('schema')
+            120 CALL                     1
+            128 FORMAT_VALUE             2 (repr)
+            130 LOAD_CONST               4 (', expected ')
+            132 LOAD_GLOBAL              6 (INDEX_SCHEMA)
+            142 FORMAT_VALUE             0
+            144 BUILD_STRING             4
+            146 CALL                     1
+            154 RAISE_VARARGS            1
+
+207     >>  156 BUILD_LIST               0
+            158 STORE_FAST               2 (rows)
+
+208         160 BUILD_LIST               0
+            162 STORE_FAST               3 (problems)
+
+209         164 LOAD_GLOBAL             11 (NULL + enumerate)
+            174 LOAD_FAST                1 (data)
+            176 LOAD_ATTR                5 (NULL|self + get)
+            196 LOAD_CONST               5 ('categories')
+            198 CALL                     1
+            206 COPY                     1
+            208 POP_JUMP_IF_TRUE         2 (to 214)
+            210 POP_TOP
+            212 BUILD_LIST               0
+        >>  214 CALL                     1
+            222 GET_ITER
+        >>  224 EXTENDED_ARG             1
+            226 FOR_ITER               398 (to 1026)
+            230 UNPACK_SEQUENCE          2
+            234 STORE_FAST               4 (i)
+            236 STORE_FAST               5 (raw)
+
+210         238 LOAD_GLOBAL             13 (NULL + isinstance)
+            248 LOAD_FAST                5 (raw)
+            250 LOAD_GLOBAL             14 (dict)
+            260 CALL                     2
+            268 POP_JUMP_IF_TRUE        25 (to 320)
+
+211         270 LOAD_FAST                3 (problems)
+            272 LOAD_ATTR               17 (NULL|self + append)
+            292 LOAD_CONST               6 ('category ')
+            294 LOAD_FAST                4 (i)
+            296 LOAD_CONST               7 (1)
+            298 BINARY_OP                0 (+)
+            302 FORMAT_VALUE             0
+            304 LOAD_CONST               8 (' is not an object')
+            306 BUILD_STRING             3
+            308 CALL                     1
+            316 POP_TOP
+
+212         318 JUMP_BACKWARD           48 (to 224)
+
+213     >>  320 LOAD_GLOBAL             19 (NULL + clean_id)
+            330 LOAD_FAST                5 (raw)
+            332 LOAD_ATTR                5 (NULL|self + get)
+            352 LOAD_CONST               9 ('id')
+            354 CALL                     1
+            362 CALL                     1
+            370 STORE_FAST               6 (cid)
+
+214         372 LOAD_GLOBAL             21 (NULL + effects)
+            382 LOAD_ATTR               22 (category)
+            402 LOAD_FAST                6 (cid)
+            404 COPY                     1
+            406 POP_JUMP_IF_TRUE         2 (to 412)
+            408 POP_TOP
+            410 LOAD_CONST              10 ('')
+        >>  412 CALL                     1
+            420 STORE_FAST               7 (cat)
+
+215         422 LOAD_FAST                7 (cat)
+            424 POP_JUMP_IF_TRUE        43 (to 512)
+
+216         426 LOAD_FAST                3 (problems)
+            428 LOAD_ATTR               17 (NULL|self + append)
+            448 LOAD_CONST               6 ('category ')
+            450 LOAD_FAST                4 (i)
+            452 LOAD_CONST               7 (1)
+            454 BINARY_OP                0 (+)
+            458 FORMAT_VALUE             0
+            460 LOAD_CONST              11 (' (')
+            462 LOAD_FAST                5 (raw)
+            464 LOAD_ATTR                5 (NULL|self + get)
+            484 LOAD_CONST               9 ('id')
+            486 CALL                     1
+            494 FORMAT_VALUE             2 (repr)
+            496 LOAD_CONST              12 (') is not a known library, skipped')
+            498 BUILD_STRING             5
+            500 CALL                     1
+            508 POP_TOP
+
+217         510 JUMP_BACKWARD          144 (to 224)
+
+218     >>  512 LOAD_FAST                6 (cid)
+            514 LOAD_FAST                7 (cat)
+            516 LOAD_ATTR               24 (status)
+            536 LOAD_CONST              13 (('id', 'status'))
+            538 BUILD_CONST_KEY_MAP      2
+            540 STORE_FAST               8 (row)
+
+219         542 LOAD_FAST                5 (raw)
+            544 LOAD_ATTR                5 (NULL|self + get)
+            564 LOAD_CONST              14 ('manifest')
+            566 CALL                     1
+            574 POP_JUMP_IF_FALSE       26 (to 628)
+            576 LOAD_GLOBAL             27 (NULL + clean_rel)
+            586 LOAD_FAST                5 (raw)
+            588 LOAD_ATTR                5 (NULL|self + get)
+            608 LOAD_CONST              14 ('manifest')
+            610 CALL                     1
+            618 CALL                     1
+            626 JUMP_FORWARD             1 (to 630)
+        >>  628 LOAD_CONST              15 (None)
+        >>  630 STORE_FAST               9 (man)
+
+220         632 LOAD_FAST                9 (man)
+            634 POP_JUMP_IF_FALSE        5 (to 646)
+
+221         636 LOAD_FAST                9 (man)
+            638 LOAD_FAST                8 (row)
+            640 LOAD_CONST              14 ('manifest')
+            642 STORE_SUBSCR
+
+222     >>  646 NOP
+
+223         648 LOAD_GLOBAL             29 (NULL + max)
+            658 LOAD_CONST              16 (0)
+            660 LOAD_GLOBAL             31 (NULL + int)
+            670 LOAD_FAST                5 (raw)
+            672 LOAD_ATTR                5 (NULL|self + get)
+            692 LOAD_CONST              17 ('count')
+            694 CALL                     1
+            702 COPY                     1
+            704 POP_JUMP_IF_TRUE         2 (to 710)
+            706 POP_TOP
+            708 LOAD_CONST              16 (0)
+        >>  710 CALL                     1
+            718 CALL                     2
+            726 LOAD_FAST                8 (row)
+            728 LOAD_CONST              17 ('count')
+            730 STORE_SUBSCR
+
+224         734 LOAD_GLOBAL             29 (NULL + max)
+            744 LOAD_CONST               7 (1)
+            746 LOAD_GLOBAL             31 (NULL + int)
+            756 LOAD_FAST                5 (raw)
+            758 LOAD_ATTR                5 (NULL|self + get)
+            778 LOAD_CONST              18 ('version')
+            780 CALL                     1
+            788 COPY                     1
+            790 POP_JUMP_IF_TRUE         2 (to 796)
+            792 POP_TOP
+            794 LOAD_CONST               7 (1)
+        >>  796 CALL                     1
+            804 CALL                     2
+            812 LOAD_FAST                8 (row)
+            814 LOAD_CONST              18 ('version')
+            816 STORE_SUBSCR
+
+227     >>  820 LOAD_GLOBAL             37 (NULL + str)
+            830 LOAD_FAST                5 (raw)
+            832 LOAD_ATTR                5 (NULL|self + get)
+            852 LOAD_CONST              20 ('sha256')
+            854 CALL                     1
+            862 COPY                     1
+            864 POP_JUMP_IF_TRUE         2 (to 870)
+            866 POP_TOP
+            868 LOAD_CONST              10 ('')
+        >>  870 CALL                     1
+            878 LOAD_ATTR               39 (NULL|self + strip)
+            898 CALL                     0
+            906 LOAD_ATTR               41 (NULL|self + lower)
+            926 CALL                     0
+            934 STORE_FAST              10 (sha)
+
+228         936 LOAD_GLOBAL             42 (_HEX)
+            946 LOAD_ATTR               45 (NULL|self + match)
+            966 LOAD_FAST               10 (sha)
+            968 CALL                     1
+            976 POP_JUMP_IF_FALSE        5 (to 988)
+
+229         978 LOAD_FAST               10 (sha)
+            980 LOAD_FAST                8 (row)
+            982 LOAD_CONST              20 ('sha256')
+            984 STORE_SUBSCR
+
+230     >>  988 LOAD_FAST                2 (rows)
+            990 LOAD_ATTR               17 (NULL|self + append)
+           1010 LOAD_FAST                8 (row)
+           1012 CALL                     1
+           1020 POP_TOP
+           1022 EXTENDED_ARG             1
+           1024 JUMP_BACKWARD          401 (to 224)
+
+209     >> 1026 END_FOR
+
+231        1028 NOP
+
+232        1030 LOAD_GLOBAL             29 (NULL + max)
+           1040 LOAD_CONST               7 (1)
+           1042 LOAD_GLOBAL             31 (NULL + int)
+           1052 LOAD_FAST                1 (data)
+           1054 LOAD_ATTR                5 (NULL|self + get)
+           1074 LOAD_CONST              18 ('version')
+           1076 LOAD_CONST               7 (1)
+           1078 CALL                     2
+           1086 CALL                     1
+           1094 CALL                     2
+           1102 STORE_FAST              11 (version)
+
+235     >> 1104 LOAD_FAST               11 (version)
+           1106 LOAD_FAST                2 (rows)
+           1108 LOAD_FAST                3 (problems)
+           1110 LOAD_CONST              21 (('version', 'categories', 'problems'))
+           1112 BUILD_CONST_KEY_MAP      3
+           1114 RETURN_VALUE
+        >> 1116 PUSH_EXC_INFO
+
+225        1118 LOAD_GLOBAL             32 (TypeError)
+           1128 LOAD_GLOBAL             34 (ValueError)
+           1138 BUILD_TUPLE              2
+           1140 CHECK_EXC_MATCH
+           1142 POP_JUMP_IF_FALSE       14 (to 1172)
+           1144 POP_TOP
+
+226        1146 LOAD_CONST              19 ((0, 1))
+           1148 UNPACK_SEQUENCE          2
+           1152 LOAD_FAST                8 (row)
+           1154 LOAD_CONST              17 ('count')
+           1156 STORE_SUBSCR
+           1160 LOAD_FAST                8 (row)
+           1162 LOAD_CONST              18 ('version')
+           1164 STORE_SUBSCR
+           1168 POP_EXCEPT
+           1170 JUMP_BACKWARD          176 (to 820)
+
+225     >> 1172 RERAISE                  0
+        >> 1174 COPY                     3
+           1176 POP_EXCEPT
+           1178 RERAISE                  1
+        >> 1180 PUSH_EXC_INFO
+
+233        1182 LOAD_GLOBAL             32 (TypeError)
+           1192 LOAD_GLOBAL             34 (ValueError)
+           1202 BUILD_TUPLE              2
+           1204 CHECK_EXC_MATCH
+           1206 POP_JUMP_IF_FALSE        5 (to 1218)
+           1208 POP_TOP
+
+234        1210 LOAD_CONST               7 (1)
+           1212 STORE_FAST              11 (version)
+           1214 POP_EXCEPT
+           1216 JUMP_BACKWARD           57 (to 1104)
+
+233     >> 1218 RERAISE                  0
+        >> 1220 COPY                     3
+           1222 POP_EXCEPT
+           1224 RERAISE                  1
+ExceptionTable:
+  648 to 818 -> 1116 [1]
+  1030 to 1102 -> 1180 [0]
+  1116 to 1166 -> 1174 [2] lasti
+  1172 to 1172 -> 1174 [2] lasti
+  1180 to 1212 -> 1220 [1] lasti
+  1218 to 1218 -> 1220 [1] lasti
+
+Disassembly of <code object manifest_text at 0x000001EFB872F770, file "modmaker\texlib\manifest.py", line 238>:
+238           0 RESUME                   0
+
+240           2 LOAD_CONST               1 (('id', 'label', 'kind', 'frames', 'blend', 'source', 'sha256', 'bytes', 'width', 'height', 'thumb', 'thumbSha256', 'tags', 'version', 'settings'))
+              4 STORE_FAST               4 (keep)
+
+242           6 LOAD_FAST                1 (entries)
+              8 GET_ITER
+             10 LOAD_FAST_AND_CLEAR      5 (e)
+             12 LOAD_FAST_AND_CLEAR      6 (k)
+             14 SWAP                     3
+             16 BUILD_LIST               0
+             18 SWAP                     2
+        >>   20 FOR_ITER                27 (to 78)
+             24 STORE_FAST               5 (e)
+             26 LOAD_FAST                4 (keep)
+             28 GET_ITER
+             30 LOAD_FAST_AND_CLEAR      6 (k)
+             32 SWAP                     2
+             34 BUILD_MAP                0
+             36 SWAP                     2
+        >>   38 FOR_ITER                13 (to 68)
+             42 STORE_FAST               6 (k)
+             44 LOAD_FAST                6 (k)
+             46 LOAD_FAST                5 (e)
+             48 CONTAINS_OP              0
+             50 POP_JUMP_IF_TRUE         1 (to 54)
+             52 JUMP_BACKWARD            8 (to 38)
+        >>   54 LOAD_FAST                6 (k)
+             56 LOAD_FAST                5 (e)
+             58 LOAD_FAST                6 (k)
+             60 BINARY_SUBSCR
+             64 MAP_ADD                  2
+             66 JUMP_BACKWARD           15 (to 38)
+        >>   68 END_FOR
+             70 SWAP                     2
+             72 STORE_FAST               6 (k)
+             74 LIST_APPEND              2
+             76 JUMP_BACKWARD           29 (to 20)
+        >>   78 END_FOR
+             80 STORE_FAST               7 (rows)
+             82 STORE_FAST               5 (e)
+             84 STORE_FAST               6 (k)
+
+243          86 LOAD_GLOBAL              0 (SCHEMA)
+             96 LOAD_FAST                0 (category)
+             98 LOAD_GLOBAL              3 (NULL + int)
+            108 LOAD_FAST                2 (version)
+            110 CALL                     1
+            118 LOAD_FAST                7 (rows)
+            120 LOAD_CONST               2 (('schema', 'category', 'version', 'entries'))
+            122 BUILD_CONST_KEY_MAP      4
+            124 STORE_FAST               8 (body)
+
+244         126 LOAD_FAST                3 (nxt)
+            128 POP_JUMP_IF_FALSE        5 (to 140)
+
+245         130 LOAD_FAST                3 (nxt)
+            132 LOAD_FAST                8 (body)
+            134 LOAD_CONST               3 ('next')
+            136 STORE_SUBSCR
+
+246     >>  140 LOAD_GLOBAL              5 (NULL + json)
+            150 LOAD_ATTR                6 (dumps)
+            170 LOAD_FAST                8 (body)
+            172 LOAD_CONST               4 (1)
+            174 LOAD_CONST               5 (True)
+            176 KW_NAMES                 6 (('indent', 'ensure_ascii'))
+            178 CALL                     3
+            186 LOAD_CONST               7 ('\n')
+            188 BINARY_OP                0 (+)
+            192 RETURN_VALUE
+        >>  194 SWAP                     2
+            196 POP_TOP
+
+242         198 SWAP                     2
+            200 STORE_FAST               6 (k)
+            202 RERAISE                  0
+        >>  204 SWAP                     2
+            206 POP_TOP
+            208 SWAP                     3
+            210 STORE_FAST               6 (k)
+            212 STORE_FAST               5 (e)
+            214 RERAISE                  0
+ExceptionTable:
+  16 to 32 -> 204 [3]
+  34 to 50 -> 194 [6]
+  54 to 68 -> 194 [6]
+  70 to 78 -> 204 [3]
+  194 to 202 -> 204 [3]
+
+Disassembly of <code object index_text at 0x000001EFB8C557D0, file "modmaker\texlib\manifest.py", line 249>:
+249           0 RESUME                   0
+
+250           2 LOAD_GLOBAL              1 (NULL + json)
+             12 LOAD_ATTR                2 (dumps)
+             32 LOAD_GLOBAL              4 (INDEX_SCHEMA)
+             42 LOAD_GLOBAL              7 (NULL + int)
+             52 LOAD_FAST                1 (version)
+             54 CALL                     1
+             62 LOAD_FAST                0 (rows)
+             64 LOAD_CONST               1 (('schema', 'version', 'categories'))
+             66 BUILD_CONST_KEY_MAP      3
+
+251          68 LOAD_CONST               2 (1)
+             70 LOAD_CONST               3 (True)
+
+250          72 KW_NAMES                 4 (('indent', 'ensure_ascii'))
+             74 CALL                     3
+
+251          82 LOAD_CONST               5 ('\n')
+
+250          84 BINARY_OP                0 (+)
+             88 RETURN_VALUE
+
+======================================================================
+NESTED: ManifestError
+======================================================================
+ 48           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ManifestError')
+              8 STORE_NAME               2 (__qualname__)
+
+ 49          10 LOAD_CONST               1 ('The whole file is unusable (not JSON, wrong schema, too big).')
+             12 STORE_NAME               3 (__doc__)
+             14 RETURN_CONST             2 (None)
+
+======================================================================
+NESTED: clean_id
+======================================================================
+ 52           0 RESUME                   0
+
+ 53           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (value)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + strip)
+             50 CALL                     0
+             58 LOAD_ATTR                5 (NULL|self + lower)
+             78 CALL                     0
+             86 STORE_FAST               1 (s)
+
+ 54          88 LOAD_GLOBAL              6 (_ID)
+             98 LOAD_ATTR                9 (NULL|self + match)
+            118 LOAD_FAST                1 (s)
+            120 CALL                     1
+            128 POP_JUMP_IF_FALSE        2 (to 134)
+            130 LOAD_FAST                1 (s)
+            132 RETURN_VALUE
+        >>  134 LOAD_CONST               0 (None)
+            136 RETURN_VALUE
+
+======================================================================
+NESTED: clean_rel
+======================================================================
+ 57           0 RESUME                   0
+
+ 59           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (value)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + strip)
+             50 CALL                     0
+             58 LOAD_ATTR                5 (NULL|self + replace)
+             78 LOAD_CONST               2 ('\\')
+             80 LOAD_CONST               3 ('/')
+             82 CALL                     2
+             90 STORE_FAST               1 (s)
+
+ 60          92 LOAD_FAST                1 (s)
+             94 POP_JUMP_IF_FALSE       29 (to 154)
+             96 LOAD_FAST                1 (s)
+             98 LOAD_ATTR                7 (NULL|self + startswith)
+            118 LOAD_CONST               3 ('/')
+            120 CALL                     1
+            128 POP_JUMP_IF_TRUE        12 (to 154)
+            130 LOAD_CONST               4 (':')
+            132 LOAD_FAST                1 (s)
+            134 CONTAINS_OP              0
+            136 POP_JUMP_IF_TRUE         8 (to 154)
+            138 LOAD_CONST               5 ('?')
+            140 LOAD_FAST                1 (s)
+            142 CONTAINS_OP              0
+            144 POP_JUMP_IF_TRUE         4 (to 154)
+            146 LOAD_CONST               6 ('#')
+            148 LOAD_FAST                1 (s)
+            150 CONTAINS_OP              0
+            152 POP_JUMP_IF_FALSE        1 (to 156)
+
+ 61     >>  154 RETURN_CONST             7 (None)
+
+ 62     >>  156 LOAD_GLOBAL              9 (NULL + posixpath)
+            166 LOAD_ATTR               10 (normpath)
+            186 LOAD_FAST                1 (s)
+            188 CALL                     1
+            196 STORE_FAST               2 (norm)
+
+ 63         198 LOAD_FAST                2 (norm)
+            200 LOAD_ATTR                7 (NULL|self + startswith)
+            220 LOAD_CONST               8 ('..')
+            222 CALL                     1
+            230 POP_JUMP_IF_TRUE        14 (to 260)
+            232 LOAD_CONST               9 ('/../')
+            234 LOAD_CONST               3 ('/')
+            236 LOAD_FAST                2 (norm)
+            238 BINARY_OP                0 (+)
+            242 LOAD_CONST               3 ('/')
+            244 BINARY_OP                0 (+)
+            248 CONTAINS_OP              0
+            250 POP_JUMP_IF_TRUE         4 (to 260)
+            252 LOAD_FAST                2 (norm)
+            254 LOAD_CONST              10 (('.', ''))
+            256 CONTAINS_OP              0
+            258 POP_JUMP_IF_FALSE        1 (to 262)
+
+ 64     >>  260 RETURN_CONST             7 (None)
+
+ 65     >>  262 LOAD_GLOBAL             13 (NULL + re)
+            272 LOAD_ATTR               14 (match)
+            292 LOAD_CONST              11 ('^[A-Za-z0-9._/-]+$')
+            294 LOAD_FAST                2 (norm)
+            296 CALL                     2
+            304 POP_JUMP_IF_TRUE         1 (to 308)
+
+ 66         306 RETURN_CONST             7 (None)
+
+ 67     >>  308 LOAD_FAST                2 (norm)
+            310 RETURN_VALUE
+
+======================================================================
+NESTED: _label
+======================================================================
+ 70           0 RESUME                   0
+
+ 71           2 LOAD_CONST               1 (' ')
+              4 LOAD_ATTR                1 (NULL|self + join)
+             24 LOAD_GLOBAL              3 (NULL + str)
+             34 LOAD_FAST                0 (value)
+             36 COPY                     1
+             38 POP_JUMP_IF_TRUE         2 (to 44)
+             40 POP_TOP
+             42 LOAD_CONST               2 ('')
+        >>   44 CALL                     1
+             52 LOAD_ATTR                5 (NULL|self + split)
+             72 CALL                     0
+             80 CALL                     1
+             88 STORE_FAST               2 (s)
+
+ 72          90 LOAD_GLOBAL              7 (NULL + re)
+            100 LOAD_ATTR                8 (sub)
+            120 LOAD_CONST               3 ('[<>\\"`]')
+            122 LOAD_CONST               2 ('')
+            124 LOAD_FAST                2 (s)
+            126 CALL                     3
+            134 STORE_FAST               2 (s)
+
+ 73         136 LOAD_FAST                2 (s)
+            138 LOAD_CONST               0 (None)
+            140 LOAD_CONST               4 (60)
+            142 BINARY_SLICE
+            144 COPY                     1
+            146 POP_JUMP_IF_TRUE         2 (to 152)
+            148 POP_TOP
+            150 LOAD_FAST                1 (fallback)
+        >>  152 RETURN_VALUE
+
+======================================================================
+NESTED: read_entry
+======================================================================
+ 76           0 RESUME                   0
+
+ 78           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (raw)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_TRUE         8 (to 50)
+
+ 79          34 LOAD_CONST               1 (None)
+             36 LOAD_FAST                2 (where)
+             38 FORMAT_VALUE             0
+             40 LOAD_CONST               2 (' is not an object')
+             42 BUILD_STRING             2
+             44 BUILD_LIST               1
+             46 BUILD_TUPLE              2
+             48 RETURN_VALUE
+
+ 80     >>   50 LOAD_GLOBAL              5 (NULL + clean_id)
+             60 LOAD_FAST                0 (raw)
+             62 LOAD_ATTR                7 (NULL|self + get)
+             82 LOAD_CONST               3 ('id')
+             84 CALL                     1
+             92 CALL                     1
+            100 STORE_FAST               3 (tid)
+
+ 81         102 LOAD_FAST                3 (tid)
+            104 POP_JUMP_IF_TRUE         8 (to 122)
+
+ 82         106 LOAD_CONST               1 (None)
+            108 LOAD_FAST                2 (where)
+            110 FORMAT_VALUE             0
+            112 LOAD_CONST               4 (': the id must be 1-64 lowercase letters, digits or dashes')
+            114 BUILD_STRING             2
+            116 BUILD_LIST               1
+            118 BUILD_TUPLE              2
+            120 RETURN_VALUE
+
+ 83     >>  122 LOAD_FAST                2 (where)
+            124 FORMAT_VALUE             0
+            126 LOAD_CONST               5 (' (')
+            128 LOAD_FAST                3 (tid)
+            130 FORMAT_VALUE             0
+            132 LOAD_CONST               6 (')')
+            134 BUILD_STRING             4
+            136 STORE_FAST               2 (where)
+
+ 84         138 BUILD_LIST               0
+            140 STORE_FAST               4 (problems)
+
+ 85         142 LOAD_GLOBAL              9 (NULL + str)
+            152 LOAD_FAST                0 (raw)
+            154 LOAD_ATTR                7 (NULL|self + get)
+            174 LOAD_CONST               7 ('kind')
+            176 CALL                     1
+            184 COPY                     1
+            186 POP_JUMP_IF_TRUE        16 (to 220)
+            188 POP_TOP
+            190 LOAD_GLOBAL             10 (effects)
+            200 LOAD_ATTR               12 (TINTABLE)
+        >>  220 CALL                     1
+            228 LOAD_ATTR               15 (NULL|self + strip)
+            248 CALL                     0
+            256 LOAD_ATTR               17 (NULL|self + lower)
+            276 CALL                     0
+            284 STORE_FAST               5 (kind)
+
+ 86         286 LOAD_FAST                5 (kind)
+            288 LOAD_GLOBAL             18 (KINDS)
+            298 CONTAINS_OP              1
+            300 POP_JUMP_IF_FALSE        8 (to 318)
+
+ 87         302 LOAD_CONST               1 (None)
+            304 LOAD_FAST                2 (where)
+            306 FORMAT_VALUE             0
+            308 LOAD_CONST               8 (': kind must be tintable or fixed')
+            310 BUILD_STRING             2
+            312 BUILD_LIST               1
+            314 BUILD_TUPLE              2
+            316 RETURN_VALUE
+
+ 88     >>  318 LOAD_GLOBAL             11 (NULL + effects)
+            328 LOAD_ATTR               20 (category)
+            348 LOAD_FAST                1 (category)
+            350 CALL                     1
+            358 STORE_FAST               6 (cat)
+
+ 89         360 LOAD_FAST                6 (cat)
+            362 POP_JUMP_IF_FALSE       31 (to 426)
+            364 LOAD_GLOBAL             11 (NULL + effects)
+            374 LOAD_ATTR               22 (slot)
+            394 LOAD_FAST                6 (cat)
+            396 LOAD_ATTR               22 (slot)
+            416 CALL                     1
+            424 JUMP_FORWARD             1 (to 428)
+        >>  426 LOAD_CONST               1 (None)
+        >>  428 STORE_FAST               7 (slot)
+
+ 90         430 LOAD_GLOBAL              9 (NULL + str)
+            440 LOAD_FAST                0 (raw)
+            442 LOAD_ATTR                7 (NULL|self + get)
+            462 LOAD_CONST               9 ('blend')
+            464 CALL                     1
+            472 COPY                     1
+            474 POP_JUMP_IF_TRUE        30 (to 536)
+            476 POP_TOP
+            478 LOAD_FAST                7 (slot)
+            480 POP_JUMP_IF_FALSE       12 (to 506)
+            482 LOAD_FAST                7 (slot)
+            484 LOAD_ATTR               24 (blend)
+            504 JUMP_FORWARD            15 (to 536)
+        >>  506 LOAD_GLOBAL             10 (effects)
+            516 LOAD_ATTR               26 (ADDITIVE)
+        >>  536 CALL                     1
+            544 LOAD_ATTR               15 (NULL|self + strip)
+            564 CALL                     0
+            572 LOAD_ATTR               17 (NULL|self + lower)
+            592 CALL                     0
+            600 STORE_FAST               8 (blend)
+
+ 91         602 LOAD_FAST                8 (blend)
+            604 LOAD_GLOBAL             28 (BLENDS)
+            614 CONTAINS_OP              1
+            616 POP_JUMP_IF_FALSE        8 (to 634)
+
+ 92         618 LOAD_CONST               1 (None)
+            620 LOAD_FAST                2 (where)
+            622 FORMAT_VALUE             0
+            624 LOAD_CONST              10 (': blend must be additive or alpha')
+            626 BUILD_STRING             2
+            628 BUILD_LIST               1
+            630 BUILD_TUPLE              2
+            632 RETURN_VALUE
+
+ 93     >>  634 NOP
+
+ 94         636 LOAD_GLOBAL             31 (NULL + int)
+            646 LOAD_FAST                0 (raw)
+            648 LOAD_ATTR                7 (NULL|self + get)
+            668 LOAD_CONST              11 ('frames')
+            670 LOAD_CONST              12 (1)
+            672 CALL                     2
+            680 CALL                     1
+            688 STORE_FAST               9 (frames)
+
+ 97     >>  690 LOAD_CONST              12 (1)
+            692 LOAD_FAST                9 (frames)
+            694 SWAP                     2
+            696 COPY                     2
+            698 COMPARE_OP              26 (<=)
+            702 POP_JUMP_IF_FALSE        9 (to 722)
+            704 LOAD_GLOBAL             36 (MAX_FRAMES)
+            714 COMPARE_OP              26 (<=)
+            718 POP_JUMP_IF_TRUE        16 (to 752)
+            720 JUMP_FORWARD             1 (to 724)
+        >>  722 POP_TOP
+
+ 98     >>  724 LOAD_CONST               1 (None)
+            726 LOAD_FAST                2 (where)
+            728 FORMAT_VALUE             0
+            730 LOAD_CONST              14 (': frames must be 1 to ')
+            732 LOAD_GLOBAL             36 (MAX_FRAMES)
+            742 FORMAT_VALUE             0
+            744 BUILD_STRING             3
+            746 BUILD_LIST               1
+            748 BUILD_TUPLE              2
+            750 RETURN_VALUE
+
+ 99     >>  752 LOAD_GLOBAL             39 (NULL + clean_rel)
+            762 LOAD_FAST                0 (raw)
+            764 LOAD_ATTR                7 (NULL|self + get)
+            784 LOAD_CONST              15 ('source')
+            786 CALL                     1
+            794 CALL                     1
+            802 STORE_FAST              10 (source)
+
+100         804 LOAD_FAST               10 (source)
+            806 POP_JUMP_IF_FALSE       31 (to 870)
+            808 LOAD_FAST               10 (source)
+            810 LOAD_ATTR               17 (NULL|self + lower)
+            830 CALL                     0
+            838 LOAD_ATTR               41 (NULL|self + endswith)
+            858 LOAD_CONST              16 ('.png')
+            860 CALL                     1
+            868 POP_JUMP_IF_TRUE         8 (to 886)
+
+101     >>  870 LOAD_CONST               1 (None)
+            872 LOAD_FAST                2 (where)
+            874 FORMAT_VALUE             0
+            876 LOAD_CONST              17 (': source must be a .png path inside the library')
+            878 BUILD_STRING             2
+            880 BUILD_LIST               1
+            882 BUILD_TUPLE              2
+            884 RETURN_VALUE
+
+102     >>  886 LOAD_GLOBAL              9 (NULL + str)
+            896 LOAD_FAST                0 (raw)
+            898 LOAD_ATTR                7 (NULL|self + get)
+            918 LOAD_CONST              18 ('sha256')
+            920 CALL                     1
+            928 COPY                     1
+            930 POP_JUMP_IF_TRUE         2 (to 936)
+            932 POP_TOP
+            934 LOAD_CONST              19 ('')
+        >>  936 CALL                     1
+            944 LOAD_ATTR               15 (NULL|self + strip)
+            964 CALL                     0
+            972 LOAD_ATTR               17 (NULL|self + lower)
+            992 CALL                     0
+           1000 STORE_FAST              11 (sha)
+
+103        1002 LOAD_GLOBAL             42 (_HEX)
+           1012 LOAD_ATTR               45 (NULL|self + match)
+           1032 LOAD_FAST               11 (sha)
+           1034 CALL                     1
+           1042 POP_JUMP_IF_TRUE         8 (to 1060)
+
+104        1044 LOAD_CONST               1 (None)
+           1046 LOAD_FAST                2 (where)
+           1048 FORMAT_VALUE             0
+           1050 LOAD_CONST              20 (': sha256 must be 64 hex characters')
+           1052 BUILD_STRING             2
+           1054 BUILD_LIST               1
+           1056 BUILD_TUPLE              2
+           1058 RETURN_VALUE
+
+105     >> 1060 NOP
+
+106        1062 LOAD_GLOBAL             31 (NULL + int)
+           1072 LOAD_FAST                0 (raw)
+           1074 LOAD_ATTR                7 (NULL|self + get)
+           1094 LOAD_CONST              21 ('bytes')
+           1096 CALL                     1
+           1104 COPY                     1
+           1106 POP_JUMP_IF_TRUE         2 (to 1112)
+           1108 POP_TOP
+           1110 LOAD_CONST              13 (0)
+        >> 1112 CALL                     1
+           1120 STORE_FAST              12 (size)
+
+109     >> 1122 LOAD_CONST              13 (0)
+           1124 LOAD_FAST               12 (size)
+           1126 SWAP                     2
+           1128 COPY                     2
+           1130 COMPARE_OP               2 (<)
+           1134 POP_JUMP_IF_FALSE        9 (to 1154)
+           1136 LOAD_GLOBAL             46 (MAX_PNG_BYTES)
+           1146 COMPARE_OP              26 (<=)
+           1150 POP_JUMP_IF_TRUE        16 (to 1184)
+           1152 JUMP_FORWARD             1 (to 1156)
+        >> 1154 POP_TOP
+
+110     >> 1156 LOAD_CONST               1 (None)
+           1158 LOAD_FAST                2 (where)
+           1160 FORMAT_VALUE             0
+           1162 LOAD_CONST              22 (': bytes must be 1 to ')
+           1164 LOAD_GLOBAL             46 (MAX_PNG_BYTES)
+           1174 FORMAT_VALUE             0
+           1176 BUILD_STRING             3
+           1178 BUILD_LIST               1
+           1180 BUILD_TUPLE              2
+           1182 RETURN_VALUE
+
+111     >> 1184 NOP
+
+112        1186 LOAD_GLOBAL             31 (NULL + int)
+           1196 LOAD_FAST                0 (raw)
+           1198 LOAD_ATTR                7 (NULL|self + get)
+           1218 LOAD_CONST              23 ('version')
+           1220 LOAD_CONST              12 (1)
+           1222 CALL                     2
+           1230 CALL                     1
+           1238 STORE_FAST              13 (version)
+
+115     >> 1240 LOAD_FAST               13 (version)
+           1242 LOAD_CONST              12 (1)
+           1244 COMPARE_OP               2 (<)
+           1248 POP_JUMP_IF_FALSE        8 (to 1266)
+
+116        1250 LOAD_CONST               1 (None)
+           1252 LOAD_FAST                2 (where)
+           1254 FORMAT_VALUE             0
+           1256 LOAD_CONST              24 (': version must be a whole number from 1')
+           1258 BUILD_STRING             2
+           1260 BUILD_LIST               1
+           1262 BUILD_TUPLE              2
+           1264 RETURN_VALUE
+
+117     >> 1266 LOAD_FAST                3 (tid)
+           1268 LOAD_GLOBAL             49 (NULL + _label)
+           1278 LOAD_FAST                0 (raw)
+           1280 LOAD_ATTR                7 (NULL|self + get)
+           1300 LOAD_CONST              25 ('label')
+           1302 CALL                     1
+           1310 LOAD_FAST                3 (tid)
+           1312 CALL                     2
+           1320 LOAD_FAST                5 (kind)
+           1322 LOAD_FAST                9 (frames)
+
+118        1324 LOAD_FAST                8 (blend)
+           1326 LOAD_FAST               10 (source)
+           1328 LOAD_FAST               11 (sha)
+           1330 LOAD_FAST               12 (size)
+           1332 LOAD_FAST               13 (version)
+
+119        1334 LOAD_FAST                1 (category)
+
+117        1336 LOAD_CONST              26 (('id', 'label', 'kind', 'frames', 'blend', 'source', 'sha256', 'bytes', 'version', 'category'))
+           1338 BUILD_CONST_KEY_MAP     10
+           1340 STORE_FAST              14 (out)
+
+120        1342 LOAD_FAST                0 (raw)
+           1344 LOAD_ATTR                7 (NULL|self + get)
+           1364 LOAD_CONST              27 ('thumb')
+           1366 CALL                     1
+           1374 POP_JUMP_IF_FALSE       26 (to 1428)
+           1376 LOAD_GLOBAL             39 (NULL + clean_rel)
+           1386 LOAD_FAST                0 (raw)
+           1388 LOAD_ATTR                7 (NULL|self + get)
+           1408 LOAD_CONST              27 ('thumb')
+           1410 CALL                     1
+           1418 CALL                     1
+           1426 JUMP_FORWARD             1 (to 1430)
+        >> 1428 LOAD_CONST               1 (None)
+        >> 1430 STORE_FAST              15 (thumb)
+
+121        1432 LOAD_FAST                0 (raw)
+           1434 LOAD_ATTR                7 (NULL|self + get)
+           1454 LOAD_CONST              27 ('thumb')
+           1456 CALL                     1
+           1464 POP_JUMP_IF_FALSE       22 (to 1510)
+           1466 LOAD_FAST               15 (thumb)
+           1468 POP_JUMP_IF_TRUE        20 (to 1510)
+
+122        1470 LOAD_FAST                4 (problems)
+           1472 LOAD_ATTR               51 (NULL|self + append)
+           1492 LOAD_FAST                2 (where)
+           1494 FORMAT_VALUE             0
+           1496 LOAD_CONST              28 (': thumb path ignored (not a path inside the library)')
+           1498 BUILD_STRING             2
+           1500 CALL                     1
+           1508 POP_TOP
+
+123     >> 1510 LOAD_FAST               15 (thumb)
+           1512 POP_JUMP_IF_FALSE       89 (to 1692)
+
+124        1514 LOAD_GLOBAL              9 (NULL + str)
+           1524 LOAD_FAST                0 (raw)
+           1526 LOAD_ATTR                7 (NULL|self + get)
+           1546 LOAD_CONST              29 ('thumbSha256')
+           1548 CALL                     1
+           1556 COPY                     1
+           1558 POP_JUMP_IF_TRUE         2 (to 1564)
+           1560 POP_TOP
+           1562 LOAD_CONST              19 ('')
+        >> 1564 CALL                     1
+           1572 LOAD_ATTR               15 (NULL|self + strip)
+           1592 CALL                     0
+           1600 LOAD_ATTR               17 (NULL|self + lower)
+           1620 CALL                     0
+           1628 STORE_FAST              16 (tsha)
+
+125        1630 LOAD_FAST               15 (thumb)
+           1632 LOAD_FAST               14 (out)
+           1634 LOAD_CONST              27 ('thumb')
+           1636 STORE_SUBSCR
+
+126        1640 LOAD_GLOBAL             42 (_HEX)
+           1650 LOAD_ATTR               45 (NULL|self + match)
+           1670 LOAD_FAST               16 (tsha)
+           1672 CALL                     1
+           1680 POP_JUMP_IF_FALSE        5 (to 1692)
+
+127        1682 LOAD_FAST               16 (tsha)
+           1684 LOAD_FAST               14 (out)
+           1686 LOAD_CONST              29 ('thumbSha256')
+           1688 STORE_SUBSCR
+
+128     >> 1692 BUILD_LIST               0
+           1694 STORE_FAST              17 (tags)
+
+129        1696 LOAD_FAST                0 (raw)
+           1698 LOAD_ATTR                7 (NULL|self + get)
+           1718 LOAD_CONST              30 ('tags')
+           1720 CALL                     1
+           1728 COPY                     1
+           1730 POP_JUMP_IF_TRUE         2 (to 1736)
+           1732 POP_TOP
+           1734 BUILD_LIST               0
+        >> 1736 GET_ITER
+        >> 1738 FOR_ITER               105 (to 1952)
+           1742 STORE_FAST              18 (t)
+
+130        1744 LOAD_GLOBAL              9 (NULL + str)
+           1754 LOAD_FAST               18 (t)
+           1756 COPY                     1
+           1758 POP_JUMP_IF_TRUE         2 (to 1764)
+           1760 POP_TOP
+           1762 LOAD_CONST              19 ('')
+        >> 1764 CALL                     1
+           1772 LOAD_ATTR               15 (NULL|self + strip)
+           1792 CALL                     0
+           1800 LOAD_ATTR               17 (NULL|self + lower)
+           1820 CALL                     0
+           1828 LOAD_ATTR               53 (NULL|self + replace)
+           1848 LOAD_CONST              31 (' ')
+           1850 LOAD_CONST              32 ('-')
+           1852 CALL                     2
+           1860 STORE_FAST              19 (tag)
+
+131        1862 LOAD_GLOBAL             54 (_TAG)
+           1872 LOAD_ATTR               45 (NULL|self + match)
+           1892 LOAD_FAST               19 (tag)
+           1894 CALL                     1
+           1902 POP_JUMP_IF_TRUE         1 (to 1906)
+           1904 JUMP_BACKWARD           84 (to 1738)
+        >> 1906 LOAD_FAST               19 (tag)
+           1908 LOAD_FAST               17 (tags)
+           1910 CONTAINS_OP              1
+           1912 POP_JUMP_IF_TRUE         1 (to 1916)
+           1914 JUMP_BACKWARD           89 (to 1738)
+
+132     >> 1916 LOAD_FAST               17 (tags)
+           1918 LOAD_ATTR               51 (NULL|self + append)
+           1938 LOAD_FAST               19 (tag)
+           1940 CALL                     1
+           1948 POP_TOP
+           1950 JUMP_BACKWARD          107 (to 1738)
+
+129     >> 1952 END_FOR
+
+133        1954 LOAD_GLOBAL             57 (NULL + len)
+           1964 LOAD_FAST               17 (tags)
+           1966 CALL                     1
+           1974 LOAD_GLOBAL             58 (MAX_TAGS)
+           1984 COMPARE_OP              68 (>)
+           1988 POP_JUMP_IF_FALSE       36 (to 2062)
+
+134        1990 LOAD_FAST                4 (problems)
+           1992 LOAD_ATTR               51 (NULL|self + append)
+           2012 LOAD_FAST                2 (where)
+           2014 FORMAT_VALUE             0
+           2016 LOAD_CONST              33 (': only the first ')
+           2018 LOAD_GLOBAL             58 (MAX_TAGS)
+           2028 FORMAT_VALUE             0
+           2030 LOAD_CONST              34 (' tags are kept')
+           2032 BUILD_STRING             4
+           2034 CALL                     1
+           2042 POP_TOP
+
+135        2044 LOAD_FAST               17 (tags)
+           2046 LOAD_CONST               1 (None)
+           2048 LOAD_GLOBAL             58 (MAX_TAGS)
+           2058 BINARY_SLICE
+           2060 STORE_FAST              17 (tags)
+
+136     >> 2062 LOAD_FAST               17 (tags)
+           2064 LOAD_FAST               14 (out)
+           2066 LOAD_CONST              30 ('tags')
+           2068 STORE_SUBSCR
+
+137        2072 LOAD_FAST                1 (category)
+           2074 LOAD_CONST              35 ('tracers')
+           2076 COMPARE_OP              40 (==)
+           2080 POP_JUMP_IF_FALSE       39 (to 2160)
+           2082 LOAD_GLOBAL              1 (NULL + isinstance)
+           2092 LOAD_FAST                0 (raw)
+           2094 LOAD_ATTR                7 (NULL|self + get)
+           2114 LOAD_CONST              36 ('settings')
+           2116 CALL                     1
+           2124 LOAD_GLOBAL              2 (dict)
+           2134 CALL                     2
+           2142 POP_JUMP_IF_FALSE        8 (to 2160)
+
+138        2144 LOAD_FAST                0 (raw)
+           2146 LOAD_CONST              36 ('settings')
+           2148 BINARY_SUBSCR
+           2152 LOAD_FAST               14 (out)
+           2154 LOAD_CONST              36 ('settings')
+           2156 STORE_SUBSCR
+
+139     >> 2160 LOAD_FAST                0 (raw)
+           2162 LOAD_ATTR                7 (NULL|self + get)
+           2182 LOAD_CONST              37 ('width')
+           2184 CALL                     1
+           2192 POP_JUMP_IF_FALSE       57 (to 2308)
+           2194 LOAD_FAST                0 (raw)
+           2196 LOAD_ATTR                7 (NULL|self + get)
+           2216 LOAD_CONST              38 ('height')
+           2218 CALL                     1
+           2226 POP_JUMP_IF_FALSE       40 (to 2308)
+
+140        2228 NOP
+
+141        2230 LOAD_GLOBAL             31 (NULL + int)
+           2240 LOAD_FAST                0 (raw)
+           2242 LOAD_CONST              37 ('width')
+           2244 BINARY_SUBSCR
+           2248 CALL                     1
+           2256 LOAD_GLOBAL             31 (NULL + int)
+           2266 LOAD_FAST                0 (raw)
+           2268 LOAD_CONST              38 ('height')
+           2270 BINARY_SUBSCR
+           2274 CALL                     1
+           2282 SWAP                     2
+           2284 LOAD_FAST               14 (out)
+           2286 LOAD_CONST              37 ('width')
+           2288 STORE_SUBSCR
+           2292 LOAD_FAST               14 (out)
+           2294 LOAD_CONST              38 ('height')
+           2296 STORE_SUBSCR
+
+144        2300 LOAD_FAST               14 (out)
+           2302 LOAD_FAST                4 (problems)
+           2304 BUILD_TUPLE              2
+           2306 RETURN_VALUE
+        >> 2308 LOAD_FAST               14 (out)
+           2310 LOAD_FAST                4 (problems)
+           2312 BUILD_TUPLE              2
+           2314 RETURN_VALUE
+        >> 2316 PUSH_EXC_INFO
+
+ 95        2318 LOAD_GLOBAL             32 (TypeError)
+           2328 LOAD_GLOBAL             34 (ValueError)
+           2338 BUILD_TUPLE              2
+           2340 CHECK_EXC_MATCH
+           2342 POP_JUMP_IF_FALSE        6 (to 2356)
+           2344 POP_TOP
+
+ 96        2346 LOAD_CONST              13 (0)
+           2348 STORE_FAST               9 (frames)
+           2350 POP_EXCEPT
+           2352 EXTENDED_ARG             3
+           2354 JUMP_BACKWARD          833 (to 690)
+
+ 95     >> 2356 RERAISE                  0
+        >> 2358 COPY                     3
+           2360 POP_EXCEPT
+           2362 RERAISE                  1
+        >> 2364 PUSH_EXC_INFO
+
+107        2366 LOAD_GLOBAL             32 (TypeError)
+           2376 LOAD_GLOBAL             34 (ValueError)
+           2386 BUILD_TUPLE              2
+           2388 CHECK_EXC_MATCH
+           2390 POP_JUMP_IF_FALSE        6 (to 2404)
+           2392 POP_TOP
+
+108        2394 LOAD_CONST              13 (0)
+           2396 STORE_FAST              12 (size)
+           2398 POP_EXCEPT
+           2400 EXTENDED_ARG             2
+           2402 JUMP_BACKWARD          641 (to 1122)
+
+107     >> 2404 RERAISE                  0
+        >> 2406 COPY                     3
+           2408 POP_EXCEPT
+           2410 RERAISE                  1
+        >> 2412 PUSH_EXC_INFO
+
+113        2414 LOAD_GLOBAL             32 (TypeError)
+           2424 LOAD_GLOBAL             34 (ValueError)
+           2434 BUILD_TUPLE              2
+           2436 CHECK_EXC_MATCH
+           2438 POP_JUMP_IF_FALSE        6 (to 2452)
+           2440 POP_TOP
+
+114        2442 LOAD_CONST              13 (0)
+           2444 STORE_FAST              13 (version)
+           2446 POP_EXCEPT
+           2448 EXTENDED_ARG             2
+           2450 JUMP_BACKWARD          606 (to 1240)
+
+113     >> 2452 RERAISE                  0
+        >> 2454 COPY                     3
+           2456 POP_EXCEPT
+           2458 RERAISE                  1
+        >> 2460 PUSH_EXC_INFO
+
+142        2462 LOAD_GLOBAL             32 (TypeError)
+           2472 LOAD_GLOBAL             34 (ValueError)
+           2482 BUILD_TUPLE              2
+           2484 CHECK_EXC_MATCH
+           2486 POP_JUMP_IF_FALSE        6 (to 2500)
+           2488 POP_TOP
+
+143        2490 POP_EXCEPT
+
+144        2492 LOAD_FAST               14 (out)
+           2494 LOAD_FAST                4 (problems)
+           2496 BUILD_TUPLE              2
+           2498 RETURN_VALUE
+
+142     >> 2500 RERAISE                  0
+        >> 2502 COPY                     3
+           2504 POP_EXCEPT
+           2506 RERAISE                  1
+ExceptionTable:
+  636 to 688 -> 2316 [0]
+  1062 to 1120 -> 2364 [0]
+  1186 to 1238 -> 2412 [0]
+  2230 to 2298 -> 2460 [0]
+  2316 to 2348 -> 2358 [1] lasti
+  2356 to 2356 -> 2358 [1] lasti
+  2364 to 2396 -> 2406 [1] lasti
+  2404 to 2404 -> 2406 [1] lasti
+  2412 to 2444 -> 2454 [1] lasti
+  2452 to 2452 -> 2454 [1] lasti
+  2460 to 2488 -> 2502 [1] lasti
+  2500 to 2500 -> 2502 [1] lasti
+
+======================================================================
+NESTED: _json
+======================================================================
+147           0 RESUME                   0
+
+148           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (text)
+             14 LOAD_GLOBAL              2 (bytes)
+             24 LOAD_GLOBAL              4 (bytearray)
+             34 BUILD_TUPLE              2
+             36 CALL                     2
+             44 POP_JUMP_IF_FALSE       61 (to 168)
+
+149          46 LOAD_GLOBAL              7 (NULL + len)
+             56 LOAD_FAST                0 (text)
+             58 CALL                     1
+             66 LOAD_FAST                1 (limit)
+             68 COMPARE_OP              68 (>)
+             72 POP_JUMP_IF_FALSE       18 (to 110)
+
+150          74 LOAD_GLOBAL              9 (NULL + ManifestError)
+             84 LOAD_CONST               1 ('the ')
+             86 LOAD_FAST                2 (what)
+             88 FORMAT_VALUE             0
+             90 LOAD_CONST               2 (' is over ')
+             92 LOAD_FAST                1 (limit)
+             94 FORMAT_VALUE             0
+             96 LOAD_CONST               3 (' bytes')
+             98 BUILD_STRING             5
+            100 CALL                     1
+            108 RAISE_VARARGS            1
+
+151     >>  110 LOAD_GLOBAL              3 (NULL + bytes)
+            120 LOAD_FAST                0 (text)
+            122 CALL                     1
+            130 LOAD_ATTR               11 (NULL|self + decode)
+            150 LOAD_CONST               4 ('utf-8-sig')
+            152 LOAD_CONST               5 ('replace')
+            154 KW_NAMES                 6 (('errors',))
+            156 CALL                     2
+            164 STORE_FAST               0 (text)
+            166 JUMP_FORWARD            48 (to 264)
+
+152     >>  168 LOAD_GLOBAL              1 (NULL + isinstance)
+            178 LOAD_FAST                0 (text)
+            180 LOAD_GLOBAL             12 (str)
+            190 CALL                     2
+            198 POP_JUMP_IF_FALSE       32 (to 264)
+            200 LOAD_GLOBAL              7 (NULL + len)
+            210 LOAD_FAST                0 (text)
+            212 CALL                     1
+            220 LOAD_FAST                1 (limit)
+            222 COMPARE_OP              68 (>)
+            226 POP_JUMP_IF_FALSE       18 (to 264)
+
+153         228 LOAD_GLOBAL              9 (NULL + ManifestError)
+            238 LOAD_CONST               1 ('the ')
+            240 LOAD_FAST                2 (what)
+            242 FORMAT_VALUE             0
+            244 LOAD_CONST               2 (' is over ')
+            246 LOAD_FAST                1 (limit)
+            248 FORMAT_VALUE             0
+            250 LOAD_CONST               3 (' bytes')
+            252 BUILD_STRING             5
+            254 CALL                     1
+            262 RAISE_VARARGS            1
+
+154     >>  264 LOAD_GLOBAL              1 (NULL + isinstance)
+            274 LOAD_FAST                0 (text)
+            276 LOAD_GLOBAL             14 (dict)
+            286 CALL                     2
+            294 POP_JUMP_IF_FALSE        2 (to 300)
+
+155         296 LOAD_FAST                0 (text)
+            298 RETURN_VALUE
+
+156     >>  300 NOP
+
+157         302 LOAD_GLOBAL             17 (NULL + json)
+            312 LOAD_ATTR               18 (loads)
+            332 LOAD_FAST                0 (text)
+            334 CALL                     1
+            342 STORE_FAST               3 (data)
+
+160         344 LOAD_GLOBAL              1 (NULL + isinstance)
+            354 LOAD_FAST                3 (data)
+            356 LOAD_GLOBAL             14 (dict)
+            366 CALL                     2
+            374 POP_JUMP_IF_TRUE        15 (to 406)
+
+161         376 LOAD_GLOBAL              9 (NULL + ManifestError)
+            386 LOAD_CONST               1 ('the ')
+            388 LOAD_FAST                2 (what)
+            390 FORMAT_VALUE             0
+            392 LOAD_CONST               8 (' is not a JSON object')
+            394 BUILD_STRING             3
+            396 CALL                     1
+            404 RAISE_VARARGS            1
+
+162     >>  406 LOAD_FAST                3 (data)
+            408 RETURN_VALUE
+        >>  410 PUSH_EXC_INFO
+
+158         412 LOAD_GLOBAL             20 (TypeError)
+            422 LOAD_GLOBAL             22 (ValueError)
+            432 BUILD_TUPLE              2
+            434 CHECK_EXC_MATCH
+            436 POP_JUMP_IF_FALSE       17 (to 472)
+            438 POP_TOP
+
+159         440 LOAD_GLOBAL              9 (NULL + ManifestError)
+            450 LOAD_CONST               1 ('the ')
+            452 LOAD_FAST                2 (what)
+            454 FORMAT_VALUE             0
+            456 LOAD_CONST               7 (' is not valid JSON')
+            458 BUILD_STRING             3
+            460 CALL                     1
+            468 LOAD_CONST               0 (None)
+            470 RAISE_VARARGS            2
+
+158     >>  472 RERAISE                  0
+        >>  474 COPY                     3
+            476 POP_EXCEPT
+            478 RERAISE                  1
+ExceptionTable:
+  302 to 342 -> 410 [0]
+  410 to 472 -> 474 [1] lasti
+
+======================================================================
+NESTED: read_manifest
+======================================================================
+165           0 RESUME                   0
+
+167           2 LOAD_GLOBAL              1 (NULL + _json)
+             12 LOAD_FAST                0 (text)
+             14 LOAD_GLOBAL              2 (MAX_MANIFEST_BYTES)
+             24 LOAD_CONST               1 ('manifest')
+             26 CALL                     3
+             34 STORE_FAST               2 (data)
+
+168          36 LOAD_FAST                2 (data)
+             38 LOAD_ATTR                5 (NULL|self + get)
+             58 LOAD_CONST               2 ('schema')
+             60 CALL                     1
+             68 LOAD_GLOBAL              6 (SCHEMA)
+             78 COMPARE_OP              55 (!=)
+             82 POP_JUMP_IF_FALSE       36 (to 156)
+
+169          84 LOAD_GLOBAL              9 (NULL + ManifestError)
+             94 LOAD_CONST               3 ('the manifest schema is ')
+             96 LOAD_FAST                2 (data)
+             98 LOAD_ATTR                5 (NULL|self + get)
+            118 LOAD_CONST               2 ('schema')
+            120 CALL                     1
+            128 FORMAT_VALUE             2 (repr)
+            130 LOAD_CONST               4 (', expected ')
+            132 LOAD_GLOBAL              6 (SCHEMA)
+            142 FORMAT_VALUE             0
+            144 BUILD_STRING             4
+            146 CALL                     1
+            154 RAISE_VARARGS            1
+
+170     >>  156 LOAD_GLOBAL             11 (NULL + clean_id)
+            166 LOAD_FAST                2 (data)
+            168 LOAD_ATTR                5 (NULL|self + get)
+            188 LOAD_CONST               5 ('category')
+            190 CALL                     1
+            198 CALL                     1
+            206 STORE_FAST               3 (cat)
+
+171         208 LOAD_FAST                3 (cat)
+            210 POP_JUMP_IF_FALSE       21 (to 254)
+            212 LOAD_GLOBAL             13 (NULL + effects)
+            222 LOAD_ATTR               14 (category)
+            242 LOAD_FAST                3 (cat)
+            244 CALL                     1
+            252 POP_JUMP_IF_TRUE        30 (to 314)
+
+172     >>  254 LOAD_GLOBAL              9 (NULL + ManifestError)
+            264 LOAD_CONST               6 ('the manifest category ')
+            266 LOAD_FAST                2 (data)
+            268 LOAD_ATTR                5 (NULL|self + get)
+            288 LOAD_CONST               5 ('category')
+            290 CALL                     1
+            298 FORMAT_VALUE             2 (repr)
+            300 LOAD_CONST               7 (' is not a known library')
+            302 BUILD_STRING             3
+            304 CALL                     1
+            312 RAISE_VARARGS            1
+
+173     >>  314 LOAD_FAST                1 (category)
+            316 POP_JUMP_IF_FALSE       22 (to 362)
+            318 LOAD_FAST                3 (cat)
+            320 LOAD_FAST                1 (category)
+            322 COMPARE_OP              55 (!=)
+            326 POP_JUMP_IF_FALSE       17 (to 362)
+
+174         328 LOAD_GLOBAL              9 (NULL + ManifestError)
+            338 LOAD_CONST               8 ('the manifest is for ')
+            340 LOAD_FAST                3 (cat)
+            342 FORMAT_VALUE             0
+            344 LOAD_CONST               4 (', expected ')
+            346 LOAD_FAST                1 (category)
+            348 FORMAT_VALUE             0
+            350 BUILD_STRING             4
+            352 CALL                     1
+            360 RAISE_VARARGS            1
+
+175     >>  362 LOAD_FAST                2 (data)
+            364 LOAD_ATTR                5 (NULL|self + get)
+            384 LOAD_CONST               9 ('entries')
+            386 CALL                     1
+            394 STORE_FAST               4 (raw)
+
+176         396 LOAD_GLOBAL             17 (NULL + isinstance)
+            406 LOAD_FAST                4 (raw)
+            408 LOAD_GLOBAL             18 (list)
+            418 CALL                     2
+            426 POP_JUMP_IF_TRUE        11 (to 450)
+
+177         428 LOAD_GLOBAL              9 (NULL + ManifestError)
+            438 LOAD_CONST              10 ('the manifest has no entries list')
+            440 CALL                     1
+            448 RAISE_VARARGS            1
+
+178     >>  450 BUILD_LIST               0
+            452 STORE_FAST               5 (problems)
+
+179         454 LOAD_GLOBAL             21 (NULL + len)
+            464 LOAD_FAST                4 (raw)
+            466 CALL                     1
+            474 LOAD_GLOBAL             22 (MAX_ENTRIES_PER_PAGE)
+            484 COMPARE_OP              68 (>)
+            488 POP_JUMP_IF_FALSE       34 (to 558)
+
+180         490 LOAD_FAST                5 (problems)
+            492 LOAD_ATTR               25 (NULL|self + append)
+            512 LOAD_CONST              11 ('only the first ')
+            514 LOAD_GLOBAL             22 (MAX_ENTRIES_PER_PAGE)
+            524 FORMAT_VALUE             0
+            526 LOAD_CONST              12 (' entries of this page are read')
+            528 BUILD_STRING             3
+            530 CALL                     1
+            538 POP_TOP
+
+181         540 LOAD_FAST                4 (raw)
+            542 LOAD_CONST              13 (None)
+            544 LOAD_GLOBAL             22 (MAX_ENTRIES_PER_PAGE)
+            554 BINARY_SLICE
+            556 STORE_FAST               4 (raw)
+
+182     >>  558 BUILD_LIST               0
+            560 STORE_FAST               6 (entries)
+
+183         562 LOAD_GLOBAL             27 (NULL + set)
+            572 CALL                     0
+            580 STORE_FAST               7 (seen)
+
+184         582 LOAD_GLOBAL             29 (NULL + enumerate)
+            592 LOAD_FAST                4 (raw)
+            594 CALL                     1
+            602 GET_ITER
+        >>  604 FOR_ITER               110 (to 828)
+            608 UNPACK_SEQUENCE          2
+            612 STORE_FAST               8 (i)
+            614 STORE_FAST               9 (item)
+
+185         616 LOAD_GLOBAL             31 (NULL + read_entry)
+            626 LOAD_FAST                9 (item)
+            628 LOAD_FAST                3 (cat)
+            630 LOAD_CONST              14 ('entry ')
+            632 LOAD_FAST                8 (i)
+            634 LOAD_CONST              15 (1)
+            636 BINARY_OP                0 (+)
+            640 FORMAT_VALUE             0
+            642 BUILD_STRING             2
+            644 CALL                     3
+            652 UNPACK_SEQUENCE          2
+            656 STORE_FAST              10 (entry)
+            658 STORE_FAST              11 (p)
+
+186         660 LOAD_FAST                5 (problems)
+            662 LOAD_FAST               11 (p)
+            664 BINARY_OP               13 (+=)
+            668 STORE_FAST               5 (problems)
+
+187         670 LOAD_FAST               10 (entry)
+            672 POP_JUMP_IF_NOT_NONE     1 (to 676)
+
+188         674 JUMP_BACKWARD           36 (to 604)
+
+189     >>  676 LOAD_FAST               10 (entry)
+            678 LOAD_CONST              16 ('id')
+            680 BINARY_SUBSCR
+            684 LOAD_FAST                7 (seen)
+            686 CONTAINS_OP              0
+            688 POP_JUMP_IF_FALSE       31 (to 752)
+
+190         690 LOAD_FAST                5 (problems)
+            692 LOAD_ATTR               25 (NULL|self + append)
+            712 LOAD_CONST              14 ('entry ')
+            714 LOAD_FAST                8 (i)
+            716 LOAD_CONST              15 (1)
+            718 BINARY_OP                0 (+)
+            722 FORMAT_VALUE             0
+            724 LOAD_CONST              17 (' (')
+            726 LOAD_FAST               10 (entry)
+            728 LOAD_CONST              16 ('id')
+            730 BINARY_SUBSCR
+            734 FORMAT_VALUE             0
+            736 LOAD_CONST              18 ('): the id is used twice, the first one is kept')
+            738 BUILD_STRING             5
+            740 CALL                     1
+            748 POP_TOP
+
+191         750 JUMP_BACKWARD           74 (to 604)
+
+192     >>  752 LOAD_FAST                7 (seen)
+            754 LOAD_ATTR               33 (NULL|self + add)
+            774 LOAD_FAST               10 (entry)
+            776 LOAD_CONST              16 ('id')
+            778 BINARY_SUBSCR
+            782 CALL                     1
+            790 POP_TOP
+
+193         792 LOAD_FAST                6 (entries)
+            794 LOAD_ATTR               25 (NULL|self + append)
+            814 LOAD_FAST               10 (entry)
+            816 CALL                     1
+            824 POP_TOP
+            826 JUMP_BACKWARD          112 (to 604)
+
+184     >>  828 END_FOR
+
+194         830 NOP
+
+195         832 LOAD_GLOBAL             35 (NULL + max)
+            842 LOAD_CONST              15 (1)
+            844 LOAD_GLOBAL             37 (NULL + int)
+            854 LOAD_FAST                2 (data)
+            856 LOAD_ATTR                5 (NULL|self + get)
+            876 LOAD_CONST              19 ('version')
+            878 LOAD_CONST              15 (1)
+            880 CALL                     2
+            888 CALL                     1
+            896 CALL                     2
+            904 STORE_FAST              12 (version)
+
+198     >>  906 LOAD_FAST                2 (data)
+            908 LOAD_ATTR                5 (NULL|self + get)
+            928 LOAD_CONST              20 ('next')
+            930 CALL                     1
+            938 POP_JUMP_IF_FALSE       26 (to 992)
+            940 LOAD_GLOBAL             43 (NULL + clean_rel)
+            950 LOAD_FAST                2 (data)
+            952 LOAD_ATTR                5 (NULL|self + get)
+            972 LOAD_CONST              20 ('next')
+            974 CALL                     1
+            982 CALL                     1
+            990 JUMP_FORWARD             1 (to 994)
+        >>  992 LOAD_CONST              13 (None)
+        >>  994 STORE_FAST              13 (nxt)
+
+199         996 LOAD_FAST                3 (cat)
+            998 LOAD_FAST               12 (version)
+           1000 LOAD_FAST                6 (entries)
+           1002 LOAD_FAST                5 (problems)
+           1004 LOAD_FAST               13 (nxt)
+           1006 LOAD_CONST              21 (('category', 'version', 'entries', 'problems', 'next'))
+           1008 BUILD_CONST_KEY_MAP      5
+           1010 RETURN_VALUE
+        >> 1012 PUSH_EXC_INFO
+
+196        1014 LOAD_GLOBAL             38 (TypeError)
+           1024 LOAD_GLOBAL             40 (ValueError)
+           1034 BUILD_TUPLE              2
+           1036 CHECK_EXC_MATCH
+           1038 POP_JUMP_IF_FALSE        5 (to 1050)
+           1040 POP_TOP
+
+197        1042 LOAD_CONST              15 (1)
+           1044 STORE_FAST              12 (version)
+           1046 POP_EXCEPT
+           1048 JUMP_BACKWARD           72 (to 906)
+
+196     >> 1050 RERAISE                  0
+        >> 1052 COPY                     3
+           1054 POP_EXCEPT
+           1056 RERAISE                  1
+ExceptionTable:
+  832 to 904 -> 1012 [0]
+  1012 to 1044 -> 1052 [1] lasti
+  1050 to 1050 -> 1052 [1] lasti
+
+======================================================================
+NESTED: read_index
+======================================================================
+202           0 RESUME                   0
+
+204           2 LOAD_GLOBAL              1 (NULL + _json)
+             12 LOAD_FAST                0 (text)
+             14 LOAD_GLOBAL              2 (MAX_INDEX_BYTES)
+             24 LOAD_CONST               1 ('library index')
+             26 CALL                     3
+             34 STORE_FAST               1 (data)
+
+205          36 LOAD_FAST                1 (data)
+             38 LOAD_ATTR                5 (NULL|self + get)
+             58 LOAD_CONST               2 ('schema')
+             60 CALL                     1
+             68 LOAD_GLOBAL              6 (INDEX_SCHEMA)
+             78 COMPARE_OP              55 (!=)
+             82 POP_JUMP_IF_FALSE       36 (to 156)
+
+206          84 LOAD_GLOBAL              9 (NULL + ManifestError)
+             94 LOAD_CONST               3 ('the library index schema is ')
+             96 LOAD_FAST                1 (data)
+             98 LOAD_ATTR                5 (NULL|self + get)
+            118 LOAD_CONST               2 ('schema')
+            120 CALL                     1
+            128 FORMAT_VALUE             2 (repr)
+            130 LOAD_CONST               4 (', expected ')
+            132 LOAD_GLOBAL              6 (INDEX_SCHEMA)
+            142 FORMAT_VALUE             0
+            144 BUILD_STRING             4
+            146 CALL                     1
+            154 RAISE_VARARGS            1
+
+207     >>  156 BUILD_LIST               0
+            158 STORE_FAST               2 (rows)
+
+208         160 BUILD_LIST               0
+            162 STORE_FAST               3 (problems)
+
+209         164 LOAD_GLOBAL             11 (NULL + enumerate)
+            174 LOAD_FAST                1 (data)
+            176 LOAD_ATTR                5 (NULL|self + get)
+            196 LOAD_CONST               5 ('categories')
+            198 CALL                     1
+            206 COPY                     1
+            208 POP_JUMP_IF_TRUE         2 (to 214)
+            210 POP_TOP
+            212 BUILD_LIST               0
+        >>  214 CALL                     1
+            222 GET_ITER
+        >>  224 EXTENDED_ARG             1
+            226 FOR_ITER               398 (to 1026)
+            230 UNPACK_SEQUENCE          2
+            234 STORE_FAST               4 (i)
+            236 STORE_FAST               5 (raw)
+
+210         238 LOAD_GLOBAL             13 (NULL + isinstance)
+            248 LOAD_FAST                5 (raw)
+            250 LOAD_GLOBAL             14 (dict)
+            260 CALL                     2
+            268 POP_JUMP_IF_TRUE        25 (to 320)
+
+211         270 LOAD_FAST                3 (problems)
+            272 LOAD_ATTR               17 (NULL|self + append)
+            292 LOAD_CONST               6 ('category ')
+            294 LOAD_FAST                4 (i)
+            296 LOAD_CONST               7 (1)
+            298 BINARY_OP                0 (+)
+            302 FORMAT_VALUE             0
+            304 LOAD_CONST               8 (' is not an object')
+            306 BUILD_STRING             3
+            308 CALL                     1
+            316 POP_TOP
+
+212         318 JUMP_BACKWARD           48 (to 224)
+
+213     >>  320 LOAD_GLOBAL             19 (NULL + clean_id)
+            330 LOAD_FAST                5 (raw)
+            332 LOAD_ATTR                5 (NULL|self + get)
+            352 LOAD_CONST               9 ('id')
+            354 CALL                     1
+            362 CALL                     1
+            370 STORE_FAST               6 (cid)
+
+214         372 LOAD_GLOBAL             21 (NULL + effects)
+            382 LOAD_ATTR               22 (category)
+            402 LOAD_FAST                6 (cid)
+            404 COPY                     1
+            406 POP_JUMP_IF_TRUE         2 (to 412)
+            408 POP_TOP
+            410 LOAD_CONST              10 ('')
+        >>  412 CALL                     1
+            420 STORE_FAST               7 (cat)
+
+215         422 LOAD_FAST                7 (cat)
+            424 POP_JUMP_IF_TRUE        43 (to 512)
+
+216         426 LOAD_FAST                3 (problems)
+            428 LOAD_ATTR               17 (NULL|self + append)
+            448 LOAD_CONST               6 ('category ')
+            450 LOAD_FAST                4 (i)
+            452 LOAD_CONST               7 (1)
+            454 BINARY_OP                0 (+)
+            458 FORMAT_VALUE             0
+            460 LOAD_CONST              11 (' (')
+            462 LOAD_FAST                5 (raw)
+            464 LOAD_ATTR                5 (NULL|self + get)
+            484 LOAD_CONST               9 ('id')
+            486 CALL                     1
+            494 FORMAT_VALUE             2 (repr)
+            496 LOAD_CONST              12 (') is not a known library, skipped')
+            498 BUILD_STRING             5
+            500 CALL                     1
+            508 POP_TOP
+
+217         510 JUMP_BACKWARD          144 (to 224)
+
+218     >>  512 LOAD_FAST                6 (cid)
+            514 LOAD_FAST                7 (cat)
+            516 LOAD_ATTR               24 (status)
+            536 LOAD_CONST              13 (('id', 'status'))
+            538 BUILD_CONST_KEY_MAP      2
+            540 STORE_FAST               8 (row)
+
+219         542 LOAD_FAST                5 (raw)
+            544 LOAD_ATTR                5 (NULL|self + get)
+            564 LOAD_CONST              14 ('manifest')
+            566 CALL                     1
+            574 POP_JUMP_IF_FALSE       26 (to 628)
+            576 LOAD_GLOBAL             27 (NULL + clean_rel)
+            586 LOAD_FAST                5 (raw)
+            588 LOAD_ATTR                5 (NULL|self + get)
+            608 LOAD_CONST              14 ('manifest')
+            610 CALL                     1
+            618 CALL                     1
+            626 JUMP_FORWARD             1 (to 630)
+        >>  628 LOAD_CONST              15 (None)
+        >>  630 STORE_FAST               9 (man)
+
+220         632 LOAD_FAST                9 (man)
+            634 POP_JUMP_IF_FALSE        5 (to 646)
+
+221         636 LOAD_FAST                9 (man)
+            638 LOAD_FAST                8 (row)
+            640 LOAD_CONST              14 ('manifest')
+            642 STORE_SUBSCR
+
+222     >>  646 NOP
+
+223         648 LOAD_GLOBAL             29 (NULL + max)
+            658 LOAD_CONST              16 (0)
+            660 LOAD_GLOBAL             31 (NULL + int)
+            670 LOAD_FAST                5 (raw)
+            672 LOAD_ATTR                5 (NULL|self + get)
+            692 LOAD_CONST              17 ('count')
+            694 CALL                     1
+            702 COPY                     1
+            704 POP_JUMP_IF_TRUE         2 (to 710)
+            706 POP_TOP
+            708 LOAD_CONST              16 (0)
+        >>  710 CALL                     1
+            718 CALL                     2
+            726 LOAD_FAST                8 (row)
+            728 LOAD_CONST              17 ('count')
+            730 STORE_SUBSCR
+
+224         734 LOAD_GLOBAL             29 (NULL + max)
+            744 LOAD_CONST               7 (1)
+            746 LOAD_GLOBAL             31 (NULL + int)
+            756 LOAD_FAST                5 (raw)
+            758 LOAD_ATTR                5 (NULL|self + get)
+            778 LOAD_CONST              18 ('version')
+            780 CALL                     1
+            788 COPY                     1
+            790 POP_JUMP_IF_TRUE         2 (to 796)
+            792 POP_TOP
+            794 LOAD_CONST               7 (1)
+        >>  796 CALL                     1
+            804 CALL                     2
+            812 LOAD_FAST                8 (row)
+            814 LOAD_CONST              18 ('version')
+            816 STORE_SUBSCR
+
+227     >>  820 LOAD_GLOBAL             37 (NULL + str)
+            830 LOAD_FAST                5 (raw)
+            832 LOAD_ATTR                5 (NULL|self + get)
+            852 LOAD_CONST              20 ('sha256')
+            854 CALL                     1
+            862 COPY                     1
+            864 POP_JUMP_IF_TRUE         2 (to 870)
+            866 POP_TOP
+            868 LOAD_CONST              10 ('')
+        >>  870 CALL                     1
+            878 LOAD_ATTR               39 (NULL|self + strip)
+            898 CALL                     0
+            906 LOAD_ATTR               41 (NULL|self + lower)
+            926 CALL                     0
+            934 STORE_FAST              10 (sha)
+
+228         936 LOAD_GLOBAL             42 (_HEX)
+            946 LOAD_ATTR               45 (NULL|self + match)
+            966 LOAD_FAST               10 (sha)
+            968 CALL                     1
+            976 POP_JUMP_IF_FALSE        5 (to 988)
+
+229         978 LOAD_FAST               10 (sha)
+            980 LOAD_FAST                8 (row)
+            982 LOAD_CONST              20 ('sha256')
+            984 STORE_SUBSCR
+
+230     >>  988 LOAD_FAST                2 (rows)
+            990 LOAD_ATTR               17 (NULL|self + append)
+           1010 LOAD_FAST                8 (row)
+           1012 CALL                     1
+           1020 POP_TOP
+           1022 EXTENDED_ARG             1
+           1024 JUMP_BACKWARD          401 (to 224)
+
+209     >> 1026 END_FOR
+
+231        1028 NOP
+
+232        1030 LOAD_GLOBAL             29 (NULL + max)
+           1040 LOAD_CONST               7 (1)
+           1042 LOAD_GLOBAL             31 (NULL + int)
+           1052 LOAD_FAST                1 (data)
+           1054 LOAD_ATTR                5 (NULL|self + get)
+           1074 LOAD_CONST              18 ('version')
+           1076 LOAD_CONST               7 (1)
+           1078 CALL                     2
+           1086 CALL                     1
+           1094 CALL                     2
+           1102 STORE_FAST              11 (version)
+
+235     >> 1104 LOAD_FAST               11 (version)
+           1106 LOAD_FAST                2 (rows)
+           1108 LOAD_FAST                3 (problems)
+           1110 LOAD_CONST              21 (('version', 'categories', 'problems'))
+           1112 BUILD_CONST_KEY_MAP      3
+           1114 RETURN_VALUE
+        >> 1116 PUSH_EXC_INFO
+
+225        1118 LOAD_GLOBAL             32 (TypeError)
+           1128 LOAD_GLOBAL             34 (ValueError)
+           1138 BUILD_TUPLE              2
+           1140 CHECK_EXC_MATCH
+           1142 POP_JUMP_IF_FALSE       14 (to 1172)
+           1144 POP_TOP
+
+226        1146 LOAD_CONST              19 ((0, 1))
+           1148 UNPACK_SEQUENCE          2
+           1152 LOAD_FAST                8 (row)
+           1154 LOAD_CONST              17 ('count')
+           1156 STORE_SUBSCR
+           1160 LOAD_FAST                8 (row)
+           1162 LOAD_CONST              18 ('version')
+           1164 STORE_SUBSCR
+           1168 POP_EXCEPT
+           1170 JUMP_BACKWARD          176 (to 820)
+
+225     >> 1172 RERAISE                  0
+        >> 1174 COPY                     3
+           1176 POP_EXCEPT
+           1178 RERAISE                  1
+        >> 1180 PUSH_EXC_INFO
+
+233        1182 LOAD_GLOBAL             32 (TypeError)
+           1192 LOAD_GLOBAL             34 (ValueError)
+           1202 BUILD_TUPLE              2
+           1204 CHECK_EXC_MATCH
+           1206 POP_JUMP_IF_FALSE        5 (to 1218)
+           1208 POP_TOP
+
+234        1210 LOAD_CONST               7 (1)
+           1212 STORE_FAST              11 (version)
+           1214 POP_EXCEPT
+           1216 JUMP_BACKWARD           57 (to 1104)
+
+233     >> 1218 RERAISE                  0
+        >> 1220 COPY                     3
+           1222 POP_EXCEPT
+           1224 RERAISE                  1
+ExceptionTable:
+  648 to 818 -> 1116 [1]
+  1030 to 1102 -> 1180 [0]
+  1116 to 1166 -> 1174 [2] lasti
+  1172 to 1172 -> 1174 [2] lasti
+  1180 to 1212 -> 1220 [1] lasti
+  1218 to 1218 -> 1220 [1] lasti
+
+======================================================================
+NESTED: manifest_text
+======================================================================
+238           0 RESUME                   0
+
+240           2 LOAD_CONST               1 (('id', 'label', 'kind', 'frames', 'blend', 'source', 'sha256', 'bytes', 'width', 'height', 'thumb', 'thumbSha256', 'tags', 'version', 'settings'))
+              4 STORE_FAST               4 (keep)
+
+242           6 LOAD_FAST                1 (entries)
+              8 GET_ITER
+             10 LOAD_FAST_AND_CLEAR      5 (e)
+             12 LOAD_FAST_AND_CLEAR      6 (k)
+             14 SWAP                     3
+             16 BUILD_LIST               0
+             18 SWAP                     2
+        >>   20 FOR_ITER                27 (to 78)
+             24 STORE_FAST               5 (e)
+             26 LOAD_FAST                4 (keep)
+             28 GET_ITER
+             30 LOAD_FAST_AND_CLEAR      6 (k)
+             32 SWAP                     2
+             34 BUILD_MAP                0
+             36 SWAP                     2
+        >>   38 FOR_ITER                13 (to 68)
+             42 STORE_FAST               6 (k)
+             44 LOAD_FAST                6 (k)
+             46 LOAD_FAST                5 (e)
+             48 CONTAINS_OP              0
+             50 POP_JUMP_IF_TRUE         1 (to 54)
+             52 JUMP_BACKWARD            8 (to 38)
+        >>   54 LOAD_FAST                6 (k)
+             56 LOAD_FAST                5 (e)
+             58 LOAD_FAST                6 (k)
+             60 BINARY_SUBSCR
+             64 MAP_ADD                  2
+             66 JUMP_BACKWARD           15 (to 38)
+        >>   68 END_FOR
+             70 SWAP                     2
+             72 STORE_FAST               6 (k)
+             74 LIST_APPEND              2
+             76 JUMP_BACKWARD           29 (to 20)
+        >>   78 END_FOR
+             80 STORE_FAST               7 (rows)
+             82 STORE_FAST               5 (e)
+             84 STORE_FAST               6 (k)
+
+243          86 LOAD_GLOBAL              0 (SCHEMA)
+             96 LOAD_FAST                0 (category)
+             98 LOAD_GLOBAL              3 (NULL + int)
+            108 LOAD_FAST                2 (version)
+            110 CALL                     1
+            118 LOAD_FAST                7 (rows)
+            120 LOAD_CONST               2 (('schema', 'category', 'version', 'entries'))
+            122 BUILD_CONST_KEY_MAP      4
+            124 STORE_FAST               8 (body)
+
+244         126 LOAD_FAST                3 (nxt)
+            128 POP_JUMP_IF_FALSE        5 (to 140)
+
+245         130 LOAD_FAST                3 (nxt)
+            132 LOAD_FAST                8 (body)
+            134 LOAD_CONST               3 ('next')
+            136 STORE_SUBSCR
+
+246     >>  140 LOAD_GLOBAL              5 (NULL + json)
+            150 LOAD_ATTR                6 (dumps)
+            170 LOAD_FAST                8 (body)
+            172 LOAD_CONST               4 (1)
+            174 LOAD_CONST               5 (True)
+            176 KW_NAMES                 6 (('indent', 'ensure_ascii'))
+            178 CALL                     3
+            186 LOAD_CONST               7 ('\n')
+            188 BINARY_OP                0 (+)
+            192 RETURN_VALUE
+        >>  194 SWAP                     2
+            196 POP_TOP
+
+242         198 SWAP                     2
+            200 STORE_FAST               6 (k)
+            202 RERAISE                  0
+        >>  204 SWAP                     2
+            206 POP_TOP
+            208 SWAP                     3
+            210 STORE_FAST               6 (k)
+            212 STORE_FAST               5 (e)
+            214 RERAISE                  0
+ExceptionTable:
+  16 to 32 -> 204 [3]
+  34 to 50 -> 194 [6]
+  54 to 68 -> 194 [6]
+  70 to 78 -> 204 [3]
+  194 to 202 -> 204 [3]
+
+======================================================================
+NESTED: index_text
+======================================================================
+249           0 RESUME                   0
+
+250           2 LOAD_GLOBAL              1 (NULL + json)
+             12 LOAD_ATTR                2 (dumps)
+             32 LOAD_GLOBAL              4 (INDEX_SCHEMA)
+             42 LOAD_GLOBAL              7 (NULL + int)
+             52 LOAD_FAST                1 (version)
+             54 CALL                     1
+             62 LOAD_FAST                0 (rows)
+             64 LOAD_CONST               1 (('schema', 'version', 'categories'))
+             66 BUILD_CONST_KEY_MAP      3
+
+251          68 LOAD_CONST               2 (1)
+             70 LOAD_CONST               3 (True)
+
+250          72 KW_NAMES                 4 (('indent', 'ensure_ascii'))
+             74 CALL                     3
+
+251          82 LOAD_CONST               5 ('\n')
+
+250          84 BINARY_OP                0 (+)
+             88 RETURN_VALUE

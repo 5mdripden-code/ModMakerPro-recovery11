@@ -1,0 +1,2737 @@
+"""Backups of a settings file, kept in ModMaker's own folder (never next to the game).
+
+Layout, one folder per target (``<home>/fps-backups/<target>/``):
+
+  original.xml           the file exactly as it was the FIRST time ModMaker changed it. Written once, never replaced
+                         or pruned, so "Restore original settings" always goes back to the player's own settings.
+  <stamp>-<reason>.xml   a copy taken right before every apply and every restore (so a restore can be undone too).
+  """
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Backups of a settings file, kept in ModMaker\'s own folder (never next to the game).\n\nLayout, one folder per target (``<home>/fps-backups/<target>/``):\n\n  original.xml           the file exactly as it was the FIRST time ModMaker changed it. Written once, never replaced\n                         or pruned, so "Restore original settings" always goes back to the player\'s own settings.\n  <stamp>-<reason>.xml   a copy taken right before every apply and every restore (so a restore can be undone too).\n                         The newest KEEP of these are kept.\n  manifest.json          what each file is: when, why, its SHA-256 and the settings path it came from.\n\nEvery copy is checked against its SHA-256 before it is restored.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 13           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 15          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (hashlib)
+             24 STORE_NAME               3 (hashlib)
+
+ 16          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (json)
+             32 STORE_NAME               4 (json)
+
+ 17          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (os)
+             40 STORE_NAME               5 (os)
+
+ 18          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               3 (None)
+             46 IMPORT_NAME              6 (time)
+             48 STORE_NAME               6 (time)
+
+ 19          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               4 (('Any', 'Dict', 'List', 'Optional'))
+             54 IMPORT_NAME              7 (typing)
+             56 IMPORT_FROM              8 (Any)
+             58 STORE_NAME               8 (Any)
+             60 IMPORT_FROM              9 (Dict)
+             62 STORE_NAME               9 (Dict)
+             64 IMPORT_FROM             10 (List)
+             66 STORE_NAME              10 (List)
+             68 IMPORT_FROM             11 (Optional)
+             70 STORE_NAME              11 (Optional)
+             72 POP_TOP
+
+ 21          74 LOAD_CONST               5 (10)
+             76 STORE_NAME              12 (KEEP)
+
+ 22          78 LOAD_CONST               6 ('original')
+             80 STORE_NAME              13 (ORIGINAL)
+
+ 23          82 LOAD_CONST               7 ('manifest.json')
+             84 STORE_NAME              14 (MANIFEST)
+
+ 26          86 LOAD_CONST              14 (('data', 'bytes', 'return', 'str'))
+             88 LOAD_CONST               8 (<code object sha256 at 0x000001EFB8C03770, file "modmaker\fps\backups.py", line 26>)
+             90 MAKE_FUNCTION            4 (annotations)
+             92 STORE_NAME              15 (sha256)
+
+ 30          94 LOAD_CONST              15 (('path', 'str', 'data', 'bytes', 'return', 'None'))
+             96 LOAD_CONST               9 (<code object atomic_write at 0x000001EFB89A20B0, file "modmaker\fps\backups.py", line 30>)
+             98 MAKE_FUNCTION            4 (annotations)
+            100 STORE_NAME              16 (atomic_write)
+
+ 49         102 LOAD_CONST              16 (('path', 'str', 'return', 'Optional[Dict[str, Any]]'))
+            104 LOAD_CONST              10 (<code object read_notes at 0x000001EFB870E470, file "modmaker\fps\backups.py", line 49>)
+            106 MAKE_FUNCTION            4 (annotations)
+            108 STORE_NAME              17 (read_notes)
+
+ 62         110 LOAD_CONST              17 (('path', 'str', 'return', 'None'))
+            112 LOAD_CONST              11 (<code object set_aside at 0x000001EFB87B8CB0, file "modmaker\fps\backups.py", line 62>)
+            114 MAKE_FUNCTION            4 (annotations)
+            116 STORE_NAME              18 (set_aside)
+
+ 68         118 PUSH_NULL
+            120 LOAD_BUILD_CLASS
+            122 LOAD_CONST              12 (<code object BackupStore at 0x000001EFB8BCE1F0, file "modmaker\fps\backups.py", line 68>)
+            124 MAKE_FUNCTION            0
+            126 LOAD_CONST              13 ('BackupStore')
+            128 CALL                     2
+            136 STORE_NAME              19 (BackupStore)
+            138 RETURN_CONST             3 (None)
+
+Disassembly of <code object sha256 at 0x000001EFB8C03770, file "modmaker\fps\backups.py", line 26>:
+ 26           0 RESUME                   0
+
+ 27           2 LOAD_GLOBAL              1 (NULL + hashlib)
+             12 LOAD_ATTR                2 (sha256)
+             32 LOAD_FAST                0 (data)
+             34 CALL                     1
+             42 LOAD_ATTR                5 (NULL|self + hexdigest)
+             62 CALL                     0
+             70 RETURN_VALUE
+
+Disassembly of <code object atomic_write at 0x000001EFB89A20B0, file "modmaker\fps\backups.py", line 30>:
+ 30           0 RESUME                   0
+
+ 32           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + dirname)
+             52 LOAD_FAST                0 (path)
+             54 CALL                     1
+             62 COPY                     1
+             64 POP_JUMP_IF_TRUE         2 (to 70)
+             66 POP_TOP
+             68 LOAD_CONST               1 ('.')
+        >>   70 STORE_FAST               2 (folder)
+
+ 33          72 LOAD_GLOBAL              1 (NULL + os)
+             82 LOAD_ATTR                6 (makedirs)
+            102 LOAD_FAST                2 (folder)
+            104 LOAD_CONST               2 (True)
+            106 KW_NAMES                 3 (('exist_ok',))
+            108 CALL                     2
+            116 POP_TOP
+
+ 34         118 LOAD_GLOBAL              0 (os)
+            128 LOAD_ATTR                2 (path)
+            148 LOAD_ATTR                9 (NULL|self + join)
+            168 LOAD_FAST                2 (folder)
+            170 LOAD_CONST               4 ('.%s.modmaker-tmp')
+            172 LOAD_GLOBAL              0 (os)
+            182 LOAD_ATTR                2 (path)
+            202 LOAD_ATTR               11 (NULL|self + basename)
+            222 LOAD_FAST                0 (path)
+            224 CALL                     1
+            232 BINARY_OP                6 (%)
+            236 CALL                     2
+            244 STORE_FAST               3 (tmp)
+
+ 35         246 LOAD_GLOBAL             13 (NULL + open)
+            256 LOAD_FAST                3 (tmp)
+            258 LOAD_CONST               5 ('wb')
+            260 CALL                     2
+            268 BEFORE_WITH
+            270 STORE_FAST               4 (fh)
+
+ 36         272 LOAD_FAST                4 (fh)
+            274 LOAD_ATTR               15 (NULL|self + write)
+            294 LOAD_FAST                1 (data)
+            296 CALL                     1
+            304 POP_TOP
+
+ 37         306 LOAD_FAST                4 (fh)
+            308 LOAD_ATTR               17 (NULL|self + flush)
+            328 CALL                     0
+            336 POP_TOP
+
+ 38         338 LOAD_GLOBAL              1 (NULL + os)
+            348 LOAD_ATTR               18 (fsync)
+            368 LOAD_FAST                4 (fh)
+            370 LOAD_ATTR               21 (NULL|self + fileno)
+            390 CALL                     0
+            398 CALL                     1
+            406 POP_TOP
+
+ 35         408 LOAD_CONST               6 (None)
+            410 LOAD_CONST               6 (None)
+            412 LOAD_CONST               6 (None)
+            414 CALL                     2
+            422 POP_TOP
+
+ 39     >>  424 NOP
+
+ 40         426 LOAD_GLOBAL              1 (NULL + os)
+            436 LOAD_ATTR               22 (replace)
+            456 LOAD_FAST                3 (tmp)
+            458 LOAD_FAST                0 (path)
+            460 CALL                     2
+            468 POP_TOP
+            470 RETURN_CONST             6 (None)
+
+ 35     >>  472 PUSH_EXC_INFO
+            474 WITH_EXCEPT_START
+            476 POP_JUMP_IF_TRUE         1 (to 480)
+            478 RERAISE                  2
+        >>  480 POP_TOP
+            482 POP_EXCEPT
+            484 POP_TOP
+            486 POP_TOP
+            488 JUMP_BACKWARD           33 (to 424)
+        >>  490 COPY                     3
+            492 POP_EXCEPT
+            494 RERAISE                  1
+        >>  496 PUSH_EXC_INFO
+
+ 41         498 LOAD_GLOBAL             24 (OSError)
+            508 CHECK_EXC_MATCH
+            510 POP_JUMP_IF_FALSE       39 (to 590)
+            512 POP_TOP
+
+ 42         514 NOP
+
+ 43         516 LOAD_GLOBAL              1 (NULL + os)
+            526 LOAD_ATTR               26 (remove)
+            546 LOAD_FAST                3 (tmp)
+            548 CALL                     1
+            556 POP_TOP
+
+ 46         558 RAISE_VARARGS            0
+        >>  560 PUSH_EXC_INFO
+
+ 44         562 LOAD_GLOBAL             24 (OSError)
+            572 CHECK_EXC_MATCH
+            574 POP_JUMP_IF_FALSE        3 (to 582)
+            576 POP_TOP
+
+ 45         578 POP_EXCEPT
+
+ 46         580 RAISE_VARARGS            0
+
+ 44     >>  582 RERAISE                  0
+        >>  584 COPY                     3
+            586 POP_EXCEPT
+            588 RERAISE                  1
+
+ 41     >>  590 RERAISE                  0
+        >>  592 COPY                     3
+            594 POP_EXCEPT
+            596 RERAISE                  1
+ExceptionTable:
+  270 to 406 -> 472 [1] lasti
+  426 to 468 -> 496 [0]
+  472 to 480 -> 490 [3] lasti
+  496 to 512 -> 592 [1] lasti
+  516 to 556 -> 560 [1]
+  558 to 558 -> 592 [1] lasti
+  560 to 576 -> 584 [2] lasti
+  578 to 580 -> 592 [1] lasti
+  582 to 582 -> 584 [2] lasti
+  584 to 590 -> 592 [1] lasti
+
+Disassembly of <code object read_notes at 0x000001EFB870E470, file "modmaker\fps\backups.py", line 49>:
+ 49           0 RESUME                   0
+
+ 52           2 NOP
+
+ 53           4 LOAD_GLOBAL              1 (NULL + open)
+             14 LOAD_FAST                0 (path)
+             16 LOAD_CONST               1 ('rb')
+             18 CALL                     2
+             26 BEFORE_WITH
+             28 STORE_FAST               1 (fh)
+
+ 54          30 LOAD_GLOBAL              3 (NULL + json)
+             40 LOAD_ATTR                4 (loads)
+             60 LOAD_FAST                1 (fh)
+             62 LOAD_ATTR                7 (NULL|self + read)
+             82 CALL                     0
+             90 LOAD_ATTR                9 (NULL|self + decode)
+            110 LOAD_CONST               2 ('utf-8')
+            112 CALL                     1
+            120 CALL                     1
+            128 STORE_FAST               2 (data)
+
+ 53         130 LOAD_CONST               3 (None)
+            132 LOAD_CONST               3 (None)
+            134 LOAD_CONST               3 (None)
+            136 CALL                     2
+            144 POP_TOP
+
+ 57     >>  146 LOAD_GLOBAL             13 (NULL + isinstance)
+            156 LOAD_FAST_CHECK          2 (data)
+            158 LOAD_GLOBAL             14 (dict)
+            168 CALL                     2
+            176 POP_JUMP_IF_TRUE        11 (to 200)
+
+ 58         178 LOAD_GLOBAL             17 (NULL + ValueError)
+            188 LOAD_CONST               4 ('no notes')
+            190 CALL                     1
+            198 RAISE_VARARGS            1
+
+ 59     >>  200 LOAD_FAST                2 (data)
+            202 RETURN_VALUE
+
+ 53     >>  204 PUSH_EXC_INFO
+            206 WITH_EXCEPT_START
+            208 POP_JUMP_IF_TRUE         1 (to 212)
+            210 RERAISE                  2
+        >>  212 POP_TOP
+            214 POP_EXCEPT
+            216 POP_TOP
+            218 POP_TOP
+            220 JUMP_BACKWARD           38 (to 146)
+        >>  222 COPY                     3
+            224 POP_EXCEPT
+            226 RERAISE                  1
+        >>  228 PUSH_EXC_INFO
+
+ 55         230 LOAD_GLOBAL             10 (FileNotFoundError)
+            240 CHECK_EXC_MATCH
+            242 POP_JUMP_IF_FALSE        3 (to 250)
+            244 POP_TOP
+
+ 56         246 POP_EXCEPT
+            248 RETURN_CONST             3 (None)
+
+ 55     >>  250 RERAISE                  0
+        >>  252 COPY                     3
+            254 POP_EXCEPT
+            256 RERAISE                  1
+ExceptionTable:
+  4 to 26 -> 228 [0]
+  28 to 128 -> 204 [1] lasti
+  130 to 144 -> 228 [0]
+  204 to 212 -> 222 [3] lasti
+  214 to 226 -> 228 [0]
+  228 to 244 -> 252 [1] lasti
+  250 to 250 -> 252 [1] lasti
+
+Disassembly of <code object set_aside at 0x000001EFB87B8CB0, file "modmaker\fps\backups.py", line 62>:
+ 62           0 RESUME                   0
+
+ 64           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + splitext)
+             52 LOAD_FAST                0 (path)
+             54 CALL                     1
+             62 UNPACK_SEQUENCE          2
+             66 STORE_FAST               1 (stem)
+             68 STORE_FAST               2 (ext)
+
+ 65          70 LOAD_GLOBAL              1 (NULL + os)
+             80 LOAD_ATTR                6 (replace)
+            100 LOAD_FAST                0 (path)
+            102 LOAD_FAST                1 (stem)
+            104 LOAD_CONST               1 ('-damaged')
+            106 BINARY_OP                0 (+)
+            110 LOAD_FAST                2 (ext)
+            112 BINARY_OP                0 (+)
+            116 CALL                     2
+            124 POP_TOP
+            126 RETURN_CONST             2 (None)
+
+Disassembly of <code object BackupStore at 0x000001EFB8BCE1F0, file "modmaker\fps\backups.py", line 68>:
+ 68           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('BackupStore')
+              8 STORE_NAME               2 (__qualname__)
+
+ 69          10 LOAD_NAME                3 (time)
+             12 LOAD_ATTR                6 (time)
+             32 BUILD_TUPLE              1
+             34 LOAD_CONST              12 (('folder', 'str', 'return', 'None'))
+             36 LOAD_CONST               1 (<code object __init__ at 0x000001EFB8A82090, file "modmaker\fps\backups.py", line 69>)
+             38 MAKE_FUNCTION            5 (defaults, annotations)
+             40 STORE_NAME               4 (__init__)
+
+ 74          42 LOAD_CONST              13 (('return', 'str'))
+             44 LOAD_CONST               2 (<code object _manifest_path at 0x000001EFB8BB3CF0, file "modmaker\fps\backups.py", line 74>)
+             46 MAKE_FUNCTION            4 (annotations)
+             48 STORE_NAME               5 (_manifest_path)
+
+ 77          50 LOAD_CONST              14 (('return', 'Dict[str, Any]'))
+             52 LOAD_CONST               3 (<code object manifest at 0x000001EFB87B2AD0, file "modmaker\fps\backups.py", line 77>)
+             54 MAKE_FUNCTION            4 (annotations)
+             56 STORE_NAME               6 (manifest)
+
+ 87          58 LOAD_CONST              15 (('data', 'Dict[str, Any]', 'return', 'None'))
+             60 LOAD_CONST               4 (<code object _save at 0x000001EFB87BB730, file "modmaker\fps\backups.py", line 87>)
+             62 MAKE_FUNCTION            4 (annotations)
+             64 STORE_NAME               7 (_save)
+
+ 91          66 LOAD_CONST              16 (('return', 'bool'))
+             68 LOAD_CONST               5 (<code object has_original at 0x000001EFB878F130, file "modmaker\fps\backups.py", line 91>)
+             70 MAKE_FUNCTION            4 (annotations)
+             72 STORE_NAME               8 (has_original)
+
+ 95          74 LOAD_CONST              17 (('data', 'bytes', 'reason', 'str', 'source', 'str', 'return', 'Dict[str, Any]'))
+             76 LOAD_CONST               6 (<code object take at 0x000001EFB8A62CA0, file "modmaker\fps\backups.py", line 95>)
+             78 MAKE_FUNCTION            4 (annotations)
+             80 STORE_NAME               9 (take)
+
+124          82 LOAD_CONST              18 (('return', 'Optional[bytes]'))
+             84 LOAD_CONST               7 (<code object first_copy at 0x000001EFB8773330, file "modmaker\fps\backups.py", line 124>)
+             86 MAKE_FUNCTION            4 (annotations)
+             88 STORE_NAME              10 (first_copy)
+
+134          90 LOAD_CONST              19 (('backup_id', 'str', 'return', 'Optional[Dict[str, Any]]'))
+             92 LOAD_CONST               8 (<code object entry at 0x000001EFB8BFDD10, file "modmaker\fps\backups.py", line 134>)
+             94 MAKE_FUNCTION            4 (annotations)
+             96 STORE_NAME              11 (entry)
+
+143          98 LOAD_CONST              20 (('backup_id', 'str', 'return', 'bytes'))
+            100 LOAD_CONST               9 (<code object read at 0x000001EFB871AC30, file "modmaker\fps\backups.py", line 143>)
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME              12 (read)
+
+154         106 LOAD_CONST              21 (('return', 'List[Dict[str, Any]]'))
+            108 LOAD_CONST              10 (<code object listing at 0x000001EFB8D31F50, file "modmaker\fps\backups.py", line 154>)
+            110 MAKE_FUNCTION            4 (annotations)
+            112 STORE_NAME              13 (listing)
+            114 RETURN_CONST            11 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8A82090, file "modmaker\fps\backups.py", line 69>:
+ 69           0 RESUME                   0
+
+ 70           2 LOAD_FAST                1 (folder)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (folder)
+
+ 71          16 LOAD_FAST                2 (clock)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (clock)
+             30 RETURN_CONST             0 (None)
+
+Disassembly of <code object _manifest_path at 0x000001EFB8BB3CF0, file "modmaker\fps\backups.py", line 74>:
+ 74           0 RESUME                   0
+
+ 75           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                6 (folder)
+             74 LOAD_GLOBAL              8 (MANIFEST)
+             84 CALL                     2
+             92 RETURN_VALUE
+
+Disassembly of <code object manifest at 0x000001EFB87B2AD0, file "modmaker\fps\backups.py", line 77>:
+ 77           0 RESUME                   0
+
+ 78           2 NOP
+
+ 79           4 LOAD_GLOBAL              1 (NULL + open)
+             14 LOAD_FAST                0 (self)
+             16 LOAD_ATTR                3 (NULL|self + _manifest_path)
+             36 CALL                     0
+             44 LOAD_CONST               1 ('utf-8')
+             46 KW_NAMES                 2 (('encoding',))
+             48 CALL                     2
+             56 BEFORE_WITH
+             58 STORE_FAST               1 (fh)
+
+ 80          60 LOAD_GLOBAL              5 (NULL + json)
+             70 LOAD_ATTR                6 (load)
+             90 LOAD_FAST                1 (fh)
+             92 CALL                     1
+            100 STORE_FAST               2 (data)
+
+ 79         102 LOAD_CONST               0 (None)
+            104 LOAD_CONST               0 (None)
+            106 LOAD_CONST               0 (None)
+            108 CALL                     2
+            116 POP_TOP
+
+ 81     >>  118 LOAD_GLOBAL              9 (NULL + isinstance)
+            128 LOAD_FAST_CHECK          2 (data)
+            130 LOAD_GLOBAL             10 (dict)
+            140 CALL                     2
+            148 POP_JUMP_IF_FALSE       33 (to 216)
+            150 LOAD_GLOBAL              9 (NULL + isinstance)
+            160 LOAD_FAST                2 (data)
+            162 LOAD_ATTR               13 (NULL|self + get)
+            182 LOAD_CONST               3 ('backups')
+            184 CALL                     1
+            192 LOAD_GLOBAL             14 (list)
+            202 CALL                     2
+            210 POP_JUMP_IF_FALSE        2 (to 216)
+
+ 82         212 LOAD_FAST                2 (data)
+            214 RETURN_VALUE
+
+ 85     >>  216 LOAD_CONST               0 (None)
+            218 BUILD_LIST               0
+            220 LOAD_CONST               4 (('original', 'backups'))
+            222 BUILD_CONST_KEY_MAP      2
+            224 RETURN_VALUE
+
+ 79     >>  226 PUSH_EXC_INFO
+            228 WITH_EXCEPT_START
+            230 POP_JUMP_IF_TRUE         1 (to 234)
+            232 RERAISE                  2
+        >>  234 POP_TOP
+            236 POP_EXCEPT
+            238 POP_TOP
+            240 POP_TOP
+            242 JUMP_BACKWARD           63 (to 118)
+        >>  244 COPY                     3
+            246 POP_EXCEPT
+            248 RERAISE                  1
+        >>  250 PUSH_EXC_INFO
+
+ 83         252 LOAD_GLOBAL             16 (OSError)
+            262 LOAD_GLOBAL             18 (ValueError)
+            272 BUILD_TUPLE              2
+            274 CHECK_EXC_MATCH
+            276 POP_JUMP_IF_FALSE        3 (to 284)
+            278 POP_TOP
+
+ 84         280 POP_EXCEPT
+            282 JUMP_BACKWARD           34 (to 216)
+
+ 83     >>  284 RERAISE                  0
+        >>  286 COPY                     3
+            288 POP_EXCEPT
+            290 RERAISE                  1
+ExceptionTable:
+  4 to 56 -> 250 [0]
+  58 to 100 -> 226 [1] lasti
+  102 to 212 -> 250 [0]
+  226 to 234 -> 244 [3] lasti
+  236 to 248 -> 250 [0]
+  250 to 278 -> 286 [1] lasti
+  284 to 284 -> 286 [1] lasti
+
+Disassembly of <code object _save at 0x000001EFB87BB730, file "modmaker\fps\backups.py", line 87>:
+ 87           0 RESUME                   0
+
+ 88           2 LOAD_GLOBAL              1 (NULL + atomic_write)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _manifest_path)
+             34 CALL                     0
+             42 LOAD_GLOBAL              5 (NULL + json)
+             52 LOAD_ATTR                6 (dumps)
+             72 LOAD_FAST                1 (data)
+             74 LOAD_CONST               1 (1)
+             76 KW_NAMES                 2 (('indent',))
+             78 CALL                     2
+             86 LOAD_ATTR                9 (NULL|self + encode)
+            106 LOAD_CONST               3 ('utf-8')
+            108 CALL                     1
+            116 CALL                     2
+            124 POP_TOP
+            126 RETURN_CONST             0 (None)
+
+Disassembly of <code object has_original at 0x000001EFB878F130, file "modmaker\fps\backups.py", line 91>:
+ 91           0 RESUME                   0
+
+ 92           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               1 (m)
+
+ 93          34 LOAD_GLOBAL              3 (NULL + bool)
+             44 LOAD_FAST                1 (m)
+             46 LOAD_ATTR                5 (NULL|self + get)
+             66 LOAD_CONST               1 ('original')
+             68 CALL                     1
+             76 CALL                     1
+             84 COPY                     1
+             86 POP_JUMP_IF_FALSE       77 (to 242)
+             88 POP_TOP
+             90 LOAD_GLOBAL              6 (os)
+            100 LOAD_ATTR                8 (path)
+            120 LOAD_ATTR               11 (NULL|self + isfile)
+            140 LOAD_GLOBAL              6 (os)
+            150 LOAD_ATTR                8 (path)
+            170 LOAD_ATTR               13 (NULL|self + join)
+            190 LOAD_FAST                0 (self)
+            192 LOAD_ATTR               14 (folder)
+            212 LOAD_FAST                1 (m)
+            214 LOAD_CONST               1 ('original')
+            216 BINARY_SUBSCR
+            220 LOAD_CONST               2 ('file')
+            222 BINARY_SUBSCR
+            226 CALL                     2
+            234 CALL                     1
+        >>  242 RETURN_VALUE
+
+Disassembly of <code object take at 0x000001EFB8A62CA0, file "modmaker\fps\backups.py", line 95>:
+ 95           0 RESUME                   0
+
+ 97           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               4 (m)
+
+ 98          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                3 (NULL|self + clock)
+             56 CALL                     0
+             64 STORE_FAST               5 (now)
+
+ 99          66 LOAD_FAST                0 (self)
+             68 LOAD_ATTR                5 (NULL|self + has_original)
+             88 CALL                     0
+             96 POP_JUMP_IF_TRUE        99 (to 296)
+
+100          98 LOAD_GLOBAL              6 (ORIGINAL)
+            108 LOAD_GLOBAL              6 (ORIGINAL)
+            118 LOAD_CONST               1 ('.xml')
+            120 BINARY_OP                0 (+)
+            124 LOAD_FAST                5 (now)
+            126 LOAD_CONST               2 ('original')
+
+101         128 LOAD_GLOBAL              9 (NULL + sha256)
+            138 LOAD_FAST                1 (data)
+            140 CALL                     1
+            148 LOAD_GLOBAL             11 (NULL + len)
+            158 LOAD_FAST                1 (data)
+            160 CALL                     1
+            168 LOAD_FAST                3 (source)
+
+100         170 LOAD_CONST               3 (('id', 'file', 'time', 'reason', 'sha256', 'bytes', 'source'))
+            172 BUILD_CONST_KEY_MAP      7
+            174 STORE_FAST               6 (entry)
+
+102         176 LOAD_GLOBAL             13 (NULL + atomic_write)
+            186 LOAD_GLOBAL             14 (os)
+            196 LOAD_ATTR               16 (path)
+            216 LOAD_ATTR               19 (NULL|self + join)
+            236 LOAD_FAST                0 (self)
+            238 LOAD_ATTR               20 (folder)
+            258 LOAD_FAST                6 (entry)
+            260 LOAD_CONST               4 ('file')
+            262 BINARY_SUBSCR
+            266 CALL                     2
+            274 LOAD_FAST                1 (data)
+            276 CALL                     2
+            284 POP_TOP
+
+103         286 LOAD_FAST                6 (entry)
+            288 LOAD_FAST                4 (m)
+            290 LOAD_CONST               2 ('original')
+            292 STORE_SUBSCR
+
+104     >>  296 LOAD_GLOBAL             23 (NULL + time)
+            306 LOAD_ATTR               24 (strftime)
+            326 LOAD_CONST               5 ('%Y%m%d-%H%M%S')
+            328 LOAD_GLOBAL             23 (NULL + time)
+            338 LOAD_ATTR               26 (localtime)
+            358 LOAD_FAST                5 (now)
+            360 CALL                     1
+            368 CALL                     2
+            376 STORE_FAST               7 (stamp)
+
+105         378 LOAD_FAST                7 (stamp)
+            380 FORMAT_VALUE             1 (str)
+            382 LOAD_CONST               6 ('-')
+            384 LOAD_FAST                2 (reason)
+            386 FORMAT_VALUE             1 (str)
+            388 BUILD_STRING             3
+            390 STORE_FAST               8 (bid)
+
+106         392 LOAD_CONST               7 (1)
+            394 STORE_FAST               9 (n)
+
+107         396 LOAD_FAST                4 (m)
+            398 LOAD_CONST               8 ('backups')
+            400 BINARY_SUBSCR
+            404 GET_ITER
+            406 LOAD_FAST_AND_CLEAR     10 (b)
+            408 SWAP                     2
+            410 BUILD_SET                0
+            412 SWAP                     2
+        >>  414 FOR_ITER                 7 (to 432)
+            418 STORE_FAST              10 (b)
+            420 LOAD_FAST               10 (b)
+            422 LOAD_CONST               9 ('id')
+            424 BINARY_SUBSCR
+            428 SET_ADD                  2
+            430 JUMP_BACKWARD            9 (to 414)
+        >>  432 END_FOR
+            434 STORE_FAST              11 (taken)
+            436 STORE_FAST              10 (b)
+
+108         438 LOAD_FAST                8 (bid)
+            440 LOAD_FAST               11 (taken)
+            442 CONTAINS_OP              0
+            444 POP_JUMP_IF_FALSE       18 (to 482)
+
+109     >>  446 LOAD_FAST                9 (n)
+            448 LOAD_CONST               7 (1)
+            450 BINARY_OP               13 (+=)
+            454 STORE_FAST               9 (n)
+
+110         456 LOAD_CONST              10 ('%s-%s-%d')
+            458 LOAD_FAST                7 (stamp)
+            460 LOAD_FAST                2 (reason)
+            462 LOAD_FAST                9 (n)
+            464 BUILD_TUPLE              3
+            466 BINARY_OP                6 (%)
+            470 STORE_FAST               8 (bid)
+
+108         472 LOAD_FAST                8 (bid)
+            474 LOAD_FAST               11 (taken)
+            476 CONTAINS_OP              0
+            478 POP_JUMP_IF_FALSE        1 (to 482)
+            480 JUMP_BACKWARD           18 (to 446)
+
+111     >>  482 LOAD_FAST                8 (bid)
+            484 LOAD_FAST                8 (bid)
+            486 LOAD_CONST               1 ('.xml')
+            488 BINARY_OP                0 (+)
+            492 LOAD_FAST                5 (now)
+            494 LOAD_FAST                2 (reason)
+            496 LOAD_GLOBAL              9 (NULL + sha256)
+            506 LOAD_FAST                1 (data)
+            508 CALL                     1
+
+112         516 LOAD_GLOBAL             11 (NULL + len)
+            526 LOAD_FAST                1 (data)
+            528 CALL                     1
+            536 LOAD_FAST                3 (source)
+
+111         538 LOAD_CONST               3 (('id', 'file', 'time', 'reason', 'sha256', 'bytes', 'source'))
+            540 BUILD_CONST_KEY_MAP      7
+            542 STORE_FAST               6 (entry)
+
+113         544 LOAD_GLOBAL             13 (NULL + atomic_write)
+            554 LOAD_GLOBAL             14 (os)
+            564 LOAD_ATTR               16 (path)
+            584 LOAD_ATTR               19 (NULL|self + join)
+            604 LOAD_FAST                0 (self)
+            606 LOAD_ATTR               20 (folder)
+            626 LOAD_FAST                6 (entry)
+            628 LOAD_CONST               4 ('file')
+            630 BINARY_SUBSCR
+            634 CALL                     2
+            642 LOAD_FAST                1 (data)
+            644 CALL                     2
+            652 POP_TOP
+
+114         654 LOAD_FAST                4 (m)
+            656 LOAD_CONST               8 ('backups')
+            658 BINARY_SUBSCR
+            662 LOAD_ATTR               29 (NULL|self + append)
+            682 LOAD_FAST                6 (entry)
+            684 CALL                     1
+            692 POP_TOP
+
+115         694 LOAD_FAST                4 (m)
+            696 LOAD_CONST               8 ('backups')
+            698 BINARY_SUBSCR
+            702 LOAD_CONST              11 (None)
+            704 LOAD_GLOBAL             30 (KEEP)
+            714 UNARY_NEGATIVE
+            716 BINARY_SLICE
+            718 GET_ITER
+        >>  720 FOR_ITER                67 (to 858)
+            724 STORE_FAST              12 (old)
+
+116         726 NOP
+
+117         728 LOAD_GLOBAL             15 (NULL + os)
+            738 LOAD_ATTR               32 (remove)
+            758 LOAD_GLOBAL             14 (os)
+            768 LOAD_ATTR               16 (path)
+            788 LOAD_ATTR               19 (NULL|self + join)
+            808 LOAD_FAST                0 (self)
+            810 LOAD_ATTR               20 (folder)
+            830 LOAD_FAST               12 (old)
+            832 LOAD_CONST               4 ('file')
+            834 BINARY_SUBSCR
+            838 CALL                     2
+            846 CALL                     1
+            854 POP_TOP
+            856 JUMP_BACKWARD           69 (to 720)
+
+115     >>  858 END_FOR
+
+120         860 LOAD_FAST                4 (m)
+            862 LOAD_CONST               8 ('backups')
+            864 BINARY_SUBSCR
+            868 LOAD_GLOBAL             30 (KEEP)
+            878 UNARY_NEGATIVE
+            880 LOAD_CONST              11 (None)
+            882 BINARY_SLICE
+            884 LOAD_FAST                4 (m)
+            886 LOAD_CONST               8 ('backups')
+            888 STORE_SUBSCR
+
+121         892 LOAD_FAST                0 (self)
+            894 LOAD_ATTR               37 (NULL|self + _save)
+            914 LOAD_FAST                4 (m)
+            916 CALL                     1
+            924 POP_TOP
+
+122         926 LOAD_FAST                6 (entry)
+            928 RETURN_VALUE
+        >>  930 SWAP                     2
+            932 POP_TOP
+
+107         934 SWAP                     2
+            936 STORE_FAST              10 (b)
+            938 RERAISE                  0
+        >>  940 PUSH_EXC_INFO
+
+118         942 LOAD_GLOBAL             34 (OSError)
+            952 CHECK_EXC_MATCH
+            954 POP_JUMP_IF_FALSE        3 (to 962)
+            956 POP_TOP
+
+119         958 POP_EXCEPT
+            960 JUMP_BACKWARD          121 (to 720)
+
+118     >>  962 RERAISE                  0
+        >>  964 COPY                     3
+            966 POP_EXCEPT
+            968 RERAISE                  1
+ExceptionTable:
+  410 to 432 -> 930 [2]
+  728 to 854 -> 940 [1]
+  940 to 956 -> 964 [2] lasti
+  962 to 962 -> 964 [2] lasti
+
+Disassembly of <code object first_copy at 0x000001EFB8773330, file "modmaker\fps\backups.py", line 124>:
+124           0 RESUME                   0
+
+126           2 LOAD_GLOBAL              0 (ORIGINAL)
+             12 BUILD_LIST               1
+             14 LOAD_FAST                0 (self)
+             16 LOAD_ATTR                3 (NULL|self + manifest)
+             36 CALL                     0
+             44 LOAD_CONST               1 ('backups')
+             46 BINARY_SUBSCR
+             50 GET_ITER
+             52 LOAD_FAST_AND_CLEAR      1 (b)
+             54 SWAP                     2
+             56 BUILD_LIST               0
+             58 SWAP                     2
+        >>   60 FOR_ITER                 7 (to 78)
+             64 STORE_FAST               1 (b)
+             66 LOAD_FAST                1 (b)
+             68 LOAD_CONST               2 ('id')
+             70 BINARY_SUBSCR
+             74 LIST_APPEND              2
+             76 JUMP_BACKWARD            9 (to 60)
+        >>   78 END_FOR
+             80 SWAP                     2
+             82 STORE_FAST               1 (b)
+             84 BINARY_OP                0 (+)
+             88 GET_ITER
+        >>   90 FOR_ITER                21 (to 136)
+             94 STORE_FAST               2 (bid)
+
+127          96 NOP
+
+128          98 LOAD_FAST                0 (self)
+            100 LOAD_ATTR                5 (NULL|self + read)
+            120 LOAD_FAST                2 (bid)
+            122 CALL                     1
+            130 SWAP                     2
+            132 POP_TOP
+            134 RETURN_VALUE
+
+126     >>  136 END_FOR
+
+131         138 RETURN_CONST             3 (None)
+        >>  140 SWAP                     2
+            142 POP_TOP
+
+126         144 SWAP                     2
+            146 STORE_FAST               1 (b)
+            148 RERAISE                  0
+        >>  150 PUSH_EXC_INFO
+
+129         152 LOAD_GLOBAL              6 (OSError)
+            162 LOAD_GLOBAL              8 (ValueError)
+            172 BUILD_TUPLE              2
+            174 CHECK_EXC_MATCH
+            176 POP_JUMP_IF_FALSE        3 (to 184)
+            178 POP_TOP
+
+130         180 POP_EXCEPT
+            182 JUMP_BACKWARD           47 (to 90)
+
+129     >>  184 RERAISE                  0
+        >>  186 COPY                     3
+            188 POP_EXCEPT
+            190 RERAISE                  1
+ExceptionTable:
+  56 to 78 -> 140 [3]
+  98 to 128 -> 150 [1]
+  150 to 178 -> 186 [2] lasti
+  184 to 184 -> 186 [2] lasti
+
+Disassembly of <code object entry at 0x000001EFB8BFDD10, file "modmaker\fps\backups.py", line 134>:
+134           0 RESUME                   0
+
+135           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               2 (m)
+
+136          34 LOAD_FAST                1 (backup_id)
+             36 LOAD_GLOBAL              2 (ORIGINAL)
+             46 COMPARE_OP              40 (==)
+             50 POP_JUMP_IF_FALSE       17 (to 86)
+
+137          52 LOAD_FAST                2 (m)
+             54 LOAD_ATTR                5 (NULL|self + get)
+             74 LOAD_CONST               1 ('original')
+             76 CALL                     1
+             84 RETURN_VALUE
+
+138     >>   86 LOAD_FAST                2 (m)
+             88 LOAD_CONST               2 ('backups')
+             90 BINARY_SUBSCR
+             94 GET_ITER
+        >>   96 FOR_ITER                14 (to 128)
+            100 STORE_FAST               3 (b)
+
+139         102 LOAD_FAST                3 (b)
+            104 LOAD_CONST               3 ('id')
+            106 BINARY_SUBSCR
+            110 LOAD_FAST                1 (backup_id)
+            112 COMPARE_OP              40 (==)
+            116 POP_JUMP_IF_TRUE         1 (to 120)
+            118 JUMP_BACKWARD           12 (to 96)
+
+140     >>  120 LOAD_FAST                3 (b)
+            122 SWAP                     2
+            124 POP_TOP
+            126 RETURN_VALUE
+
+138     >>  128 END_FOR
+
+141         130 RETURN_CONST             0 (None)
+
+Disassembly of <code object read at 0x000001EFB871AC30, file "modmaker\fps\backups.py", line 143>:
+143           0 RESUME                   0
+
+145           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + entry)
+             24 LOAD_FAST                1 (backup_id)
+             26 CALL                     1
+             34 STORE_FAST               2 (entry)
+
+146          36 LOAD_FAST                2 (entry)
+             38 POP_JUMP_IF_NOT_NONE    11 (to 62)
+
+147          40 LOAD_GLOBAL              3 (NULL + FileNotFoundError)
+             50 LOAD_FAST                1 (backup_id)
+             52 CALL                     1
+             60 RAISE_VARARGS            1
+
+148     >>   62 LOAD_GLOBAL              5 (NULL + open)
+             72 LOAD_GLOBAL              6 (os)
+             82 LOAD_ATTR                8 (path)
+            102 LOAD_ATTR               11 (NULL|self + join)
+            122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR               12 (folder)
+            144 LOAD_FAST                2 (entry)
+            146 LOAD_CONST               2 ('file')
+            148 BINARY_SUBSCR
+            152 CALL                     2
+            160 LOAD_CONST               3 ('rb')
+            162 CALL                     2
+            170 BEFORE_WITH
+            172 STORE_FAST               3 (fh)
+
+149         174 LOAD_FAST                3 (fh)
+            176 LOAD_ATTR               15 (NULL|self + read)
+            196 CALL                     0
+            204 STORE_FAST               4 (data)
+
+148         206 LOAD_CONST               1 (None)
+            208 LOAD_CONST               1 (None)
+            210 LOAD_CONST               1 (None)
+            212 CALL                     2
+            220 POP_TOP
+
+150     >>  222 LOAD_GLOBAL             17 (NULL + sha256)
+            232 LOAD_FAST_CHECK          4 (data)
+            234 CALL                     1
+            242 LOAD_FAST                2 (entry)
+            244 LOAD_CONST               4 ('sha256')
+            246 BINARY_SUBSCR
+            250 COMPARE_OP              55 (!=)
+            254 POP_JUMP_IF_FALSE       14 (to 284)
+
+151         256 LOAD_GLOBAL             19 (NULL + ValueError)
+            266 LOAD_CONST               5 ('backup %s does not match its checksum')
+            268 LOAD_FAST                1 (backup_id)
+            270 BINARY_OP                6 (%)
+            274 CALL                     1
+            282 RAISE_VARARGS            1
+
+152     >>  284 LOAD_FAST                4 (data)
+            286 RETURN_VALUE
+
+148     >>  288 PUSH_EXC_INFO
+            290 WITH_EXCEPT_START
+            292 POP_JUMP_IF_TRUE         1 (to 296)
+            294 RERAISE                  2
+        >>  296 POP_TOP
+            298 POP_EXCEPT
+            300 POP_TOP
+            302 POP_TOP
+            304 JUMP_BACKWARD           42 (to 222)
+        >>  306 COPY                     3
+            308 POP_EXCEPT
+            310 RERAISE                  1
+ExceptionTable:
+  172 to 204 -> 288 [1] lasti
+  288 to 296 -> 306 [3] lasti
+
+Disassembly of <code object listing at 0x000001EFB8D31F50, file "modmaker\fps\backups.py", line 154>:
+154           0 RESUME                   0
+
+156           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               1 (m)
+
+157          34 LOAD_GLOBAL              3 (NULL + reversed)
+             44 LOAD_FAST                1 (m)
+             46 LOAD_CONST               1 ('backups')
+             48 BINARY_SUBSCR
+             52 CALL                     1
+             60 GET_ITER
+             62 LOAD_FAST_AND_CLEAR      2 (b)
+             64 SWAP                     2
+             66 BUILD_LIST               0
+             68 SWAP                     2
+        >>   70 FOR_ITER                88 (to 250)
+             74 STORE_FAST               2 (b)
+             76 LOAD_GLOBAL              4 (os)
+             86 LOAD_ATTR                6 (path)
+            106 LOAD_ATTR                9 (NULL|self + isfile)
+            126 LOAD_GLOBAL              4 (os)
+            136 LOAD_ATTR                6 (path)
+            156 LOAD_ATTR               11 (NULL|self + join)
+            176 LOAD_FAST                0 (self)
+            178 LOAD_ATTR               12 (folder)
+            198 LOAD_FAST                2 (b)
+            200 LOAD_CONST               2 ('file')
+            202 BINARY_SUBSCR
+            206 CALL                     2
+            214 CALL                     1
+            222 POP_JUMP_IF_TRUE         1 (to 226)
+            224 JUMP_BACKWARD           78 (to 70)
+        >>  226 LOAD_GLOBAL             15 (NULL + dict)
+            236 LOAD_FAST                2 (b)
+            238 CALL                     1
+            246 LIST_APPEND              2
+            248 JUMP_BACKWARD           90 (to 70)
+        >>  250 END_FOR
+            252 STORE_FAST               3 (rows)
+            254 STORE_FAST               2 (b)
+
+158         256 LOAD_FAST                0 (self)
+            258 LOAD_ATTR               17 (NULL|self + has_original)
+            278 CALL                     0
+            286 POP_JUMP_IF_FALSE       29 (to 346)
+
+159         288 LOAD_FAST                3 (rows)
+            290 LOAD_ATTR               19 (NULL|self + append)
+            310 LOAD_GLOBAL             15 (NULL + dict)
+            320 LOAD_FAST                1 (m)
+            322 LOAD_CONST               3 ('original')
+            324 BINARY_SUBSCR
+            328 CALL                     1
+            336 CALL                     1
+            344 POP_TOP
+
+160     >>  346 LOAD_FAST                3 (rows)
+            348 RETURN_VALUE
+        >>  350 SWAP                     2
+            352 POP_TOP
+
+157         354 SWAP                     2
+            356 STORE_FAST               2 (b)
+            358 RERAISE                  0
+ExceptionTable:
+  66 to 222 -> 350 [2]
+  226 to 250 -> 350 [2]
+
+======================================================================
+NESTED: sha256
+======================================================================
+ 26           0 RESUME                   0
+
+ 27           2 LOAD_GLOBAL              1 (NULL + hashlib)
+             12 LOAD_ATTR                2 (sha256)
+             32 LOAD_FAST                0 (data)
+             34 CALL                     1
+             42 LOAD_ATTR                5 (NULL|self + hexdigest)
+             62 CALL                     0
+             70 RETURN_VALUE
+
+======================================================================
+NESTED: atomic_write
+======================================================================
+ 30           0 RESUME                   0
+
+ 32           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + dirname)
+             52 LOAD_FAST                0 (path)
+             54 CALL                     1
+             62 COPY                     1
+             64 POP_JUMP_IF_TRUE         2 (to 70)
+             66 POP_TOP
+             68 LOAD_CONST               1 ('.')
+        >>   70 STORE_FAST               2 (folder)
+
+ 33          72 LOAD_GLOBAL              1 (NULL + os)
+             82 LOAD_ATTR                6 (makedirs)
+            102 LOAD_FAST                2 (folder)
+            104 LOAD_CONST               2 (True)
+            106 KW_NAMES                 3 (('exist_ok',))
+            108 CALL                     2
+            116 POP_TOP
+
+ 34         118 LOAD_GLOBAL              0 (os)
+            128 LOAD_ATTR                2 (path)
+            148 LOAD_ATTR                9 (NULL|self + join)
+            168 LOAD_FAST                2 (folder)
+            170 LOAD_CONST               4 ('.%s.modmaker-tmp')
+            172 LOAD_GLOBAL              0 (os)
+            182 LOAD_ATTR                2 (path)
+            202 LOAD_ATTR               11 (NULL|self + basename)
+            222 LOAD_FAST                0 (path)
+            224 CALL                     1
+            232 BINARY_OP                6 (%)
+            236 CALL                     2
+            244 STORE_FAST               3 (tmp)
+
+ 35         246 LOAD_GLOBAL             13 (NULL + open)
+            256 LOAD_FAST                3 (tmp)
+            258 LOAD_CONST               5 ('wb')
+            260 CALL                     2
+            268 BEFORE_WITH
+            270 STORE_FAST               4 (fh)
+
+ 36         272 LOAD_FAST                4 (fh)
+            274 LOAD_ATTR               15 (NULL|self + write)
+            294 LOAD_FAST                1 (data)
+            296 CALL                     1
+            304 POP_TOP
+
+ 37         306 LOAD_FAST                4 (fh)
+            308 LOAD_ATTR               17 (NULL|self + flush)
+            328 CALL                     0
+            336 POP_TOP
+
+ 38         338 LOAD_GLOBAL              1 (NULL + os)
+            348 LOAD_ATTR               18 (fsync)
+            368 LOAD_FAST                4 (fh)
+            370 LOAD_ATTR               21 (NULL|self + fileno)
+            390 CALL                     0
+            398 CALL                     1
+            406 POP_TOP
+
+ 35         408 LOAD_CONST               6 (None)
+            410 LOAD_CONST               6 (None)
+            412 LOAD_CONST               6 (None)
+            414 CALL                     2
+            422 POP_TOP
+
+ 39     >>  424 NOP
+
+ 40         426 LOAD_GLOBAL              1 (NULL + os)
+            436 LOAD_ATTR               22 (replace)
+            456 LOAD_FAST                3 (tmp)
+            458 LOAD_FAST                0 (path)
+            460 CALL                     2
+            468 POP_TOP
+            470 RETURN_CONST             6 (None)
+
+ 35     >>  472 PUSH_EXC_INFO
+            474 WITH_EXCEPT_START
+            476 POP_JUMP_IF_TRUE         1 (to 480)
+            478 RERAISE                  2
+        >>  480 POP_TOP
+            482 POP_EXCEPT
+            484 POP_TOP
+            486 POP_TOP
+            488 JUMP_BACKWARD           33 (to 424)
+        >>  490 COPY                     3
+            492 POP_EXCEPT
+            494 RERAISE                  1
+        >>  496 PUSH_EXC_INFO
+
+ 41         498 LOAD_GLOBAL             24 (OSError)
+            508 CHECK_EXC_MATCH
+            510 POP_JUMP_IF_FALSE       39 (to 590)
+            512 POP_TOP
+
+ 42         514 NOP
+
+ 43         516 LOAD_GLOBAL              1 (NULL + os)
+            526 LOAD_ATTR               26 (remove)
+            546 LOAD_FAST                3 (tmp)
+            548 CALL                     1
+            556 POP_TOP
+
+ 46         558 RAISE_VARARGS            0
+        >>  560 PUSH_EXC_INFO
+
+ 44         562 LOAD_GLOBAL             24 (OSError)
+            572 CHECK_EXC_MATCH
+            574 POP_JUMP_IF_FALSE        3 (to 582)
+            576 POP_TOP
+
+ 45         578 POP_EXCEPT
+
+ 46         580 RAISE_VARARGS            0
+
+ 44     >>  582 RERAISE                  0
+        >>  584 COPY                     3
+            586 POP_EXCEPT
+            588 RERAISE                  1
+
+ 41     >>  590 RERAISE                  0
+        >>  592 COPY                     3
+            594 POP_EXCEPT
+            596 RERAISE                  1
+ExceptionTable:
+  270 to 406 -> 472 [1] lasti
+  426 to 468 -> 496 [0]
+  472 to 480 -> 490 [3] lasti
+  496 to 512 -> 592 [1] lasti
+  516 to 556 -> 560 [1]
+  558 to 558 -> 592 [1] lasti
+  560 to 576 -> 584 [2] lasti
+  578 to 580 -> 592 [1] lasti
+  582 to 582 -> 584 [2] lasti
+  584 to 590 -> 592 [1] lasti
+
+======================================================================
+NESTED: read_notes
+======================================================================
+ 49           0 RESUME                   0
+
+ 52           2 NOP
+
+ 53           4 LOAD_GLOBAL              1 (NULL + open)
+             14 LOAD_FAST                0 (path)
+             16 LOAD_CONST               1 ('rb')
+             18 CALL                     2
+             26 BEFORE_WITH
+             28 STORE_FAST               1 (fh)
+
+ 54          30 LOAD_GLOBAL              3 (NULL + json)
+             40 LOAD_ATTR                4 (loads)
+             60 LOAD_FAST                1 (fh)
+             62 LOAD_ATTR                7 (NULL|self + read)
+             82 CALL                     0
+             90 LOAD_ATTR                9 (NULL|self + decode)
+            110 LOAD_CONST               2 ('utf-8')
+            112 CALL                     1
+            120 CALL                     1
+            128 STORE_FAST               2 (data)
+
+ 53         130 LOAD_CONST               3 (None)
+            132 LOAD_CONST               3 (None)
+            134 LOAD_CONST               3 (None)
+            136 CALL                     2
+            144 POP_TOP
+
+ 57     >>  146 LOAD_GLOBAL             13 (NULL + isinstance)
+            156 LOAD_FAST_CHECK          2 (data)
+            158 LOAD_GLOBAL             14 (dict)
+            168 CALL                     2
+            176 POP_JUMP_IF_TRUE        11 (to 200)
+
+ 58         178 LOAD_GLOBAL             17 (NULL + ValueError)
+            188 LOAD_CONST               4 ('no notes')
+            190 CALL                     1
+            198 RAISE_VARARGS            1
+
+ 59     >>  200 LOAD_FAST                2 (data)
+            202 RETURN_VALUE
+
+ 53     >>  204 PUSH_EXC_INFO
+            206 WITH_EXCEPT_START
+            208 POP_JUMP_IF_TRUE         1 (to 212)
+            210 RERAISE                  2
+        >>  212 POP_TOP
+            214 POP_EXCEPT
+            216 POP_TOP
+            218 POP_TOP
+            220 JUMP_BACKWARD           38 (to 146)
+        >>  222 COPY                     3
+            224 POP_EXCEPT
+            226 RERAISE                  1
+        >>  228 PUSH_EXC_INFO
+
+ 55         230 LOAD_GLOBAL             10 (FileNotFoundError)
+            240 CHECK_EXC_MATCH
+            242 POP_JUMP_IF_FALSE        3 (to 250)
+            244 POP_TOP
+
+ 56         246 POP_EXCEPT
+            248 RETURN_CONST             3 (None)
+
+ 55     >>  250 RERAISE                  0
+        >>  252 COPY                     3
+            254 POP_EXCEPT
+            256 RERAISE                  1
+ExceptionTable:
+  4 to 26 -> 228 [0]
+  28 to 128 -> 204 [1] lasti
+  130 to 144 -> 228 [0]
+  204 to 212 -> 222 [3] lasti
+  214 to 226 -> 228 [0]
+  228 to 244 -> 252 [1] lasti
+  250 to 250 -> 252 [1] lasti
+
+======================================================================
+NESTED: set_aside
+======================================================================
+ 62           0 RESUME                   0
+
+ 64           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + splitext)
+             52 LOAD_FAST                0 (path)
+             54 CALL                     1
+             62 UNPACK_SEQUENCE          2
+             66 STORE_FAST               1 (stem)
+             68 STORE_FAST               2 (ext)
+
+ 65          70 LOAD_GLOBAL              1 (NULL + os)
+             80 LOAD_ATTR                6 (replace)
+            100 LOAD_FAST                0 (path)
+            102 LOAD_FAST                1 (stem)
+            104 LOAD_CONST               1 ('-damaged')
+            106 BINARY_OP                0 (+)
+            110 LOAD_FAST                2 (ext)
+            112 BINARY_OP                0 (+)
+            116 CALL                     2
+            124 POP_TOP
+            126 RETURN_CONST             2 (None)
+
+======================================================================
+NESTED: BackupStore
+======================================================================
+ 68           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('BackupStore')
+              8 STORE_NAME               2 (__qualname__)
+
+ 69          10 LOAD_NAME                3 (time)
+             12 LOAD_ATTR                6 (time)
+             32 BUILD_TUPLE              1
+             34 LOAD_CONST              12 (('folder', 'str', 'return', 'None'))
+             36 LOAD_CONST               1 (<code object __init__ at 0x000001EFB8A82090, file "modmaker\fps\backups.py", line 69>)
+             38 MAKE_FUNCTION            5 (defaults, annotations)
+             40 STORE_NAME               4 (__init__)
+
+ 74          42 LOAD_CONST              13 (('return', 'str'))
+             44 LOAD_CONST               2 (<code object _manifest_path at 0x000001EFB8BB3CF0, file "modmaker\fps\backups.py", line 74>)
+             46 MAKE_FUNCTION            4 (annotations)
+             48 STORE_NAME               5 (_manifest_path)
+
+ 77          50 LOAD_CONST              14 (('return', 'Dict[str, Any]'))
+             52 LOAD_CONST               3 (<code object manifest at 0x000001EFB87B2AD0, file "modmaker\fps\backups.py", line 77>)
+             54 MAKE_FUNCTION            4 (annotations)
+             56 STORE_NAME               6 (manifest)
+
+ 87          58 LOAD_CONST              15 (('data', 'Dict[str, Any]', 'return', 'None'))
+             60 LOAD_CONST               4 (<code object _save at 0x000001EFB87BB730, file "modmaker\fps\backups.py", line 87>)
+             62 MAKE_FUNCTION            4 (annotations)
+             64 STORE_NAME               7 (_save)
+
+ 91          66 LOAD_CONST              16 (('return', 'bool'))
+             68 LOAD_CONST               5 (<code object has_original at 0x000001EFB878F130, file "modmaker\fps\backups.py", line 91>)
+             70 MAKE_FUNCTION            4 (annotations)
+             72 STORE_NAME               8 (has_original)
+
+ 95          74 LOAD_CONST              17 (('data', 'bytes', 'reason', 'str', 'source', 'str', 'return', 'Dict[str, Any]'))
+             76 LOAD_CONST               6 (<code object take at 0x000001EFB8A62CA0, file "modmaker\fps\backups.py", line 95>)
+             78 MAKE_FUNCTION            4 (annotations)
+             80 STORE_NAME               9 (take)
+
+124          82 LOAD_CONST              18 (('return', 'Optional[bytes]'))
+             84 LOAD_CONST               7 (<code object first_copy at 0x000001EFB8773330, file "modmaker\fps\backups.py", line 124>)
+             86 MAKE_FUNCTION            4 (annotations)
+             88 STORE_NAME              10 (first_copy)
+
+134          90 LOAD_CONST              19 (('backup_id', 'str', 'return', 'Optional[Dict[str, Any]]'))
+             92 LOAD_CONST               8 (<code object entry at 0x000001EFB8BFDD10, file "modmaker\fps\backups.py", line 134>)
+             94 MAKE_FUNCTION            4 (annotations)
+             96 STORE_NAME              11 (entry)
+
+143          98 LOAD_CONST              20 (('backup_id', 'str', 'return', 'bytes'))
+            100 LOAD_CONST               9 (<code object read at 0x000001EFB871AC30, file "modmaker\fps\backups.py", line 143>)
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME              12 (read)
+
+154         106 LOAD_CONST              21 (('return', 'List[Dict[str, Any]]'))
+            108 LOAD_CONST              10 (<code object listing at 0x000001EFB8D31F50, file "modmaker\fps\backups.py", line 154>)
+            110 MAKE_FUNCTION            4 (annotations)
+            112 STORE_NAME              13 (listing)
+            114 RETURN_CONST            11 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8A82090, file "modmaker\fps\backups.py", line 69>:
+ 69           0 RESUME                   0
+
+ 70           2 LOAD_FAST                1 (folder)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (folder)
+
+ 71          16 LOAD_FAST                2 (clock)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (clock)
+             30 RETURN_CONST             0 (None)
+
+Disassembly of <code object _manifest_path at 0x000001EFB8BB3CF0, file "modmaker\fps\backups.py", line 74>:
+ 74           0 RESUME                   0
+
+ 75           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                6 (folder)
+             74 LOAD_GLOBAL              8 (MANIFEST)
+             84 CALL                     2
+             92 RETURN_VALUE
+
+Disassembly of <code object manifest at 0x000001EFB87B2AD0, file "modmaker\fps\backups.py", line 77>:
+ 77           0 RESUME                   0
+
+ 78           2 NOP
+
+ 79           4 LOAD_GLOBAL              1 (NULL + open)
+             14 LOAD_FAST                0 (self)
+             16 LOAD_ATTR                3 (NULL|self + _manifest_path)
+             36 CALL                     0
+             44 LOAD_CONST               1 ('utf-8')
+             46 KW_NAMES                 2 (('encoding',))
+             48 CALL                     2
+             56 BEFORE_WITH
+             58 STORE_FAST               1 (fh)
+
+ 80          60 LOAD_GLOBAL              5 (NULL + json)
+             70 LOAD_ATTR                6 (load)
+             90 LOAD_FAST                1 (fh)
+             92 CALL                     1
+            100 STORE_FAST               2 (data)
+
+ 79         102 LOAD_CONST               0 (None)
+            104 LOAD_CONST               0 (None)
+            106 LOAD_CONST               0 (None)
+            108 CALL                     2
+            116 POP_TOP
+
+ 81     >>  118 LOAD_GLOBAL              9 (NULL + isinstance)
+            128 LOAD_FAST_CHECK          2 (data)
+            130 LOAD_GLOBAL             10 (dict)
+            140 CALL                     2
+            148 POP_JUMP_IF_FALSE       33 (to 216)
+            150 LOAD_GLOBAL              9 (NULL + isinstance)
+            160 LOAD_FAST                2 (data)
+            162 LOAD_ATTR               13 (NULL|self + get)
+            182 LOAD_CONST               3 ('backups')
+            184 CALL                     1
+            192 LOAD_GLOBAL             14 (list)
+            202 CALL                     2
+            210 POP_JUMP_IF_FALSE        2 (to 216)
+
+ 82         212 LOAD_FAST                2 (data)
+            214 RETURN_VALUE
+
+ 85     >>  216 LOAD_CONST               0 (None)
+            218 BUILD_LIST               0
+            220 LOAD_CONST               4 (('original', 'backups'))
+            222 BUILD_CONST_KEY_MAP      2
+            224 RETURN_VALUE
+
+ 79     >>  226 PUSH_EXC_INFO
+            228 WITH_EXCEPT_START
+            230 POP_JUMP_IF_TRUE         1 (to 234)
+            232 RERAISE                  2
+        >>  234 POP_TOP
+            236 POP_EXCEPT
+            238 POP_TOP
+            240 POP_TOP
+            242 JUMP_BACKWARD           63 (to 118)
+        >>  244 COPY                     3
+            246 POP_EXCEPT
+            248 RERAISE                  1
+        >>  250 PUSH_EXC_INFO
+
+ 83         252 LOAD_GLOBAL             16 (OSError)
+            262 LOAD_GLOBAL             18 (ValueError)
+            272 BUILD_TUPLE              2
+            274 CHECK_EXC_MATCH
+            276 POP_JUMP_IF_FALSE        3 (to 284)
+            278 POP_TOP
+
+ 84         280 POP_EXCEPT
+            282 JUMP_BACKWARD           34 (to 216)
+
+ 83     >>  284 RERAISE                  0
+        >>  286 COPY                     3
+            288 POP_EXCEPT
+            290 RERAISE                  1
+ExceptionTable:
+  4 to 56 -> 250 [0]
+  58 to 100 -> 226 [1] lasti
+  102 to 212 -> 250 [0]
+  226 to 234 -> 244 [3] lasti
+  236 to 248 -> 250 [0]
+  250 to 278 -> 286 [1] lasti
+  284 to 284 -> 286 [1] lasti
+
+Disassembly of <code object _save at 0x000001EFB87BB730, file "modmaker\fps\backups.py", line 87>:
+ 87           0 RESUME                   0
+
+ 88           2 LOAD_GLOBAL              1 (NULL + atomic_write)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _manifest_path)
+             34 CALL                     0
+             42 LOAD_GLOBAL              5 (NULL + json)
+             52 LOAD_ATTR                6 (dumps)
+             72 LOAD_FAST                1 (data)
+             74 LOAD_CONST               1 (1)
+             76 KW_NAMES                 2 (('indent',))
+             78 CALL                     2
+             86 LOAD_ATTR                9 (NULL|self + encode)
+            106 LOAD_CONST               3 ('utf-8')
+            108 CALL                     1
+            116 CALL                     2
+            124 POP_TOP
+            126 RETURN_CONST             0 (None)
+
+Disassembly of <code object has_original at 0x000001EFB878F130, file "modmaker\fps\backups.py", line 91>:
+ 91           0 RESUME                   0
+
+ 92           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               1 (m)
+
+ 93          34 LOAD_GLOBAL              3 (NULL + bool)
+             44 LOAD_FAST                1 (m)
+             46 LOAD_ATTR                5 (NULL|self + get)
+             66 LOAD_CONST               1 ('original')
+             68 CALL                     1
+             76 CALL                     1
+             84 COPY                     1
+             86 POP_JUMP_IF_FALSE       77 (to 242)
+             88 POP_TOP
+             90 LOAD_GLOBAL              6 (os)
+            100 LOAD_ATTR                8 (path)
+            120 LOAD_ATTR               11 (NULL|self + isfile)
+            140 LOAD_GLOBAL              6 (os)
+            150 LOAD_ATTR                8 (path)
+            170 LOAD_ATTR               13 (NULL|self + join)
+            190 LOAD_FAST                0 (self)
+            192 LOAD_ATTR               14 (folder)
+            212 LOAD_FAST                1 (m)
+            214 LOAD_CONST               1 ('original')
+            216 BINARY_SUBSCR
+            220 LOAD_CONST               2 ('file')
+            222 BINARY_SUBSCR
+            226 CALL                     2
+            234 CALL                     1
+        >>  242 RETURN_VALUE
+
+Disassembly of <code object take at 0x000001EFB8A62CA0, file "modmaker\fps\backups.py", line 95>:
+ 95           0 RESUME                   0
+
+ 97           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               4 (m)
+
+ 98          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                3 (NULL|self + clock)
+             56 CALL                     0
+             64 STORE_FAST               5 (now)
+
+ 99          66 LOAD_FAST                0 (self)
+             68 LOAD_ATTR                5 (NULL|self + has_original)
+             88 CALL                     0
+             96 POP_JUMP_IF_TRUE        99 (to 296)
+
+100          98 LOAD_GLOBAL              6 (ORIGINAL)
+            108 LOAD_GLOBAL              6 (ORIGINAL)
+            118 LOAD_CONST               1 ('.xml')
+            120 BINARY_OP                0 (+)
+            124 LOAD_FAST                5 (now)
+            126 LOAD_CONST               2 ('original')
+
+101         128 LOAD_GLOBAL              9 (NULL + sha256)
+            138 LOAD_FAST                1 (data)
+            140 CALL                     1
+            148 LOAD_GLOBAL             11 (NULL + len)
+            158 LOAD_FAST                1 (data)
+            160 CALL                     1
+            168 LOAD_FAST                3 (source)
+
+100         170 LOAD_CONST               3 (('id', 'file', 'time', 'reason', 'sha256', 'bytes', 'source'))
+            172 BUILD_CONST_KEY_MAP      7
+            174 STORE_FAST               6 (entry)
+
+102         176 LOAD_GLOBAL             13 (NULL + atomic_write)
+            186 LOAD_GLOBAL             14 (os)
+            196 LOAD_ATTR               16 (path)
+            216 LOAD_ATTR               19 (NULL|self + join)
+            236 LOAD_FAST                0 (self)
+            238 LOAD_ATTR               20 (folder)
+            258 LOAD_FAST                6 (entry)
+            260 LOAD_CONST               4 ('file')
+            262 BINARY_SUBSCR
+            266 CALL                     2
+            274 LOAD_FAST                1 (data)
+            276 CALL                     2
+            284 POP_TOP
+
+103         286 LOAD_FAST                6 (entry)
+            288 LOAD_FAST                4 (m)
+            290 LOAD_CONST               2 ('original')
+            292 STORE_SUBSCR
+
+104     >>  296 LOAD_GLOBAL             23 (NULL + time)
+            306 LOAD_ATTR               24 (strftime)
+            326 LOAD_CONST               5 ('%Y%m%d-%H%M%S')
+            328 LOAD_GLOBAL             23 (NULL + time)
+            338 LOAD_ATTR               26 (localtime)
+            358 LOAD_FAST                5 (now)
+            360 CALL                     1
+            368 CALL                     2
+            376 STORE_FAST               7 (stamp)
+
+105         378 LOAD_FAST                7 (stamp)
+            380 FORMAT_VALUE             1 (str)
+            382 LOAD_CONST               6 ('-')
+            384 LOAD_FAST                2 (reason)
+            386 FORMAT_VALUE             1 (str)
+            388 BUILD_STRING             3
+            390 STORE_FAST               8 (bid)
+
+106         392 LOAD_CONST               7 (1)
+            394 STORE_FAST               9 (n)
+
+107         396 LOAD_FAST                4 (m)
+            398 LOAD_CONST               8 ('backups')
+            400 BINARY_SUBSCR
+            404 GET_ITER
+            406 LOAD_FAST_AND_CLEAR     10 (b)
+            408 SWAP                     2
+            410 BUILD_SET                0
+            412 SWAP                     2
+        >>  414 FOR_ITER                 7 (to 432)
+            418 STORE_FAST              10 (b)
+            420 LOAD_FAST               10 (b)
+            422 LOAD_CONST               9 ('id')
+            424 BINARY_SUBSCR
+            428 SET_ADD                  2
+            430 JUMP_BACKWARD            9 (to 414)
+        >>  432 END_FOR
+            434 STORE_FAST              11 (taken)
+            436 STORE_FAST              10 (b)
+
+108         438 LOAD_FAST                8 (bid)
+            440 LOAD_FAST               11 (taken)
+            442 CONTAINS_OP              0
+            444 POP_JUMP_IF_FALSE       18 (to 482)
+
+109     >>  446 LOAD_FAST                9 (n)
+            448 LOAD_CONST               7 (1)
+            450 BINARY_OP               13 (+=)
+            454 STORE_FAST               9 (n)
+
+110         456 LOAD_CONST              10 ('%s-%s-%d')
+            458 LOAD_FAST                7 (stamp)
+            460 LOAD_FAST                2 (reason)
+            462 LOAD_FAST                9 (n)
+            464 BUILD_TUPLE              3
+            466 BINARY_OP                6 (%)
+            470 STORE_FAST               8 (bid)
+
+108         472 LOAD_FAST                8 (bid)
+            474 LOAD_FAST               11 (taken)
+            476 CONTAINS_OP              0
+            478 POP_JUMP_IF_FALSE        1 (to 482)
+            480 JUMP_BACKWARD           18 (to 446)
+
+111     >>  482 LOAD_FAST                8 (bid)
+            484 LOAD_FAST                8 (bid)
+            486 LOAD_CONST               1 ('.xml')
+            488 BINARY_OP                0 (+)
+            492 LOAD_FAST                5 (now)
+            494 LOAD_FAST                2 (reason)
+            496 LOAD_GLOBAL              9 (NULL + sha256)
+            506 LOAD_FAST                1 (data)
+            508 CALL                     1
+
+112         516 LOAD_GLOBAL             11 (NULL + len)
+            526 LOAD_FAST                1 (data)
+            528 CALL                     1
+            536 LOAD_FAST                3 (source)
+
+111         538 LOAD_CONST               3 (('id', 'file', 'time', 'reason', 'sha256', 'bytes', 'source'))
+            540 BUILD_CONST_KEY_MAP      7
+            542 STORE_FAST               6 (entry)
+
+113         544 LOAD_GLOBAL             13 (NULL + atomic_write)
+            554 LOAD_GLOBAL             14 (os)
+            564 LOAD_ATTR               16 (path)
+            584 LOAD_ATTR               19 (NULL|self + join)
+            604 LOAD_FAST                0 (self)
+            606 LOAD_ATTR               20 (folder)
+            626 LOAD_FAST                6 (entry)
+            628 LOAD_CONST               4 ('file')
+            630 BINARY_SUBSCR
+            634 CALL                     2
+            642 LOAD_FAST                1 (data)
+            644 CALL                     2
+            652 POP_TOP
+
+114         654 LOAD_FAST                4 (m)
+            656 LOAD_CONST               8 ('backups')
+            658 BINARY_SUBSCR
+            662 LOAD_ATTR               29 (NULL|self + append)
+            682 LOAD_FAST                6 (entry)
+            684 CALL                     1
+            692 POP_TOP
+
+115         694 LOAD_FAST                4 (m)
+            696 LOAD_CONST               8 ('backups')
+            698 BINARY_SUBSCR
+            702 LOAD_CONST              11 (None)
+            704 LOAD_GLOBAL             30 (KEEP)
+            714 UNARY_NEGATIVE
+            716 BINARY_SLICE
+            718 GET_ITER
+        >>  720 FOR_ITER                67 (to 858)
+            724 STORE_FAST              12 (old)
+
+116         726 NOP
+
+117         728 LOAD_GLOBAL             15 (NULL + os)
+            738 LOAD_ATTR               32 (remove)
+            758 LOAD_GLOBAL             14 (os)
+            768 LOAD_ATTR               16 (path)
+            788 LOAD_ATTR               19 (NULL|self + join)
+            808 LOAD_FAST                0 (self)
+            810 LOAD_ATTR               20 (folder)
+            830 LOAD_FAST               12 (old)
+            832 LOAD_CONST               4 ('file')
+            834 BINARY_SUBSCR
+            838 CALL                     2
+            846 CALL                     1
+            854 POP_TOP
+            856 JUMP_BACKWARD           69 (to 720)
+
+115     >>  858 END_FOR
+
+120         860 LOAD_FAST                4 (m)
+            862 LOAD_CONST               8 ('backups')
+            864 BINARY_SUBSCR
+            868 LOAD_GLOBAL             30 (KEEP)
+            878 UNARY_NEGATIVE
+            880 LOAD_CONST              11 (None)
+            882 BINARY_SLICE
+            884 LOAD_FAST                4 (m)
+            886 LOAD_CONST               8 ('backups')
+            888 STORE_SUBSCR
+
+121         892 LOAD_FAST                0 (self)
+            894 LOAD_ATTR               37 (NULL|self + _save)
+            914 LOAD_FAST                4 (m)
+            916 CALL                     1
+            924 POP_TOP
+
+122         926 LOAD_FAST                6 (entry)
+            928 RETURN_VALUE
+        >>  930 SWAP                     2
+            932 POP_TOP
+
+107         934 SWAP                     2
+            936 STORE_FAST              10 (b)
+            938 RERAISE                  0
+        >>  940 PUSH_EXC_INFO
+
+118         942 LOAD_GLOBAL             34 (OSError)
+            952 CHECK_EXC_MATCH
+            954 POP_JUMP_IF_FALSE        3 (to 962)
+            956 POP_TOP
+
+119         958 POP_EXCEPT
+            960 JUMP_BACKWARD          121 (to 720)
+
+118     >>  962 RERAISE                  0
+        >>  964 COPY                     3
+            966 POP_EXCEPT
+            968 RERAISE                  1
+ExceptionTable:
+  410 to 432 -> 930 [2]
+  728 to 854 -> 940 [1]
+  940 to 956 -> 964 [2] lasti
+  962 to 962 -> 964 [2] lasti
+
+Disassembly of <code object first_copy at 0x000001EFB8773330, file "modmaker\fps\backups.py", line 124>:
+124           0 RESUME                   0
+
+126           2 LOAD_GLOBAL              0 (ORIGINAL)
+             12 BUILD_LIST               1
+             14 LOAD_FAST                0 (self)
+             16 LOAD_ATTR                3 (NULL|self + manifest)
+             36 CALL                     0
+             44 LOAD_CONST               1 ('backups')
+             46 BINARY_SUBSCR
+             50 GET_ITER
+             52 LOAD_FAST_AND_CLEAR      1 (b)
+             54 SWAP                     2
+             56 BUILD_LIST               0
+             58 SWAP                     2
+        >>   60 FOR_ITER                 7 (to 78)
+             64 STORE_FAST               1 (b)
+             66 LOAD_FAST                1 (b)
+             68 LOAD_CONST               2 ('id')
+             70 BINARY_SUBSCR
+             74 LIST_APPEND              2
+             76 JUMP_BACKWARD            9 (to 60)
+        >>   78 END_FOR
+             80 SWAP                     2
+             82 STORE_FAST               1 (b)
+             84 BINARY_OP                0 (+)
+             88 GET_ITER
+        >>   90 FOR_ITER                21 (to 136)
+             94 STORE_FAST               2 (bid)
+
+127          96 NOP
+
+128          98 LOAD_FAST                0 (self)
+            100 LOAD_ATTR                5 (NULL|self + read)
+            120 LOAD_FAST                2 (bid)
+            122 CALL                     1
+            130 SWAP                     2
+            132 POP_TOP
+            134 RETURN_VALUE
+
+126     >>  136 END_FOR
+
+131         138 RETURN_CONST             3 (None)
+        >>  140 SWAP                     2
+            142 POP_TOP
+
+126         144 SWAP                     2
+            146 STORE_FAST               1 (b)
+            148 RERAISE                  0
+        >>  150 PUSH_EXC_INFO
+
+129         152 LOAD_GLOBAL              6 (OSError)
+            162 LOAD_GLOBAL              8 (ValueError)
+            172 BUILD_TUPLE              2
+            174 CHECK_EXC_MATCH
+            176 POP_JUMP_IF_FALSE        3 (to 184)
+            178 POP_TOP
+
+130         180 POP_EXCEPT
+            182 JUMP_BACKWARD           47 (to 90)
+
+129     >>  184 RERAISE                  0
+        >>  186 COPY                     3
+            188 POP_EXCEPT
+            190 RERAISE                  1
+ExceptionTable:
+  56 to 78 -> 140 [3]
+  98 to 128 -> 150 [1]
+  150 to 178 -> 186 [2] lasti
+  184 to 184 -> 186 [2] lasti
+
+Disassembly of <code object entry at 0x000001EFB8BFDD10, file "modmaker\fps\backups.py", line 134>:
+134           0 RESUME                   0
+
+135           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               2 (m)
+
+136          34 LOAD_FAST                1 (backup_id)
+             36 LOAD_GLOBAL              2 (ORIGINAL)
+             46 COMPARE_OP              40 (==)
+             50 POP_JUMP_IF_FALSE       17 (to 86)
+
+137          52 LOAD_FAST                2 (m)
+             54 LOAD_ATTR                5 (NULL|self + get)
+             74 LOAD_CONST               1 ('original')
+             76 CALL                     1
+             84 RETURN_VALUE
+
+138     >>   86 LOAD_FAST                2 (m)
+             88 LOAD_CONST               2 ('backups')
+             90 BINARY_SUBSCR
+             94 GET_ITER
+        >>   96 FOR_ITER                14 (to 128)
+            100 STORE_FAST               3 (b)
+
+139         102 LOAD_FAST                3 (b)
+            104 LOAD_CONST               3 ('id')
+            106 BINARY_SUBSCR
+            110 LOAD_FAST                1 (backup_id)
+            112 COMPARE_OP              40 (==)
+            116 POP_JUMP_IF_TRUE         1 (to 120)
+            118 JUMP_BACKWARD           12 (to 96)
+
+140     >>  120 LOAD_FAST                3 (b)
+            122 SWAP                     2
+            124 POP_TOP
+            126 RETURN_VALUE
+
+138     >>  128 END_FOR
+
+141         130 RETURN_CONST             0 (None)
+
+Disassembly of <code object read at 0x000001EFB871AC30, file "modmaker\fps\backups.py", line 143>:
+143           0 RESUME                   0
+
+145           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + entry)
+             24 LOAD_FAST                1 (backup_id)
+             26 CALL                     1
+             34 STORE_FAST               2 (entry)
+
+146          36 LOAD_FAST                2 (entry)
+             38 POP_JUMP_IF_NOT_NONE    11 (to 62)
+
+147          40 LOAD_GLOBAL              3 (NULL + FileNotFoundError)
+             50 LOAD_FAST                1 (backup_id)
+             52 CALL                     1
+             60 RAISE_VARARGS            1
+
+148     >>   62 LOAD_GLOBAL              5 (NULL + open)
+             72 LOAD_GLOBAL              6 (os)
+             82 LOAD_ATTR                8 (path)
+            102 LOAD_ATTR               11 (NULL|self + join)
+            122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR               12 (folder)
+            144 LOAD_FAST                2 (entry)
+            146 LOAD_CONST               2 ('file')
+            148 BINARY_SUBSCR
+            152 CALL                     2
+            160 LOAD_CONST               3 ('rb')
+            162 CALL                     2
+            170 BEFORE_WITH
+            172 STORE_FAST               3 (fh)
+
+149         174 LOAD_FAST                3 (fh)
+            176 LOAD_ATTR               15 (NULL|self + read)
+            196 CALL                     0
+            204 STORE_FAST               4 (data)
+
+148         206 LOAD_CONST               1 (None)
+            208 LOAD_CONST               1 (None)
+            210 LOAD_CONST               1 (None)
+            212 CALL                     2
+            220 POP_TOP
+
+150     >>  222 LOAD_GLOBAL             17 (NULL + sha256)
+            232 LOAD_FAST_CHECK          4 (data)
+            234 CALL                     1
+            242 LOAD_FAST                2 (entry)
+            244 LOAD_CONST               4 ('sha256')
+            246 BINARY_SUBSCR
+            250 COMPARE_OP              55 (!=)
+            254 POP_JUMP_IF_FALSE       14 (to 284)
+
+151         256 LOAD_GLOBAL             19 (NULL + ValueError)
+            266 LOAD_CONST               5 ('backup %s does not match its checksum')
+            268 LOAD_FAST                1 (backup_id)
+            270 BINARY_OP                6 (%)
+            274 CALL                     1
+            282 RAISE_VARARGS            1
+
+152     >>  284 LOAD_FAST                4 (data)
+            286 RETURN_VALUE
+
+148     >>  288 PUSH_EXC_INFO
+            290 WITH_EXCEPT_START
+            292 POP_JUMP_IF_TRUE         1 (to 296)
+            294 RERAISE                  2
+        >>  296 POP_TOP
+            298 POP_EXCEPT
+            300 POP_TOP
+            302 POP_TOP
+            304 JUMP_BACKWARD           42 (to 222)
+        >>  306 COPY                     3
+            308 POP_EXCEPT
+            310 RERAISE                  1
+ExceptionTable:
+  172 to 204 -> 288 [1] lasti
+  288 to 296 -> 306 [3] lasti
+
+Disassembly of <code object listing at 0x000001EFB8D31F50, file "modmaker\fps\backups.py", line 154>:
+154           0 RESUME                   0
+
+156           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               1 (m)
+
+157          34 LOAD_GLOBAL              3 (NULL + reversed)
+             44 LOAD_FAST                1 (m)
+             46 LOAD_CONST               1 ('backups')
+             48 BINARY_SUBSCR
+             52 CALL                     1
+             60 GET_ITER
+             62 LOAD_FAST_AND_CLEAR      2 (b)
+             64 SWAP                     2
+             66 BUILD_LIST               0
+             68 SWAP                     2
+        >>   70 FOR_ITER                88 (to 250)
+             74 STORE_FAST               2 (b)
+             76 LOAD_GLOBAL              4 (os)
+             86 LOAD_ATTR                6 (path)
+            106 LOAD_ATTR                9 (NULL|self + isfile)
+            126 LOAD_GLOBAL              4 (os)
+            136 LOAD_ATTR                6 (path)
+            156 LOAD_ATTR               11 (NULL|self + join)
+            176 LOAD_FAST                0 (self)
+            178 LOAD_ATTR               12 (folder)
+            198 LOAD_FAST                2 (b)
+            200 LOAD_CONST               2 ('file')
+            202 BINARY_SUBSCR
+            206 CALL                     2
+            214 CALL                     1
+            222 POP_JUMP_IF_TRUE         1 (to 226)
+            224 JUMP_BACKWARD           78 (to 70)
+        >>  226 LOAD_GLOBAL             15 (NULL + dict)
+            236 LOAD_FAST                2 (b)
+            238 CALL                     1
+            246 LIST_APPEND              2
+            248 JUMP_BACKWARD           90 (to 70)
+        >>  250 END_FOR
+            252 STORE_FAST               3 (rows)
+            254 STORE_FAST               2 (b)
+
+158         256 LOAD_FAST                0 (self)
+            258 LOAD_ATTR               17 (NULL|self + has_original)
+            278 CALL                     0
+            286 POP_JUMP_IF_FALSE       29 (to 346)
+
+159         288 LOAD_FAST                3 (rows)
+            290 LOAD_ATTR               19 (NULL|self + append)
+            310 LOAD_GLOBAL             15 (NULL + dict)
+            320 LOAD_FAST                1 (m)
+            322 LOAD_CONST               3 ('original')
+            324 BINARY_SUBSCR
+            328 CALL                     1
+            336 CALL                     1
+            344 POP_TOP
+
+160     >>  346 LOAD_FAST                3 (rows)
+            348 RETURN_VALUE
+        >>  350 SWAP                     2
+            352 POP_TOP
+
+157         354 SWAP                     2
+            356 STORE_FAST               2 (b)
+            358 RERAISE                  0
+ExceptionTable:
+  66 to 222 -> 350 [2]
+  226 to 250 -> 350 [2]
+
+======================================================================
+NESTED: BackupStore.BackupStore.__init__
+======================================================================
+ 69           0 RESUME                   0
+
+ 70           2 LOAD_FAST                1 (folder)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (folder)
+
+ 71          16 LOAD_FAST                2 (clock)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (clock)
+             30 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: BackupStore.BackupStore._manifest_path
+======================================================================
+ 74           0 RESUME                   0
+
+ 75           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                6 (folder)
+             74 LOAD_GLOBAL              8 (MANIFEST)
+             84 CALL                     2
+             92 RETURN_VALUE
+
+======================================================================
+NESTED: BackupStore.BackupStore.manifest
+======================================================================
+ 77           0 RESUME                   0
+
+ 78           2 NOP
+
+ 79           4 LOAD_GLOBAL              1 (NULL + open)
+             14 LOAD_FAST                0 (self)
+             16 LOAD_ATTR                3 (NULL|self + _manifest_path)
+             36 CALL                     0
+             44 LOAD_CONST               1 ('utf-8')
+             46 KW_NAMES                 2 (('encoding',))
+             48 CALL                     2
+             56 BEFORE_WITH
+             58 STORE_FAST               1 (fh)
+
+ 80          60 LOAD_GLOBAL              5 (NULL + json)
+             70 LOAD_ATTR                6 (load)
+             90 LOAD_FAST                1 (fh)
+             92 CALL                     1
+            100 STORE_FAST               2 (data)
+
+ 79         102 LOAD_CONST               0 (None)
+            104 LOAD_CONST               0 (None)
+            106 LOAD_CONST               0 (None)
+            108 CALL                     2
+            116 POP_TOP
+
+ 81     >>  118 LOAD_GLOBAL              9 (NULL + isinstance)
+            128 LOAD_FAST_CHECK          2 (data)
+            130 LOAD_GLOBAL             10 (dict)
+            140 CALL                     2
+            148 POP_JUMP_IF_FALSE       33 (to 216)
+            150 LOAD_GLOBAL              9 (NULL + isinstance)
+            160 LOAD_FAST                2 (data)
+            162 LOAD_ATTR               13 (NULL|self + get)
+            182 LOAD_CONST               3 ('backups')
+            184 CALL                     1
+            192 LOAD_GLOBAL             14 (list)
+            202 CALL                     2
+            210 POP_JUMP_IF_FALSE        2 (to 216)
+
+ 82         212 LOAD_FAST                2 (data)
+            214 RETURN_VALUE
+
+ 85     >>  216 LOAD_CONST               0 (None)
+            218 BUILD_LIST               0
+            220 LOAD_CONST               4 (('original', 'backups'))
+            222 BUILD_CONST_KEY_MAP      2
+            224 RETURN_VALUE
+
+ 79     >>  226 PUSH_EXC_INFO
+            228 WITH_EXCEPT_START
+            230 POP_JUMP_IF_TRUE         1 (to 234)
+            232 RERAISE                  2
+        >>  234 POP_TOP
+            236 POP_EXCEPT
+            238 POP_TOP
+            240 POP_TOP
+            242 JUMP_BACKWARD           63 (to 118)
+        >>  244 COPY                     3
+            246 POP_EXCEPT
+            248 RERAISE                  1
+        >>  250 PUSH_EXC_INFO
+
+ 83         252 LOAD_GLOBAL             16 (OSError)
+            262 LOAD_GLOBAL             18 (ValueError)
+            272 BUILD_TUPLE              2
+            274 CHECK_EXC_MATCH
+            276 POP_JUMP_IF_FALSE        3 (to 284)
+            278 POP_TOP
+
+ 84         280 POP_EXCEPT
+            282 JUMP_BACKWARD           34 (to 216)
+
+ 83     >>  284 RERAISE                  0
+        >>  286 COPY                     3
+            288 POP_EXCEPT
+            290 RERAISE                  1
+ExceptionTable:
+  4 to 56 -> 250 [0]
+  58 to 100 -> 226 [1] lasti
+  102 to 212 -> 250 [0]
+  226 to 234 -> 244 [3] lasti
+  236 to 248 -> 250 [0]
+  250 to 278 -> 286 [1] lasti
+  284 to 284 -> 286 [1] lasti
+
+======================================================================
+NESTED: BackupStore.BackupStore._save
+======================================================================
+ 87           0 RESUME                   0
+
+ 88           2 LOAD_GLOBAL              1 (NULL + atomic_write)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _manifest_path)
+             34 CALL                     0
+             42 LOAD_GLOBAL              5 (NULL + json)
+             52 LOAD_ATTR                6 (dumps)
+             72 LOAD_FAST                1 (data)
+             74 LOAD_CONST               1 (1)
+             76 KW_NAMES                 2 (('indent',))
+             78 CALL                     2
+             86 LOAD_ATTR                9 (NULL|self + encode)
+            106 LOAD_CONST               3 ('utf-8')
+            108 CALL                     1
+            116 CALL                     2
+            124 POP_TOP
+            126 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: BackupStore.BackupStore.has_original
+======================================================================
+ 91           0 RESUME                   0
+
+ 92           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               1 (m)
+
+ 93          34 LOAD_GLOBAL              3 (NULL + bool)
+             44 LOAD_FAST                1 (m)
+             46 LOAD_ATTR                5 (NULL|self + get)
+             66 LOAD_CONST               1 ('original')
+             68 CALL                     1
+             76 CALL                     1
+             84 COPY                     1
+             86 POP_JUMP_IF_FALSE       77 (to 242)
+             88 POP_TOP
+             90 LOAD_GLOBAL              6 (os)
+            100 LOAD_ATTR                8 (path)
+            120 LOAD_ATTR               11 (NULL|self + isfile)
+            140 LOAD_GLOBAL              6 (os)
+            150 LOAD_ATTR                8 (path)
+            170 LOAD_ATTR               13 (NULL|self + join)
+            190 LOAD_FAST                0 (self)
+            192 LOAD_ATTR               14 (folder)
+            212 LOAD_FAST                1 (m)
+            214 LOAD_CONST               1 ('original')
+            216 BINARY_SUBSCR
+            220 LOAD_CONST               2 ('file')
+            222 BINARY_SUBSCR
+            226 CALL                     2
+            234 CALL                     1
+        >>  242 RETURN_VALUE
+
+======================================================================
+NESTED: BackupStore.BackupStore.take
+======================================================================
+ 95           0 RESUME                   0
+
+ 97           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               4 (m)
+
+ 98          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                3 (NULL|self + clock)
+             56 CALL                     0
+             64 STORE_FAST               5 (now)
+
+ 99          66 LOAD_FAST                0 (self)
+             68 LOAD_ATTR                5 (NULL|self + has_original)
+             88 CALL                     0
+             96 POP_JUMP_IF_TRUE        99 (to 296)
+
+100          98 LOAD_GLOBAL              6 (ORIGINAL)
+            108 LOAD_GLOBAL              6 (ORIGINAL)
+            118 LOAD_CONST               1 ('.xml')
+            120 BINARY_OP                0 (+)
+            124 LOAD_FAST                5 (now)
+            126 LOAD_CONST               2 ('original')
+
+101         128 LOAD_GLOBAL              9 (NULL + sha256)
+            138 LOAD_FAST                1 (data)
+            140 CALL                     1
+            148 LOAD_GLOBAL             11 (NULL + len)
+            158 LOAD_FAST                1 (data)
+            160 CALL                     1
+            168 LOAD_FAST                3 (source)
+
+100         170 LOAD_CONST               3 (('id', 'file', 'time', 'reason', 'sha256', 'bytes', 'source'))
+            172 BUILD_CONST_KEY_MAP      7
+            174 STORE_FAST               6 (entry)
+
+102         176 LOAD_GLOBAL             13 (NULL + atomic_write)
+            186 LOAD_GLOBAL             14 (os)
+            196 LOAD_ATTR               16 (path)
+            216 LOAD_ATTR               19 (NULL|self + join)
+            236 LOAD_FAST                0 (self)
+            238 LOAD_ATTR               20 (folder)
+            258 LOAD_FAST                6 (entry)
+            260 LOAD_CONST               4 ('file')
+            262 BINARY_SUBSCR
+            266 CALL                     2
+            274 LOAD_FAST                1 (data)
+            276 CALL                     2
+            284 POP_TOP
+
+103         286 LOAD_FAST                6 (entry)
+            288 LOAD_FAST                4 (m)
+            290 LOAD_CONST               2 ('original')
+            292 STORE_SUBSCR
+
+104     >>  296 LOAD_GLOBAL             23 (NULL + time)
+            306 LOAD_ATTR               24 (strftime)
+            326 LOAD_CONST               5 ('%Y%m%d-%H%M%S')
+            328 LOAD_GLOBAL             23 (NULL + time)
+            338 LOAD_ATTR               26 (localtime)
+            358 LOAD_FAST                5 (now)
+            360 CALL                     1
+            368 CALL                     2
+            376 STORE_FAST               7 (stamp)
+
+105         378 LOAD_FAST                7 (stamp)
+            380 FORMAT_VALUE             1 (str)
+            382 LOAD_CONST               6 ('-')
+            384 LOAD_FAST                2 (reason)
+            386 FORMAT_VALUE             1 (str)
+            388 BUILD_STRING             3
+            390 STORE_FAST               8 (bid)
+
+106         392 LOAD_CONST               7 (1)
+            394 STORE_FAST               9 (n)
+
+107         396 LOAD_FAST                4 (m)
+            398 LOAD_CONST               8 ('backups')
+            400 BINARY_SUBSCR
+            404 GET_ITER
+            406 LOAD_FAST_AND_CLEAR     10 (b)
+            408 SWAP                     2
+            410 BUILD_SET                0
+            412 SWAP                     2
+        >>  414 FOR_ITER                 7 (to 432)
+            418 STORE_FAST              10 (b)
+            420 LOAD_FAST               10 (b)
+            422 LOAD_CONST               9 ('id')
+            424 BINARY_SUBSCR
+            428 SET_ADD                  2
+            430 JUMP_BACKWARD            9 (to 414)
+        >>  432 END_FOR
+            434 STORE_FAST              11 (taken)
+            436 STORE_FAST              10 (b)
+
+108         438 LOAD_FAST                8 (bid)
+            440 LOAD_FAST               11 (taken)
+            442 CONTAINS_OP              0
+            444 POP_JUMP_IF_FALSE       18 (to 482)
+
+109     >>  446 LOAD_FAST                9 (n)
+            448 LOAD_CONST               7 (1)
+            450 BINARY_OP               13 (+=)
+            454 STORE_FAST               9 (n)
+
+110         456 LOAD_CONST              10 ('%s-%s-%d')
+            458 LOAD_FAST                7 (stamp)
+            460 LOAD_FAST                2 (reason)
+            462 LOAD_FAST                9 (n)
+            464 BUILD_TUPLE              3
+            466 BINARY_OP                6 (%)
+            470 STORE_FAST               8 (bid)
+
+108         472 LOAD_FAST                8 (bid)
+            474 LOAD_FAST               11 (taken)
+            476 CONTAINS_OP              0
+            478 POP_JUMP_IF_FALSE        1 (to 482)
+            480 JUMP_BACKWARD           18 (to 446)
+
+111     >>  482 LOAD_FAST                8 (bid)
+            484 LOAD_FAST                8 (bid)
+            486 LOAD_CONST               1 ('.xml')
+            488 BINARY_OP                0 (+)
+            492 LOAD_FAST                5 (now)
+            494 LOAD_FAST                2 (reason)
+            496 LOAD_GLOBAL              9 (NULL + sha256)
+            506 LOAD_FAST                1 (data)
+            508 CALL                     1
+
+112         516 LOAD_GLOBAL             11 (NULL + len)
+            526 LOAD_FAST                1 (data)
+            528 CALL                     1
+            536 LOAD_FAST                3 (source)
+
+111         538 LOAD_CONST               3 (('id', 'file', 'time', 'reason', 'sha256', 'bytes', 'source'))
+            540 BUILD_CONST_KEY_MAP      7
+            542 STORE_FAST               6 (entry)
+
+113         544 LOAD_GLOBAL             13 (NULL + atomic_write)
+            554 LOAD_GLOBAL             14 (os)
+            564 LOAD_ATTR               16 (path)
+            584 LOAD_ATTR               19 (NULL|self + join)
+            604 LOAD_FAST                0 (self)
+            606 LOAD_ATTR               20 (folder)
+            626 LOAD_FAST                6 (entry)
+            628 LOAD_CONST               4 ('file')
+            630 BINARY_SUBSCR
+            634 CALL                     2
+            642 LOAD_FAST                1 (data)
+            644 CALL                     2
+            652 POP_TOP
+
+114         654 LOAD_FAST                4 (m)
+            656 LOAD_CONST               8 ('backups')
+            658 BINARY_SUBSCR
+            662 LOAD_ATTR               29 (NULL|self + append)
+            682 LOAD_FAST                6 (entry)
+            684 CALL                     1
+            692 POP_TOP
+
+115         694 LOAD_FAST                4 (m)
+            696 LOAD_CONST               8 ('backups')
+            698 BINARY_SUBSCR
+            702 LOAD_CONST              11 (None)
+            704 LOAD_GLOBAL             30 (KEEP)
+            714 UNARY_NEGATIVE
+            716 BINARY_SLICE
+            718 GET_ITER
+        >>  720 FOR_ITER                67 (to 858)
+            724 STORE_FAST              12 (old)
+
+116         726 NOP
+
+117         728 LOAD_GLOBAL             15 (NULL + os)
+            738 LOAD_ATTR               32 (remove)
+            758 LOAD_GLOBAL             14 (os)
+            768 LOAD_ATTR               16 (path)
+            788 LOAD_ATTR               19 (NULL|self + join)
+            808 LOAD_FAST                0 (self)
+            810 LOAD_ATTR               20 (folder)
+            830 LOAD_FAST               12 (old)
+            832 LOAD_CONST               4 ('file')
+            834 BINARY_SUBSCR
+            838 CALL                     2
+            846 CALL                     1
+            854 POP_TOP
+            856 JUMP_BACKWARD           69 (to 720)
+
+115     >>  858 END_FOR
+
+120         860 LOAD_FAST                4 (m)
+            862 LOAD_CONST               8 ('backups')
+            864 BINARY_SUBSCR
+            868 LOAD_GLOBAL             30 (KEEP)
+            878 UNARY_NEGATIVE
+            880 LOAD_CONST              11 (None)
+            882 BINARY_SLICE
+            884 LOAD_FAST                4 (m)
+            886 LOAD_CONST               8 ('backups')
+            888 STORE_SUBSCR
+
+121         892 LOAD_FAST                0 (self)
+            894 LOAD_ATTR               37 (NULL|self + _save)
+            914 LOAD_FAST                4 (m)
+            916 CALL                     1
+            924 POP_TOP
+
+122         926 LOAD_FAST                6 (entry)
+            928 RETURN_VALUE
+        >>  930 SWAP                     2
+            932 POP_TOP
+
+107         934 SWAP                     2
+            936 STORE_FAST              10 (b)
+            938 RERAISE                  0
+        >>  940 PUSH_EXC_INFO
+
+118         942 LOAD_GLOBAL             34 (OSError)
+            952 CHECK_EXC_MATCH
+            954 POP_JUMP_IF_FALSE        3 (to 962)
+            956 POP_TOP
+
+119         958 POP_EXCEPT
+            960 JUMP_BACKWARD          121 (to 720)
+
+118     >>  962 RERAISE                  0
+        >>  964 COPY                     3
+            966 POP_EXCEPT
+            968 RERAISE                  1
+ExceptionTable:
+  410 to 432 -> 930 [2]
+  728 to 854 -> 940 [1]
+  940 to 956 -> 964 [2] lasti
+  962 to 962 -> 964 [2] lasti
+
+======================================================================
+NESTED: BackupStore.BackupStore.first_copy
+======================================================================
+124           0 RESUME                   0
+
+126           2 LOAD_GLOBAL              0 (ORIGINAL)
+             12 BUILD_LIST               1
+             14 LOAD_FAST                0 (self)
+             16 LOAD_ATTR                3 (NULL|self + manifest)
+             36 CALL                     0
+             44 LOAD_CONST               1 ('backups')
+             46 BINARY_SUBSCR
+             50 GET_ITER
+             52 LOAD_FAST_AND_CLEAR      1 (b)
+             54 SWAP                     2
+             56 BUILD_LIST               0
+             58 SWAP                     2
+        >>   60 FOR_ITER                 7 (to 78)
+             64 STORE_FAST               1 (b)
+             66 LOAD_FAST                1 (b)
+             68 LOAD_CONST               2 ('id')
+             70 BINARY_SUBSCR
+             74 LIST_APPEND              2
+             76 JUMP_BACKWARD            9 (to 60)
+        >>   78 END_FOR
+             80 SWAP                     2
+             82 STORE_FAST               1 (b)
+             84 BINARY_OP                0 (+)
+             88 GET_ITER
+        >>   90 FOR_ITER                21 (to 136)
+             94 STORE_FAST               2 (bid)
+
+127          96 NOP
+
+128          98 LOAD_FAST                0 (self)
+            100 LOAD_ATTR                5 (NULL|self + read)
+            120 LOAD_FAST                2 (bid)
+            122 CALL                     1
+            130 SWAP                     2
+            132 POP_TOP
+            134 RETURN_VALUE
+
+126     >>  136 END_FOR
+
+131         138 RETURN_CONST             3 (None)
+        >>  140 SWAP                     2
+            142 POP_TOP
+
+126         144 SWAP                     2
+            146 STORE_FAST               1 (b)
+            148 RERAISE                  0
+        >>  150 PUSH_EXC_INFO
+
+129         152 LOAD_GLOBAL              6 (OSError)
+            162 LOAD_GLOBAL              8 (ValueError)
+            172 BUILD_TUPLE              2
+            174 CHECK_EXC_MATCH
+            176 POP_JUMP_IF_FALSE        3 (to 184)
+            178 POP_TOP
+
+130         180 POP_EXCEPT
+            182 JUMP_BACKWARD           47 (to 90)
+
+129     >>  184 RERAISE                  0
+        >>  186 COPY                     3
+            188 POP_EXCEPT
+            190 RERAISE                  1
+ExceptionTable:
+  56 to 78 -> 140 [3]
+  98 to 128 -> 150 [1]
+  150 to 178 -> 186 [2] lasti
+  184 to 184 -> 186 [2] lasti
+
+======================================================================
+NESTED: BackupStore.BackupStore.entry
+======================================================================
+134           0 RESUME                   0
+
+135           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               2 (m)
+
+136          34 LOAD_FAST                1 (backup_id)
+             36 LOAD_GLOBAL              2 (ORIGINAL)
+             46 COMPARE_OP              40 (==)
+             50 POP_JUMP_IF_FALSE       17 (to 86)
+
+137          52 LOAD_FAST                2 (m)
+             54 LOAD_ATTR                5 (NULL|self + get)
+             74 LOAD_CONST               1 ('original')
+             76 CALL                     1
+             84 RETURN_VALUE
+
+138     >>   86 LOAD_FAST                2 (m)
+             88 LOAD_CONST               2 ('backups')
+             90 BINARY_SUBSCR
+             94 GET_ITER
+        >>   96 FOR_ITER                14 (to 128)
+            100 STORE_FAST               3 (b)
+
+139         102 LOAD_FAST                3 (b)
+            104 LOAD_CONST               3 ('id')
+            106 BINARY_SUBSCR
+            110 LOAD_FAST                1 (backup_id)
+            112 COMPARE_OP              40 (==)
+            116 POP_JUMP_IF_TRUE         1 (to 120)
+            118 JUMP_BACKWARD           12 (to 96)
+
+140     >>  120 LOAD_FAST                3 (b)
+            122 SWAP                     2
+            124 POP_TOP
+            126 RETURN_VALUE
+
+138     >>  128 END_FOR
+
+141         130 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: BackupStore.BackupStore.read
+======================================================================
+143           0 RESUME                   0
+
+145           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + entry)
+             24 LOAD_FAST                1 (backup_id)
+             26 CALL                     1
+             34 STORE_FAST               2 (entry)
+
+146          36 LOAD_FAST                2 (entry)
+             38 POP_JUMP_IF_NOT_NONE    11 (to 62)
+
+147          40 LOAD_GLOBAL              3 (NULL + FileNotFoundError)
+             50 LOAD_FAST                1 (backup_id)
+             52 CALL                     1
+             60 RAISE_VARARGS            1
+
+148     >>   62 LOAD_GLOBAL              5 (NULL + open)
+             72 LOAD_GLOBAL              6 (os)
+             82 LOAD_ATTR                8 (path)
+            102 LOAD_ATTR               11 (NULL|self + join)
+            122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR               12 (folder)
+            144 LOAD_FAST                2 (entry)
+            146 LOAD_CONST               2 ('file')
+            148 BINARY_SUBSCR
+            152 CALL                     2
+            160 LOAD_CONST               3 ('rb')
+            162 CALL                     2
+            170 BEFORE_WITH
+            172 STORE_FAST               3 (fh)
+
+149         174 LOAD_FAST                3 (fh)
+            176 LOAD_ATTR               15 (NULL|self + read)
+            196 CALL                     0
+            204 STORE_FAST               4 (data)
+
+148         206 LOAD_CONST               1 (None)
+            208 LOAD_CONST               1 (None)
+            210 LOAD_CONST               1 (None)
+            212 CALL                     2
+            220 POP_TOP
+
+150     >>  222 LOAD_GLOBAL             17 (NULL + sha256)
+            232 LOAD_FAST_CHECK          4 (data)
+            234 CALL                     1
+            242 LOAD_FAST                2 (entry)
+            244 LOAD_CONST               4 ('sha256')
+            246 BINARY_SUBSCR
+            250 COMPARE_OP              55 (!=)
+            254 POP_JUMP_IF_FALSE       14 (to 284)
+
+151         256 LOAD_GLOBAL             19 (NULL + ValueError)
+            266 LOAD_CONST               5 ('backup %s does not match its checksum')
+            268 LOAD_FAST                1 (backup_id)
+            270 BINARY_OP                6 (%)
+            274 CALL                     1
+            282 RAISE_VARARGS            1
+
+152     >>  284 LOAD_FAST                4 (data)
+            286 RETURN_VALUE
+
+148     >>  288 PUSH_EXC_INFO
+            290 WITH_EXCEPT_START
+            292 POP_JUMP_IF_TRUE         1 (to 296)
+            294 RERAISE                  2
+        >>  296 POP_TOP
+            298 POP_EXCEPT
+            300 POP_TOP
+            302 POP_TOP
+            304 JUMP_BACKWARD           42 (to 222)
+        >>  306 COPY                     3
+            308 POP_EXCEPT
+            310 RERAISE                  1
+ExceptionTable:
+  172 to 204 -> 288 [1] lasti
+  288 to 296 -> 306 [3] lasti
+
+======================================================================
+NESTED: BackupStore.BackupStore.listing
+======================================================================
+154           0 RESUME                   0
+
+156           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + manifest)
+             24 CALL                     0
+             32 STORE_FAST               1 (m)
+
+157          34 LOAD_GLOBAL              3 (NULL + reversed)
+             44 LOAD_FAST                1 (m)
+             46 LOAD_CONST               1 ('backups')
+             48 BINARY_SUBSCR
+             52 CALL                     1
+             60 GET_ITER
+             62 LOAD_FAST_AND_CLEAR      2 (b)
+             64 SWAP                     2
+             66 BUILD_LIST               0
+             68 SWAP                     2
+        >>   70 FOR_ITER                88 (to 250)
+             74 STORE_FAST               2 (b)
+             76 LOAD_GLOBAL              4 (os)
+             86 LOAD_ATTR                6 (path)
+            106 LOAD_ATTR                9 (NULL|self + isfile)
+            126 LOAD_GLOBAL              4 (os)
+            136 LOAD_ATTR                6 (path)
+            156 LOAD_ATTR               11 (NULL|self + join)
+            176 LOAD_FAST                0 (self)
+            178 LOAD_ATTR               12 (folder)
+            198 LOAD_FAST                2 (b)
+            200 LOAD_CONST               2 ('file')
+            202 BINARY_SUBSCR
+            206 CALL                     2
+            214 CALL                     1
+            222 POP_JUMP_IF_TRUE         1 (to 226)
+            224 JUMP_BACKWARD           78 (to 70)
+        >>  226 LOAD_GLOBAL             15 (NULL + dict)
+            236 LOAD_FAST                2 (b)
+            238 CALL                     1
+            246 LIST_APPEND              2
+            248 JUMP_BACKWARD           90 (to 70)
+        >>  250 END_FOR
+            252 STORE_FAST               3 (rows)
+            254 STORE_FAST               2 (b)
+
+158         256 LOAD_FAST                0 (self)
+            258 LOAD_ATTR               17 (NULL|self + has_original)
+            278 CALL                     0
+            286 POP_JUMP_IF_FALSE       29 (to 346)
+
+159         288 LOAD_FAST                3 (rows)
+            290 LOAD_ATTR               19 (NULL|self + append)
+            310 LOAD_GLOBAL             15 (NULL + dict)
+            320 LOAD_FAST                1 (m)
+            322 LOAD_CONST               3 ('original')
+            324 BINARY_SUBSCR
+            328 CALL                     1
+            336 CALL                     1
+            344 POP_TOP
+
+160     >>  346 LOAD_FAST                3 (rows)
+            348 RETURN_VALUE
+        >>  350 SWAP                     2
+            352 POP_TOP
+
+157         354 SWAP                     2
+            356 STORE_FAST               2 (b)
+            358 RERAISE                  0
+ExceptionTable:
+  66 to 222 -> 350 [2]
+  226 to 250 -> 350 [2]

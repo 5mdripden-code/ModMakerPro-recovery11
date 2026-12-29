@@ -1,0 +1,439 @@
+"""A module that loads on first use (1.8.9). A new compiled file costs up to a second at start (see prewarm.py).
+
+    if TYPE_CHECKING:                                  # what the build's import checks and editors read
+        from modmaker import sky_dome
+    else:
+        sky_dome = lazy("modmaker.sky_dome", globals(), "sky_dome")
+
+The first ``sky_dome.anything`` imports it and puts the real module in its place. A file that is not there fails at once,
+at start, exactly as the import did. Only for"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('A module that loads on first use (1.8.9). A new compiled file costs up to a second at start (see prewarm.py).\n\n    if TYPE_CHECKING:                                  # what the build\'s import checks and editors read\n        from modmaker import sky_dome\n    else:\n        sky_dome = lazy("modmaker.sky_dome", globals(), "sky_dome")\n\nThe first ``sky_dome.anything`` imports it and puts the real module in its place. A file that is not there fails at once,\nat start, exactly as the import did. Only for modules in packaging/compiled_modules.py: PyInstaller is told those by name.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 11           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 13          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (importlib)
+             24 STORE_NAME               3 (importlib)
+
+ 14          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (importlib.util)
+             32 STORE_NAME               3 (importlib)
+
+ 15          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               4 (('Any', 'Dict'))
+             38 IMPORT_NAME              5 (typing)
+             40 IMPORT_FROM              6 (Any)
+             42 STORE_NAME               6 (Any)
+             44 IMPORT_FROM              7 (Dict)
+             46 STORE_NAME               7 (Dict)
+             48 POP_TOP
+
+ 18          50 PUSH_NULL
+             52 LOAD_BUILD_CLASS
+             54 LOAD_CONST               5 (<code object _Lazy at 0x000001EFB8ADFE10, file "modmaker\lazy_module.py", line 18>)
+             56 MAKE_FUNCTION            0
+             58 LOAD_CONST               6 ('_Lazy')
+             60 CALL                     2
+             68 STORE_NAME               8 (_Lazy)
+
+ 34          70 LOAD_CONST               8 (('name', 'str', 'where', 'Dict[str, Any]', 'alias', 'str', 'return', 'Any'))
+             72 LOAD_CONST               7 (<code object lazy at 0x000001EFB8732D90, file "modmaker\lazy_module.py", line 34>)
+             74 MAKE_FUNCTION            4 (annotations)
+             76 STORE_NAME               9 (lazy)
+             78 RETURN_CONST             3 (None)
+
+Disassembly of <code object _Lazy at 0x000001EFB8ADFE10, file "modmaker\lazy_module.py", line 18>:
+ 18           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('_Lazy')
+              8 STORE_NAME               2 (__qualname__)
+
+ 19          10 LOAD_CONST               1 (('_lazy_load',))
+             12 STORE_NAME               3 (__slots__)
+
+ 21          14 LOAD_CONST               7 (('load', 'Any', 'return', 'None'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB8AC6830, file "modmaker\lazy_module.py", line 21>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+ 24          22 LOAD_CONST               8 (('attr', 'str', 'return', 'Any'))
+             24 LOAD_CONST               3 (<code object __getattr__ at 0x000001EFB8C5A030, file "modmaker\lazy_module.py", line 24>)
+             26 MAKE_FUNCTION            4 (annotations)
+             28 STORE_NAME               5 (__getattr__)
+
+ 27          30 LOAD_CONST               9 (('attr', 'str', 'value', 'Any', 'return', 'None'))
+             32 LOAD_CONST               4 (<code object __setattr__ at 0x000001EFB8C59F30, file "modmaker\lazy_module.py", line 27>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               6 (__setattr__)
+
+ 30          38 LOAD_CONST              10 (('attr', 'str', 'return', 'None'))
+             40 LOAD_CONST               5 (<code object __delattr__ at 0x000001EFB8C59830, file "modmaker\lazy_module.py", line 30>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               7 (__delattr__)
+             46 RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8AC6830, file "modmaker\lazy_module.py", line 21>:
+ 21           0 RESUME                   0
+
+ 22           2 LOAD_GLOBAL              0 (object)
+             12 LOAD_ATTR                3 (NULL|self + __setattr__)
+             32 LOAD_FAST                0 (self)
+             34 LOAD_CONST               1 ('_lazy_load')
+             36 LOAD_FAST                1 (load)
+             38 CALL                     3
+             46 POP_TOP
+             48 RETURN_CONST             0 (None)
+
+Disassembly of <code object __getattr__ at 0x000001EFB8C5A030, file "modmaker\lazy_module.py", line 24>:
+ 24           0 RESUME                   0
+
+ 25           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _lazy_load)
+             34 CALL                     0
+             42 LOAD_FAST                1 (attr)
+             44 CALL                     2
+             52 RETURN_VALUE
+
+Disassembly of <code object __setattr__ at 0x000001EFB8C59F30, file "modmaker\lazy_module.py", line 27>:
+ 27           0 RESUME                   0
+
+ 28           2 LOAD_GLOBAL              1 (NULL + setattr)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _lazy_load)
+             34 CALL                     0
+             42 LOAD_FAST                1 (attr)
+             44 LOAD_FAST                2 (value)
+             46 CALL                     3
+             54 POP_TOP
+             56 RETURN_CONST             0 (None)
+
+Disassembly of <code object __delattr__ at 0x000001EFB8C59830, file "modmaker\lazy_module.py", line 30>:
+ 30           0 RESUME                   0
+
+ 31           2 LOAD_GLOBAL              1 (NULL + delattr)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _lazy_load)
+             34 CALL                     0
+             42 LOAD_FAST                1 (attr)
+             44 CALL                     2
+             52 POP_TOP
+             54 RETURN_CONST             0 (None)
+
+Disassembly of <code object lazy at 0x000001EFB8732D90, file "modmaker\lazy_module.py", line 34>:
+              0 MAKE_CELL                0 (name)
+              2 MAKE_CELL                1 (where)
+              4 MAKE_CELL                2 (alias)
+              6 MAKE_CELL                4 (stand_in)
+
+ 34           8 RESUME                   0
+
+ 35          10 LOAD_GLOBAL              0 (importlib)
+             20 LOAD_ATTR                2 (util)
+             40 LOAD_ATTR                5 (NULL|self + find_spec)
+             60 LOAD_DEREF               0 (name)
+             62 CALL                     1
+             70 POP_JUMP_IF_NOT_NONE    16 (to 104)
+
+ 36          72 LOAD_GLOBAL              7 (NULL + ModuleNotFoundError)
+             82 LOAD_CONST               1 ('No module named %r')
+             84 LOAD_DEREF               0 (name)
+             86 BINARY_OP                6 (%)
+             90 LOAD_DEREF               0 (name)
+             92 KW_NAMES                 2 (('name',))
+             94 CALL                     2
+            102 RAISE_VARARGS            1
+
+ 38     >>  104 LOAD_CONST               4 (('return', 'Any'))
+            106 LOAD_CLOSURE             2 (alias)
+            108 LOAD_CLOSURE             0 (name)
+            110 LOAD_CLOSURE             4 (stand_in)
+            112 LOAD_CLOSURE             1 (where)
+            114 BUILD_TUPLE              4
+            116 LOAD_CONST               3 (<code object load at 0x000001EFB87BFDF0, file "modmaker\lazy_module.py", line 38>)
+            118 MAKE_FUNCTION           12 (annotations, closure)
+            120 STORE_FAST               3 (load)
+
+ 43         122 LOAD_GLOBAL              9 (NULL + _Lazy)
+            132 LOAD_FAST                3 (load)
+            134 CALL                     1
+            142 STORE_DEREF              4 (stand_in)
+
+ 44         144 LOAD_DEREF               4 (stand_in)
+            146 RETURN_VALUE
+
+Disassembly of <code object load at 0x000001EFB87BFDF0, file "modmaker\lazy_module.py", line 38>:
+              0 COPY_FREE_VARS           4
+
+ 38           2 RESUME                   0
+
+ 39           4 LOAD_GLOBAL              1 (NULL + importlib)
+             14 LOAD_ATTR                2 (import_module)
+             34 LOAD_DEREF               2 (name)
+             36 CALL                     1
+             44 STORE_FAST               0 (mod)
+
+ 40          46 LOAD_DEREF               4 (where)
+             48 LOAD_ATTR                5 (NULL|self + get)
+             68 LOAD_DEREF               1 (alias)
+             70 CALL                     1
+             78 LOAD_DEREF               3 (stand_in)
+             80 IS_OP                    0
+             82 POP_JUMP_IF_FALSE        5 (to 94)
+
+ 41          84 LOAD_FAST                0 (mod)
+             86 LOAD_DEREF               4 (where)
+             88 LOAD_DEREF               1 (alias)
+             90 STORE_SUBSCR
+
+ 42     >>   94 LOAD_FAST                0 (mod)
+             96 RETURN_VALUE
+
+======================================================================
+NESTED: _Lazy
+======================================================================
+ 18           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('_Lazy')
+              8 STORE_NAME               2 (__qualname__)
+
+ 19          10 LOAD_CONST               1 (('_lazy_load',))
+             12 STORE_NAME               3 (__slots__)
+
+ 21          14 LOAD_CONST               7 (('load', 'Any', 'return', 'None'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB8AC6830, file "modmaker\lazy_module.py", line 21>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+ 24          22 LOAD_CONST               8 (('attr', 'str', 'return', 'Any'))
+             24 LOAD_CONST               3 (<code object __getattr__ at 0x000001EFB8C5A030, file "modmaker\lazy_module.py", line 24>)
+             26 MAKE_FUNCTION            4 (annotations)
+             28 STORE_NAME               5 (__getattr__)
+
+ 27          30 LOAD_CONST               9 (('attr', 'str', 'value', 'Any', 'return', 'None'))
+             32 LOAD_CONST               4 (<code object __setattr__ at 0x000001EFB8C59F30, file "modmaker\lazy_module.py", line 27>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               6 (__setattr__)
+
+ 30          38 LOAD_CONST              10 (('attr', 'str', 'return', 'None'))
+             40 LOAD_CONST               5 (<code object __delattr__ at 0x000001EFB8C59830, file "modmaker\lazy_module.py", line 30>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               7 (__delattr__)
+             46 RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8AC6830, file "modmaker\lazy_module.py", line 21>:
+ 21           0 RESUME                   0
+
+ 22           2 LOAD_GLOBAL              0 (object)
+             12 LOAD_ATTR                3 (NULL|self + __setattr__)
+             32 LOAD_FAST                0 (self)
+             34 LOAD_CONST               1 ('_lazy_load')
+             36 LOAD_FAST                1 (load)
+             38 CALL                     3
+             46 POP_TOP
+             48 RETURN_CONST             0 (None)
+
+Disassembly of <code object __getattr__ at 0x000001EFB8C5A030, file "modmaker\lazy_module.py", line 24>:
+ 24           0 RESUME                   0
+
+ 25           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _lazy_load)
+             34 CALL                     0
+             42 LOAD_FAST                1 (attr)
+             44 CALL                     2
+             52 RETURN_VALUE
+
+Disassembly of <code object __setattr__ at 0x000001EFB8C59F30, file "modmaker\lazy_module.py", line 27>:
+ 27           0 RESUME                   0
+
+ 28           2 LOAD_GLOBAL              1 (NULL + setattr)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _lazy_load)
+             34 CALL                     0
+             42 LOAD_FAST                1 (attr)
+             44 LOAD_FAST                2 (value)
+             46 CALL                     3
+             54 POP_TOP
+             56 RETURN_CONST             0 (None)
+
+Disassembly of <code object __delattr__ at 0x000001EFB8C59830, file "modmaker\lazy_module.py", line 30>:
+ 30           0 RESUME                   0
+
+ 31           2 LOAD_GLOBAL              1 (NULL + delattr)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _lazy_load)
+             34 CALL                     0
+             42 LOAD_FAST                1 (attr)
+             44 CALL                     2
+             52 POP_TOP
+             54 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: _Lazy._Lazy.__init__
+======================================================================
+ 21           0 RESUME                   0
+
+ 22           2 LOAD_GLOBAL              0 (object)
+             12 LOAD_ATTR                3 (NULL|self + __setattr__)
+             32 LOAD_FAST                0 (self)
+             34 LOAD_CONST               1 ('_lazy_load')
+             36 LOAD_FAST                1 (load)
+             38 CALL                     3
+             46 POP_TOP
+             48 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: _Lazy._Lazy.__getattr__
+======================================================================
+ 24           0 RESUME                   0
+
+ 25           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _lazy_load)
+             34 CALL                     0
+             42 LOAD_FAST                1 (attr)
+             44 CALL                     2
+             52 RETURN_VALUE
+
+======================================================================
+NESTED: _Lazy._Lazy.__setattr__
+======================================================================
+ 27           0 RESUME                   0
+
+ 28           2 LOAD_GLOBAL              1 (NULL + setattr)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _lazy_load)
+             34 CALL                     0
+             42 LOAD_FAST                1 (attr)
+             44 LOAD_FAST                2 (value)
+             46 CALL                     3
+             54 POP_TOP
+             56 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: _Lazy._Lazy.__delattr__
+======================================================================
+ 30           0 RESUME                   0
+
+ 31           2 LOAD_GLOBAL              1 (NULL + delattr)
+             12 LOAD_FAST                0 (self)
+             14 LOAD_ATTR                3 (NULL|self + _lazy_load)
+             34 CALL                     0
+             42 LOAD_FAST                1 (attr)
+             44 CALL                     2
+             52 POP_TOP
+             54 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: lazy
+======================================================================
+              0 MAKE_CELL                0 (name)
+              2 MAKE_CELL                1 (where)
+              4 MAKE_CELL                2 (alias)
+              6 MAKE_CELL                4 (stand_in)
+
+ 34           8 RESUME                   0
+
+ 35          10 LOAD_GLOBAL              0 (importlib)
+             20 LOAD_ATTR                2 (util)
+             40 LOAD_ATTR                5 (NULL|self + find_spec)
+             60 LOAD_DEREF               0 (name)
+             62 CALL                     1
+             70 POP_JUMP_IF_NOT_NONE    16 (to 104)
+
+ 36          72 LOAD_GLOBAL              7 (NULL + ModuleNotFoundError)
+             82 LOAD_CONST               1 ('No module named %r')
+             84 LOAD_DEREF               0 (name)
+             86 BINARY_OP                6 (%)
+             90 LOAD_DEREF               0 (name)
+             92 KW_NAMES                 2 (('name',))
+             94 CALL                     2
+            102 RAISE_VARARGS            1
+
+ 38     >>  104 LOAD_CONST               4 (('return', 'Any'))
+            106 LOAD_CLOSURE             2 (alias)
+            108 LOAD_CLOSURE             0 (name)
+            110 LOAD_CLOSURE             4 (stand_in)
+            112 LOAD_CLOSURE             1 (where)
+            114 BUILD_TUPLE              4
+            116 LOAD_CONST               3 (<code object load at 0x000001EFB87BFDF0, file "modmaker\lazy_module.py", line 38>)
+            118 MAKE_FUNCTION           12 (annotations, closure)
+            120 STORE_FAST               3 (load)
+
+ 43         122 LOAD_GLOBAL              9 (NULL + _Lazy)
+            132 LOAD_FAST                3 (load)
+            134 CALL                     1
+            142 STORE_DEREF              4 (stand_in)
+
+ 44         144 LOAD_DEREF               4 (stand_in)
+            146 RETURN_VALUE
+
+Disassembly of <code object load at 0x000001EFB87BFDF0, file "modmaker\lazy_module.py", line 38>:
+              0 COPY_FREE_VARS           4
+
+ 38           2 RESUME                   0
+
+ 39           4 LOAD_GLOBAL              1 (NULL + importlib)
+             14 LOAD_ATTR                2 (import_module)
+             34 LOAD_DEREF               2 (name)
+             36 CALL                     1
+             44 STORE_FAST               0 (mod)
+
+ 40          46 LOAD_DEREF               4 (where)
+             48 LOAD_ATTR                5 (NULL|self + get)
+             68 LOAD_DEREF               1 (alias)
+             70 CALL                     1
+             78 LOAD_DEREF               3 (stand_in)
+             80 IS_OP                    0
+             82 POP_JUMP_IF_FALSE        5 (to 94)
+
+ 41          84 LOAD_FAST                0 (mod)
+             86 LOAD_DEREF               4 (where)
+             88 LOAD_DEREF               1 (alias)
+             90 STORE_SUBSCR
+
+ 42     >>   94 LOAD_FAST                0 (mod)
+             96 RETURN_VALUE
+
+======================================================================
+NESTED: lazy.lazy.<locals>.load
+======================================================================
+              0 COPY_FREE_VARS           4
+
+ 38           2 RESUME                   0
+
+ 39           4 LOAD_GLOBAL              1 (NULL + importlib)
+             14 LOAD_ATTR                2 (import_module)
+             34 LOAD_DEREF               2 (name)
+             36 CALL                     1
+             44 STORE_FAST               0 (mod)
+
+ 40          46 LOAD_DEREF               4 (where)
+             48 LOAD_ATTR                5 (NULL|self + get)
+             68 LOAD_DEREF               1 (alias)
+             70 CALL                     1
+             78 LOAD_DEREF               3 (stand_in)
+             80 IS_OP                    0
+             82 POP_JUMP_IF_FALSE        5 (to 94)
+
+ 41          84 LOAD_FAST                0 (mod)
+             86 LOAD_DEREF               4 (where)
+             88 LOAD_DEREF               1 (alias)
+             90 STORE_SUBSCR
+
+ 42     >>   94 LOAD_FAST                0 (mod)
+             96 RETURN_VALUE

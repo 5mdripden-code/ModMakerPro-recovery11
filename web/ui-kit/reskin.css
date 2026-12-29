@@ -1,0 +1,447 @@
+/* ModMaker Pro main-page reskin: graphite palette (approved launch screen). Load LAST. All tweakable values are variables here. */
+:root{
+  --rs-edge:#14171d; --rs-glow:#343a46; --rs-panel:#222731; --rs-raised:#2a303b; --rs-raised-2:#343b48; --rs-field:#1a1e26;
+  --rs-accent:#93a7c2; --rs-crest-opacity:.07; --rs-right-w:54%; --rs-radius:18px;
+
+  --sp-bg:var(--rs-edge); --sp-bg-pure:#0f1115; --sp-surface:var(--rs-panel); --sp-raised:var(--rs-raised); --sp-raised-2:var(--rs-raised-2);
+  --sp-field:var(--rs-field); --sp-glass:rgba(34,39,49,.66);
+  --sp-border:rgba(255,255,255,.08); --sp-border-hi:rgba(255,255,255,.15); --sp-border-solid:#5d6676;
+  --sp-text:#eef0f4; --sp-text-2:#c9cfd9; --sp-muted:#a2aab8; --sp-dim:#8d95a4;
+  --sp-silver-100:#eef1f6; --sp-silver-300:#c3cad6; --sp-silver-500:#9aa4b4; --sp-silver-700:#6b7586; --sp-silver-900:#3b424e;
+  --sp-accent-soft:rgba(147,167,194,.13); --sp-accent-edge:rgba(147,167,194,.45);
+  --sp-grad-vignette:radial-gradient(1100px 620px at 50% 0%,rgba(147,167,194,.10),transparent 62%);
+  --sp-grad-brushed:linear-gradient(135deg,#2b313c,#343b48);
+  --bg:var(--rs-edge); --panel:var(--rs-panel); --field:var(--rs-field);
+  --r-card:var(--rs-radius); --r-row:14px; --r-btn:12px;
+}
+/* page background: soft graphite glow, no brushed texture */
+.win,body{background:radial-gradient(ellipse 70% 80% at 50% 40%,var(--rs-glow) 0%,var(--rs-edge) 100%) !important}
+.tb{background:rgba(20,23,29,.7) !important}
+/* panels: smooth, no grain overlay */
+.card,.panel,.pv,.hd{background-image:none !important}
+.card{background:var(--rs-panel) !important;border-radius:var(--rs-radius) !important}
+/* faint crests, softer */
+.sp-crests{opacity:var(--rs-crest-opacity)} /* 1.7.5 hdrcrest: crest-sp.png is full alpha now (was 22 %, hence the old /.22); reskin-orange.css sets .05 + crest-v2-chrome.webp on top */
+/* layout: smaller preview on the left, wider right-hand panel */
+/* sim left (smaller), controls right (wider). --rs-right-w = share of the width for the controls column */
+/* 1.6.8: the 3-column grid (preview | splitter | builder) is only for the Blood FX builder; other tabs keep the kit's 2 columns */
+body.bfx-on .main{grid-template-columns:minmax(360px,1fr) 16px minmax(420px,var(--rs-right-w)) !important}
+
+/* ---- round 2 (Jay t1195u / t1196u) ---- */
+#bfx-of2{display:none !important}                       /* 5: cut "0 of 2" */
+#modtab-firework,#modtab-lightning{display:none !important} /* 6: moved into Primary tab */
+/* 3: one Name tag row: the On/Off toggle sits in the header, the duplicate row goes */
+#bfx-s-tag{position:relative}
+#bfx-s-tag .bfx-sb>.bfx-row:first-child{position:absolute;top:9px;right:14px;margin:0;padding:0;z-index:3;border:0;background:none}
+#bfx-s-tag .bfx-sb>.bfx-row:first-child .bfx-lab{display:none}
+#bfx-s-tag .bfx-sh .bfx-chip{visibility:hidden}
+/* 1+2: slim export footer so the settings above get the room.
+   2026-12-03: keep one 44px status line; folder, Open folder and extra status stay in Details. */
+#export-bar{display:flex !important;flex-direction:column;align-items:stretch;gap:0;padding:0 !important;position:relative}
+#export-slim{display:flex;align-items:center;gap:10px;height:44px;min-height:44px;max-height:44px;padding:0 14px;box-sizing:border-box;width:100%}
+#export-slim .xb-status{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;overflow:hidden}
+#export-slim .path{display:inline-flex;align-items:center;min-width:0;max-width:46%;height:auto;margin:0;padding:0;border:0;background:none}
+#export-slim .path .p{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);font-size:11.5px;color:var(--sp-text-2)}
+#export-slim .xb-dot{flex:none;color:var(--sp-dim)}
+#export-slim #export-note{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto;margin:0 !important;padding:0 !important;font-size:11px;overflow:hidden}
+#export-slim #export-note-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#export-slim #out-path-icon{flex:none}
+#export-bar .hair{position:absolute;left:0;right:0;top:0;height:2px;margin:0;z-index:2}
+#export-bar .xb-tog{flex:none;height:26px;padding:0 9px;border-radius:8px;border:1px solid var(--rs-line,rgba(255,255,255,.08));background:transparent;color:var(--sp-text-2);font-size:11.5px;font-weight:650;cursor:pointer}
+#export-bar .xb-tog:hover,#export-bar .xb-tog[aria-expanded=true]{background:rgba(255,255,255,.06);color:var(--sp-text)}
+#export-bar .xrow{flex:none;margin:0;gap:8px}
+#export-bar .xrow .btn{height:32px !important;min-height:0 !important;padding-top:0 !important;padding-bottom:0 !important}
+#export-details{padding:8px 14px 10px;border-top:1px solid var(--rs-line,rgba(255,255,255,.07));display:flex;flex-direction:column;gap:8px}
+#export-details[hidden]{display:none !important}
+#export-details .xb-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#export-details .xb-actions .btn,#export-details .xb-actions .b{
+  height:28px;padding:0 10px;font-size:12px;border-radius:8px;border:1px solid var(--rs-line,rgba(255,255,255,.12));
+  background:#20232a;color:#dfe4ec;font-weight:650;cursor:pointer}
+#export-bar .ex2-status,#export-bar #install-status,#export-bar #bloodfx-off-row{margin:0}
+#export-bar .note{margin:0 !important;padding:0 !important;font-size:11px}
+/* 1 (t1196u): Build pack reads as a real button, lightly shimmering (1.8.4 B2: and the Blood FX tab's "Next: Tracers →" in its place) */
+#btn-export,#btn-next-tracers{
+  opacity:1 !important;color:#e6ecf5 !important;border:1px solid #93a7c2 !important;
+  background:linear-gradient(180deg,#3a4558,#2a3342) !important;
+  box-shadow:0 0 0 1px rgba(147,167,194,.18),0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12) !important;
+  position:relative;overflow:hidden}
+#btn-export:disabled{cursor:not-allowed;color:#aab6c8 !important}
+#btn-export::after,#btn-next-tracers::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:rs-btn-shimmer 3.6s ease-in-out infinite}
+@keyframes rs-btn-shimmer{0%,55%{left:-60%}100%{left:130%}}
+/* 7: the sim card fills its column, so the sim drops lower and no empty strip is left under the timeline */
+.pv{display:flex !important;flex-direction:column}
+.pv .stage{flex:1 1 auto !important;height:auto !important;min-height:0}
+.pv .tp:not([hidden]){flex:0 0 auto;padding-top:6px !important;padding-bottom:6px !important}
+/* Primary tab extra buttons */
+.bfx-cards .rs-fxbtn{}
+
+/* ---- round 3 (t1197u) ---- */
+/* 2/3/4: footer stays a 44px status line + Build pack; extra rows live in Details (collapsed by default).
+   Picking a file or folder only updates the slim line (ellipsis); it must not change the bar height. */
+#export-bar .xrow{flex:0 0 auto;margin-left:0}
+#export-bar #export-note{margin:0 !important}
+#export-bar .hair{flex:none}
+/* 5: slimmer sim timeline strip, sitting at the very bottom */
+.pv .tp:not([hidden]){padding:2px 14px 6px !important;gap:8px !important;min-height:0 !important}
+.pv .tp .rb{width:28px !important;height:28px !important;min-width:0}
+/* 7: top-right is the person's account (placeholder) */
+#lic-chip .ic,#lic-chip svg,#lic-chip i{display:none !important}
+#lic-chip::before{content:"";width:22px;height:22px;border-radius:50%;flex:none;margin-right:8px;
+  background:radial-gradient(circle at 50% 38%,#c3cfdf 0 22%,transparent 24%),radial-gradient(ellipse 60% 45% at 50% 100%,#c3cfdf 0 70%,transparent 72%),#3a4558;
+  box-shadow:0 0 0 1px #93a7c2}
+#lic-chip{display:inline-flex;align-items:center}
+
+/* ---- round 4 (t1200u) ---- */
+/* dropdowns match the panel instead of the white system look */
+#panel select{
+  -webkit-appearance:none;appearance:none;color-scheme:dark;
+  background-color:var(--rs-field) !important;color:#dfe6f0 !important;
+  border:1px solid rgba(147,167,194,.28) !important;border-radius:10px !important;
+  padding:6px 30px 6px 12px !important;min-height:32px;font:inherit;font-size:13px;cursor:pointer;outline:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2393a7c2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important;background-position:right 11px center !important;background-size:11px 7px !important;
+  transition:border-color .15s,background-color .15s}
+#panel select:hover{border-color:rgba(147,167,194,.55) !important;background-color:var(--rs-raised) !important}
+#panel select:focus-visible{border-color:#93a7c2 !important;box-shadow:0 0 0 2px rgba(147,167,194,.25)}
+#panel select option,#panel select optgroup{background:#1a1e26;color:#dfe6f0}
+#panel input[type=number],#panel input[type=text]{background:var(--rs-field) !important;color:#dfe6f0 !important;border:1px solid rgba(147,167,194,.22) !important;border-radius:8px !important;color-scheme:dark}
+/* Shape: label on the left, picker stays centred */
+
+/* ================= REFRESH v2 (inspiration): darker neutral gray, calmer type, tidier cards ================= */
+:root{
+  --rs-edge:#0e0f12; --rs-glow:#1c1e23; --rs-panel:#181a1f; --rs-raised:#20232a; --rs-raised-2:#292d36; --rs-field:#121418;
+  --rs-accent:#aab6c8; --rs-radius:16px;
+  --sp-bg-pure:#0a0b0d; --sp-border:rgba(255,255,255,.065); --sp-border-hi:rgba(255,255,255,.13);
+  --sp-accent-soft:rgba(170,182,200,.10); --sp-accent-edge:rgba(170,182,200,.38);
+  --sp-text:#f1f3f6; --sp-text-2:#cfd4dd; --sp-muted:#9aa2b0; --sp-dim:#7d8594;
+  --rs-line:rgba(255,255,255,.07); --rs-hi:inset 0 1px 0 rgba(255,255,255,.045);
+}
+.win,body{background:radial-gradient(ellipse 75% 85% at 50% 35%,#1d1f25 0%,#0e0f12 100%) !important}
+.tb{background:rgba(12,13,16,.8) !important}
+.card{background:linear-gradient(180deg,#1b1d23,#16181c) !important;border:1px solid var(--rs-line) !important;box-shadow:var(--rs-hi),0 18px 40px -20px rgba(0,0,0,.7) !important}
+
+/* top tabs: quieter, underline active */
+.mt button[role=tab]{font-weight:500;letter-spacing:.01em;color:#8f97a5}
+.mt button[role=tab].on,.mt button[role=tab][aria-selected=true]{color:#f1f3f6}
+.mt .soon,.mt .new{font-size:9.5px;letter-spacing:.08em;border-radius:6px}
+
+/* builder tab strip: one segmented control */
+.bfx-strip{display:flex;gap:2px;padding:3px;background:#101216;border:1px solid var(--rs-line);border-radius:12px;margin-bottom:12px}
+.bfx-strip button{flex:1;border:0 !important;background:transparent !important;color:#8f97a5 !important;border-radius:9px !important;padding:8px 6px !important;font-weight:600;font-size:12.5px;letter-spacing:.01em;box-shadow:none !important;transition:background .15s,color .15s}
+.bfx-strip button:hover{color:#dfe4ec !important}
+.bfx-strip button[aria-selected=true]{background:linear-gradient(180deg,#2c303a,#23262e) !important;color:#f4f6f9 !important;box-shadow:var(--rs-hi),0 1px 6px rgba(0,0,0,.4) !important}
+
+/* step cards */
+.bfx-step{background:#14161a !important;border:1px solid var(--rs-line) !important;border-radius:14px !important;box-shadow:none !important}
+.bfx-step.open{background:#1a1c22 !important;border-color:rgba(170,182,200,.20) !important;box-shadow:var(--rs-hi) !important}
+.bfx-sh{padding:12px 14px !important}
+.bfx-sh b{font-size:14px;font-weight:650;letter-spacing:.005em}
+.bfx-nb{background:#262a33 !important;color:#cfd6e2 !important;border:1px solid rgba(255,255,255,.08);width:24px;height:24px;font-size:12px;font-weight:700}
+.bfx-step.open .bfx-nb{background:linear-gradient(180deg,#c5cedb,#8f9bad) !important;color:#101216 !important;border-color:transparent}
+.bfx-chip{font-size:11.5px;color:#9aa2b0 !important;background:rgba(255,255,255,.04);border:1px solid var(--rs-line);padding:2px 9px;border-radius:999px}
+
+/* section titles + labels */
+.bfx-st{font-size:10.5px !important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7d8594 !important;margin:16px 0 8px !important}
+.bfx-lab{color:#cfd4dd;font-weight:500;font-size:13px}
+.bfx-sec{margin-top:4px}
+
+/* cards / option buttons */
+.bfx-card{background:#1e2128 !important;border:1px solid var(--rs-line) !important;border-radius:11px !important;color:#dfe4ec !important;font-weight:600;transition:background .15s,border-color .15s,transform .1s}
+.bfx-card:hover{background:#262a33 !important;border-color:rgba(170,182,200,.35) !important}
+.bfx-card[aria-checked=true]{background:linear-gradient(180deg,#2d323d,#242831) !important;border-color:#aab6c8 !important;color:#fff !important;box-shadow:0 0 0 1px rgba(170,182,200,.25)}
+.bfx-seg button,.seg button{transition:background .15s}
+.bfx-seg,.seg{background:#101216 !important;border:1px solid var(--rs-line) !important;border-radius:10px !important}
+.bfx-seg button.on,.seg button.on{background:linear-gradient(180deg,#323845,#272b35) !important;color:#fff !important;box-shadow:var(--rs-hi)}
+
+/* inputs */
+#panel select,#panel input[type=number],#panel input[type=text]{background-color:#101216 !important;border-color:var(--rs-line) !important}
+#panel select:hover{background-color:#181b21 !important}
+.bfx-range input[type=range]{accent-color:#aab6c8}
+
+/* head row + footer */
+.bfx-head{padding:2px 2px 10px}
+#export-bar{background:rgba(10,11,13,.55);border-top:1px solid var(--rs-line) !important}
+#btn-export,#btn-next-tracers{background:linear-gradient(180deg,#d4dbe6,#9aa6b8) !important;color:#0e0f12 !important;border:0 !important;font-weight:700;box-shadow:0 6px 18px -6px rgba(170,182,200,.45),inset 0 1px 0 rgba(255,255,255,.5) !important}
+#btn-export:disabled{background:linear-gradient(180deg,#2e323b,#252830) !important;color:#9aa2b0 !important;box-shadow:var(--rs-hi) !important;border:1px solid var(--rs-line) !important}
+#btn-export::after,#btn-next-tracers::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent)}
+#export-bar #export-note{color:#c98a8a}
+/* sim card: tidy chips */
+.pv .stage{border-radius:12px;box-shadow:0 0 0 1px var(--rs-line)}
+#lic-chip{background:#181a1f !important;border:1px solid var(--rs-line) !important}
+.bfx-sh .bfx-chip{flex:none !important;width:auto !important;margin-left:auto}
+#export-bar #export-note{color:inherit !important}
+
+/* ---- t1202u: Shape + Color on one row, centred dropdown text ---- */
+.bfx-lib-drop{display:flex !important;align-items:center;flex-wrap:wrap;gap:10px 12px;position:relative}
+.bfx-lib-drop>.bfx-lab{position:static !important;transform:none !important;margin:0 !important}
+.bfx-lib-drop>.bfx-lib-menu{margin:0 !important}
+.rs-colors{display:flex;align-items:center;gap:9px;margin-left:10px;padding-left:16px;border-left:1px solid var(--rs-line,rgba(255,255,255,.07))}
+.rs-dot{position:relative;width:30px;height:30px;border-radius:50%;flex:none;cursor:pointer;
+  box-shadow:0 0 0 2px #14161a,0 0 0 3px rgba(170,182,200,.45),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s}
+.rs-dot:hover{transform:scale(1.08)}
+.rs-dot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.rs-dot .rs-x{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;border:0;background:#2a2e37;color:#cfd4dd;font-size:11px;line-height:16px;padding:0;cursor:pointer;display:none;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.rs-dot:hover .rs-x{display:block}
+.rs-add{width:30px;height:30px;border-radius:50%;flex:none;border:1px dashed rgba(170,182,200,.5);background:transparent;color:#aab6c8;font-size:18px;line-height:1;padding:0;cursor:pointer;transition:background .15s,border-color .15s}
+.rs-add:hover{background:rgba(170,182,200,.12);border-color:#aab6c8}
+#panel select{text-align:center;text-align-last:center;padding-left:30px !important;padding-right:30px !important}
+#panel select option{text-align:center}
+body.bfx-v2 .bfx-lib-drop{flex-wrap:nowrap !important;justify-content:flex-start !important;text-align:left}
+body.bfx-v2 .bfx-lib-drop>.bfx-lib-menu{flex:0 0 190px !important;min-width:0 !important;width:190px}
+.bfx-lib-drop .bfx-lib-face{justify-content:center}
+.rs-colors{flex:none;white-space:nowrap;margin-left:6px;padding-left:12px;gap:8px}
+body .bfx-sec.bfx-lib-drop{flex-direction:row !important;align-items:center !important}
+body .bfx-lib-drop select.bfx-lib-native{display:none !important}
+
+/* ---- t1204u: zoom out, tidy colour row, tighter gap ---- */
+/* 1.6.8: the 90% page zoom (zoom .9 on the html element) is dropped. CSS zoom on <html> throws off getBoundingClientRect in the app's Chromium (popout and colour-wheel
+   anchors, click targets), so the 90% look needs a host page zoom instead (not in 1.6.8). */
+.rs-add{display:inline-flex !important;align-items:center;justify-content:center;font-size:0 !important;position:relative}
+.rs-add::before,.rs-add::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;border-radius:1px;transform:translate(-50%,-50%)}
+.rs-add::before{width:11px;height:1.6px}
+.rs-add::after{width:1.6px;height:11px}
+.bfx-lib-drop{gap:10px 16px !important;margin:6px 0 2px !important}
+.bfx-lib-drop>.bfx-lab{margin-right:4px !important}
+.rs-colors{margin-left:10px !important}
+.bfx-lib-drop+.bfx-sec,.bfx-lib-drop~.bfx-sec{margin-top:4px}
+.bfx-lib-drop+.bfx-sec .bfx-st,.bfx-lib-drop~.bfx-sec:not(.bfx-lib-drop) .bfx-st{margin-top:0 !important}
+.bfx-lib-drop~.bfx-sec{padding-top:0 !important}
+.bfx-lib-drop>.rs-move{display:flex !important;align-items:center;gap:8px;margin:0 0 0 auto !important;padding:0 !important;flex:0 1 auto;min-width:0}
+.bfx-lib-drop>.rs-move select{width:178px !important;min-width:0}
+body.bfx-v2 .bfx-lib-drop>.bfx-lib-menu{flex:0 0 160px !important;width:160px}
+
+/* ---- t1209u ---- */
+.bfx-head{padding:6px 16px 12px !important}
+.bfx-lib-drop{padding-left:2px;padding-right:2px}
+.bfx-lib-drop>.rs-colors{margin:0 auto !important;padding-left:0 !important;border-left:0 !important}
+.bfx-lib-drop>.rs-move{margin:0 !important}
+
+/* ---- t1212u: three fixed colour slots, blank until clicked ---- */
+.rs-colors{gap:10px !important}
+.rs-dot.rs-empty{background:rgba(255,255,255,.03) !important;box-shadow:0 0 0 1px rgba(170,182,200,.35) inset;border:1px dashed rgba(170,182,200,.55)}
+.rs-dot.rs-empty:hover{background:rgba(170,182,200,.12) !important;border-color:#aab6c8}
+
+/* ---- t1211u: same Color / Movement row on every effect ---- */
+.rs-row{display:flex !important;flex-direction:row !important;align-items:center !important;flex-wrap:nowrap;gap:10px 16px;margin:6px 0 2px;padding:0 2px}
+.rs-row>.rs-colors{margin:0 auto 0 0 !important;padding-left:0 !important;border-left:0 !important}
+.rs-row.rs-solo>.rs-colors{margin:0 !important}
+.rs-row>.rs-move{display:flex !important;align-items:center;gap:8px;margin:0 0 0 auto !important;padding:0 !important}
+.rs-row>.rs-move select{width:178px !important;min-width:0}
+
+/* Firework / Lightning: effect buttons stay on top like every other effect page; smaller PNG preview */
+#bfx-s-primary .bfx-sb{display:flex;flex-direction:column}
+#bfx-s-primary .bfx-sb>.bfx-cards{order:-1}
+#bfx-s-primary .bfx-sb>.bfx-sec:not(.bfx-lib-drop):not(.bfx-plain) img,#bfx-s-primary .bfx-sb>.bfx-sec:not(.bfx-lib-drop):not(.bfx-plain) canvas{max-height:72px;width:auto !important;max-width:128px;border-radius:10px}
+.bfx-slot-pic img[data-rs-crest]{object-fit:contain !important;background:radial-gradient(circle at 50% 40%,#23262d,#121418);padding:6px}
+/* 1.7.5 hdrcrest: crest-sp.png is the full-opacity crest v2 now, so the brightness(2.1) contrast(1.15) boost that made the old
+   22 %-alpha file readable is gone (it blew the chrome out to white): the chrome crest shows as drawn on the dark graphite tile. */
+.bfx-slot-pic img[data-rs-crest]{filter:none;background:radial-gradient(circle at 50% 40%,#2c3038,#16181d)}
+
+/* ---- t1214u: account screens + popups follow the refreshed palette ---- */
+#mm-account{--bg:#0e0f12;--card:#181a1f;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--fg:#eceef2;--mut:#9aa1ad;--dim:#6f7682;
+  --silver:linear-gradient(180deg,#eef1f6,#a4aebd) !important;
+  background:radial-gradient(120% 90% at 50% 0%,#1d1f25 0%,#0e0f12 70%) !important}
+#mm-account .main{display:block !important;grid-template-columns:none !important;max-width:920px;margin:0 auto;padding:28px 32px 40px}
+#mm-account .card{background:linear-gradient(180deg,#1c1f25,#16181d) !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:16px !important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#mm-account .card-h{border-bottom-color:rgba(255,255,255,.07) !important}
+#mm-account .btn{height:40px;border-radius:10px !important;background:#20232a !important;border:1px solid rgba(255,255,255,.1) !important}
+#mm-account .btn:hover{background:#292d36 !important}
+#mm-account .btn.primary{background:linear-gradient(180deg,#eef1f6,#a4aebd) !important;color:#0e0f12 !important;border-color:rgba(255,255,255,.35) !important}
+#mm-account .btn.discord{background:#5865f2 !important;border-color:#7782f6 !important}
+#mm-account .btn.ghost{background:transparent !important}
+#mm-account .btn.danger{background:transparent !important}
+#mm-account input{background:#121418 !important;border-radius:10px !important;border-color:rgba(255,255,255,.1) !important;height:40px}
+#mm-account input:focus{outline:none;border-color:#aab6c8 !important;box-shadow:0 0 0 3px rgba(170,182,200,.15)}
+#mm-account .pill,#mm-account .keychip,#mm-account .meta div{background:#121418 !important}
+#mm-account .keychip{border-radius:10px}
+#mm-account .modal{background:linear-gradient(180deg,#1c1f25,#16181d) !important;border-radius:18px !important;border-color:rgba(255,255,255,.1) !important}
+#mm-account .callout{border-radius:16px !important}
+#mm-account .steps li{border-top-color:rgba(255,255,255,.07) !important}
+#mm-account .st{background:#2a2e37 !important}
+#mm-account .uionly{background:#aab6c8 !important}
+
+/* ---- account popout ---- */
+#pop-license{width:330px !important;padding:16px !important;border-radius:18px !important;background:linear-gradient(180deg,#1d2026,#15171c) !important;border:1px solid rgba(255,255,255,.1) !important;box-shadow:0 18px 50px rgba(0,0,0,.55) !important;display:flex;flex-direction:column;gap:12px}
+#pop-license::before,#pop-license::after{display:none !important}
+#pop-license .lp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.07)}
+#pop-license .lp-h b{font-size:15px;letter-spacing:.01em}
+#pop-license .lp-state{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:999px;background:#121418;border:1px solid rgba(255,255,255,.12)}
+#pop-license .lp-state.ok{color:#8fe3b0;border-color:rgba(80,200,130,.4)}
+#pop-license .lp-rows{display:flex;flex-direction:column;gap:0;background:#121418;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:2px 12px}
+#pop-license .lp-rows>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}
+#pop-license .lp-rows>div:first-child{border-top:0}
+#pop-license .lp-rows span{color:#8a919d;font-size:12px}
+#pop-license .lp-rows b{font-size:12.5px;font-weight:600;text-align:right}
+#pop-license .lp-discord{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
+#pop-license .lp-discord label{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:#9aa1ad;font-weight:600;margin:0}
+#pop-license .lp-discord input{height:36px;border-radius:9px;background:#121418 !important;border:1px solid rgba(255,255,255,.1);color:#eceef2;padding:0 12px}
+#pop-license .lp-discord input:focus{outline:none;border-color:#aab6c8;box-shadow:0 0 0 3px rgba(170,182,200,.15)}
+#pop-license #btn-lp-discord{width:100%;height:38px;border-radius:10px;background:#5865f2 !important;border:1px solid #7782f6 !important;color:#fff;font-weight:700}
+#pop-license .lp-act{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+#pop-license .lp-act .sp{flex:1}
+#pop-license .lp-act .link{white-space:nowrap;font-size:12px;color:#8a919d;background:none;border:0;padding:0;cursor:pointer}
+#pop-license .lp-act .link:hover{color:#eceef2}
+#pop-license #btn-lp-recheck{height:34px;border-radius:10px;padding:0 14px;white-space:nowrap}
+#pop-license #btn-lp-remove{color:#e6a3a3}
+
+/* t1219u: account popout rebuilt: Current key / Previous keys / Discord + email */
+#pop-license{width:350px !important}
+#pop-license .lp-rows,#pop-license .lp-discord,#pop-license #lp-acct{display:none !important}
+#pop-license .rs-acct{display:flex;flex-direction:column;gap:12px}
+#pop-license .rs-sec{display:flex;flex-direction:column;gap:8px}
+#pop-license .rs-h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#8a919d}
+#pop-license .rs-cur{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:12px;background:#121418;border:1px solid rgba(255,255,255,.08)}
+#pop-license .rs-time b{display:block;font-size:20px;font-weight:700;letter-spacing:.01em;background:linear-gradient(180deg,#fff,#aeb6c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#pop-license .rs-time span{font-size:12px;color:#8a919d}
+#pop-license .rs-key{display:flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 12px;border-radius:10px;background:#0c0d10;border:1px solid rgba(255,255,255,.1);color:#eceef2;cursor:pointer;text-align:left}
+#pop-license .rs-key:hover{border-color:#aab6c8}
+#pop-license .rs-k4{font:600 14px ui-monospace,Consolas,monospace;letter-spacing:.06em}
+#pop-license .rs-key em{font-style:normal;font-size:11.5px;color:#8a919d;flex:1}
+#pop-license .rs-cp{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:#1b1e24;color:#cfd5df;cursor:pointer;padding:0}
+#pop-license .rs-cp:hover{background:#252a32;color:#fff}
+#pop-license .rs-done{border-color:#6fd39a !important;color:#8fe3b0 !important}
+#pop-license .rs-prev{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06)}
+#pop-license .rs-prev>div{flex:1;min-width:0}
+#pop-license .rs-prev b{display:block;font-size:12.5px;font-weight:600}
+#pop-license .rs-prev small{display:block;font-size:11px;color:#8a919d}
+#pop-license .rs-tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#aab0bb}
+#pop-license .rs-tag.rs-warn{color:#f0c36d;border-color:rgba(240,195,109,.4)}
+#pop-license .rs-dc{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:10px;border:1px solid #7782f6;background:#5865f2;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer}
+#pop-license .rs-dc:hover{background:#6a76f5}
+#pop-license .rs-mail{display:flex;justify-content:space-between;font-size:12px;padding:2px 2px}
+#pop-license .rs-mail span{color:#8a919d}
+#pop-license .rs-create{display:flex;gap:8px}
+#pop-license .rs-create input{flex:1;min-width:0;height:36px;border-radius:9px;background:#121418;border:1px solid rgba(255,255,255,.1);color:#eceef2;padding:0 11px;font-size:12.5px}
+#pop-license .rs-create input:focus{outline:none;border-color:#aab6c8}
+#pop-license .rs-go{height:36px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,#e6e9ef,#aeb6c4);color:#15171c;font-weight:700;font-size:12.5px;white-space:nowrap;cursor:pointer}
+
+/* t1222u: popout in the website account look (avatar tile, green-dot pills, keys table rows, Connections list) */
+#pop-license{width:380px !important;gap:10px}
+#pop-license .lp-h{display:none !important}
+#pop-license .rs-acct{gap:10px}
+#pop-license .rs-id{display:flex;align-items:center;gap:12px}
+#pop-license .rs-av{width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,#f2f3f6,#9aa2b0);color:#14161a;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+#pop-license .rs-who b{display:block;font-size:16px}
+#pop-license .rs-who span{font-size:12px;color:#8a919d}
+#pop-license .rs-pills{display:flex;flex-wrap:wrap;gap:6px}
+#pop-license .rs-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid rgba(80,200,130,.35);background:rgba(40,120,80,.14);color:#9fe8bf;white-space:nowrap}
+#pop-license .rs-pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+#pop-license .rs-pill.rs-warn{border-color:rgba(240,170,60,.4);background:rgba(160,100,20,.16);color:#f4c680}
+#pop-license .rs-pill.rs-dim{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#aab0bb}
+#pop-license .rs-card{border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#101216;overflow:hidden}
+#pop-license .rs-ch{padding:10px 14px;font-size:12.5px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.07)}
+#pop-license .rs-big{padding:12px 14px 4px}
+#pop-license .rs-big b{display:block;font-size:22px;font-weight:700;background:linear-gradient(180deg,#fff,#aeb6c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#pop-license .rs-big span{font-size:12px;color:#8a919d}
+#pop-license .rs-kr{display:flex;align-items:center;gap:10px;padding:10px 14px}
+#pop-license .rs-card .rs-kr+.rs-kr{border-top:1px solid rgba(255,255,255,.06)}
+#pop-license .rs-key{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 8px 0 10px;border-radius:8px;background:#0a0b0e;border:1px solid rgba(255,255,255,.14);color:#eceef2;cursor:pointer}
+#pop-license .rs-key .rs-cp{width:auto;height:auto;border:0;background:none;color:#9aa1ad}
+#pop-license .rs-key:hover{border-color:#aab6c8}
+#pop-license .rs-key .rs-k4{font-size:12.5px}
+#pop-license .rs-prod{flex:1;font-size:12.5px;min-width:0}
+#pop-license .rs-prod small{display:block;font-size:11px;color:#8a919d}
+#pop-license .rs-cn{display:flex;align-items:center;gap:12px;padding:10px 14px}
+#pop-license .rs-ch+.rs-cn,#pop-license .rs-cn+.rs-cn,#pop-license .rs-create+.rs-cn{border-top:1px solid rgba(255,255,255,.06)}
+#pop-license .rs-ic{width:32px;height:32px;border-radius:9px;background:#1b1e24;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#cfd5df;flex:none}
+#pop-license .rs-cn>div{flex:1;min-width:0}
+#pop-license .rs-cn b{display:block;font-size:13px}
+#pop-license .rs-cn small{display:block;font-size:11px;color:#8a919d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pop-license .rs-dc{height:32px;padding:0 14px;font-size:12.5px;display:inline-flex;gap:0}
+#pop-license .rs-create{padding:0 14px 10px}
+
+/* t1223u */
+.rs-status{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid rgba(80,200,130,.4);background:rgba(40,120,80,.16);color:#9fe8bf;margin-right:8px}
+.rs-status i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.rs-status.rs-s-bad{border-color:rgba(240,90,90,.45);background:rgba(150,40,40,.18);color:#f3a0a0}
+.rs-status.rs-s-dim{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#aab0bb}
+.rs-shop{height:30px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#e9ecf1,#aab2c0);color:#14161a;font-weight:700;font-size:12.5px;cursor:pointer;margin:0 8px}
+.rs-plans{position:fixed;z-index:9999;width:340px;border-radius:16px;background:linear-gradient(180deg,#1d2026,#15171c);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.55);padding:12px;color:#eceef2}
+.rs-ph{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 10px}
+.rs-ph b{font-size:15px}.rs-ph span{font-size:11px;color:#8a919d}
+.rs-pr{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:#101216;border:1px solid rgba(255,255,255,.07);margin-top:8px}
+.rs-pr>div{flex:1}.rs-pr b{font-size:13.5px;display:flex;align-items:center;gap:8px}
+.rs-pr em{font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(240,195,109,.14);color:#f0c36d;border:1px solid rgba(240,195,109,.4)}
+.rs-pr small{font-size:11.5px;color:#8a919d}
+.rs-price{font-weight:700;font-size:15px}
+.rs-buy{height:30px;padding:0 14px;border-radius:9px;border:1px solid #7782f6;background:#5865f2;color:#fff;font-weight:700;cursor:pointer}
+.rs-pf{text-align:center;font-size:10.5px;color:#6f7682;padding-top:10px}
+#pop-license .rs-chrow{display:flex;align-items:center;justify-content:space-between}
+#pop-license .rs-addkey{height:26px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#1b1e24;color:#eceef2;font-size:12px;font-weight:700;cursor:pointer}
+#pop-license .rs-addkey:hover{background:#252a32}
+#pop-license #btn-lp-remove,#pop-license #btn-lp-signout{display:none !important}
+#pop-license .rs-signout{margin-left:auto;height:34px;padding:0 16px;border-radius:10px;border:1px solid rgba(240,90,90,.5);background:rgba(170,40,40,.2);color:#ff8a8a;font-weight:700;font-size:12.5px;cursor:pointer}
+#pop-license .rs-signout:hover{background:rgba(190,50,50,.32)}
+
+/* t1225u: signed-out popout */
+.rs-signin{width:350px;display:flex;flex-direction:column;gap:12px;padding:16px}
+.rs-sih b{display:block;font-size:16px}.rs-sih span{font-size:12px;color:#8a919d;line-height:1.4;display:block;margin-top:2px}
+.rs-dcw{width:100%;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid #7782f6;background:#5865f2;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer}
+.rs-dcw:hover{background:#6a76f5}
+.rs-or{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.12em;color:#6f7682}.rs-or i{flex:1;height:1px;background:rgba(255,255,255,.1)}
+.rs-form{display:flex;flex-direction:column;gap:10px}
+.rs-form label{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:#9aa1ad;font-weight:600;position:relative}
+.rs-form input{height:36px;border-radius:9px;background:#121418;border:1px solid rgba(255,255,255,.1);color:#eceef2;padding:0 12px;font-size:12.5px}
+.rs-form input:focus{outline:none;border-color:#aab6c8;box-shadow:0 0 0 3px rgba(170,182,200,.15)}
+.rs-lk,.rs-sw button{background:none;border:0;padding:0;color:#c3cbda;text-decoration:underline;cursor:pointer;font-size:11.5px;font-weight:600}
+.rs-lk{position:absolute;right:0;top:0}
+.rs-gow{height:38px;width:100%;margin-top:2px;font-size:13px}
+.rs-err{font-size:11.5px;color:#f3a0a0}
+.rs-sw{text-align:center;font-size:12px;color:#8a919d}
+.rs-sw.rs-key{padding-top:10px;border-top:1px solid rgba(255,255,255,.07)}
+.rs-signin .rs-go{border-radius:10px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#e9ecf1,#aab2c0);color:#14161a;font-weight:700;cursor:pointer}
+
+/* t1227u: the store (activate dialog) reskinned: Shop plans opens this */
+#dlg-activate{width:min(640px,calc(100vw - 32px)) !important}
+#dlg-activate .act-plans{gap:12px;margin-top:10px}
+#dlg-activate .plan{padding:16px 14px 14px;border-radius:16px;gap:4px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#dlg-activate .plan .pl-l{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#aeb4c0;font-weight:700}
+#dlg-activate .plan .pl-p{font-size:28px;font-weight:800;letter-spacing:-.02em;color:#f2f4f8;margin:2px 0 8px}
+#dlg-activate .plan .pl-p small{display:block;font-size:11.5px;font-weight:600;color:#8a909c;letter-spacing:0;margin-top:2px}
+#dlg-activate .plan .btn{height:36px;border-radius:10px;font-weight:700;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#e9ecf1,#aab2c0);color:#14161a}
+#dlg-activate .plan .btn:hover{filter:brightness(1.06)}
+#dlg-activate .plan.tagged{border-color:rgba(214,219,228,.6);background:linear-gradient(180deg,rgba(214,219,228,.14),rgba(214,219,228,.03));box-shadow:0 0 0 1px rgba(214,219,228,.25),0 8px 24px rgba(0,0,0,.35)}
+#dlg-activate .plan .pl-tag{background:linear-gradient(180deg,#f1f3f7,#aab2c0) !important;color:#14161a !important;border:0;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#dlg-activate.rs-shopmode .act-key,#dlg-activate.rs-shopmode #act-key-note{opacity:.9}
+/* t1228u */
+.rs-signin .rs-go{display:flex;align-items:center;justify-content:center;text-align:center}
+.rs-signin .rs-form{margin-top:2px}
+
+/* t1230u: STORE reskin (Shop plans) */
+#dlg-activate.rs-shopmode{width:min(720px,calc(100vw - 32px)) !important;padding:30px 32px 22px;gap:14px;background:radial-gradient(120% 70% at 50% -10%,rgba(190,198,212,.16),rgba(0,0,0,0) 60%),linear-gradient(180deg,#1b1e24,#121418);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1)}
+#dlg-activate.rs-shopmode .act-h{flex-direction:column;text-align:center;gap:10px}
+#dlg-activate.rs-shopmode .act-i{width:54px;height:54px;background:linear-gradient(160deg,#eef0f4,#8e96a5 55%,#c9ced8);color:#15171b;border:0;box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+#dlg-activate.rs-shopmode .act-t{font-size:26px;font-weight:800;letter-spacing:-.025em;background:linear-gradient(180deg,#fff,#aeb5c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+#dlg-activate.rs-shopmode .act-s{font-size:13px;color:#9097a3;margin-top:4px}
+#dlg-activate.rs-shopmode .act-plans{order:2;gap:16px;margin:12px 0 6px;align-items:stretch}
+#dlg-activate.rs-shopmode .plan{padding:24px 16px 18px;border-radius:18px;text-align:center;align-items:center;gap:6px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 26px rgba(0,0,0,.35);transition:transform .15s,border-color .15s}
+/* 1.7.3: four plan cards (the Day Pass card is back). Equal columns that stay inside the dialog; gap, side padding and price size are set so "$19.99" fits a quarter-width card (the row was 23 px wider than the dialog's content with four cards). */
+#dlg-activate.rs-shopmode .act-plans{grid-template-columns:repeat(var(--plan-cols,4),minmax(0,1fr));gap:12px}
+#dlg-activate.rs-shopmode .plan{padding-left:12px;padding-right:12px}
+#dlg-activate.rs-shopmode .plan .pl-p{font-size:34px}
+#dlg-activate.rs-shopmode .plan:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3)}
+#dlg-activate.rs-shopmode .plan .pl-l{font-size:11.5px;letter-spacing:.16em}
+#dlg-activate.rs-shopmode .plan .pl-p{font-size:40px;line-height:1;margin:8px 0 14px;background:linear-gradient(180deg,#fff,#b4bbc8);-webkit-background-clip:text;background-clip:text;color:transparent}
+#dlg-activate.rs-shopmode .plan .pl-p small{-webkit-text-fill-color:#8a909c;font-size:12px;margin-top:8px}
+#dlg-activate.rs-shopmode .plan .btn{width:100%;height:40px;margin-top:auto;border-radius:12px;font-size:13.5px}
+#dlg-activate.rs-shopmode .plan.tagged{transform:translateY(-8px);padding-top:30px;border:1px solid transparent;background:linear-gradient(180deg,#23262d,#16181d) padding-box,linear-gradient(160deg,#f4f6fa,#7d8594 45%,#d5dae3) border-box;box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 36px rgba(205,212,225,.12)}
+#dlg-activate.rs-shopmode .plan.tagged:hover{transform:translateY(-11px)}
+#dlg-activate.rs-shopmode .plan .pl-tag{top:-11px;right:auto;left:50%;transform:translateX(-50%);padding:4px 12px;font-size:10px;letter-spacing:.12em;white-space:nowrap}
+#dlg-activate .plan #plan-tag-monthly.pl-tag{text-transform:none;letter-spacing:.01em;font-size:11px}
+#dlg-activate.rs-shopmode #act-refund,#dlg-activate.rs-shopmode #act-key-note{order:3;text-align:center;font-size:12px;color:#8a909c}
+#dlg-activate.rs-shopmode #act-key-note{order:4;justify-content:center;margin-top:-2px}
+#dlg-activate.rs-shopmode .act-key{order:5;flex-wrap:wrap;padding:14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);margin-top:6px}
+#dlg-activate.rs-shopmode .act-key::before{content:"Already have a key?";flex-basis:100%;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#aeb4c0;margin-bottom:2px}
+#dlg-activate.rs-shopmode .act-foot{order:6;border-top:0;justify-content:center;gap:12px}
+#dlg-activate.rs-shopmode .act-foot .sp{display:none}
+
+/* ---- 1.6.8 production wiring ---- */
+.rs-colors[hidden],#pop-license .rs-amsg[hidden],.rs-signin .rs-wait[hidden],.rs-err[hidden],#pop-license .rs-signout[hidden]{display:none !important}
+#pop-license .rs-lks{display:flex;justify-content:center;gap:16px;padding:8px 14px 10px;border-top:1px solid rgba(255,255,255,.06)}
+#pop-license .rs-amsg{font-size:11.5px;color:#9fd8b4;text-align:center}
+#pop-license .rs-amsg.rs-err{color:#f3a0a0}
+#pop-license .rs-pill.rs-bad{border-color:rgba(240,90,90,.45);background:rgba(170,40,40,.18);color:#f3a0a0}
+#pop-license .rs-key{cursor:pointer}
+.rs-signin .rs-wait{font-size:11.5px;color:#aeb6c4}
+.rs-signin button[disabled]{opacity:.55;cursor:default}

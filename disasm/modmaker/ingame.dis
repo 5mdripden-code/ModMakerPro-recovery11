@@ -1,0 +1,2470 @@
+"""In-game numbers for the preview: the killfx template's particle values.
+
+The drawn preview is driven by the same values the export writes. They come
+from the killfx template the engine edits (``core.ypt.xml``, StreamProofed v9
+far-grow), read straight from the file when it is on this PC, otherwise from
+the copy baked in below (``BAKED``, checked against the file by the tests).
+Then the same multipliers killfx.py's ``shape()`` applies are applied here
+(smoke size/opacity, spark length/curve/fall/"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ("In-game numbers for the preview: the killfx template's particle values.\n\nThe drawn preview is driven by the same values the export writes. They come\nfrom the killfx template the engine edits (``core.ypt.xml``, StreamProofed v9\nfar-grow), read straight from the file when it is on this PC, otherwise from\nthe copy baked in below (``BAKED``, checked against the file by the tests).\nThen the same multipliers killfx.py's ``shape()`` applies are applied here\n(smoke size/opacity, spark length/curve/fall/speed), so a preview frame shows\nwhat the exported pack does, at true scale next to a 1.8 m ped.\n\nKeyframe format: [(t, x, y, z, w), ...]. Emitter keys run over the effect\n(event) life; particle keys over each particle's life.\n\nValues that need an in-game test to know for sure are ASSUMPTIONS (below);\nchange them here once a reference clip confirms or corrects them.\n")
+              6 STORE_NAME               0 (__doc__)
+
+ 17           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+ 19          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (math)
+             26 STORE_NAME               3 (math)
+
+ 20          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (os)
+             34 STORE_NAME               4 (os)
+
+ 21          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               3 (None)
+             40 IMPORT_NAME              5 (re)
+             42 STORE_NAME               5 (re)
+
+ 22          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               4 (('Dict', 'List', 'Optional', 'Sequence', 'Tuple'))
+             48 IMPORT_NAME              6 (typing)
+             50 IMPORT_FROM              7 (Dict)
+             52 STORE_NAME               7 (Dict)
+             54 IMPORT_FROM              8 (List)
+             56 STORE_NAME               8 (List)
+             58 IMPORT_FROM              9 (Optional)
+             60 STORE_NAME               9 (Optional)
+             62 IMPORT_FROM             10 (Sequence)
+             64 STORE_NAME              10 (Sequence)
+             66 IMPORT_FROM             11 (Tuple)
+             68 STORE_NAME              11 (Tuple)
+             70 POP_TOP
+
+ 24          72 LOAD_NAME               11 (Tuple)
+             74 LOAD_NAME               12 (float)
+             76 LOAD_NAME               12 (float)
+             78 LOAD_NAME               12 (float)
+             80 LOAD_NAME               12 (float)
+             82 LOAD_NAME               12 (float)
+             84 BUILD_TUPLE              5
+             86 BINARY_SUBSCR
+             90 STORE_NAME              13 (Key)
+
+ 27          92 LOAD_CONST               5 (1.8)
+             94 STORE_NAME              14 (PED_HEIGHT_M)
+
+ 28          96 LOAD_CONST               6 (1.646)
+             98 STORE_NAME              15 (HEAD_CENTRE_M)
+
+ 29         100 LOAD_CONST               6 (1.646)
+            102 STORE_NAME              16 (CAMERA_HEIGHT_M)
+
+ 32         104 LOAD_CONST               7 (5.5)
+            106 STORE_NAME              17 (CLIP_CAMERA_M)
+
+ 33         108 LOAD_CONST               8 (0.25)
+            110 STORE_NAME              18 (CLIP_PED_SCREEN_FRACTION)
+
+ 34         112 PUSH_NULL
+            114 LOAD_NAME               19 (round)
+            116 PUSH_NULL
+            118 LOAD_NAME                3 (math)
+            120 LOAD_ATTR               40 (degrees)
+            140 LOAD_CONST               9 (2)
+            142 PUSH_NULL
+            144 LOAD_NAME                3 (math)
+            146 LOAD_ATTR               42 (atan)
+            166 LOAD_NAME               14 (PED_HEIGHT_M)
+            168 LOAD_NAME               18 (CLIP_PED_SCREEN_FRACTION)
+            170 BINARY_OP               11 (/)
+            174 LOAD_CONST               9 (2)
+            176 BINARY_OP               11 (/)
+            180 LOAD_NAME               17 (CLIP_CAMERA_M)
+            182 BINARY_OP               11 (/)
+            186 CALL                     1
+            194 BINARY_OP                5 (*)
+            198 CALL                     1
+            206 LOAD_CONST              10 (1)
+            208 CALL                     2
+            216 STORE_NAME              22 (CAMERA_VFOV_DEG)
+
+ 42         218 LOAD_CONST              11 (0.23)
+            220 STORE_NAME              23 (HEAD_SIZE_M)
+
+ 43         222 LOAD_CONST              12 (0.5)
+            224 STORE_NAME              24 (CLIP_SIGN_HEAD_RATIO)
+
+ 44         226 LOAD_CONST              13 (1.058)
+            228 STORE_NAME              25 (CLIP_SIGN_HOLD_WHD_M)
+
+ 45         230 PUSH_NULL
+            232 LOAD_NAME               19 (round)
+            234 LOAD_NAME               24 (CLIP_SIGN_HEAD_RATIO)
+            236 LOAD_NAME               23 (HEAD_SIZE_M)
+            238 BINARY_OP                5 (*)
+            242 LOAD_NAME               25 (CLIP_SIGN_HOLD_WHD_M)
+            244 BINARY_OP               11 (/)
+            248 LOAD_CONST              14 (4)
+            250 CALL                     2
+            258 STORE_NAME              26 (SIZE_CAL)
+
+ 49         260 LOAD_CONST              15 (True)
+            262 STORE_NAME              27 (SPARK_ORBS)
+
+ 50         264 LOAD_CONST              16 (1080)
+            266 STORE_NAME              28 (SCREEN_H_PX)
+
+ 51         268 LOAD_CONST              17 (10.0)
+            270 LOAD_CONST              18 (40.0)
+            272 LOAD_CONST              19 (70.0)
+            274 LOAD_CONST              20 (('near', 'mid', 'far'))
+            276 BUILD_CONST_KEY_MAP      3
+            278 STORE_NAME              29 (DISTANCES_M)
+
+ 54         280 LOAD_CONST              12 (0.5)
+            282 STORE_NAME              30 (SOFT_SPRITE_VISIBLE)
+
+ 57         284 LOAD_CONST              21 (1.0)
+            286 STORE_NAME              31 (VEL_STRETCH_M_PER_MPS)
+
+ 61         288 LOAD_NAME                4 (os)
+            290 LOAD_ATTR               64 (environ)
+            310 LOAD_ATTR               67 (NULL|self + get)
+            330 LOAD_CONST              22 ('KILLFX_TEMPLATE')
+            332 LOAD_CONST              23 ('')
+            334 CALL                     2
+            342 STORE_NAME              34 (TEMPLATE_PATH)
+
+ 62         344 LOAD_CONST              24 ('scr_firework_indep_spiral_burst_rwb')
+            346 STORE_NAME              35 (EFFECT)
+
+ 65         348 BUILD_MAP                0
+
+ 66         350 LOAD_CONST              25 ('sign.life')
+            352 LOAD_CONST              26 (('EmitterRuleDictionary', 'sp_sign', 'ptxEmitterRule:m_particleLifeKFP'))
+
+ 65         354 MAP_ADD                  1
+
+ 67         356 LOAD_CONST              27 ('sign.speed')
+            358 LOAD_CONST              28 (('EmitterRuleDictionary', 'sp_sign', 'ptxEmitterRule:m_speedScalarKFP'))
+
+ 65         360 MAP_ADD                  1
+
+ 68         362 LOAD_CONST              29 ('sign.scalar')
+            364 LOAD_CONST              30 (('EmitterRuleDictionary', 'sp_sign', 'ptxEmitterRule:m_sizeScalarKFP'))
+
+ 65         366 MAP_ADD                  1
+
+ 69         368 LOAD_CONST              31 ('sign.whd')
+            370 LOAD_CONST              32 (('ParticleRuleDictionary', 'sp_sign', 'ptxu_Size:m_whdMinKFP'))
+
+ 65         372 MAP_ADD                  1
+
+ 70         374 LOAD_CONST              33 ('sign.drag')
+            376 LOAD_CONST              34 (('ParticleRuleDictionary', 'sp_sign', 'ptxu_Dampening:m_xyzMinKFP'))
+
+ 65         378 MAP_ADD                  1
+
+ 71         380 LOAD_CONST              35 ('sign.rgba')
+            382 LOAD_CONST              36 (('ParticleRuleDictionary', 'sp_sign', 'ptxu_Colour:m_rgbaMinKFP'))
+
+ 65         384 MAP_ADD                  1
+
+ 72         386 LOAD_CONST              37 ('flash.life')
+            388 LOAD_CONST              38 (('EmitterRuleDictionary', 'sp_flash', 'ptxEmitterRule:m_particleLifeKFP'))
+
+ 65         390 MAP_ADD                  1
+
+ 73         392 LOAD_CONST              39 ('flash.scalar')
+            394 LOAD_CONST              40 (('EmitterRuleDictionary', 'sp_flash', 'ptxEmitterRule:m_sizeScalarKFP'))
+
+ 65         396 MAP_ADD                  1
+
+ 74         398 LOAD_CONST              41 ('flash.whd')
+            400 LOAD_CONST              42 (('ParticleRuleDictionary', 'sp_flash', 'ptxu_Size:m_whdMinKFP'))
+
+ 65         402 MAP_ADD                  1
+
+ 75         404 LOAD_CONST              43 ('flash.rgba')
+            406 LOAD_CONST              44 (('ParticleRuleDictionary', 'sp_flash', 'ptxu_Colour:m_rgbaMinKFP'))
+
+ 65         408 MAP_ADD                  1
+
+ 76         410 LOAD_CONST              45 ('smoke.rate')
+            412 LOAD_CONST              46 (('EmitterRuleDictionary', 'sp_smoke', 'ptxEmitterRule:m_spawnRateOverTimeKFP'))
+
+ 65         414 MAP_ADD                  1
+
+ 77         416 LOAD_CONST              47 ('smoke.life')
+            418 LOAD_CONST              48 (('EmitterRuleDictionary', 'sp_smoke', 'ptxEmitterRule:m_particleLifeKFP'))
+
+ 65         420 MAP_ADD                  1
+
+ 78         422 LOAD_CONST              49 ('smoke.speed')
+            424 LOAD_CONST              50 (('EmitterRuleDictionary', 'sp_smoke', 'ptxEmitterRule:m_speedScalarKFP'))
+
+ 65         426 MAP_ADD                  1
+
+ 79         428 LOAD_CONST              51 ('smoke.scalar')
+            430 LOAD_CONST              52 (('EmitterRuleDictionary', 'sp_smoke', 'ptxEmitterRule:m_sizeScalarKFP'))
+
+ 65         432 MAP_ADD                  1
+
+ 80         434 LOAD_CONST              53 ('smoke.whdmin')
+            436 LOAD_CONST              54 (('ParticleRuleDictionary', 'sp_smoke', 'ptxu_Size:m_whdMinKFP'))
+
+ 65         438 MAP_ADD                  1
+
+ 81         440 LOAD_CONST              55 ('smoke.whdmax')
+            442 LOAD_CONST              56 (('ParticleRuleDictionary', 'sp_smoke', 'ptxu_Size:m_whdMaxKFP'))
+
+ 65         444 MAP_ADD                  1
+
+ 82         446 LOAD_CONST              57 ('smoke.accmin')
+            448 LOAD_CONST              58 (('ParticleRuleDictionary', 'sp_smoke', 'ptxu_Acceleration:m_xyzMinKFP'))
+
+ 65         450 MAP_ADD                  1
+            452 BUILD_MAP                0
+
+ 83         454 LOAD_CONST              59 ('smoke.accmax')
+            456 LOAD_CONST              60 (('ParticleRuleDictionary', 'sp_smoke', 'ptxu_Acceleration:m_xyzMaxKFP'))
+
+ 65         458 MAP_ADD                  1
+
+ 84         460 LOAD_CONST              61 ('smoke.drag')
+            462 LOAD_CONST              62 (('ParticleRuleDictionary', 'sp_smoke', 'ptxu_Dampening:m_xyzMinKFP'))
+
+ 65         464 MAP_ADD                  1
+
+ 85         466 LOAD_CONST              63 ('smoke.rgbamin')
+            468 LOAD_CONST              64 (('ParticleRuleDictionary', 'sp_smoke', 'ptxu_Colour:m_rgbaMinKFP'))
+
+ 65         470 MAP_ADD                  1
+
+ 86         472 LOAD_CONST              65 ('smoke.rgbamax')
+            474 LOAD_CONST              66 (('ParticleRuleDictionary', 'sp_smoke', 'ptxu_Colour:m_rgbaMaxKFP'))
+
+ 65         476 MAP_ADD                  1
+
+ 87         478 LOAD_CONST              67 ('big.rate')
+            480 LOAD_CONST              68 (('EmitterRuleDictionary', 'sp_smoke_big', 'ptxEmitterRule:m_spawnRateOverTimeKFP'))
+
+ 65         482 MAP_ADD                  1
+
+ 88         484 LOAD_CONST              69 ('big.life')
+            486 LOAD_CONST              70 (('EmitterRuleDictionary', 'sp_smoke_big', 'ptxEmitterRule:m_particleLifeKFP'))
+
+ 65         488 MAP_ADD                  1
+
+ 89         490 LOAD_CONST              71 ('big.speed')
+            492 LOAD_CONST              72 (('EmitterRuleDictionary', 'sp_smoke_big', 'ptxEmitterRule:m_speedScalarKFP'))
+
+ 65         494 MAP_ADD                  1
+
+ 90         496 LOAD_CONST              73 ('big.scalar')
+            498 LOAD_CONST              74 (('EmitterRuleDictionary', 'sp_smoke_big', 'ptxEmitterRule:m_sizeScalarKFP'))
+
+ 65         500 MAP_ADD                  1
+
+ 91         502 LOAD_CONST              75 ('big.accn')
+            504 LOAD_CONST              76 (('EmitterRuleDictionary', 'sp_smoke_big', 'ptxEmitterRule:m_accnScalarKFP'))
+
+ 65         506 MAP_ADD                  1
+
+ 92         508 LOAD_CONST              77 ('big.whdmin')
+            510 LOAD_CONST              78 (('ParticleRuleDictionary', 'sp_smoke_big', 'ptxu_Size:m_whdMinKFP'))
+
+ 65         512 MAP_ADD                  1
+
+ 93         514 LOAD_CONST              79 ('big.whdmax')
+            516 LOAD_CONST              80 (('ParticleRuleDictionary', 'sp_smoke_big', 'ptxu_Size:m_whdMaxKFP'))
+
+ 65         518 MAP_ADD                  1
+
+ 94         520 LOAD_CONST              81 ('big.acc')
+            522 LOAD_CONST              82 (('ParticleRuleDictionary', 'sp_smoke_big', 'ptxu_Acceleration:m_xyzMinKFP'))
+
+ 65         524 MAP_ADD                  1
+
+ 95         526 LOAD_CONST              83 ('big.drag')
+            528 LOAD_CONST              84 (('ParticleRuleDictionary', 'sp_smoke_big', 'ptxu_Dampening:m_xyzMinKFP'))
+
+ 65         530 MAP_ADD                  1
+
+ 96         532 LOAD_CONST              85 ('big.rgbamin')
+            534 LOAD_CONST              86 (('ParticleRuleDictionary', 'sp_smoke_big', 'ptxu_Colour:m_rgbaMinKFP'))
+
+ 65         536 MAP_ADD                  1
+
+ 97         538 LOAD_CONST              87 ('big.rgbamax')
+            540 LOAD_CONST              88 (('ParticleRuleDictionary', 'sp_smoke_big', 'ptxu_Colour:m_rgbaMaxKFP'))
+
+ 65         542 MAP_ADD                  1
+
+ 98         544 LOAD_CONST              89 ('sparks.rate')
+            546 LOAD_CONST              90 (('EmitterRuleDictionary', 'sp_sparks', 'ptxEmitterRule:m_spawnRateOverTimeKFP'))
+
+ 65         548 MAP_ADD                  1
+
+ 99         550 LOAD_CONST              91 ('sparks.life')
+            552 LOAD_CONST              92 (('EmitterRuleDictionary', 'sp_sparks', 'ptxEmitterRule:m_particleLifeKFP'))
+
+ 65         554 MAP_ADD                  1
+            556 DICT_UPDATE              1
+            558 BUILD_MAP                0
+
+100         560 LOAD_CONST              93 ('sparks.speed')
+            562 LOAD_CONST              94 (('EmitterRuleDictionary', 'sp_sparks', 'ptxEmitterRule:m_speedScalarKFP'))
+
+ 65         564 MAP_ADD                  1
+
+101         566 LOAD_CONST              95 ('sparks.scalar')
+            568 LOAD_CONST              96 (('EmitterRuleDictionary', 'sp_sparks', 'ptxEmitterRule:m_sizeScalarKFP'))
+
+ 65         570 MAP_ADD                  1
+
+102         572 LOAD_CONST              97 ('sparks.whdmin')
+            574 LOAD_CONST              98 (('ParticleRuleDictionary', 'sp_sparks', 'ptxu_Size:m_whdMinKFP'))
+
+ 65         576 MAP_ADD                  1
+
+103         578 LOAD_CONST              99 ('sparks.whdmax')
+            580 LOAD_CONST             100 (('ParticleRuleDictionary', 'sp_sparks', 'ptxu_Size:m_whdMaxKFP'))
+
+ 65         582 MAP_ADD                  1
+
+104         584 LOAD_CONST             101 ('sparks.velstretch')
+            586 LOAD_CONST             102 (('ParticleRuleDictionary', 'sp_sparks', 'ptxu_Size:m_tblrVelScalarKFP'))
+
+ 65         588 MAP_ADD                  1
+
+105         590 LOAD_CONST             103 ('sparks.accmin')
+            592 LOAD_CONST             104 (('ParticleRuleDictionary', 'sp_sparks', 'ptxu_Acceleration:m_xyzMinKFP'))
+
+ 65         594 MAP_ADD                  1
+
+106         596 LOAD_CONST             105 ('sparks.accmax')
+            598 LOAD_CONST             106 (('ParticleRuleDictionary', 'sp_sparks', 'ptxu_Acceleration:m_xyzMaxKFP'))
+
+ 65         600 MAP_ADD                  1
+
+107         602 LOAD_CONST             107 ('sparks.dragmin')
+            604 LOAD_CONST             108 (('ParticleRuleDictionary', 'sp_sparks', 'ptxu_Dampening:m_xyzMinKFP'))
+
+ 65         606 MAP_ADD                  1
+
+108         608 LOAD_CONST             109 ('sparks.dragmax')
+            610 LOAD_CONST             110 (('ParticleRuleDictionary', 'sp_sparks', 'ptxu_Dampening:m_xyzMaxKFP'))
+
+ 65         612 MAP_ADD                  1
+
+109         614 LOAD_CONST             111 ('sparks.rgbamin')
+            616 LOAD_CONST             112 (('ParticleRuleDictionary', 'sp_sparks', 'ptxu_Colour:m_rgbaMinKFP'))
+
+ 65         618 MAP_ADD                  1
+
+110         620 LOAD_CONST             113 ('glitter.rate')
+            622 LOAD_CONST             114 (('EmitterRuleDictionary', 'sp_glitter', 'ptxEmitterRule:m_spawnRateOverTimeKFP'))
+
+ 65         624 MAP_ADD                  1
+
+111         626 LOAD_CONST             115 ('glitter.life')
+            628 LOAD_CONST             116 (('EmitterRuleDictionary', 'sp_glitter', 'ptxEmitterRule:m_particleLifeKFP'))
+
+ 65         630 MAP_ADD                  1
+
+112         632 LOAD_CONST             117 ('glitter.scalar')
+            634 LOAD_CONST             118 (('EmitterRuleDictionary', 'sp_glitter', 'ptxEmitterRule:m_sizeScalarKFP'))
+
+ 65         636 MAP_ADD                  1
+
+113         638 LOAD_CONST             119 ('glitter.domain')
+            640 LOAD_CONST             120 (('EmitterRuleDictionary', 'sp_glitter', 'ptxCreationDomain:m_sizeOuterKFP'))
+
+ 65         642 MAP_ADD                  1
+
+114         644 LOAD_CONST             121 ('glitter.whdmin')
+            646 LOAD_CONST             122 (('ParticleRuleDictionary', 'sp_glitter', 'ptxu_Size:m_whdMinKFP'))
+
+ 65         648 MAP_ADD                  1
+
+115         650 LOAD_CONST             123 ('glitter.whdmax')
+            652 LOAD_CONST             124 (('ParticleRuleDictionary', 'sp_glitter', 'ptxu_Size:m_whdMaxKFP'))
+
+ 65         654 MAP_ADD                  1
+
+116         656 LOAD_CONST             125 ('glitter.rgbamin')
+            658 LOAD_CONST             126 (('ParticleRuleDictionary', 'sp_glitter', 'ptxu_Colour:m_rgbaMinKFP'))
+
+ 65         660 MAP_ADD                  1
+            662 DICT_UPDATE              1
+            664 STORE_NAME              36 (NEEDED)
+
+120         666 BUILD_MAP                0
+            668 STORE_NAME              37 (BAKED)
+            670 LOAD_CONST             127 ('Dict[str, object]')
+            672 LOAD_NAME               38 (__annotations__)
+            674 LOAD_CONST             128 ('BAKED')
+            676 STORE_SUBSCR
+
+123         680 PUSH_NULL
+            682 LOAD_NAME                5 (re)
+            684 LOAD_ATTR               78 (compile)
+            704 LOAD_CONST             129 ('<KeyframeTime x="([^"]*)"[^/]*/>\\s*<KeyframeValue x="([^"]*)" y="([^"]*)" z="([^"]*)" w="([^"]*)"')
+            706 CALL                     1
+            714 STORE_NAME              40 (KV)
+
+126         716 LOAD_CONST             210 (('text', 'str', 'name', 'str', 'start', 'int', 'end', 'int', 'return', 'Tuple[int, int]'))
+            718 LOAD_CONST             130 (<code object _rule_span at 0x000001EFB8733470, file "modmaker\ingame.py", line 126>)
+            720 MAKE_FUNCTION            4 (annotations)
+            722 STORE_NAME              41 (_rule_span)
+
+134         724 LOAD_CONST             211 (('seg', 'str', 'prop', 'str', 'return', 'List[Key]'))
+            726 LOAD_CONST             131 (<code object _keys at 0x000001EFB877A5B0, file "modmaker\ingame.py", line 134>)
+            728 MAKE_FUNCTION            4 (annotations)
+            730 STORE_NAME              42 (_keys)
+
+145         732 LOAD_CONST             212 (('text', 'str', 'return', 'Dict[str, object]'))
+            734 LOAD_CONST             132 (<code object parse_template at 0x000001EFB8DD6950, file "modmaker\ingame.py", line 145>)
+            736 MAKE_FUNCTION            4 (annotations)
+            738 STORE_NAME              43 (parse_template)
+
+170         740 BUILD_MAP                0
+            742 STORE_NAME              44 (_CACHE)
+            744 LOAD_CONST             133 ('Dict[str, Dict[str, object]]')
+            746 LOAD_NAME               38 (__annotations__)
+            748 LOAD_CONST             134 ('_CACHE')
+            750 STORE_SUBSCR
+
+173         754 LOAD_CONST             213 ((None,))
+            756 LOAD_CONST             214 (('path', 'Optional[str]', 'return', 'Dict[str, object]'))
+            758 LOAD_CONST             135 (<code object template at 0x000001EFB8A524D0, file "modmaker\ingame.py", line 173>)
+            760 MAKE_FUNCTION            5 (defaults, annotations)
+            762 STORE_NAME              45 (template)
+
+190         764 LOAD_CONST             215 ((1,))
+            766 LOAD_CONST             216 (('keys', 'Sequence[Key]', 't', 'float', 'comp', 'int', 'return', 'float'))
+            768 LOAD_CONST             136 (<code object kf at 0x000001EFB870E470, file "modmaker\ingame.py", line 190>)
+            770 MAKE_FUNCTION            5 (defaults, annotations)
+            772 STORE_NAME              46 (kf)
+
+203         774 LOAD_CONST             215 ((1,))
+            776 LOAD_CONST             217 (('kmin', 'Sequence[Key]', 'kmax', 'Sequence[Key]', 't', 'float', 'k', 'float', 'comp', 'int', 'return', 'float'))
+            778 LOAD_CONST             137 (<code object lerp_keys at 0x000001EFB8C3E230, file "modmaker\ingame.py", line 203>)
+            780 MAKE_FUNCTION            5 (defaults, annotations)
+            782 STORE_NAME              47 (lerp_keys)
+
+209         784 LOAD_CONST             218 (('return', 'Dict[str, float]'))
+            786 LOAD_CONST             138 (<code object spark_motion at 0x000001EFB8BCD7F0, file "modmaker\ingame.py", line 209>)
+            788 MAKE_FUNCTION            4 (annotations)
+            790 STORE_NAME              48 (spark_motion)
+
+222         792 LOAD_CONST             213 ((None,))
+            794 LOAD_CONST             219 (('distance_m', 'float', 'backup', 'bool', 'tpl', 'Optional[Dict[str, object]]', 'return', 'float'))
+            796 LOAD_CONST             139 (<code object sign_scalar at 0x000001EFB872FC50, file "modmaker\ingame.py", line 222>)
+            798 MAKE_FUNCTION            5 (defaults, annotations)
+            800 STORE_NAME              49 (sign_scalar)
+
+238         802 LOAD_CONST             220 (('distance_m', 'float', 'return', 'float'))
+            804 LOAD_CONST             140 (<code object px_per_metre at 0x000001EFB8BCE1F0, file "modmaker\ingame.py", line 238>)
+            806 MAKE_FUNCTION            4 (annotations)
+            808 STORE_NAME              50 (px_per_metre)
+
+243         810 LOAD_CONST             221 (('return', 'List[str]'))
+            812 LOAD_CONST             141 (<code object assumptions at 0x000001EFB8733890, file "modmaker\ingame.py", line 243>)
+            814 MAKE_FUNCTION            4 (annotations)
+            816 STORE_NAME              51 (assumptions)
+
+259         818 LOAD_NAME               37 (BAKED)
+            820 LOAD_ATTR              105 (NULL|self + update)
+            840 BUILD_MAP                0
+
+260         842 LOAD_CONST              25 ('sign.life')
+            844 LOAD_CONST             142 ((0.0, 1.8, 1.8, 0.01, 0.01))
+            846 BUILD_LIST               1
+
+259         848 MAP_ADD                  1
+
+261         850 LOAD_CONST              27 ('sign.speed')
+            852 LOAD_CONST             143 ((0.0, 5.3, 5.7, 0.0, 0.0))
+            854 BUILD_LIST               1
+
+259         856 MAP_ADD                  1
+
+262         858 LOAD_CONST              29 ('sign.scalar')
+            860 LOAD_CONST             144 ((0.0, 100.0, 100.0, 100.0, 100.0))
+            862 BUILD_LIST               1
+
+259         864 MAP_ADD                  1
+
+263         866 LOAD_CONST              31 ('sign.whd')
+            868 BUILD_LIST               0
+            870 LOAD_CONST             145 (((0.0, 0.575, 0.575, 0.0, 0.0), (0.05, 1.15, 1.15, 0.0, 0.0), (0.1, 1.035, 1.035, 0.0, 0.0), (0.78, 1.081, 1.081, 0.0, 0.0), (1.0, 1.242, 1.242, 0.0, 0.0)))
+            872 LIST_EXTEND              1
+
+259         874 MAP_ADD                  1
+
+265         876 LOAD_CONST              33 ('sign.drag')
+            878 LOAD_CONST             146 ((0.0, 6.0, 6.0, 6.0, 0.0))
+            880 BUILD_LIST               1
+
+259         882 MAP_ADD                  1
+
+266         884 LOAD_CONST              35 ('sign.rgba')
+            886 BUILD_LIST               0
+            888 LOAD_CONST             147 (((0.0, 1.0, 1.0, 1.0, 1.0), (0.78, 1.0, 1.0, 1.0, 1.0), (1.0, 1.0, 1.0, 1.0, 0.0)))
+            890 LIST_EXTEND              1
+
+259         892 MAP_ADD                  1
+
+267         894 LOAD_CONST              37 ('flash.life')
+            896 LOAD_CONST             148 ((0.0, 0.25, 0.35, 0.01, 0.01))
+            898 BUILD_LIST               1
+
+259         900 MAP_ADD                  1
+
+268         902 LOAD_CONST              39 ('flash.scalar')
+            904 LOAD_CONST             149 ((0.0, 8.0, 8.0, 8.0, 100.0))
+            906 BUILD_LIST               1
+
+259         908 MAP_ADD                  1
+
+269         910 LOAD_CONST              41 ('flash.whd')
+            912 BUILD_LIST               0
+            914 LOAD_CONST             150 (((0.0, 5.0, 5.0, 0.0, 0.0), (0.5, 25.0, 25.0, 0.0, 0.0), (1.0, 32.0, 32.0, 0.0, 0.0)))
+            916 LIST_EXTEND              1
+
+259         918 MAP_ADD                  1
+
+270         920 LOAD_CONST              43 ('flash.rgba')
+            922 BUILD_LIST               0
+            924 LOAD_CONST             151 (((0.0, 1.0, 0.8, 0.05, 0.0), (0.05, 1.0, 0.8, 0.05, 1.0), (1.0, 1.0, 0.8, 0.05, 0.0)))
+            926 LIST_EXTEND              1
+
+259         928 MAP_ADD                  1
+
+271         930 LOAD_CONST              45 ('smoke.rate')
+            932 BUILD_LIST               0
+            934 LOAD_CONST             152 (((0.0, 160.0, 160.0, 0.0, 0.0), (0.35, 160.0, 160.0, 0.0, 0.0), (0.37, 0.0, 0.0, 0.0, 0.0)))
+            936 LIST_EXTEND              1
+
+259         938 MAP_ADD                  1
+
+272         940 LOAD_CONST              47 ('smoke.life')
+            942 LOAD_CONST             153 ((0.0, 1.0, 1.5, 0.01, 0.01))
+            944 BUILD_LIST               1
+
+259         946 MAP_ADD                  1
+
+273         948 LOAD_CONST              49 ('smoke.speed')
+            950 LOAD_CONST             154 ((0.0, -1.2, -2.0, 0.0, 0.0))
+            952 BUILD_LIST               1
+
+259         954 MAP_ADD                  1
+
+274         956 LOAD_CONST              51 ('smoke.scalar')
+            958 LOAD_CONST             155 ((0.0, 150.0, 150.0, 150.0, 0.0))
+            960 BUILD_LIST               1
+
+259         962 MAP_ADD                  1
+
+275         964 LOAD_CONST              53 ('smoke.whdmin')
+            966 BUILD_LIST               0
+            968 LOAD_CONST             156 (((0.0, 0.3, 0.3, 0.0, 0.0), (0.08, 0.75, 0.75, 0.0, 0.0), (1.0, 1.0, 1.0, 0.0, 0.0)))
+            970 LIST_EXTEND              1
+
+259         972 MAP_ADD                  1
+
+276         974 LOAD_CONST              55 ('smoke.whdmax')
+            976 BUILD_LIST               0
+            978 LOAD_CONST             157 (((0.0, 0.35, 0.35, 0.0, 0.0), (0.08, 1.0, 1.0, 0.0, 0.0), (1.0, 1.3, 1.3, 0.0, 0.0)))
+            980 LIST_EXTEND              1
+
+259         982 MAP_ADD                  1
+
+277         984 LOAD_CONST              57 ('smoke.accmin')
+            986 LOAD_CONST             158 ((0.0, 0.0, 0.0, 0.2, 0.0))
+            988 LOAD_CONST             159 ((1.0, 0.0, 0.0, 0.5, 0.0))
+            990 BUILD_LIST               2
+
+259         992 MAP_ADD                  1
+            994 BUILD_MAP                0
+
+278         996 LOAD_CONST              59 ('smoke.accmax')
+            998 LOAD_CONST             160 ((0.0, 0.0, 0.0, 0.4, 0.0))
+           1000 LOAD_CONST             161 ((1.0, 0.0, 0.0, 1.0, 0.0))
+           1002 BUILD_LIST               2
+
+259        1004 MAP_ADD                  1
+
+279        1006 LOAD_CONST              61 ('smoke.drag')
+           1008 LOAD_CONST             162 ((0.0, 1.711933, 1.711933, 1.711933, 0.0))
+           1010 BUILD_LIST               1
+
+259        1012 MAP_ADD                  1
+
+280        1014 LOAD_CONST              63 ('smoke.rgbamin')
+           1016 LOAD_CONST             163 ((0.0, 1.0, 0.8, 0.0, 0.7))
+           1018 LOAD_CONST             164 ((1.0, 1.0, 0.8, 0.0, 0.0))
+           1020 BUILD_LIST               2
+
+259        1022 MAP_ADD                  1
+
+281        1024 LOAD_CONST              65 ('smoke.rgbamax')
+           1026 LOAD_CONST             165 ((0.0, 1.0, 0.86, 0.05, 0.85))
+           1028 LOAD_CONST             166 ((1.0, 1.0, 0.86, 0.05, 0.0))
+           1030 BUILD_LIST               2
+
+259        1032 MAP_ADD                  1
+
+282        1034 LOAD_CONST              67 ('big.rate')
+           1036 LOAD_CONST             167 ((0.0, 4.0, 4.0, 0.0, 0.0))
+           1038 BUILD_LIST               1
+
+259        1040 MAP_ADD                  1
+
+283        1042 LOAD_CONST              69 ('big.life')
+           1044 LOAD_CONST             168 ((0.0, 1.2, 1.3, 0.01, 0.01))
+           1046 BUILD_LIST               1
+
+259        1048 MAP_ADD                  1
+
+284        1050 LOAD_CONST              71 ('big.speed')
+           1052 LOAD_CONST             169 ((0.0, 0.5, 1.2, 0.0, 0.0))
+           1054 BUILD_LIST               1
+
+259        1056 MAP_ADD                  1
+
+285        1058 LOAD_CONST              73 ('big.scalar')
+           1060 BUILD_LIST               0
+
+259        1062 MAP_ADD                  1
+
+286        1064 LOAD_CONST              75 ('big.accn')
+           1066 LOAD_CONST             170 ((0.0, 74.92958, 74.92958, 74.92958, 100.0))
+           1068 BUILD_LIST               1
+
+259        1070 MAP_ADD                  1
+
+287        1072 LOAD_CONST              77 ('big.whdmin')
+           1074 BUILD_LIST               0
+           1076 LOAD_CONST             171 (((0.0, 0.22, 0.22, 0.0, 0.0), (0.125, 1.65, 1.65, 0.0, 0.0), (1.0, 2.2, 2.2, 0.0, 0.0)))
+           1078 LIST_EXTEND              1
+
+259        1080 MAP_ADD                  1
+
+288        1082 LOAD_CONST              79 ('big.whdmax')
+           1084 BUILD_LIST               0
+           1086 LOAD_CONST             172 (((0.0, 0.3, 0.3, 0.0, 0.0), (0.125, 1.8, 1.8, 0.0, 0.0), (1.0, 3.0, 3.0, 0.0, 0.0)))
+           1088 LIST_EXTEND              1
+
+259        1090 MAP_ADD                  1
+
+289        1092 LOAD_CONST              81 ('big.acc')
+           1094 LOAD_CONST             173 ((0.0, 0.0, 0.0, -0.25, 0.0))
+           1096 LOAD_CONST             174 ((1.0, -0.940217, -0.940217, -0.25, 0.0))
+           1098 BUILD_LIST               2
+
+259        1100 MAP_ADD                  1
+
+290        1102 LOAD_CONST              83 ('big.drag')
+           1104 LOAD_CONST             175 ((0.0, 5.0, 5.0, 5.0, 0.0))
+           1106 BUILD_LIST               1
+
+259        1108 MAP_ADD                  1
+
+291        1110 LOAD_CONST              85 ('big.rgbamin')
+           1112 BUILD_LIST               0
+           1114 LOAD_CONST             176 (((0.0, 1.0, 0.8, 0.0, 0.6), (0.15, 1.0, 0.82, 0.03, 0.5), (0.4, 1.0, 0.82, 0.03, 0.28), (1.0, 1.0, 0.82, 0.03, 0.0)))
+           1116 LIST_EXTEND              1
+
+259        1118 MAP_ADD                  1
+
+293        1120 LOAD_CONST              87 ('big.rgbamax')
+           1122 BUILD_LIST               0
+           1124 LOAD_CONST             177 (((0.0, 1.0, 0.84, 0.05, 0.65), (0.15, 1.0, 0.86, 0.06, 0.55), (1.0, 1.0, 0.86, 0.06, 0.0)))
+           1126 LIST_EXTEND              1
+
+259        1128 MAP_ADD                  1
+
+294        1130 LOAD_CONST              89 ('sparks.rate')
+           1132 LOAD_CONST             178 ((0.0, 55.0, 65.0, 0.0, 0.0))
+           1134 BUILD_LIST               1
+
+259        1136 MAP_ADD                  1
+
+295        1138 LOAD_CONST              91 ('sparks.life')
+           1140 LOAD_CONST             179 ((0.0, 0.8, 1.2, 0.01, 0.01))
+           1142 BUILD_LIST               1
+
+259        1144 MAP_ADD                  1
+           1146 DICT_UPDATE              1
+           1148 BUILD_MAP                0
+
+296        1150 LOAD_CONST              93 ('sparks.speed')
+           1152 LOAD_CONST             180 ((0.0, 5.0, 9.0, 0.0, 0.0))
+           1154 BUILD_LIST               1
+
+259        1156 MAP_ADD                  1
+
+297        1158 LOAD_CONST              95 ('sparks.scalar')
+           1160 LOAD_CONST             181 ((0.0, 28.0, 32.0, 30.0, 100.0))
+           1162 BUILD_LIST               1
+
+259        1164 MAP_ADD                  1
+
+298        1166 LOAD_CONST              97 ('sparks.whdmin')
+           1168 LOAD_CONST             182 ((0.0, 0.025, 2.805133, 0.0, 0.0))
+           1170 LOAD_CONST             183 ((0.625, 0.025, 0.4, 0.0, 0.0))
+           1172 BUILD_LIST               2
+
+259        1174 MAP_ADD                  1
+
+299        1176 LOAD_CONST              99 ('sparks.whdmax')
+           1178 LOAD_CONST             184 ((0.0, 0.05, 2.843808, 0.0, 0.0))
+           1180 LOAD_CONST             185 ((0.5, 0.05, 0.279348, 0.0, 0.0))
+           1182 BUILD_LIST               2
+
+259        1184 MAP_ADD                  1
+
+300        1186 LOAD_CONST             101 ('sparks.velstretch')
+           1188 LOAD_CONST             186 ((0.0, 0.151822, 0.0, 0.001, 0.001))
+           1190 LOAD_CONST             187 ((0.491883, 0.0, 0.0, 0.001, 0.001))
+           1192 BUILD_LIST               2
+
+259        1194 MAP_ADD                  1
+
+301        1196 LOAD_CONST             103 ('sparks.accmin')
+           1198 LOAD_CONST             188 ((0.0, 0.0, 0.0, 0.0, 0.0))
+           1200 LOAD_CONST             189 ((1.0, 0.0, 0.0, -1.5, 0.0))
+           1202 BUILD_LIST               2
+
+259        1204 MAP_ADD                  1
+
+302        1206 LOAD_CONST             105 ('sparks.accmax')
+           1208 LOAD_CONST             188 ((0.0, 0.0, 0.0, 0.0, 0.0))
+           1210 LOAD_CONST             190 ((1.0, 0.0, 0.0, -1.0, 0.0))
+           1212 BUILD_LIST               2
+
+259        1214 MAP_ADD                  1
+
+303        1216 LOAD_CONST             107 ('sparks.dragmin')
+           1218 LOAD_CONST             191 ((0.0, 2.2, 2.2, 2.2, 0.0))
+           1220 BUILD_LIST               1
+
+259        1222 MAP_ADD                  1
+
+304        1224 LOAD_CONST             109 ('sparks.dragmax')
+           1226 LOAD_CONST             192 ((0.0, 2.8, 2.8, 2.8, 0.0))
+           1228 BUILD_LIST               1
+
+259        1230 MAP_ADD                  1
+
+305        1232 LOAD_CONST             111 ('sparks.rgbamin')
+           1234 BUILD_LIST               0
+           1236 LOAD_CONST             193 (((0.0, 1.0, 0.9, 0.25, 0.75), (0.6, 1.0, 0.88, 0.22, 0.65), (0.7, 1.0, 0.88, 0.22, 0.25), (0.78, 1.0, 0.9, 0.3, 0.7), (0.86, 1.0, 0.9, 0.3, 0.15), (0.93, 1.0, 0.9, 0.3, 0.45), (1.0, 1.0, 0.9, 0.3, 0.0)))
+           1238 LIST_EXTEND              1
+
+259        1240 MAP_ADD                  1
+
+308        1242 LOAD_CONST             113 ('glitter.rate')
+           1244 LOAD_CONST             194 ((0.0, 120.0, 120.0, 0.0, 0.0))
+           1246 BUILD_LIST               1
+
+259        1248 MAP_ADD                  1
+
+309        1250 LOAD_CONST             115 ('glitter.life')
+           1252 LOAD_CONST             195 ((0.0, 0.9, 1.1, 0.01, 0.01))
+           1254 BUILD_LIST               1
+
+259        1256 MAP_ADD                  1
+
+310        1258 LOAD_CONST             117 ('glitter.scalar')
+           1260 LOAD_CONST             196 ((0.0, 153.6661, 153.6661, 153.6661, 0.0))
+           1262 LOAD_CONST             197 ((0.877419, 15.43808, 15.43808, 15.43808, 0.0))
+           1264 BUILD_LIST               2
+
+259        1266 MAP_ADD                  1
+
+311        1268 LOAD_CONST             119 ('glitter.domain')
+           1270 BUILD_LIST               0
+           1272 LOAD_CONST             198 (((0.0, 0.0, 0.1, 0.0, 0.0), (0.25, 0.55297, 1.1, 0.55297, 0.0), (0.502947, 1.112458, 1.133726, 1.112458, 0.0), (1.0, 1.112458, 1.2, 1.112458, 0.0)))
+           1274 LIST_EXTEND              1
+
+259        1276 MAP_ADD                  1
+
+313        1278 LOAD_CONST             121 ('glitter.whdmin')
+           1280 LOAD_CONST             199 ((0.0, 0.3, 0.3, 1.0, 1.0))
+           1282 LOAD_CONST             200 ((1.0, 0.6, 0.6, 1.0, 1.0))
+           1284 BUILD_LIST               2
+
+259        1286 MAP_ADD                  1
+
+314        1288 LOAD_CONST             123 ('glitter.whdmax')
+           1290 LOAD_CONST             201 ((0.0, 0.4, 0.4, 1.0, 1.0))
+           1292 LOAD_CONST             202 ((1.0, 0.8, 0.8, 1.0, 1.0))
+           1294 BUILD_LIST               2
+
+259        1296 MAP_ADD                  1
+
+315        1298 LOAD_CONST             125 ('glitter.rgbamin')
+           1300 LOAD_CONST             203 ((0.0, 1.0, 0.82, 0.05, 0.6))
+           1302 LOAD_CONST             204 ((1.0, 1.0, 0.82, 0.05, 0.0))
+           1304 BUILD_LIST               2
+
+259        1306 MAP_ADD                  1
+           1308 DICT_UPDATE              1
+
+316        1310 LOAD_CONST             205 (0.4)
+
+317        1312 LOAD_CONST             206 ((10.0, 70.0))
+
+318        1314 LOAD_CONST             207 (350.0)
+
+319        1316 LOAD_CONST             208 ('baked (StreamProofed v9 far-grow core.ypt.xml)')
+
+259        1318 LOAD_CONST             209 (('effect.duration', 'effect.lod', 'sign.lodscalar', 'source'))
+           1320 BUILD_CONST_KEY_MAP      4
+           1322 DICT_UPDATE              1
+           1324 CALL                     1
+           1332 POP_TOP
+           1334 RETURN_CONST             3 (None)
+
+Disassembly of <code object _rule_span at 0x000001EFB8733470, file "modmaker\ingame.py", line 126>:
+126           0 RESUME                   0
+
+127           2 LOAD_FAST                0 (text)
+              4 LOAD_ATTR                1 (NULL|self + index)
+             24 LOAD_CONST               1 ('<Name>')
+             26 LOAD_FAST                1 (name)
+             28 FORMAT_VALUE             0
+             30 LOAD_CONST               2 ('</Name>')
+             32 BUILD_STRING             3
+             34 LOAD_FAST                2 (start)
+             36 CALL                     2
+             44 STORE_FAST               4 (i)
+
+128          46 LOAD_FAST                4 (i)
+             48 LOAD_FAST                3 (end)
+             50 COMPARE_OP              92 (>=)
+             54 POP_JUMP_IF_FALSE       11 (to 78)
+
+129          56 LOAD_GLOBAL              3 (NULL + ValueError)
+             66 LOAD_FAST                1 (name)
+             68 CALL                     1
+             76 RAISE_VARARGS            1
+
+130     >>   78 LOAD_FAST                0 (text)
+             80 LOAD_ATTR                5 (NULL|self + find)
+            100 LOAD_CONST               3 ('\n  <Item>')
+            102 LOAD_FAST                4 (i)
+            104 CALL                     2
+            112 STORE_FAST               5 (j)
+
+131         114 LOAD_FAST                4 (i)
+            116 LOAD_FAST                5 (j)
+            118 LOAD_CONST               4 (0)
+            120 COMPARE_OP               2 (<)
+            124 POP_JUMP_IF_TRUE         5 (to 136)
+            126 LOAD_FAST                5 (j)
+            128 LOAD_FAST                3 (end)
+            130 COMPARE_OP              68 (>)
+            134 POP_JUMP_IF_FALSE        3 (to 142)
+        >>  136 LOAD_FAST                3 (end)
+            138 BUILD_TUPLE              2
+            140 RETURN_VALUE
+        >>  142 LOAD_FAST                5 (j)
+            144 BUILD_TUPLE              2
+            146 RETURN_VALUE
+
+Disassembly of <code object _keys at 0x000001EFB877A5B0, file "modmaker\ingame.py", line 134>:
+134           0 RESUME                   0
+
+135           2 LOAD_FAST                0 (seg)
+              4 LOAD_ATTR                1 (NULL|self + find)
+             24 LOAD_CONST               1 ('<Name>')
+             26 LOAD_FAST                1 (prop)
+             28 FORMAT_VALUE             0
+             30 LOAD_CONST               2 ('</Name>')
+             32 BUILD_STRING             3
+             34 CALL                     1
+             42 STORE_FAST               2 (a)
+
+136          44 LOAD_FAST                2 (a)
+             46 LOAD_CONST               3 (0)
+             48 COMPARE_OP               2 (<)
+             52 POP_JUMP_IF_FALSE        2 (to 58)
+
+137          54 BUILD_LIST               0
+             56 RETURN_VALUE
+
+138     >>   58 LOAD_FAST                0 (seg)
+             60 LOAD_ATTR                1 (NULL|self + find)
+             80 LOAD_CONST               4 ('</Keyframes>')
+             82 LOAD_FAST                2 (a)
+             84 CALL                     2
+             92 STORE_FAST               3 (b)
+
+139          94 LOAD_FAST                0 (seg)
+             96 LOAD_ATTR                1 (NULL|self + find)
+            116 LOAD_CONST               5 ('<Keyframes />')
+            118 LOAD_FAST                2 (a)
+            120 CALL                     2
+            128 STORE_FAST               4 (c)
+
+140         130 LOAD_FAST                4 (c)
+            132 LOAD_CONST               3 (0)
+            134 COMPARE_OP              92 (>=)
+            138 POP_JUMP_IF_FALSE       12 (to 164)
+            140 LOAD_FAST                3 (b)
+            142 LOAD_CONST               3 (0)
+            144 COMPARE_OP               2 (<)
+            148 POP_JUMP_IF_TRUE         5 (to 160)
+            150 LOAD_FAST                4 (c)
+            152 LOAD_FAST                3 (b)
+            154 COMPARE_OP               2 (<)
+            158 POP_JUMP_IF_FALSE        2 (to 164)
+
+141     >>  160 BUILD_LIST               0
+            162 RETURN_VALUE
+
+142     >>  164 LOAD_GLOBAL              2 (KV)
+            174 LOAD_ATTR                5 (NULL|self + findall)
+            194 LOAD_FAST                0 (seg)
+            196 LOAD_FAST                2 (a)
+            198 LOAD_FAST                3 (b)
+            200 BINARY_SLICE
+            202 CALL                     1
+            210 GET_ITER
+            212 LOAD_FAST_AND_CLEAR      5 (m)
+            214 SWAP                     2
+            216 BUILD_LIST               0
+            218 SWAP                     2
+        >>  220 FOR_ITER                20 (to 264)
+            224 STORE_FAST               5 (m)
+            226 LOAD_GLOBAL              7 (NULL + tuple)
+            236 LOAD_CONST               6 (<code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\ingame.py", line 142>)
+            238 MAKE_FUNCTION            0
+            240 LOAD_FAST                5 (m)
+            242 GET_ITER
+            244 CALL                     0
+            252 CALL                     1
+            260 LIST_APPEND              2
+            262 JUMP_BACKWARD           22 (to 220)
+        >>  264 END_FOR
+            266 SWAP                     2
+            268 STORE_FAST               5 (m)
+            270 RETURN_VALUE
+        >>  272 SWAP                     2
+            274 POP_TOP
+            276 SWAP                     2
+            278 STORE_FAST               5 (m)
+            280 RERAISE                  0
+ExceptionTable:
+  216 to 264 -> 272 [2]
+
+Disassembly of <code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\ingame.py", line 142>:
+142           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (v)
+             14 LOAD_GLOBAL              1 (NULL + float)
+             24 LOAD_FAST                1 (v)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+Disassembly of <code object parse_template at 0x000001EFB8DD6950, file "modmaker\ingame.py", line 145>:
+145           0 RESUME                   0
+
+146           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('neutral',))
+              6 IMPORT_NAME              0 (modmaker.legacy_names)
+              8 IMPORT_FROM              1 (neutral)
+             10 STORE_FAST               1 (neutral)
+             12 POP_TOP
+
+147          14 PUSH_NULL
+             16 LOAD_FAST                1 (neutral)
+             18 LOAD_FAST                0 (text)
+             20 CALL                     1
+             28 STORE_FAST               0 (text)
+
+148          30 BUILD_MAP                0
+             32 STORE_FAST               2 (out)
+
+149          34 BUILD_MAP                0
+             36 STORE_FAST               3 (spans)
+
+150          38 LOAD_GLOBAL              4 (NEEDED)
+             48 LOAD_ATTR                7 (NULL|self + items)
+             68 CALL                     0
+             76 GET_ITER
+        >>   78 FOR_ITER               104 (to 290)
+             82 UNPACK_SEQUENCE          2
+             86 STORE_FAST               4 (key)
+             88 UNPACK_SEQUENCE          3
+             92 STORE_FAST               5 (dic)
+             94 STORE_FAST               6 (rule)
+             96 STORE_FAST               7 (prop)
+
+151          98 LOAD_FAST                5 (dic)
+            100 LOAD_FAST                6 (rule)
+            102 BUILD_TUPLE              2
+            104 LOAD_FAST                3 (spans)
+            106 CONTAINS_OP              1
+            108 POP_JUMP_IF_FALSE       69 (to 248)
+
+152         110 LOAD_FAST                0 (text)
+            112 LOAD_ATTR                9 (NULL|self + index)
+            132 LOAD_CONST               3 ('<')
+            134 LOAD_FAST                5 (dic)
+            136 FORMAT_VALUE             0
+            138 LOAD_CONST               4 ('>')
+            140 BUILD_STRING             3
+            142 CALL                     1
+            150 LOAD_FAST                0 (text)
+            152 LOAD_ATTR                9 (NULL|self + index)
+            172 LOAD_CONST               5 ('</')
+            174 LOAD_FAST                5 (dic)
+            176 FORMAT_VALUE             0
+            178 LOAD_CONST               4 ('>')
+            180 BUILD_STRING             3
+            182 CALL                     1
+            190 STORE_FAST               9 (de)
+            192 STORE_FAST               8 (ds)
+
+153         194 LOAD_GLOBAL             11 (NULL + _rule_span)
+            204 LOAD_FAST                0 (text)
+            206 LOAD_FAST                6 (rule)
+            208 LOAD_FAST                8 (ds)
+            210 LOAD_FAST                9 (de)
+            212 CALL                     4
+            220 UNPACK_SEQUENCE          2
+            224 STORE_FAST              10 (i)
+            226 STORE_FAST              11 (j)
+
+154         228 LOAD_FAST                0 (text)
+            230 LOAD_FAST               10 (i)
+            232 LOAD_FAST               11 (j)
+            234 BINARY_SLICE
+            236 LOAD_FAST                3 (spans)
+            238 LOAD_FAST                5 (dic)
+            240 LOAD_FAST                6 (rule)
+            242 BUILD_TUPLE              2
+            244 STORE_SUBSCR
+
+155     >>  248 LOAD_GLOBAL             13 (NULL + _keys)
+            258 LOAD_FAST                3 (spans)
+            260 LOAD_FAST                5 (dic)
+            262 LOAD_FAST                6 (rule)
+            264 BUILD_TUPLE              2
+            266 BINARY_SUBSCR
+            270 LOAD_FAST                7 (prop)
+            272 CALL                     2
+            280 LOAD_FAST                2 (out)
+            282 LOAD_FAST                4 (key)
+            284 STORE_SUBSCR
+            288 JUMP_BACKWARD          106 (to 78)
+
+150     >>  290 END_FOR
+
+157         292 LOAD_FAST                0 (text)
+            294 LOAD_ATTR                9 (NULL|self + index)
+            314 LOAD_CONST               6 ('<Name>')
+            316 LOAD_GLOBAL             14 (EFFECT)
+            326 FORMAT_VALUE             0
+            328 LOAD_CONST               7 ('</Name>')
+            330 BUILD_STRING             3
+            332 LOAD_FAST                0 (text)
+            334 LOAD_ATTR                9 (NULL|self + index)
+            354 LOAD_CONST               8 ('<EffectRuleDictionary>')
+            356 CALL                     1
+            364 CALL                     2
+            372 STORE_FAST              12 (ei)
+
+158         374 LOAD_FAST                0 (text)
+            376 LOAD_ATTR                9 (NULL|self + index)
+            396 LOAD_CONST               9 ('</EventEmitters>')
+            398 LOAD_FAST               12 (ei)
+            400 CALL                     2
+            408 STORE_FAST              13 (ee)
+
+159         410 LOAD_FAST                0 (text)
+            412 LOAD_FAST               12 (ei)
+            414 LOAD_FAST               13 (ee)
+            416 BINARY_SLICE
+            418 STORE_FAST              14 (eff)
+
+160         420 LOAD_GLOBAL             17 (NULL + float)
+            430 LOAD_GLOBAL             19 (NULL + re)
+            440 LOAD_ATTR               20 (search)
+            460 LOAD_CONST              10 ('<DurationMax value="([^"]+)"')
+            462 LOAD_FAST               14 (eff)
+            464 CALL                     2
+            472 LOAD_ATTR               23 (NULL|self + group)
+            492 LOAD_CONST              11 (1)
+            494 CALL                     1
+            502 CALL                     1
+            510 LOAD_FAST                2 (out)
+            512 LOAD_CONST              12 ('effect.duration')
+            514 STORE_SUBSCR
+
+161         518 LOAD_GLOBAL             17 (NULL + float)
+            528 LOAD_GLOBAL             19 (NULL + re)
+            538 LOAD_ATTR               20 (search)
+            558 LOAD_CONST              13 ('<LodEvoDistanceMin value="([^"]+)"')
+            560 LOAD_FAST               14 (eff)
+            562 CALL                     2
+            570 LOAD_ATTR               23 (NULL|self + group)
+            590 LOAD_CONST              11 (1)
+            592 CALL                     1
+            600 CALL                     1
+
+162         608 LOAD_GLOBAL             17 (NULL + float)
+            618 LOAD_GLOBAL             19 (NULL + re)
+            628 LOAD_ATTR               20 (search)
+            648 LOAD_CONST              14 ('<LodEvoDistanceMax value="([^"]+)"')
+            650 LOAD_FAST               14 (eff)
+            652 CALL                     2
+            660 LOAD_ATTR               23 (NULL|self + group)
+            680 LOAD_CONST              11 (1)
+            682 CALL                     1
+            690 CALL                     1
+
+161         698 BUILD_TUPLE              2
+            700 LOAD_FAST                2 (out)
+            702 LOAD_CONST              15 ('effect.lod')
+            704 STORE_SUBSCR
+
+163         708 LOAD_FAST               14 (eff)
+            710 LOAD_ATTR                9 (NULL|self + index)
+            730 LOAD_CONST              16 ('<EmitterRule>sp_sign</EmitterRule>')
+            732 CALL                     1
+            740 STORE_FAST              15 (si)
+
+164         742 LOAD_GLOBAL             19 (NULL + re)
+            752 LOAD_ATTR               20 (search)
+            772 LOAD_CONST              17 ('<Name>ptxEmitterRule:m_sizeScalarKFP</Name>.*?<KeyframeValue x=\\"([^\\"]+)\\"')
+
+165         774 LOAD_FAST               14 (eff)
+            776 LOAD_FAST               15 (si)
+            778 LOAD_CONST               0 (None)
+            780 BINARY_SLICE
+            782 LOAD_GLOBAL             18 (re)
+            792 LOAD_ATTR               24 (S)
+
+164         812 CALL                     3
+            820 STORE_FAST              16 (m)
+
+166         822 LOAD_FAST               16 (m)
+            824 POP_JUMP_IF_FALSE       26 (to 878)
+            826 LOAD_GLOBAL             17 (NULL + float)
+            836 LOAD_FAST               16 (m)
+            838 LOAD_ATTR               23 (NULL|self + group)
+            858 LOAD_CONST              11 (1)
+            860 CALL                     1
+            868 CALL                     1
+            876 JUMP_FORWARD             1 (to 880)
+        >>  878 LOAD_CONST               0 (None)
+        >>  880 LOAD_FAST                2 (out)
+            882 LOAD_CONST              18 ('sign.lodscalar')
+            884 STORE_SUBSCR
+
+167         888 LOAD_FAST                2 (out)
+            890 RETURN_VALUE
+
+Disassembly of <code object template at 0x000001EFB8A524D0, file "modmaker\ingame.py", line 173>:
+173           0 RESUME                   0
+
+175           2 LOAD_FAST                0 (path)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE         6 (to 20)
+              8 POP_TOP
+             10 LOAD_GLOBAL              0 (TEMPLATE_PATH)
+        >>   20 STORE_FAST               0 (path)
+
+176          22 LOAD_FAST                0 (path)
+             24 LOAD_GLOBAL              2 (_CACHE)
+             34 CONTAINS_OP              1
+             36 POP_JUMP_IF_FALSE      110 (to 258)
+
+177          38 LOAD_GLOBAL              5 (NULL + dict)
+             48 LOAD_GLOBAL              6 (BAKED)
+             58 CALL                     1
+             66 STORE_FAST               1 (vals)
+
+178          68 NOP
+
+179          70 LOAD_FAST                0 (path)
+             72 POP_JUMP_IF_FALSE       83 (to 240)
+             74 LOAD_GLOBAL              8 (os)
+             84 LOAD_ATTR               10 (path)
+            104 LOAD_ATTR               13 (NULL|self + exists)
+            124 LOAD_FAST                0 (path)
+            126 CALL                     1
+            134 POP_JUMP_IF_FALSE       52 (to 240)
+
+180         136 LOAD_GLOBAL             15 (NULL + open)
+            146 LOAD_FAST                0 (path)
+            148 LOAD_CONST               1 ('utf-8')
+            150 KW_NAMES                 2 (('encoding',))
+            152 CALL                     2
+            160 BEFORE_WITH
+            162 STORE_FAST               2 (fh)
+
+181         164 LOAD_GLOBAL             17 (NULL + parse_template)
+            174 LOAD_FAST                2 (fh)
+            176 LOAD_ATTR               19 (NULL|self + read)
+            196 CALL                     0
+            204 CALL                     1
+            212 STORE_FAST               1 (vals)
+
+180         214 LOAD_CONST               3 (None)
+            216 LOAD_CONST               3 (None)
+            218 LOAD_CONST               3 (None)
+            220 CALL                     2
+            228 POP_TOP
+
+182     >>  230 LOAD_FAST                0 (path)
+            232 LOAD_FAST                1 (vals)
+            234 LOAD_CONST               4 ('source')
+            236 STORE_SUBSCR
+
+185     >>  240 LOAD_FAST                1 (vals)
+            242 LOAD_GLOBAL              2 (_CACHE)
+            252 LOAD_FAST                0 (path)
+            254 STORE_SUBSCR
+
+186     >>  258 LOAD_GLOBAL              2 (_CACHE)
+            268 LOAD_FAST                0 (path)
+            270 BINARY_SUBSCR
+            274 RETURN_VALUE
+
+180     >>  276 PUSH_EXC_INFO
+            278 WITH_EXCEPT_START
+            280 POP_JUMP_IF_TRUE         1 (to 284)
+            282 RERAISE                  2
+        >>  284 POP_TOP
+            286 POP_EXCEPT
+            288 POP_TOP
+            290 POP_TOP
+            292 JUMP_BACKWARD           32 (to 230)
+        >>  294 COPY                     3
+            296 POP_EXCEPT
+            298 RERAISE                  1
+        >>  300 PUSH_EXC_INFO
+
+183         302 LOAD_GLOBAL             20 (Exception)
+            312 CHECK_EXC_MATCH
+            314 POP_JUMP_IF_FALSE       18 (to 352)
+            316 POP_TOP
+
+184         318 LOAD_GLOBAL              5 (NULL + dict)
+            328 LOAD_GLOBAL              6 (BAKED)
+            338 CALL                     1
+            346 STORE_FAST               1 (vals)
+            348 POP_EXCEPT
+            350 JUMP_BACKWARD           56 (to 240)
+
+183     >>  352 RERAISE                  0
+        >>  354 COPY                     3
+            356 POP_EXCEPT
+            358 RERAISE                  1
+ExceptionTable:
+  70 to 160 -> 300 [0]
+  162 to 212 -> 276 [1] lasti
+  214 to 238 -> 300 [0]
+  276 to 284 -> 294 [3] lasti
+  286 to 298 -> 300 [0]
+  300 to 346 -> 354 [1] lasti
+  352 to 352 -> 354 [1] lasti
+
+Disassembly of <code object kf at 0x000001EFB870E470, file "modmaker\ingame.py", line 190>:
+190           0 RESUME                   0
+
+192           2 LOAD_FAST                0 (keys)
+              4 POP_JUMP_IF_TRUE         1 (to 8)
+
+193           6 RETURN_CONST             1 (0.0)
+
+194     >>    8 LOAD_FAST                1 (t)
+             10 LOAD_FAST                0 (keys)
+             12 LOAD_CONST               2 (0)
+             14 BINARY_SUBSCR
+             18 LOAD_CONST               2 (0)
+             20 BINARY_SUBSCR
+             24 COMPARE_OP              26 (<=)
+             28 POP_JUMP_IF_FALSE        8 (to 46)
+
+195          30 LOAD_FAST                0 (keys)
+             32 LOAD_CONST               2 (0)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                2 (comp)
+             40 BINARY_SUBSCR
+             44 RETURN_VALUE
+
+196     >>   46 LOAD_GLOBAL              1 (NULL + zip)
+             56 LOAD_FAST                0 (keys)
+             58 LOAD_FAST                0 (keys)
+             60 LOAD_CONST               3 (1)
+             62 LOAD_CONST               4 (None)
+             64 BINARY_SLICE
+             66 CALL                     2
+             74 GET_ITER
+        >>   76 FOR_ITER                80 (to 240)
+             80 UNPACK_SEQUENCE          2
+             84 STORE_FAST               3 (a)
+             86 STORE_FAST               4 (b)
+
+197          88 LOAD_FAST                3 (a)
+             90 LOAD_CONST               2 (0)
+             92 BINARY_SUBSCR
+             96 LOAD_FAST                1 (t)
+             98 SWAP                     2
+            100 COPY                     2
+            102 COMPARE_OP              26 (<=)
+            106 POP_JUMP_IF_FALSE        9 (to 126)
+            108 LOAD_FAST                4 (b)
+            110 LOAD_CONST               2 (0)
+            112 BINARY_SUBSCR
+            116 COMPARE_OP              26 (<=)
+            120 POP_JUMP_IF_TRUE         1 (to 124)
+            122 JUMP_BACKWARD           24 (to 76)
+        >>  124 JUMP_FORWARD             2 (to 130)
+        >>  126 POP_TOP
+            128 JUMP_BACKWARD           27 (to 76)
+
+198     >>  130 LOAD_FAST                4 (b)
+            132 LOAD_CONST               2 (0)
+            134 BINARY_SUBSCR
+            138 LOAD_FAST                3 (a)
+            140 LOAD_CONST               2 (0)
+            142 BINARY_SUBSCR
+            146 COMPARE_OP              40 (==)
+            150 POP_JUMP_IF_FALSE        2 (to 156)
+            152 LOAD_CONST               1 (0.0)
+            154 JUMP_FORWARD            19 (to 194)
+        >>  156 LOAD_FAST                1 (t)
+            158 LOAD_FAST                3 (a)
+            160 LOAD_CONST               2 (0)
+            162 BINARY_SUBSCR
+            166 BINARY_OP               10 (-)
+            170 LOAD_FAST                4 (b)
+            172 LOAD_CONST               2 (0)
+            174 BINARY_SUBSCR
+            178 LOAD_FAST                3 (a)
+            180 LOAD_CONST               2 (0)
+            182 BINARY_SUBSCR
+            186 BINARY_OP               10 (-)
+            190 BINARY_OP               11 (/)
+        >>  194 STORE_FAST               5 (k)
+
+199         196 LOAD_FAST                3 (a)
+            198 LOAD_FAST                2 (comp)
+            200 BINARY_SUBSCR
+            204 LOAD_FAST                4 (b)
+            206 LOAD_FAST                2 (comp)
+            208 BINARY_SUBSCR
+            212 LOAD_FAST                3 (a)
+            214 LOAD_FAST                2 (comp)
+            216 BINARY_SUBSCR
+            220 BINARY_OP               10 (-)
+            224 LOAD_FAST                5 (k)
+            226 BINARY_OP                5 (*)
+            230 BINARY_OP                0 (+)
+            234 SWAP                     2
+            236 POP_TOP
+            238 RETURN_VALUE
+
+196     >>  240 END_FOR
+
+200         242 LOAD_FAST                0 (keys)
+            244 LOAD_CONST               5 (-1)
+            246 BINARY_SUBSCR
+            250 LOAD_FAST                2 (comp)
+            252 BINARY_SUBSCR
+            256 RETURN_VALUE
+
+Disassembly of <code object lerp_keys at 0x000001EFB8C3E230, file "modmaker\ingame.py", line 203>:
+203           0 RESUME                   0
+
+205           2 LOAD_GLOBAL              1 (NULL + kf)
+             12 LOAD_FAST                0 (kmin)
+             14 LOAD_FAST                2 (t)
+             16 LOAD_FAST                4 (comp)
+             18 CALL                     3
+             26 LOAD_GLOBAL              1 (NULL + kf)
+             36 LOAD_FAST                1 (kmax)
+             38 LOAD_FAST                2 (t)
+             40 LOAD_FAST                4 (comp)
+             42 CALL                     3
+             50 STORE_FAST               6 (b)
+             52 STORE_FAST               5 (a)
+
+206          54 LOAD_FAST                5 (a)
+             56 LOAD_FAST                6 (b)
+             58 LOAD_FAST                5 (a)
+             60 BINARY_OP               10 (-)
+             64 LOAD_FAST                3 (k)
+             66 BINARY_OP                5 (*)
+             70 BINARY_OP                0 (+)
+             74 RETURN_VALUE
+
+Disassembly of <code object spark_motion at 0x000001EFB8BCD7F0, file "modmaker\ingame.py", line 209>:
+209           0 RESUME                   0
+
+215           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_FAST                0 (p)
+             14 LOAD_CONST               1 ('spark_fall')
+             16 LOAD_CONST               2 (None)
+             18 CALL                     3
+             26 STORE_FAST               1 (sf)
+
+216          28 LOAD_FAST                1 (sf)
+             30 POP_JUMP_IF_NONE         5 (to 42)
+             32 LOAD_FAST                1 (sf)
+             34 LOAD_CONST               3 (1.0)
+             36 COMPARE_OP              40 (==)
+             40 POP_JUMP_IF_FALSE        2 (to 46)
+        >>   42 LOAD_CONST               3 (1.0)
+             44 JUMP_FORWARD             1 (to 48)
+        >>   46 LOAD_FAST                1 (sf)
+        >>   48 STORE_FAST               2 (gz)
+
+217          50 LOAD_CONST               4 (0.0)
+             52 LOAD_FAST                2 (gz)
+             54 LOAD_CONST               3 (1.0)
+
+218          56 LOAD_GLOBAL              1 (NULL + getattr)
+             66 LOAD_FAST                0 (p)
+             68 LOAD_CONST               5 ('spark_length')
+             70 LOAD_CONST               2 (None)
+             72 CALL                     3
+             80 COPY                     1
+             82 POP_JUMP_IF_TRUE         2 (to 88)
+             84 POP_TOP
+             86 LOAD_CONST               3 (1.0)
+
+219     >>   88 LOAD_GLOBAL              1 (NULL + getattr)
+             98 LOAD_FAST                0 (p)
+            100 LOAD_CONST               6 ('spark_speed')
+            102 LOAD_CONST               2 (None)
+            104 CALL                     3
+            112 COPY                     1
+            114 POP_JUMP_IF_TRUE         2 (to 120)
+            116 POP_TOP
+            118 LOAD_CONST               3 (1.0)
+
+217     >>  120 LOAD_CONST               7 (('sideways', 'gravity', 'drag', 'length', 'speed'))
+            122 BUILD_CONST_KEY_MAP      5
+            124 RETURN_VALUE
+
+Disassembly of <code object sign_scalar at 0x000001EFB872FC50, file "modmaker\ingame.py", line 222>:
+222           0 RESUME                   0
+
+226           2 LOAD_FAST                2 (tpl)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE        10 (to 28)
+              8 POP_TOP
+             10 LOAD_GLOBAL              1 (NULL + template)
+             20 CALL                     0
+        >>   28 STORE_FAST               2 (tpl)
+
+227          30 LOAD_FAST                1 (backup)
+             32 POP_JUMP_IF_FALSE        1 (to 36)
+
+228          34 RETURN_CONST             1 (1.3)
+
+229     >>   36 LOAD_GLOBAL              3 (NULL + kf)
+             46 LOAD_FAST                2 (tpl)
+             48 LOAD_CONST               2 ('sign.scalar')
+             50 BINARY_SUBSCR
+             54 LOAD_CONST               3 (0.0)
+             56 CALL                     2
+             64 LOAD_CONST               4 (100.0)
+             66 BINARY_OP               11 (/)
+             70 STORE_FAST               3 (base)
+
+230          72 LOAD_FAST                2 (tpl)
+             74 LOAD_ATTR                5 (NULL|self + get)
+             94 LOAD_CONST               5 ('sign.lodscalar')
+             96 CALL                     1
+            104 STORE_FAST               4 (lod)
+
+231         106 LOAD_FAST                4 (lod)
+            108 POP_JUMP_IF_TRUE         2 (to 114)
+
+232         110 LOAD_FAST                3 (base)
+            112 RETURN_VALUE
+
+233     >>  114 LOAD_FAST                2 (tpl)
+            116 LOAD_CONST               6 ('effect.lod')
+            118 BINARY_SUBSCR
+            122 UNPACK_SEQUENCE          2
+            126 STORE_FAST               5 (lo)
+            128 STORE_FAST               6 (hi)
+
+234         130 LOAD_GLOBAL              7 (NULL + min)
+            140 LOAD_CONST               7 (1.0)
+            142 LOAD_GLOBAL              9 (NULL + max)
+            152 LOAD_CONST               3 (0.0)
+            154 LOAD_FAST                0 (distance_m)
+            156 LOAD_FAST                5 (lo)
+            158 BINARY_OP               10 (-)
+            162 LOAD_FAST                6 (hi)
+            164 LOAD_FAST                5 (lo)
+            166 BINARY_OP               10 (-)
+            170 BINARY_OP               11 (/)
+            174 CALL                     2
+            182 CALL                     2
+            190 STORE_FAST               7 (k)
+
+235         192 LOAD_FAST                3 (base)
+            194 LOAD_FAST                4 (lod)
+            196 LOAD_CONST               4 (100.0)
+            198 BINARY_OP               11 (/)
+            202 LOAD_FAST                3 (base)
+            204 BINARY_OP               10 (-)
+            208 LOAD_FAST                7 (k)
+            210 BINARY_OP                5 (*)
+            214 BINARY_OP                0 (+)
+            218 RETURN_VALUE
+
+Disassembly of <code object px_per_metre at 0x000001EFB8BCE1F0, file "modmaker\ingame.py", line 238>:
+238           0 RESUME                   0
+
+239           2 LOAD_GLOBAL              0 (SCREEN_H_PX)
+             12 LOAD_CONST               1 (2)
+             14 BINARY_OP               11 (/)
+             18 LOAD_GLOBAL              3 (NULL + math)
+             28 LOAD_ATTR                4 (tan)
+             48 LOAD_GLOBAL              3 (NULL + math)
+             58 LOAD_ATTR                6 (radians)
+             78 LOAD_GLOBAL              8 (CAMERA_VFOV_DEG)
+             88 CALL                     1
+             96 LOAD_CONST               1 (2)
+             98 BINARY_OP               11 (/)
+            102 CALL                     1
+            110 BINARY_OP               11 (/)
+            114 STORE_FAST               1 (f)
+
+240         116 LOAD_FAST                1 (f)
+            118 LOAD_FAST                0 (distance_m)
+            120 BINARY_OP               11 (/)
+            124 RETURN_VALUE
+
+Disassembly of <code object assumptions at 0x000001EFB8733890, file "modmaker\ingame.py", line 243>:
+243           0 RESUME                   0
+
+245           2 LOAD_CONST               1 ('Camera: level at head height, vertical FOV ')
+              4 LOAD_GLOBAL              0 (CAMERA_VFOV_DEG)
+             14 LOAD_CONST               2 ('g')
+             16 FORMAT_VALUE             4 (with format)
+             18 LOAD_CONST               3 (' deg, from the reference clip (ped 1/4 of the screen at ~')
+
+246          20 LOAD_GLOBAL              2 (CLIP_CAMERA_M)
+             30 LOAD_CONST               2 ('g')
+             32 FORMAT_VALUE             4 (with format)
+             34 LOAD_CONST               4 (' m); the preview is a 1:1 crop of a ')
+             36 LOAD_GLOBAL              4 (SCREEN_H_PX)
+             46 FORMAT_VALUE             0
+             48 LOAD_CONST               5 ('p screen.')
+
+245          50 BUILD_STRING             7
+
+247          52 LOAD_CONST               6 ('Particle sizes x')
+             54 LOAD_GLOBAL              6 (SIZE_CAL)
+             64 LOAD_CONST               2 ('g')
+             66 FORMAT_VALUE             4 (with format)
+             68 LOAD_CONST               7 (' vs the raw ypt whd, calibrated so the sign at ~')
+             70 LOAD_GLOBAL              2 (CLIP_CAMERA_M)
+             80 LOAD_CONST               2 ('g')
+             82 FORMAT_VALUE             4 (with format)
+             84 LOAD_CONST               8 (' m is half the head (clip). Speeds, drag and gravity are the raw template values.')
+             86 BUILD_STRING             5
+
+249          88 LOAD_CONST               9 ('Sparks drawn as round glowing orbs (clip), diameter = whd length x size scalar x the size calibration.')
+
+250          90 LOAD_CONST              10 ('Ped ')
+             92 LOAD_GLOBAL              8 (PED_HEIGHT_M)
+            102 LOAD_CONST               2 ('g')
+            104 FORMAT_VALUE             4 (with format)
+            106 LOAD_CONST              11 (' m tall; the effect starts at the head centre (')
+            108 LOAD_GLOBAL             10 (HEAD_CENTRE_M)
+            118 LOAD_CONST               2 ('g')
+            120 FORMAT_VALUE             4 (with format)
+            122 LOAD_CONST              12 (' m).')
+            124 BUILD_STRING             5
+
+251         126 LOAD_CONST              13 ('Near / Mid / Far = 10 / 40 / 70 m, the far-grow LOD range (sign 100 % -> 350 %, linear).')
+
+252         128 LOAD_CONST              14 ('Particles move in the camera plane (depth ignored); speeds in m/s, drag as 1/s, sizes in metres.')
+
+253         130 LOAD_CONST              15 ('Soft sprites (smoke, flash, glitter) read as ')
+            132 LOAD_GLOBAL             12 (SOFT_SPRITE_VISIBLE)
+            142 LOAD_CONST              16 ('.0%')
+            144 FORMAT_VALUE             4 (with format)
+            146 LOAD_CONST              17 (' of their quad.')
+            148 BUILD_STRING             3
+
+254         150 LOAD_CONST              18 ('sp_smoke_big has no size-scalar keyframes in the template, so --smoke-size scales its particle size (ptxu_Size m_whd) instead; both smoke rules follow the slider (the preview does the same).')
+
+244         152 BUILD_LIST               8
+            154 RETURN_VALUE
+
+======================================================================
+NESTED: _rule_span
+======================================================================
+126           0 RESUME                   0
+
+127           2 LOAD_FAST                0 (text)
+              4 LOAD_ATTR                1 (NULL|self + index)
+             24 LOAD_CONST               1 ('<Name>')
+             26 LOAD_FAST                1 (name)
+             28 FORMAT_VALUE             0
+             30 LOAD_CONST               2 ('</Name>')
+             32 BUILD_STRING             3
+             34 LOAD_FAST                2 (start)
+             36 CALL                     2
+             44 STORE_FAST               4 (i)
+
+128          46 LOAD_FAST                4 (i)
+             48 LOAD_FAST                3 (end)
+             50 COMPARE_OP              92 (>=)
+             54 POP_JUMP_IF_FALSE       11 (to 78)
+
+129          56 LOAD_GLOBAL              3 (NULL + ValueError)
+             66 LOAD_FAST                1 (name)
+             68 CALL                     1
+             76 RAISE_VARARGS            1
+
+130     >>   78 LOAD_FAST                0 (text)
+             80 LOAD_ATTR                5 (NULL|self + find)
+            100 LOAD_CONST               3 ('\n  <Item>')
+            102 LOAD_FAST                4 (i)
+            104 CALL                     2
+            112 STORE_FAST               5 (j)
+
+131         114 LOAD_FAST                4 (i)
+            116 LOAD_FAST                5 (j)
+            118 LOAD_CONST               4 (0)
+            120 COMPARE_OP               2 (<)
+            124 POP_JUMP_IF_TRUE         5 (to 136)
+            126 LOAD_FAST                5 (j)
+            128 LOAD_FAST                3 (end)
+            130 COMPARE_OP              68 (>)
+            134 POP_JUMP_IF_FALSE        3 (to 142)
+        >>  136 LOAD_FAST                3 (end)
+            138 BUILD_TUPLE              2
+            140 RETURN_VALUE
+        >>  142 LOAD_FAST                5 (j)
+            144 BUILD_TUPLE              2
+            146 RETURN_VALUE
+
+======================================================================
+NESTED: _keys
+======================================================================
+134           0 RESUME                   0
+
+135           2 LOAD_FAST                0 (seg)
+              4 LOAD_ATTR                1 (NULL|self + find)
+             24 LOAD_CONST               1 ('<Name>')
+             26 LOAD_FAST                1 (prop)
+             28 FORMAT_VALUE             0
+             30 LOAD_CONST               2 ('</Name>')
+             32 BUILD_STRING             3
+             34 CALL                     1
+             42 STORE_FAST               2 (a)
+
+136          44 LOAD_FAST                2 (a)
+             46 LOAD_CONST               3 (0)
+             48 COMPARE_OP               2 (<)
+             52 POP_JUMP_IF_FALSE        2 (to 58)
+
+137          54 BUILD_LIST               0
+             56 RETURN_VALUE
+
+138     >>   58 LOAD_FAST                0 (seg)
+             60 LOAD_ATTR                1 (NULL|self + find)
+             80 LOAD_CONST               4 ('</Keyframes>')
+             82 LOAD_FAST                2 (a)
+             84 CALL                     2
+             92 STORE_FAST               3 (b)
+
+139          94 LOAD_FAST                0 (seg)
+             96 LOAD_ATTR                1 (NULL|self + find)
+            116 LOAD_CONST               5 ('<Keyframes />')
+            118 LOAD_FAST                2 (a)
+            120 CALL                     2
+            128 STORE_FAST               4 (c)
+
+140         130 LOAD_FAST                4 (c)
+            132 LOAD_CONST               3 (0)
+            134 COMPARE_OP              92 (>=)
+            138 POP_JUMP_IF_FALSE       12 (to 164)
+            140 LOAD_FAST                3 (b)
+            142 LOAD_CONST               3 (0)
+            144 COMPARE_OP               2 (<)
+            148 POP_JUMP_IF_TRUE         5 (to 160)
+            150 LOAD_FAST                4 (c)
+            152 LOAD_FAST                3 (b)
+            154 COMPARE_OP               2 (<)
+            158 POP_JUMP_IF_FALSE        2 (to 164)
+
+141     >>  160 BUILD_LIST               0
+            162 RETURN_VALUE
+
+142     >>  164 LOAD_GLOBAL              2 (KV)
+            174 LOAD_ATTR                5 (NULL|self + findall)
+            194 LOAD_FAST                0 (seg)
+            196 LOAD_FAST                2 (a)
+            198 LOAD_FAST                3 (b)
+            200 BINARY_SLICE
+            202 CALL                     1
+            210 GET_ITER
+            212 LOAD_FAST_AND_CLEAR      5 (m)
+            214 SWAP                     2
+            216 BUILD_LIST               0
+            218 SWAP                     2
+        >>  220 FOR_ITER                20 (to 264)
+            224 STORE_FAST               5 (m)
+            226 LOAD_GLOBAL              7 (NULL + tuple)
+            236 LOAD_CONST               6 (<code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\ingame.py", line 142>)
+            238 MAKE_FUNCTION            0
+            240 LOAD_FAST                5 (m)
+            242 GET_ITER
+            244 CALL                     0
+            252 CALL                     1
+            260 LIST_APPEND              2
+            262 JUMP_BACKWARD           22 (to 220)
+        >>  264 END_FOR
+            266 SWAP                     2
+            268 STORE_FAST               5 (m)
+            270 RETURN_VALUE
+        >>  272 SWAP                     2
+            274 POP_TOP
+            276 SWAP                     2
+            278 STORE_FAST               5 (m)
+            280 RERAISE                  0
+ExceptionTable:
+  216 to 264 -> 272 [2]
+
+Disassembly of <code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\ingame.py", line 142>:
+142           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (v)
+             14 LOAD_GLOBAL              1 (NULL + float)
+             24 LOAD_FAST                1 (v)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+======================================================================
+NESTED: _keys._keys.<locals>.<genexpr>
+======================================================================
+142           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (v)
+             14 LOAD_GLOBAL              1 (NULL + float)
+             24 LOAD_FAST                1 (v)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+======================================================================
+NESTED: parse_template
+======================================================================
+145           0 RESUME                   0
+
+146           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('neutral',))
+              6 IMPORT_NAME              0 (modmaker.legacy_names)
+              8 IMPORT_FROM              1 (neutral)
+             10 STORE_FAST               1 (neutral)
+             12 POP_TOP
+
+147          14 PUSH_NULL
+             16 LOAD_FAST                1 (neutral)
+             18 LOAD_FAST                0 (text)
+             20 CALL                     1
+             28 STORE_FAST               0 (text)
+
+148          30 BUILD_MAP                0
+             32 STORE_FAST               2 (out)
+
+149          34 BUILD_MAP                0
+             36 STORE_FAST               3 (spans)
+
+150          38 LOAD_GLOBAL              4 (NEEDED)
+             48 LOAD_ATTR                7 (NULL|self + items)
+             68 CALL                     0
+             76 GET_ITER
+        >>   78 FOR_ITER               104 (to 290)
+             82 UNPACK_SEQUENCE          2
+             86 STORE_FAST               4 (key)
+             88 UNPACK_SEQUENCE          3
+             92 STORE_FAST               5 (dic)
+             94 STORE_FAST               6 (rule)
+             96 STORE_FAST               7 (prop)
+
+151          98 LOAD_FAST                5 (dic)
+            100 LOAD_FAST                6 (rule)
+            102 BUILD_TUPLE              2
+            104 LOAD_FAST                3 (spans)
+            106 CONTAINS_OP              1
+            108 POP_JUMP_IF_FALSE       69 (to 248)
+
+152         110 LOAD_FAST                0 (text)
+            112 LOAD_ATTR                9 (NULL|self + index)
+            132 LOAD_CONST               3 ('<')
+            134 LOAD_FAST                5 (dic)
+            136 FORMAT_VALUE             0
+            138 LOAD_CONST               4 ('>')
+            140 BUILD_STRING             3
+            142 CALL                     1
+            150 LOAD_FAST                0 (text)
+            152 LOAD_ATTR                9 (NULL|self + index)
+            172 LOAD_CONST               5 ('</')
+            174 LOAD_FAST                5 (dic)
+            176 FORMAT_VALUE             0
+            178 LOAD_CONST               4 ('>')
+            180 BUILD_STRING             3
+            182 CALL                     1
+            190 STORE_FAST               9 (de)
+            192 STORE_FAST               8 (ds)
+
+153         194 LOAD_GLOBAL             11 (NULL + _rule_span)
+            204 LOAD_FAST                0 (text)
+            206 LOAD_FAST                6 (rule)
+            208 LOAD_FAST                8 (ds)
+            210 LOAD_FAST                9 (de)
+            212 CALL                     4
+            220 UNPACK_SEQUENCE          2
+            224 STORE_FAST              10 (i)
+            226 STORE_FAST              11 (j)
+
+154         228 LOAD_FAST                0 (text)
+            230 LOAD_FAST               10 (i)
+            232 LOAD_FAST               11 (j)
+            234 BINARY_SLICE
+            236 LOAD_FAST                3 (spans)
+            238 LOAD_FAST                5 (dic)
+            240 LOAD_FAST                6 (rule)
+            242 BUILD_TUPLE              2
+            244 STORE_SUBSCR
+
+155     >>  248 LOAD_GLOBAL             13 (NULL + _keys)
+            258 LOAD_FAST                3 (spans)
+            260 LOAD_FAST                5 (dic)
+            262 LOAD_FAST                6 (rule)
+            264 BUILD_TUPLE              2
+            266 BINARY_SUBSCR
+            270 LOAD_FAST                7 (prop)
+            272 CALL                     2
+            280 LOAD_FAST                2 (out)
+            282 LOAD_FAST                4 (key)
+            284 STORE_SUBSCR
+            288 JUMP_BACKWARD          106 (to 78)
+
+150     >>  290 END_FOR
+
+157         292 LOAD_FAST                0 (text)
+            294 LOAD_ATTR                9 (NULL|self + index)
+            314 LOAD_CONST               6 ('<Name>')
+            316 LOAD_GLOBAL             14 (EFFECT)
+            326 FORMAT_VALUE             0
+            328 LOAD_CONST               7 ('</Name>')
+            330 BUILD_STRING             3
+            332 LOAD_FAST                0 (text)
+            334 LOAD_ATTR                9 (NULL|self + index)
+            354 LOAD_CONST               8 ('<EffectRuleDictionary>')
+            356 CALL                     1
+            364 CALL                     2
+            372 STORE_FAST              12 (ei)
+
+158         374 LOAD_FAST                0 (text)
+            376 LOAD_ATTR                9 (NULL|self + index)
+            396 LOAD_CONST               9 ('</EventEmitters>')
+            398 LOAD_FAST               12 (ei)
+            400 CALL                     2
+            408 STORE_FAST              13 (ee)
+
+159         410 LOAD_FAST                0 (text)
+            412 LOAD_FAST               12 (ei)
+            414 LOAD_FAST               13 (ee)
+            416 BINARY_SLICE
+            418 STORE_FAST              14 (eff)
+
+160         420 LOAD_GLOBAL             17 (NULL + float)
+            430 LOAD_GLOBAL             19 (NULL + re)
+            440 LOAD_ATTR               20 (search)
+            460 LOAD_CONST              10 ('<DurationMax value="([^"]+)"')
+            462 LOAD_FAST               14 (eff)
+            464 CALL                     2
+            472 LOAD_ATTR               23 (NULL|self + group)
+            492 LOAD_CONST              11 (1)
+            494 CALL                     1
+            502 CALL                     1
+            510 LOAD_FAST                2 (out)
+            512 LOAD_CONST              12 ('effect.duration')
+            514 STORE_SUBSCR
+
+161         518 LOAD_GLOBAL             17 (NULL + float)
+            528 LOAD_GLOBAL             19 (NULL + re)
+            538 LOAD_ATTR               20 (search)
+            558 LOAD_CONST              13 ('<LodEvoDistanceMin value="([^"]+)"')
+            560 LOAD_FAST               14 (eff)
+            562 CALL                     2
+            570 LOAD_ATTR               23 (NULL|self + group)
+            590 LOAD_CONST              11 (1)
+            592 CALL                     1
+            600 CALL                     1
+
+162         608 LOAD_GLOBAL             17 (NULL + float)
+            618 LOAD_GLOBAL             19 (NULL + re)
+            628 LOAD_ATTR               20 (search)
+            648 LOAD_CONST              14 ('<LodEvoDistanceMax value="([^"]+)"')
+            650 LOAD_FAST               14 (eff)
+            652 CALL                     2
+            660 LOAD_ATTR               23 (NULL|self + group)
+            680 LOAD_CONST              11 (1)
+            682 CALL                     1
+            690 CALL                     1
+
+161         698 BUILD_TUPLE              2
+            700 LOAD_FAST                2 (out)
+            702 LOAD_CONST              15 ('effect.lod')
+            704 STORE_SUBSCR
+
+163         708 LOAD_FAST               14 (eff)
+            710 LOAD_ATTR                9 (NULL|self + index)
+            730 LOAD_CONST              16 ('<EmitterRule>sp_sign</EmitterRule>')
+            732 CALL                     1
+            740 STORE_FAST              15 (si)
+
+164         742 LOAD_GLOBAL             19 (NULL + re)
+            752 LOAD_ATTR               20 (search)
+            772 LOAD_CONST              17 ('<Name>ptxEmitterRule:m_sizeScalarKFP</Name>.*?<KeyframeValue x=\\"([^\\"]+)\\"')
+
+165         774 LOAD_FAST               14 (eff)
+            776 LOAD_FAST               15 (si)
+            778 LOAD_CONST               0 (None)
+            780 BINARY_SLICE
+            782 LOAD_GLOBAL             18 (re)
+            792 LOAD_ATTR               24 (S)
+
+164         812 CALL                     3
+            820 STORE_FAST              16 (m)
+
+166         822 LOAD_FAST               16 (m)
+            824 POP_JUMP_IF_FALSE       26 (to 878)
+            826 LOAD_GLOBAL             17 (NULL + float)
+            836 LOAD_FAST               16 (m)
+            838 LOAD_ATTR               23 (NULL|self + group)
+            858 LOAD_CONST              11 (1)
+            860 CALL                     1
+            868 CALL                     1
+            876 JUMP_FORWARD             1 (to 880)
+        >>  878 LOAD_CONST               0 (None)
+        >>  880 LOAD_FAST                2 (out)
+            882 LOAD_CONST              18 ('sign.lodscalar')
+            884 STORE_SUBSCR
+
+167         888 LOAD_FAST                2 (out)
+            890 RETURN_VALUE
+
+======================================================================
+NESTED: template
+======================================================================
+173           0 RESUME                   0
+
+175           2 LOAD_FAST                0 (path)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE         6 (to 20)
+              8 POP_TOP
+             10 LOAD_GLOBAL              0 (TEMPLATE_PATH)
+        >>   20 STORE_FAST               0 (path)
+
+176          22 LOAD_FAST                0 (path)
+             24 LOAD_GLOBAL              2 (_CACHE)
+             34 CONTAINS_OP              1
+             36 POP_JUMP_IF_FALSE      110 (to 258)
+
+177          38 LOAD_GLOBAL              5 (NULL + dict)
+             48 LOAD_GLOBAL              6 (BAKED)
+             58 CALL                     1
+             66 STORE_FAST               1 (vals)
+
+178          68 NOP
+
+179          70 LOAD_FAST                0 (path)
+             72 POP_JUMP_IF_FALSE       83 (to 240)
+             74 LOAD_GLOBAL              8 (os)
+             84 LOAD_ATTR               10 (path)
+            104 LOAD_ATTR               13 (NULL|self + exists)
+            124 LOAD_FAST                0 (path)
+            126 CALL                     1
+            134 POP_JUMP_IF_FALSE       52 (to 240)
+
+180         136 LOAD_GLOBAL             15 (NULL + open)
+            146 LOAD_FAST                0 (path)
+            148 LOAD_CONST               1 ('utf-8')
+            150 KW_NAMES                 2 (('encoding',))
+            152 CALL                     2
+            160 BEFORE_WITH
+            162 STORE_FAST               2 (fh)
+
+181         164 LOAD_GLOBAL             17 (NULL + parse_template)
+            174 LOAD_FAST                2 (fh)
+            176 LOAD_ATTR               19 (NULL|self + read)
+            196 CALL                     0
+            204 CALL                     1
+            212 STORE_FAST               1 (vals)
+
+180         214 LOAD_CONST               3 (None)
+            216 LOAD_CONST               3 (None)
+            218 LOAD_CONST               3 (None)
+            220 CALL                     2
+            228 POP_TOP
+
+182     >>  230 LOAD_FAST                0 (path)
+            232 LOAD_FAST                1 (vals)
+            234 LOAD_CONST               4 ('source')
+            236 STORE_SUBSCR
+
+185     >>  240 LOAD_FAST                1 (vals)
+            242 LOAD_GLOBAL              2 (_CACHE)
+            252 LOAD_FAST                0 (path)
+            254 STORE_SUBSCR
+
+186     >>  258 LOAD_GLOBAL              2 (_CACHE)
+            268 LOAD_FAST                0 (path)
+            270 BINARY_SUBSCR
+            274 RETURN_VALUE
+
+180     >>  276 PUSH_EXC_INFO
+            278 WITH_EXCEPT_START
+            280 POP_JUMP_IF_TRUE         1 (to 284)
+            282 RERAISE                  2
+        >>  284 POP_TOP
+            286 POP_EXCEPT
+            288 POP_TOP
+            290 POP_TOP
+            292 JUMP_BACKWARD           32 (to 230)
+        >>  294 COPY                     3
+            296 POP_EXCEPT
+            298 RERAISE                  1
+        >>  300 PUSH_EXC_INFO
+
+183         302 LOAD_GLOBAL             20 (Exception)
+            312 CHECK_EXC_MATCH
+            314 POP_JUMP_IF_FALSE       18 (to 352)
+            316 POP_TOP
+
+184         318 LOAD_GLOBAL              5 (NULL + dict)
+            328 LOAD_GLOBAL              6 (BAKED)
+            338 CALL                     1
+            346 STORE_FAST               1 (vals)
+            348 POP_EXCEPT
+            350 JUMP_BACKWARD           56 (to 240)
+
+183     >>  352 RERAISE                  0
+        >>  354 COPY                     3
+            356 POP_EXCEPT
+            358 RERAISE                  1
+ExceptionTable:
+  70 to 160 -> 300 [0]
+  162 to 212 -> 276 [1] lasti
+  214 to 238 -> 300 [0]
+  276 to 284 -> 294 [3] lasti
+  286 to 298 -> 300 [0]
+  300 to 346 -> 354 [1] lasti
+  352 to 352 -> 354 [1] lasti
+
+======================================================================
+NESTED: kf
+======================================================================
+190           0 RESUME                   0
+
+192           2 LOAD_FAST                0 (keys)
+              4 POP_JUMP_IF_TRUE         1 (to 8)
+
+193           6 RETURN_CONST             1 (0.0)
+
+194     >>    8 LOAD_FAST                1 (t)
+             10 LOAD_FAST                0 (keys)
+             12 LOAD_CONST               2 (0)
+             14 BINARY_SUBSCR
+             18 LOAD_CONST               2 (0)
+             20 BINARY_SUBSCR
+             24 COMPARE_OP              26 (<=)
+             28 POP_JUMP_IF_FALSE        8 (to 46)
+
+195          30 LOAD_FAST                0 (keys)
+             32 LOAD_CONST               2 (0)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                2 (comp)
+             40 BINARY_SUBSCR
+             44 RETURN_VALUE
+
+196     >>   46 LOAD_GLOBAL              1 (NULL + zip)
+             56 LOAD_FAST                0 (keys)
+             58 LOAD_FAST                0 (keys)
+             60 LOAD_CONST               3 (1)
+             62 LOAD_CONST               4 (None)
+             64 BINARY_SLICE
+             66 CALL                     2
+             74 GET_ITER
+        >>   76 FOR_ITER                80 (to 240)
+             80 UNPACK_SEQUENCE          2
+             84 STORE_FAST               3 (a)
+             86 STORE_FAST               4 (b)
+
+197          88 LOAD_FAST                3 (a)
+             90 LOAD_CONST               2 (0)
+             92 BINARY_SUBSCR
+             96 LOAD_FAST                1 (t)
+             98 SWAP                     2
+            100 COPY                     2
+            102 COMPARE_OP              26 (<=)
+            106 POP_JUMP_IF_FALSE        9 (to 126)
+            108 LOAD_FAST                4 (b)
+            110 LOAD_CONST               2 (0)
+            112 BINARY_SUBSCR
+            116 COMPARE_OP              26 (<=)
+            120 POP_JUMP_IF_TRUE         1 (to 124)
+            122 JUMP_BACKWARD           24 (to 76)
+        >>  124 JUMP_FORWARD             2 (to 130)
+        >>  126 POP_TOP
+            128 JUMP_BACKWARD           27 (to 76)
+
+198     >>  130 LOAD_FAST                4 (b)
+            132 LOAD_CONST               2 (0)
+            134 BINARY_SUBSCR
+            138 LOAD_FAST                3 (a)
+            140 LOAD_CONST               2 (0)
+            142 BINARY_SUBSCR
+            146 COMPARE_OP              40 (==)
+            150 POP_JUMP_IF_FALSE        2 (to 156)
+            152 LOAD_CONST               1 (0.0)
+            154 JUMP_FORWARD            19 (to 194)
+        >>  156 LOAD_FAST                1 (t)
+            158 LOAD_FAST                3 (a)
+            160 LOAD_CONST               2 (0)
+            162 BINARY_SUBSCR
+            166 BINARY_OP               10 (-)
+            170 LOAD_FAST                4 (b)
+            172 LOAD_CONST               2 (0)
+            174 BINARY_SUBSCR
+            178 LOAD_FAST                3 (a)
+            180 LOAD_CONST               2 (0)
+            182 BINARY_SUBSCR
+            186 BINARY_OP               10 (-)
+            190 BINARY_OP               11 (/)
+        >>  194 STORE_FAST               5 (k)
+
+199         196 LOAD_FAST                3 (a)
+            198 LOAD_FAST                2 (comp)
+            200 BINARY_SUBSCR
+            204 LOAD_FAST                4 (b)
+            206 LOAD_FAST                2 (comp)
+            208 BINARY_SUBSCR
+            212 LOAD_FAST                3 (a)
+            214 LOAD_FAST                2 (comp)
+            216 BINARY_SUBSCR
+            220 BINARY_OP               10 (-)
+            224 LOAD_FAST                5 (k)
+            226 BINARY_OP                5 (*)
+            230 BINARY_OP                0 (+)
+            234 SWAP                     2
+            236 POP_TOP
+            238 RETURN_VALUE
+
+196     >>  240 END_FOR
+
+200         242 LOAD_FAST                0 (keys)
+            244 LOAD_CONST               5 (-1)
+            246 BINARY_SUBSCR
+            250 LOAD_FAST                2 (comp)
+            252 BINARY_SUBSCR
+            256 RETURN_VALUE
+
+======================================================================
+NESTED: lerp_keys
+======================================================================
+203           0 RESUME                   0
+
+205           2 LOAD_GLOBAL              1 (NULL + kf)
+             12 LOAD_FAST                0 (kmin)
+             14 LOAD_FAST                2 (t)
+             16 LOAD_FAST                4 (comp)
+             18 CALL                     3
+             26 LOAD_GLOBAL              1 (NULL + kf)
+             36 LOAD_FAST                1 (kmax)
+             38 LOAD_FAST                2 (t)
+             40 LOAD_FAST                4 (comp)
+             42 CALL                     3
+             50 STORE_FAST               6 (b)
+             52 STORE_FAST               5 (a)
+
+206          54 LOAD_FAST                5 (a)
+             56 LOAD_FAST                6 (b)
+             58 LOAD_FAST                5 (a)
+             60 BINARY_OP               10 (-)
+             64 LOAD_FAST                3 (k)
+             66 BINARY_OP                5 (*)
+             70 BINARY_OP                0 (+)
+             74 RETURN_VALUE
+
+======================================================================
+NESTED: spark_motion
+======================================================================
+209           0 RESUME                   0
+
+215           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_FAST                0 (p)
+             14 LOAD_CONST               1 ('spark_fall')
+             16 LOAD_CONST               2 (None)
+             18 CALL                     3
+             26 STORE_FAST               1 (sf)
+
+216          28 LOAD_FAST                1 (sf)
+             30 POP_JUMP_IF_NONE         5 (to 42)
+             32 LOAD_FAST                1 (sf)
+             34 LOAD_CONST               3 (1.0)
+             36 COMPARE_OP              40 (==)
+             40 POP_JUMP_IF_FALSE        2 (to 46)
+        >>   42 LOAD_CONST               3 (1.0)
+             44 JUMP_FORWARD             1 (to 48)
+        >>   46 LOAD_FAST                1 (sf)
+        >>   48 STORE_FAST               2 (gz)
+
+217          50 LOAD_CONST               4 (0.0)
+             52 LOAD_FAST                2 (gz)
+             54 LOAD_CONST               3 (1.0)
+
+218          56 LOAD_GLOBAL              1 (NULL + getattr)
+             66 LOAD_FAST                0 (p)
+             68 LOAD_CONST               5 ('spark_length')
+             70 LOAD_CONST               2 (None)
+             72 CALL                     3
+             80 COPY                     1
+             82 POP_JUMP_IF_TRUE         2 (to 88)
+             84 POP_TOP
+             86 LOAD_CONST               3 (1.0)
+
+219     >>   88 LOAD_GLOBAL              1 (NULL + getattr)
+             98 LOAD_FAST                0 (p)
+            100 LOAD_CONST               6 ('spark_speed')
+            102 LOAD_CONST               2 (None)
+            104 CALL                     3
+            112 COPY                     1
+            114 POP_JUMP_IF_TRUE         2 (to 120)
+            116 POP_TOP
+            118 LOAD_CONST               3 (1.0)
+
+217     >>  120 LOAD_CONST               7 (('sideways', 'gravity', 'drag', 'length', 'speed'))
+            122 BUILD_CONST_KEY_MAP      5
+            124 RETURN_VALUE
+
+======================================================================
+NESTED: sign_scalar
+======================================================================
+222           0 RESUME                   0
+
+226           2 LOAD_FAST                2 (tpl)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE        10 (to 28)
+              8 POP_TOP
+             10 LOAD_GLOBAL              1 (NULL + template)
+             20 CALL                     0
+        >>   28 STORE_FAST               2 (tpl)
+
+227          30 LOAD_FAST                1 (backup)
+             32 POP_JUMP_IF_FALSE        1 (to 36)
+
+228          34 RETURN_CONST             1 (1.3)
+
+229     >>   36 LOAD_GLOBAL              3 (NULL + kf)
+             46 LOAD_FAST                2 (tpl)
+             48 LOAD_CONST               2 ('sign.scalar')
+             50 BINARY_SUBSCR
+             54 LOAD_CONST               3 (0.0)
+             56 CALL                     2
+             64 LOAD_CONST               4 (100.0)
+             66 BINARY_OP               11 (/)
+             70 STORE_FAST               3 (base)
+
+230          72 LOAD_FAST                2 (tpl)
+             74 LOAD_ATTR                5 (NULL|self + get)
+             94 LOAD_CONST               5 ('sign.lodscalar')
+             96 CALL                     1
+            104 STORE_FAST               4 (lod)
+
+231         106 LOAD_FAST                4 (lod)
+            108 POP_JUMP_IF_TRUE         2 (to 114)
+
+232         110 LOAD_FAST                3 (base)
+            112 RETURN_VALUE
+
+233     >>  114 LOAD_FAST                2 (tpl)
+            116 LOAD_CONST               6 ('effect.lod')
+            118 BINARY_SUBSCR
+            122 UNPACK_SEQUENCE          2
+            126 STORE_FAST               5 (lo)
+            128 STORE_FAST               6 (hi)
+
+234         130 LOAD_GLOBAL              7 (NULL + min)
+            140 LOAD_CONST               7 (1.0)
+            142 LOAD_GLOBAL              9 (NULL + max)
+            152 LOAD_CONST               3 (0.0)
+            154 LOAD_FAST                0 (distance_m)
+            156 LOAD_FAST                5 (lo)
+            158 BINARY_OP               10 (-)
+            162 LOAD_FAST                6 (hi)
+            164 LOAD_FAST                5 (lo)
+            166 BINARY_OP               10 (-)
+            170 BINARY_OP               11 (/)
+            174 CALL                     2
+            182 CALL                     2
+            190 STORE_FAST               7 (k)
+
+235         192 LOAD_FAST                3 (base)
+            194 LOAD_FAST                4 (lod)
+            196 LOAD_CONST               4 (100.0)
+            198 BINARY_OP               11 (/)
+            202 LOAD_FAST                3 (base)
+            204 BINARY_OP               10 (-)
+            208 LOAD_FAST                7 (k)
+            210 BINARY_OP                5 (*)
+            214 BINARY_OP                0 (+)
+            218 RETURN_VALUE
+
+======================================================================
+NESTED: px_per_metre
+======================================================================
+238           0 RESUME                   0
+
+239           2 LOAD_GLOBAL              0 (SCREEN_H_PX)
+             12 LOAD_CONST               1 (2)
+             14 BINARY_OP               11 (/)
+             18 LOAD_GLOBAL              3 (NULL + math)
+             28 LOAD_ATTR                4 (tan)
+             48 LOAD_GLOBAL              3 (NULL + math)
+             58 LOAD_ATTR                6 (radians)
+             78 LOAD_GLOBAL              8 (CAMERA_VFOV_DEG)
+             88 CALL                     1
+             96 LOAD_CONST               1 (2)
+             98 BINARY_OP               11 (/)
+            102 CALL                     1
+            110 BINARY_OP               11 (/)
+            114 STORE_FAST               1 (f)
+
+240         116 LOAD_FAST                1 (f)
+            118 LOAD_FAST                0 (distance_m)
+            120 BINARY_OP               11 (/)
+            124 RETURN_VALUE
+
+======================================================================
+NESTED: assumptions
+======================================================================
+243           0 RESUME                   0
+
+245           2 LOAD_CONST               1 ('Camera: level at head height, vertical FOV ')
+              4 LOAD_GLOBAL              0 (CAMERA_VFOV_DEG)
+             14 LOAD_CONST               2 ('g')
+             16 FORMAT_VALUE             4 (with format)
+             18 LOAD_CONST               3 (' deg, from the reference clip (ped 1/4 of the screen at ~')
+
+246          20 LOAD_GLOBAL              2 (CLIP_CAMERA_M)
+             30 LOAD_CONST               2 ('g')
+             32 FORMAT_VALUE             4 (with format)
+             34 LOAD_CONST               4 (' m); the preview is a 1:1 crop of a ')
+             36 LOAD_GLOBAL              4 (SCREEN_H_PX)
+             46 FORMAT_VALUE             0
+             48 LOAD_CONST               5 ('p screen.')
+
+245          50 BUILD_STRING             7
+
+247          52 LOAD_CONST               6 ('Particle sizes x')
+             54 LOAD_GLOBAL              6 (SIZE_CAL)
+             64 LOAD_CONST               2 ('g')
+             66 FORMAT_VALUE             4 (with format)
+             68 LOAD_CONST               7 (' vs the raw ypt whd, calibrated so the sign at ~')
+             70 LOAD_GLOBAL              2 (CLIP_CAMERA_M)
+             80 LOAD_CONST               2 ('g')
+             82 FORMAT_VALUE             4 (with format)
+             84 LOAD_CONST               8 (' m is half the head (clip). Speeds, drag and gravity are the raw template values.')
+             86 BUILD_STRING             5
+
+249          88 LOAD_CONST               9 ('Sparks drawn as round glowing orbs (clip), diameter = whd length x size scalar x the size calibration.')
+
+250          90 LOAD_CONST              10 ('Ped ')
+             92 LOAD_GLOBAL              8 (PED_HEIGHT_M)
+            102 LOAD_CONST               2 ('g')
+            104 FORMAT_VALUE             4 (with format)
+            106 LOAD_CONST              11 (' m tall; the effect starts at the head centre (')
+            108 LOAD_GLOBAL             10 (HEAD_CENTRE_M)
+            118 LOAD_CONST               2 ('g')
+            120 FORMAT_VALUE             4 (with format)
+            122 LOAD_CONST              12 (' m).')
+            124 BUILD_STRING             5
+
+251         126 LOAD_CONST              13 ('Near / Mid / Far = 10 / 40 / 70 m, the far-grow LOD range (sign 100 % -> 350 %, linear).')
+
+252         128 LOAD_CONST              14 ('Particles move in the camera plane (depth ignored); speeds in m/s, drag as 1/s, sizes in metres.')
+
+253         130 LOAD_CONST              15 ('Soft sprites (smoke, flash, glitter) read as ')
+            132 LOAD_GLOBAL             12 (SOFT_SPRITE_VISIBLE)
+            142 LOAD_CONST              16 ('.0%')
+            144 FORMAT_VALUE             4 (with format)
+            146 LOAD_CONST              17 (' of their quad.')
+            148 BUILD_STRING             3
+
+254         150 LOAD_CONST              18 ('sp_smoke_big has no size-scalar keyframes in the template, so --smoke-size scales its particle size (ptxu_Size m_whd) instead; both smoke rules follow the slider (the preview does the same).')
+
+244         152 BUILD_LIST               8
+            154 RETURN_VALUE

@@ -1,0 +1,2841 @@
+"""Is the app window completely covered by other windows? Then the preview rests (webui.arm_cover_watch, preview-scene.js cover).
+
+Only "completely" counts: hidden() takes what surely hides something out of the part of our window that is on a screen, and says yes when nothing
+is left. A window that may let something through (layered, click-through, tool window, one that is never active: the overlays of Discord, GeForce
+and Xbox, the taskbar), a cloaked one (another virtual desktop, a sleeping app),"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('Is the app window completely covered by other windows? Then the preview rests (webui.arm_cover_watch, preview-scene.js cover).\n\nOnly "completely" counts: hidden() takes what surely hides something out of the part of our window that is on a screen, and says yes when nothing\nis left. A window that may let something through (layered, click-through, tool window, one that is never active: the overlays of Discord, GeForce\nand Xbox, the taskbar), a cloaked one (another virtual desktop, a sleeping app), one with a cut-out shape and our own never count. Every doubt,\nerror or missing answer means "not covered": the preview plays on. All places are real pixels of the whole desktop (the app knows about the\nscaling of every screen), so nothing has to be converted. Nothing is moved or changed and no window is asked anything, only Windows itself.\n')
+              6 STORE_NAME               0 (__doc__)
+
+  9           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+ 11          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (ctypes)
+             26 STORE_NAME               3 (ctypes)
+
+ 12          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (os)
+             34 STORE_NAME               4 (os)
+
+ 13          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               4 (('Any', 'Callable', 'List', 'NamedTuple', 'Optional', 'Sequence', 'Tuple'))
+             40 IMPORT_NAME              5 (typing)
+             42 IMPORT_FROM              6 (Any)
+             44 STORE_NAME               6 (Any)
+             46 IMPORT_FROM              7 (Callable)
+             48 STORE_NAME               7 (Callable)
+             50 IMPORT_FROM              8 (List)
+             52 STORE_NAME               8 (List)
+             54 IMPORT_FROM              9 (NamedTuple)
+             56 STORE_NAME               9 (NamedTuple)
+             58 IMPORT_FROM             10 (Optional)
+             60 STORE_NAME              10 (Optional)
+             62 IMPORT_FROM             11 (Sequence)
+             64 STORE_NAME              11 (Sequence)
+             66 IMPORT_FROM             12 (Tuple)
+             68 STORE_NAME              12 (Tuple)
+             70 POP_TOP
+
+ 15          72 LOAD_NAME               12 (Tuple)
+             74 LOAD_NAME               13 (int)
+             76 LOAD_NAME               13 (int)
+             78 LOAD_NAME               13 (int)
+             80 LOAD_NAME               13 (int)
+             82 BUILD_TUPLE              4
+             84 BINARY_SUBSCR
+             88 STORE_NAME              14 (Rect)
+
+ 16          90 LOAD_CONST               5 ((1000, 100, 2000))
+             92 UNPACK_SEQUENCE          3
+             96 STORE_NAME              15 (SLOW)
+             98 STORE_NAME              16 (FAST)
+            100 STORE_NAME              17 (AGAIN)
+
+ 17         102 LOAD_CONST               6 ((524288, 32, 128, 134217728))
+            104 UNPACK_SEQUENCE          4
+            108 STORE_NAME              18 (LAYERED)
+            110 STORE_NAME              19 (CLICK_THROUGH)
+            112 STORE_NAME              20 (TOOL)
+            114 STORE_NAME              21 (NEVER_ACTIVE)
+
+ 18         116 LOAD_NAME               18 (LAYERED)
+            118 LOAD_NAME               19 (CLICK_THROUGH)
+            120 BINARY_OP                7 (|)
+            124 LOAD_NAME               20 (TOOL)
+            126 BINARY_OP                7 (|)
+            130 LOAD_NAME               21 (NEVER_ACTIVE)
+            132 BINARY_OP                7 (|)
+            136 STORE_NAME              22 (SEE_THROUGH)
+
+ 20         138 PUSH_NULL
+            140 LOAD_NAME               23 (frozenset)
+            142 LOAD_CONST               7 (('Progman', 'WorkerW', 'Shell_TrayWnd', 'Shell_SecondaryTrayWnd', 'CASCADIA_HOSTING_WINDOW_CLASS', 'ApplicationFrameWindow', 'Windows.UI.Core.CoreWindow'))
+            144 CALL                     1
+            152 STORE_NAME              24 (NEVER)
+
+ 21         154 LOAD_CONST               8 (2)
+            156 STORE_NAME              25 (OTHER_DESKTOP)
+
+ 22         158 LOAD_CONST               9 (400)
+            160 STORE_NAME              26 (MOST)
+
+ 25         162 PUSH_NULL
+            164 LOAD_BUILD_CLASS
+            166 LOAD_CONST              10 (<code object Seen at 0x000001EFB87BB730, file "modmaker\window_cover.py", line 25>)
+            168 MAKE_FUNCTION            0
+            170 LOAD_CONST              11 ('Seen')
+            172 LOAD_NAME                9 (NamedTuple)
+            174 CALL                     3
+            182 STORE_NAME              27 (Seen)
+
+ 36         184 LOAD_CONST              24 (('w', 'Seen', 'return', 'bool'))
+            186 LOAD_CONST              12 (<code object hides at 0x000001EFB872FC50, file "modmaker\window_cover.py", line 36>)
+            188 MAKE_FUNCTION            4 (annotations)
+            190 STORE_NAME              28 (hides)
+
+ 40         192 LOAD_CONST              25 (('a', 'Rect', 'b', 'Rect', 'return', 'Optional[Rect]'))
+            194 LOAD_CONST              13 (<code object _both at 0x000001EFB8A965B0, file "modmaker\window_cover.py", line 40>)
+            196 MAKE_FUNCTION            4 (annotations)
+            198 STORE_NAME              29 (_both)
+
+ 45         200 LOAD_CONST              26 (('part', 'Rect', 'over', 'Rect', 'return', 'List[Rect]'))
+            202 LOAD_CONST              14 (<code object _without at 0x000001EFB87CE550, file "modmaker\window_cover.py", line 45>)
+            204 MAKE_FUNCTION            4 (annotations)
+            206 STORE_NAME              30 (_without)
+
+ 54         208 LOAD_CONST              27 (('me', 'Seen', 'above', 'Sequence[Seen]', 'screens', 'Sequence[Rect]', 'return', 'bool'))
+            210 LOAD_CONST              15 (<code object hidden at 0x000001EFB89A4EE0, file "modmaker\window_cover.py", line 54>)
+            212 MAKE_FUNCTION            4 (annotations)
+            214 STORE_NAME              31 (hidden)
+
+ 73         216 LOAD_CONST               3 (None)
+            218 STORE_GLOBAL            32 (_api)
+            220 LOAD_CONST              16 ('Any')
+            222 LOAD_NAME               33 (__annotations__)
+            224 LOAD_CONST              17 ('_api')
+            226 STORE_SUBSCR
+
+ 76         230 LOAD_CONST              28 (('return', 'Any'))
+            232 LOAD_CONST              18 (<code object _win at 0x000001EFB89A8CE0, file "modmaker\window_cover.py", line 76>)
+            234 MAKE_FUNCTION            4 (annotations)
+            236 STORE_NAME              34 (_win)
+
+ 97         238 LOAD_CONST              29 ((None,))
+            240 LOAD_CONST              30 (('hwnd', 'int', 'me', 'Optional[Rect]', 'return', 'Optional[Seen]'))
+            242 LOAD_CONST              19 (<code object _seen at 0x000001EFB89A7E00, file "modmaker\window_cover.py", line 97>)
+            244 MAKE_FUNCTION            5 (defaults, annotations)
+            246 STORE_NAME              35 (_seen)
+
+119         248 LOAD_CONST              31 (('hwnd', 'int', 'return', 'Optional[Tuple[Seen, List[Seen], List[Rect]]]'))
+            250 LOAD_CONST              20 (<code object look at 0x000001EFB89BBCA0, file "modmaker\window_cover.py", line 119>)
+            252 MAKE_FUNCTION            4 (annotations)
+            254 STORE_NAME              36 (look)
+
+148         256 LOAD_NAME               36 (look)
+            258 BUILD_TUPLE              1
+            260 LOAD_CONST              32 (('hwnd', 'int', 'ask', 'Callable[[int], Any]', 'return', 'bool'))
+            262 LOAD_CONST              21 (<code object covered at 0x000001EFB8C4D460, file "modmaker\window_cover.py", line 148>)
+            264 MAKE_FUNCTION            5 (defaults, annotations)
+            266 STORE_NAME              37 (covered)
+
+156         268 PUSH_NULL
+            270 LOAD_BUILD_CLASS
+            272 LOAD_CONST              22 (<code object Watch at 0x000001EFB8ADC030, file "modmaker\window_cover.py", line 156>)
+            274 MAKE_FUNCTION            0
+            276 LOAD_CONST              23 ('Watch')
+            278 CALL                     2
+            286 STORE_NAME              38 (Watch)
+            288 RETURN_CONST             3 (None)
+
+Disassembly of <code object Seen at 0x000001EFB87BB730, file "modmaker\window_cover.py", line 25>:
+ 25           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Seen')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+ 26          12 LOAD_CONST               1 ('Rect')
+             14 LOAD_NAME                3 (__annotations__)
+             16 LOAD_CONST               2 ('rect')
+             18 STORE_SUBSCR
+
+ 27          22 LOAD_CONST               3 (0)
+             24 STORE_NAME               4 (ex)
+             26 LOAD_CONST               4 ('int')
+             28 LOAD_NAME                3 (__annotations__)
+             30 LOAD_CONST               5 ('ex')
+             32 STORE_SUBSCR
+
+ 28          36 LOAD_CONST               6 ('')
+             38 STORE_NAME               5 (cls)
+             40 LOAD_CONST               7 ('str')
+             42 LOAD_NAME                3 (__annotations__)
+             44 LOAD_CONST               8 ('cls')
+             46 STORE_SUBSCR
+
+ 29          50 LOAD_CONST               9 (True)
+             52 STORE_NAME               6 (visible)
+             54 LOAD_CONST              10 ('bool')
+             56 LOAD_NAME                3 (__annotations__)
+             58 LOAD_CONST              11 ('visible')
+             60 STORE_SUBSCR
+
+ 30          64 LOAD_CONST              12 (False)
+             66 STORE_NAME               7 (minimised)
+             68 LOAD_CONST              10 ('bool')
+             70 LOAD_NAME                3 (__annotations__)
+             72 LOAD_CONST              13 ('minimised')
+             74 STORE_SUBSCR
+
+ 31          78 LOAD_CONST               3 (0)
+             80 STORE_NAME               8 (cloaked)
+             82 LOAD_CONST               4 ('int')
+             84 LOAD_NAME                3 (__annotations__)
+             86 LOAD_CONST              14 ('cloaked')
+             88 STORE_SUBSCR
+
+ 32          92 LOAD_CONST              12 (False)
+             94 STORE_NAME               9 (shaped)
+             96 LOAD_CONST              10 ('bool')
+             98 LOAD_NAME                3 (__annotations__)
+            100 LOAD_CONST              15 ('shaped')
+            102 STORE_SUBSCR
+
+ 33         106 LOAD_CONST              12 (False)
+            108 STORE_NAME              10 (own)
+            110 LOAD_CONST              10 ('bool')
+            112 LOAD_NAME                3 (__annotations__)
+            114 LOAD_CONST              16 ('own')
+            116 STORE_SUBSCR
+            120 RETURN_CONST            17 (None)
+
+Disassembly of <code object hides at 0x000001EFB872FC50, file "modmaker\window_cover.py", line 36>:
+ 36           0 RESUME                   0
+
+ 37           2 LOAD_FAST                0 (w)
+              4 LOAD_ATTR                0 (visible)
+             24 COPY                     1
+             26 POP_JUMP_IF_FALSE       96 (to 220)
+             28 POP_TOP
+             30 LOAD_FAST                0 (w)
+             32 LOAD_ATTR                2 (minimised)
+             52 COPY                     1
+             54 POP_JUMP_IF_TRUE        81 (to 218)
+             56 POP_TOP
+             58 LOAD_FAST                0 (w)
+             60 LOAD_ATTR                4 (cloaked)
+             80 COPY                     1
+             82 POP_JUMP_IF_TRUE        67 (to 218)
+             84 POP_TOP
+             86 LOAD_FAST                0 (w)
+             88 LOAD_ATTR                6 (shaped)
+            108 COPY                     1
+            110 POP_JUMP_IF_TRUE        53 (to 218)
+            112 POP_TOP
+            114 LOAD_FAST                0 (w)
+            116 LOAD_ATTR                8 (own)
+            136 COPY                     1
+            138 POP_JUMP_IF_TRUE        39 (to 218)
+            140 POP_TOP
+            142 LOAD_FAST                0 (w)
+            144 LOAD_ATTR               10 (ex)
+            164 LOAD_GLOBAL             12 (SEE_THROUGH)
+            174 BINARY_OP                1 (&)
+            178 COPY                     1
+            180 POP_JUMP_IF_TRUE        18 (to 218)
+            182 POP_TOP
+            184 LOAD_FAST                0 (w)
+            186 LOAD_ATTR               14 (cls)
+            206 LOAD_GLOBAL             16 (NEVER)
+            216 CONTAINS_OP              0
+        >>  218 UNARY_NOT
+        >>  220 RETURN_VALUE
+
+Disassembly of <code object _both at 0x000001EFB8A965B0, file "modmaker\window_cover.py", line 40>:
+ 40           0 RESUME                   0
+
+ 41           2 LOAD_GLOBAL              1 (NULL + max)
+             12 LOAD_FAST                0 (a)
+             14 LOAD_CONST               1 (0)
+             16 BINARY_SUBSCR
+             20 LOAD_FAST                1 (b)
+             22 LOAD_CONST               1 (0)
+             24 BINARY_SUBSCR
+             28 CALL                     2
+             36 LOAD_GLOBAL              1 (NULL + max)
+             46 LOAD_FAST                0 (a)
+             48 LOAD_CONST               2 (1)
+             50 BINARY_SUBSCR
+             54 LOAD_FAST                1 (b)
+             56 LOAD_CONST               2 (1)
+             58 BINARY_SUBSCR
+             62 CALL                     2
+             70 LOAD_GLOBAL              3 (NULL + min)
+             80 LOAD_FAST                0 (a)
+             82 LOAD_CONST               3 (2)
+             84 BINARY_SUBSCR
+             88 LOAD_FAST                1 (b)
+             90 LOAD_CONST               3 (2)
+             92 BINARY_SUBSCR
+             96 CALL                     2
+            104 LOAD_GLOBAL              3 (NULL + min)
+            114 LOAD_FAST                0 (a)
+            116 LOAD_CONST               4 (3)
+            118 BINARY_SUBSCR
+            122 LOAD_FAST                1 (b)
+            124 LOAD_CONST               4 (3)
+            126 BINARY_SUBSCR
+            130 CALL                     2
+            138 BUILD_TUPLE              4
+            140 STORE_FAST               2 (r)
+
+ 42         142 LOAD_FAST                2 (r)
+            144 LOAD_CONST               1 (0)
+            146 BINARY_SUBSCR
+            150 LOAD_FAST                2 (r)
+            152 LOAD_CONST               3 (2)
+            154 BINARY_SUBSCR
+            158 COMPARE_OP               2 (<)
+            162 POP_JUMP_IF_FALSE       13 (to 190)
+            164 LOAD_FAST                2 (r)
+            166 LOAD_CONST               2 (1)
+            168 BINARY_SUBSCR
+            172 LOAD_FAST                2 (r)
+            174 LOAD_CONST               4 (3)
+            176 BINARY_SUBSCR
+            180 COMPARE_OP               2 (<)
+            184 POP_JUMP_IF_FALSE        2 (to 190)
+            186 LOAD_FAST                2 (r)
+            188 RETURN_VALUE
+        >>  190 LOAD_CONST               0 (None)
+            192 RETURN_VALUE
+
+Disassembly of <code object _without at 0x000001EFB87CE550, file "modmaker\window_cover.py", line 45>:
+ 45           0 RESUME                   0
+
+ 46           2 LOAD_GLOBAL              1 (NULL + _both)
+             12 LOAD_FAST                0 (part)
+             14 LOAD_FAST                1 (over)
+             16 CALL                     2
+             24 STORE_FAST               2 (c)
+
+ 47          26 LOAD_FAST                2 (c)
+             28 POP_JUMP_IF_TRUE         3 (to 36)
+
+ 48          30 LOAD_FAST                0 (part)
+             32 BUILD_LIST               1
+             34 RETURN_VALUE
+
+ 49     >>   36 LOAD_FAST                0 (part)
+             38 UNPACK_SEQUENCE          4
+             42 STORE_FAST               3 (left)
+             44 STORE_FAST               4 (top)
+             46 STORE_FAST               5 (right)
+             48 STORE_FAST               6 (bottom)
+
+ 50          50 LOAD_FAST                3 (left)
+             52 LOAD_FAST                4 (top)
+             54 LOAD_FAST                5 (right)
+             56 LOAD_FAST                2 (c)
+             58 LOAD_CONST               1 (1)
+             60 BINARY_SUBSCR
+             64 BUILD_TUPLE              4
+             66 LOAD_FAST                3 (left)
+             68 LOAD_FAST                2 (c)
+             70 LOAD_CONST               2 (3)
+             72 BINARY_SUBSCR
+             76 LOAD_FAST                5 (right)
+             78 LOAD_FAST                6 (bottom)
+             80 BUILD_TUPLE              4
+             82 LOAD_FAST                3 (left)
+             84 LOAD_FAST                2 (c)
+             86 LOAD_CONST               1 (1)
+             88 BINARY_SUBSCR
+             92 LOAD_FAST                2 (c)
+             94 LOAD_CONST               3 (0)
+             96 BINARY_SUBSCR
+            100 LOAD_FAST                2 (c)
+            102 LOAD_CONST               2 (3)
+            104 BINARY_SUBSCR
+            108 BUILD_TUPLE              4
+            110 LOAD_FAST                2 (c)
+            112 LOAD_CONST               4 (2)
+            114 BINARY_SUBSCR
+            118 LOAD_FAST                2 (c)
+            120 LOAD_CONST               1 (1)
+            122 BINARY_SUBSCR
+            126 LOAD_FAST                5 (right)
+            128 LOAD_FAST                2 (c)
+            130 LOAD_CONST               2 (3)
+            132 BINARY_SUBSCR
+            136 BUILD_TUPLE              4
+            138 BUILD_LIST               4
+            140 STORE_FAST               7 (rest)
+
+ 51         142 LOAD_FAST                7 (rest)
+            144 GET_ITER
+            146 LOAD_FAST_AND_CLEAR      8 (r)
+            148 SWAP                     2
+            150 BUILD_LIST               0
+            152 SWAP                     2
+        >>  154 FOR_ITER                28 (to 214)
+            158 STORE_FAST               8 (r)
+            160 LOAD_FAST                8 (r)
+            162 LOAD_CONST               3 (0)
+            164 BINARY_SUBSCR
+            168 LOAD_FAST                8 (r)
+            170 LOAD_CONST               4 (2)
+            172 BINARY_SUBSCR
+            176 COMPARE_OP               2 (<)
+            180 POP_JUMP_IF_TRUE         1 (to 184)
+            182 JUMP_BACKWARD           15 (to 154)
+        >>  184 LOAD_FAST                8 (r)
+            186 LOAD_CONST               1 (1)
+            188 BINARY_SUBSCR
+            192 LOAD_FAST                8 (r)
+            194 LOAD_CONST               2 (3)
+            196 BINARY_SUBSCR
+            200 COMPARE_OP               2 (<)
+            204 POP_JUMP_IF_TRUE         1 (to 208)
+            206 JUMP_BACKWARD           27 (to 154)
+        >>  208 LOAD_FAST                8 (r)
+            210 LIST_APPEND              2
+            212 JUMP_BACKWARD           30 (to 154)
+        >>  214 END_FOR
+            216 SWAP                     2
+            218 STORE_FAST               8 (r)
+            220 RETURN_VALUE
+        >>  222 SWAP                     2
+            224 POP_TOP
+            226 SWAP                     2
+            228 STORE_FAST               8 (r)
+            230 RERAISE                  0
+ExceptionTable:
+  150 to 180 -> 222 [2]
+  184 to 204 -> 222 [2]
+  208 to 214 -> 222 [2]
+
+Disassembly of <code object hidden at 0x000001EFB89A4EE0, file "modmaker\window_cover.py", line 54>:
+              0 MAKE_CELL                0 (me)
+
+ 54           2 RESUME                   0
+
+ 56           4 LOAD_DEREF               0 (me)
+              6 LOAD_ATTR                0 (visible)
+             26 POP_JUMP_IF_FALSE       12 (to 52)
+             28 LOAD_DEREF               0 (me)
+             30 LOAD_ATTR                2 (minimised)
+             50 POP_JUMP_IF_FALSE        1 (to 54)
+
+ 57     >>   52 RETURN_CONST             1 (False)
+
+ 58     >>   54 LOAD_CLOSURE             0 (me)
+             56 BUILD_TUPLE              1
+             58 LOAD_CONST               2 (<code object <genexpr> at 0x000001EFB8C3EAB0, file "modmaker\window_cover.py", line 58>)
+             60 MAKE_FUNCTION            8 (closure)
+             62 LOAD_FAST                2 (screens)
+             64 GET_ITER
+             66 CALL                     0
+             74 GET_ITER
+             76 LOAD_FAST_AND_CLEAR      3 (p)
+             78 SWAP                     2
+             80 BUILD_LIST               0
+             82 SWAP                     2
+        >>   84 FOR_ITER                 7 (to 102)
+             88 STORE_FAST               3 (p)
+             90 LOAD_FAST                3 (p)
+             92 POP_JUMP_IF_TRUE         1 (to 96)
+             94 JUMP_BACKWARD            6 (to 84)
+        >>   96 LOAD_FAST                3 (p)
+             98 LIST_APPEND              2
+            100 JUMP_BACKWARD            9 (to 84)
+        >>  102 END_FOR
+            104 STORE_FAST               4 (parts)
+            106 STORE_FAST               3 (p)
+
+ 59         108 LOAD_FAST                4 (parts)
+            110 POP_JUMP_IF_TRUE         1 (to 114)
+
+ 60         112 RETURN_CONST             1 (False)
+
+ 61     >>  114 LOAD_DEREF               0 (me)
+            116 LOAD_ATTR                4 (cloaked)
+            136 LOAD_GLOBAL              6 (OTHER_DESKTOP)
+            146 COMPARE_OP              40 (==)
+            150 POP_JUMP_IF_FALSE        1 (to 154)
+
+ 62         152 RETURN_CONST             3 (True)
+
+ 63     >>  154 LOAD_CONST               4 (<code object <lambda> at 0x000001EFB87B8CB0, file "modmaker\window_cover.py", line 63>)
+            156 MAKE_FUNCTION            0
+            158 STORE_FAST               5 (size)
+
+ 64         160 LOAD_GLOBAL              9 (NULL + sorted)
+            170 LOAD_GLOBAL             11 (NULL + filter)
+            180 LOAD_GLOBAL             12 (hides)
+            190 LOAD_FAST                1 (above)
+            192 CALL                     2
+            200 LOAD_FAST                5 (size)
+            202 LOAD_CONST               3 (True)
+            204 KW_NAMES                 5 (('key', 'reverse'))
+            206 CALL                     3
+            214 GET_ITER
+        >>  216 FOR_ITER                70 (to 360)
+            220 STORE_FAST               6 (w)
+
+ 65         222 LOAD_FAST                4 (parts)
+            224 GET_ITER
+            226 LOAD_FAST_AND_CLEAR      3 (p)
+            228 LOAD_FAST_AND_CLEAR      7 (r)
+            230 SWAP                     3
+            232 BUILD_LIST               0
+            234 SWAP                     2
+        >>  236 FOR_ITER                31 (to 302)
+            240 STORE_FAST               3 (p)
+            242 LOAD_GLOBAL             15 (NULL + _without)
+            252 LOAD_FAST                3 (p)
+            254 LOAD_FAST                6 (w)
+            256 LOAD_ATTR               16 (rect)
+            276 CALL                     2
+            284 GET_ITER
+        >>  286 FOR_ITER                 4 (to 298)
+            290 STORE_FAST               7 (r)
+            292 LOAD_FAST                7 (r)
+            294 LIST_APPEND              3
+            296 JUMP_BACKWARD            6 (to 286)
+        >>  298 END_FOR
+            300 JUMP_BACKWARD           33 (to 236)
+        >>  302 END_FOR
+            304 STORE_FAST               4 (parts)
+            306 STORE_FAST               3 (p)
+            308 STORE_FAST               7 (r)
+
+ 66         310 LOAD_FAST                4 (parts)
+            312 POP_JUMP_IF_TRUE         2 (to 318)
+
+ 67         314 POP_TOP
+            316 RETURN_CONST             3 (True)
+
+ 68     >>  318 LOAD_GLOBAL             19 (NULL + len)
+            328 LOAD_FAST                4 (parts)
+            330 CALL                     1
+            338 LOAD_GLOBAL             20 (MOST)
+            348 COMPARE_OP              68 (>)
+            352 POP_JUMP_IF_TRUE         1 (to 356)
+            354 JUMP_BACKWARD           70 (to 216)
+
+ 69     >>  356 POP_TOP
+            358 RETURN_CONST             1 (False)
+
+ 64     >>  360 END_FOR
+
+ 70         362 RETURN_CONST             1 (False)
+        >>  364 SWAP                     2
+            366 POP_TOP
+
+ 58         368 SWAP                     2
+            370 STORE_FAST               3 (p)
+            372 RERAISE                  0
+        >>  374 SWAP                     2
+            376 POP_TOP
+
+ 65         378 SWAP                     3
+            380 STORE_FAST               7 (r)
+            382 STORE_FAST               3 (p)
+            384 RERAISE                  0
+ExceptionTable:
+  80 to 92 -> 364 [2]
+  96 to 102 -> 364 [2]
+  232 to 302 -> 374 [4]
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C3EAB0, file "modmaker\window_cover.py", line 58>:
+              0 COPY_FREE_VARS           1
+
+ 58           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                26 (to 66)
+             14 STORE_FAST               1 (s)
+             16 LOAD_GLOBAL              1 (NULL + _both)
+             26 LOAD_DEREF               2 (me)
+             28 LOAD_ATTR                2 (rect)
+             48 LOAD_FAST                1 (s)
+             50 CALL                     2
+             58 YIELD_VALUE              1
+             60 RESUME                   1
+             62 POP_TOP
+             64 JUMP_BACKWARD           28 (to 10)
+        >>   66 END_FOR
+             68 RETURN_CONST             0 (None)
+        >>   70 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             72 RERAISE                  1
+ExceptionTable:
+  6 to 68 -> 70 [0] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB87B8CB0, file "modmaker\window_cover.py", line 63>:
+ 63           0 RESUME                   0
+              2 LOAD_FAST                0 (w)
+              4 LOAD_ATTR                0 (rect)
+             24 LOAD_CONST               1 (2)
+             26 BINARY_SUBSCR
+             30 LOAD_FAST                0 (w)
+             32 LOAD_ATTR                0 (rect)
+             52 LOAD_CONST               2 (0)
+             54 BINARY_SUBSCR
+             58 BINARY_OP               10 (-)
+             62 LOAD_FAST                0 (w)
+             64 LOAD_ATTR                0 (rect)
+             84 LOAD_CONST               3 (3)
+             86 BINARY_SUBSCR
+             90 LOAD_FAST                0 (w)
+             92 LOAD_ATTR                0 (rect)
+            112 LOAD_CONST               4 (1)
+            114 BINARY_SUBSCR
+            118 BINARY_OP               10 (-)
+            122 BINARY_OP                5 (*)
+            126 RETURN_VALUE
+
+Disassembly of <code object _win at 0x000001EFB89A8CE0, file "modmaker\window_cover.py", line 76>:
+ 76           0 RESUME                   0
+
+ 78           2 LOAD_GLOBAL              0 (_api)
+             12 EXTENDED_ARG             2
+             14 POP_JUMP_IF_NOT_NONE   673 (to 1362)
+
+ 79          16 LOAD_CONST               1 (0)
+             18 LOAD_CONST               2 (('wintypes',))
+             20 IMPORT_NAME              1 (ctypes)
+             22 IMPORT_FROM              2 (wintypes)
+             24 STORE_FAST               0 (t)
+             26 POP_TOP
+
+ 80          28 LOAD_GLOBAL              3 (NULL + ctypes)
+             38 LOAD_ATTR                6 (WinDLL)
+             58 LOAD_CONST               3 ('user32')
+             60 CALL                     1
+             68 LOAD_GLOBAL              3 (NULL + ctypes)
+             78 LOAD_ATTR                6 (WinDLL)
+             98 LOAD_CONST               4 ('dwmapi')
+            100 CALL                     1
+            108 STORE_FAST               2 (d)
+            110 STORE_FAST               1 (u)
+
+ 81         112 LOAD_GLOBAL              3 (NULL + ctypes)
+            122 LOAD_ATTR                8 (WINFUNCTYPE)
+            142 LOAD_FAST                0 (t)
+            144 LOAD_ATTR               10 (BOOL)
+            164 LOAD_FAST                0 (t)
+            166 LOAD_ATTR               12 (HWND)
+            186 LOAD_FAST                0 (t)
+            188 LOAD_ATTR               14 (LPARAM)
+            208 CALL                     3
+            216 LOAD_FAST                1 (u)
+            218 STORE_ATTR               8 (EACH)
+
+ 82         228 LOAD_GLOBAL              3 (NULL + ctypes)
+            238 LOAD_ATTR                8 (WINFUNCTYPE)
+            258 LOAD_FAST                0 (t)
+            260 LOAD_ATTR               10 (BOOL)
+            280 LOAD_FAST                0 (t)
+            282 LOAD_ATTR               18 (HMONITOR)
+            302 LOAD_FAST                0 (t)
+            304 LOAD_ATTR               20 (HDC)
+            324 LOAD_GLOBAL              3 (NULL + ctypes)
+            334 LOAD_ATTR               22 (POINTER)
+            354 LOAD_FAST                0 (t)
+            356 LOAD_ATTR               24 (RECT)
+            376 CALL                     1
+            384 LOAD_FAST                0 (t)
+            386 LOAD_ATTR               14 (LPARAM)
+            406 CALL                     5
+            414 LOAD_FAST                1 (u)
+            416 STORE_ATTR              13 (SCREEN)
+
+ 83         426 LOAD_FAST                1 (u)
+            428 LOAD_ATTR               16 (EACH)
+            448 LOAD_FAST                0 (t)
+            450 LOAD_ATTR               14 (LPARAM)
+            470 BUILD_LIST               2
+            472 LOAD_FAST                1 (u)
+            474 LOAD_ATTR               28 (EnumWindows)
+            494 STORE_ATTR              15 (argtypes)
+
+ 84         504 LOAD_FAST                0 (t)
+            506 LOAD_ATTR               20 (HDC)
+            526 LOAD_GLOBAL              3 (NULL + ctypes)
+            536 LOAD_ATTR               22 (POINTER)
+            556 LOAD_FAST                0 (t)
+            558 LOAD_ATTR               24 (RECT)
+            578 CALL                     1
+            586 LOAD_FAST                1 (u)
+            588 LOAD_ATTR               26 (SCREEN)
+            608 LOAD_FAST                0 (t)
+            610 LOAD_ATTR               14 (LPARAM)
+            630 BUILD_LIST               4
+            632 LOAD_FAST                1 (u)
+            634 LOAD_ATTR               32 (EnumDisplayMonitors)
+            654 STORE_ATTR              15 (argtypes)
+
+ 85         664 LOAD_FAST                1 (u)
+            666 LOAD_ATTR               34 (IsWindowVisible)
+            686 LOAD_FAST                1 (u)
+            688 LOAD_ATTR               36 (IsIconic)
+            708 BUILD_TUPLE              2
+            710 GET_ITER
+        >>  712 FOR_ITER                20 (to 756)
+            716 STORE_FAST               3 (f)
+
+ 86         718 LOAD_FAST                0 (t)
+            720 LOAD_ATTR               12 (HWND)
+            740 BUILD_LIST               1
+            742 LOAD_FAST                3 (f)
+            744 STORE_ATTR              15 (argtypes)
+            754 JUMP_BACKWARD           22 (to 712)
+
+ 85     >>  756 END_FOR
+
+ 87         758 LOAD_FAST                0 (t)
+            760 LOAD_ATTR               12 (HWND)
+            780 LOAD_GLOBAL              2 (ctypes)
+            790 LOAD_ATTR               38 (c_int)
+            810 BUILD_LIST               2
+            812 LOAD_FAST                1 (u)
+            814 LOAD_ATTR               40 (GetWindowLongW)
+            834 STORE_ATTR              15 (argtypes)
+
+ 88         844 LOAD_FAST                1 (u)
+            846 LOAD_ATTR               42 (GetWindowRect)
+            866 LOAD_FAST                1 (u)
+            868 LOAD_ATTR               44 (GetWindowRgnBox)
+            888 BUILD_TUPLE              2
+            890 GET_ITER
+        >>  892 FOR_ITER                50 (to 996)
+            896 STORE_FAST               3 (f)
+
+ 89         898 LOAD_FAST                0 (t)
+            900 LOAD_ATTR               12 (HWND)
+            920 LOAD_GLOBAL              3 (NULL + ctypes)
+            930 LOAD_ATTR               22 (POINTER)
+            950 LOAD_FAST                0 (t)
+            952 LOAD_ATTR               24 (RECT)
+            972 CALL                     1
+            980 BUILD_LIST               2
+            982 LOAD_FAST                3 (f)
+            984 STORE_ATTR              15 (argtypes)
+            994 JUMP_BACKWARD           52 (to 892)
+
+ 88     >>  996 END_FOR
+
+ 90         998 LOAD_FAST                0 (t)
+           1000 LOAD_ATTR               12 (HWND)
+           1020 LOAD_FAST                0 (t)
+           1022 LOAD_ATTR               46 (LPWSTR)
+           1042 LOAD_GLOBAL              2 (ctypes)
+           1052 LOAD_ATTR               38 (c_int)
+           1072 BUILD_LIST               3
+           1074 LOAD_FAST                1 (u)
+           1076 LOAD_ATTR               48 (GetClassNameW)
+           1096 STORE_ATTR              15 (argtypes)
+
+ 91        1106 LOAD_FAST                0 (t)
+           1108 LOAD_ATTR               12 (HWND)
+           1128 LOAD_GLOBAL              3 (NULL + ctypes)
+           1138 LOAD_ATTR               22 (POINTER)
+           1158 LOAD_FAST                0 (t)
+           1160 LOAD_ATTR               50 (DWORD)
+           1180 CALL                     1
+           1188 BUILD_LIST               2
+           1190 LOAD_FAST                1 (u)
+           1192 LOAD_ATTR               52 (GetWindowThreadProcessId)
+           1212 STORE_ATTR              15 (argtypes)
+
+ 92        1222 LOAD_FAST                0 (t)
+           1224 LOAD_ATTR               12 (HWND)
+           1244 LOAD_FAST                0 (t)
+           1246 LOAD_ATTR               50 (DWORD)
+           1266 LOAD_GLOBAL              2 (ctypes)
+           1276 LOAD_ATTR               54 (c_void_p)
+           1296 LOAD_FAST                0 (t)
+           1298 LOAD_ATTR               50 (DWORD)
+           1318 BUILD_LIST               4
+           1320 LOAD_FAST                2 (d)
+           1322 LOAD_ATTR               56 (DwmGetWindowAttribute)
+           1342 STORE_ATTR              15 (argtypes)
+
+ 93        1352 LOAD_FAST                1 (u)
+           1354 LOAD_FAST                2 (d)
+           1356 LOAD_FAST                0 (t)
+           1358 BUILD_TUPLE              3
+           1360 STORE_GLOBAL             0 (_api)
+
+ 94     >> 1362 LOAD_GLOBAL              0 (_api)
+           1372 RETURN_VALUE
+
+Disassembly of <code object _seen at 0x000001EFB89A7E00, file "modmaker\window_cover.py", line 97>:
+ 97           0 RESUME                   0
+
+ 99           2 LOAD_GLOBAL              1 (NULL + _win)
+             12 CALL                     0
+             20 UNPACK_SEQUENCE          3
+             24 STORE_FAST               2 (u)
+             26 STORE_FAST               3 (d)
+             28 STORE_FAST               4 (t)
+
+100          30 LOAD_FAST                2 (u)
+             32 LOAD_ATTR                3 (NULL|self + GetWindowLongW)
+             52 LOAD_FAST                0 (hwnd)
+             54 LOAD_CONST               1 (-20)
+             56 CALL                     2
+             64 LOAD_CONST               2 (4294967295)
+             66 BINARY_OP                1 (&)
+             70 STORE_FAST               5 (ex)
+
+101          72 LOAD_GLOBAL              5 (NULL + bool)
+             82 LOAD_FAST                2 (u)
+             84 LOAD_ATTR                7 (NULL|self + IsIconic)
+            104 LOAD_FAST                0 (hwnd)
+            106 CALL                     1
+            114 CALL                     1
+            122 STORE_FAST               6 (minimised)
+
+102         124 LOAD_FAST                1 (me)
+            126 POP_JUMP_IF_FALSE       12 (to 152)
+            128 LOAD_FAST                5 (ex)
+            130 LOAD_GLOBAL              8 (SEE_THROUGH)
+            140 BINARY_OP                1 (&)
+            144 POP_JUMP_IF_TRUE         2 (to 150)
+            146 LOAD_FAST                6 (minimised)
+            148 POP_JUMP_IF_FALSE        1 (to 152)
+
+103     >>  150 RETURN_CONST             3 (None)
+
+104     >>  152 LOAD_FAST                4 (t)
+            154 LOAD_ATTR               11 (NULL|self + RECT)
+            174 CALL                     0
+            182 LOAD_FAST                4 (t)
+            184 LOAD_ATTR               13 (NULL|self + DWORD)
+            204 CALL                     0
+            212 LOAD_FAST                4 (t)
+            214 LOAD_ATTR               13 (NULL|self + DWORD)
+            234 CALL                     0
+            242 LOAD_GLOBAL             15 (NULL + ctypes)
+            252 LOAD_ATTR               16 (create_unicode_buffer)
+            272 LOAD_CONST               4 (80)
+            274 CALL                     1
+            282 BUILD_TUPLE              4
+            284 UNPACK_SEQUENCE          4
+            288 STORE_FAST               7 (r)
+            290 STORE_FAST               8 (cloaked)
+            292 STORE_FAST               9 (pid)
+            294 STORE_FAST              10 (name)
+
+106         296 LOAD_FAST                3 (d)
+            298 LOAD_ATTR               19 (NULL|self + DwmGetWindowAttribute)
+            318 LOAD_FAST                0 (hwnd)
+            320 LOAD_CONST               5 (9)
+            322 LOAD_GLOBAL             15 (NULL + ctypes)
+            332 LOAD_ATTR               20 (byref)
+            352 LOAD_FAST                7 (r)
+            354 CALL                     1
+            362 LOAD_GLOBAL             15 (NULL + ctypes)
+            372 LOAD_ATTR               22 (sizeof)
+            392 LOAD_FAST                7 (r)
+            394 CALL                     1
+            402 CALL                     4
+            410 POP_JUMP_IF_FALSE       38 (to 488)
+            412 LOAD_FAST                2 (u)
+            414 LOAD_ATTR               25 (NULL|self + GetWindowRect)
+            434 LOAD_FAST                0 (hwnd)
+            436 LOAD_GLOBAL             15 (NULL + ctypes)
+            446 LOAD_ATTR               20 (byref)
+            466 LOAD_FAST                7 (r)
+            468 CALL                     1
+            476 CALL                     2
+            484 POP_JUMP_IF_TRUE         1 (to 488)
+
+107         486 RETURN_CONST             3 (None)
+
+108     >>  488 LOAD_FAST                7 (r)
+            490 LOAD_ATTR               26 (left)
+            510 LOAD_FAST                7 (r)
+            512 LOAD_ATTR               28 (top)
+            532 LOAD_FAST                7 (r)
+            534 LOAD_ATTR               30 (right)
+            554 LOAD_FAST                7 (r)
+            556 LOAD_ATTR               32 (bottom)
+            576 BUILD_TUPLE              4
+            578 STORE_FAST              11 (rect)
+
+109         580 LOAD_FAST                1 (me)
+            582 POP_JUMP_IF_FALSE       13 (to 610)
+            584 LOAD_GLOBAL             35 (NULL + _both)
+            594 LOAD_FAST               11 (rect)
+            596 LOAD_FAST                1 (me)
+            598 CALL                     2
+            606 POP_JUMP_IF_TRUE         1 (to 610)
+
+110         608 RETURN_CONST             3 (None)
+
+111     >>  610 LOAD_FAST                3 (d)
+            612 LOAD_ATTR               19 (NULL|self + DwmGetWindowAttribute)
+            632 LOAD_FAST                0 (hwnd)
+            634 LOAD_CONST               6 (14)
+            636 LOAD_GLOBAL             15 (NULL + ctypes)
+            646 LOAD_ATTR               20 (byref)
+            666 LOAD_FAST                8 (cloaked)
+            668 CALL                     1
+            676 LOAD_GLOBAL             15 (NULL + ctypes)
+            686 LOAD_ATTR               22 (sizeof)
+            706 LOAD_FAST                8 (cloaked)
+            708 CALL                     1
+            716 CALL                     4
+            724 POP_JUMP_IF_FALSE        1 (to 728)
+
+112         726 RETURN_CONST             3 (None)
+
+113     >>  728 LOAD_FAST                2 (u)
+            730 LOAD_ATTR               37 (NULL|self + GetClassNameW)
+            750 LOAD_FAST                0 (hwnd)
+            752 LOAD_FAST               10 (name)
+            754 LOAD_CONST               4 (80)
+            756 CALL                     3
+            764 POP_TOP
+
+114         766 LOAD_FAST                2 (u)
+            768 LOAD_ATTR               39 (NULL|self + GetWindowThreadProcessId)
+            788 LOAD_FAST                0 (hwnd)
+            790 LOAD_GLOBAL             15 (NULL + ctypes)
+            800 LOAD_ATTR               20 (byref)
+            820 LOAD_FAST                9 (pid)
+            822 CALL                     1
+            830 CALL                     2
+            838 POP_TOP
+
+115         840 LOAD_GLOBAL              5 (NULL + bool)
+            850 LOAD_FAST                2 (u)
+            852 LOAD_ATTR               41 (NULL|self + GetWindowRgnBox)
+            872 LOAD_FAST                0 (hwnd)
+            874 LOAD_GLOBAL             15 (NULL + ctypes)
+            884 LOAD_ATTR               20 (byref)
+            904 LOAD_FAST                7 (r)
+            906 CALL                     1
+            914 CALL                     2
+            922 CALL                     1
+            930 STORE_FAST              12 (shaped)
+
+116         932 LOAD_GLOBAL             43 (NULL + Seen)
+            942 LOAD_FAST               11 (rect)
+            944 LOAD_FAST                5 (ex)
+            946 LOAD_FAST               10 (name)
+            948 LOAD_ATTR               44 (value)
+            968 LOAD_GLOBAL              5 (NULL + bool)
+            978 LOAD_FAST                2 (u)
+            980 LOAD_ATTR               47 (NULL|self + IsWindowVisible)
+           1000 LOAD_FAST                0 (hwnd)
+           1002 CALL                     1
+           1010 CALL                     1
+           1018 LOAD_FAST                6 (minimised)
+           1020 LOAD_FAST                8 (cloaked)
+           1022 LOAD_ATTR               44 (value)
+           1042 LOAD_FAST               12 (shaped)
+           1044 LOAD_FAST                9 (pid)
+           1046 LOAD_ATTR               44 (value)
+           1066 LOAD_GLOBAL             49 (NULL + os)
+           1076 LOAD_ATTR               50 (getpid)
+           1096 CALL                     0
+           1104 COMPARE_OP              40 (==)
+           1108 CALL                     8
+           1116 RETURN_VALUE
+
+Disassembly of <code object look at 0x000001EFB89BBCA0, file "modmaker\window_cover.py", line 119>:
+              0 MAKE_CELL                0 (hwnd)
+              2 MAKE_CELL                6 (found)
+              4 MAKE_CELL                7 (front)
+              6 MAKE_CELL                8 (me)
+              8 MAKE_CELL                9 (screens)
+             10 MAKE_CELL               10 (u)
+
+119          12 RESUME                   0
+
+121          14 LOAD_GLOBAL              1 (NULL + _win)
+             24 CALL                     0
+             32 UNPACK_SEQUENCE          3
+             36 STORE_DEREF             10 (u)
+             38 STORE_FAST               1 (_d)
+             40 STORE_FAST               2 (_t)
+
+122          42 LOAD_GLOBAL              3 (NULL + _seen)
+             52 LOAD_DEREF               0 (hwnd)
+             54 CALL                     1
+             62 STORE_DEREF              8 (me)
+
+123          64 LOAD_DEREF               8 (me)
+             66 POP_JUMP_IF_NOT_NONE     1 (to 70)
+
+124          68 RETURN_CONST             1 (None)
+
+125     >>   70 BUILD_LIST               0
+             72 STORE_DEREF              7 (front)
+
+126          74 BUILD_LIST               0
+             76 STORE_DEREF              6 (found)
+
+128          78 LOAD_CONST               6 (('h', 'int', '_l', 'int', 'return', 'bool'))
+             80 LOAD_CLOSURE             6 (found)
+             82 LOAD_CLOSURE             7 (front)
+             84 LOAD_CLOSURE             0 (hwnd)
+             86 LOAD_CLOSURE            10 (u)
+             88 BUILD_TUPLE              4
+             90 LOAD_CONST               2 (<code object one at 0x000001EFB8BCE330, file "modmaker\window_cover.py", line 128>)
+             92 MAKE_FUNCTION           12 (annotations, closure)
+             94 STORE_FAST               3 (one)
+
+135          96 LOAD_DEREF              10 (u)
+             98 LOAD_ATTR                5 (NULL|self + EnumWindows)
+            118 LOAD_DEREF              10 (u)
+            120 LOAD_ATTR                7 (NULL|self + EACH)
+            140 LOAD_FAST                3 (one)
+            142 CALL                     1
+            150 LOAD_CONST               3 (0)
+            152 CALL                     2
+            160 POP_TOP
+
+136         162 LOAD_DEREF               6 (found)
+            164 POP_JUMP_IF_TRUE         1 (to 168)
+
+137         166 RETURN_CONST             1 (None)
+
+138     >>  168 BUILD_LIST               0
+            170 STORE_DEREF              9 (screens)
+
+140         172 LOAD_CONST               7 (('_m', 'int', '_dc', 'int', 'r', 'Any', '_l', 'int', 'return', 'bool'))
+            174 LOAD_CLOSURE             9 (screens)
+            176 BUILD_TUPLE              1
+            178 LOAD_CONST               4 (<code object screen at 0x000001EFB8733B50, file "modmaker\window_cover.py", line 140>)
+            180 MAKE_FUNCTION           12 (annotations, closure)
+            182 STORE_FAST               4 (screen)
+
+144         184 LOAD_DEREF              10 (u)
+            186 LOAD_ATTR                9 (NULL|self + EnumDisplayMonitors)
+            206 LOAD_CONST               1 (None)
+            208 LOAD_CONST               1 (None)
+            210 LOAD_DEREF              10 (u)
+            212 LOAD_ATTR               11 (NULL|self + SCREEN)
+            232 LOAD_FAST                4 (screen)
+            234 CALL                     1
+            242 LOAD_CONST               3 (0)
+            244 CALL                     4
+            252 POP_TOP
+
+145         254 LOAD_DEREF               8 (me)
+            256 LOAD_CLOSURE             8 (me)
+            258 BUILD_TUPLE              1
+            260 LOAD_CONST               5 (<code object <genexpr> at 0x000001EFB8C3E560, file "modmaker\window_cover.py", line 145>)
+            262 MAKE_FUNCTION            8 (closure)
+            264 LOAD_DEREF               7 (front)
+            266 GET_ITER
+            268 CALL                     0
+            276 GET_ITER
+            278 LOAD_FAST_AND_CLEAR      5 (w)
+            280 SWAP                     2
+            282 BUILD_LIST               0
+            284 SWAP                     2
+        >>  286 FOR_ITER                 7 (to 304)
+            290 STORE_FAST               5 (w)
+            292 LOAD_FAST                5 (w)
+            294 POP_JUMP_IF_TRUE         1 (to 298)
+            296 JUMP_BACKWARD            6 (to 286)
+        >>  298 LOAD_FAST                5 (w)
+            300 LIST_APPEND              2
+            302 JUMP_BACKWARD            9 (to 286)
+        >>  304 END_FOR
+            306 SWAP                     2
+            308 STORE_FAST               5 (w)
+            310 LOAD_DEREF               9 (screens)
+            312 BUILD_TUPLE              3
+            314 RETURN_VALUE
+        >>  316 SWAP                     2
+            318 POP_TOP
+            320 SWAP                     2
+            322 STORE_FAST               5 (w)
+            324 RERAISE                  0
+ExceptionTable:
+  282 to 294 -> 316 [3]
+  298 to 304 -> 316 [3]
+
+Disassembly of <code object one at 0x000001EFB8BCE330, file "modmaker\window_cover.py", line 128>:
+              0 COPY_FREE_VARS           4
+
+128           2 RESUME                   0
+
+129           4 LOAD_FAST                0 (h)
+              6 LOAD_DEREF               4 (hwnd)
+              8 COMPARE_OP              40 (==)
+             12 POP_JUMP_IF_FALSE       18 (to 50)
+
+130          14 LOAD_DEREF               2 (found)
+             16 LOAD_ATTR                1 (NULL|self + append)
+             36 LOAD_CONST               1 (True)
+             38 CALL                     1
+             46 POP_TOP
+
+131          48 RETURN_CONST             2 (False)
+
+132     >>   50 LOAD_DEREF               5 (u)
+             52 LOAD_ATTR                3 (NULL|self + IsWindowVisible)
+             72 LOAD_FAST                0 (h)
+             74 CALL                     1
+             82 POP_JUMP_IF_FALSE       17 (to 118)
+
+133          84 LOAD_DEREF               3 (front)
+             86 LOAD_ATTR                1 (NULL|self + append)
+            106 LOAD_FAST                0 (h)
+            108 CALL                     1
+            116 POP_TOP
+
+134     >>  118 RETURN_CONST             1 (True)
+
+Disassembly of <code object screen at 0x000001EFB8733B50, file "modmaker\window_cover.py", line 140>:
+              0 COPY_FREE_VARS           1
+
+140           2 RESUME                   0
+
+141           4 LOAD_FAST                2 (r)
+              6 LOAD_ATTR                0 (contents)
+             26 STORE_FAST               4 (c)
+
+142          28 LOAD_DEREF               5 (screens)
+             30 LOAD_ATTR                3 (NULL|self + append)
+             50 LOAD_FAST                4 (c)
+             52 LOAD_ATTR                4 (left)
+             72 LOAD_FAST                4 (c)
+             74 LOAD_ATTR                6 (top)
+             94 LOAD_FAST                4 (c)
+             96 LOAD_ATTR                8 (right)
+            116 LOAD_FAST                4 (c)
+            118 LOAD_ATTR               10 (bottom)
+            138 BUILD_TUPLE              4
+            140 CALL                     1
+            148 POP_TOP
+
+143         150 RETURN_CONST             1 (True)
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C3E560, file "modmaker\window_cover.py", line 145>:
+              0 COPY_FREE_VARS           1
+
+145           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                26 (to 66)
+             14 STORE_FAST               1 (h)
+             16 LOAD_GLOBAL              1 (NULL + _seen)
+             26 LOAD_FAST                1 (h)
+             28 LOAD_DEREF               2 (me)
+             30 LOAD_ATTR                2 (rect)
+             50 CALL                     2
+             58 YIELD_VALUE              1
+             60 RESUME                   1
+             62 POP_TOP
+             64 JUMP_BACKWARD           28 (to 10)
+        >>   66 END_FOR
+             68 RETURN_CONST             0 (None)
+        >>   70 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             72 RERAISE                  1
+ExceptionTable:
+  6 to 68 -> 70 [0] lasti
+
+Disassembly of <code object covered at 0x000001EFB8C4D460, file "modmaker\window_cover.py", line 148>:
+148           0 RESUME                   0
+
+149           2 NOP
+
+150           4 LOAD_FAST                0 (hwnd)
+              6 POP_JUMP_IF_FALSE        8 (to 24)
+              8 PUSH_NULL
+             10 LOAD_FAST                1 (ask)
+             12 LOAD_FAST                0 (hwnd)
+             14 CALL                     1
+             22 JUMP_FORWARD             1 (to 26)
+        >>   24 LOAD_CONST               0 (None)
+        >>   26 STORE_FAST               2 (got)
+
+151          28 LOAD_GLOBAL              1 (NULL + bool)
+             38 LOAD_FAST                2 (got)
+             40 CALL                     1
+             48 COPY                     1
+             50 POP_JUMP_IF_FALSE        8 (to 68)
+             52 POP_TOP
+             54 LOAD_GLOBAL              3 (NULL + hidden)
+             64 LOAD_FAST                2 (got)
+             66 CALL_FUNCTION_EX         0
+        >>   68 RETURN_VALUE
+        >>   70 PUSH_EXC_INFO
+
+152          72 LOAD_GLOBAL              4 (Exception)
+             82 CHECK_EXC_MATCH
+             84 POP_JUMP_IF_FALSE        3 (to 92)
+             86 POP_TOP
+
+153          88 POP_EXCEPT
+             90 RETURN_CONST             1 (False)
+
+152     >>   92 RERAISE                  0
+        >>   94 COPY                     3
+             96 POP_EXCEPT
+             98 RERAISE                  1
+ExceptionTable:
+  4 to 66 -> 70 [0]
+  70 to 86 -> 94 [1] lasti
+  92 to 92 -> 94 [1] lasti
+
+Disassembly of <code object Watch at 0x000001EFB8ADC030, file "modmaker\window_cover.py", line 156>:
+156           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Watch')
+              8 STORE_NAME               2 (__qualname__)
+
+157          10 LOAD_CONST               1 ('step() after every look: (what the page is told now or None, ms until the next look). It rests only after two looks in a row, a window that\n    is dragged past does not stop it; it goes on at the first look that sees any of it.')
+             12 STORE_NAME               3 (__doc__)
+
+160          14 LOAD_CONST               5 (('ask', 'Callable[[], bool]', 'return', 'None'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB8C3DCE0, file "modmaker\window_cover.py", line 160>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+163          22 LOAD_CONST               6 ((True,))
+             24 LOAD_CONST               7 (('there', 'bool', 'return', 'Tuple[Optional[bool], int]'))
+             26 LOAD_CONST               3 (<code object step at 0x000001EFB8572F90, file "modmaker\window_cover.py", line 163>)
+             28 MAKE_FUNCTION            5 (defaults, annotations)
+             30 STORE_NAME               5 (step)
+             32 RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8C3DCE0, file "modmaker\window_cover.py", line 160>:
+160           0 RESUME                   0
+
+161           2 LOAD_FAST                1 (ask)
+              4 LOAD_CONST               1 (False)
+              6 LOAD_CONST               1 (False)
+              8 LOAD_CONST               2 (0)
+             10 BUILD_TUPLE              4
+             12 UNPACK_SEQUENCE          4
+             16 LOAD_FAST                0 (self)
+             18 STORE_ATTR               0 (ask)
+             28 LOAD_FAST                0 (self)
+             30 STORE_ATTR               1 (on)
+             40 LOAD_FAST                0 (self)
+             42 STORE_ATTR               2 (before)
+             52 LOAD_FAST                0 (self)
+             54 STORE_ATTR               3 (since)
+             64 RETURN_CONST             0 (None)
+
+Disassembly of <code object step at 0x000001EFB8572F90, file "modmaker\window_cover.py", line 163>:
+163           0 RESUME                   0
+
+164           2 NOP
+
+165           4 LOAD_GLOBAL              1 (NULL + bool)
+             14 LOAD_FAST                1 (there)
+             16 COPY                     1
+             18 POP_JUMP_IF_FALSE       16 (to 52)
+             20 POP_TOP
+             22 LOAD_FAST                0 (self)
+             24 LOAD_ATTR                3 (NULL|self + ask)
+             44 CALL                     0
+        >>   52 CALL                     1
+             60 STORE_FAST               2 (now)
+
+168     >>   62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                6 (on)
+             84 POP_JUMP_IF_FALSE       91 (to 268)
+
+169          86 LOAD_FAST                2 (now)
+             88 POP_JUMP_IF_TRUE        22 (to 134)
+
+170          90 LOAD_CONST               1 (False)
+             92 COPY                     1
+             94 LOAD_FAST                0 (self)
+             96 STORE_ATTR               3 (on)
+            106 LOAD_FAST                0 (self)
+            108 STORE_ATTR               4 (before)
+
+171         118 LOAD_CONST               1 (False)
+            120 LOAD_GLOBAL             10 (SLOW)
+            130 BUILD_TUPLE              2
+            132 RETURN_VALUE
+
+172     >>  134 LOAD_FAST                0 (self)
+            136 COPY                     1
+            138 LOAD_ATTR               12 (since)
+            158 LOAD_GLOBAL             14 (FAST)
+            168 BINARY_OP               13 (+=)
+            172 SWAP                     2
+            174 STORE_ATTR               6 (since)
+
+173         184 LOAD_FAST                0 (self)
+            186 LOAD_ATTR               12 (since)
+            206 LOAD_GLOBAL             16 (AGAIN)
+            216 COMPARE_OP               2 (<)
+            220 POP_JUMP_IF_FALSE        8 (to 238)
+
+174         222 LOAD_CONST               0 (None)
+            224 LOAD_GLOBAL             14 (FAST)
+            234 BUILD_TUPLE              2
+            236 RETURN_VALUE
+
+175     >>  238 LOAD_CONST               2 (0)
+            240 LOAD_FAST                0 (self)
+            242 STORE_ATTR               6 (since)
+
+176         252 LOAD_CONST               3 (True)
+            254 LOAD_GLOBAL             14 (FAST)
+            264 BUILD_TUPLE              2
+            266 RETURN_VALUE
+
+177     >>  268 LOAD_FAST                2 (now)
+            270 POP_JUMP_IF_FALSE       35 (to 342)
+            272 LOAD_FAST                0 (self)
+            274 LOAD_ATTR                8 (before)
+            294 POP_JUMP_IF_FALSE       23 (to 342)
+
+178         296 LOAD_CONST               4 ((True, 0))
+            298 UNPACK_SEQUENCE          2
+            302 LOAD_FAST                0 (self)
+            304 STORE_ATTR               3 (on)
+            314 LOAD_FAST                0 (self)
+            316 STORE_ATTR               6 (since)
+
+179         326 LOAD_CONST               3 (True)
+            328 LOAD_GLOBAL             14 (FAST)
+            338 BUILD_TUPLE              2
+            340 RETURN_VALUE
+
+180     >>  342 LOAD_FAST                2 (now)
+            344 LOAD_FAST                0 (self)
+            346 STORE_ATTR               4 (before)
+
+181         356 LOAD_CONST               0 (None)
+            358 LOAD_GLOBAL             10 (SLOW)
+            368 BUILD_TUPLE              2
+            370 RETURN_VALUE
+        >>  372 PUSH_EXC_INFO
+
+166         374 LOAD_GLOBAL              4 (Exception)
+            384 CHECK_EXC_MATCH
+            386 POP_JUMP_IF_FALSE        5 (to 398)
+            388 POP_TOP
+
+167         390 LOAD_CONST               1 (False)
+            392 STORE_FAST               2 (now)
+            394 POP_EXCEPT
+            396 JUMP_BACKWARD          168 (to 62)
+
+166     >>  398 RERAISE                  0
+        >>  400 COPY                     3
+            402 POP_EXCEPT
+            404 RERAISE                  1
+ExceptionTable:
+  4 to 60 -> 372 [0]
+  372 to 392 -> 400 [1] lasti
+  398 to 398 -> 400 [1] lasti
+
+======================================================================
+NESTED: Seen
+======================================================================
+ 25           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Seen')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+ 26          12 LOAD_CONST               1 ('Rect')
+             14 LOAD_NAME                3 (__annotations__)
+             16 LOAD_CONST               2 ('rect')
+             18 STORE_SUBSCR
+
+ 27          22 LOAD_CONST               3 (0)
+             24 STORE_NAME               4 (ex)
+             26 LOAD_CONST               4 ('int')
+             28 LOAD_NAME                3 (__annotations__)
+             30 LOAD_CONST               5 ('ex')
+             32 STORE_SUBSCR
+
+ 28          36 LOAD_CONST               6 ('')
+             38 STORE_NAME               5 (cls)
+             40 LOAD_CONST               7 ('str')
+             42 LOAD_NAME                3 (__annotations__)
+             44 LOAD_CONST               8 ('cls')
+             46 STORE_SUBSCR
+
+ 29          50 LOAD_CONST               9 (True)
+             52 STORE_NAME               6 (visible)
+             54 LOAD_CONST              10 ('bool')
+             56 LOAD_NAME                3 (__annotations__)
+             58 LOAD_CONST              11 ('visible')
+             60 STORE_SUBSCR
+
+ 30          64 LOAD_CONST              12 (False)
+             66 STORE_NAME               7 (minimised)
+             68 LOAD_CONST              10 ('bool')
+             70 LOAD_NAME                3 (__annotations__)
+             72 LOAD_CONST              13 ('minimised')
+             74 STORE_SUBSCR
+
+ 31          78 LOAD_CONST               3 (0)
+             80 STORE_NAME               8 (cloaked)
+             82 LOAD_CONST               4 ('int')
+             84 LOAD_NAME                3 (__annotations__)
+             86 LOAD_CONST              14 ('cloaked')
+             88 STORE_SUBSCR
+
+ 32          92 LOAD_CONST              12 (False)
+             94 STORE_NAME               9 (shaped)
+             96 LOAD_CONST              10 ('bool')
+             98 LOAD_NAME                3 (__annotations__)
+            100 LOAD_CONST              15 ('shaped')
+            102 STORE_SUBSCR
+
+ 33         106 LOAD_CONST              12 (False)
+            108 STORE_NAME              10 (own)
+            110 LOAD_CONST              10 ('bool')
+            112 LOAD_NAME                3 (__annotations__)
+            114 LOAD_CONST              16 ('own')
+            116 STORE_SUBSCR
+            120 RETURN_CONST            17 (None)
+
+======================================================================
+NESTED: hides
+======================================================================
+ 36           0 RESUME                   0
+
+ 37           2 LOAD_FAST                0 (w)
+              4 LOAD_ATTR                0 (visible)
+             24 COPY                     1
+             26 POP_JUMP_IF_FALSE       96 (to 220)
+             28 POP_TOP
+             30 LOAD_FAST                0 (w)
+             32 LOAD_ATTR                2 (minimised)
+             52 COPY                     1
+             54 POP_JUMP_IF_TRUE        81 (to 218)
+             56 POP_TOP
+             58 LOAD_FAST                0 (w)
+             60 LOAD_ATTR                4 (cloaked)
+             80 COPY                     1
+             82 POP_JUMP_IF_TRUE        67 (to 218)
+             84 POP_TOP
+             86 LOAD_FAST                0 (w)
+             88 LOAD_ATTR                6 (shaped)
+            108 COPY                     1
+            110 POP_JUMP_IF_TRUE        53 (to 218)
+            112 POP_TOP
+            114 LOAD_FAST                0 (w)
+            116 LOAD_ATTR                8 (own)
+            136 COPY                     1
+            138 POP_JUMP_IF_TRUE        39 (to 218)
+            140 POP_TOP
+            142 LOAD_FAST                0 (w)
+            144 LOAD_ATTR               10 (ex)
+            164 LOAD_GLOBAL             12 (SEE_THROUGH)
+            174 BINARY_OP                1 (&)
+            178 COPY                     1
+            180 POP_JUMP_IF_TRUE        18 (to 218)
+            182 POP_TOP
+            184 LOAD_FAST                0 (w)
+            186 LOAD_ATTR               14 (cls)
+            206 LOAD_GLOBAL             16 (NEVER)
+            216 CONTAINS_OP              0
+        >>  218 UNARY_NOT
+        >>  220 RETURN_VALUE
+
+======================================================================
+NESTED: _both
+======================================================================
+ 40           0 RESUME                   0
+
+ 41           2 LOAD_GLOBAL              1 (NULL + max)
+             12 LOAD_FAST                0 (a)
+             14 LOAD_CONST               1 (0)
+             16 BINARY_SUBSCR
+             20 LOAD_FAST                1 (b)
+             22 LOAD_CONST               1 (0)
+             24 BINARY_SUBSCR
+             28 CALL                     2
+             36 LOAD_GLOBAL              1 (NULL + max)
+             46 LOAD_FAST                0 (a)
+             48 LOAD_CONST               2 (1)
+             50 BINARY_SUBSCR
+             54 LOAD_FAST                1 (b)
+             56 LOAD_CONST               2 (1)
+             58 BINARY_SUBSCR
+             62 CALL                     2
+             70 LOAD_GLOBAL              3 (NULL + min)
+             80 LOAD_FAST                0 (a)
+             82 LOAD_CONST               3 (2)
+             84 BINARY_SUBSCR
+             88 LOAD_FAST                1 (b)
+             90 LOAD_CONST               3 (2)
+             92 BINARY_SUBSCR
+             96 CALL                     2
+            104 LOAD_GLOBAL              3 (NULL + min)
+            114 LOAD_FAST                0 (a)
+            116 LOAD_CONST               4 (3)
+            118 BINARY_SUBSCR
+            122 LOAD_FAST                1 (b)
+            124 LOAD_CONST               4 (3)
+            126 BINARY_SUBSCR
+            130 CALL                     2
+            138 BUILD_TUPLE              4
+            140 STORE_FAST               2 (r)
+
+ 42         142 LOAD_FAST                2 (r)
+            144 LOAD_CONST               1 (0)
+            146 BINARY_SUBSCR
+            150 LOAD_FAST                2 (r)
+            152 LOAD_CONST               3 (2)
+            154 BINARY_SUBSCR
+            158 COMPARE_OP               2 (<)
+            162 POP_JUMP_IF_FALSE       13 (to 190)
+            164 LOAD_FAST                2 (r)
+            166 LOAD_CONST               2 (1)
+            168 BINARY_SUBSCR
+            172 LOAD_FAST                2 (r)
+            174 LOAD_CONST               4 (3)
+            176 BINARY_SUBSCR
+            180 COMPARE_OP               2 (<)
+            184 POP_JUMP_IF_FALSE        2 (to 190)
+            186 LOAD_FAST                2 (r)
+            188 RETURN_VALUE
+        >>  190 LOAD_CONST               0 (None)
+            192 RETURN_VALUE
+
+======================================================================
+NESTED: _without
+======================================================================
+ 45           0 RESUME                   0
+
+ 46           2 LOAD_GLOBAL              1 (NULL + _both)
+             12 LOAD_FAST                0 (part)
+             14 LOAD_FAST                1 (over)
+             16 CALL                     2
+             24 STORE_FAST               2 (c)
+
+ 47          26 LOAD_FAST                2 (c)
+             28 POP_JUMP_IF_TRUE         3 (to 36)
+
+ 48          30 LOAD_FAST                0 (part)
+             32 BUILD_LIST               1
+             34 RETURN_VALUE
+
+ 49     >>   36 LOAD_FAST                0 (part)
+             38 UNPACK_SEQUENCE          4
+             42 STORE_FAST               3 (left)
+             44 STORE_FAST               4 (top)
+             46 STORE_FAST               5 (right)
+             48 STORE_FAST               6 (bottom)
+
+ 50          50 LOAD_FAST                3 (left)
+             52 LOAD_FAST                4 (top)
+             54 LOAD_FAST                5 (right)
+             56 LOAD_FAST                2 (c)
+             58 LOAD_CONST               1 (1)
+             60 BINARY_SUBSCR
+             64 BUILD_TUPLE              4
+             66 LOAD_FAST                3 (left)
+             68 LOAD_FAST                2 (c)
+             70 LOAD_CONST               2 (3)
+             72 BINARY_SUBSCR
+             76 LOAD_FAST                5 (right)
+             78 LOAD_FAST                6 (bottom)
+             80 BUILD_TUPLE              4
+             82 LOAD_FAST                3 (left)
+             84 LOAD_FAST                2 (c)
+             86 LOAD_CONST               1 (1)
+             88 BINARY_SUBSCR
+             92 LOAD_FAST                2 (c)
+             94 LOAD_CONST               3 (0)
+             96 BINARY_SUBSCR
+            100 LOAD_FAST                2 (c)
+            102 LOAD_CONST               2 (3)
+            104 BINARY_SUBSCR
+            108 BUILD_TUPLE              4
+            110 LOAD_FAST                2 (c)
+            112 LOAD_CONST               4 (2)
+            114 BINARY_SUBSCR
+            118 LOAD_FAST                2 (c)
+            120 LOAD_CONST               1 (1)
+            122 BINARY_SUBSCR
+            126 LOAD_FAST                5 (right)
+            128 LOAD_FAST                2 (c)
+            130 LOAD_CONST               2 (3)
+            132 BINARY_SUBSCR
+            136 BUILD_TUPLE              4
+            138 BUILD_LIST               4
+            140 STORE_FAST               7 (rest)
+
+ 51         142 LOAD_FAST                7 (rest)
+            144 GET_ITER
+            146 LOAD_FAST_AND_CLEAR      8 (r)
+            148 SWAP                     2
+            150 BUILD_LIST               0
+            152 SWAP                     2
+        >>  154 FOR_ITER                28 (to 214)
+            158 STORE_FAST               8 (r)
+            160 LOAD_FAST                8 (r)
+            162 LOAD_CONST               3 (0)
+            164 BINARY_SUBSCR
+            168 LOAD_FAST                8 (r)
+            170 LOAD_CONST               4 (2)
+            172 BINARY_SUBSCR
+            176 COMPARE_OP               2 (<)
+            180 POP_JUMP_IF_TRUE         1 (to 184)
+            182 JUMP_BACKWARD           15 (to 154)
+        >>  184 LOAD_FAST                8 (r)
+            186 LOAD_CONST               1 (1)
+            188 BINARY_SUBSCR
+            192 LOAD_FAST                8 (r)
+            194 LOAD_CONST               2 (3)
+            196 BINARY_SUBSCR
+            200 COMPARE_OP               2 (<)
+            204 POP_JUMP_IF_TRUE         1 (to 208)
+            206 JUMP_BACKWARD           27 (to 154)
+        >>  208 LOAD_FAST                8 (r)
+            210 LIST_APPEND              2
+            212 JUMP_BACKWARD           30 (to 154)
+        >>  214 END_FOR
+            216 SWAP                     2
+            218 STORE_FAST               8 (r)
+            220 RETURN_VALUE
+        >>  222 SWAP                     2
+            224 POP_TOP
+            226 SWAP                     2
+            228 STORE_FAST               8 (r)
+            230 RERAISE                  0
+ExceptionTable:
+  150 to 180 -> 222 [2]
+  184 to 204 -> 222 [2]
+  208 to 214 -> 222 [2]
+
+======================================================================
+NESTED: hidden
+======================================================================
+              0 MAKE_CELL                0 (me)
+
+ 54           2 RESUME                   0
+
+ 56           4 LOAD_DEREF               0 (me)
+              6 LOAD_ATTR                0 (visible)
+             26 POP_JUMP_IF_FALSE       12 (to 52)
+             28 LOAD_DEREF               0 (me)
+             30 LOAD_ATTR                2 (minimised)
+             50 POP_JUMP_IF_FALSE        1 (to 54)
+
+ 57     >>   52 RETURN_CONST             1 (False)
+
+ 58     >>   54 LOAD_CLOSURE             0 (me)
+             56 BUILD_TUPLE              1
+             58 LOAD_CONST               2 (<code object <genexpr> at 0x000001EFB8C3EAB0, file "modmaker\window_cover.py", line 58>)
+             60 MAKE_FUNCTION            8 (closure)
+             62 LOAD_FAST                2 (screens)
+             64 GET_ITER
+             66 CALL                     0
+             74 GET_ITER
+             76 LOAD_FAST_AND_CLEAR      3 (p)
+             78 SWAP                     2
+             80 BUILD_LIST               0
+             82 SWAP                     2
+        >>   84 FOR_ITER                 7 (to 102)
+             88 STORE_FAST               3 (p)
+             90 LOAD_FAST                3 (p)
+             92 POP_JUMP_IF_TRUE         1 (to 96)
+             94 JUMP_BACKWARD            6 (to 84)
+        >>   96 LOAD_FAST                3 (p)
+             98 LIST_APPEND              2
+            100 JUMP_BACKWARD            9 (to 84)
+        >>  102 END_FOR
+            104 STORE_FAST               4 (parts)
+            106 STORE_FAST               3 (p)
+
+ 59         108 LOAD_FAST                4 (parts)
+            110 POP_JUMP_IF_TRUE         1 (to 114)
+
+ 60         112 RETURN_CONST             1 (False)
+
+ 61     >>  114 LOAD_DEREF               0 (me)
+            116 LOAD_ATTR                4 (cloaked)
+            136 LOAD_GLOBAL              6 (OTHER_DESKTOP)
+            146 COMPARE_OP              40 (==)
+            150 POP_JUMP_IF_FALSE        1 (to 154)
+
+ 62         152 RETURN_CONST             3 (True)
+
+ 63     >>  154 LOAD_CONST               4 (<code object <lambda> at 0x000001EFB87B8CB0, file "modmaker\window_cover.py", line 63>)
+            156 MAKE_FUNCTION            0
+            158 STORE_FAST               5 (size)
+
+ 64         160 LOAD_GLOBAL              9 (NULL + sorted)
+            170 LOAD_GLOBAL             11 (NULL + filter)
+            180 LOAD_GLOBAL             12 (hides)
+            190 LOAD_FAST                1 (above)
+            192 CALL                     2
+            200 LOAD_FAST                5 (size)
+            202 LOAD_CONST               3 (True)
+            204 KW_NAMES                 5 (('key', 'reverse'))
+            206 CALL                     3
+            214 GET_ITER
+        >>  216 FOR_ITER                70 (to 360)
+            220 STORE_FAST               6 (w)
+
+ 65         222 LOAD_FAST                4 (parts)
+            224 GET_ITER
+            226 LOAD_FAST_AND_CLEAR      3 (p)
+            228 LOAD_FAST_AND_CLEAR      7 (r)
+            230 SWAP                     3
+            232 BUILD_LIST               0
+            234 SWAP                     2
+        >>  236 FOR_ITER                31 (to 302)
+            240 STORE_FAST               3 (p)
+            242 LOAD_GLOBAL             15 (NULL + _without)
+            252 LOAD_FAST                3 (p)
+            254 LOAD_FAST                6 (w)
+            256 LOAD_ATTR               16 (rect)
+            276 CALL                     2
+            284 GET_ITER
+        >>  286 FOR_ITER                 4 (to 298)
+            290 STORE_FAST               7 (r)
+            292 LOAD_FAST                7 (r)
+            294 LIST_APPEND              3
+            296 JUMP_BACKWARD            6 (to 286)
+        >>  298 END_FOR
+            300 JUMP_BACKWARD           33 (to 236)
+        >>  302 END_FOR
+            304 STORE_FAST               4 (parts)
+            306 STORE_FAST               3 (p)
+            308 STORE_FAST               7 (r)
+
+ 66         310 LOAD_FAST                4 (parts)
+            312 POP_JUMP_IF_TRUE         2 (to 318)
+
+ 67         314 POP_TOP
+            316 RETURN_CONST             3 (True)
+
+ 68     >>  318 LOAD_GLOBAL             19 (NULL + len)
+            328 LOAD_FAST                4 (parts)
+            330 CALL                     1
+            338 LOAD_GLOBAL             20 (MOST)
+            348 COMPARE_OP              68 (>)
+            352 POP_JUMP_IF_TRUE         1 (to 356)
+            354 JUMP_BACKWARD           70 (to 216)
+
+ 69     >>  356 POP_TOP
+            358 RETURN_CONST             1 (False)
+
+ 64     >>  360 END_FOR
+
+ 70         362 RETURN_CONST             1 (False)
+        >>  364 SWAP                     2
+            366 POP_TOP
+
+ 58         368 SWAP                     2
+            370 STORE_FAST               3 (p)
+            372 RERAISE                  0
+        >>  374 SWAP                     2
+            376 POP_TOP
+
+ 65         378 SWAP                     3
+            380 STORE_FAST               7 (r)
+            382 STORE_FAST               3 (p)
+            384 RERAISE                  0
+ExceptionTable:
+  80 to 92 -> 364 [2]
+  96 to 102 -> 364 [2]
+  232 to 302 -> 374 [4]
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C3EAB0, file "modmaker\window_cover.py", line 58>:
+              0 COPY_FREE_VARS           1
+
+ 58           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                26 (to 66)
+             14 STORE_FAST               1 (s)
+             16 LOAD_GLOBAL              1 (NULL + _both)
+             26 LOAD_DEREF               2 (me)
+             28 LOAD_ATTR                2 (rect)
+             48 LOAD_FAST                1 (s)
+             50 CALL                     2
+             58 YIELD_VALUE              1
+             60 RESUME                   1
+             62 POP_TOP
+             64 JUMP_BACKWARD           28 (to 10)
+        >>   66 END_FOR
+             68 RETURN_CONST             0 (None)
+        >>   70 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             72 RERAISE                  1
+ExceptionTable:
+  6 to 68 -> 70 [0] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB87B8CB0, file "modmaker\window_cover.py", line 63>:
+ 63           0 RESUME                   0
+              2 LOAD_FAST                0 (w)
+              4 LOAD_ATTR                0 (rect)
+             24 LOAD_CONST               1 (2)
+             26 BINARY_SUBSCR
+             30 LOAD_FAST                0 (w)
+             32 LOAD_ATTR                0 (rect)
+             52 LOAD_CONST               2 (0)
+             54 BINARY_SUBSCR
+             58 BINARY_OP               10 (-)
+             62 LOAD_FAST                0 (w)
+             64 LOAD_ATTR                0 (rect)
+             84 LOAD_CONST               3 (3)
+             86 BINARY_SUBSCR
+             90 LOAD_FAST                0 (w)
+             92 LOAD_ATTR                0 (rect)
+            112 LOAD_CONST               4 (1)
+            114 BINARY_SUBSCR
+            118 BINARY_OP               10 (-)
+            122 BINARY_OP                5 (*)
+            126 RETURN_VALUE
+
+======================================================================
+NESTED: hidden.hidden.<locals>.<genexpr>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+ 58           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                26 (to 66)
+             14 STORE_FAST               1 (s)
+             16 LOAD_GLOBAL              1 (NULL + _both)
+             26 LOAD_DEREF               2 (me)
+             28 LOAD_ATTR                2 (rect)
+             48 LOAD_FAST                1 (s)
+             50 CALL                     2
+             58 YIELD_VALUE              1
+             60 RESUME                   1
+             62 POP_TOP
+             64 JUMP_BACKWARD           28 (to 10)
+        >>   66 END_FOR
+             68 RETURN_CONST             0 (None)
+        >>   70 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             72 RERAISE                  1
+ExceptionTable:
+  6 to 68 -> 70 [0] lasti
+
+======================================================================
+NESTED: hidden.hidden.<locals>.<lambda>
+======================================================================
+ 63           0 RESUME                   0
+              2 LOAD_FAST                0 (w)
+              4 LOAD_ATTR                0 (rect)
+             24 LOAD_CONST               1 (2)
+             26 BINARY_SUBSCR
+             30 LOAD_FAST                0 (w)
+             32 LOAD_ATTR                0 (rect)
+             52 LOAD_CONST               2 (0)
+             54 BINARY_SUBSCR
+             58 BINARY_OP               10 (-)
+             62 LOAD_FAST                0 (w)
+             64 LOAD_ATTR                0 (rect)
+             84 LOAD_CONST               3 (3)
+             86 BINARY_SUBSCR
+             90 LOAD_FAST                0 (w)
+             92 LOAD_ATTR                0 (rect)
+            112 LOAD_CONST               4 (1)
+            114 BINARY_SUBSCR
+            118 BINARY_OP               10 (-)
+            122 BINARY_OP                5 (*)
+            126 RETURN_VALUE
+
+======================================================================
+NESTED: _win
+======================================================================
+ 76           0 RESUME                   0
+
+ 78           2 LOAD_GLOBAL              0 (_api)
+             12 EXTENDED_ARG             2
+             14 POP_JUMP_IF_NOT_NONE   673 (to 1362)
+
+ 79          16 LOAD_CONST               1 (0)
+             18 LOAD_CONST               2 (('wintypes',))
+             20 IMPORT_NAME              1 (ctypes)
+             22 IMPORT_FROM              2 (wintypes)
+             24 STORE_FAST               0 (t)
+             26 POP_TOP
+
+ 80          28 LOAD_GLOBAL              3 (NULL + ctypes)
+             38 LOAD_ATTR                6 (WinDLL)
+             58 LOAD_CONST               3 ('user32')
+             60 CALL                     1
+             68 LOAD_GLOBAL              3 (NULL + ctypes)
+             78 LOAD_ATTR                6 (WinDLL)
+             98 LOAD_CONST               4 ('dwmapi')
+            100 CALL                     1
+            108 STORE_FAST               2 (d)
+            110 STORE_FAST               1 (u)
+
+ 81         112 LOAD_GLOBAL              3 (NULL + ctypes)
+            122 LOAD_ATTR                8 (WINFUNCTYPE)
+            142 LOAD_FAST                0 (t)
+            144 LOAD_ATTR               10 (BOOL)
+            164 LOAD_FAST                0 (t)
+            166 LOAD_ATTR               12 (HWND)
+            186 LOAD_FAST                0 (t)
+            188 LOAD_ATTR               14 (LPARAM)
+            208 CALL                     3
+            216 LOAD_FAST                1 (u)
+            218 STORE_ATTR               8 (EACH)
+
+ 82         228 LOAD_GLOBAL              3 (NULL + ctypes)
+            238 LOAD_ATTR                8 (WINFUNCTYPE)
+            258 LOAD_FAST                0 (t)
+            260 LOAD_ATTR               10 (BOOL)
+            280 LOAD_FAST                0 (t)
+            282 LOAD_ATTR               18 (HMONITOR)
+            302 LOAD_FAST                0 (t)
+            304 LOAD_ATTR               20 (HDC)
+            324 LOAD_GLOBAL              3 (NULL + ctypes)
+            334 LOAD_ATTR               22 (POINTER)
+            354 LOAD_FAST                0 (t)
+            356 LOAD_ATTR               24 (RECT)
+            376 CALL                     1
+            384 LOAD_FAST                0 (t)
+            386 LOAD_ATTR               14 (LPARAM)
+            406 CALL                     5
+            414 LOAD_FAST                1 (u)
+            416 STORE_ATTR              13 (SCREEN)
+
+ 83         426 LOAD_FAST                1 (u)
+            428 LOAD_ATTR               16 (EACH)
+            448 LOAD_FAST                0 (t)
+            450 LOAD_ATTR               14 (LPARAM)
+            470 BUILD_LIST               2
+            472 LOAD_FAST                1 (u)
+            474 LOAD_ATTR               28 (EnumWindows)
+            494 STORE_ATTR              15 (argtypes)
+
+ 84         504 LOAD_FAST                0 (t)
+            506 LOAD_ATTR               20 (HDC)
+            526 LOAD_GLOBAL              3 (NULL + ctypes)
+            536 LOAD_ATTR               22 (POINTER)
+            556 LOAD_FAST                0 (t)
+            558 LOAD_ATTR               24 (RECT)
+            578 CALL                     1
+            586 LOAD_FAST                1 (u)
+            588 LOAD_ATTR               26 (SCREEN)
+            608 LOAD_FAST                0 (t)
+            610 LOAD_ATTR               14 (LPARAM)
+            630 BUILD_LIST               4
+            632 LOAD_FAST                1 (u)
+            634 LOAD_ATTR               32 (EnumDisplayMonitors)
+            654 STORE_ATTR              15 (argtypes)
+
+ 85         664 LOAD_FAST                1 (u)
+            666 LOAD_ATTR               34 (IsWindowVisible)
+            686 LOAD_FAST                1 (u)
+            688 LOAD_ATTR               36 (IsIconic)
+            708 BUILD_TUPLE              2
+            710 GET_ITER
+        >>  712 FOR_ITER                20 (to 756)
+            716 STORE_FAST               3 (f)
+
+ 86         718 LOAD_FAST                0 (t)
+            720 LOAD_ATTR               12 (HWND)
+            740 BUILD_LIST               1
+            742 LOAD_FAST                3 (f)
+            744 STORE_ATTR              15 (argtypes)
+            754 JUMP_BACKWARD           22 (to 712)
+
+ 85     >>  756 END_FOR
+
+ 87         758 LOAD_FAST                0 (t)
+            760 LOAD_ATTR               12 (HWND)
+            780 LOAD_GLOBAL              2 (ctypes)
+            790 LOAD_ATTR               38 (c_int)
+            810 BUILD_LIST               2
+            812 LOAD_FAST                1 (u)
+            814 LOAD_ATTR               40 (GetWindowLongW)
+            834 STORE_ATTR              15 (argtypes)
+
+ 88         844 LOAD_FAST                1 (u)
+            846 LOAD_ATTR               42 (GetWindowRect)
+            866 LOAD_FAST                1 (u)
+            868 LOAD_ATTR               44 (GetWindowRgnBox)
+            888 BUILD_TUPLE              2
+            890 GET_ITER
+        >>  892 FOR_ITER                50 (to 996)
+            896 STORE_FAST               3 (f)
+
+ 89         898 LOAD_FAST                0 (t)
+            900 LOAD_ATTR               12 (HWND)
+            920 LOAD_GLOBAL              3 (NULL + ctypes)
+            930 LOAD_ATTR               22 (POINTER)
+            950 LOAD_FAST                0 (t)
+            952 LOAD_ATTR               24 (RECT)
+            972 CALL                     1
+            980 BUILD_LIST               2
+            982 LOAD_FAST                3 (f)
+            984 STORE_ATTR              15 (argtypes)
+            994 JUMP_BACKWARD           52 (to 892)
+
+ 88     >>  996 END_FOR
+
+ 90         998 LOAD_FAST                0 (t)
+           1000 LOAD_ATTR               12 (HWND)
+           1020 LOAD_FAST                0 (t)
+           1022 LOAD_ATTR               46 (LPWSTR)
+           1042 LOAD_GLOBAL              2 (ctypes)
+           1052 LOAD_ATTR               38 (c_int)
+           1072 BUILD_LIST               3
+           1074 LOAD_FAST                1 (u)
+           1076 LOAD_ATTR               48 (GetClassNameW)
+           1096 STORE_ATTR              15 (argtypes)
+
+ 91        1106 LOAD_FAST                0 (t)
+           1108 LOAD_ATTR               12 (HWND)
+           1128 LOAD_GLOBAL              3 (NULL + ctypes)
+           1138 LOAD_ATTR               22 (POINTER)
+           1158 LOAD_FAST                0 (t)
+           1160 LOAD_ATTR               50 (DWORD)
+           1180 CALL                     1
+           1188 BUILD_LIST               2
+           1190 LOAD_FAST                1 (u)
+           1192 LOAD_ATTR               52 (GetWindowThreadProcessId)
+           1212 STORE_ATTR              15 (argtypes)
+
+ 92        1222 LOAD_FAST                0 (t)
+           1224 LOAD_ATTR               12 (HWND)
+           1244 LOAD_FAST                0 (t)
+           1246 LOAD_ATTR               50 (DWORD)
+           1266 LOAD_GLOBAL              2 (ctypes)
+           1276 LOAD_ATTR               54 (c_void_p)
+           1296 LOAD_FAST                0 (t)
+           1298 LOAD_ATTR               50 (DWORD)
+           1318 BUILD_LIST               4
+           1320 LOAD_FAST                2 (d)
+           1322 LOAD_ATTR               56 (DwmGetWindowAttribute)
+           1342 STORE_ATTR              15 (argtypes)
+
+ 93        1352 LOAD_FAST                1 (u)
+           1354 LOAD_FAST                2 (d)
+           1356 LOAD_FAST                0 (t)
+           1358 BUILD_TUPLE              3
+           1360 STORE_GLOBAL             0 (_api)
+
+ 94     >> 1362 LOAD_GLOBAL              0 (_api)
+           1372 RETURN_VALUE
+
+======================================================================
+NESTED: _seen
+======================================================================
+ 97           0 RESUME                   0
+
+ 99           2 LOAD_GLOBAL              1 (NULL + _win)
+             12 CALL                     0
+             20 UNPACK_SEQUENCE          3
+             24 STORE_FAST               2 (u)
+             26 STORE_FAST               3 (d)
+             28 STORE_FAST               4 (t)
+
+100          30 LOAD_FAST                2 (u)
+             32 LOAD_ATTR                3 (NULL|self + GetWindowLongW)
+             52 LOAD_FAST                0 (hwnd)
+             54 LOAD_CONST               1 (-20)
+             56 CALL                     2
+             64 LOAD_CONST               2 (4294967295)
+             66 BINARY_OP                1 (&)
+             70 STORE_FAST               5 (ex)
+
+101          72 LOAD_GLOBAL              5 (NULL + bool)
+             82 LOAD_FAST                2 (u)
+             84 LOAD_ATTR                7 (NULL|self + IsIconic)
+            104 LOAD_FAST                0 (hwnd)
+            106 CALL                     1
+            114 CALL                     1
+            122 STORE_FAST               6 (minimised)
+
+102         124 LOAD_FAST                1 (me)
+            126 POP_JUMP_IF_FALSE       12 (to 152)
+            128 LOAD_FAST                5 (ex)
+            130 LOAD_GLOBAL              8 (SEE_THROUGH)
+            140 BINARY_OP                1 (&)
+            144 POP_JUMP_IF_TRUE         2 (to 150)
+            146 LOAD_FAST                6 (minimised)
+            148 POP_JUMP_IF_FALSE        1 (to 152)
+
+103     >>  150 RETURN_CONST             3 (None)
+
+104     >>  152 LOAD_FAST                4 (t)
+            154 LOAD_ATTR               11 (NULL|self + RECT)
+            174 CALL                     0
+            182 LOAD_FAST                4 (t)
+            184 LOAD_ATTR               13 (NULL|self + DWORD)
+            204 CALL                     0
+            212 LOAD_FAST                4 (t)
+            214 LOAD_ATTR               13 (NULL|self + DWORD)
+            234 CALL                     0
+            242 LOAD_GLOBAL             15 (NULL + ctypes)
+            252 LOAD_ATTR               16 (create_unicode_buffer)
+            272 LOAD_CONST               4 (80)
+            274 CALL                     1
+            282 BUILD_TUPLE              4
+            284 UNPACK_SEQUENCE          4
+            288 STORE_FAST               7 (r)
+            290 STORE_FAST               8 (cloaked)
+            292 STORE_FAST               9 (pid)
+            294 STORE_FAST              10 (name)
+
+106         296 LOAD_FAST                3 (d)
+            298 LOAD_ATTR               19 (NULL|self + DwmGetWindowAttribute)
+            318 LOAD_FAST                0 (hwnd)
+            320 LOAD_CONST               5 (9)
+            322 LOAD_GLOBAL             15 (NULL + ctypes)
+            332 LOAD_ATTR               20 (byref)
+            352 LOAD_FAST                7 (r)
+            354 CALL                     1
+            362 LOAD_GLOBAL             15 (NULL + ctypes)
+            372 LOAD_ATTR               22 (sizeof)
+            392 LOAD_FAST                7 (r)
+            394 CALL                     1
+            402 CALL                     4
+            410 POP_JUMP_IF_FALSE       38 (to 488)
+            412 LOAD_FAST                2 (u)
+            414 LOAD_ATTR               25 (NULL|self + GetWindowRect)
+            434 LOAD_FAST                0 (hwnd)
+            436 LOAD_GLOBAL             15 (NULL + ctypes)
+            446 LOAD_ATTR               20 (byref)
+            466 LOAD_FAST                7 (r)
+            468 CALL                     1
+            476 CALL                     2
+            484 POP_JUMP_IF_TRUE         1 (to 488)
+
+107         486 RETURN_CONST             3 (None)
+
+108     >>  488 LOAD_FAST                7 (r)
+            490 LOAD_ATTR               26 (left)
+            510 LOAD_FAST                7 (r)
+            512 LOAD_ATTR               28 (top)
+            532 LOAD_FAST                7 (r)
+            534 LOAD_ATTR               30 (right)
+            554 LOAD_FAST                7 (r)
+            556 LOAD_ATTR               32 (bottom)
+            576 BUILD_TUPLE              4
+            578 STORE_FAST              11 (rect)
+
+109         580 LOAD_FAST                1 (me)
+            582 POP_JUMP_IF_FALSE       13 (to 610)
+            584 LOAD_GLOBAL             35 (NULL + _both)
+            594 LOAD_FAST               11 (rect)
+            596 LOAD_FAST                1 (me)
+            598 CALL                     2
+            606 POP_JUMP_IF_TRUE         1 (to 610)
+
+110         608 RETURN_CONST             3 (None)
+
+111     >>  610 LOAD_FAST                3 (d)
+            612 LOAD_ATTR               19 (NULL|self + DwmGetWindowAttribute)
+            632 LOAD_FAST                0 (hwnd)
+            634 LOAD_CONST               6 (14)
+            636 LOAD_GLOBAL             15 (NULL + ctypes)
+            646 LOAD_ATTR               20 (byref)
+            666 LOAD_FAST                8 (cloaked)
+            668 CALL                     1
+            676 LOAD_GLOBAL             15 (NULL + ctypes)
+            686 LOAD_ATTR               22 (sizeof)
+            706 LOAD_FAST                8 (cloaked)
+            708 CALL                     1
+            716 CALL                     4
+            724 POP_JUMP_IF_FALSE        1 (to 728)
+
+112         726 RETURN_CONST             3 (None)
+
+113     >>  728 LOAD_FAST                2 (u)
+            730 LOAD_ATTR               37 (NULL|self + GetClassNameW)
+            750 LOAD_FAST                0 (hwnd)
+            752 LOAD_FAST               10 (name)
+            754 LOAD_CONST               4 (80)
+            756 CALL                     3
+            764 POP_TOP
+
+114         766 LOAD_FAST                2 (u)
+            768 LOAD_ATTR               39 (NULL|self + GetWindowThreadProcessId)
+            788 LOAD_FAST                0 (hwnd)
+            790 LOAD_GLOBAL             15 (NULL + ctypes)
+            800 LOAD_ATTR               20 (byref)
+            820 LOAD_FAST                9 (pid)
+            822 CALL                     1
+            830 CALL                     2
+            838 POP_TOP
+
+115         840 LOAD_GLOBAL              5 (NULL + bool)
+            850 LOAD_FAST                2 (u)
+            852 LOAD_ATTR               41 (NULL|self + GetWindowRgnBox)
+            872 LOAD_FAST                0 (hwnd)
+            874 LOAD_GLOBAL             15 (NULL + ctypes)
+            884 LOAD_ATTR               20 (byref)
+            904 LOAD_FAST                7 (r)
+            906 CALL                     1
+            914 CALL                     2
+            922 CALL                     1
+            930 STORE_FAST              12 (shaped)
+
+116         932 LOAD_GLOBAL             43 (NULL + Seen)
+            942 LOAD_FAST               11 (rect)
+            944 LOAD_FAST                5 (ex)
+            946 LOAD_FAST               10 (name)
+            948 LOAD_ATTR               44 (value)
+            968 LOAD_GLOBAL              5 (NULL + bool)
+            978 LOAD_FAST                2 (u)
+            980 LOAD_ATTR               47 (NULL|self + IsWindowVisible)
+           1000 LOAD_FAST                0 (hwnd)
+           1002 CALL                     1
+           1010 CALL                     1
+           1018 LOAD_FAST                6 (minimised)
+           1020 LOAD_FAST                8 (cloaked)
+           1022 LOAD_ATTR               44 (value)
+           1042 LOAD_FAST               12 (shaped)
+           1044 LOAD_FAST                9 (pid)
+           1046 LOAD_ATTR               44 (value)
+           1066 LOAD_GLOBAL             49 (NULL + os)
+           1076 LOAD_ATTR               50 (getpid)
+           1096 CALL                     0
+           1104 COMPARE_OP              40 (==)
+           1108 CALL                     8
+           1116 RETURN_VALUE
+
+======================================================================
+NESTED: look
+======================================================================
+              0 MAKE_CELL                0 (hwnd)
+              2 MAKE_CELL                6 (found)
+              4 MAKE_CELL                7 (front)
+              6 MAKE_CELL                8 (me)
+              8 MAKE_CELL                9 (screens)
+             10 MAKE_CELL               10 (u)
+
+119          12 RESUME                   0
+
+121          14 LOAD_GLOBAL              1 (NULL + _win)
+             24 CALL                     0
+             32 UNPACK_SEQUENCE          3
+             36 STORE_DEREF             10 (u)
+             38 STORE_FAST               1 (_d)
+             40 STORE_FAST               2 (_t)
+
+122          42 LOAD_GLOBAL              3 (NULL + _seen)
+             52 LOAD_DEREF               0 (hwnd)
+             54 CALL                     1
+             62 STORE_DEREF              8 (me)
+
+123          64 LOAD_DEREF               8 (me)
+             66 POP_JUMP_IF_NOT_NONE     1 (to 70)
+
+124          68 RETURN_CONST             1 (None)
+
+125     >>   70 BUILD_LIST               0
+             72 STORE_DEREF              7 (front)
+
+126          74 BUILD_LIST               0
+             76 STORE_DEREF              6 (found)
+
+128          78 LOAD_CONST               6 (('h', 'int', '_l', 'int', 'return', 'bool'))
+             80 LOAD_CLOSURE             6 (found)
+             82 LOAD_CLOSURE             7 (front)
+             84 LOAD_CLOSURE             0 (hwnd)
+             86 LOAD_CLOSURE            10 (u)
+             88 BUILD_TUPLE              4
+             90 LOAD_CONST               2 (<code object one at 0x000001EFB8BCE330, file "modmaker\window_cover.py", line 128>)
+             92 MAKE_FUNCTION           12 (annotations, closure)
+             94 STORE_FAST               3 (one)
+
+135          96 LOAD_DEREF              10 (u)
+             98 LOAD_ATTR                5 (NULL|self + EnumWindows)
+            118 LOAD_DEREF              10 (u)
+            120 LOAD_ATTR                7 (NULL|self + EACH)
+            140 LOAD_FAST                3 (one)
+            142 CALL                     1
+            150 LOAD_CONST               3 (0)
+            152 CALL                     2
+            160 POP_TOP
+
+136         162 LOAD_DEREF               6 (found)
+            164 POP_JUMP_IF_TRUE         1 (to 168)
+
+137         166 RETURN_CONST             1 (None)
+
+138     >>  168 BUILD_LIST               0
+            170 STORE_DEREF              9 (screens)
+
+140         172 LOAD_CONST               7 (('_m', 'int', '_dc', 'int', 'r', 'Any', '_l', 'int', 'return', 'bool'))
+            174 LOAD_CLOSURE             9 (screens)
+            176 BUILD_TUPLE              1
+            178 LOAD_CONST               4 (<code object screen at 0x000001EFB8733B50, file "modmaker\window_cover.py", line 140>)
+            180 MAKE_FUNCTION           12 (annotations, closure)
+            182 STORE_FAST               4 (screen)
+
+144         184 LOAD_DEREF              10 (u)
+            186 LOAD_ATTR                9 (NULL|self + EnumDisplayMonitors)
+            206 LOAD_CONST               1 (None)
+            208 LOAD_CONST               1 (None)
+            210 LOAD_DEREF              10 (u)
+            212 LOAD_ATTR               11 (NULL|self + SCREEN)
+            232 LOAD_FAST                4 (screen)
+            234 CALL                     1
+            242 LOAD_CONST               3 (0)
+            244 CALL                     4
+            252 POP_TOP
+
+145         254 LOAD_DEREF               8 (me)
+            256 LOAD_CLOSURE             8 (me)
+            258 BUILD_TUPLE              1
+            260 LOAD_CONST               5 (<code object <genexpr> at 0x000001EFB8C3E560, file "modmaker\window_cover.py", line 145>)
+            262 MAKE_FUNCTION            8 (closure)
+            264 LOAD_DEREF               7 (front)
+            266 GET_ITER
+            268 CALL                     0
+            276 GET_ITER
+            278 LOAD_FAST_AND_CLEAR      5 (w)
+            280 SWAP                     2
+            282 BUILD_LIST               0
+            284 SWAP                     2
+        >>  286 FOR_ITER                 7 (to 304)
+            290 STORE_FAST               5 (w)
+            292 LOAD_FAST                5 (w)
+            294 POP_JUMP_IF_TRUE         1 (to 298)
+            296 JUMP_BACKWARD            6 (to 286)
+        >>  298 LOAD_FAST                5 (w)
+            300 LIST_APPEND              2
+            302 JUMP_BACKWARD            9 (to 286)
+        >>  304 END_FOR
+            306 SWAP                     2
+            308 STORE_FAST               5 (w)
+            310 LOAD_DEREF               9 (screens)
+            312 BUILD_TUPLE              3
+            314 RETURN_VALUE
+        >>  316 SWAP                     2
+            318 POP_TOP
+            320 SWAP                     2
+            322 STORE_FAST               5 (w)
+            324 RERAISE                  0
+ExceptionTable:
+  282 to 294 -> 316 [3]
+  298 to 304 -> 316 [3]
+
+Disassembly of <code object one at 0x000001EFB8BCE330, file "modmaker\window_cover.py", line 128>:
+              0 COPY_FREE_VARS           4
+
+128           2 RESUME                   0
+
+129           4 LOAD_FAST                0 (h)
+              6 LOAD_DEREF               4 (hwnd)
+              8 COMPARE_OP              40 (==)
+             12 POP_JUMP_IF_FALSE       18 (to 50)
+
+130          14 LOAD_DEREF               2 (found)
+             16 LOAD_ATTR                1 (NULL|self + append)
+             36 LOAD_CONST               1 (True)
+             38 CALL                     1
+             46 POP_TOP
+
+131          48 RETURN_CONST             2 (False)
+
+132     >>   50 LOAD_DEREF               5 (u)
+             52 LOAD_ATTR                3 (NULL|self + IsWindowVisible)
+             72 LOAD_FAST                0 (h)
+             74 CALL                     1
+             82 POP_JUMP_IF_FALSE       17 (to 118)
+
+133          84 LOAD_DEREF               3 (front)
+             86 LOAD_ATTR                1 (NULL|self + append)
+            106 LOAD_FAST                0 (h)
+            108 CALL                     1
+            116 POP_TOP
+
+134     >>  118 RETURN_CONST             1 (True)
+
+Disassembly of <code object screen at 0x000001EFB8733B50, file "modmaker\window_cover.py", line 140>:
+              0 COPY_FREE_VARS           1
+
+140           2 RESUME                   0
+
+141           4 LOAD_FAST                2 (r)
+              6 LOAD_ATTR                0 (contents)
+             26 STORE_FAST               4 (c)
+
+142          28 LOAD_DEREF               5 (screens)
+             30 LOAD_ATTR                3 (NULL|self + append)
+             50 LOAD_FAST                4 (c)
+             52 LOAD_ATTR                4 (left)
+             72 LOAD_FAST                4 (c)
+             74 LOAD_ATTR                6 (top)
+             94 LOAD_FAST                4 (c)
+             96 LOAD_ATTR                8 (right)
+            116 LOAD_FAST                4 (c)
+            118 LOAD_ATTR               10 (bottom)
+            138 BUILD_TUPLE              4
+            140 CALL                     1
+            148 POP_TOP
+
+143         150 RETURN_CONST             1 (True)
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C3E560, file "modmaker\window_cover.py", line 145>:
+              0 COPY_FREE_VARS           1
+
+145           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                26 (to 66)
+             14 STORE_FAST               1 (h)
+             16 LOAD_GLOBAL              1 (NULL + _seen)
+             26 LOAD_FAST                1 (h)
+             28 LOAD_DEREF               2 (me)
+             30 LOAD_ATTR                2 (rect)
+             50 CALL                     2
+             58 YIELD_VALUE              1
+             60 RESUME                   1
+             62 POP_TOP
+             64 JUMP_BACKWARD           28 (to 10)
+        >>   66 END_FOR
+             68 RETURN_CONST             0 (None)
+        >>   70 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             72 RERAISE                  1
+ExceptionTable:
+  6 to 68 -> 70 [0] lasti
+
+======================================================================
+NESTED: look.look.<locals>.one
+======================================================================
+              0 COPY_FREE_VARS           4
+
+128           2 RESUME                   0
+
+129           4 LOAD_FAST                0 (h)
+              6 LOAD_DEREF               4 (hwnd)
+              8 COMPARE_OP              40 (==)
+             12 POP_JUMP_IF_FALSE       18 (to 50)
+
+130          14 LOAD_DEREF               2 (found)
+             16 LOAD_ATTR                1 (NULL|self + append)
+             36 LOAD_CONST               1 (True)
+             38 CALL                     1
+             46 POP_TOP
+
+131          48 RETURN_CONST             2 (False)
+
+132     >>   50 LOAD_DEREF               5 (u)
+             52 LOAD_ATTR                3 (NULL|self + IsWindowVisible)
+             72 LOAD_FAST                0 (h)
+             74 CALL                     1
+             82 POP_JUMP_IF_FALSE       17 (to 118)
+
+133          84 LOAD_DEREF               3 (front)
+             86 LOAD_ATTR                1 (NULL|self + append)
+            106 LOAD_FAST                0 (h)
+            108 CALL                     1
+            116 POP_TOP
+
+134     >>  118 RETURN_CONST             1 (True)
+
+======================================================================
+NESTED: look.look.<locals>.screen
+======================================================================
+              0 COPY_FREE_VARS           1
+
+140           2 RESUME                   0
+
+141           4 LOAD_FAST                2 (r)
+              6 LOAD_ATTR                0 (contents)
+             26 STORE_FAST               4 (c)
+
+142          28 LOAD_DEREF               5 (screens)
+             30 LOAD_ATTR                3 (NULL|self + append)
+             50 LOAD_FAST                4 (c)
+             52 LOAD_ATTR                4 (left)
+             72 LOAD_FAST                4 (c)
+             74 LOAD_ATTR                6 (top)
+             94 LOAD_FAST                4 (c)
+             96 LOAD_ATTR                8 (right)
+            116 LOAD_FAST                4 (c)
+            118 LOAD_ATTR               10 (bottom)
+            138 BUILD_TUPLE              4
+            140 CALL                     1
+            148 POP_TOP
+
+143         150 RETURN_CONST             1 (True)
+
+======================================================================
+NESTED: look.look.<locals>.<genexpr>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+145           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                26 (to 66)
+             14 STORE_FAST               1 (h)
+             16 LOAD_GLOBAL              1 (NULL + _seen)
+             26 LOAD_FAST                1 (h)
+             28 LOAD_DEREF               2 (me)
+             30 LOAD_ATTR                2 (rect)
+             50 CALL                     2
+             58 YIELD_VALUE              1
+             60 RESUME                   1
+             62 POP_TOP
+             64 JUMP_BACKWARD           28 (to 10)
+        >>   66 END_FOR
+             68 RETURN_CONST             0 (None)
+        >>   70 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             72 RERAISE                  1
+ExceptionTable:
+  6 to 68 -> 70 [0] lasti
+
+======================================================================
+NESTED: covered
+======================================================================
+148           0 RESUME                   0
+
+149           2 NOP
+
+150           4 LOAD_FAST                0 (hwnd)
+              6 POP_JUMP_IF_FALSE        8 (to 24)
+              8 PUSH_NULL
+             10 LOAD_FAST                1 (ask)
+             12 LOAD_FAST                0 (hwnd)
+             14 CALL                     1
+             22 JUMP_FORWARD             1 (to 26)
+        >>   24 LOAD_CONST               0 (None)
+        >>   26 STORE_FAST               2 (got)
+
+151          28 LOAD_GLOBAL              1 (NULL + bool)
+             38 LOAD_FAST                2 (got)
+             40 CALL                     1
+             48 COPY                     1
+             50 POP_JUMP_IF_FALSE        8 (to 68)
+             52 POP_TOP
+             54 LOAD_GLOBAL              3 (NULL + hidden)
+             64 LOAD_FAST                2 (got)
+             66 CALL_FUNCTION_EX         0
+        >>   68 RETURN_VALUE
+        >>   70 PUSH_EXC_INFO
+
+152          72 LOAD_GLOBAL              4 (Exception)
+             82 CHECK_EXC_MATCH
+             84 POP_JUMP_IF_FALSE        3 (to 92)
+             86 POP_TOP
+
+153          88 POP_EXCEPT
+             90 RETURN_CONST             1 (False)
+
+152     >>   92 RERAISE                  0
+        >>   94 COPY                     3
+             96 POP_EXCEPT
+             98 RERAISE                  1
+ExceptionTable:
+  4 to 66 -> 70 [0]
+  70 to 86 -> 94 [1] lasti
+  92 to 92 -> 94 [1] lasti
+
+======================================================================
+NESTED: Watch
+======================================================================
+156           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Watch')
+              8 STORE_NAME               2 (__qualname__)
+
+157          10 LOAD_CONST               1 ('step() after every look: (what the page is told now or None, ms until the next look). It rests only after two looks in a row, a window that\n    is dragged past does not stop it; it goes on at the first look that sees any of it.')
+             12 STORE_NAME               3 (__doc__)
+
+160          14 LOAD_CONST               5 (('ask', 'Callable[[], bool]', 'return', 'None'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB8C3DCE0, file "modmaker\window_cover.py", line 160>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+163          22 LOAD_CONST               6 ((True,))
+             24 LOAD_CONST               7 (('there', 'bool', 'return', 'Tuple[Optional[bool], int]'))
+             26 LOAD_CONST               3 (<code object step at 0x000001EFB8572F90, file "modmaker\window_cover.py", line 163>)
+             28 MAKE_FUNCTION            5 (defaults, annotations)
+             30 STORE_NAME               5 (step)
+             32 RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8C3DCE0, file "modmaker\window_cover.py", line 160>:
+160           0 RESUME                   0
+
+161           2 LOAD_FAST                1 (ask)
+              4 LOAD_CONST               1 (False)
+              6 LOAD_CONST               1 (False)
+              8 LOAD_CONST               2 (0)
+             10 BUILD_TUPLE              4
+             12 UNPACK_SEQUENCE          4
+             16 LOAD_FAST                0 (self)
+             18 STORE_ATTR               0 (ask)
+             28 LOAD_FAST                0 (self)
+             30 STORE_ATTR               1 (on)
+             40 LOAD_FAST                0 (self)
+             42 STORE_ATTR               2 (before)
+             52 LOAD_FAST                0 (self)
+             54 STORE_ATTR               3 (since)
+             64 RETURN_CONST             0 (None)
+
+Disassembly of <code object step at 0x000001EFB8572F90, file "modmaker\window_cover.py", line 163>:
+163           0 RESUME                   0
+
+164           2 NOP
+
+165           4 LOAD_GLOBAL              1 (NULL + bool)
+             14 LOAD_FAST                1 (there)
+             16 COPY                     1
+             18 POP_JUMP_IF_FALSE       16 (to 52)
+             20 POP_TOP
+             22 LOAD_FAST                0 (self)
+             24 LOAD_ATTR                3 (NULL|self + ask)
+             44 CALL                     0
+        >>   52 CALL                     1
+             60 STORE_FAST               2 (now)
+
+168     >>   62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                6 (on)
+             84 POP_JUMP_IF_FALSE       91 (to 268)
+
+169          86 LOAD_FAST                2 (now)
+             88 POP_JUMP_IF_TRUE        22 (to 134)
+
+170          90 LOAD_CONST               1 (False)
+             92 COPY                     1
+             94 LOAD_FAST                0 (self)
+             96 STORE_ATTR               3 (on)
+            106 LOAD_FAST                0 (self)
+            108 STORE_ATTR               4 (before)
+
+171         118 LOAD_CONST               1 (False)
+            120 LOAD_GLOBAL             10 (SLOW)
+            130 BUILD_TUPLE              2
+            132 RETURN_VALUE
+
+172     >>  134 LOAD_FAST                0 (self)
+            136 COPY                     1
+            138 LOAD_ATTR               12 (since)
+            158 LOAD_GLOBAL             14 (FAST)
+            168 BINARY_OP               13 (+=)
+            172 SWAP                     2
+            174 STORE_ATTR               6 (since)
+
+173         184 LOAD_FAST                0 (self)
+            186 LOAD_ATTR               12 (since)
+            206 LOAD_GLOBAL             16 (AGAIN)
+            216 COMPARE_OP               2 (<)
+            220 POP_JUMP_IF_FALSE        8 (to 238)
+
+174         222 LOAD_CONST               0 (None)
+            224 LOAD_GLOBAL             14 (FAST)
+            234 BUILD_TUPLE              2
+            236 RETURN_VALUE
+
+175     >>  238 LOAD_CONST               2 (0)
+            240 LOAD_FAST                0 (self)
+            242 STORE_ATTR               6 (since)
+
+176         252 LOAD_CONST               3 (True)
+            254 LOAD_GLOBAL             14 (FAST)
+            264 BUILD_TUPLE              2
+            266 RETURN_VALUE
+
+177     >>  268 LOAD_FAST                2 (now)
+            270 POP_JUMP_IF_FALSE       35 (to 342)
+            272 LOAD_FAST                0 (self)
+            274 LOAD_ATTR                8 (before)
+            294 POP_JUMP_IF_FALSE       23 (to 342)
+
+178         296 LOAD_CONST               4 ((True, 0))
+            298 UNPACK_SEQUENCE          2
+            302 LOAD_FAST                0 (self)
+            304 STORE_ATTR               3 (on)
+            314 LOAD_FAST                0 (self)
+            316 STORE_ATTR               6 (since)
+
+179         326 LOAD_CONST               3 (True)
+            328 LOAD_GLOBAL             14 (FAST)
+            338 BUILD_TUPLE              2
+            340 RETURN_VALUE
+
+180     >>  342 LOAD_FAST                2 (now)
+            344 LOAD_FAST                0 (self)
+            346 STORE_ATTR               4 (before)
+
+181         356 LOAD_CONST               0 (None)
+            358 LOAD_GLOBAL             10 (SLOW)
+            368 BUILD_TUPLE              2
+            370 RETURN_VALUE
+        >>  372 PUSH_EXC_INFO
+
+166         374 LOAD_GLOBAL              4 (Exception)
+            384 CHECK_EXC_MATCH
+            386 POP_JUMP_IF_FALSE        5 (to 398)
+            388 POP_TOP
+
+167         390 LOAD_CONST               1 (False)
+            392 STORE_FAST               2 (now)
+            394 POP_EXCEPT
+            396 JUMP_BACKWARD          168 (to 62)
+
+166     >>  398 RERAISE                  0
+        >>  400 COPY                     3
+            402 POP_EXCEPT
+            404 RERAISE                  1
+ExceptionTable:
+  4 to 60 -> 372 [0]
+  372 to 392 -> 400 [1] lasti
+  398 to 398 -> 400 [1] lasti
+
+======================================================================
+NESTED: Watch.Watch.__init__
+======================================================================
+160           0 RESUME                   0
+
+161           2 LOAD_FAST                1 (ask)
+              4 LOAD_CONST               1 (False)
+              6 LOAD_CONST               1 (False)
+              8 LOAD_CONST               2 (0)
+             10 BUILD_TUPLE              4
+             12 UNPACK_SEQUENCE          4
+             16 LOAD_FAST                0 (self)
+             18 STORE_ATTR               0 (ask)
+             28 LOAD_FAST                0 (self)
+             30 STORE_ATTR               1 (on)
+             40 LOAD_FAST                0 (self)
+             42 STORE_ATTR               2 (before)
+             52 LOAD_FAST                0 (self)
+             54 STORE_ATTR               3 (since)
+             64 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: Watch.Watch.step
+======================================================================
+163           0 RESUME                   0
+
+164           2 NOP
+
+165           4 LOAD_GLOBAL              1 (NULL + bool)
+             14 LOAD_FAST                1 (there)
+             16 COPY                     1
+             18 POP_JUMP_IF_FALSE       16 (to 52)
+             20 POP_TOP
+             22 LOAD_FAST                0 (self)
+             24 LOAD_ATTR                3 (NULL|self + ask)
+             44 CALL                     0
+        >>   52 CALL                     1
+             60 STORE_FAST               2 (now)
+
+168     >>   62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                6 (on)
+             84 POP_JUMP_IF_FALSE       91 (to 268)
+
+169          86 LOAD_FAST                2 (now)
+             88 POP_JUMP_IF_TRUE        22 (to 134)
+
+170          90 LOAD_CONST               1 (False)
+             92 COPY                     1
+             94 LOAD_FAST                0 (self)
+             96 STORE_ATTR               3 (on)
+            106 LOAD_FAST                0 (self)
+            108 STORE_ATTR               4 (before)
+
+171         118 LOAD_CONST               1 (False)
+            120 LOAD_GLOBAL             10 (SLOW)
+            130 BUILD_TUPLE              2
+            132 RETURN_VALUE
+
+172     >>  134 LOAD_FAST                0 (self)
+            136 COPY                     1
+            138 LOAD_ATTR               12 (since)
+            158 LOAD_GLOBAL             14 (FAST)
+            168 BINARY_OP               13 (+=)
+            172 SWAP                     2
+            174 STORE_ATTR               6 (since)
+
+173         184 LOAD_FAST                0 (self)
+            186 LOAD_ATTR               12 (since)
+            206 LOAD_GLOBAL             16 (AGAIN)
+            216 COMPARE_OP               2 (<)
+            220 POP_JUMP_IF_FALSE        8 (to 238)
+
+174         222 LOAD_CONST               0 (None)
+            224 LOAD_GLOBAL             14 (FAST)
+            234 BUILD_TUPLE              2
+            236 RETURN_VALUE
+
+175     >>  238 LOAD_CONST               2 (0)
+            240 LOAD_FAST                0 (self)
+            242 STORE_ATTR               6 (since)
+
+176         252 LOAD_CONST               3 (True)
+            254 LOAD_GLOBAL             14 (FAST)
+            264 BUILD_TUPLE              2
+            266 RETURN_VALUE
+
+177     >>  268 LOAD_FAST                2 (now)
+            270 POP_JUMP_IF_FALSE       35 (to 342)
+            272 LOAD_FAST                0 (self)
+            274 LOAD_ATTR                8 (before)
+            294 POP_JUMP_IF_FALSE       23 (to 342)
+
+178         296 LOAD_CONST               4 ((True, 0))
+            298 UNPACK_SEQUENCE          2
+            302 LOAD_FAST                0 (self)
+            304 STORE_ATTR               3 (on)
+            314 LOAD_FAST                0 (self)
+            316 STORE_ATTR               6 (since)
+
+179         326 LOAD_CONST               3 (True)
+            328 LOAD_GLOBAL             14 (FAST)
+            338 BUILD_TUPLE              2
+            340 RETURN_VALUE
+
+180     >>  342 LOAD_FAST                2 (now)
+            344 LOAD_FAST                0 (self)
+            346 STORE_ATTR               4 (before)
+
+181         356 LOAD_CONST               0 (None)
+            358 LOAD_GLOBAL             10 (SLOW)
+            368 BUILD_TUPLE              2
+            370 RETURN_VALUE
+        >>  372 PUSH_EXC_INFO
+
+166         374 LOAD_GLOBAL              4 (Exception)
+            384 CHECK_EXC_MATCH
+            386 POP_JUMP_IF_FALSE        5 (to 398)
+            388 POP_TOP
+
+167         390 LOAD_CONST               1 (False)
+            392 STORE_FAST               2 (now)
+            394 POP_EXCEPT
+            396 JUMP_BACKWARD          168 (to 62)
+
+166     >>  398 RERAISE                  0
+        >>  400 COPY                     3
+            402 POP_EXCEPT
+            404 RERAISE                  1
+ExceptionTable:
+  4 to 60 -> 372 [0]
+  372 to 392 -> 400 [1] lasti
+  398 to 398 -> 400 [1] lasti

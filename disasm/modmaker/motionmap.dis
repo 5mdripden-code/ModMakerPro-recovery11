@@ -1,0 +1,983 @@
+"""Throw distance from web/ui-kit/motion-map.json. Numbers live only in that file."""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('Throw distance from web/ui-kit/motion-map.json. Numbers live only in that file.')
+              6 STORE_NAME               0 (__doc__)
+
+  2           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+  4          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (json)
+             26 STORE_NAME               3 (json)
+
+  5          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (math)
+             34 STORE_NAME               4 (math)
+
+  6          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               3 (None)
+             40 IMPORT_NAME              5 (os)
+             42 STORE_NAME               5 (os)
+
+  7          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               3 (None)
+             48 IMPORT_NAME              6 (sys)
+             50 STORE_NAME               6 (sys)
+
+  8          52 LOAD_CONST               1 (0)
+             54 LOAD_CONST               4 (('Any', 'Dict', 'Optional', 'Tuple'))
+             56 IMPORT_NAME              7 (typing)
+             58 IMPORT_FROM              8 (Any)
+             60 STORE_NAME               8 (Any)
+             62 IMPORT_FROM              9 (Dict)
+             64 STORE_NAME               9 (Dict)
+             66 IMPORT_FROM             10 (Optional)
+             68 STORE_NAME              10 (Optional)
+             70 IMPORT_FROM             11 (Tuple)
+             72 STORE_NAME              11 (Tuple)
+             74 POP_TOP
+
+ 10          76 LOAD_CONST               3 (None)
+             78 STORE_GLOBAL            12 (_CACHE)
+             80 LOAD_CONST               5 ('Optional[Dict[str, Any]]')
+             82 LOAD_NAME               13 (__annotations__)
+             84 LOAD_CONST               6 ('_CACHE')
+             86 STORE_SUBSCR
+
+ 11          90 LOAD_NAME                5 (os)
+             92 LOAD_ATTR               28 (path)
+            112 LOAD_ATTR               31 (NULL|self + join)
+            132 LOAD_CONST               7 ('web')
+            134 LOAD_CONST               8 ('ui-kit')
+            136 LOAD_CONST               9 ('motion-map.json')
+            138 CALL                     3
+            146 STORE_NAME              16 (_REL)
+
+ 14         148 LOAD_CONST              13 (('return', 'str'))
+            150 LOAD_CONST              10 (<code object path at 0x000001EFB89DDEE0, file "modmaker\motionmap.py", line 14>)
+            152 MAKE_FUNCTION            4 (annotations)
+            154 STORE_NAME              14 (path)
+
+ 34         156 LOAD_CONST              14 (('return', 'Dict[str, Any]'))
+            158 LOAD_CONST              11 (<code object load at 0x000001EFB87CE550, file "modmaker\motionmap.py", line 34>)
+            160 MAKE_FUNCTION            4 (annotations)
+            162 STORE_NAME              17 (load)
+
+ 43         164 LOAD_CONST              15 ((1.0, None))
+            166 LOAD_CONST              16 (('group', 'str', 'distance_m', 'float', 'drag', 'float', 'life', 'Optional[float]', 'return', 'Tuple[float, float, bool, bool, float, float]'))
+            168 LOAD_CONST              12 (<code object speeds at 0x000001EFB8D31AE0, file "modmaker\motionmap.py", line 43>)
+            170 MAKE_FUNCTION            5 (defaults, annotations)
+            172 STORE_NAME              18 (speeds)
+            174 RETURN_CONST             3 (None)
+
+Disassembly of <code object path at 0x000001EFB89DDEE0, file "modmaker\motionmap.py", line 14>:
+ 14           0 RESUME                   0
+
+ 16           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 LOAD_ATTR                5 (NULL|self + get)
+             52 LOAD_CONST               1 ('MODMAKER_MOTION_MAP')
+             54 CALL                     1
+             62 STORE_FAST               0 (env)
+
+ 17          64 LOAD_FAST                0 (env)
+             66 POP_JUMP_IF_FALSE       33 (to 134)
+             68 LOAD_GLOBAL              0 (os)
+             78 LOAD_ATTR                6 (path)
+             98 LOAD_ATTR                9 (NULL|self + isfile)
+            118 LOAD_FAST                0 (env)
+            120 CALL                     1
+            128 POP_JUMP_IF_FALSE        2 (to 134)
+
+ 18         130 LOAD_FAST                0 (env)
+            132 RETURN_VALUE
+
+ 19     >>  134 BUILD_LIST               0
+            136 STORE_FAST               1 (cands)
+
+ 20         138 LOAD_GLOBAL             11 (NULL + getattr)
+            148 LOAD_GLOBAL             12 (sys)
+            158 LOAD_CONST               2 ('frozen')
+            160 LOAD_CONST               3 (False)
+            162 CALL                     3
+            170 POP_JUMP_IF_FALSE      196 (to 564)
+
+ 21         172 LOAD_GLOBAL             11 (NULL + getattr)
+            182 LOAD_GLOBAL             12 (sys)
+            192 LOAD_CONST               4 ('_MEIPASS')
+            194 LOAD_CONST               5 (None)
+            196 CALL                     3
+            204 STORE_FAST               2 (meipass)
+
+ 22         206 LOAD_FAST                2 (meipass)
+            208 POP_JUMP_IF_FALSE       51 (to 312)
+
+ 23         210 LOAD_FAST                1 (cands)
+            212 LOAD_ATTR               15 (NULL|self + append)
+            232 LOAD_GLOBAL              0 (os)
+            242 LOAD_ATTR                6 (path)
+            262 LOAD_ATTR               17 (NULL|self + join)
+            282 LOAD_FAST                2 (meipass)
+            284 LOAD_GLOBAL             18 (_REL)
+            294 CALL                     2
+            302 CALL                     1
+            310 POP_TOP
+
+ 24     >>  312 LOAD_GLOBAL              0 (os)
+            322 LOAD_ATTR                6 (path)
+            342 LOAD_ATTR               21 (NULL|self + dirname)
+            362 LOAD_GLOBAL              0 (os)
+            372 LOAD_ATTR                6 (path)
+            392 LOAD_ATTR               23 (NULL|self + abspath)
+            412 LOAD_GLOBAL             12 (sys)
+            422 LOAD_ATTR               24 (executable)
+            442 CALL                     1
+            450 CALL                     1
+            458 STORE_FAST               3 (exe_dir)
+
+ 25         460 LOAD_FAST                1 (cands)
+            462 LOAD_ATTR               15 (NULL|self + append)
+            482 LOAD_GLOBAL              0 (os)
+            492 LOAD_ATTR                6 (path)
+            512 LOAD_ATTR               17 (NULL|self + join)
+            532 LOAD_FAST                3 (exe_dir)
+            534 LOAD_CONST               6 ('_internal')
+            536 LOAD_GLOBAL             18 (_REL)
+            546 CALL                     3
+            554 CALL                     1
+            562 POP_TOP
+
+ 26     >>  564 LOAD_GLOBAL              0 (os)
+            574 LOAD_ATTR                6 (path)
+            594 LOAD_ATTR               21 (NULL|self + dirname)
+            614 LOAD_GLOBAL              0 (os)
+            624 LOAD_ATTR                6 (path)
+            644 LOAD_ATTR               23 (NULL|self + abspath)
+            664 LOAD_GLOBAL             26 (__file__)
+            674 CALL                     1
+            682 CALL                     1
+            690 STORE_FAST               4 (here)
+
+ 27         692 LOAD_FAST                1 (cands)
+            694 LOAD_ATTR               15 (NULL|self + append)
+            714 LOAD_GLOBAL              0 (os)
+            724 LOAD_ATTR                6 (path)
+            744 LOAD_ATTR               17 (NULL|self + join)
+            764 LOAD_GLOBAL              0 (os)
+            774 LOAD_ATTR                6 (path)
+            794 LOAD_ATTR               21 (NULL|self + dirname)
+            814 LOAD_FAST                4 (here)
+            816 CALL                     1
+            824 LOAD_GLOBAL             18 (_REL)
+            834 CALL                     2
+            842 CALL                     1
+            850 POP_TOP
+
+ 28         852 LOAD_FAST                1 (cands)
+            854 GET_ITER
+        >>  856 FOR_ITER                37 (to 934)
+            860 STORE_FAST               5 (cand)
+
+ 29         862 LOAD_GLOBAL              0 (os)
+            872 LOAD_ATTR                6 (path)
+            892 LOAD_ATTR                9 (NULL|self + isfile)
+            912 LOAD_FAST                5 (cand)
+            914 CALL                     1
+            922 POP_JUMP_IF_TRUE         1 (to 926)
+            924 JUMP_BACKWARD           35 (to 856)
+
+ 30     >>  926 LOAD_FAST                5 (cand)
+            928 SWAP                     2
+            930 POP_TOP
+            932 RETURN_VALUE
+
+ 28     >>  934 END_FOR
+
+ 31         936 LOAD_GLOBAL             29 (NULL + FileNotFoundError)
+            946 LOAD_CONST               7 ('motion-map.json was not found')
+            948 CALL                     1
+            956 RAISE_VARARGS            1
+
+Disassembly of <code object load at 0x000001EFB87CE550, file "modmaker\motionmap.py", line 34>:
+ 34           0 RESUME                   0
+
+ 36           2 LOAD_GLOBAL              0 (_CACHE)
+             12 POP_JUMP_IF_NOT_NONE    91 (to 196)
+
+ 37          14 LOAD_GLOBAL              3 (NULL + open)
+             24 LOAD_GLOBAL              5 (NULL + path)
+             34 CALL                     0
+             42 LOAD_CONST               1 ('utf-8')
+             44 KW_NAMES                 2 (('encoding',))
+             46 CALL                     2
+             54 BEFORE_WITH
+             56 STORE_FAST               0 (fh)
+
+ 38          58 LOAD_GLOBAL              7 (NULL + json)
+             68 LOAD_ATTR                8 (load)
+             88 LOAD_FAST                0 (fh)
+             90 CALL                     1
+             98 STORE_GLOBAL             0 (_CACHE)
+
+ 37         100 LOAD_CONST               0 (None)
+            102 LOAD_CONST               0 (None)
+            104 LOAD_CONST               0 (None)
+            106 CALL                     2
+            114 POP_TOP
+
+ 39     >>  116 LOAD_GLOBAL             10 (os)
+            126 LOAD_ATTR               12 (environ)
+            146 LOAD_ATTR               15 (NULL|self + setdefault)
+            166 LOAD_CONST               3 ('MODMAKER_MOTION_MAP')
+            168 LOAD_GLOBAL              5 (NULL + path)
+            178 CALL                     0
+            186 CALL                     2
+            194 POP_TOP
+
+ 40     >>  196 LOAD_GLOBAL              0 (_CACHE)
+            206 RETURN_VALUE
+
+ 37     >>  208 PUSH_EXC_INFO
+            210 WITH_EXCEPT_START
+            212 POP_JUMP_IF_TRUE         1 (to 216)
+            214 RERAISE                  2
+        >>  216 POP_TOP
+            218 POP_EXCEPT
+            220 POP_TOP
+            222 POP_TOP
+            224 JUMP_BACKWARD           55 (to 116)
+        >>  226 COPY                     3
+            228 POP_EXCEPT
+            230 RERAISE                  1
+ExceptionTable:
+  56 to 98 -> 208 [1] lasti
+  208 to 216 -> 226 [3] lasti
+
+Disassembly of <code object speeds at 0x000001EFB8D31AE0, file "modmaker\motionmap.py", line 43>:
+ 43           0 RESUME                   0
+
+ 45           2 LOAD_GLOBAL              1 (NULL + load)
+             12 CALL                     0
+             20 STORE_FAST               4 (m)
+
+ 46          22 LOAD_FAST                4 (m)
+             24 LOAD_CONST               1 ('groups')
+             26 BINARY_SUBSCR
+             30 LOAD_FAST                0 (group)
+             32 BINARY_SUBSCR
+             36 STORE_FAST               5 (g)
+
+ 47          38 LOAD_GLOBAL              3 (NULL + float)
+             48 LOAD_FAST                1 (distance_m)
+             50 CALL                     1
+             58 STORE_FAST               6 (d)
+
+ 48          60 LOAD_FAST                2 (drag)
+             62 POP_JUMP_IF_NOT_NONE     2 (to 68)
+             64 LOAD_CONST               2 (1.0)
+             66 JUMP_FORWARD            10 (to 88)
+        >>   68 LOAD_GLOBAL              3 (NULL + float)
+             78 LOAD_FAST                2 (drag)
+             80 CALL                     1
+        >>   88 STORE_FAST               2 (drag)
+
+ 49          90 LOAD_GLOBAL              3 (NULL + float)
+            100 LOAD_FAST                5 (g)
+            102 LOAD_CONST               3 ('k')
+            104 BINARY_SUBSCR
+            108 CALL                     1
+            116 LOAD_FAST                5 (g)
+            118 LOAD_ATTR                5 (NULL|self + get)
+            138 LOAD_CONST               4 ('kFrom')
+            140 CALL                     1
+            148 LOAD_CONST               5 ('sparkDrag')
+            150 COMPARE_OP              40 (==)
+            154 POP_JUMP_IF_FALSE        2 (to 160)
+            156 LOAD_FAST                2 (drag)
+            158 JUMP_FORWARD             1 (to 162)
+        >>  160 LOAD_CONST               2 (1.0)
+        >>  162 BINARY_OP                5 (*)
+            166 STORE_FAST               7 (k)
+
+ 50         168 LOAD_FAST                3 (life)
+            170 POP_JUMP_IF_NOT_NONE    36 (to 244)
+            172 LOAD_GLOBAL              3 (NULL + float)
+            182 LOAD_FAST                5 (g)
+            184 LOAD_ATTR                5 (NULL|self + get)
+            204 LOAD_CONST               6 ('T')
+            206 CALL                     1
+            214 POP_JUMP_IF_NONE         5 (to 226)
+            216 LOAD_FAST                5 (g)
+            218 LOAD_CONST               6 ('T')
+            220 BINARY_SUBSCR
+            224 JUMP_FORWARD             4 (to 234)
+        >>  226 LOAD_FAST                5 (g)
+            228 LOAD_CONST               7 ('defaultT')
+            230 BINARY_SUBSCR
+        >>  234 CALL                     1
+            242 JUMP_FORWARD            10 (to 264)
+        >>  244 LOAD_GLOBAL              3 (NULL + float)
+            254 LOAD_FAST                3 (life)
+            256 CALL                     1
+        >>  264 STORE_FAST               8 (t)
+
+ 51         266 LOAD_FAST                7 (k)
+            268 LOAD_CONST               8 (0)
+            270 COMPARE_OP              26 (<=)
+            274 POP_JUMP_IF_TRUE         5 (to 286)
+            276 LOAD_FAST                8 (t)
+            278 LOAD_CONST               8 (0)
+            280 COMPARE_OP              26 (<=)
+            284 POP_JUMP_IF_FALSE       17 (to 320)
+
+ 52     >>  286 LOAD_GLOBAL              7 (NULL + ValueError)
+            296 LOAD_FAST                5 (g)
+            298 LOAD_CONST               9 ('flag')
+            300 BINARY_SUBSCR
+            304 FORMAT_VALUE             0
+            306 LOAD_CONST              10 (': drag and life must be above 0')
+            308 BUILD_STRING             2
+            310 CALL                     1
+            318 RAISE_VARARGS            1
+
+ 53     >>  320 LOAD_FAST                5 (g)
+            322 LOAD_ATTR                5 (NULL|self + get)
+            342 LOAD_CONST              11 ('snap')
+            344 CALL                     1
+            352 COPY                     1
+            354 POP_JUMP_IF_TRUE         2 (to 360)
+            356 POP_TOP
+            358 BUILD_MAP                0
+        >>  360 STORE_FAST               9 (snap)
+
+ 54         362 LOAD_FAST                9 (snap)
+            364 POP_JUMP_IF_FALSE       94 (to 554)
+            366 LOAD_GLOBAL              9 (NULL + abs)
+            376 LOAD_FAST                6 (d)
+            378 LOAD_GLOBAL              3 (NULL + float)
+            388 LOAD_FAST                9 (snap)
+            390 LOAD_CONST              12 ('D')
+            392 BINARY_SUBSCR
+            396 CALL                     1
+            404 BINARY_OP               10 (-)
+            408 CALL                     1
+            416 LOAD_CONST              13 (1e-06)
+            418 COMPARE_OP              26 (<=)
+            422 POP_JUMP_IF_FALSE       65 (to 554)
+            424 LOAD_GLOBAL              9 (NULL + abs)
+            434 LOAD_FAST                2 (drag)
+            436 LOAD_GLOBAL              3 (NULL + float)
+            446 LOAD_FAST                9 (snap)
+            448 LOAD_CONST              14 ('drag')
+            450 BINARY_SUBSCR
+            454 CALL                     1
+            462 BINARY_OP               10 (-)
+            466 CALL                     1
+            474 LOAD_CONST              13 (1e-06)
+            476 COMPARE_OP              26 (<=)
+            480 POP_JUMP_IF_FALSE       36 (to 554)
+
+ 55         482 LOAD_GLOBAL              3 (NULL + float)
+            492 LOAD_FAST                9 (snap)
+            494 LOAD_CONST              15 ('min')
+            496 BINARY_SUBSCR
+            500 CALL                     1
+            508 LOAD_GLOBAL              3 (NULL + float)
+            518 LOAD_FAST                9 (snap)
+            520 LOAD_CONST              16 ('max')
+            522 BINARY_SUBSCR
+            526 CALL                     1
+            534 STORE_FAST              11 (hi)
+            536 STORE_FAST              10 (lo)
+
+ 56         538 LOAD_FAST               10 (lo)
+            540 LOAD_FAST               11 (hi)
+            542 LOAD_CONST              17 (True)
+            544 LOAD_CONST              18 (False)
+            546 LOAD_FAST                7 (k)
+            548 LOAD_FAST                8 (t)
+            550 BUILD_TUPLE              6
+            552 RETURN_VALUE
+
+ 57     >>  554 LOAD_FAST                6 (d)
+            556 LOAD_FAST                7 (k)
+            558 BINARY_OP                5 (*)
+            562 LOAD_CONST               2 (1.0)
+            564 LOAD_GLOBAL             11 (NULL + math)
+            574 LOAD_ATTR               12 (exp)
+            594 LOAD_FAST                7 (k)
+            596 UNARY_NEGATIVE
+            598 LOAD_FAST                8 (t)
+            600 BINARY_OP                5 (*)
+            604 CALL                     1
+            612 BINARY_OP               10 (-)
+            616 BINARY_OP               11 (/)
+            620 STORE_FAST              12 (v)
+
+ 58         622 LOAD_FAST               12 (v)
+            624 LOAD_GLOBAL              3 (NULL + float)
+            634 LOAD_FAST                4 (m)
+            636 LOAD_CONST              19 ('ratio')
+            638 BINARY_SUBSCR
+            642 LOAD_CONST              15 ('min')
+            644 BINARY_SUBSCR
+            648 CALL                     1
+            656 BINARY_OP                5 (*)
+            660 STORE_FAST              10 (lo)
+
+ 59         662 LOAD_FAST               12 (v)
+            664 LOAD_GLOBAL              3 (NULL + float)
+            674 LOAD_FAST                4 (m)
+            676 LOAD_CONST              19 ('ratio')
+            678 BINARY_SUBSCR
+            682 LOAD_CONST              16 ('max')
+            684 BINARY_SUBSCR
+            688 CALL                     1
+            696 BINARY_OP                5 (*)
+            700 STORE_FAST              11 (hi)
+
+ 60         702 LOAD_GLOBAL             15 (NULL + max)
+            712 LOAD_FAST               10 (lo)
+            714 LOAD_FAST               11 (hi)
+            716 CALL                     2
+            724 LOAD_GLOBAL              3 (NULL + float)
+            734 LOAD_FAST                4 (m)
+            736 LOAD_CONST              20 ('riskyAboveMps')
+            738 BINARY_SUBSCR
+            742 CALL                     1
+            750 COMPARE_OP              68 (>)
+            754 STORE_FAST              13 (risky)
+
+ 61         756 LOAD_CONST              21 (<code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\motionmap.py", line 61>)
+            758 MAKE_FUNCTION            0
+            760 LOAD_FAST                4 (m)
+            762 LOAD_CONST              22 ('clampMps')
+            764 BINARY_SUBSCR
+            768 GET_ITER
+            770 CALL                     0
+            778 UNPACK_SEQUENCE          2
+            782 STORE_FAST              14 (c0)
+            784 STORE_FAST              15 (c1)
+
+ 62         786 LOAD_GLOBAL             17 (NULL + min)
+            796 LOAD_GLOBAL             15 (NULL + max)
+            806 LOAD_FAST               10 (lo)
+            808 LOAD_FAST               14 (c0)
+            810 CALL                     2
+            818 LOAD_FAST               15 (c1)
+            820 CALL                     2
+            828 STORE_FAST              10 (lo)
+
+ 63         830 LOAD_GLOBAL             17 (NULL + min)
+            840 LOAD_GLOBAL             15 (NULL + max)
+            850 LOAD_FAST               11 (hi)
+            852 LOAD_FAST               14 (c0)
+            854 CALL                     2
+            862 LOAD_FAST               15 (c1)
+            864 CALL                     2
+            872 STORE_FAST              11 (hi)
+
+ 64         874 LOAD_FAST               10 (lo)
+            876 LOAD_FAST               11 (hi)
+            878 LOAD_CONST              18 (False)
+            880 LOAD_FAST               13 (risky)
+            882 LOAD_FAST                7 (k)
+            884 LOAD_FAST                8 (t)
+            886 BUILD_TUPLE              6
+            888 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\motionmap.py", line 61>:
+ 61           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (x)
+             14 LOAD_GLOBAL              1 (NULL + float)
+             24 LOAD_FAST                1 (x)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+======================================================================
+NESTED: path
+======================================================================
+ 14           0 RESUME                   0
+
+ 16           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 LOAD_ATTR                5 (NULL|self + get)
+             52 LOAD_CONST               1 ('MODMAKER_MOTION_MAP')
+             54 CALL                     1
+             62 STORE_FAST               0 (env)
+
+ 17          64 LOAD_FAST                0 (env)
+             66 POP_JUMP_IF_FALSE       33 (to 134)
+             68 LOAD_GLOBAL              0 (os)
+             78 LOAD_ATTR                6 (path)
+             98 LOAD_ATTR                9 (NULL|self + isfile)
+            118 LOAD_FAST                0 (env)
+            120 CALL                     1
+            128 POP_JUMP_IF_FALSE        2 (to 134)
+
+ 18         130 LOAD_FAST                0 (env)
+            132 RETURN_VALUE
+
+ 19     >>  134 BUILD_LIST               0
+            136 STORE_FAST               1 (cands)
+
+ 20         138 LOAD_GLOBAL             11 (NULL + getattr)
+            148 LOAD_GLOBAL             12 (sys)
+            158 LOAD_CONST               2 ('frozen')
+            160 LOAD_CONST               3 (False)
+            162 CALL                     3
+            170 POP_JUMP_IF_FALSE      196 (to 564)
+
+ 21         172 LOAD_GLOBAL             11 (NULL + getattr)
+            182 LOAD_GLOBAL             12 (sys)
+            192 LOAD_CONST               4 ('_MEIPASS')
+            194 LOAD_CONST               5 (None)
+            196 CALL                     3
+            204 STORE_FAST               2 (meipass)
+
+ 22         206 LOAD_FAST                2 (meipass)
+            208 POP_JUMP_IF_FALSE       51 (to 312)
+
+ 23         210 LOAD_FAST                1 (cands)
+            212 LOAD_ATTR               15 (NULL|self + append)
+            232 LOAD_GLOBAL              0 (os)
+            242 LOAD_ATTR                6 (path)
+            262 LOAD_ATTR               17 (NULL|self + join)
+            282 LOAD_FAST                2 (meipass)
+            284 LOAD_GLOBAL             18 (_REL)
+            294 CALL                     2
+            302 CALL                     1
+            310 POP_TOP
+
+ 24     >>  312 LOAD_GLOBAL              0 (os)
+            322 LOAD_ATTR                6 (path)
+            342 LOAD_ATTR               21 (NULL|self + dirname)
+            362 LOAD_GLOBAL              0 (os)
+            372 LOAD_ATTR                6 (path)
+            392 LOAD_ATTR               23 (NULL|self + abspath)
+            412 LOAD_GLOBAL             12 (sys)
+            422 LOAD_ATTR               24 (executable)
+            442 CALL                     1
+            450 CALL                     1
+            458 STORE_FAST               3 (exe_dir)
+
+ 25         460 LOAD_FAST                1 (cands)
+            462 LOAD_ATTR               15 (NULL|self + append)
+            482 LOAD_GLOBAL              0 (os)
+            492 LOAD_ATTR                6 (path)
+            512 LOAD_ATTR               17 (NULL|self + join)
+            532 LOAD_FAST                3 (exe_dir)
+            534 LOAD_CONST               6 ('_internal')
+            536 LOAD_GLOBAL             18 (_REL)
+            546 CALL                     3
+            554 CALL                     1
+            562 POP_TOP
+
+ 26     >>  564 LOAD_GLOBAL              0 (os)
+            574 LOAD_ATTR                6 (path)
+            594 LOAD_ATTR               21 (NULL|self + dirname)
+            614 LOAD_GLOBAL              0 (os)
+            624 LOAD_ATTR                6 (path)
+            644 LOAD_ATTR               23 (NULL|self + abspath)
+            664 LOAD_GLOBAL             26 (__file__)
+            674 CALL                     1
+            682 CALL                     1
+            690 STORE_FAST               4 (here)
+
+ 27         692 LOAD_FAST                1 (cands)
+            694 LOAD_ATTR               15 (NULL|self + append)
+            714 LOAD_GLOBAL              0 (os)
+            724 LOAD_ATTR                6 (path)
+            744 LOAD_ATTR               17 (NULL|self + join)
+            764 LOAD_GLOBAL              0 (os)
+            774 LOAD_ATTR                6 (path)
+            794 LOAD_ATTR               21 (NULL|self + dirname)
+            814 LOAD_FAST                4 (here)
+            816 CALL                     1
+            824 LOAD_GLOBAL             18 (_REL)
+            834 CALL                     2
+            842 CALL                     1
+            850 POP_TOP
+
+ 28         852 LOAD_FAST                1 (cands)
+            854 GET_ITER
+        >>  856 FOR_ITER                37 (to 934)
+            860 STORE_FAST               5 (cand)
+
+ 29         862 LOAD_GLOBAL              0 (os)
+            872 LOAD_ATTR                6 (path)
+            892 LOAD_ATTR                9 (NULL|self + isfile)
+            912 LOAD_FAST                5 (cand)
+            914 CALL                     1
+            922 POP_JUMP_IF_TRUE         1 (to 926)
+            924 JUMP_BACKWARD           35 (to 856)
+
+ 30     >>  926 LOAD_FAST                5 (cand)
+            928 SWAP                     2
+            930 POP_TOP
+            932 RETURN_VALUE
+
+ 28     >>  934 END_FOR
+
+ 31         936 LOAD_GLOBAL             29 (NULL + FileNotFoundError)
+            946 LOAD_CONST               7 ('motion-map.json was not found')
+            948 CALL                     1
+            956 RAISE_VARARGS            1
+
+======================================================================
+NESTED: load
+======================================================================
+ 34           0 RESUME                   0
+
+ 36           2 LOAD_GLOBAL              0 (_CACHE)
+             12 POP_JUMP_IF_NOT_NONE    91 (to 196)
+
+ 37          14 LOAD_GLOBAL              3 (NULL + open)
+             24 LOAD_GLOBAL              5 (NULL + path)
+             34 CALL                     0
+             42 LOAD_CONST               1 ('utf-8')
+             44 KW_NAMES                 2 (('encoding',))
+             46 CALL                     2
+             54 BEFORE_WITH
+             56 STORE_FAST               0 (fh)
+
+ 38          58 LOAD_GLOBAL              7 (NULL + json)
+             68 LOAD_ATTR                8 (load)
+             88 LOAD_FAST                0 (fh)
+             90 CALL                     1
+             98 STORE_GLOBAL             0 (_CACHE)
+
+ 37         100 LOAD_CONST               0 (None)
+            102 LOAD_CONST               0 (None)
+            104 LOAD_CONST               0 (None)
+            106 CALL                     2
+            114 POP_TOP
+
+ 39     >>  116 LOAD_GLOBAL             10 (os)
+            126 LOAD_ATTR               12 (environ)
+            146 LOAD_ATTR               15 (NULL|self + setdefault)
+            166 LOAD_CONST               3 ('MODMAKER_MOTION_MAP')
+            168 LOAD_GLOBAL              5 (NULL + path)
+            178 CALL                     0
+            186 CALL                     2
+            194 POP_TOP
+
+ 40     >>  196 LOAD_GLOBAL              0 (_CACHE)
+            206 RETURN_VALUE
+
+ 37     >>  208 PUSH_EXC_INFO
+            210 WITH_EXCEPT_START
+            212 POP_JUMP_IF_TRUE         1 (to 216)
+            214 RERAISE                  2
+        >>  216 POP_TOP
+            218 POP_EXCEPT
+            220 POP_TOP
+            222 POP_TOP
+            224 JUMP_BACKWARD           55 (to 116)
+        >>  226 COPY                     3
+            228 POP_EXCEPT
+            230 RERAISE                  1
+ExceptionTable:
+  56 to 98 -> 208 [1] lasti
+  208 to 216 -> 226 [3] lasti
+
+======================================================================
+NESTED: speeds
+======================================================================
+ 43           0 RESUME                   0
+
+ 45           2 LOAD_GLOBAL              1 (NULL + load)
+             12 CALL                     0
+             20 STORE_FAST               4 (m)
+
+ 46          22 LOAD_FAST                4 (m)
+             24 LOAD_CONST               1 ('groups')
+             26 BINARY_SUBSCR
+             30 LOAD_FAST                0 (group)
+             32 BINARY_SUBSCR
+             36 STORE_FAST               5 (g)
+
+ 47          38 LOAD_GLOBAL              3 (NULL + float)
+             48 LOAD_FAST                1 (distance_m)
+             50 CALL                     1
+             58 STORE_FAST               6 (d)
+
+ 48          60 LOAD_FAST                2 (drag)
+             62 POP_JUMP_IF_NOT_NONE     2 (to 68)
+             64 LOAD_CONST               2 (1.0)
+             66 JUMP_FORWARD            10 (to 88)
+        >>   68 LOAD_GLOBAL              3 (NULL + float)
+             78 LOAD_FAST                2 (drag)
+             80 CALL                     1
+        >>   88 STORE_FAST               2 (drag)
+
+ 49          90 LOAD_GLOBAL              3 (NULL + float)
+            100 LOAD_FAST                5 (g)
+            102 LOAD_CONST               3 ('k')
+            104 BINARY_SUBSCR
+            108 CALL                     1
+            116 LOAD_FAST                5 (g)
+            118 LOAD_ATTR                5 (NULL|self + get)
+            138 LOAD_CONST               4 ('kFrom')
+            140 CALL                     1
+            148 LOAD_CONST               5 ('sparkDrag')
+            150 COMPARE_OP              40 (==)
+            154 POP_JUMP_IF_FALSE        2 (to 160)
+            156 LOAD_FAST                2 (drag)
+            158 JUMP_FORWARD             1 (to 162)
+        >>  160 LOAD_CONST               2 (1.0)
+        >>  162 BINARY_OP                5 (*)
+            166 STORE_FAST               7 (k)
+
+ 50         168 LOAD_FAST                3 (life)
+            170 POP_JUMP_IF_NOT_NONE    36 (to 244)
+            172 LOAD_GLOBAL              3 (NULL + float)
+            182 LOAD_FAST                5 (g)
+            184 LOAD_ATTR                5 (NULL|self + get)
+            204 LOAD_CONST               6 ('T')
+            206 CALL                     1
+            214 POP_JUMP_IF_NONE         5 (to 226)
+            216 LOAD_FAST                5 (g)
+            218 LOAD_CONST               6 ('T')
+            220 BINARY_SUBSCR
+            224 JUMP_FORWARD             4 (to 234)
+        >>  226 LOAD_FAST                5 (g)
+            228 LOAD_CONST               7 ('defaultT')
+            230 BINARY_SUBSCR
+        >>  234 CALL                     1
+            242 JUMP_FORWARD            10 (to 264)
+        >>  244 LOAD_GLOBAL              3 (NULL + float)
+            254 LOAD_FAST                3 (life)
+            256 CALL                     1
+        >>  264 STORE_FAST               8 (t)
+
+ 51         266 LOAD_FAST                7 (k)
+            268 LOAD_CONST               8 (0)
+            270 COMPARE_OP              26 (<=)
+            274 POP_JUMP_IF_TRUE         5 (to 286)
+            276 LOAD_FAST                8 (t)
+            278 LOAD_CONST               8 (0)
+            280 COMPARE_OP              26 (<=)
+            284 POP_JUMP_IF_FALSE       17 (to 320)
+
+ 52     >>  286 LOAD_GLOBAL              7 (NULL + ValueError)
+            296 LOAD_FAST                5 (g)
+            298 LOAD_CONST               9 ('flag')
+            300 BINARY_SUBSCR
+            304 FORMAT_VALUE             0
+            306 LOAD_CONST              10 (': drag and life must be above 0')
+            308 BUILD_STRING             2
+            310 CALL                     1
+            318 RAISE_VARARGS            1
+
+ 53     >>  320 LOAD_FAST                5 (g)
+            322 LOAD_ATTR                5 (NULL|self + get)
+            342 LOAD_CONST              11 ('snap')
+            344 CALL                     1
+            352 COPY                     1
+            354 POP_JUMP_IF_TRUE         2 (to 360)
+            356 POP_TOP
+            358 BUILD_MAP                0
+        >>  360 STORE_FAST               9 (snap)
+
+ 54         362 LOAD_FAST                9 (snap)
+            364 POP_JUMP_IF_FALSE       94 (to 554)
+            366 LOAD_GLOBAL              9 (NULL + abs)
+            376 LOAD_FAST                6 (d)
+            378 LOAD_GLOBAL              3 (NULL + float)
+            388 LOAD_FAST                9 (snap)
+            390 LOAD_CONST              12 ('D')
+            392 BINARY_SUBSCR
+            396 CALL                     1
+            404 BINARY_OP               10 (-)
+            408 CALL                     1
+            416 LOAD_CONST              13 (1e-06)
+            418 COMPARE_OP              26 (<=)
+            422 POP_JUMP_IF_FALSE       65 (to 554)
+            424 LOAD_GLOBAL              9 (NULL + abs)
+            434 LOAD_FAST                2 (drag)
+            436 LOAD_GLOBAL              3 (NULL + float)
+            446 LOAD_FAST                9 (snap)
+            448 LOAD_CONST              14 ('drag')
+            450 BINARY_SUBSCR
+            454 CALL                     1
+            462 BINARY_OP               10 (-)
+            466 CALL                     1
+            474 LOAD_CONST              13 (1e-06)
+            476 COMPARE_OP              26 (<=)
+            480 POP_JUMP_IF_FALSE       36 (to 554)
+
+ 55         482 LOAD_GLOBAL              3 (NULL + float)
+            492 LOAD_FAST                9 (snap)
+            494 LOAD_CONST              15 ('min')
+            496 BINARY_SUBSCR
+            500 CALL                     1
+            508 LOAD_GLOBAL              3 (NULL + float)
+            518 LOAD_FAST                9 (snap)
+            520 LOAD_CONST              16 ('max')
+            522 BINARY_SUBSCR
+            526 CALL                     1
+            534 STORE_FAST              11 (hi)
+            536 STORE_FAST              10 (lo)
+
+ 56         538 LOAD_FAST               10 (lo)
+            540 LOAD_FAST               11 (hi)
+            542 LOAD_CONST              17 (True)
+            544 LOAD_CONST              18 (False)
+            546 LOAD_FAST                7 (k)
+            548 LOAD_FAST                8 (t)
+            550 BUILD_TUPLE              6
+            552 RETURN_VALUE
+
+ 57     >>  554 LOAD_FAST                6 (d)
+            556 LOAD_FAST                7 (k)
+            558 BINARY_OP                5 (*)
+            562 LOAD_CONST               2 (1.0)
+            564 LOAD_GLOBAL             11 (NULL + math)
+            574 LOAD_ATTR               12 (exp)
+            594 LOAD_FAST                7 (k)
+            596 UNARY_NEGATIVE
+            598 LOAD_FAST                8 (t)
+            600 BINARY_OP                5 (*)
+            604 CALL                     1
+            612 BINARY_OP               10 (-)
+            616 BINARY_OP               11 (/)
+            620 STORE_FAST              12 (v)
+
+ 58         622 LOAD_FAST               12 (v)
+            624 LOAD_GLOBAL              3 (NULL + float)
+            634 LOAD_FAST                4 (m)
+            636 LOAD_CONST              19 ('ratio')
+            638 BINARY_SUBSCR
+            642 LOAD_CONST              15 ('min')
+            644 BINARY_SUBSCR
+            648 CALL                     1
+            656 BINARY_OP                5 (*)
+            660 STORE_FAST              10 (lo)
+
+ 59         662 LOAD_FAST               12 (v)
+            664 LOAD_GLOBAL              3 (NULL + float)
+            674 LOAD_FAST                4 (m)
+            676 LOAD_CONST              19 ('ratio')
+            678 BINARY_SUBSCR
+            682 LOAD_CONST              16 ('max')
+            684 BINARY_SUBSCR
+            688 CALL                     1
+            696 BINARY_OP                5 (*)
+            700 STORE_FAST              11 (hi)
+
+ 60         702 LOAD_GLOBAL             15 (NULL + max)
+            712 LOAD_FAST               10 (lo)
+            714 LOAD_FAST               11 (hi)
+            716 CALL                     2
+            724 LOAD_GLOBAL              3 (NULL + float)
+            734 LOAD_FAST                4 (m)
+            736 LOAD_CONST              20 ('riskyAboveMps')
+            738 BINARY_SUBSCR
+            742 CALL                     1
+            750 COMPARE_OP              68 (>)
+            754 STORE_FAST              13 (risky)
+
+ 61         756 LOAD_CONST              21 (<code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\motionmap.py", line 61>)
+            758 MAKE_FUNCTION            0
+            760 LOAD_FAST                4 (m)
+            762 LOAD_CONST              22 ('clampMps')
+            764 BINARY_SUBSCR
+            768 GET_ITER
+            770 CALL                     0
+            778 UNPACK_SEQUENCE          2
+            782 STORE_FAST              14 (c0)
+            784 STORE_FAST              15 (c1)
+
+ 62         786 LOAD_GLOBAL             17 (NULL + min)
+            796 LOAD_GLOBAL             15 (NULL + max)
+            806 LOAD_FAST               10 (lo)
+            808 LOAD_FAST               14 (c0)
+            810 CALL                     2
+            818 LOAD_FAST               15 (c1)
+            820 CALL                     2
+            828 STORE_FAST              10 (lo)
+
+ 63         830 LOAD_GLOBAL             17 (NULL + min)
+            840 LOAD_GLOBAL             15 (NULL + max)
+            850 LOAD_FAST               11 (hi)
+            852 LOAD_FAST               14 (c0)
+            854 CALL                     2
+            862 LOAD_FAST               15 (c1)
+            864 CALL                     2
+            872 STORE_FAST              11 (hi)
+
+ 64         874 LOAD_FAST               10 (lo)
+            876 LOAD_FAST               11 (hi)
+            878 LOAD_CONST              18 (False)
+            880 LOAD_FAST               13 (risky)
+            882 LOAD_FAST                7 (k)
+            884 LOAD_FAST                8 (t)
+            886 BUILD_TUPLE              6
+            888 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\motionmap.py", line 61>:
+ 61           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (x)
+             14 LOAD_GLOBAL              1 (NULL + float)
+             24 LOAD_FAST                1 (x)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+======================================================================
+NESTED: speeds.speeds.<locals>.<genexpr>
+======================================================================
+ 61           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (x)
+             14 LOAD_GLOBAL              1 (NULL + float)
+             24 LOAD_FAST                1 (x)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti

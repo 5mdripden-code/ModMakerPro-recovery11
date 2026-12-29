@@ -1,0 +1,13 @@
+/* 1.9.1: the 20% code after the free 2 hours, above the plans in the licence window (trial-offer.js). A box like .act-buy */
+#act-offer{border-color:rgba(249,115,22,.45);background:rgba(249,115,22,.07)}
+#act-offer .act-buy-t{line-height:1.55}
+#act-offer .act-s{font-size:12.5px;line-height:1.4}
+#act-offer .act-s b{font-weight:600;color:var(--text-2)}
+#act-offer .act-s span{display:inline-block} /* "Not for the Day Pass." goes to the next line in one piece */
+#act-offer-code{padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.08);font-weight:700;letter-spacing:.03em;white-space:nowrap;user-select:all;cursor:text}
+#act-offer .btn{flex:none;height:34px;min-width:104px;justify-content:center;font-size:12.5px}
+#act-offer .btn.done{border-color:rgba(249,115,22,.45) !important;color:var(--ro-orange-2)}
+#dlg-activate.rs-shopmode #act-offer{order:1}
+/* while it is there: the second line of a reduced price has room, and the window scrolls before it leaves the screen */
+#dlg-activate:has(#act-offer) .pl-p small{line-height:1.3}
+#dlg-activate:has(#act-offer){max-height:calc(100vh - 16px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.12) transparent}

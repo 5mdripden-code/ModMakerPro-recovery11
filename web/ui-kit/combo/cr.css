@@ -1,0 +1,30 @@
+/* v2 (Jay 5:32 AM PT): controls ~66% / preview ~34% */
+.main.ps{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+.main.ps .pv{min-width:0}
+.main.ps .pv canvas{max-height:100%}
+.side-b{gap:10px;padding:10px 14px 14px}
+.stack{columns:2;column-gap:12px}
+.ly{break-inside:avoid;margin:0 0 10px;border:1px solid var(--sp-border);border-radius:12px;background:rgba(0,0,0,.35);padding:8px 10px}
+.ly.off{opacity:.55}.ly.grey{opacity:.35;filter:grayscale(1)}
+.ly-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
+.ly-h .gr{color:var(--sp-dim);cursor:grab;font-size:12px}.ly-h .sp{flex:1}
+.ly .knob{grid-template-columns:120px 1fr 96px;min-height:30px;gap:6px}
+.ly .knob .l{font-size:11.5px}.ly .knob input[type=range]{width:100%;accent-color:#d4d7dd}
+.ly .why{font-size:10.5px;color:var(--sp-warn);margin-top:4px}
+.gap{font-size:9px;font-weight:800;color:var(--sp-warn);border:1px solid var(--warn-edge);border-radius:6px;padding:0 4px;margin-left:4px}
+.lock{font-size:11px;color:var(--sp-text-2);border:1px dashed var(--sp-border-hi);border-radius:8px;padding:3px 8px}
+.sw2{display:flex;align-items:center;gap:6px}.sw2 i{width:26px;height:18px;border-radius:5px;border:1px solid var(--sp-border-hi)}
+.mb{height:8px;border-radius:5px;margin-top:4px}
+.tabs{display:flex;gap:6px;align-items:center}.tabs .sp{flex:1}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc2{border:1px solid var(--sp-border-hi);border-radius:12px;padding:10px;background:rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px}
+.pc2 b{font-size:14px}.pc2 .ing{font-size:11px;color:var(--sp-text-2);line-height:1.4}
+.drop{border:2px dashed var(--sp-border-hi);border-radius:14px;padding:22px;text-align:center;color:var(--sp-text-2)}
+.sheet{font:11.5px/1.5 ui-monospace,monospace;background:#000;border:1px solid var(--sp-border);border-radius:10px;padding:10px;white-space:pre;overflow:auto;max-height:330px}
+input.nm{height:34px;border-radius:9px;background:#000;border:1px solid var(--sp-border-hi);color:#fff;padding:0 10px;width:100%}
+/* v2: compact preview header — chips wrap in a row above the budget, no crushed pills */
+.main.ps #pvtop{flex-wrap:wrap;gap:6px}
+.main.ps #pvtop .chips{display:flex;flex-wrap:wrap;gap:4px;width:100%;flex-direction:row}
+.main.ps #pvtop .chip{white-space:nowrap;font-size:11px}
+.main.ps #pvtop .sp{display:none}
+.ly{padding:10px 12px}

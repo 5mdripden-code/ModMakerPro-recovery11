@@ -1,0 +1,63 @@
+ModMaker Pro by StreamProofed
+================================
+
+Download the installer, click Install, then enter your license key, export,
+and install the pack into your own FiveM folder. Packs are client-side: only you see them.
+
+Windows 10/11 64-bit. Double-click ModMakerPro-Setup-1.2.3.exe and click Install.
+ModMaker opens when the install finishes.
+
+The zip is only a fallback. Right-click the zip, choose Extract All, then run
+ModMakerPro.exe from the extracted folder. Do not run it from inside the zip.
+
+1. Download ModMakerPro-Setup-1.2.3.exe from your receipt.
+2. Double-click it and click Install.
+3. ModMaker Pro opens. If you used the zip instead, run ModMakerPro.exe from the extracted folder.
+4. First run copies a few effect templates from your own game folder. Your
+   game files are not changed. Close FiveM while you export or install.
+5. Enter the license key from your receipt email. One key works on one PC.
+   A Day Pass, Weekly, Monthly, and 6-Month key stop working when the plan
+   ends. A Lifetime key does not expire.
+6. Choose colours (and a logo, only if you want one). Export.
+   - Blood FX only: streamproofed_blood.rpf plus bloodfx.dat
+   - Tracers only: streamproofed_tracers.rpf (no bloodfx.dat)
+   - Both: two packs, streamproofed_blood.rpf and streamproofed_tracers.rpf,
+     plus bloodfx.dat. FiveM uses the Blood FX pack first, so it also carries
+     a copy of your tracers.
+   If you do not choose a logo, the pack has no sign.
+
+Install into your own FiveM folder
+----------------------------------
+FiveM folder (typical):
+  %LOCALAPPDATA%\FiveM\FiveM.app
+
+Close FiveM first.
+
+1. Copy the exported .rpf file(s) into:
+     FiveM.app\mods
+   Keep one Blood FX pack: move any other blood FX pack out of mods. Remove
+   streamproofed_fx.rpf if an older ModMaker left it there.
+2. Blood FX packs also include bloodfx.dat. In:
+     FiveM.app\citizen\common\data\effects
+   rename the existing bloodfx.dat to bloodfx.dat.bak, then copy in the new
+   bloodfx.dat.
+3. Start FiveM.
+
+You can use Install to FiveM in the app instead. It makes the same backup.
+
+Remove the pack
+---------------
+Close FiveM.
+
+1. In the app, use Undo. That puts your old files back.
+   Or do it yourself:
+2. Move the ModMaker .rpf out of FiveM.app\mods.
+3. In FiveM.app\citizen\common\data\effects, delete the ModMaker bloodfx.dat
+   and rename bloodfx.dat.bak back to bloodfx.dat.
+4. Start FiveM. A tracers-only pack has no bloodfx.dat to restore.
+
+To use the key on a different PC, deactivate it in the app first.
+
+No refunds once the key is activated.
+
+ModMaker Pro is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.

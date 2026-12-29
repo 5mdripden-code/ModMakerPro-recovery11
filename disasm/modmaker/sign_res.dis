@@ -1,0 +1,195 @@
+"""Sign texture size for a name-tag repaint.
+
+The template slot is 512. killfx resamples the PNG to ``--sign-res``. 1024 is
+sharper and is off until one in-game test. A 256 source is still a repaint of
+``ptfx_sp_sign``: it does not add an event, and it is not the old 128-pixel
+extra-sprite limit.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Sign texture size for a name-tag repaint.\n\nThe template slot is 512. killfx resamples the PNG to ``--sign-res``. 1024 is\nsharper and is off until one in-game test. A 256 source is still a repaint of\n``ptfx_sp_sign``: it does not add an event, and it is not the old 128-pixel\nextra-sprite limit.\n')
+              4 STORE_NAME               0 (__doc__)
+
+  8           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 10          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (os)
+             24 STORE_NAME               3 (os)
+
+ 11          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               4 (('Any', 'Tuple'))
+             30 IMPORT_NAME              4 (typing)
+             32 IMPORT_FROM              5 (Any)
+             34 STORE_NAME               5 (Any)
+             36 IMPORT_FROM              6 (Tuple)
+             38 STORE_NAME               6 (Tuple)
+             40 POP_TOP
+
+ 13          42 LOAD_CONST               5 (512)
+             44 STORE_NAME               7 (DEFAULT)
+
+ 14          46 LOAD_CONST               6 ('MODMAKER_SIGN_RES_1024')
+             48 STORE_NAME               8 (FLAG)
+
+ 15          50 LOAD_CONST               7 ('1024 sign textures stay off until an in-game test. This pack uses 512, the template size.')
+             52 STORE_NAME               9 (_NOTE)
+
+ 18          54 LOAD_CONST              10 (('return', 'bool'))
+             56 LOAD_CONST               8 (<code object allow_1024 at 0x000001EFB8C03770, file "modmaker\sign_res.py", line 18>)
+             58 MAKE_FUNCTION            4 (annotations)
+             60 STORE_NAME              10 (allow_1024)
+
+ 22          62 LOAD_CONST              11 (('requested', 'Any', 'return', 'Tuple[int, str]'))
+             64 LOAD_CONST               9 (<code object resolve at 0x000001EFB87EFB20, file "modmaker\sign_res.py", line 22>)
+             66 MAKE_FUNCTION            4 (annotations)
+             68 STORE_NAME              11 (resolve)
+             70 RETURN_CONST             3 (None)
+
+Disassembly of <code object allow_1024 at 0x000001EFB8C03770, file "modmaker\sign_res.py", line 18>:
+ 18           0 RESUME                   0
+
+ 19           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 LOAD_ATTR                5 (NULL|self + get)
+             52 LOAD_GLOBAL              6 (FLAG)
+             62 CALL                     1
+             70 LOAD_CONST               1 ('1')
+             72 COMPARE_OP              40 (==)
+             76 RETURN_VALUE
+
+Disassembly of <code object resolve at 0x000001EFB87EFB20, file "modmaker\sign_res.py", line 22>:
+ 22           0 RESUME                   0
+
+ 24           2 NOP
+
+ 25           4 LOAD_GLOBAL              1 (NULL + int)
+             14 LOAD_FAST                0 (requested)
+             16 CALL                     1
+             24 STORE_FAST               1 (value)
+
+ 28     >>   26 LOAD_FAST                1 (value)
+             28 LOAD_CONST               1 (1024)
+             30 COMPARE_OP              40 (==)
+             34 POP_JUMP_IF_FALSE       11 (to 58)
+             36 LOAD_GLOBAL              9 (NULL + allow_1024)
+             46 CALL                     0
+             54 POP_JUMP_IF_FALSE        1 (to 58)
+
+ 29          56 RETURN_CONST             2 ((1024, ''))
+
+ 30     >>   58 LOAD_FAST                1 (value)
+             60 LOAD_CONST               1 (1024)
+             62 COMPARE_OP              40 (==)
+             66 POP_JUMP_IF_FALSE       12 (to 92)
+
+ 31          68 LOAD_GLOBAL              6 (DEFAULT)
+             78 LOAD_GLOBAL             10 (_NOTE)
+             88 BUILD_TUPLE              2
+             90 RETURN_VALUE
+
+ 32     >>   92 LOAD_GLOBAL              6 (DEFAULT)
+            102 LOAD_CONST               3 ('')
+            104 BUILD_TUPLE              2
+            106 RETURN_VALUE
+        >>  108 PUSH_EXC_INFO
+
+ 26         110 LOAD_GLOBAL              2 (TypeError)
+            120 LOAD_GLOBAL              4 (ValueError)
+            130 BUILD_TUPLE              2
+            132 CHECK_EXC_MATCH
+            134 POP_JUMP_IF_FALSE        9 (to 154)
+            136 POP_TOP
+
+ 27         138 LOAD_GLOBAL              6 (DEFAULT)
+            148 STORE_FAST               1 (value)
+            150 POP_EXCEPT
+            152 JUMP_BACKWARD           64 (to 26)
+
+ 26     >>  154 RERAISE                  0
+        >>  156 COPY                     3
+            158 POP_EXCEPT
+            160 RERAISE                  1
+ExceptionTable:
+  4 to 24 -> 108 [0]
+  108 to 148 -> 156 [1] lasti
+  154 to 154 -> 156 [1] lasti
+
+======================================================================
+NESTED: allow_1024
+======================================================================
+ 18           0 RESUME                   0
+
+ 19           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 LOAD_ATTR                5 (NULL|self + get)
+             52 LOAD_GLOBAL              6 (FLAG)
+             62 CALL                     1
+             70 LOAD_CONST               1 ('1')
+             72 COMPARE_OP              40 (==)
+             76 RETURN_VALUE
+
+======================================================================
+NESTED: resolve
+======================================================================
+ 22           0 RESUME                   0
+
+ 24           2 NOP
+
+ 25           4 LOAD_GLOBAL              1 (NULL + int)
+             14 LOAD_FAST                0 (requested)
+             16 CALL                     1
+             24 STORE_FAST               1 (value)
+
+ 28     >>   26 LOAD_FAST                1 (value)
+             28 LOAD_CONST               1 (1024)
+             30 COMPARE_OP              40 (==)
+             34 POP_JUMP_IF_FALSE       11 (to 58)
+             36 LOAD_GLOBAL              9 (NULL + allow_1024)
+             46 CALL                     0
+             54 POP_JUMP_IF_FALSE        1 (to 58)
+
+ 29          56 RETURN_CONST             2 ((1024, ''))
+
+ 30     >>   58 LOAD_FAST                1 (value)
+             60 LOAD_CONST               1 (1024)
+             62 COMPARE_OP              40 (==)
+             66 POP_JUMP_IF_FALSE       12 (to 92)
+
+ 31          68 LOAD_GLOBAL              6 (DEFAULT)
+             78 LOAD_GLOBAL             10 (_NOTE)
+             88 BUILD_TUPLE              2
+             90 RETURN_VALUE
+
+ 32     >>   92 LOAD_GLOBAL              6 (DEFAULT)
+            102 LOAD_CONST               3 ('')
+            104 BUILD_TUPLE              2
+            106 RETURN_VALUE
+        >>  108 PUSH_EXC_INFO
+
+ 26         110 LOAD_GLOBAL              2 (TypeError)
+            120 LOAD_GLOBAL              4 (ValueError)
+            130 BUILD_TUPLE              2
+            132 CHECK_EXC_MATCH
+            134 POP_JUMP_IF_FALSE        9 (to 154)
+            136 POP_TOP
+
+ 27         138 LOAD_GLOBAL              6 (DEFAULT)
+            148 STORE_FAST               1 (value)
+            150 POP_EXCEPT
+            152 JUMP_BACKWARD           64 (to 26)
+
+ 26     >>  154 RERAISE                  0
+        >>  156 COPY                     3
+            158 POP_EXCEPT
+            160 RERAISE                  1
+ExceptionTable:
+  4 to 24 -> 108 [0]
+  108 to 148 -> 156 [1] lasti
+  154 to 154 -> 156 [1] lasti

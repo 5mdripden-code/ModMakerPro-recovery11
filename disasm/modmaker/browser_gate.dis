@@ -1,0 +1,288 @@
+"""Keep automated and offscreen runs from opening the real browser.
+
+Dec 27 2026: ModMaker UI tests run the app offscreen. Offscreen Qt cannot open a URL
+("This plugin does not support QPlatformServices::openUrl()"), so Discord sign-in fell
+back to webbrowser.open, which started the PC's real browser on the Discord
+authorization page, again and again.
+
+A run is a test or offscreen run when any of these is true:
+- QT_QPA_PLATFORM is offscreen or minimal (tests/__init__.py and the page helpers set it"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Keep automated and offscreen runs from opening the real browser.\n\nDec 27 2026: ModMaker UI tests run the app offscreen. Offscreen Qt cannot open a URL\n("This plugin does not support QPlatformServices::openUrl()"), so Discord sign-in fell\nback to webbrowser.open, which started the PC\'s real browser on the Discord\nauthorization page, again and again.\n\nA run is a test or offscreen run when any of these is true:\n- QT_QPA_PLATFORM is offscreen or minimal (tests/__init__.py and the page helpers set it),\n- MODMAKER_SELFTEST=1 (the page helpers and --selftest set it),\n- pytest is running in this process (PYTEST_CURRENT_TEST, or pytest imported),\n- MODMAKER_NO_BROWSER=1.\nThe Qt platform name is checked too, so "offscreen:configfile=..." counts.\n\nA customer\'s app runs on the normal Windows platform with none of these set, so\nLogin with Discord still opens the system browser exactly as before.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 18           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 20          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (os)
+             24 STORE_NAME               3 (os)
+
+ 21          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (sys)
+             32 STORE_NAME               4 (sys)
+
+ 23          34 LOAD_CONST               4 (('offscreen', 'minimal'))
+             36 STORE_NAME               5 (_OFFSCREEN)
+
+ 26          38 LOAD_CONST               6 (('return', 'bool'))
+             40 LOAD_CONST               5 (<code object blocked at 0x000001EFB8D20FD0, file "modmaker\browser_gate.py", line 26>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               6 (blocked)
+             46 RETURN_CONST             3 (None)
+
+Disassembly of <code object blocked at 0x000001EFB8D20FD0, file "modmaker\browser_gate.py", line 26>:
+ 26           0 RESUME                   0
+
+ 27           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 STORE_FAST               0 (env)
+
+ 28          34 LOAD_FAST                0 (env)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_CONST               1 ('MODMAKER_NO_BROWSER')
+             58 CALL                     1
+             66 LOAD_CONST               2 ('1')
+             68 COMPARE_OP              40 (==)
+             72 POP_JUMP_IF_FALSE        1 (to 76)
+
+ 29          74 RETURN_CONST             3 (True)
+
+ 30     >>   76 LOAD_FAST                0 (env)
+             78 LOAD_ATTR                5 (NULL|self + get)
+             98 LOAD_CONST               4 ('QT_QPA_PLATFORM')
+            100 CALL                     1
+            108 COPY                     1
+            110 POP_JUMP_IF_TRUE         2 (to 116)
+            112 POP_TOP
+            114 LOAD_CONST               5 ('')
+        >>  116 LOAD_ATTR                7 (NULL|self + split)
+            136 LOAD_CONST               6 (':')
+            138 LOAD_CONST               7 (1)
+            140 CALL                     2
+            148 LOAD_CONST               8 (0)
+            150 BINARY_SUBSCR
+            154 LOAD_ATTR                9 (NULL|self + strip)
+            174 CALL                     0
+            182 LOAD_ATTR               11 (NULL|self + lower)
+            202 CALL                     0
+            210 STORE_FAST               1 (platform)
+
+ 31         212 LOAD_FAST                1 (platform)
+            214 LOAD_GLOBAL             12 (_OFFSCREEN)
+            224 CONTAINS_OP              0
+            226 POP_JUMP_IF_FALSE        1 (to 230)
+
+ 32         228 RETURN_CONST             3 (True)
+
+ 33     >>  230 LOAD_FAST                0 (env)
+            232 LOAD_ATTR                5 (NULL|self + get)
+            252 LOAD_CONST               9 ('MODMAKER_SELFTEST')
+            254 CALL                     1
+            262 LOAD_CONST               2 ('1')
+            264 COMPARE_OP              40 (==)
+            268 POP_JUMP_IF_FALSE        1 (to 272)
+
+ 34         270 RETURN_CONST             3 (True)
+
+ 35     >>  272 LOAD_FAST                0 (env)
+            274 LOAD_ATTR                5 (NULL|self + get)
+            294 LOAD_CONST              10 ('PYTEST_CURRENT_TEST')
+            296 CALL                     1
+            304 POP_JUMP_IF_TRUE        18 (to 342)
+            306 LOAD_CONST              11 ('pytest')
+            308 LOAD_GLOBAL             14 (sys)
+            318 LOAD_ATTR               16 (modules)
+            338 CONTAINS_OP              0
+            340 POP_JUMP_IF_FALSE        1 (to 344)
+
+ 36     >>  342 RETURN_CONST             3 (True)
+
+ 37     >>  344 NOP
+
+ 38         346 LOAD_CONST               8 (0)
+            348 LOAD_CONST              12 (('QGuiApplication',))
+            350 IMPORT_NAME              9 (PySide6.QtGui)
+            352 IMPORT_FROM             10 (QGuiApplication)
+            354 STORE_FAST               2 (QGuiApplication)
+            356 POP_TOP
+
+ 39         358 LOAD_FAST                2 (QGuiApplication)
+            360 LOAD_ATTR               23 (NULL|self + instance)
+            380 CALL                     0
+            388 STORE_FAST               3 (app)
+
+ 40         390 LOAD_FAST                3 (app)
+            392 POP_JUMP_IF_NONE        65 (to 524)
+            394 LOAD_GLOBAL             25 (NULL + str)
+            404 LOAD_FAST                3 (app)
+            406 LOAD_ATTR               27 (NULL|self + platformName)
+            426 CALL                     0
+            434 CALL                     1
+            442 LOAD_ATTR                7 (NULL|self + split)
+            462 LOAD_CONST               6 (':')
+            464 LOAD_CONST               7 (1)
+            466 CALL                     2
+            474 LOAD_CONST               8 (0)
+            476 BINARY_SUBSCR
+            480 LOAD_ATTR               11 (NULL|self + lower)
+            500 CALL                     0
+            508 LOAD_GLOBAL             12 (_OFFSCREEN)
+            518 CONTAINS_OP              0
+            520 POP_JUMP_IF_FALSE        1 (to 524)
+
+ 41         522 RETURN_CONST             3 (True)
+
+ 44     >>  524 RETURN_CONST            13 (False)
+        >>  526 PUSH_EXC_INFO
+
+ 42         528 LOAD_GLOBAL             28 (Exception)
+            538 CHECK_EXC_MATCH
+            540 POP_JUMP_IF_FALSE        3 (to 548)
+            542 POP_TOP
+
+ 43         544 POP_EXCEPT
+
+ 44         546 RETURN_CONST            13 (False)
+
+ 42     >>  548 RERAISE                  0
+        >>  550 COPY                     3
+            552 POP_EXCEPT
+            554 RERAISE                  1
+ExceptionTable:
+  346 to 520 -> 526 [0]
+  526 to 542 -> 550 [1] lasti
+  548 to 548 -> 550 [1] lasti
+
+======================================================================
+NESTED: blocked
+======================================================================
+ 26           0 RESUME                   0
+
+ 27           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 STORE_FAST               0 (env)
+
+ 28          34 LOAD_FAST                0 (env)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_CONST               1 ('MODMAKER_NO_BROWSER')
+             58 CALL                     1
+             66 LOAD_CONST               2 ('1')
+             68 COMPARE_OP              40 (==)
+             72 POP_JUMP_IF_FALSE        1 (to 76)
+
+ 29          74 RETURN_CONST             3 (True)
+
+ 30     >>   76 LOAD_FAST                0 (env)
+             78 LOAD_ATTR                5 (NULL|self + get)
+             98 LOAD_CONST               4 ('QT_QPA_PLATFORM')
+            100 CALL                     1
+            108 COPY                     1
+            110 POP_JUMP_IF_TRUE         2 (to 116)
+            112 POP_TOP
+            114 LOAD_CONST               5 ('')
+        >>  116 LOAD_ATTR                7 (NULL|self + split)
+            136 LOAD_CONST               6 (':')
+            138 LOAD_CONST               7 (1)
+            140 CALL                     2
+            148 LOAD_CONST               8 (0)
+            150 BINARY_SUBSCR
+            154 LOAD_ATTR                9 (NULL|self + strip)
+            174 CALL                     0
+            182 LOAD_ATTR               11 (NULL|self + lower)
+            202 CALL                     0
+            210 STORE_FAST               1 (platform)
+
+ 31         212 LOAD_FAST                1 (platform)
+            214 LOAD_GLOBAL             12 (_OFFSCREEN)
+            224 CONTAINS_OP              0
+            226 POP_JUMP_IF_FALSE        1 (to 230)
+
+ 32         228 RETURN_CONST             3 (True)
+
+ 33     >>  230 LOAD_FAST                0 (env)
+            232 LOAD_ATTR                5 (NULL|self + get)
+            252 LOAD_CONST               9 ('MODMAKER_SELFTEST')
+            254 CALL                     1
+            262 LOAD_CONST               2 ('1')
+            264 COMPARE_OP              40 (==)
+            268 POP_JUMP_IF_FALSE        1 (to 272)
+
+ 34         270 RETURN_CONST             3 (True)
+
+ 35     >>  272 LOAD_FAST                0 (env)
+            274 LOAD_ATTR                5 (NULL|self + get)
+            294 LOAD_CONST              10 ('PYTEST_CURRENT_TEST')
+            296 CALL                     1
+            304 POP_JUMP_IF_TRUE        18 (to 342)
+            306 LOAD_CONST              11 ('pytest')
+            308 LOAD_GLOBAL             14 (sys)
+            318 LOAD_ATTR               16 (modules)
+            338 CONTAINS_OP              0
+            340 POP_JUMP_IF_FALSE        1 (to 344)
+
+ 36     >>  342 RETURN_CONST             3 (True)
+
+ 37     >>  344 NOP
+
+ 38         346 LOAD_CONST               8 (0)
+            348 LOAD_CONST              12 (('QGuiApplication',))
+            350 IMPORT_NAME              9 (PySide6.QtGui)
+            352 IMPORT_FROM             10 (QGuiApplication)
+            354 STORE_FAST               2 (QGuiApplication)
+            356 POP_TOP
+
+ 39         358 LOAD_FAST                2 (QGuiApplication)
+            360 LOAD_ATTR               23 (NULL|self + instance)
+            380 CALL                     0
+            388 STORE_FAST               3 (app)
+
+ 40         390 LOAD_FAST                3 (app)
+            392 POP_JUMP_IF_NONE        65 (to 524)
+            394 LOAD_GLOBAL             25 (NULL + str)
+            404 LOAD_FAST                3 (app)
+            406 LOAD_ATTR               27 (NULL|self + platformName)
+            426 CALL                     0
+            434 CALL                     1
+            442 LOAD_ATTR                7 (NULL|self + split)
+            462 LOAD_CONST               6 (':')
+            464 LOAD_CONST               7 (1)
+            466 CALL                     2
+            474 LOAD_CONST               8 (0)
+            476 BINARY_SUBSCR
+            480 LOAD_ATTR               11 (NULL|self + lower)
+            500 CALL                     0
+            508 LOAD_GLOBAL             12 (_OFFSCREEN)
+            518 CONTAINS_OP              0
+            520 POP_JUMP_IF_FALSE        1 (to 524)
+
+ 41         522 RETURN_CONST             3 (True)
+
+ 44     >>  524 RETURN_CONST            13 (False)
+        >>  526 PUSH_EXC_INFO
+
+ 42         528 LOAD_GLOBAL             28 (Exception)
+            538 CHECK_EXC_MATCH
+            540 POP_JUMP_IF_FALSE        3 (to 548)
+            542 POP_TOP
+
+ 43         544 POP_EXCEPT
+
+ 44         546 RETURN_CONST            13 (False)
+
+ 42     >>  548 RERAISE                  0
+        >>  550 COPY                     3
+            552 POP_EXCEPT
+            554 RERAISE                  1
+ExceptionTable:
+  346 to 520 -> 526 [0]
+  526 to 542 -> 550 [1] lasti
+  548 to 548 -> 550 [1] lasti

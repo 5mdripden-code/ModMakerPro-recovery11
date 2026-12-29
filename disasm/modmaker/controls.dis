@@ -1,0 +1,964 @@
+"""Every slider's range, step and default (web/ui-kit/controls.json), for the host and the page.
+
+    python -m modmaker.controls --write-js     rewrite web/ui-kit/controls.js from controls.json
+    python -m modmaker.controls --check        exit 1 when controls.js is out of date
+"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ("Every slider's range, step and default (web/ui-kit/controls.json), for the host and the page.\n\n    python -m modmaker.controls --write-js     rewrite web/ui-kit/controls.js from controls.json\n    python -m modmaker.controls --check        exit 1 when controls.js is out of date\n")
+              6 STORE_NAME               0 (__doc__)
+
+  6           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+  8          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (json)
+             26 STORE_NAME               3 (json)
+
+  9          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (os)
+             34 STORE_NAME               4 (os)
+
+ 10          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               3 (None)
+             40 IMPORT_NAME              5 (sys)
+             42 STORE_NAME               5 (sys)
+
+ 11          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               4 (('Any', 'Dict', 'Optional'))
+             48 IMPORT_NAME              6 (typing)
+             50 IMPORT_FROM              7 (Any)
+             52 STORE_NAME               7 (Any)
+             54 IMPORT_FROM              8 (Dict)
+             56 STORE_NAME               8 (Dict)
+             58 IMPORT_FROM              9 (Optional)
+             60 STORE_NAME               9 (Optional)
+             62 POP_TOP
+
+ 13          64 BUILD_MAP                0
+             66 STORE_NAME              10 (_cache)
+             68 LOAD_CONST               5 ('Dict[str, Any]')
+             70 LOAD_NAME               11 (__annotations__)
+             72 LOAD_CONST               6 ('_cache')
+             74 STORE_SUBSCR
+
+ 16          78 LOAD_CONST              17 (('return', 'str'))
+             80 LOAD_CONST               7 (<code object _kit_dir at 0x000001EFB8C556B0, file "modmaker\controls.py", line 16>)
+             82 MAKE_FUNCTION            4 (annotations)
+             84 STORE_NAME              12 (_kit_dir)
+
+ 21          86 LOAD_CONST              18 ((None,))
+             88 LOAD_CONST              19 (('kit_dir', 'Optional[str]', 'return', 'str'))
+             90 LOAD_CONST               8 (<code object path at 0x000001EFB8C557D0, file "modmaker\controls.py", line 21>)
+             92 MAKE_FUNCTION            5 (defaults, annotations)
+             94 STORE_NAME              13 (path)
+
+ 25          96 LOAD_CONST              18 ((None,))
+             98 LOAD_CONST              20 (('kit_dir', 'Optional[str]', 'return', 'Dict[str, Dict[str, Any]]'))
+            100 LOAD_CONST               9 (<code object load at 0x000001EFB8C641D0, file "modmaker\controls.py", line 25>)
+            102 MAKE_FUNCTION            5 (defaults, annotations)
+            104 STORE_NAME              14 (load)
+
+ 33         106 LOAD_CONST              21 (('control', 'str', 'return', 'Dict[str, Any]'))
+            108 LOAD_CONST              10 (<code object spec at 0x000001EFB8BAC9D0, file "modmaker\controls.py", line 33>)
+            110 MAKE_FUNCTION            4 (annotations)
+            112 STORE_NAME              15 (spec)
+
+ 37         114 LOAD_CONST              22 (('control', 'str', 'return', 'Any'))
+            116 LOAD_CONST              11 (<code object default at 0x000001EFB8BAFE50, file "modmaker\controls.py", line 37>)
+            118 MAKE_FUNCTION            4 (annotations)
+            120 STORE_NAME              16 (default)
+
+ 41         122 LOAD_CONST              18 ((None,))
+            124 LOAD_CONST              23 (('control', 'str', 'value', 'Any', 'fallback', 'Any', 'return', 'float'))
+            126 LOAD_CONST              12 (<code object clamp at 0x000001EFB878F670, file "modmaker\controls.py", line 41>)
+            128 MAKE_FUNCTION            5 (defaults, annotations)
+            130 STORE_NAME              17 (clamp)
+
+ 53         132 LOAD_CONST              24 (('return', 'Dict[str, Any]'))
+            134 LOAD_CONST              13 (<code object defaults at 0x000001EFB8C4CAE0, file "modmaker\controls.py", line 53>)
+            136 MAKE_FUNCTION            4 (annotations)
+            138 STORE_NAME              18 (defaults)
+
+ 57         140 LOAD_CONST              18 ((None,))
+            142 LOAD_CONST              19 (('kit_dir', 'Optional[str]', 'return', 'str'))
+            144 LOAD_CONST              14 (<code object js_text at 0x000001EFB8C3DDF0, file "modmaker\controls.py", line 57>)
+            146 MAKE_FUNCTION            5 (defaults, annotations)
+            148 STORE_NAME              19 (js_text)
+
+ 63         150 LOAD_CONST              18 ((None,))
+            152 LOAD_CONST              25 (('return', 'int'))
+            154 LOAD_CONST              15 (<code object main at 0x000001EFB8D7C780, file "modmaker\controls.py", line 63>)
+            156 MAKE_FUNCTION            5 (defaults, annotations)
+            158 STORE_NAME              20 (main)
+
+ 84         160 LOAD_NAME               21 (__name__)
+            162 LOAD_CONST              16 ('__main__')
+            164 COMPARE_OP              40 (==)
+            168 POP_JUMP_IF_FALSE       24 (to 218)
+
+ 85         170 PUSH_NULL
+            172 LOAD_NAME                5 (sys)
+            174 LOAD_ATTR               44 (exit)
+            194 PUSH_NULL
+            196 LOAD_NAME               20 (main)
+            198 CALL                     0
+            206 CALL                     1
+            214 POP_TOP
+            216 RETURN_CONST             3 (None)
+
+ 84     >>  218 RETURN_CONST             3 (None)
+
+Disassembly of <code object _kit_dir at 0x000001EFB8C556B0, file "modmaker\controls.py", line 16>:
+ 16           0 RESUME                   0
+
+ 17           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('_kit_root',))
+              6 IMPORT_NAME              0 (modmaker.kitparams)
+              8 IMPORT_FROM              1 (_kit_root)
+             10 STORE_FAST               0 (_kit_root)
+             12 POP_TOP
+
+ 18          14 LOAD_GLOBAL              4 (os)
+             24 LOAD_ATTR                6 (path)
+             44 LOAD_ATTR                9 (NULL|self + join)
+             64 PUSH_NULL
+             66 LOAD_FAST                0 (_kit_root)
+             68 CALL                     0
+             76 LOAD_CONST               3 ('web')
+             78 LOAD_CONST               4 ('ui-kit')
+             80 CALL                     3
+             88 RETURN_VALUE
+
+Disassembly of <code object path at 0x000001EFB8C557D0, file "modmaker\controls.py", line 21>:
+ 21           0 RESUME                   0
+
+ 22           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_FAST                0 (kit_dir)
+             54 COPY                     1
+             56 POP_JUMP_IF_TRUE        10 (to 78)
+             58 POP_TOP
+             60 LOAD_GLOBAL              7 (NULL + _kit_dir)
+             70 CALL                     0
+        >>   78 LOAD_CONST               1 ('controls.json')
+             80 CALL                     2
+             88 RETURN_VALUE
+
+Disassembly of <code object load at 0x000001EFB8C641D0, file "modmaker\controls.py", line 25>:
+ 25           0 RESUME                   0
+
+ 26           2 LOAD_GLOBAL              1 (NULL + path)
+             12 LOAD_FAST                0 (kit_dir)
+             14 CALL                     1
+             22 STORE_FAST               1 (p)
+
+ 27          24 LOAD_FAST                1 (p)
+             26 LOAD_GLOBAL              2 (_cache)
+             36 CONTAINS_OP              1
+             38 POP_JUMP_IF_FALSE       62 (to 164)
+
+ 28          40 LOAD_GLOBAL              5 (NULL + open)
+             50 LOAD_FAST                1 (p)
+             52 LOAD_CONST               1 ('utf-8')
+             54 KW_NAMES                 2 (('encoding',))
+             56 CALL                     2
+             64 BEFORE_WITH
+             66 STORE_FAST               2 (fh)
+
+ 29          68 LOAD_GLOBAL              7 (NULL + json)
+             78 LOAD_ATTR                8 (load)
+             98 LOAD_FAST                2 (fh)
+            100 CALL                     1
+            108 LOAD_CONST               3 ('controls')
+            110 BINARY_SUBSCR
+            114 LOAD_GLOBAL              2 (_cache)
+            124 LOAD_FAST                1 (p)
+            126 STORE_SUBSCR
+
+ 28         130 LOAD_CONST               0 (None)
+            132 LOAD_CONST               0 (None)
+            134 LOAD_CONST               0 (None)
+            136 CALL                     2
+            144 POP_TOP
+
+ 30         146 LOAD_GLOBAL              2 (_cache)
+            156 LOAD_FAST                1 (p)
+            158 BINARY_SUBSCR
+            162 RETURN_VALUE
+        >>  164 LOAD_GLOBAL              2 (_cache)
+            174 LOAD_FAST                1 (p)
+            176 BINARY_SUBSCR
+            180 RETURN_VALUE
+
+ 28     >>  182 PUSH_EXC_INFO
+            184 WITH_EXCEPT_START
+            186 POP_JUMP_IF_TRUE         1 (to 190)
+            188 RERAISE                  2
+        >>  190 POP_TOP
+            192 POP_EXCEPT
+            194 POP_TOP
+            196 POP_TOP
+
+ 30         198 LOAD_GLOBAL              2 (_cache)
+            208 LOAD_FAST                1 (p)
+            210 BINARY_SUBSCR
+            214 RETURN_VALUE
+        >>  216 COPY                     3
+            218 POP_EXCEPT
+            220 RERAISE                  1
+ExceptionTable:
+  66 to 128 -> 182 [1] lasti
+  182 to 190 -> 216 [3] lasti
+
+Disassembly of <code object spec at 0x000001EFB8BAC9D0, file "modmaker\controls.py", line 33>:
+ 33           0 RESUME                   0
+
+ 34           2 LOAD_GLOBAL              1 (NULL + load)
+             12 CALL                     0
+             20 LOAD_FAST                0 (control)
+             22 BINARY_SUBSCR
+             26 RETURN_VALUE
+
+Disassembly of <code object default at 0x000001EFB8BAFE50, file "modmaker\controls.py", line 37>:
+ 37           0 RESUME                   0
+
+ 38           2 LOAD_GLOBAL              1 (NULL + spec)
+             12 LOAD_FAST                0 (control)
+             14 CALL                     1
+             22 LOAD_CONST               1 ('default')
+             24 BINARY_SUBSCR
+             28 RETURN_VALUE
+
+Disassembly of <code object clamp at 0x000001EFB878F670, file "modmaker\controls.py", line 41>:
+ 41           0 RESUME                   0
+
+ 43           2 LOAD_GLOBAL              1 (NULL + spec)
+             12 LOAD_FAST                0 (control)
+             14 CALL                     1
+             22 STORE_FAST               3 (s)
+
+ 44          24 NOP
+
+ 45          26 LOAD_GLOBAL              3 (NULL + float)
+             36 LOAD_FAST                1 (value)
+             38 CALL                     1
+             46 STORE_FAST               4 (v)
+
+ 48     >>   48 LOAD_FAST                4 (v)
+             50 LOAD_FAST                4 (v)
+             52 COMPARE_OP              55 (!=)
+             56 POP_JUMP_IF_FALSE       14 (to 86)
+
+ 49          58 LOAD_GLOBAL              3 (NULL + float)
+             68 LOAD_FAST                3 (s)
+             70 LOAD_CONST               1 ('default')
+             72 BINARY_SUBSCR
+             76 CALL                     1
+             84 STORE_FAST               4 (v)
+
+ 50     >>   86 LOAD_GLOBAL              9 (NULL + min)
+             96 LOAD_GLOBAL              3 (NULL + float)
+            106 LOAD_FAST                3 (s)
+            108 LOAD_CONST               2 ('max')
+            110 BINARY_SUBSCR
+            114 CALL                     1
+            122 LOAD_GLOBAL             11 (NULL + max)
+            132 LOAD_GLOBAL              3 (NULL + float)
+            142 LOAD_FAST                3 (s)
+            144 LOAD_CONST               3 ('min')
+            146 BINARY_SUBSCR
+            150 CALL                     1
+            158 LOAD_FAST                4 (v)
+            160 CALL                     2
+            168 CALL                     2
+            176 RETURN_VALUE
+        >>  178 PUSH_EXC_INFO
+
+ 46         180 LOAD_GLOBAL              4 (TypeError)
+            190 LOAD_GLOBAL              6 (ValueError)
+            200 BUILD_TUPLE              2
+            202 CHECK_EXC_MATCH
+            204 POP_JUMP_IF_FALSE       21 (to 248)
+            206 POP_TOP
+
+ 47         208 LOAD_GLOBAL              3 (NULL + float)
+            218 LOAD_FAST                2 (fallback)
+            220 POP_JUMP_IF_NOT_NONE     5 (to 232)
+            222 LOAD_FAST                3 (s)
+            224 LOAD_CONST               1 ('default')
+            226 BINARY_SUBSCR
+            230 JUMP_FORWARD             1 (to 234)
+        >>  232 LOAD_FAST                2 (fallback)
+        >>  234 CALL                     1
+            242 STORE_FAST               4 (v)
+            244 POP_EXCEPT
+            246 JUMP_BACKWARD          100 (to 48)
+
+ 46     >>  248 RERAISE                  0
+        >>  250 COPY                     3
+            252 POP_EXCEPT
+            254 RERAISE                  1
+ExceptionTable:
+  26 to 46 -> 178 [0]
+  178 to 242 -> 250 [1] lasti
+  248 to 248 -> 250 [1] lasti
+
+Disassembly of <code object defaults at 0x000001EFB8C4CAE0, file "modmaker\controls.py", line 53>:
+ 53           0 RESUME                   0
+
+ 54           2 LOAD_GLOBAL              1 (NULL + load)
+             12 CALL                     0
+             20 LOAD_ATTR                3 (NULL|self + items)
+             40 CALL                     0
+             48 GET_ITER
+             50 LOAD_FAST_AND_CLEAR      0 (k)
+             52 LOAD_FAST_AND_CLEAR      1 (v)
+             54 SWAP                     3
+             56 BUILD_MAP                0
+             58 SWAP                     2
+        >>   60 FOR_ITER                11 (to 86)
+             64 UNPACK_SEQUENCE          2
+             68 STORE_FAST               0 (k)
+             70 STORE_FAST               1 (v)
+             72 LOAD_FAST                0 (k)
+             74 LOAD_FAST                1 (v)
+             76 LOAD_CONST               1 ('default')
+             78 BINARY_SUBSCR
+             82 MAP_ADD                  2
+             84 JUMP_BACKWARD           13 (to 60)
+        >>   86 END_FOR
+             88 SWAP                     3
+             90 STORE_FAST               1 (v)
+             92 STORE_FAST               0 (k)
+             94 RETURN_VALUE
+        >>   96 SWAP                     2
+             98 POP_TOP
+            100 SWAP                     3
+            102 STORE_FAST               1 (v)
+            104 STORE_FAST               0 (k)
+            106 RERAISE                  0
+ExceptionTable:
+  56 to 86 -> 96 [3]
+
+Disassembly of <code object js_text at 0x000001EFB8C3DDF0, file "modmaker\controls.py", line 57>:
+ 57           0 RESUME                   0
+
+ 58           2 LOAD_GLOBAL              1 (NULL + json)
+             12 LOAD_ATTR                2 (dumps)
+             32 LOAD_GLOBAL              5 (NULL + load)
+             42 LOAD_FAST                0 (kit_dir)
+             44 CALL                     1
+             52 LOAD_CONST               1 ((',', ':'))
+             54 LOAD_CONST               2 (False)
+             56 KW_NAMES                 3 (('separators', 'ensure_ascii'))
+             58 CALL                     3
+             66 STORE_FAST               1 (body)
+
+ 59          68 LOAD_CONST               4 ('/* Generated from controls.json by `python -m modmaker.controls --write-js`. Do not edit. */\nwindow.MM_CONTROLS=')
+
+ 60          70 LOAD_FAST                1 (body)
+             72 FORMAT_VALUE             0
+             74 LOAD_CONST               5 (';\n')
+
+ 59          76 BUILD_STRING             3
+             78 RETURN_VALUE
+
+Disassembly of <code object main at 0x000001EFB8D7C780, file "modmaker\controls.py", line 63>:
+ 63           0 RESUME                   0
+
+ 64           2 LOAD_GLOBAL              1 (NULL + list)
+             12 LOAD_FAST                0 (argv)
+             14 POP_JUMP_IF_NOT_NONE    19 (to 54)
+             16 LOAD_GLOBAL              2 (sys)
+             26 LOAD_ATTR                4 (argv)
+             46 LOAD_CONST               1 (1)
+             48 LOAD_CONST               0 (None)
+             50 BINARY_SLICE
+             52 JUMP_FORWARD             1 (to 56)
+        >>   54 LOAD_FAST                0 (argv)
+        >>   56 CALL                     1
+             64 STORE_FAST               1 (args)
+
+ 65          66 LOAD_GLOBAL              6 (os)
+             76 LOAD_ATTR                8 (path)
+             96 LOAD_ATTR               11 (NULL|self + join)
+            116 LOAD_GLOBAL             13 (NULL + _kit_dir)
+            126 CALL                     0
+            134 LOAD_CONST               2 ('controls.js')
+            136 CALL                     2
+            144 STORE_FAST               2 (target)
+
+ 66         146 LOAD_GLOBAL             15 (NULL + js_text)
+            156 CALL                     0
+            164 STORE_FAST               3 (want)
+
+ 67         166 LOAD_CONST               3 ('--write-js')
+            168 LOAD_FAST                1 (args)
+            170 CONTAINS_OP              0
+            172 POP_JUMP_IF_FALSE       56 (to 286)
+
+ 68         174 LOAD_GLOBAL             17 (NULL + open)
+            184 LOAD_FAST                2 (target)
+            186 LOAD_CONST               4 ('w')
+            188 LOAD_CONST               5 ('utf-8')
+            190 LOAD_CONST               6 ('\n')
+            192 KW_NAMES                 7 (('encoding', 'newline'))
+            194 CALL                     4
+            202 BEFORE_WITH
+            204 STORE_FAST               4 (fh)
+
+ 69         206 LOAD_FAST                4 (fh)
+            208 LOAD_ATTR               19 (NULL|self + write)
+            228 LOAD_FAST                3 (want)
+            230 CALL                     1
+            238 POP_TOP
+
+ 68         240 LOAD_CONST               0 (None)
+            242 LOAD_CONST               0 (None)
+            244 LOAD_CONST               0 (None)
+            246 CALL                     2
+            254 POP_TOP
+
+ 70     >>  256 LOAD_GLOBAL             21 (NULL + print)
+            266 LOAD_CONST               8 ('wrote ')
+            268 LOAD_FAST                2 (target)
+            270 FORMAT_VALUE             0
+            272 BUILD_STRING             2
+            274 CALL                     1
+            282 POP_TOP
+
+ 71         284 RETURN_CONST             9 (0)
+
+ 72     >>  286 NOP
+
+ 73         288 LOAD_GLOBAL             17 (NULL + open)
+            298 LOAD_FAST                2 (target)
+            300 LOAD_CONST               5 ('utf-8')
+            302 KW_NAMES                10 (('encoding',))
+            304 CALL                     2
+            312 BEFORE_WITH
+            314 STORE_FAST               4 (fh)
+
+ 74         316 LOAD_FAST                4 (fh)
+            318 LOAD_ATTR               23 (NULL|self + read)
+            338 CALL                     0
+            346 STORE_FAST               5 (have)
+
+ 73         348 LOAD_CONST               0 (None)
+            350 LOAD_CONST               0 (None)
+            352 LOAD_CONST               0 (None)
+            354 CALL                     2
+            362 POP_TOP
+
+ 77     >>  364 LOAD_FAST_CHECK          5 (have)
+            366 LOAD_FAST                3 (want)
+            368 COMPARE_OP              55 (!=)
+            372 POP_JUMP_IF_FALSE       12 (to 398)
+
+ 78         374 LOAD_GLOBAL             21 (NULL + print)
+            384 LOAD_CONST              12 ('controls.js is out of date: run python -m modmaker.controls --write-js')
+            386 CALL                     1
+            394 POP_TOP
+
+ 79         396 RETURN_CONST             1 (1)
+
+ 80     >>  398 LOAD_GLOBAL             21 (NULL + print)
+            408 LOAD_CONST              13 ('controls.js matches controls.json')
+            410 CALL                     1
+            418 POP_TOP
+
+ 81         420 RETURN_CONST             9 (0)
+
+ 68     >>  422 PUSH_EXC_INFO
+            424 WITH_EXCEPT_START
+            426 POP_JUMP_IF_TRUE         1 (to 430)
+            428 RERAISE                  2
+        >>  430 POP_TOP
+            432 POP_EXCEPT
+            434 POP_TOP
+            436 POP_TOP
+            438 JUMP_BACKWARD           92 (to 256)
+        >>  440 COPY                     3
+            442 POP_EXCEPT
+            444 RERAISE                  1
+
+ 73     >>  446 PUSH_EXC_INFO
+            448 WITH_EXCEPT_START
+            450 POP_JUMP_IF_TRUE         1 (to 454)
+            452 RERAISE                  2
+        >>  454 POP_TOP
+            456 POP_EXCEPT
+            458 POP_TOP
+            460 POP_TOP
+            462 JUMP_BACKWARD           50 (to 364)
+        >>  464 COPY                     3
+            466 POP_EXCEPT
+            468 RERAISE                  1
+        >>  470 PUSH_EXC_INFO
+
+ 75         472 LOAD_GLOBAL             24 (OSError)
+            482 CHECK_EXC_MATCH
+            484 POP_JUMP_IF_FALSE        5 (to 496)
+            486 POP_TOP
+
+ 76         488 LOAD_CONST              11 ('')
+            490 STORE_FAST               5 (have)
+            492 POP_EXCEPT
+            494 JUMP_BACKWARD           66 (to 364)
+
+ 75     >>  496 RERAISE                  0
+        >>  498 COPY                     3
+            500 POP_EXCEPT
+            502 RERAISE                  1
+ExceptionTable:
+  204 to 238 -> 422 [1] lasti
+  288 to 312 -> 470 [0]
+  314 to 346 -> 446 [1] lasti
+  348 to 362 -> 470 [0]
+  422 to 430 -> 440 [3] lasti
+  446 to 454 -> 464 [3] lasti
+  456 to 468 -> 470 [0]
+  470 to 490 -> 498 [1] lasti
+  496 to 496 -> 498 [1] lasti
+
+======================================================================
+NESTED: _kit_dir
+======================================================================
+ 16           0 RESUME                   0
+
+ 17           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('_kit_root',))
+              6 IMPORT_NAME              0 (modmaker.kitparams)
+              8 IMPORT_FROM              1 (_kit_root)
+             10 STORE_FAST               0 (_kit_root)
+             12 POP_TOP
+
+ 18          14 LOAD_GLOBAL              4 (os)
+             24 LOAD_ATTR                6 (path)
+             44 LOAD_ATTR                9 (NULL|self + join)
+             64 PUSH_NULL
+             66 LOAD_FAST                0 (_kit_root)
+             68 CALL                     0
+             76 LOAD_CONST               3 ('web')
+             78 LOAD_CONST               4 ('ui-kit')
+             80 CALL                     3
+             88 RETURN_VALUE
+
+======================================================================
+NESTED: path
+======================================================================
+ 21           0 RESUME                   0
+
+ 22           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_FAST                0 (kit_dir)
+             54 COPY                     1
+             56 POP_JUMP_IF_TRUE        10 (to 78)
+             58 POP_TOP
+             60 LOAD_GLOBAL              7 (NULL + _kit_dir)
+             70 CALL                     0
+        >>   78 LOAD_CONST               1 ('controls.json')
+             80 CALL                     2
+             88 RETURN_VALUE
+
+======================================================================
+NESTED: load
+======================================================================
+ 25           0 RESUME                   0
+
+ 26           2 LOAD_GLOBAL              1 (NULL + path)
+             12 LOAD_FAST                0 (kit_dir)
+             14 CALL                     1
+             22 STORE_FAST               1 (p)
+
+ 27          24 LOAD_FAST                1 (p)
+             26 LOAD_GLOBAL              2 (_cache)
+             36 CONTAINS_OP              1
+             38 POP_JUMP_IF_FALSE       62 (to 164)
+
+ 28          40 LOAD_GLOBAL              5 (NULL + open)
+             50 LOAD_FAST                1 (p)
+             52 LOAD_CONST               1 ('utf-8')
+             54 KW_NAMES                 2 (('encoding',))
+             56 CALL                     2
+             64 BEFORE_WITH
+             66 STORE_FAST               2 (fh)
+
+ 29          68 LOAD_GLOBAL              7 (NULL + json)
+             78 LOAD_ATTR                8 (load)
+             98 LOAD_FAST                2 (fh)
+            100 CALL                     1
+            108 LOAD_CONST               3 ('controls')
+            110 BINARY_SUBSCR
+            114 LOAD_GLOBAL              2 (_cache)
+            124 LOAD_FAST                1 (p)
+            126 STORE_SUBSCR
+
+ 28         130 LOAD_CONST               0 (None)
+            132 LOAD_CONST               0 (None)
+            134 LOAD_CONST               0 (None)
+            136 CALL                     2
+            144 POP_TOP
+
+ 30         146 LOAD_GLOBAL              2 (_cache)
+            156 LOAD_FAST                1 (p)
+            158 BINARY_SUBSCR
+            162 RETURN_VALUE
+        >>  164 LOAD_GLOBAL              2 (_cache)
+            174 LOAD_FAST                1 (p)
+            176 BINARY_SUBSCR
+            180 RETURN_VALUE
+
+ 28     >>  182 PUSH_EXC_INFO
+            184 WITH_EXCEPT_START
+            186 POP_JUMP_IF_TRUE         1 (to 190)
+            188 RERAISE                  2
+        >>  190 POP_TOP
+            192 POP_EXCEPT
+            194 POP_TOP
+            196 POP_TOP
+
+ 30         198 LOAD_GLOBAL              2 (_cache)
+            208 LOAD_FAST                1 (p)
+            210 BINARY_SUBSCR
+            214 RETURN_VALUE
+        >>  216 COPY                     3
+            218 POP_EXCEPT
+            220 RERAISE                  1
+ExceptionTable:
+  66 to 128 -> 182 [1] lasti
+  182 to 190 -> 216 [3] lasti
+
+======================================================================
+NESTED: spec
+======================================================================
+ 33           0 RESUME                   0
+
+ 34           2 LOAD_GLOBAL              1 (NULL + load)
+             12 CALL                     0
+             20 LOAD_FAST                0 (control)
+             22 BINARY_SUBSCR
+             26 RETURN_VALUE
+
+======================================================================
+NESTED: default
+======================================================================
+ 37           0 RESUME                   0
+
+ 38           2 LOAD_GLOBAL              1 (NULL + spec)
+             12 LOAD_FAST                0 (control)
+             14 CALL                     1
+             22 LOAD_CONST               1 ('default')
+             24 BINARY_SUBSCR
+             28 RETURN_VALUE
+
+======================================================================
+NESTED: clamp
+======================================================================
+ 41           0 RESUME                   0
+
+ 43           2 LOAD_GLOBAL              1 (NULL + spec)
+             12 LOAD_FAST                0 (control)
+             14 CALL                     1
+             22 STORE_FAST               3 (s)
+
+ 44          24 NOP
+
+ 45          26 LOAD_GLOBAL              3 (NULL + float)
+             36 LOAD_FAST                1 (value)
+             38 CALL                     1
+             46 STORE_FAST               4 (v)
+
+ 48     >>   48 LOAD_FAST                4 (v)
+             50 LOAD_FAST                4 (v)
+             52 COMPARE_OP              55 (!=)
+             56 POP_JUMP_IF_FALSE       14 (to 86)
+
+ 49          58 LOAD_GLOBAL              3 (NULL + float)
+             68 LOAD_FAST                3 (s)
+             70 LOAD_CONST               1 ('default')
+             72 BINARY_SUBSCR
+             76 CALL                     1
+             84 STORE_FAST               4 (v)
+
+ 50     >>   86 LOAD_GLOBAL              9 (NULL + min)
+             96 LOAD_GLOBAL              3 (NULL + float)
+            106 LOAD_FAST                3 (s)
+            108 LOAD_CONST               2 ('max')
+            110 BINARY_SUBSCR
+            114 CALL                     1
+            122 LOAD_GLOBAL             11 (NULL + max)
+            132 LOAD_GLOBAL              3 (NULL + float)
+            142 LOAD_FAST                3 (s)
+            144 LOAD_CONST               3 ('min')
+            146 BINARY_SUBSCR
+            150 CALL                     1
+            158 LOAD_FAST                4 (v)
+            160 CALL                     2
+            168 CALL                     2
+            176 RETURN_VALUE
+        >>  178 PUSH_EXC_INFO
+
+ 46         180 LOAD_GLOBAL              4 (TypeError)
+            190 LOAD_GLOBAL              6 (ValueError)
+            200 BUILD_TUPLE              2
+            202 CHECK_EXC_MATCH
+            204 POP_JUMP_IF_FALSE       21 (to 248)
+            206 POP_TOP
+
+ 47         208 LOAD_GLOBAL              3 (NULL + float)
+            218 LOAD_FAST                2 (fallback)
+            220 POP_JUMP_IF_NOT_NONE     5 (to 232)
+            222 LOAD_FAST                3 (s)
+            224 LOAD_CONST               1 ('default')
+            226 BINARY_SUBSCR
+            230 JUMP_FORWARD             1 (to 234)
+        >>  232 LOAD_FAST                2 (fallback)
+        >>  234 CALL                     1
+            242 STORE_FAST               4 (v)
+            244 POP_EXCEPT
+            246 JUMP_BACKWARD          100 (to 48)
+
+ 46     >>  248 RERAISE                  0
+        >>  250 COPY                     3
+            252 POP_EXCEPT
+            254 RERAISE                  1
+ExceptionTable:
+  26 to 46 -> 178 [0]
+  178 to 242 -> 250 [1] lasti
+  248 to 248 -> 250 [1] lasti
+
+======================================================================
+NESTED: defaults
+======================================================================
+ 53           0 RESUME                   0
+
+ 54           2 LOAD_GLOBAL              1 (NULL + load)
+             12 CALL                     0
+             20 LOAD_ATTR                3 (NULL|self + items)
+             40 CALL                     0
+             48 GET_ITER
+             50 LOAD_FAST_AND_CLEAR      0 (k)
+             52 LOAD_FAST_AND_CLEAR      1 (v)
+             54 SWAP                     3
+             56 BUILD_MAP                0
+             58 SWAP                     2
+        >>   60 FOR_ITER                11 (to 86)
+             64 UNPACK_SEQUENCE          2
+             68 STORE_FAST               0 (k)
+             70 STORE_FAST               1 (v)
+             72 LOAD_FAST                0 (k)
+             74 LOAD_FAST                1 (v)
+             76 LOAD_CONST               1 ('default')
+             78 BINARY_SUBSCR
+             82 MAP_ADD                  2
+             84 JUMP_BACKWARD           13 (to 60)
+        >>   86 END_FOR
+             88 SWAP                     3
+             90 STORE_FAST               1 (v)
+             92 STORE_FAST               0 (k)
+             94 RETURN_VALUE
+        >>   96 SWAP                     2
+             98 POP_TOP
+            100 SWAP                     3
+            102 STORE_FAST               1 (v)
+            104 STORE_FAST               0 (k)
+            106 RERAISE                  0
+ExceptionTable:
+  56 to 86 -> 96 [3]
+
+======================================================================
+NESTED: js_text
+======================================================================
+ 57           0 RESUME                   0
+
+ 58           2 LOAD_GLOBAL              1 (NULL + json)
+             12 LOAD_ATTR                2 (dumps)
+             32 LOAD_GLOBAL              5 (NULL + load)
+             42 LOAD_FAST                0 (kit_dir)
+             44 CALL                     1
+             52 LOAD_CONST               1 ((',', ':'))
+             54 LOAD_CONST               2 (False)
+             56 KW_NAMES                 3 (('separators', 'ensure_ascii'))
+             58 CALL                     3
+             66 STORE_FAST               1 (body)
+
+ 59          68 LOAD_CONST               4 ('/* Generated from controls.json by `python -m modmaker.controls --write-js`. Do not edit. */\nwindow.MM_CONTROLS=')
+
+ 60          70 LOAD_FAST                1 (body)
+             72 FORMAT_VALUE             0
+             74 LOAD_CONST               5 (';\n')
+
+ 59          76 BUILD_STRING             3
+             78 RETURN_VALUE
+
+======================================================================
+NESTED: main
+======================================================================
+ 63           0 RESUME                   0
+
+ 64           2 LOAD_GLOBAL              1 (NULL + list)
+             12 LOAD_FAST                0 (argv)
+             14 POP_JUMP_IF_NOT_NONE    19 (to 54)
+             16 LOAD_GLOBAL              2 (sys)
+             26 LOAD_ATTR                4 (argv)
+             46 LOAD_CONST               1 (1)
+             48 LOAD_CONST               0 (None)
+             50 BINARY_SLICE
+             52 JUMP_FORWARD             1 (to 56)
+        >>   54 LOAD_FAST                0 (argv)
+        >>   56 CALL                     1
+             64 STORE_FAST               1 (args)
+
+ 65          66 LOAD_GLOBAL              6 (os)
+             76 LOAD_ATTR                8 (path)
+             96 LOAD_ATTR               11 (NULL|self + join)
+            116 LOAD_GLOBAL             13 (NULL + _kit_dir)
+            126 CALL                     0
+            134 LOAD_CONST               2 ('controls.js')
+            136 CALL                     2
+            144 STORE_FAST               2 (target)
+
+ 66         146 LOAD_GLOBAL             15 (NULL + js_text)
+            156 CALL                     0
+            164 STORE_FAST               3 (want)
+
+ 67         166 LOAD_CONST               3 ('--write-js')
+            168 LOAD_FAST                1 (args)
+            170 CONTAINS_OP              0
+            172 POP_JUMP_IF_FALSE       56 (to 286)
+
+ 68         174 LOAD_GLOBAL             17 (NULL + open)
+            184 LOAD_FAST                2 (target)
+            186 LOAD_CONST               4 ('w')
+            188 LOAD_CONST               5 ('utf-8')
+            190 LOAD_CONST               6 ('\n')
+            192 KW_NAMES                 7 (('encoding', 'newline'))
+            194 CALL                     4
+            202 BEFORE_WITH
+            204 STORE_FAST               4 (fh)
+
+ 69         206 LOAD_FAST                4 (fh)
+            208 LOAD_ATTR               19 (NULL|self + write)
+            228 LOAD_FAST                3 (want)
+            230 CALL                     1
+            238 POP_TOP
+
+ 68         240 LOAD_CONST               0 (None)
+            242 LOAD_CONST               0 (None)
+            244 LOAD_CONST               0 (None)
+            246 CALL                     2
+            254 POP_TOP
+
+ 70     >>  256 LOAD_GLOBAL             21 (NULL + print)
+            266 LOAD_CONST               8 ('wrote ')
+            268 LOAD_FAST                2 (target)
+            270 FORMAT_VALUE             0
+            272 BUILD_STRING             2
+            274 CALL                     1
+            282 POP_TOP
+
+ 71         284 RETURN_CONST             9 (0)
+
+ 72     >>  286 NOP
+
+ 73         288 LOAD_GLOBAL             17 (NULL + open)
+            298 LOAD_FAST                2 (target)
+            300 LOAD_CONST               5 ('utf-8')
+            302 KW_NAMES                10 (('encoding',))
+            304 CALL                     2
+            312 BEFORE_WITH
+            314 STORE_FAST               4 (fh)
+
+ 74         316 LOAD_FAST                4 (fh)
+            318 LOAD_ATTR               23 (NULL|self + read)
+            338 CALL                     0
+            346 STORE_FAST               5 (have)
+
+ 73         348 LOAD_CONST               0 (None)
+            350 LOAD_CONST               0 (None)
+            352 LOAD_CONST               0 (None)
+            354 CALL                     2
+            362 POP_TOP
+
+ 77     >>  364 LOAD_FAST_CHECK          5 (have)
+            366 LOAD_FAST                3 (want)
+            368 COMPARE_OP              55 (!=)
+            372 POP_JUMP_IF_FALSE       12 (to 398)
+
+ 78         374 LOAD_GLOBAL             21 (NULL + print)
+            384 LOAD_CONST              12 ('controls.js is out of date: run python -m modmaker.controls --write-js')
+            386 CALL                     1
+            394 POP_TOP
+
+ 79         396 RETURN_CONST             1 (1)
+
+ 80     >>  398 LOAD_GLOBAL             21 (NULL + print)
+            408 LOAD_CONST              13 ('controls.js matches controls.json')
+            410 CALL                     1
+            418 POP_TOP
+
+ 81         420 RETURN_CONST             9 (0)
+
+ 68     >>  422 PUSH_EXC_INFO
+            424 WITH_EXCEPT_START
+            426 POP_JUMP_IF_TRUE         1 (to 430)
+            428 RERAISE                  2
+        >>  430 POP_TOP
+            432 POP_EXCEPT
+            434 POP_TOP
+            436 POP_TOP
+            438 JUMP_BACKWARD           92 (to 256)
+        >>  440 COPY                     3
+            442 POP_EXCEPT
+            444 RERAISE                  1
+
+ 73     >>  446 PUSH_EXC_INFO
+            448 WITH_EXCEPT_START
+            450 POP_JUMP_IF_TRUE         1 (to 454)
+            452 RERAISE                  2
+        >>  454 POP_TOP
+            456 POP_EXCEPT
+            458 POP_TOP
+            460 POP_TOP
+            462 JUMP_BACKWARD           50 (to 364)
+        >>  464 COPY                     3
+            466 POP_EXCEPT
+            468 RERAISE                  1
+        >>  470 PUSH_EXC_INFO
+
+ 75         472 LOAD_GLOBAL             24 (OSError)
+            482 CHECK_EXC_MATCH
+            484 POP_JUMP_IF_FALSE        5 (to 496)
+            486 POP_TOP
+
+ 76         488 LOAD_CONST              11 ('')
+            490 STORE_FAST               5 (have)
+            492 POP_EXCEPT
+            494 JUMP_BACKWARD           66 (to 364)
+
+ 75     >>  496 RERAISE                  0
+        >>  498 COPY                     3
+            500 POP_EXCEPT
+            502 RERAISE                  1
+ExceptionTable:
+  204 to 238 -> 422 [1] lasti
+  288 to 312 -> 470 [0]
+  314 to 346 -> 446 [1] lasti
+  348 to 362 -> 470 [0]
+  422 to 430 -> 440 [3] lasti
+  446 to 454 -> 464 [3] lasti
+  456 to 468 -> 470 [0]
+  470 to 490 -> 498 [1] lasti
+  496 to 496 -> 498 [1] lasti

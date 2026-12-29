@@ -1,0 +1,158 @@
+/* 1.7.6 texture library picker (texlib-picker.js). The orange sign-in reference look (discord-gate.css): #f97316
+   accent, dark card, 18px radius, 42px buttons. px sizes capped with vw/vh so 50/100/150/200 % scaling all fit. */
+.txl-row,.txl-launch{display:flex;align-items:center;gap:10px;margin:10px 0 4px;font:13px/1.35 Inter,"Segoe UI",system-ui,sans-serif;color:#d4d4d8}
+.txl-row-lab{flex:0 0 auto;min-width:64px;color:#a1a1aa;font-size:12px;font-weight:600;letter-spacing:.02em}
+.txl-row-btn{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:4px 12px 4px 5px;border-radius:11px;cursor:pointer;
+  border:1px solid #34343b;background:#18181b;color:#f4f4f5;font:inherit;max-width:100%;min-width:0}
+.txl-row-btn:hover{border-color:#f97316}
+.txl-row-btn:focus-visible,.txl-cell:focus-visible,.txl-rail-i:focus-visible,.txl-go:focus-visible,.txl-alt:focus-visible,.txl-stock:focus-visible,.txl-add:focus-within{outline:2px solid #f97316;outline-offset:2px}
+.txl-row-btn b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.txl-row-btn small{color:#71717a}
+.txl-row-btn em{font-style:normal;color:#f97316;font-weight:600;margin-left:auto;padding-left:6px}
+.txl-row-btn.sm{min-height:32px;padding:4px 14px;margin-left:auto}
+.txl-launch{padding:9px 12px;border-radius:12px;background:#0c0c0e;border:1px solid #232327;flex-wrap:wrap}
+.txl-launch>span{font-weight:700;color:#fafafa}
+.txl-launch>small{color:#a1a1aa}
+.txl-face{position:relative;flex:0 0 auto;width:28px;height:28px;border-radius:8px;overflow:hidden;
+  background:#050506 radial-gradient(circle at 50% 50%,#1b1b20,#050506 70%);border:1px solid #2a2b31;display:inline-block}
+.txl-face i,.txl-face img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain}
+.txl-face i{background-size:contain;background-position:center;background-repeat:no-repeat;background-blend-mode:multiply;
+  -webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.txl-face.stock{display:inline-flex;align-items:center;justify-content:center;background:#1c1917;border-color:#44403c}
+.txl-face.stock b{font-size:9px;letter-spacing:.06em;color:#fdba74}
+.txl-face.empty{background:#111214}
+.txl-face.big{width:100%;height:100%;border-radius:14px}
+/* the sheet */
+html.txl-open{overflow:hidden}
+.txl-scrim{position:fixed;inset:0;z-index:74;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;
+  background:radial-gradient(ellipse at 50% 30%,rgba(249,115,22,.10),rgba(5,5,5,0) 55%),rgba(5,5,6,.9);color:#fafafa;
+  font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif}
+body:not(.native-frame) .txl-scrim{top:40px}
+.txl-scrim *{box-sizing:border-box}
+.txl-card{position:relative;display:flex;flex-direction:column;width:min(1040px,100%);height:min(720px,calc(100vh - 72px));
+  border-radius:18px;background:linear-gradient(180deg,#17181c,#111214);border:1px solid #2a2b31;
+  box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(249,115,22,.08);overflow:hidden}
+.txl-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#f97316,#fb923c 60%,rgba(249,115,22,0))}
+.txl-card.drag{box-shadow:0 0 0 2px #f97316,0 24px 70px rgba(0,0,0,.6)}
+.txl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 12px}
+.txl-head h2{margin:0 0 4px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.txl-head p{margin:0;color:#a1a1aa;font-size:13px}
+.txl-head p b{color:#e4e4e7}
+.txl-x{width:34px;height:34px;border-radius:10px;border:1px solid #34343b;background:#18181b;color:#e4e4e7;font-size:20px;line-height:1;cursor:pointer}
+.txl-x:hover{border-color:#f97316}
+.txl-body{flex:1 1 auto;display:grid;overflow-anchor:none;grid-template-columns:170px minmax(0,1fr) 230px;gap:14px;padding:0 22px;min-height:0}
+.txl-rail{display:flex;flex-direction:column;gap:4px;overflow:auto;padding-bottom:8px}
+.txl-rail-i{display:flex;align-items:center;gap:6px;min-height:34px;padding:6px 10px;border-radius:9px;border:1px solid transparent;
+  background:none;color:#d4d4d8;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.txl-rail-i:hover{background:#18181b}
+.txl-rail-i.on{background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.45);color:#fff;font-weight:600}
+.txl-rail-i small{margin-left:auto;color:#71717a;font-size:11px}
+.txl-dot{width:7px;height:7px;border-radius:50%;background:#f97316;margin-left:auto}
+.txl-main{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+.txl-tools{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.txl-stock,.txl-add{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:5px 12px 5px 6px;border-radius:11px;
+  border:1px solid #34343b;background:#18181b;color:#f4f4f5;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.txl-stock span,.txl-add{flex-direction:row}
+.txl-stock small,.txl-add small{display:block;color:#a1a1aa;font-size:11px}
+.txl-stock.on{border-color:#f97316;background:rgba(249,115,22,.10)}
+.txl-add{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:5px 14px;border-style:dashed;border-color:#f97316}
+.txl-add b{color:#fdba74}
+.txl-q{flex:1 1 180px;min-width:120px;min-height:42px;padding:8px 12px;border-radius:11px;border:1px solid #34343b;background:#0c0c0e;color:#fafafa;font:inherit}
+.txl-q:focus{outline:none;border-color:#f97316}
+.txl-tags{display:flex;gap:6px;flex-wrap:wrap}
+.txl-tag{min-height:26px;padding:2px 10px;border-radius:999px;border:1px solid #34343b;background:#111214;color:#d4d4d8;font:inherit;font-size:12px;cursor:pointer}
+.txl-tag.on{border-color:#f97316;color:#fff;background:rgba(249,115,22,.14)}
+/* 1.8.4 B4 (Jay: "the texture library keeps scrolling all the way to the bottom if u let go and try and stop half way"): the grid is
+   virtual (texlib-picker.js drawGrid: a top pad, the cells in view, a bottom pad, redrawn on every scroll). Chrome's scroll anchoring
+   pinned a cell; the redraw grew the top pad above it, so Chrome scrolled down by that much to keep the cell still, which redrew
+   again ... a chase that ran to the bottom. The grid keeps its own position: no anchoring in it. */
+.txl-grid{flex:1 1 auto;min-height:120px;overflow:auto;overflow-anchor:none;overscroll-behavior:contain;padding:4px;border-radius:12px;background:#0c0c0e;border:1px solid #232327}
+.txl-grid *{overflow-anchor:none}
+.txl-cells{display:grid;gap:10px;justify-content:start}
+.txl-cell{display:flex;flex-direction:column;align-items:center;gap:5px;width:104px;height:124px;padding:6px 6px 4px;border-radius:11px;
+  border:1px solid #232327;background:#111214;color:#d4d4d8;font:inherit;font-size:11px;cursor:pointer;position:relative}
+.txl-cell:hover{border-color:#52525b}
+.txl-cell.on{border-color:#f97316;box-shadow:0 0 0 1px #f97316 inset}
+.txl-cell .txl-face{width:90px;height:90px;border-radius:9px}
+.txl-cell b{font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.txl-cell small{position:absolute;top:8px;left:8px;padding:0 5px;border-radius:5px;background:#f97316;color:#111;font-size:10px;font-weight:700}
+.txl-empty{margin:18px;color:#a1a1aa;font-size:13px}
+.txl-soon{display:flex;flex-direction:column;gap:6px;margin:auto;max-width:360px;padding:22px;border-radius:14px;background:#0c0c0e;border:1px solid #232327;text-align:center}
+.txl-soon b{font-size:15px}
+.txl-soon span{color:#a1a1aa;font-size:13px}
+.txl-err{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.45);color:#fecaca;font-size:13px}
+.txl-err span{flex:1 1 auto;user-select:text;-webkit-user-select:text}
+.txl-copy{flex:0 0 auto;min-height:28px;padding:2px 10px;border-radius:8px;border:1px solid #7f1d1d;background:#18181b;color:#fecaca;font:inherit;font-size:12px;cursor:pointer}
+.txl-note{color:#a1a1aa;font-size:12px}
+.txl-side{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding-bottom:8px}
+.txl-big{width:100%;aspect-ratio:1/1;max-height:min(230px,32vh);border-radius:14px;background:#050506;border:1px solid #232327;display:flex;align-items:center;justify-content:center}
+.txl-big>.txl-face.stock{width:64px;height:64px}
+.txl-name b{display:block;font-size:15px}
+.txl-name small{color:#a1a1aa;font-size:12px}
+.txl-hint{margin:0;color:#a1a1aa;font-size:12px}
+.txl-ctl{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#a1a1aa}
+.txl-ctl output{color:#fafafa;font-weight:600;margin-left:4px}
+.txl-ctl input[type=range]{width:100%;accent-color:#f97316}
+.txl-seg{display:flex;gap:6px}
+.txl-seg>*{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:4px 8px;border-radius:9px;
+  border:1px solid #34343b;background:#18181b;color:#e4e4e7;font:inherit;font-size:12px;cursor:pointer}
+.txl-seg>.on{border-color:#f97316;background:rgba(249,115,22,.12)}
+.txl-seg input[type=color]{width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer}
+.txl-seg [disabled]{opacity:.5;cursor:default}
+.txl-link{align-self:flex-start;background:none;border:0;padding:0;color:#fca5a5;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline}
+.txl-foot{display:flex;justify-content:flex-end;gap:10px;padding:12px 22px 18px;border-top:1px solid #1f1f23}
+.txl-go,.txl-alt{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:120px;padding:10px 16px;border-radius:11px;
+  font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.txl-go{border:1px solid #f97316;background:#f97316;color:#111}
+.txl-go:hover{filter:brightness(1.08)}
+.txl-alt{border:1px solid #34343b;background:#18181b;color:#f4f4f5}
+.txl-alt:hover:not([disabled]){border-color:#f97316}
+.txl-alt[disabled]{opacity:.45;cursor:default}
+/* compact (150 / 200 % on a laptop): the body scrolls as one (the footer stays put), the grid keeps room for two
+   rows of cells, the tags scroll sideways in one line, and the details sit under the grid */
+@media (max-width:860px){ .txl-body{grid-template-columns:132px minmax(0,1fr);grid-template-rows:minmax(300px,1fr) auto;overflow-y:auto;align-content:start}
+  .txl-side{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;overflow:visible}
+  .txl-big{width:120px;height:120px} .txl-side>.txl-name{flex:1 1 160px} .txl-side>.txl-ctl{flex:1 1 180px} }
+@media (max-width:860px),(max-height:620px){ .txl-head{padding:14px 18px 8px} .txl-head p{font-size:12px}
+  .txl-tags{flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:1px 0 3px} .txl-tag{flex:0 0 auto}
+  .txl-main{min-height:300px} .txl-grid{min-height:150px} .txl-foot{padding:10px 18px 12px} }
+@media (max-height:620px) and (min-width:861px){ .txl-body{overflow-y:auto;grid-template-rows:minmax(300px,1fr)} }
+@media (max-width:560px){ .txl-body{grid-template-columns:1fr} .txl-rail{flex-direction:row;flex-wrap:wrap;max-height:84px} }
+/* 1.7.6 texmerge: the imported earlier library under its own heading in the rail (Flash, Marbles, Confetti, Firework) */
+.txl-rail-h{margin:10px 4px 2px;padding-top:8px;border-top:1px solid #27272a;color:#a1a1aa;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;display:flex;flex-direction:column;gap:2px}
+.txl-rail-h small{text-transform:none;letter-spacing:0;font-weight:400;color:#71717a}
+.bfx-lib-merged .txl-row{margin:0}
+/* 1.8.2 multi-texture (Confetti / Marbles): Texture 2 / 3 rows and "+ Add texture" under the card's texture row */
+.txl-mix{display:flex;flex-direction:column;gap:4px;margin:0 0 6px}
+.txl-mix .txl-mix-row{margin:2px 0}
+.txl-mix-x{flex:0 0 auto;width:28px;height:28px;border-radius:8px;border:1px solid #3f3f46;background:#18181b;color:#a1a1aa;
+  font-size:16px;line-height:1;cursor:pointer}
+.txl-mix-x:hover{border-color:#f97316;color:#fdba74}
+.txl-mix-add{align-self:flex-start;display:inline-flex;align-items:baseline;gap:8px;margin-left:74px;padding:6px 12px;border-radius:10px;
+  border:1px dashed #52525b;background:transparent;color:#f97316;font:600 12px/1.3 Inter,"Segoe UI",system-ui,sans-serif;cursor:pointer}
+.txl-mix-add small{color:#71717a;font-weight:500}
+.txl-mix-add:hover{border-color:#f97316}
+.txl-mix-add:focus-visible,.txl-mix-x:focus-visible{outline:2px solid #f97316;outline-offset:2px}
+.txl-mix-note{margin-left:74px;color:#71717a;font-size:11.5px}
+/* 1.8.2 tracer texture library: the tracer's built-in looks above the grid (Stock / Wave / Your word, texlib-picker.js trBuiltins) */
+.txl-builtins{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:0 0 10px}
+.txl-bi-h{align-self:center;color:#a1a1aa;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-right:2px}
+.txl-bi{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:5px 12px 5px 6px;border-radius:11px;cursor:pointer;
+  border:1px solid #34343b;background:#18181b;color:#f4f4f5;font:inherit;text-align:left}
+.txl-bi:hover{border-color:#f97316}
+.txl-bi:focus-visible{outline:2px solid #f97316;outline-offset:2px}
+.txl-bi.on{border-color:#f97316;background:rgba(249,115,22,.10)}
+.txl-bi small{display:block;color:#a1a1aa;font-size:11px}
+.txl-bi-wave i{background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 12 Q4 5 7 12 T13 12 T19 12 T23 12' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/80% 80% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 12 Q4 5 7 12 T13 12 T19 12 T23 12' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/80% 80% no-repeat}
+.txl-face.txl-bi-word{display:inline-flex;align-items:center;justify-content:center}
+.txl-face.txl-bi-word b{position:relative;font-size:11px;font-weight:800;color:#fafafa}
+.txl-big .tl-face{width:100%;height:100%;border-radius:14px}
+.txl-big .tl-face.tex i{width:18px;height:150px}
+/* 1.8.3 exclusive libraries: one category = no rail */
+.txl-body.one{grid-template-columns:minmax(0,1fr) 230px}
+@media (max-width:860px){ .txl-body.one{grid-template-columns:minmax(0,1fr)} }
+/* 1.8.3 Hit Marker picture row (hitmarker.js): the Classic X face */
+.hm-pic .txl-row-btn small{margin-left:6px}
+.txl-face.hm-x{display:inline-flex;align-items:center;justify-content:center;background:#18181b}
+.txl-face.hm-x b{font-size:20px;line-height:1}

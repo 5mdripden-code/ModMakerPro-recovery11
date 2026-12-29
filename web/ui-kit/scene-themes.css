@@ -1,0 +1,94 @@
+/* Preview scene themes and the 360 sky view (scene-themes.js). The theme picture sits under the tracer drawing (#tracer-stage) and over the
+   Blood FX frame; falling particles sit over the tracer. Both only show while the tracer preview is on screen (body[data-trview="1"]). */
+#preview-stage .st-plate{position:absolute;inset:0;z-index:1;background:#05060a center/cover no-repeat;pointer-events:none;overflow:hidden}
+#preview-stage .st-plate::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 45%,rgba(0,0,0,var(--vig,.5)) 100%),linear-gradient(180deg,rgba(11,11,13,.15),rgba(11,11,13,0) 30%,rgba(11,11,13,.35))}
+#preview-stage .st-fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#preview-stage .st-plate[hidden],#preview-stage .st-fx[hidden],.ov-scene[hidden],.ov-scene [hidden],.s360[hidden]{display:none!important}
+
+/* Scene picker + the 360 view button: bottom right of the stage, above the other pickers. Pills when they fit on one row; on a narrow stage
+   (scene-themes.js fit() adds .compact) a drop-down instead, so the picker never covers the scene. */
+.ov-bot>.ov-scene{position:static;align-self:flex-end;pointer-events:auto;max-width:100%}
+.ov-scene{display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:8px}
+.ov-scene .st-sel{display:none}
+.ov-scene.compact #scene-theme{display:none}
+.ov-scene.compact .st-sel:not([hidden]){display:flex}
+.st-bar,.st-sel{display:flex;flex-wrap:nowrap;gap:2px;align-items:center;box-sizing:border-box;background:rgba(11,11,13,.82);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:3px 4px 3px 10px;font:600 11px/1 Inter,system-ui,sans-serif;color:#c9ccd3;white-space:nowrap}
+.st-lab{letter-spacing:.06em;text-transform:uppercase;font-size:10px;color:#8b8f98;margin-right:4px}
+.st-sel select{appearance:none;-webkit-appearance:none;background:#f97316 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%230b0b0d'/%3E%3C/svg%3E") no-repeat right 8px center;color:#0b0b0d;border:0;border-radius:999px;font:inherit;padding:5px 22px 5px 10px;cursor:pointer;max-width:150px}
+.st-sel select:focus-visible{outline:2px solid #f97316;outline-offset:2px}
+.st-bar button,.st-360,.s360-grp button{appearance:none;-webkit-appearance:none;border:0;background:none;margin:0;font:inherit;color:inherit;cursor:pointer;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.st-bar button:hover,.s360-grp button:hover{background:rgba(255,255,255,.08)}
+.st-bar button.on,.s360-grp button.on{background:#f97316;color:#0b0b0d}
+.st-bar button:focus-visible,.st-360:focus-visible,.s360-grp button:focus-visible{outline:2px solid #f97316;outline-offset:2px}
+.st-360{font:600 11px/1 Inter,system-ui,sans-serif;color:#f97316;background:rgba(11,11,13,.82);border:1px solid rgba(249,115,22,.6);padding:8px 12px;flex:none}
+.st-360:hover{background:rgba(249,115,22,.16)}
+
+/* The tracer preview on screen (the Tracers tab, or the tracer controls in the Blood FX builder's Extras step): the overlays stay above the
+   drawing, the Blood FX distance presets and scene picker do not apply (the theme picker replaces it), and the sky / camera pickers only
+   belong to the Sunset 3D scene. Day / Sunset / Night stays on every scene (app.js pickLight): on a picture theme (its own fixed light, no
+   button on) and for Sunset on Classic, a click shows the tracer on the Sunset 3D scene with that sky. */
+body[data-trview="1"] .ov-tl,body[data-trview="1"] .ov-tr,body[data-trview="1"] .ov-bl{z-index:2}
+/* 1.7.5 item 5: the tracer preview has its own Target slider in that corner; the hidden Blood FX distance buttons give it their room
+   (they were visibility:hidden, which kept their width and pushed the slider onto a second line, off the bottom of a 200 % stage) */
+body[data-trview="1"] #preview-distance{display:none!important}
+body[data-trview="1"] #preview-scene{display:none!important}
+body[data-trview="1"]:not([data-trscene="3d"]) #preview-sky,body[data-trview="1"]:not([data-trscene="3d"]) #preview-cam-height,body[data-trview="1"]:not([data-trscene="3d"]) #preview-fov{display:none!important}
+body[data-trview="1"] #preview-figure,body[data-trview="1"] #ped-hint,body[data-trview="1"] #pv-victim-tag,body[data-trview="1"] #preview-shooter-dist,body[data-trview="1"] #preview-stage .mm-rfx-note{display:none!important}
+/* 1.7.5 one tracer preview (Jay: "the other backdrops shouldnt be there"): the tracer preview is always the Sunset 3D scene with the Sunset sky
+   (scene-themes.js TRACER_THEME, tracers-ui.js TRACER_SKY). Day / Sunset / Night and the Sky picker swap that backdrop, so they are not on the
+   tracer preview; they stay on the Blood FX preview. Camera / FOV keep the same backdrop and stay. */
+body[data-trview="1"] #preview-light,body[data-trview="1"] #preview-sky{display:none!important}
+/* the Blood FX sim's source note (app.js renderPreviewHint: 'Simplified preview' / 'Preview uses effects from your own game install') is about the
+   Blood FX sim, not the drawn tracer, and differs per PC: not on the tracer preview (its own 'Simplified preview' note is there) */
+body[data-trview="1"] #preview-src-hint{display:none!important}
+/* no click-to-shoot on the tracer preview (ped-preview.js onClick): no crosshair there */
+body[data-trview="1"] .pv .stage.ped-shoot{cursor:default}
+/* 1.7.5 item 5: the tracer preview's Target distance slider (tracers-ui.js renderTarget: 5-60 m, saved as tracers.targetM). Only on the
+   tracer preview's 3D scene. Orange #f97316 thumb and track in the current look; the orange reskin's own input[type=range] rule is the same
+   colour, so it looks the same under both. The value reads in the light orange the reskin uses for on-states. */
+body:not([data-trview="1"]) #preview-tracer-dist,#preview-tracer-dist[hidden]{display:none!important}
+#preview-tracer-dist input[type=range]{accent-color:#f97316;min-width:120px}
+#preview-tracer-dist output{color:#fdba74}
+/* 1.7.5 item 7: on a small tracer preview stage (UI scale 150-200 % or a small window) the overlays sat on each other: the Camera / FOV
+   rows wrapped up over the Live preview chip, and the caption, the 'Simplified preview' note (realtracers-preview.js: absolute, top 50px)
+   and the Target slider shared one band. The stage is a size container on the tracer preview only (the Blood FX tab is not touched) and two
+   steps keep every overlay clear of the others; sizes stay as they are, only what has no room is left out:
+   - short (< 200 px tall) or narrow (< 421 px): no Camera / FOV rows (they stay on a roomy stage and on Blood FX), no caption (the
+     'Simplified preview' note says it), no Hit chip; the note sits beside the Live chip on the top row, the Target slider on its own row
+     under them in the right corner.
+   - tiny (< 90 px tall or < 281 px wide): no Live chip either; the note top left, the Target slider in the bottom right corner. */
+body[data-trview="1"] #preview-stage{container-type:size;container-name:trstage}
+@container trstage (max-height:199px) or (max-width:420px){
+  body[data-trview="1"] #preview-cam-height,body[data-trview="1"] #preview-fov,body[data-trview="1"] #preview-label,body[data-trview="1"] #preview-hit,body[data-trview="1"] .ov-tr-row{display:none!important}
+  body[data-trview="1"] #preview-live{max-width:112px;overflow:hidden;white-space:nowrap}
+  body[data-trview="1"] #preview-stage .mm-rtr-note{left:134px;top:18px}
+  body[data-trview="1"] #preview-stage .ov-top>.ov-tr{flex-basis:100%}
+}
+@container trstage (max-height:89px) or (max-width:280px){
+  body[data-trview="1"] #preview-stage .ov-top>.ov-tl{display:none}
+  body[data-trview="1"] #preview-stage .ov-top{top:auto;bottom:6px}
+  body[data-trview="1"] #preview-stage .mm-rtr-note{left:14px;top:6px}
+}
+#preview-light [data-value="sunset"][hidden]{display:none!important}
+/* Sunset chip (the Day / Night chips are in brand/rebrand-v2.css): a warm chip between the silver Day and the black Night */
+#preview-light button[data-value=sunset].on{background:linear-gradient(180deg,#ffc58f 0%,#f9944a 45%,#c2410c 100%);color:#0b0b0d;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.2),0 0 12px rgba(249,115,22,.25)}
+
+/* 360 sky view: covers the stage. */
+.s360{position:absolute;inset:0;z-index:9;background:#000;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;border-radius:inherit;overflow:hidden}
+.s360.drag{cursor:grabbing}
+.s360 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.s360-hud{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:600 11px/1 Inter,system-ui,sans-serif;color:#d7d9de;z-index:2}
+.s360-grp{display:flex;gap:2px;background:rgba(11,11,13,.82);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.s360-grp button.mine:not(.on){box-shadow:inset 0 0 0 1px rgba(249,115,22,.6)}
+.s360-x{margin-left:auto}
+.s360-compass{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);font:700 11px/1 Inter,system-ui,sans-serif;color:#fff;background:rgba(11,11,13,.7);padding:6px 12px;border-radius:999px;z-index:2;pointer-events:none;letter-spacing:.06em;white-space:nowrap}
+.s360-info{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font:500 11px/1.35 Inter,system-ui,sans-serif;color:#d7d9de;z-index:2;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.s360-info .s360-hint{white-space:nowrap;color:#f97316;font-weight:600}
+.s360.small .s360-hud{left:8px;right:8px;top:8px;gap:4px}
+.s360.small .s360-grp button{padding:4px 7px}
+.s360.small .s360-info{left:8px;right:8px;bottom:6px}
+.s360.small #sky-360-info{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.s360.small .s360-hint{display:none}
+.s360.small .s360-compass{bottom:26px;padding:4px 9px}
+.s360.tiny .s360-compass{display:none}
+#preview-stage.s360-open>.ov-top,#preview-stage.s360-open>.ov-bot{visibility:hidden}

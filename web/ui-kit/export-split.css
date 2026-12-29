@@ -1,0 +1,37 @@
+/* Split export (export-split.js; mockups/export-two/). Scoped to #dlg-xo (hub + install card) and #export-bar (status pills). Dark theme, AA text. */
+#dlg-xo .ex2-cards .oc{padding:20px 22px}
+#dlg-xo .ex2-cards .h{align-items:flex-start}
+#dlg-xo .k.kept{background:rgba(255,255,255,.07);color:var(--text-2)}
+.ex2-pill{display:inline-flex;align-items:center;gap:5px;flex:none;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+#dlg-xo .h .ex2-pill{margin-left:auto}
+.ex2-pill.inst{background:rgba(212,215,221,.12);border-color:rgba(212,215,221,.42);color:#e6e8ec}
+/* 1.7.5 Q4: the "changes / not exported" pill is .pend. It was .chg, the same class as the dialog's change lists, so #dlg-xo .chg
+   (min-height 72px, shrinkable, scrolling) made the hub pill a tall oval that cut off "1 change · not exported" at every scale. */
+.ex2-pill.pend{background:rgba(212,215,221,.13);border-color:rgba(212,215,221,.45);color:#e6e8ec}
+#dlg-xo .h .ex2-pill{flex:none;min-height:0;max-height:none;overflow:visible}
+/* and on a narrow card (150 / 200 %) the pill goes under the title instead of running past the card edge */
+#dlg-xo .ex2-cards .h{flex-wrap:wrap;row-gap:8px}
+#dlg-xo .ex2-cards .h>div{flex:1 1 160px;min-width:0}   /* the title stays beside the icon; only the pill moves down */
+.ex2-pill.none{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#c9d1dc}
+#dlg-xo .ex2-off{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+#dlg-xo .ex2-off>svg{flex:none;color:var(--text-2)}
+#dlg-xo .ex2-off>div{flex:1;min-width:0}
+#dlg-xo .ex2-off b{display:block;font-size:14px;font-weight:700}
+#dlg-xo .ex2-off small{display:block;font-size:12.5px;color:var(--text-2);margin-top:2px}
+#dlg-xo .ex2-line,#dlg-xo .ex2-one{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(169,173,182,.12);border:1px solid rgba(196,199,206,.38)}
+#dlg-xo .ex2-line>svg,#dlg-xo .ex2-one>svg{flex:none;color:#d7b8ff}
+#dlg-xo .ex2-line b,#dlg-xo .ex2-one b{display:block;font-size:13.5px;font-weight:700;color:var(--text)}
+#dlg-xo .ex2-line small,#dlg-xo .ex2-one small{display:block;font-size:12.5px;color:var(--text-2);margin-top:2px}
+#dlg-xo .ex2-one{margin-top:0;padding:14px 16px}
+#dlg-xo .ex2-one>div{flex:1;min-width:0}
+#dlg-xo .ex2-one .btn{flex:0 0 auto;min-width:160px;height:44px}
+#dlg-xo .ex2-one code,#dlg-xo .ex2-repl code{font-family:var(--mono);font-size:12px;color:var(--text)}
+#dlg-xo .ex2-nothing{margin-top:0}
+#dlg-xo .ex2-why{color:var(--text-2)}
+#dlg-xo .ex2-next{margin-top:0;justify-content:center}
+#dlg-xo .ex2-repl{display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 12px;border-radius:10px;font-size:13px;color:var(--text-2);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+#dlg-xo .ex2-repl b{color:var(--text);font-weight:700}
+#dlg-xo .ex2-repl svg{flex:none;color:var(--text-2)}
+#export-bar .ex2-status{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--text-2)}
+#export-bar .ex2-status .ex2-bl{font-weight:650}
+#export-bar .ex2-status .ex2-pill{height:22px;padding:0 8px;font-size:11.5px;margin-right:6px}

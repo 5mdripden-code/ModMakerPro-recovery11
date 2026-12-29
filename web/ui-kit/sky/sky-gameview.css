@@ -1,0 +1,6 @@
+/* 1.7.6 skysim: the Sky tab's game view HUD (sky/sky-gameview.js). Same pills as the 360 view (scene-themes.css .s360-grp). */
+body.sky-beta-on #sky-360 .s360-x{display:none}            /* on the Sky tab "Game view / All around" replaces Close */
+.s360-gv-mode{margin-left:auto}
+.s360.tiny .s360-gv-count{display:none}                   /* a very short stage (200 % scaling): Tags around stays in the panel */
+.sky-unified .s360-hud [data-g="look"]{display:none}  /* 1.8.6: the view shows the three Sky colours, always: no Sunset / Dark buttons */
+.sky-unified .s360-gv-count{display:none}          /* 1.8.3: one Sky editor (no Cloud Tag builder on the tab): no "4 / 8 around" */

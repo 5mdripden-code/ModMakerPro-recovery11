@@ -1,0 +1,185 @@
+/* ModMaker Pro - orange reskin of the main app (mockup, Dec 14 2026). VISUAL ONLY: no layout, size, spacing or control changes.
+   Load LAST, after reskin.css:   <link rel="stylesheet" href="reskin-orange.css">
+   Values come from web/ui-kit/discord-gate.css (the orange sign-in, 1.7.4) and the combined loading screen (mmui-loading /e-combined):
+   near-black #050506 + soft orange glow at the top, card gradient #17181c -> #111214, border #2a2b31, radius 18px, 3px orange top line,
+   orange #f97316 / #fb923c for primary actions, progress and "on" states, Inter (already the app font). */
+
+:root{
+  --ro-orange:#f97316; --ro-orange-2:#fb923c; --ro-orange-3:#fdba74;
+  --ro-orange-hi:#fd8a3a; --ro-orange-lo:#ea6a0c;
+  --ro-grad:linear-gradient(180deg,#fb923c,#f97316);
+  --ro-grad-h:linear-gradient(90deg,#f97316,#fb923c);
+  --ro-ink:#111111;
+  --ro-bg:#050506; --ro-card-top:#17181c; --ro-card-bot:#111214; --ro-line:#2a2b31;
+  --ro-card:linear-gradient(180deg,var(--ro-card-top),var(--ro-card-bot));
+  --ro-raised:#1c1d22; --ro-raised-2:#24252b; --ro-field:#0c0c0e;
+  --ro-topline:linear-gradient(90deg,#f97316,#fb923c 60%,rgba(249,115,22,0));
+
+  /* 1.6.8 reskin variables -> orange sign-in palette */
+  --rs-edge:#050506; --rs-glow:#0c0b0d; --rs-panel:#141518; --rs-raised:#1c1d22; --rs-raised-2:#24252b; --rs-field:#0c0c0e;
+  --rs-accent:#fb923c;
+  /* brand tokens */
+  --sp-bg:#050506; --sp-bg-pure:#000; --sp-surface:#141518; --sp-raised:#1c1d22; --sp-raised-2:#24252b; --sp-field:#0c0c0e;
+  --sp-glass:rgba(20,21,24,.66);
+  --sp-border:rgba(255,255,255,.08); --sp-border-hi:rgba(255,255,255,.16);
+  --sp-text:#fafafa; --sp-text-2:#c4c4cc; --sp-muted:#a1a1aa; --sp-dim:#8a8a94;
+  --sp-silver-100:#fdba74; --sp-silver-300:#fb923c; --sp-silver-500:#f97316;
+  --sp-accent:var(--ro-orange-2); --sp-accent-hover:var(--ro-orange-3); --sp-accent-press:var(--ro-orange);
+  --sp-accent-soft:rgba(249,115,22,.12); --sp-accent-edge:rgba(249,115,22,.45);
+  --sp-grad-satin:var(--ro-grad);
+  --sp-focus:#fb923c; --sp-focus-ring:0 0 0 2px var(--ro-bg),0 0 0 4px #fb923c;
+  --accent:#fb923c;
+}
+:focus-visible{outline:none !important;box-shadow:0 0 0 2px var(--ro-bg),0 0 0 4px #fb923c !important}
+
+/* ---------- window: near-black with the sign-in's soft orange glow from the top ---------- */
+html{background:var(--ro-bg) !important}
+.win,body{background:radial-gradient(ellipse at 50% 0%,rgba(249,115,22,.10),rgba(5,5,6,0) 55%),var(--ro-bg) !important}
+.tb,#titlebar{background:#000 !important;border-bottom:1px solid rgba(255,255,255,.04) !important;color:#d4d4d8 !important}
+.hd{background:transparent !important}
+.hd::after{background:linear-gradient(90deg,rgba(0,0,0,0),rgba(249,115,22,.55) 50%,rgba(0,0,0,0)) !important}
+.hd-div{background:linear-gradient(rgba(0,0,0,0),rgba(249,115,22,.55),rgba(0,0,0,0)) !important}
+/* faint side crests: crest v2 chrome */
+.sp-crests i{background-image:url(crest-v2-chrome.webp) !important}
+.sp-crests{opacity:.05}
+
+/* header chips */
+#pack-name.proj{background:var(--ro-raised) !important;background-image:none !important;border-color:var(--ro-line) !important}
+#lic-chip.lic{background:var(--ro-raised) !important;border-color:var(--ro-line) !important}
+#lic-chip.lic:hover{border-color:rgba(249,115,22,.5) !important}
+.ib:hover{background:rgba(249,115,22,.10) !important;color:#fff !important}
+span.pro,#app-name .pro{background:var(--ro-grad-h) !important;color:var(--ro-ink) !important}
+
+/* Shop plans: primary orange (same pill) */
+#rs-shop.rs-shop{background:var(--ro-grad) !important;border-color:var(--ro-orange) !important;color:var(--ro-ink) !important;box-shadow:0 0 14px rgba(249,115,22,.28) !important}
+#rs-shop.rs-shop:hover{filter:brightness(1.08)}
+
+/* ---------- module tabs ---------- */
+#modtype-tabs.mt{background:linear-gradient(90deg,rgba(0,0,0,0),rgba(249,115,22,.28) 20%,rgba(249,115,22,.28) 80%,rgba(0,0,0,0)) !important;
+  background-size:100% 1px !important;background-repeat:no-repeat !important;background-position:0 100% !important}
+#modtype-tabs .mt-tab:hover,#modtype-tabs button:hover{color:#f4f4f5 !important}
+#modtype-tabs button.on{color:#fff !important}
+#modtype-tabs button.on::after{background:linear-gradient(90deg,rgba(249,115,22,0),#fb923c 50%,rgba(249,115,22,0)) !important;box-shadow:0 0 10px rgba(249,115,22,.6)}
+span.new,#modtab-tracers-new,#modtab-killfx-new{background:var(--ro-grad-h) !important;color:var(--ro-ink) !important}
+
+/* ---------- cards: sign-in card surface, border, radius, orange top line ---------- */
+.card.pv,#panel.card.pn{position:relative;background:var(--ro-card) !important;border-color:var(--ro-line) !important;border-radius:18px !important;
+  box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(249,115,22,.06) !important}
+.card.pv::before,#panel.card.pn::before{content:"" !important;position:absolute;left:0;right:0;top:0;height:3px !important;border-radius:18px 18px 0 0;
+  background:var(--ro-topline) !important;pointer-events:none;z-index:4;padding:0 !important;inset:0 0 auto 0 !important;-webkit-mask:none !important;mask:none !important}
+#stp-nav.stp-nav,#export-bar.xb{background:rgba(12,12,14,.75) !important;border-color:var(--ro-line) !important}
+section.stp,section.sec,#stp-look.look{background:rgba(255,255,255,.022) !important;border-color:rgba(255,255,255,.07) !important}
+
+/* ---------- primary buttons: orange gradient, dark ink (same size and radius) ---------- */
+.btn.primary,#stp-next.btn.primary,#btn-export.btn.primary,#btn-next-tracers.btn.primary,#btn-tracers-build,.btn.sm.primary,#btn-act-activate,
+#mm-account .btn.primary,.kfx-create,.btn.primary.next{
+  background:var(--ro-grad) !important;border-color:var(--ro-orange) !important;color:var(--ro-ink) !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 18px rgba(249,115,22,.22) !important}
+.btn.primary:hover:not(:disabled),.btn.sm.primary:hover:not(:disabled),#mm-account .btn.primary:hover:not(:disabled){filter:brightness(1.08)}
+.btn.primary:active:not(:disabled){background:linear-gradient(180deg,#f97316,#ea6a0c) !important;filter:none}
+.btn.primary:disabled,.btn.primary[disabled],#btn-export:disabled{background:linear-gradient(180deg,#3a2a20,#2c211b) !important;border-color:#3a2e26 !important;color:#8a7568 !important;box-shadow:none !important;filter:none}
+#btn-export.btn.primary::after,#btn-next-tracers.btn.primary::after{background:linear-gradient(100deg,rgba(0,0,0,0),rgba(255,255,255,.28),rgba(0,0,0,0)) !important}
+
+/* secondary buttons */
+.btn:not(.primary){background:rgba(255,255,255,.035) !important;border-color:#34343b !important}
+.btn:not(.primary):hover:not(:disabled){border-color:var(--ro-orange) !important;color:#fff !important}
+/* 1.7.5 integB: About > Copy log / diagnostics "Copied" state (app.css .about-diag-b .btn.done) keeps its orange edge; the grey
+   !important border above hid it and left only the orange text. Colour only. */
+.about-diag-b .btn.done{border-color:rgba(249,115,22,.45) !important}
+button.link:not(.danger){color:var(--ro-orange-2) !important}
+button.link:not(.danger):hover{color:var(--ro-orange-3) !important}
+
+/* silver "satin" buttons in dialogs (Buy, Buy now, Get pack, Log in) */
+#dlg-activate .btn.sm:not(.primary),.plan .btn,#dlg-kx .btn.primary,.rs-go,.stp-addon .btn,#btn-addon-get-chrome-skulls{
+  background:var(--ro-grad) !important;border-color:var(--ro-orange) !important;color:var(--ro-ink) !important}
+
+/* ---------- segmented controls and chips ---------- */
+.seg{background:#0e0e11 !important;border-color:rgba(255,255,255,.07) !important}
+.seg button.on,.seg .on{
+  background:linear-gradient(180deg,rgba(249,115,22,.30),rgba(249,115,22,.18)) !important;color:#fff !important;
+  box-shadow:inset 0 0 0 1px rgba(249,115,22,.55) !important}
+.seg button:hover:not(.on){color:#fff !important}
+#sign-mode.seg button.on,#sign-mode .on{background:linear-gradient(180deg,rgba(249,115,22,.30),rgba(249,115,22,.18)) !important;color:#fff !important}
+.tl-chip{background:rgba(255,255,255,.03) !important;border-color:rgba(255,255,255,.08) !important}
+.tl-chip:hover{border-color:rgba(249,115,22,.5) !important;color:#fff !important}
+.tl-chip.on{background:rgba(249,115,22,.14) !important;border-color:rgba(249,115,22,.6) !important;color:#fff !important}
+.tl-chip.on:disabled,.tl-chip:disabled{opacity:.5}
+
+/* preview transport */
+.rb{background:rgba(255,255,255,.035) !important;border-color:rgba(255,255,255,.08) !important}
+.rb:hover{border-color:rgba(249,115,22,.5) !important}
+.rb.play,#btn-play.rb.play{background:var(--ro-grad) !important;border-color:var(--ro-orange) !important;color:var(--ro-ink) !important}
+.rb.on,#btn-loop.rb.on{background:rgba(249,115,22,.14) !important;border-color:rgba(249,115,22,.55) !important;color:var(--ro-orange-3) !important}
+
+/* ---------- switches: ON = orange ---------- */
+.tog.on,#timing-pulse.tog.on,#tl-master.tog.on{background:var(--ro-orange) !important}
+.tog:not(.on){background:#232327 !important}
+/* the "on" header card (silver when on) becomes orange, same dark ink text */
+.kfx-head.on,#sign-on-head.kfx-head.on{background:var(--ro-grad) !important;color:var(--ro-ink) !important;border-color:var(--ro-orange) !important}
+.kfx-head.on .kfx-onoff,#sign-on-btn.kfx-onoff{background:transparent !important;border-color:rgba(8,16,6,.28) !important}
+#sign-on-tog.tog.on::after{background:#fff !important}
+
+/* ---------- sliders, progress, stepper ---------- */
+input[type=range]{accent-color:var(--ro-orange) !important}
+#preview-timeline-fill.fill,.bar .fill,.bar>.f{background:var(--ro-grad-h) !important}
+#preview-timeline-knob.knob{background:#fff !important;box-shadow:0 0 0 2px rgba(249,115,22,.6)}
+.stp-prog .f,.stp-prog>span.f,#stp-prog .f{background:var(--ro-grad-h) !important}
+#stp-lbl-sign.cur,.stp-prog .cur{color:#fff !important}
+.stp-prog button.cur::before,#stp-lbl-sign.cur::before{background:var(--ro-orange) !important;box-shadow:0 0 6px rgba(249,115,22,.7)}
+span.cur{background:var(--ro-orange) !important}
+#bfx-marks span.cur{background:none !important}   /* the names under the preview's timeline: orange letters, no box (bloodfx-builder.css) */
+
+/* step / section number tiles */
+span.ni{background:linear-gradient(135deg,#2a1d15,#3a261a) !important;color:var(--ro-orange-3) !important}
+span.si{background:rgba(249,115,22,.12) !important;color:var(--ro-orange-2) !important}
+
+/* inputs, drop zones, recent designs */
+input.cw-in,input[type=text],input[type=email],input[type=password],select,textarea{background:var(--ro-field) !important}
+input:focus,select:focus,textarea:focus{border-color:rgba(249,115,22,.6) !important}
+#panel select:focus-visible{border-color:var(--ro-orange-2) !important;box-shadow:0 0 0 2px rgba(249,115,22,.25) !important}
+.drop.dz{background:rgba(249,115,22,.03) !important;border-color:rgba(249,115,22,.35) !important}
+.drop.dz:hover{border-color:rgba(249,115,22,.7) !important;background:rgba(249,115,22,.06) !important}
+button.rd{background:#0f0f12 !important;border-color:rgba(255,255,255,.07) !important}
+button.rd:hover{border-color:rgba(249,115,22,.5) !important}
+#btn-logo-motion.lm-cur{background:#0f0f12 !important;box-shadow:inset 0 0 0 1px var(--ro-line) !important}
+#btn-logo-motion.lm-cur:hover{box-shadow:inset 0 0 0 1px rgba(249,115,22,.5) !important}
+.bfx-card[aria-checked=true]{border-color:var(--ro-orange-2) !important;box-shadow:0 0 0 1px rgba(249,115,22,.3) !important}
+
+/* preview overlay chips: keep dark glass, warmer edge */
+#preview-live.chip,#preview-hit.chip{border-color:rgba(249,115,22,.22) !important}
+
+/* ---------- dialogs and popouts: the sign-in card ---------- */
+.pop.dlg,#dlg-activate,.rs-plans,#rs-signin,.pop,#pop-help,#pop-pack,#pop-license,.toast{
+  background:var(--ro-card) !important;background-image:var(--ro-card) !important;border-color:var(--ro-line) !important;
+  box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(249,115,22,.08) !important}
+.pop.dlg,#dlg-activate,.rs-plans{position:fixed}
+.pop.dlg::before,#dlg-activate::before,.rs-plans::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:inherit;
+  background:var(--ro-topline);pointer-events:none;z-index:2}
+.scrim,#lic-scrim,.dlg-scrim{background:rgba(5,5,6,.72) !important}
+#dlg-activate.rs-shopmode #act-title.act-t,#dlg-activate.rs-shopmode .pl-p{background-image:linear-gradient(#fff,#c9c9d1) !important}
+.plan{background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.015)) !important;border-color:rgba(255,255,255,.10) !important}
+.plan:hover{border-color:rgba(249,115,22,.45) !important}
+.plan.tagged{border-color:rgba(249,115,22,.7) !important;box-shadow:0 0 0 1px rgba(249,115,22,.35),0 0 24px rgba(249,115,22,.12) !important}
+#plan-tag-lifetime.pl-tag,#plan-tag-monthly.pl-tag{background:var(--ro-grad-h) !important;color:var(--ro-ink) !important}
+span.act-i{background-image:var(--ro-grad) !important;color:var(--ro-ink) !important}
+#act-key-row.act-key{background:rgba(255,255,255,.03) !important;border-color:var(--ro-line) !important}
+#act-key.cw-in{border-color:rgba(249,115,22,.45) !important}
+.rs-go.rs-gow{background:var(--ro-grad) !important;border-color:var(--ro-orange) !important;color:var(--ro-ink) !important}
+#pop-help button:hover,[role=menu] button:hover,.menu button:hover{background:rgba(249,115,22,.10) !important}
+#toast-icon{background:var(--ro-orange) !important}
+
+/* account screens (#mm-account) */
+#mm-account{--bg:#050506;--card:#141518;--silver:var(--ro-grad) !important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(249,115,22,.10),rgba(5,5,6,0) 55%),#050506 !important}
+#mm-account .card{background:var(--ro-card) !important;border-color:var(--ro-line) !important;border-radius:18px !important;position:relative;overflow:hidden}
+#mm-account .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ro-topline);pointer-events:none;
+  inset:0 0 auto 0;padding:0;border-radius:18px 18px 0 0;-webkit-mask:none;mask:none} /* reset brand/rebrand-v2 .card::before (inset/padding/mask ring) as .card.pv does */
+#mm-account .btn{background:#18181b !important;border-color:#34343b !important}
+#mm-account .btn:hover{background:#1f1f23 !important;border-color:var(--ro-orange) !important}
+#mm-account .btn.primary{background:var(--ro-grad) !important;color:var(--ro-ink) !important;border-color:var(--ro-orange) !important}
+#mm-account input:focus{border-color:var(--ro-orange-2) !important;box-shadow:0 0 0 3px rgba(249,115,22,.15) !important}
+#mm-account .uionly{background:var(--ro-orange-2) !important}
+#pop-license .rs-key:hover{border-color:var(--ro-orange-2) !important}
+.rs-form input:focus,#pop-license .lp-discord input:focus,#pop-license .rs-create input:focus{border-color:var(--ro-orange-2) !important;box-shadow:0 0 0 3px rgba(249,115,22,.15) !important}
+.rs-add{border-color:rgba(249,115,22,.5) !important;color:var(--ro-orange-2) !important}
+.rs-add:hover{background:rgba(249,115,22,.12) !important;border-color:var(--ro-orange-2) !important}

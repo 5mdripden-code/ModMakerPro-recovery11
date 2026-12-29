@@ -1,0 +1,4584 @@
+"""Make ``sp_picture`` a copy of the known-good one-shot picture rule.
+
+The reference is the chrome-skull picture: its own event, RGBA soft, technique
+3, blend 0, lighting 2, white tint, emissive 1, life 1.5-2 s, and a 128 BC7
+texture with 8 mips. Only the texture image and the texture name change.
+``killfx.py`` is not edited. This runs after it and puts the same fields back
+onto ``sp_picture``.
+
+Amount still sets the one-shot count. The size slider is the centre in metres
+and the size-variety slid"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ("Make ``sp_picture`` a copy of the known-good one-shot picture rule.\n\nThe reference is the chrome-skull picture: its own event, RGBA soft, technique\n3, blend 0, lighting 2, white tint, emissive 1, life 1.5-2 s, and a 128 BC7\ntexture with 8 mips. Only the texture image and the texture name change.\n``killfx.py`` is not edited. This runs after it and puts the same fields back\nonto ``sp_picture``.\n\nAmount still sets the one-shot count. The size slider is the centre in metres\nand the size-variety slider the ± spread killfx wrote, never below the\nreference ±15 % (0.255-0.345 m at 0.3 m). Cone, spin and gravity are not written.\n\nNatural movement (natural_motion, 27 Dec 2026): each picture starts at its own tilt and turns slowly its own way. killfx's clone of\nsp_glitter has no Rotation behaviour and killfx refuses to insert one (its value-only rule), so it is inserted here, after killfx,\nwith the same insert glitter_png gives sp_glitter (the same behaviour list; Rotation before Size, as in all 1,228 stock rules that\nhave it). MODMAKER_NATURAL_MOTION=0 leaves the picture as it was.\n")
+              4 STORE_NAME               0 (__doc__)
+
+ 18           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 20          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (os)
+             24 STORE_NAME               3 (os)
+
+ 21          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (re)
+             32 STORE_NAME               4 (re)
+
+ 22          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               4 (('Optional', 'Tuple'))
+             38 IMPORT_NAME              5 (typing)
+             40 IMPORT_FROM              6 (Optional)
+             42 STORE_NAME               6 (Optional)
+             44 IMPORT_FROM              7 (Tuple)
+             46 STORE_NAME               7 (Tuple)
+             48 POP_TOP
+
+ 24          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               5 (('_dict_body', '_named_item', 'find_item', 'splice'))
+             54 IMPORT_NAME              8 (modmaker.glitter_layer)
+             56 IMPORT_FROM              9 (_dict_body)
+             58 STORE_NAME               9 (_dict_body)
+             60 IMPORT_FROM             10 (_named_item)
+             62 STORE_NAME              10 (_named_item)
+             64 IMPORT_FROM             11 (find_item)
+             66 STORE_NAME              11 (find_item)
+             68 IMPORT_FROM             12 (splice)
+             70 STORE_NAME              12 (splice)
+             72 POP_TOP
+
+ 27          74 LOAD_CONST               6 ('sp_picture')
+             76 STORE_NAME              13 (RULE)
+
+ 28          78 LOAD_CONST               7 ('ptfx_sp_picture')
+             80 STORE_NAME              14 (TEXTURE)
+
+ 29          82 LOAD_CONST               8 ('RGBA_soft')
+             84 STORE_NAME              15 (TECHNIQUE)
+
+ 30          86 LOAD_CONST               9 ('3')
+             88 STORE_NAME              16 (TECH_ID)
+
+ 31          90 LOAD_CONST              10 ('0')
+             92 STORE_NAME              17 (BLEND)
+
+ 32          94 LOAD_CONST              11 ('2')
+             96 STORE_NAME              18 (LIGHTING)
+
+ 33          98 LOAD_CONST              12 (128)
+            100 STORE_NAME              19 (SIZE)
+
+ 34         102 LOAD_CONST              13 (8)
+            104 STORE_NAME              20 (MIPS)
+
+ 35         106 LOAD_CONST              14 ('D3DFMT_BC7')
+            108 STORE_NAME              21 (FORMAT)
+
+ 37         110 LOAD_CONST              15 (0.3)
+            112 STORE_NAME              22 (SKULL_METRES)
+
+ 38         114 LOAD_CONST              16 (0.255)
+            116 STORE_NAME              23 (SKULL_LO)
+
+ 39         118 LOAD_CONST              17 (0.345)
+            120 STORE_NAME              24 (SKULL_HI)
+
+ 40         122 LOAD_CONST              18 (0.25)
+            124 STORE_NAME              25 (METRES_MIN)
+
+ 41         126 LOAD_CONST              19 (2.0)
+            128 STORE_NAME              26 (METRES_MAX)
+
+ 42         130 LOAD_CONST              20 ((1.5, 2.0, 0.01, 0.01))
+            132 STORE_NAME              27 (LIFE)
+
+ 45         134 LOAD_CONST              21 (2.5)
+            136 STORE_NAME              28 (THROW_M)
+
+ 46         138 LOAD_CONST              22 ((3.21671, 5.79369))
+            140 STORE_NAME              29 (SPEED)
+
+ 49         142 LOAD_CONST              45 (('number', 'float', 'return', 'str'))
+            144 LOAD_CONST              23 (<code object _fmt at 0x000001EFB8A81D10, file "modmaker\picture_rule.py", line 49>)
+            146 MAKE_FUNCTION            4 (annotations)
+            148 STORE_NAME              30 (_fmt)
+
+ 53         150 LOAD_CONST              46 (('item', 'str', 'tag', 'str', 'value', 'str', 'text', 'bool', 'return', 'str'))
+            152 LOAD_CONST              24 (<code object _set_tag at 0x000001EFB8772EB0, file "modmaker\picture_rule.py", line 53>)
+            154 MAKE_FUNCTION            4 (annotations)
+            156 STORE_NAME              31 (_set_tag)
+
+ 65         158 LOAD_CONST              47 (('segment', 'str', 'name', 'str', 'rows', 'Tuple[Tuple[float, ...], ...]', 'return', 'str'))
+            160 LOAD_CONST              25 (<code object _ensure_keys at 0x000001EFB8C5CA40, file "modmaker\picture_rule.py", line 65>)
+            162 MAKE_FUNCTION            4 (annotations)
+            164 STORE_NAME              32 (_ensure_keys)
+
+ 76         166 LOAD_CONST              47 (('segment', 'str', 'name', 'str', 'rows', 'Tuple[Tuple[float, ...], ...]', 'return', 'str'))
+            168 LOAD_CONST              26 (<code object _set_keys at 0x000001EFB8A62880, file "modmaker\picture_rule.py", line 76>)
+            170 MAKE_FUNCTION            4 (annotations)
+            172 STORE_NAME              33 (_set_keys)
+
+114         174 LOAD_CONST              48 (('segment', 'str', 'name', 'str', 'return', 'Optional[Tuple[float, float]]'))
+            176 LOAD_CONST              27 (<code object _first_pair at 0x000001EFB8A52FC0, file "modmaker\picture_rule.py", line 114>)
+            178 MAKE_FUNCTION            4 (annotations)
+            180 STORE_NAME              34 (_first_pair)
+
+130         182 LOAD_CONST              49 (('item', 'str', 'return', 'float'))
+            184 LOAD_CONST              28 (<code object _metres at 0x000001EFB87BFDF0, file "modmaker\picture_rule.py", line 130>)
+            186 MAKE_FUNCTION            4 (annotations)
+            188 STORE_NAME              35 (_metres)
+
+139         190 LOAD_CONST              49 (('item', 'str', 'return', 'float'))
+            192 LOAD_CONST              29 (<code object _written_spread at 0x000001EFB8C5C5F0, file "modmaker\picture_rule.py", line 139>)
+            194 MAKE_FUNCTION            4 (annotations)
+            196 STORE_NAME              36 (_written_spread)
+
+150         198 LOAD_NAME               24 (SKULL_HI)
+            200 LOAD_NAME               23 (SKULL_LO)
+            202 BINARY_OP               10 (-)
+            206 LOAD_NAME               24 (SKULL_HI)
+            208 LOAD_NAME               23 (SKULL_LO)
+            210 BINARY_OP                0 (+)
+            214 BINARY_OP               11 (/)
+            218 STORE_NAME              37 (SPREAD_MIN)
+
+151         220 LOAD_CONST              30 (0.6)
+            222 STORE_NAME              38 (SPREAD_MAX)
+
+152         224 LOAD_CONST              31 (0.1)
+            226 STORE_NAME              39 (WHD_MIN)
+
+153         228 LOAD_CONST              32 (3.2)
+            230 STORE_NAME              40 (WHD_MAX)
+
+156         232 LOAD_NAME               37 (SPREAD_MIN)
+            234 BUILD_TUPLE              1
+            236 LOAD_CONST              50 (('metres', 'float', 'spread', 'float', 'return', 'Tuple[float, float]'))
+            238 LOAD_CONST              33 (<code object size_band at 0x000001EFB8992900, file "modmaker\picture_rule.py", line 156>)
+            240 MAKE_FUNCTION            5 (defaults, annotations)
+            242 STORE_NAME              41 (size_band)
+
+172         244 LOAD_CONST              49 (('item', 'str', 'return', 'float'))
+            246 LOAD_CONST              34 (<code object _peak_alpha at 0x000001EFB8A5BCD0, file "modmaker\picture_rule.py", line 172>)
+            248 MAKE_FUNCTION            4 (annotations)
+            250 STORE_NAME              42 (_peak_alpha)
+
+191         252 LOAD_CONST              51 (('item', 'str', 'name', 'str', 'return', 'Tuple[float, float]'))
+            254 LOAD_CONST              35 (<code object _zw at 0x000001EFB8A53420, file "modmaker\picture_rule.py", line 191>)
+            256 MAKE_FUNCTION            4 (annotations)
+            258 STORE_NAME              43 (_zw)
+
+207         260 LOAD_CONST              52 (('item', 'str', 'return', 'str'))
+            262 LOAD_CONST              36 (<code object _paint_particle at 0x000001EFB8D1B610, file "modmaker\picture_rule.py", line 207>)
+            264 MAKE_FUNCTION            4 (annotations)
+            266 STORE_NAME              44 (_paint_particle)
+
+232         268 LOAD_CONST              52 (('item', 'str', 'return', 'str'))
+            270 LOAD_CONST              37 (<code object _paint_emitter at 0x000001EFB8A531F0, file "modmaker\picture_rule.py", line 232>)
+            272 MAKE_FUNCTION            4 (annotations)
+            274 STORE_NAME              45 (_paint_emitter)
+
+253         276 LOAD_CONST              53 (('xml', 'str', 'return', 'str'))
+            278 LOAD_CONST              38 (<code object _bind_texture at 0x000001EFB89DE280, file "modmaker\picture_rule.py", line 253>)
+            280 MAKE_FUNCTION            4 (annotations)
+            282 STORE_NAME              46 (_bind_texture)
+
+276         284 LOAD_CONST              52 (('item', 'str', 'return', 'str'))
+            286 LOAD_CONST              39 (<code object _texture_fields at 0x000001EFB89A9170, file "modmaker\picture_rule.py", line 276>)
+            288 MAKE_FUNCTION            4 (annotations)
+            290 STORE_NAME              47 (_texture_fields)
+
+294         292 LOAD_CONST              54 (('block', 'str'))
+            294 LOAD_CONST              40 (<code object _top_items at 0x000001EFB871AC30, file "modmaker\picture_rule.py", line 294>)
+            296 MAKE_FUNCTION            4 (annotations)
+            298 STORE_NAME              48 (_top_items)
+
+320         300 LOAD_CONST              53 (('xml', 'str', 'return', 'str'))
+            302 LOAD_CONST              41 (<code object _drop_distance_boost at 0x000001EFB89A7970, file "modmaker\picture_rule.py", line 320>)
+            304 MAKE_FUNCTION            4 (annotations)
+            306 STORE_NAME              49 (_drop_distance_boost)
+
+367         308 LOAD_CONST              52 (('item', 'str', 'return', 'str'))
+            310 LOAD_CONST              42 (<code object turn at 0x000001EFB8BEF0A0, file "modmaker\picture_rule.py", line 367>)
+            312 MAKE_FUNCTION            4 (annotations)
+            314 STORE_NAME              50 (turn)
+
+381         316 LOAD_CONST              53 (('xml', 'str', 'return', 'str'))
+            318 LOAD_CONST              43 (<code object align at 0x000001EFB89C6740, file "modmaker\picture_rule.py", line 381>)
+            320 MAKE_FUNCTION            4 (annotations)
+            322 STORE_NAME              51 (align)
+
+402         324 LOAD_CONST              55 (('work_dir', 'str', 'return', 'bool'))
+            326 LOAD_CONST              44 (<code object texture_file_ready at 0x000001EFB87CF120, file "modmaker\picture_rule.py", line 402>)
+            328 MAKE_FUNCTION            4 (annotations)
+            330 STORE_NAME              52 (texture_file_ready)
+            332 RETURN_CONST             3 (None)
+
+Disassembly of <code object _fmt at 0x000001EFB8A81D10, file "modmaker\picture_rule.py", line 49>:
+ 49           0 RESUME                   0
+
+ 50           2 LOAD_GLOBAL              1 (NULL + float)
+             12 LOAD_FAST                0 (number)
+             14 CALL                     1
+             22 LOAD_CONST               1 ('.6g')
+             24 FORMAT_VALUE             4 (with format)
+             26 RETURN_VALUE
+
+Disassembly of <code object _set_tag at 0x000001EFB8772EB0, file "modmaker\picture_rule.py", line 53>:
+ 53           0 RESUME                   0
+
+ 54           2 LOAD_FAST                3 (text)
+              4 POP_JUMP_IF_FALSE       22 (to 50)
+
+ 55           6 LOAD_CONST               1 ('<')
+              8 LOAD_FAST                1 (tag)
+             10 FORMAT_VALUE             0
+             12 LOAD_CONST               2 ('>[^<]*</')
+             14 LOAD_FAST                1 (tag)
+             16 FORMAT_VALUE             0
+             18 LOAD_CONST               3 ('>')
+             20 BUILD_STRING             5
+             22 STORE_FAST               4 (pattern)
+
+ 56          24 LOAD_CONST               1 ('<')
+             26 LOAD_FAST                1 (tag)
+             28 FORMAT_VALUE             0
+             30 LOAD_CONST               3 ('>')
+             32 LOAD_FAST                2 (value)
+             34 FORMAT_VALUE             0
+             36 LOAD_CONST               4 ('</')
+             38 LOAD_FAST                1 (tag)
+             40 FORMAT_VALUE             0
+             42 LOAD_CONST               3 ('>')
+             44 BUILD_STRING             7
+             46 STORE_FAST               5 (repl)
+             48 JUMP_FORWARD            15 (to 80)
+
+ 58     >>   50 LOAD_CONST               1 ('<')
+             52 LOAD_FAST                1 (tag)
+             54 FORMAT_VALUE             0
+             56 LOAD_CONST               5 ('\\s+value="[^"]*"\\s*/>')
+             58 BUILD_STRING             3
+             60 STORE_FAST               4 (pattern)
+
+ 59          62 LOAD_CONST               1 ('<')
+             64 LOAD_FAST                1 (tag)
+             66 FORMAT_VALUE             0
+             68 LOAD_CONST               6 (' value="')
+             70 LOAD_FAST                2 (value)
+             72 FORMAT_VALUE             0
+             74 LOAD_CONST               7 ('" />')
+             76 BUILD_STRING             5
+             78 STORE_FAST               5 (repl)
+
+ 60     >>   80 LOAD_GLOBAL              1 (NULL + re)
+             90 LOAD_ATTR                2 (search)
+            110 LOAD_FAST                4 (pattern)
+            112 LOAD_FAST                0 (item)
+            114 CALL                     2
+            122 POP_JUMP_IF_FALSE       25 (to 174)
+
+ 61         124 LOAD_GLOBAL              1 (NULL + re)
+            134 LOAD_ATTR                4 (sub)
+            154 LOAD_FAST                4 (pattern)
+            156 LOAD_FAST                5 (repl)
+            158 LOAD_FAST                0 (item)
+            160 LOAD_CONST               8 (1)
+            162 KW_NAMES                 9 (('count',))
+            164 CALL                     4
+            172 RETURN_VALUE
+
+ 62     >>  174 LOAD_FAST                0 (item)
+            176 RETURN_VALUE
+
+Disassembly of <code object _ensure_keys at 0x000001EFB8C5CA40, file "modmaker\picture_rule.py", line 65>:
+ 65           0 RESUME                   0
+
+ 67           2 LOAD_CONST               1 ('<Name>')
+              4 LOAD_FAST                1 (name)
+              6 FORMAT_VALUE             0
+              8 LOAD_CONST               2 ('</Name>')
+             10 BUILD_STRING             3
+             12 LOAD_FAST                0 (segment)
+             14 CONTAINS_OP              0
+             16 POP_JUMP_IF_FALSE       13 (to 44)
+
+ 68          18 LOAD_GLOBAL              1 (NULL + _set_keys)
+             28 LOAD_FAST                0 (segment)
+             30 LOAD_FAST                1 (name)
+             32 LOAD_FAST                2 (rows)
+             34 CALL                     3
+             42 RETURN_VALUE
+
+ 69     >>   44 LOAD_GLOBAL              1 (NULL + _set_keys)
+             54 LOAD_CONST               1 ('<Name>')
+             56 LOAD_FAST                1 (name)
+             58 FORMAT_VALUE             0
+             60 LOAD_CONST               3 ('</Name>\n<Keyframes />')
+             62 BUILD_STRING             3
+             64 LOAD_FAST                1 (name)
+             66 LOAD_FAST                2 (rows)
+             68 CALL                     3
+             76 STORE_FAST               3 (block)
+
+ 70          78 LOAD_FAST                0 (segment)
+             80 LOAD_ATTR                3 (NULL|self + rfind)
+            100 LOAD_CONST               4 ('</Item>')
+            102 CALL                     1
+            110 STORE_FAST               4 (cut)
+
+ 71         112 LOAD_FAST                4 (cut)
+            114 LOAD_CONST               5 (0)
+            116 COMPARE_OP               2 (<)
+            120 POP_JUMP_IF_FALSE        8 (to 138)
+
+ 72         122 LOAD_FAST                0 (segment)
+            124 LOAD_CONST               6 ('\n')
+            126 BINARY_OP                0 (+)
+            130 LOAD_FAST                3 (block)
+            132 BINARY_OP                0 (+)
+            136 RETURN_VALUE
+
+ 73     >>  138 LOAD_FAST                0 (segment)
+            140 LOAD_CONST               7 (None)
+            142 LOAD_FAST                4 (cut)
+            144 BINARY_SLICE
+            146 LOAD_FAST                3 (block)
+            148 BINARY_OP                0 (+)
+            152 LOAD_CONST               6 ('\n')
+            154 BINARY_OP                0 (+)
+            158 LOAD_FAST                0 (segment)
+            160 LOAD_FAST                4 (cut)
+            162 LOAD_CONST               7 (None)
+            164 BINARY_SLICE
+            166 BINARY_OP                0 (+)
+            170 RETURN_VALUE
+
+Disassembly of <code object _set_keys at 0x000001EFB8A62880, file "modmaker\picture_rule.py", line 76>:
+ 76           0 RESUME                   0
+
+ 78           2 LOAD_CONST               1 ('<Name>')
+              4 LOAD_FAST                1 (name)
+              6 FORMAT_VALUE             0
+              8 LOAD_CONST               2 ('</Name>')
+             10 BUILD_STRING             3
+             12 STORE_FAST               3 (key)
+
+ 79          14 LOAD_FAST                0 (segment)
+             16 LOAD_ATTR                1 (NULL|self + find)
+             36 LOAD_FAST                3 (key)
+             38 CALL                     1
+             46 STORE_FAST               4 (at)
+
+ 80          48 LOAD_FAST                4 (at)
+             50 LOAD_CONST               3 (0)
+             52 COMPARE_OP               2 (<)
+             56 POP_JUMP_IF_FALSE        2 (to 62)
+
+ 81          58 LOAD_FAST                0 (segment)
+             60 RETURN_VALUE
+
+ 82     >>   62 LOAD_FAST                0 (segment)
+             64 LOAD_ATTR                1 (NULL|self + find)
+             84 LOAD_CONST               4 ('<Keyframes')
+             86 LOAD_FAST                4 (at)
+             88 CALL                     2
+             96 STORE_FAST               5 (start)
+
+ 83          98 LOAD_FAST                5 (start)
+            100 LOAD_CONST               3 (0)
+            102 COMPARE_OP               2 (<)
+            106 POP_JUMP_IF_FALSE        2 (to 112)
+
+ 84         108 LOAD_FAST                0 (segment)
+            110 RETURN_VALUE
+
+ 85     >>  112 LOAD_FAST                0 (segment)
+            114 LOAD_ATTR                1 (NULL|self + find)
+            134 LOAD_CONST               1 ('<Name>')
+            136 LOAD_FAST                4 (at)
+            138 LOAD_GLOBAL              3 (NULL + len)
+            148 LOAD_FAST                3 (key)
+            150 CALL                     1
+            158 BINARY_OP                0 (+)
+            162 CALL                     2
+            170 STORE_FAST               6 (nxt)
+
+ 86         172 LOAD_FAST                6 (nxt)
+            174 LOAD_CONST               5 (-1)
+            176 COMPARE_OP              55 (!=)
+            180 POP_JUMP_IF_FALSE        7 (to 196)
+            182 LOAD_FAST                5 (start)
+            184 LOAD_FAST                6 (nxt)
+            186 COMPARE_OP              68 (>)
+            190 POP_JUMP_IF_FALSE        2 (to 196)
+
+ 87         192 LOAD_FAST                0 (segment)
+            194 RETURN_VALUE
+
+ 88     >>  196 LOAD_FAST                0 (segment)
+            198 LOAD_ATTR                5 (NULL|self + startswith)
+            218 LOAD_CONST               6 ('<Keyframes />')
+            220 LOAD_FAST                5 (start)
+            222 CALL                     2
+            230 POP_JUMP_IF_TRUE        18 (to 268)
+            232 LOAD_FAST                0 (segment)
+            234 LOAD_ATTR                5 (NULL|self + startswith)
+            254 LOAD_CONST               7 ('<Keyframes/>')
+            256 LOAD_FAST                5 (start)
+            258 CALL                     2
+            266 POP_JUMP_IF_FALSE       44 (to 356)
+
+ 89     >>  268 LOAD_FAST                5 (start)
+            270 LOAD_FAST                0 (segment)
+            272 LOAD_ATTR                5 (NULL|self + startswith)
+            292 LOAD_CONST               6 ('<Keyframes />')
+            294 LOAD_FAST                5 (start)
+            296 CALL                     2
+            304 POP_JUMP_IF_FALSE       11 (to 328)
+            306 LOAD_GLOBAL              3 (NULL + len)
+            316 LOAD_CONST               6 ('<Keyframes />')
+            318 CALL                     1
+            326 JUMP_FORWARD            10 (to 348)
+        >>  328 LOAD_GLOBAL              3 (NULL + len)
+            338 LOAD_CONST               7 ('<Keyframes/>')
+            340 CALL                     1
+        >>  348 BINARY_OP                0 (+)
+            352 STORE_FAST               7 (stop)
+            354 JUMP_FORWARD            39 (to 434)
+
+ 91     >>  356 LOAD_FAST                0 (segment)
+            358 LOAD_ATTR                1 (NULL|self + find)
+            378 LOAD_CONST               8 ('</Keyframes>')
+            380 LOAD_FAST                5 (start)
+            382 CALL                     2
+            390 STORE_FAST               8 (close)
+
+ 92         392 LOAD_FAST                8 (close)
+            394 LOAD_CONST               3 (0)
+            396 COMPARE_OP               2 (<)
+            400 POP_JUMP_IF_FALSE        2 (to 406)
+
+ 93         402 LOAD_FAST                0 (segment)
+            404 RETURN_VALUE
+
+ 94     >>  406 LOAD_FAST                8 (close)
+            408 LOAD_GLOBAL              3 (NULL + len)
+            418 LOAD_CONST               8 ('</Keyframes>')
+            420 CALL                     1
+            428 BINARY_OP                0 (+)
+            432 STORE_FAST               7 (stop)
+
+ 95     >>  434 LOAD_FAST                0 (segment)
+            436 LOAD_ATTR                7 (NULL|self + rfind)
+            456 LOAD_CONST               9 ('\n')
+            458 LOAD_CONST               3 (0)
+            460 LOAD_FAST                5 (start)
+            462 CALL                     3
+            470 LOAD_CONST              10 (1)
+            472 BINARY_OP                0 (+)
+            476 STORE_FAST               9 (line)
+
+ 96         478 LOAD_FAST                0 (segment)
+            480 LOAD_FAST                9 (line)
+            482 LOAD_FAST                5 (start)
+            484 BINARY_SLICE
+            486 STORE_FAST              10 (indent)
+
+ 97         488 BUILD_LIST               0
+            490 STORE_FAST              11 (items)
+
+ 98         492 LOAD_CONST              11 (None)
+            494 STORE_FAST              12 (prev)
+
+ 99         496 LOAD_FAST                2 (rows)
+            498 GET_ITER
+        >>  500 FOR_ITER               147 (to 798)
+            504 STORE_FAST              13 (row)
+
+100         506 LOAD_GLOBAL              9 (NULL + float)
+            516 LOAD_FAST               13 (row)
+            518 LOAD_CONST               3 (0)
+            520 BINARY_SUBSCR
+            524 CALL                     1
+            532 STORE_FAST              14 (t)
+
+101         534 LOAD_FAST               12 (prev)
+            536 POP_JUMP_IF_NOT_NONE     2 (to 542)
+            538 LOAD_CONST              12 ('0')
+            540 JUMP_FORWARD             9 (to 560)
+        >>  542 LOAD_CONST              13 (1.0)
+            544 LOAD_FAST               14 (t)
+            546 LOAD_FAST               12 (prev)
+            548 BINARY_OP               10 (-)
+            552 BINARY_OP               11 (/)
+            556 LOAD_CONST              14 ('.6g')
+            558 FORMAT_VALUE             4 (with format)
+        >>  560 STORE_FAST              15 (gap)
+
+102         562 LOAD_FAST               14 (t)
+            564 STORE_FAST              12 (prev)
+
+103         566 LOAD_FAST               13 (row)
+            568 LOAD_CONST              10 (1)
+            570 BINARY_SUBSCR
+            574 LOAD_FAST               13 (row)
+            576 LOAD_CONST              15 (2)
+            578 BINARY_SUBSCR
+            582 LOAD_FAST               13 (row)
+            584 LOAD_CONST              16 (3)
+            586 BINARY_SUBSCR
+            590 LOAD_FAST               13 (row)
+            592 LOAD_CONST              17 (4)
+            594 BINARY_SUBSCR
+            598 BUILD_TUPLE              4
+            600 UNPACK_SEQUENCE          4
+            604 STORE_FAST              16 (x)
+            606 STORE_FAST              17 (y)
+            608 STORE_FAST              18 (z)
+            610 STORE_FAST              19 (w)
+
+104         612 LOAD_FAST               11 (items)
+            614 LOAD_ATTR               11 (NULL|self + append)
+
+105         634 LOAD_FAST               10 (indent)
+            636 FORMAT_VALUE             0
+            638 LOAD_CONST              18 (' <Item>\n')
+
+106         640 LOAD_FAST               10 (indent)
+            642 FORMAT_VALUE             0
+            644 LOAD_CONST              19 ('  <KeyframeTime x="')
+            646 LOAD_GLOBAL             13 (NULL + _fmt)
+            656 LOAD_FAST               14 (t)
+            658 CALL                     1
+            666 FORMAT_VALUE             0
+            668 LOAD_CONST              20 ('" y="')
+            670 LOAD_FAST               15 (gap)
+            672 FORMAT_VALUE             0
+            674 LOAD_CONST              21 ('" z="0" w="0" />\n')
+
+107         676 LOAD_FAST               10 (indent)
+            678 FORMAT_VALUE             0
+            680 LOAD_CONST              22 ('  <KeyframeValue x="')
+            682 LOAD_GLOBAL             13 (NULL + _fmt)
+            692 LOAD_FAST               16 (x)
+            694 CALL                     1
+            702 FORMAT_VALUE             0
+            704 LOAD_CONST              20 ('" y="')
+            706 LOAD_GLOBAL             13 (NULL + _fmt)
+            716 LOAD_FAST               17 (y)
+            718 CALL                     1
+            726 FORMAT_VALUE             0
+            728 LOAD_CONST              23 ('" z="')
+            730 LOAD_GLOBAL             13 (NULL + _fmt)
+            740 LOAD_FAST               18 (z)
+            742 CALL                     1
+            750 FORMAT_VALUE             0
+            752 LOAD_CONST              24 ('" w="')
+            754 LOAD_GLOBAL             13 (NULL + _fmt)
+            764 LOAD_FAST               19 (w)
+            766 CALL                     1
+            774 FORMAT_VALUE             0
+            776 LOAD_CONST              25 ('" />\n')
+
+108         778 LOAD_FAST               10 (indent)
+            780 FORMAT_VALUE             0
+            782 LOAD_CONST              26 (' </Item>')
+
+105         784 BUILD_STRING            20
+
+104         786 CALL                     1
+            794 POP_TOP
+            796 JUMP_BACKWARD          149 (to 500)
+
+ 99     >>  798 END_FOR
+
+110         800 LOAD_CONST              27 ('<Keyframes>\n')
+            802 LOAD_CONST               9 ('\n')
+            804 LOAD_ATTR               15 (NULL|self + join)
+            824 LOAD_FAST               11 (items)
+            826 CALL                     1
+            834 BINARY_OP                0 (+)
+            838 LOAD_CONST               9 ('\n')
+            840 LOAD_FAST               10 (indent)
+            842 FORMAT_VALUE             0
+            844 LOAD_CONST               8 ('</Keyframes>')
+            846 BUILD_STRING             3
+            848 BINARY_OP                0 (+)
+            852 STORE_FAST              20 (block)
+
+111         854 LOAD_FAST                0 (segment)
+            856 LOAD_CONST              11 (None)
+            858 LOAD_FAST                5 (start)
+            860 BINARY_SLICE
+            862 LOAD_FAST               20 (block)
+            864 BINARY_OP                0 (+)
+            868 LOAD_FAST                0 (segment)
+            870 LOAD_FAST                7 (stop)
+            872 LOAD_CONST              11 (None)
+            874 BINARY_SLICE
+            876 BINARY_OP                0 (+)
+            880 RETURN_VALUE
+
+Disassembly of <code object _first_pair at 0x000001EFB8A52FC0, file "modmaker\picture_rule.py", line 114>:
+114           0 RESUME                   0
+
+115           2 LOAD_CONST               1 ('<Name>')
+              4 LOAD_FAST                1 (name)
+              6 FORMAT_VALUE             0
+              8 LOAD_CONST               2 ('</Name>')
+             10 BUILD_STRING             3
+             12 STORE_FAST               2 (key)
+
+116          14 LOAD_FAST                0 (segment)
+             16 LOAD_ATTR                1 (NULL|self + find)
+             36 LOAD_FAST                2 (key)
+             38 CALL                     1
+             46 STORE_FAST               3 (at)
+
+117          48 LOAD_FAST                3 (at)
+             50 LOAD_CONST               3 (0)
+             52 COMPARE_OP               2 (<)
+             56 POP_JUMP_IF_FALSE        1 (to 60)
+
+118          58 RETURN_CONST             0 (None)
+
+119     >>   60 LOAD_FAST                0 (segment)
+             62 LOAD_ATTR                1 (NULL|self + find)
+             82 LOAD_CONST               1 ('<Name>')
+             84 LOAD_FAST                3 (at)
+             86 LOAD_GLOBAL              3 (NULL + len)
+             96 LOAD_FAST                2 (key)
+             98 CALL                     1
+            106 BINARY_OP                0 (+)
+            110 CALL                     2
+            118 STORE_FAST               4 (nxt)
+
+120         120 LOAD_FAST                4 (nxt)
+            122 LOAD_CONST               3 (0)
+            124 COMPARE_OP              68 (>)
+            128 POP_JUMP_IF_FALSE        2 (to 134)
+            130 LOAD_FAST                4 (nxt)
+            132 JUMP_FORWARD            10 (to 154)
+        >>  134 LOAD_GLOBAL              3 (NULL + len)
+            144 LOAD_FAST                0 (segment)
+            146 CALL                     1
+        >>  154 STORE_FAST               5 (end)
+
+121         156 LOAD_GLOBAL              5 (NULL + re)
+            166 LOAD_ATTR                6 (search)
+            186 LOAD_CONST               4 ('<KeyframeValue x="([^"]*)" y="([^"]*)"')
+            188 LOAD_FAST                0 (segment)
+            190 LOAD_FAST                3 (at)
+            192 LOAD_FAST                5 (end)
+            194 BINARY_SLICE
+            196 CALL                     2
+            204 STORE_FAST               6 (found)
+
+122         206 LOAD_FAST                6 (found)
+            208 POP_JUMP_IF_TRUE         1 (to 212)
+
+123         210 RETURN_CONST             0 (None)
+
+124     >>  212 NOP
+
+125         214 LOAD_GLOBAL              9 (NULL + float)
+            224 LOAD_FAST                6 (found)
+            226 LOAD_ATTR               11 (NULL|self + group)
+            246 LOAD_CONST               5 (1)
+            248 CALL                     1
+            256 CALL                     1
+            264 LOAD_GLOBAL              9 (NULL + float)
+            274 LOAD_FAST                6 (found)
+            276 LOAD_ATTR               11 (NULL|self + group)
+            296 LOAD_CONST               6 (2)
+            298 CALL                     1
+            306 CALL                     1
+            314 BUILD_TUPLE              2
+            316 RETURN_VALUE
+        >>  318 PUSH_EXC_INFO
+
+126         320 LOAD_GLOBAL             12 (ValueError)
+            330 CHECK_EXC_MATCH
+            332 POP_JUMP_IF_FALSE        3 (to 340)
+            334 POP_TOP
+
+127         336 POP_EXCEPT
+            338 RETURN_CONST             0 (None)
+
+126     >>  340 RERAISE                  0
+        >>  342 COPY                     3
+            344 POP_EXCEPT
+            346 RERAISE                  1
+ExceptionTable:
+  214 to 314 -> 318 [0]
+  318 to 334 -> 342 [1] lasti
+  340 to 340 -> 342 [1] lasti
+
+Disassembly of <code object _metres at 0x000001EFB87BFDF0, file "modmaker\picture_rule.py", line 130>:
+130           0 RESUME                   0
+
+132           2 LOAD_GLOBAL              1 (NULL + _first_pair)
+             12 LOAD_FAST                0 (item)
+             14 LOAD_CONST               1 ('ptxu_Size:m_whdMinKFP')
+             16 CALL                     2
+             24 STORE_FAST               1 (lo)
+
+133          26 LOAD_GLOBAL              1 (NULL + _first_pair)
+             36 LOAD_FAST                0 (item)
+             38 LOAD_CONST               2 ('ptxu_Size:m_whdMaxKFP')
+             40 CALL                     2
+             48 STORE_FAST               2 (hi)
+
+134          50 LOAD_FAST                1 (lo)
+             52 POP_JUMP_IF_FALSE        2 (to 58)
+             54 LOAD_FAST                2 (hi)
+             56 POP_JUMP_IF_TRUE         6 (to 70)
+
+135     >>   58 LOAD_GLOBAL              2 (SKULL_METRES)
+             68 RETURN_VALUE
+
+136     >>   70 LOAD_FAST                1 (lo)
+             72 LOAD_CONST               3 (0)
+             74 BINARY_SUBSCR
+             78 LOAD_FAST                2 (hi)
+             80 LOAD_CONST               3 (0)
+             82 BINARY_SUBSCR
+             86 BINARY_OP                0 (+)
+             90 LOAD_CONST               4 (2.0)
+             92 BINARY_OP               11 (/)
+             96 RETURN_VALUE
+
+Disassembly of <code object _written_spread at 0x000001EFB8C5C5F0, file "modmaker\picture_rule.py", line 139>:
+139           0 RESUME                   0
+
+141           2 LOAD_GLOBAL              1 (NULL + _first_pair)
+             12 LOAD_FAST                0 (item)
+             14 LOAD_CONST               1 ('ptxu_Size:m_whdMinKFP')
+             16 CALL                     2
+             24 STORE_FAST               1 (lo)
+
+142          26 LOAD_GLOBAL              1 (NULL + _first_pair)
+             36 LOAD_FAST                0 (item)
+             38 LOAD_CONST               2 ('ptxu_Size:m_whdMaxKFP')
+             40 CALL                     2
+             48 STORE_FAST               2 (hi)
+
+143          50 LOAD_FAST                1 (lo)
+             52 POP_JUMP_IF_FALSE       16 (to 86)
+             54 LOAD_FAST                2 (hi)
+             56 POP_JUMP_IF_FALSE       14 (to 86)
+             58 LOAD_FAST                1 (lo)
+             60 LOAD_CONST               3 (0)
+             62 BINARY_SUBSCR
+             66 LOAD_FAST                2 (hi)
+             68 LOAD_CONST               3 (0)
+             70 BINARY_SUBSCR
+             74 BINARY_OP                0 (+)
+             78 LOAD_CONST               3 (0)
+             80 COMPARE_OP              26 (<=)
+             84 POP_JUMP_IF_FALSE        6 (to 98)
+
+144     >>   86 LOAD_GLOBAL              2 (SPREAD_MIN)
+             96 RETURN_VALUE
+
+145     >>   98 LOAD_GLOBAL              5 (NULL + abs)
+            108 LOAD_FAST                2 (hi)
+            110 LOAD_CONST               3 (0)
+            112 BINARY_SUBSCR
+            116 LOAD_FAST                1 (lo)
+            118 LOAD_CONST               3 (0)
+            120 BINARY_SUBSCR
+            124 BINARY_OP               10 (-)
+            128 CALL                     1
+            136 LOAD_FAST                2 (hi)
+            138 LOAD_CONST               3 (0)
+            140 BINARY_SUBSCR
+            144 LOAD_FAST                1 (lo)
+            146 LOAD_CONST               3 (0)
+            148 BINARY_SUBSCR
+            152 BINARY_OP                0 (+)
+            156 BINARY_OP               11 (/)
+            160 RETURN_VALUE
+
+Disassembly of <code object size_band at 0x000001EFB8992900, file "modmaker\picture_rule.py", line 156>:
+156           0 RESUME                   0
+
+158           2 NOP
+
+159           4 LOAD_GLOBAL              1 (NULL + float)
+             14 LOAD_FAST                0 (metres)
+             16 CALL                     1
+             24 STORE_FAST               2 (metres_n)
+
+162     >>   26 LOAD_GLOBAL              9 (NULL + min)
+             36 LOAD_GLOBAL             10 (METRES_MAX)
+             46 LOAD_GLOBAL             13 (NULL + max)
+             56 LOAD_GLOBAL             14 (METRES_MIN)
+             66 LOAD_FAST                2 (metres_n)
+             68 CALL                     2
+             76 CALL                     2
+             84 STORE_FAST               2 (metres_n)
+
+163          86 NOP
+
+164          88 LOAD_GLOBAL              1 (NULL + float)
+             98 LOAD_FAST                1 (spread)
+            100 CALL                     1
+            108 STORE_FAST               3 (spread_n)
+
+167     >>  110 LOAD_GLOBAL              9 (NULL + min)
+            120 LOAD_GLOBAL             18 (SPREAD_MAX)
+            130 LOAD_GLOBAL             13 (NULL + max)
+            140 LOAD_GLOBAL             16 (SPREAD_MIN)
+            150 LOAD_FAST                3 (spread_n)
+            152 CALL                     2
+            160 CALL                     2
+            168 STORE_FAST               3 (spread_n)
+
+168         170 LOAD_FAST                2 (metres_n)
+            172 LOAD_CONST               1 (1.0)
+            174 LOAD_FAST                3 (spread_n)
+            176 BINARY_OP               10 (-)
+            180 BINARY_OP                5 (*)
+            184 LOAD_FAST                2 (metres_n)
+            186 LOAD_CONST               1 (1.0)
+            188 LOAD_FAST                3 (spread_n)
+            190 BINARY_OP                0 (+)
+            194 BINARY_OP                5 (*)
+            198 STORE_FAST               5 (hi)
+            200 STORE_FAST               4 (lo)
+
+169         202 LOAD_GLOBAL             13 (NULL + max)
+            212 LOAD_GLOBAL             20 (WHD_MIN)
+            222 LOAD_GLOBAL             23 (NULL + round)
+            232 LOAD_FAST                4 (lo)
+            234 LOAD_CONST               2 (6)
+            236 CALL                     2
+            244 CALL                     2
+            252 LOAD_GLOBAL              9 (NULL + min)
+            262 LOAD_GLOBAL             24 (WHD_MAX)
+            272 LOAD_GLOBAL             23 (NULL + round)
+            282 LOAD_FAST                5 (hi)
+            284 LOAD_CONST               2 (6)
+            286 CALL                     2
+            294 CALL                     2
+            302 BUILD_TUPLE              2
+            304 RETURN_VALUE
+        >>  306 PUSH_EXC_INFO
+
+160         308 LOAD_GLOBAL              2 (TypeError)
+            318 LOAD_GLOBAL              4 (ValueError)
+            328 BUILD_TUPLE              2
+            330 CHECK_EXC_MATCH
+            332 POP_JUMP_IF_FALSE        9 (to 352)
+            334 POP_TOP
+
+161         336 LOAD_GLOBAL              6 (SKULL_METRES)
+            346 STORE_FAST               2 (metres_n)
+            348 POP_EXCEPT
+            350 JUMP_BACKWARD          163 (to 26)
+
+160     >>  352 RERAISE                  0
+        >>  354 COPY                     3
+            356 POP_EXCEPT
+            358 RERAISE                  1
+        >>  360 PUSH_EXC_INFO
+
+165         362 LOAD_GLOBAL              2 (TypeError)
+            372 LOAD_GLOBAL              4 (ValueError)
+            382 BUILD_TUPLE              2
+            384 CHECK_EXC_MATCH
+            386 POP_JUMP_IF_FALSE        9 (to 406)
+            388 POP_TOP
+
+166         390 LOAD_GLOBAL             16 (SPREAD_MIN)
+            400 STORE_FAST               3 (spread_n)
+            402 POP_EXCEPT
+            404 JUMP_BACKWARD          148 (to 110)
+
+165     >>  406 RERAISE                  0
+        >>  408 COPY                     3
+            410 POP_EXCEPT
+            412 RERAISE                  1
+ExceptionTable:
+  4 to 24 -> 306 [0]
+  88 to 108 -> 360 [0]
+  306 to 346 -> 354 [1] lasti
+  352 to 352 -> 354 [1] lasti
+  360 to 400 -> 408 [1] lasti
+  406 to 406 -> 408 [1] lasti
+
+Disassembly of <code object _peak_alpha at 0x000001EFB8A5BCD0, file "modmaker\picture_rule.py", line 172>:
+172           0 RESUME                   0
+
+173           2 LOAD_CONST               1 ('<Name>ptxu_Colour:m_rgbaMinKFP</Name>')
+              4 STORE_FAST               1 (key)
+
+174           6 LOAD_FAST                0 (item)
+              8 LOAD_ATTR                1 (NULL|self + find)
+             28 LOAD_FAST                1 (key)
+             30 CALL                     1
+             38 STORE_FAST               2 (at)
+
+175          40 LOAD_FAST                2 (at)
+             42 LOAD_CONST               2 (0)
+             44 COMPARE_OP               2 (<)
+             48 POP_JUMP_IF_FALSE        1 (to 52)
+
+176          50 RETURN_CONST             3 (1.0)
+
+177     >>   52 LOAD_FAST                0 (item)
+             54 LOAD_ATTR                1 (NULL|self + find)
+             74 LOAD_CONST               4 ('<Name>')
+             76 LOAD_FAST                2 (at)
+             78 LOAD_GLOBAL              3 (NULL + len)
+             88 LOAD_FAST                1 (key)
+             90 CALL                     1
+             98 BINARY_OP                0 (+)
+            102 CALL                     2
+            110 STORE_FAST               3 (nxt)
+
+178         112 LOAD_FAST                3 (nxt)
+            114 LOAD_CONST               2 (0)
+            116 COMPARE_OP              68 (>)
+            120 POP_JUMP_IF_FALSE        2 (to 126)
+            122 LOAD_FAST                3 (nxt)
+            124 JUMP_FORWARD            10 (to 146)
+        >>  126 LOAD_GLOBAL              3 (NULL + len)
+            136 LOAD_FAST                0 (item)
+            138 CALL                     1
+        >>  146 STORE_FAST               4 (end)
+
+179         148 LOAD_GLOBAL              5 (NULL + re)
+            158 LOAD_ATTR                6 (findall)
+            178 LOAD_CONST               5 ('w="([^"]*)"')
+            180 LOAD_FAST                0 (item)
+            182 LOAD_FAST                2 (at)
+            184 LOAD_FAST                4 (end)
+            186 BINARY_SLICE
+            188 CALL                     2
+            196 STORE_FAST               5 (weights)
+
+180         198 LOAD_CONST               6 (0.0)
+            200 STORE_FAST               6 (peak)
+
+181         202 LOAD_FAST                5 (weights)
+            204 GET_ITER
+        >>  206 FOR_ITER                24 (to 258)
+            210 STORE_FAST               7 (raw)
+
+182         212 NOP
+
+183         214 LOAD_GLOBAL              9 (NULL + max)
+            224 LOAD_FAST                6 (peak)
+            226 LOAD_GLOBAL             11 (NULL + float)
+            236 LOAD_FAST                7 (raw)
+            238 CALL                     1
+            246 CALL                     2
+            254 STORE_FAST               6 (peak)
+            256 JUMP_BACKWARD           26 (to 206)
+
+181     >>  258 END_FOR
+
+186         260 LOAD_FAST                6 (peak)
+            262 LOAD_CONST               2 (0)
+            264 COMPARE_OP              26 (<=)
+            268 POP_JUMP_IF_FALSE        1 (to 272)
+
+187         270 RETURN_CONST             3 (1.0)
+
+188     >>  272 LOAD_GLOBAL             15 (NULL + min)
+            282 LOAD_CONST               3 (1.0)
+            284 LOAD_FAST                6 (peak)
+            286 CALL                     2
+            294 RETURN_VALUE
+        >>  296 PUSH_EXC_INFO
+
+184         298 LOAD_GLOBAL             12 (ValueError)
+            308 CHECK_EXC_MATCH
+            310 POP_JUMP_IF_FALSE        3 (to 318)
+            312 POP_TOP
+
+185         314 POP_EXCEPT
+            316 JUMP_BACKWARD           56 (to 206)
+
+184     >>  318 RERAISE                  0
+        >>  320 COPY                     3
+            322 POP_EXCEPT
+            324 RERAISE                  1
+ExceptionTable:
+  214 to 254 -> 296 [1]
+  296 to 312 -> 320 [2] lasti
+  318 to 318 -> 320 [2] lasti
+
+Disassembly of <code object _zw at 0x000001EFB8A53420, file "modmaker\picture_rule.py", line 191>:
+191           0 RESUME                   0
+
+192           2 LOAD_CONST               1 ('<Name>')
+              4 LOAD_FAST                1 (name)
+              6 FORMAT_VALUE             0
+              8 LOAD_CONST               2 ('</Name>')
+             10 BUILD_STRING             3
+             12 STORE_FAST               2 (key)
+
+193          14 LOAD_FAST                0 (item)
+             16 LOAD_ATTR                1 (NULL|self + find)
+             36 LOAD_FAST                2 (key)
+             38 CALL                     1
+             46 STORE_FAST               3 (at)
+
+194          48 LOAD_FAST                3 (at)
+             50 LOAD_CONST               3 (0)
+             52 COMPARE_OP               2 (<)
+             56 POP_JUMP_IF_FALSE        1 (to 60)
+
+195          58 RETURN_CONST             4 ((1.0, 1.0))
+
+196     >>   60 LOAD_FAST                0 (item)
+             62 LOAD_ATTR                1 (NULL|self + find)
+             82 LOAD_CONST               1 ('<Name>')
+             84 LOAD_FAST                3 (at)
+             86 LOAD_GLOBAL              3 (NULL + len)
+             96 LOAD_FAST                2 (key)
+             98 CALL                     1
+            106 BINARY_OP                0 (+)
+            110 CALL                     2
+            118 STORE_FAST               4 (nxt)
+
+197         120 LOAD_FAST                4 (nxt)
+            122 LOAD_CONST               3 (0)
+            124 COMPARE_OP              68 (>)
+            128 POP_JUMP_IF_FALSE        2 (to 134)
+            130 LOAD_FAST                4 (nxt)
+            132 JUMP_FORWARD            10 (to 154)
+        >>  134 LOAD_GLOBAL              3 (NULL + len)
+            144 LOAD_FAST                0 (item)
+            146 CALL                     1
+        >>  154 STORE_FAST               5 (end)
+
+198         156 LOAD_GLOBAL              5 (NULL + re)
+            166 LOAD_ATTR                6 (search)
+            186 LOAD_CONST               5 ('<KeyframeValue x="[^"]*" y="[^"]*" z="([^"]*)" w="([^"]*)"')
+            188 LOAD_FAST                0 (item)
+            190 LOAD_FAST                3 (at)
+            192 LOAD_FAST                5 (end)
+            194 BINARY_SLICE
+            196 CALL                     2
+            204 STORE_FAST               6 (found)
+
+199         206 LOAD_FAST                6 (found)
+            208 POP_JUMP_IF_TRUE         1 (to 212)
+
+200         210 RETURN_CONST             4 ((1.0, 1.0))
+
+201     >>  212 NOP
+
+202         214 LOAD_GLOBAL              9 (NULL + float)
+            224 LOAD_FAST                6 (found)
+            226 LOAD_ATTR               11 (NULL|self + group)
+            246 LOAD_CONST               6 (1)
+            248 CALL                     1
+            256 CALL                     1
+            264 LOAD_GLOBAL              9 (NULL + float)
+            274 LOAD_FAST                6 (found)
+            276 LOAD_ATTR               11 (NULL|self + group)
+            296 LOAD_CONST               7 (2)
+            298 CALL                     1
+            306 CALL                     1
+            314 BUILD_TUPLE              2
+            316 RETURN_VALUE
+        >>  318 PUSH_EXC_INFO
+
+203         320 LOAD_GLOBAL             12 (ValueError)
+            330 CHECK_EXC_MATCH
+            332 POP_JUMP_IF_FALSE        3 (to 340)
+            334 POP_TOP
+
+204         336 POP_EXCEPT
+            338 RETURN_CONST             4 ((1.0, 1.0))
+
+203     >>  340 RERAISE                  0
+        >>  342 COPY                     3
+            344 POP_EXCEPT
+            346 RERAISE                  1
+ExceptionTable:
+  214 to 314 -> 318 [0]
+  318 to 334 -> 342 [1] lasti
+  340 to 340 -> 342 [1] lasti
+
+Disassembly of <code object _paint_particle at 0x000001EFB8D1B610, file "modmaker\picture_rule.py", line 207>:
+207           0 RESUME                   0
+
+208           2 LOAD_GLOBAL              1 (NULL + _set_tag)
+             12 LOAD_FAST                0 (item)
+             14 LOAD_CONST               1 ('ShaderTechnique')
+             16 LOAD_GLOBAL              2 (TECHNIQUE)
+             26 LOAD_CONST               2 (True)
+             28 CALL                     4
+             36 STORE_FAST               0 (item)
+
+209          38 LOAD_GLOBAL              1 (NULL + _set_tag)
+             48 LOAD_FAST                0 (item)
+             50 LOAD_CONST               3 ('BlendSet')
+             52 LOAD_GLOBAL              4 (BLEND)
+             62 LOAD_CONST               4 (False)
+             64 CALL                     4
+             72 STORE_FAST               0 (item)
+
+210          74 LOAD_GLOBAL              1 (NULL + _set_tag)
+             84 LOAD_FAST                0 (item)
+             86 LOAD_CONST               5 ('LightingMode')
+             88 LOAD_GLOBAL              6 (LIGHTING)
+             98 LOAD_CONST               4 (False)
+            100 CALL                     4
+            108 STORE_FAST               0 (item)
+
+211         110 LOAD_GLOBAL              1 (NULL + _set_tag)
+            120 LOAD_FAST                0 (item)
+            122 LOAD_CONST               6 ('ShaderTemplateTechniqueID')
+            124 LOAD_GLOBAL              8 (TECH_ID)
+            134 LOAD_CONST               4 (False)
+            136 CALL                     4
+            144 STORE_FAST               0 (item)
+
+212         146 LOAD_GLOBAL              1 (NULL + _set_tag)
+            156 LOAD_FAST                0 (item)
+            158 LOAD_CONST               7 ('DiffuseMode')
+            160 LOAD_CONST               8 ('0')
+            162 LOAD_CONST               4 (False)
+            164 CALL                     4
+            172 STORE_FAST               0 (item)
+
+213         174 LOAD_GLOBAL              1 (NULL + _set_tag)
+            184 LOAD_FAST                0 (item)
+            186 LOAD_CONST               9 ('IsLit')
+            188 LOAD_CONST               8 ('0')
+            190 LOAD_CONST               4 (False)
+            192 CALL                     4
+            200 STORE_FAST               0 (item)
+
+214         202 LOAD_GLOBAL              1 (NULL + _set_tag)
+            212 LOAD_FAST                0 (item)
+            214 LOAD_CONST              10 ('SortType')
+            216 LOAD_CONST              11 ('1')
+            218 LOAD_CONST               4 (False)
+            220 CALL                     4
+            228 STORE_FAST               0 (item)
+
+215         230 LOAD_GLOBAL             11 (NULL + re)
+            240 LOAD_ATTR               12 (sub)
+            260 LOAD_CONST              12 ('<TextureName>[^<]*</TextureName>')
+            262 LOAD_CONST              13 ('<TextureName>')
+            264 LOAD_GLOBAL             14 (TEXTURE)
+            274 FORMAT_VALUE             0
+            276 LOAD_CONST              14 ('</TextureName>')
+            278 BUILD_STRING             3
+            280 LOAD_FAST                0 (item)
+            282 CALL                     3
+            290 STORE_FAST               0 (item)
+
+216         292 LOAD_GLOBAL             17 (NULL + _peak_alpha)
+            302 LOAD_FAST                0 (item)
+            304 CALL                     1
+            312 STORE_FAST               1 (alpha)
+
+218         314 LOAD_CONST              15 (0.0)
+            316 LOAD_CONST              16 (1.0)
+            318 LOAD_CONST              16 (1.0)
+            320 LOAD_CONST              16 (1.0)
+            322 LOAD_FAST                1 (alpha)
+            324 BUILD_TUPLE              5
+
+219         326 LOAD_CONST              17 ((1.0, 1.0, 1.0, 1.0, 0.0))
+
+217         328 BUILD_TUPLE              2
+            330 STORE_FAST               2 (white)
+
+221         332 LOAD_GLOBAL             19 (NULL + _set_keys)
+            342 LOAD_FAST                0 (item)
+            344 LOAD_CONST              18 ('ptxu_Colour:m_rgbaMinKFP')
+            346 LOAD_FAST                2 (white)
+            348 CALL                     3
+            356 STORE_FAST               0 (item)
+
+222         358 LOAD_GLOBAL             19 (NULL + _set_keys)
+            368 LOAD_FAST                0 (item)
+            370 LOAD_CONST              19 ('ptxu_Colour:m_rgbaMaxKFP')
+            372 LOAD_FAST                2 (white)
+            374 CALL                     3
+            382 STORE_FAST               0 (item)
+
+223         384 LOAD_GLOBAL             19 (NULL + _set_keys)
+            394 LOAD_FAST                0 (item)
+            396 LOAD_CONST              20 ('ptxu_Colour:m_emissiveIntensityKFP')
+            398 LOAD_CONST              21 (((0.0, 1.0, 1.0, 0.0, 0.0),))
+            400 CALL                     3
+            408 STORE_FAST               0 (item)
+
+224         410 LOAD_GLOBAL             21 (NULL + size_band)
+            420 LOAD_GLOBAL             23 (NULL + _metres)
+            430 LOAD_FAST                0 (item)
+            432 CALL                     1
+            440 LOAD_GLOBAL             25 (NULL + _written_spread)
+            450 LOAD_FAST                0 (item)
+            452 CALL                     1
+            460 CALL                     2
+            468 UNPACK_SEQUENCE          2
+            472 STORE_FAST               3 (lo)
+            474 STORE_FAST               4 (hi)
+
+225         476 LOAD_GLOBAL             27 (NULL + _zw)
+            486 LOAD_FAST                0 (item)
+            488 LOAD_CONST              22 ('ptxu_Size:m_whdMinKFP')
+            490 CALL                     2
+            498 UNPACK_SEQUENCE          2
+            502 STORE_FAST               5 (z)
+            504 STORE_FAST               6 (w)
+
+226         506 LOAD_GLOBAL             19 (NULL + _set_keys)
+            516 LOAD_FAST                0 (item)
+            518 LOAD_CONST              22 ('ptxu_Size:m_whdMinKFP')
+            520 LOAD_CONST              15 (0.0)
+            522 LOAD_FAST                3 (lo)
+            524 LOAD_FAST                3 (lo)
+            526 LOAD_FAST                5 (z)
+            528 LOAD_FAST                6 (w)
+            530 BUILD_TUPLE              5
+            532 LOAD_CONST              16 (1.0)
+            534 LOAD_FAST                3 (lo)
+            536 LOAD_FAST                3 (lo)
+            538 LOAD_FAST                5 (z)
+            540 LOAD_FAST                6 (w)
+            542 BUILD_TUPLE              5
+            544 BUILD_TUPLE              2
+            546 CALL                     3
+            554 STORE_FAST               0 (item)
+
+227         556 LOAD_GLOBAL             27 (NULL + _zw)
+            566 LOAD_FAST                0 (item)
+            568 LOAD_CONST              23 ('ptxu_Size:m_whdMaxKFP')
+            570 CALL                     2
+            578 UNPACK_SEQUENCE          2
+            582 STORE_FAST               5 (z)
+            584 STORE_FAST               6 (w)
+
+228         586 LOAD_GLOBAL             19 (NULL + _set_keys)
+            596 LOAD_FAST                0 (item)
+            598 LOAD_CONST              23 ('ptxu_Size:m_whdMaxKFP')
+            600 LOAD_CONST              15 (0.0)
+            602 LOAD_FAST                4 (hi)
+            604 LOAD_FAST                4 (hi)
+            606 LOAD_FAST                5 (z)
+            608 LOAD_FAST                6 (w)
+            610 BUILD_TUPLE              5
+            612 LOAD_CONST              16 (1.0)
+            614 LOAD_FAST                4 (hi)
+            616 LOAD_FAST                4 (hi)
+            618 LOAD_FAST                5 (z)
+            620 LOAD_FAST                6 (w)
+            622 BUILD_TUPLE              5
+            624 BUILD_TUPLE              2
+            626 CALL                     3
+            634 STORE_FAST               0 (item)
+
+229         636 LOAD_FAST                0 (item)
+            638 RETURN_VALUE
+
+Disassembly of <code object _paint_emitter at 0x000001EFB8A531F0, file "modmaker\picture_rule.py", line 232>:
+232           0 RESUME                   0
+
+233           2 LOAD_CONST               1 ('<IsOneShot value="')
+              4 LOAD_FAST                0 (item)
+              6 CONTAINS_OP              0
+              8 POP_JUMP_IF_FALSE       25 (to 60)
+
+234          10 LOAD_GLOBAL              1 (NULL + re)
+             20 LOAD_ATTR                2 (sub)
+             40 LOAD_CONST               2 ('<IsOneShot value="[^"]*" />')
+             42 LOAD_CONST               3 ('<IsOneShot value="1" />')
+             44 LOAD_FAST                0 (item)
+             46 LOAD_CONST               4 (1)
+             48 KW_NAMES                 5 (('count',))
+             50 CALL                     4
+             58 STORE_FAST               0 (item)
+
+235     >>   60 LOAD_GLOBAL              5 (NULL + _set_keys)
+             70 LOAD_FAST                0 (item)
+             72 LOAD_CONST               6 ('ptxEmitterRule:m_particleLifeKFP')
+             74 LOAD_CONST               7 ((0.0,))
+             76 LOAD_GLOBAL              6 (LIFE)
+             86 BINARY_OP                0 (+)
+             90 BUILD_TUPLE              1
+             92 CALL                     3
+            100 STORE_FAST               0 (item)
+
+236         102 LOAD_GLOBAL              5 (NULL + _set_keys)
+            112 LOAD_FAST                0 (item)
+            114 LOAD_CONST               8 ('ptxEmitterRule:m_sizeScalarKFP')
+            116 LOAD_CONST               9 (((0.0, 100.0, 100.0, 100.0, 0.0),))
+            118 CALL                     3
+            126 STORE_FAST               0 (item)
+
+239         128 LOAD_GLOBAL              9 (NULL + _ensure_keys)
+            138 LOAD_FAST                0 (item)
+            140 LOAD_CONST              10 ('ptxCreationDomain:m_sizeOuterKFP')
+            142 LOAD_CONST              11 (((0.0, 0.05, 0.05, 0.05, 0.0),))
+            144 CALL                     3
+            152 STORE_FAST               0 (item)
+
+240         154 LOAD_GLOBAL              9 (NULL + _ensure_keys)
+            164 LOAD_FAST                0 (item)
+            166 LOAD_CONST              12 ('ptxTargetDomain:m_sizeOuterKFP')
+            168 LOAD_CONST              13 (((0.0, 1.0, 0.0, 0.0, 0.0),))
+            170 CALL                     3
+            178 STORE_FAST               0 (item)
+
+241         180 LOAD_GLOBAL              9 (NULL + _ensure_keys)
+            190 LOAD_FAST                0 (item)
+            192 LOAD_CONST              14 ('ptxTargetDomain:m_sizeInnerKFP')
+            194 LOAD_CONST              15 (((0.0, 0.85, 0.0, 0.0, 0.0),))
+            196 CALL                     3
+            204 STORE_FAST               0 (item)
+
+242         206 LOAD_GLOBAL              9 (NULL + _ensure_keys)
+            216 LOAD_FAST                0 (item)
+            218 LOAD_CONST              16 ('ptxEmitterRule:m_speedScalarKFP')
+            220 LOAD_CONST               7 ((0.0,))
+            222 LOAD_GLOBAL             10 (SPEED)
+            232 BINARY_OP                0 (+)
+            236 LOAD_CONST              17 ((0.0, 0.0))
+            238 BINARY_OP                0 (+)
+            242 BUILD_TUPLE              1
+            244 CALL                     3
+            252 STORE_FAST               0 (item)
+
+244         254 LOAD_CONST              18 ((0.0, 0.0, 0.0, 0.0))
+
+245         256 LOAD_CONST              19 ((90.0, 0.0, 0.0, 0.0))
+
+246         258 LOAD_CONST              18 ((0.0, 0.0, 0.0, 0.0))
+
+243         260 LOAD_CONST              20 (('ptxCreationDomain:m_sizeInnerKFP', 'ptxCreationDomain:m_rotationKFP', 'ptxTargetDomain:m_positionKFP'))
+            262 BUILD_CONST_KEY_MAP      3
+            264 STORE_FAST               1 (domains)
+
+248         266 LOAD_FAST                1 (domains)
+            268 LOAD_ATTR               13 (NULL|self + items)
+            288 CALL                     0
+            296 GET_ITER
+        >>  298 FOR_ITER                22 (to 346)
+            302 UNPACK_SEQUENCE          2
+            306 STORE_FAST               2 (name)
+            308 STORE_FAST               3 (values)
+
+249         310 LOAD_GLOBAL              5 (NULL + _set_keys)
+            320 LOAD_FAST                0 (item)
+            322 LOAD_FAST                2 (name)
+            324 LOAD_CONST               7 ((0.0,))
+            326 LOAD_FAST                3 (values)
+            328 BINARY_OP                0 (+)
+            332 BUILD_TUPLE              1
+            334 CALL                     3
+            342 STORE_FAST               0 (item)
+            344 JUMP_BACKWARD           24 (to 298)
+
+248     >>  346 END_FOR
+
+250         348 LOAD_FAST                0 (item)
+            350 RETURN_VALUE
+
+Disassembly of <code object _bind_texture at 0x000001EFB89DE280, file "modmaker\picture_rule.py", line 253>:
+253           0 RESUME                   0
+
+255           2 NOP
+
+256           4 LOAD_GLOBAL              1 (NULL + _dict_body)
+             14 LOAD_FAST                0 (xml)
+             16 LOAD_CONST               1 ('TextureDictionary')
+             18 CALL                     2
+             26 UNPACK_SEQUENCE          2
+             30 STORE_FAST               1 (start)
+             32 STORE_FAST               2 (end)
+
+259          34 LOAD_FAST                0 (xml)
+             36 LOAD_FAST                1 (start)
+             38 LOAD_FAST                2 (end)
+             40 BINARY_SLICE
+             42 STORE_FAST               3 (block)
+
+260          44 LOAD_GLOBAL              5 (NULL + _named_item)
+             54 LOAD_FAST                3 (block)
+             56 LOAD_GLOBAL              6 (TEXTURE)
+             66 CALL                     2
+             74 STORE_FAST               4 (found)
+
+261          76 LOAD_FAST                4 (found)
+             78 POP_JUMP_IF_NOT_NONE    89 (to 258)
+
+262          80 LOAD_GLOBAL              5 (NULL + _named_item)
+             90 LOAD_FAST                3 (block)
+             92 LOAD_CONST               3 ('ptfx_sp_sign')
+             94 CALL                     2
+            102 STORE_FAST               5 (sign)
+
+263         104 LOAD_FAST                5 (sign)
+            106 POP_JUMP_IF_NOT_NONE     2 (to 112)
+
+264         108 LOAD_FAST                0 (xml)
+            110 RETURN_VALUE
+
+265     >>  112 LOAD_FAST                5 (sign)
+            114 LOAD_CONST               4 (2)
+            116 BINARY_SUBSCR
+            120 LOAD_ATTR                9 (NULL|self + replace)
+            140 LOAD_CONST               3 ('ptfx_sp_sign')
+            142 LOAD_GLOBAL              6 (TEXTURE)
+            152 CALL                     2
+            160 STORE_FAST               6 (entry)
+
+266         162 LOAD_GLOBAL             11 (NULL + _texture_fields)
+            172 LOAD_FAST                6 (entry)
+            174 CALL                     1
+            182 STORE_FAST               6 (entry)
+
+267         184 LOAD_FAST                3 (block)
+            186 LOAD_CONST               2 (None)
+            188 LOAD_FAST                5 (sign)
+            190 LOAD_CONST               5 (0)
+            192 BINARY_SUBSCR
+            196 BINARY_SLICE
+            198 LOAD_FAST                6 (entry)
+            200 BINARY_OP                0 (+)
+            204 LOAD_CONST               6 ('\n')
+            206 BINARY_OP                0 (+)
+            210 LOAD_FAST                3 (block)
+            212 LOAD_FAST                5 (sign)
+            214 LOAD_CONST               5 (0)
+            216 BINARY_SUBSCR
+            220 LOAD_CONST               2 (None)
+            222 BINARY_SLICE
+            224 BINARY_OP                0 (+)
+            228 STORE_FAST               3 (block)
+
+268         230 LOAD_FAST                0 (xml)
+            232 LOAD_CONST               2 (None)
+            234 LOAD_FAST                1 (start)
+            236 BINARY_SLICE
+            238 LOAD_FAST                3 (block)
+            240 BINARY_OP                0 (+)
+            244 LOAD_FAST                0 (xml)
+            246 LOAD_FAST                2 (end)
+            248 LOAD_CONST               2 (None)
+            250 BINARY_SLICE
+            252 BINARY_OP                0 (+)
+            256 RETURN_VALUE
+
+269     >>  258 LOAD_GLOBAL             11 (NULL + _texture_fields)
+            268 LOAD_FAST                4 (found)
+            270 LOAD_CONST               4 (2)
+            272 BINARY_SUBSCR
+            276 CALL                     1
+            284 STORE_FAST               6 (entry)
+
+270         286 LOAD_FAST                6 (entry)
+            288 LOAD_FAST                4 (found)
+            290 LOAD_CONST               4 (2)
+            292 BINARY_SUBSCR
+            296 COMPARE_OP              40 (==)
+            300 POP_JUMP_IF_FALSE        2 (to 306)
+
+271         302 LOAD_FAST                0 (xml)
+            304 RETURN_VALUE
+
+272     >>  306 LOAD_FAST                3 (block)
+            308 LOAD_CONST               2 (None)
+            310 LOAD_FAST                4 (found)
+            312 LOAD_CONST               5 (0)
+            314 BINARY_SUBSCR
+            318 BINARY_SLICE
+            320 LOAD_FAST                6 (entry)
+            322 BINARY_OP                0 (+)
+            326 LOAD_FAST                3 (block)
+            328 LOAD_FAST                4 (found)
+            330 LOAD_CONST               7 (1)
+            332 BINARY_SUBSCR
+            336 LOAD_CONST               2 (None)
+            338 BINARY_SLICE
+            340 BINARY_OP                0 (+)
+            344 STORE_FAST               3 (block)
+
+273         346 LOAD_FAST                0 (xml)
+            348 LOAD_CONST               2 (None)
+            350 LOAD_FAST                1 (start)
+            352 BINARY_SLICE
+            354 LOAD_FAST                3 (block)
+            356 BINARY_OP                0 (+)
+            360 LOAD_FAST                0 (xml)
+            362 LOAD_FAST                2 (end)
+            364 LOAD_CONST               2 (None)
+            366 BINARY_SLICE
+            368 BINARY_OP                0 (+)
+            372 RETURN_VALUE
+        >>  374 PUSH_EXC_INFO
+
+257         376 LOAD_GLOBAL              2 (ValueError)
+            386 CHECK_EXC_MATCH
+            388 POP_JUMP_IF_FALSE        5 (to 400)
+            390 POP_TOP
+
+258         392 LOAD_FAST                0 (xml)
+            394 SWAP                     2
+            396 POP_EXCEPT
+            398 RETURN_VALUE
+
+257     >>  400 RERAISE                  0
+        >>  402 COPY                     3
+            404 POP_EXCEPT
+            406 RERAISE                  1
+ExceptionTable:
+  4 to 32 -> 374 [0]
+  374 to 394 -> 402 [1] lasti
+  400 to 400 -> 402 [1] lasti
+
+Disassembly of <code object _texture_fields at 0x000001EFB89A9170, file "modmaker\picture_rule.py", line 276>:
+276           0 RESUME                   0
+
+277           2 LOAD_GLOBAL              0 (TEXTURE)
+             12 LOAD_CONST               1 ('.dds')
+             14 BINARY_OP                0 (+)
+             18 STORE_FAST               1 (filename)
+
+278          20 LOAD_GLOBAL              3 (NULL + re)
+             30 LOAD_ATTR                4 (sub)
+             50 LOAD_CONST               2 ('<Width value="\\d+" />')
+             52 LOAD_CONST               3 ('<Width value="')
+             54 LOAD_GLOBAL              6 (SIZE)
+             64 FORMAT_VALUE             0
+             66 LOAD_CONST               4 ('" />')
+             68 BUILD_STRING             3
+             70 LOAD_FAST                0 (item)
+             72 LOAD_CONST               5 (1)
+             74 KW_NAMES                 6 (('count',))
+             76 CALL                     4
+             84 STORE_FAST               0 (item)
+
+279          86 LOAD_GLOBAL              3 (NULL + re)
+             96 LOAD_ATTR                4 (sub)
+            116 LOAD_CONST               7 ('<Height value="\\d+" />')
+            118 LOAD_CONST               8 ('<Height value="')
+            120 LOAD_GLOBAL              6 (SIZE)
+            130 FORMAT_VALUE             0
+            132 LOAD_CONST               4 ('" />')
+            134 BUILD_STRING             3
+            136 LOAD_FAST                0 (item)
+            138 LOAD_CONST               5 (1)
+            140 KW_NAMES                 6 (('count',))
+            142 CALL                     4
+            150 STORE_FAST               0 (item)
+
+280         152 LOAD_GLOBAL              3 (NULL + re)
+            162 LOAD_ATTR                4 (sub)
+            182 LOAD_CONST               9 ('<MipLevels value="\\d+" />')
+            184 LOAD_CONST              10 ('<MipLevels value="')
+            186 LOAD_GLOBAL              8 (MIPS)
+            196 FORMAT_VALUE             0
+            198 LOAD_CONST               4 ('" />')
+            200 BUILD_STRING             3
+            202 LOAD_FAST                0 (item)
+            204 LOAD_CONST               5 (1)
+            206 KW_NAMES                 6 (('count',))
+            208 CALL                     4
+            216 STORE_FAST               0 (item)
+
+281         218 LOAD_CONST              11 ('<Format>')
+            220 LOAD_FAST                0 (item)
+            222 CONTAINS_OP              0
+            224 POP_JUMP_IF_FALSE       34 (to 294)
+
+282         226 LOAD_GLOBAL              3 (NULL + re)
+            236 LOAD_ATTR                4 (sub)
+            256 LOAD_CONST              12 ('<Format>[^<]*</Format>')
+            258 LOAD_CONST              11 ('<Format>')
+            260 LOAD_GLOBAL             10 (FORMAT)
+            270 FORMAT_VALUE             0
+            272 LOAD_CONST              13 ('</Format>')
+            274 BUILD_STRING             3
+            276 LOAD_FAST                0 (item)
+            278 LOAD_CONST               5 (1)
+            280 KW_NAMES                 6 (('count',))
+            282 CALL                     4
+            290 STORE_FAST               0 (item)
+            292 JUMP_FORWARD            27 (to 348)
+
+284     >>  294 LOAD_FAST                0 (item)
+            296 LOAD_ATTR               13 (NULL|self + replace)
+            316 LOAD_CONST              14 ('</Item>')
+            318 LOAD_CONST              15 ('    <Format>')
+            320 LOAD_GLOBAL             10 (FORMAT)
+            330 FORMAT_VALUE             0
+            332 LOAD_CONST              16 ('</Format>\n  </Item>')
+            334 BUILD_STRING             3
+            336 LOAD_CONST               5 (1)
+            338 CALL                     3
+            346 STORE_FAST               0 (item)
+
+285     >>  348 LOAD_CONST              17 ('<FileName>')
+            350 LOAD_FAST                0 (item)
+            352 CONTAINS_OP              0
+            354 POP_JUMP_IF_FALSE       30 (to 416)
+
+286         356 LOAD_GLOBAL              3 (NULL + re)
+            366 LOAD_ATTR                4 (sub)
+            386 LOAD_CONST              18 ('<FileName>[^<]*</FileName>')
+            388 LOAD_CONST              17 ('<FileName>')
+            390 LOAD_FAST                1 (filename)
+            392 FORMAT_VALUE             0
+            394 LOAD_CONST              19 ('</FileName>')
+            396 BUILD_STRING             3
+            398 LOAD_FAST                0 (item)
+            400 LOAD_CONST               5 (1)
+            402 KW_NAMES                 6 (('count',))
+            404 CALL                     4
+            412 STORE_FAST               0 (item)
+            414 JUMP_FORWARD            23 (to 462)
+
+288     >>  416 LOAD_FAST                0 (item)
+            418 LOAD_ATTR               13 (NULL|self + replace)
+            438 LOAD_CONST              14 ('</Item>')
+            440 LOAD_CONST              20 ('    <FileName>')
+            442 LOAD_FAST                1 (filename)
+            444 FORMAT_VALUE             0
+            446 LOAD_CONST              21 ('</FileName>\n  </Item>')
+            448 BUILD_STRING             3
+            450 LOAD_CONST               5 (1)
+            452 CALL                     3
+            460 STORE_FAST               0 (item)
+
+289     >>  462 LOAD_CONST              22 ('<Name>')
+            464 LOAD_GLOBAL              0 (TEXTURE)
+            474 FORMAT_VALUE             0
+            476 LOAD_CONST              23 ('</Name>')
+            478 BUILD_STRING             3
+            480 LOAD_FAST                0 (item)
+            482 CONTAINS_OP              1
+            484 POP_JUMP_IF_FALSE       33 (to 552)
+
+290         486 LOAD_GLOBAL              3 (NULL + re)
+            496 LOAD_ATTR                4 (sub)
+            516 LOAD_CONST              24 ('<Name>[^<]*</Name>')
+            518 LOAD_CONST              22 ('<Name>')
+            520 LOAD_GLOBAL              0 (TEXTURE)
+            530 FORMAT_VALUE             0
+            532 LOAD_CONST              23 ('</Name>')
+            534 BUILD_STRING             3
+            536 LOAD_FAST                0 (item)
+            538 LOAD_CONST               5 (1)
+            540 KW_NAMES                 6 (('count',))
+            542 CALL                     4
+            550 STORE_FAST               0 (item)
+
+291     >>  552 LOAD_FAST                0 (item)
+            554 RETURN_VALUE
+
+Disassembly of <code object _top_items at 0x000001EFB871AC30, file "modmaker\picture_rule.py", line 294>:
+294           0 RESUME                   0
+
+296           2 BUILD_LIST               0
+              4 STORE_FAST               1 (out)
+
+297           6 LOAD_CONST               1 (0)
+              8 STORE_FAST               2 (i)
+
+298          10 NOP
+
+299     >>   12 LOAD_FAST                0 (block)
+             14 LOAD_ATTR                1 (NULL|self + find)
+             34 LOAD_CONST               2 ('<Item>')
+             36 LOAD_FAST                2 (i)
+             38 CALL                     2
+             46 STORE_FAST               3 (start)
+
+300          48 LOAD_FAST                3 (start)
+             50 LOAD_CONST               1 (0)
+             52 COMPARE_OP               2 (<)
+             56 POP_JUMP_IF_FALSE        2 (to 62)
+
+301          58 LOAD_FAST                1 (out)
+             60 RETURN_VALUE
+
+302     >>   62 LOAD_CONST               1 (0)
+             64 LOAD_FAST                3 (start)
+             66 STORE_FAST               5 (j)
+             68 STORE_FAST               4 (depth)
+
+303     >>   70 NOP
+
+304     >>   72 LOAD_FAST                0 (block)
+             74 LOAD_ATTR                1 (NULL|self + find)
+             94 LOAD_CONST               2 ('<Item>')
+             96 LOAD_FAST                5 (j)
+             98 CALL                     2
+            106 STORE_FAST               6 (opened)
+
+305         108 LOAD_FAST                0 (block)
+            110 LOAD_ATTR                1 (NULL|self + find)
+            130 LOAD_CONST               3 ('</Item>')
+            132 LOAD_FAST                5 (j)
+            134 CALL                     2
+            142 STORE_FAST               7 (closed)
+
+306         144 LOAD_FAST                7 (closed)
+            146 LOAD_CONST               1 (0)
+            148 COMPARE_OP               2 (<)
+            152 POP_JUMP_IF_FALSE        2 (to 158)
+
+307         154 LOAD_FAST                1 (out)
+            156 RETURN_VALUE
+
+308     >>  158 LOAD_FAST                6 (opened)
+            160 LOAD_CONST               4 (-1)
+            162 COMPARE_OP              55 (!=)
+            166 POP_JUMP_IF_FALSE       25 (to 218)
+            168 LOAD_FAST                6 (opened)
+            170 LOAD_FAST                7 (closed)
+            172 COMPARE_OP               2 (<)
+            176 POP_JUMP_IF_FALSE       20 (to 218)
+
+309         178 LOAD_FAST                4 (depth)
+            180 LOAD_CONST               5 (1)
+            182 BINARY_OP               13 (+=)
+            186 STORE_FAST               4 (depth)
+
+310         188 LOAD_FAST                6 (opened)
+            190 LOAD_GLOBAL              3 (NULL + len)
+            200 LOAD_CONST               2 ('<Item>')
+            202 CALL                     1
+            210 BINARY_OP                0 (+)
+            214 STORE_FAST               5 (j)
+
+311         216 JUMP_BACKWARD           74 (to 70)
+
+312     >>  218 LOAD_FAST                4 (depth)
+            220 LOAD_CONST               5 (1)
+            222 BINARY_OP               23 (-=)
+            226 STORE_FAST               4 (depth)
+
+313         228 LOAD_FAST                7 (closed)
+            230 LOAD_GLOBAL              3 (NULL + len)
+            240 LOAD_CONST               3 ('</Item>')
+            242 CALL                     1
+            250 BINARY_OP                0 (+)
+            254 STORE_FAST               5 (j)
+
+314         256 LOAD_FAST                4 (depth)
+            258 LOAD_CONST               1 (0)
+            260 COMPARE_OP              40 (==)
+            264 POP_JUMP_IF_FALSE       22 (to 310)
+
+315         266 LOAD_FAST                1 (out)
+            268 LOAD_ATTR                5 (NULL|self + append)
+            288 LOAD_FAST                3 (start)
+            290 LOAD_FAST                5 (j)
+            292 BUILD_TUPLE              2
+            294 CALL                     1
+            302 POP_TOP
+
+316         304 LOAD_FAST                5 (j)
+            306 STORE_FAST               2 (i)
+
+317         308 JUMP_FORWARD             1 (to 312)
+
+303     >>  310 JUMP_BACKWARD          120 (to 72)
+
+298     >>  312 JUMP_BACKWARD          151 (to 12)
+
+Disassembly of <code object _drop_distance_boost at 0x000001EFB89A7970, file "modmaker\picture_rule.py", line 320>:
+              0 MAKE_CELL               17 (indent)
+
+320           2 RESUME                   0
+
+327           4 LOAD_CONST               1 ('<EmitterRule>')
+              6 LOAD_GLOBAL              0 (RULE)
+             16 FORMAT_VALUE             0
+             18 LOAD_CONST               2 ('</EmitterRule>')
+             20 BUILD_STRING             3
+             22 STORE_FAST               1 (marker)
+
+328          24 LOAD_CONST               3 (0)
+             26 STORE_FAST               2 (at)
+
+329     >>   28 NOP
+
+330     >>   30 LOAD_FAST                0 (xml)
+             32 LOAD_ATTR                3 (NULL|self + find)
+             52 LOAD_FAST                1 (marker)
+             54 LOAD_FAST                2 (at)
+             56 CALL                     2
+             64 STORE_FAST               3 (hit)
+
+331          66 LOAD_FAST                3 (hit)
+             68 LOAD_CONST               3 (0)
+             70 COMPARE_OP               2 (<)
+             74 POP_JUMP_IF_FALSE        2 (to 80)
+
+332          76 LOAD_FAST                0 (xml)
+             78 RETURN_VALUE
+
+333     >>   80 LOAD_FAST                0 (xml)
+             82 LOAD_ATTR                3 (NULL|self + find)
+            102 LOAD_CONST               4 ('<EvolvedKeyframeProps')
+            104 LOAD_FAST                3 (hit)
+            106 CALL                     2
+            114 STORE_FAST               4 (props)
+
+334         116 LOAD_FAST                0 (xml)
+            118 LOAD_ATTR                3 (NULL|self + find)
+            138 LOAD_CONST               1 ('<EmitterRule>')
+            140 LOAD_FAST                3 (hit)
+            142 LOAD_GLOBAL              5 (NULL + len)
+            152 LOAD_FAST                1 (marker)
+            154 CALL                     1
+            162 BINARY_OP                0 (+)
+            166 CALL                     2
+            174 STORE_FAST               5 (nxt)
+
+335         176 LOAD_FAST                4 (props)
+            178 LOAD_CONST               3 (0)
+            180 COMPARE_OP               2 (<)
+            184 POP_JUMP_IF_TRUE        10 (to 206)
+            186 LOAD_FAST                5 (nxt)
+            188 LOAD_CONST               5 (-1)
+            190 COMPARE_OP              55 (!=)
+            194 POP_JUMP_IF_FALSE       20 (to 236)
+            196 LOAD_FAST                4 (props)
+            198 LOAD_FAST                5 (nxt)
+            200 COMPARE_OP              68 (>)
+            204 POP_JUMP_IF_FALSE       15 (to 236)
+
+336     >>  206 LOAD_FAST                3 (hit)
+            208 LOAD_GLOBAL              5 (NULL + len)
+            218 LOAD_FAST                1 (marker)
+            220 CALL                     1
+            228 BINARY_OP                0 (+)
+            232 STORE_FAST               2 (at)
+
+337         234 JUMP_BACKWARD          104 (to 28)
+
+338     >>  236 LOAD_FAST                0 (xml)
+            238 LOAD_ATTR                7 (NULL|self + startswith)
+            258 LOAD_CONST               6 ('<EvolvedKeyframeProps />')
+            260 LOAD_FAST                4 (props)
+            262 CALL                     2
+            270 POP_JUMP_IF_TRUE        18 (to 308)
+            272 LOAD_FAST                0 (xml)
+            274 LOAD_ATTR                7 (NULL|self + startswith)
+            294 LOAD_CONST               7 ('<EvolvedKeyframeProps/>')
+            296 LOAD_FAST                4 (props)
+            298 CALL                     2
+            306 POP_JUMP_IF_FALSE        6 (to 320)
+
+339     >>  308 LOAD_FAST                4 (props)
+            310 LOAD_CONST               8 (1)
+            312 BINARY_OP                0 (+)
+            316 STORE_FAST               2 (at)
+
+340         318 JUMP_BACKWARD          146 (to 28)
+
+341     >>  320 LOAD_FAST                0 (xml)
+            322 LOAD_ATTR                3 (NULL|self + find)
+            342 LOAD_CONST               9 ('>')
+            344 LOAD_FAST                4 (props)
+            346 CALL                     2
+            354 LOAD_CONST               8 (1)
+            356 BINARY_OP                0 (+)
+            360 STORE_FAST               6 (open_end)
+
+342         362 LOAD_FAST                0 (xml)
+            364 LOAD_ATTR                3 (NULL|self + find)
+            384 LOAD_CONST              10 ('</EvolvedKeyframeProps>')
+            386 LOAD_FAST                6 (open_end)
+            388 CALL                     2
+            396 STORE_FAST               7 (close)
+
+343         398 LOAD_FAST                7 (close)
+            400 LOAD_CONST               3 (0)
+            402 COMPARE_OP               2 (<)
+            406 POP_JUMP_IF_FALSE        2 (to 412)
+
+344         408 LOAD_FAST                0 (xml)
+            410 RETURN_VALUE
+
+345     >>  412 LOAD_FAST                0 (xml)
+            414 LOAD_FAST                6 (open_end)
+            416 LOAD_FAST                7 (close)
+            418 BINARY_SLICE
+            420 STORE_FAST               8 (body)
+
+346         422 BUILD_LIST               0
+            424 STORE_FAST               9 (kept)
+
+347         426 LOAD_GLOBAL              9 (NULL + _top_items)
+            436 LOAD_FAST                8 (body)
+            438 CALL                     1
+            446 GET_ITER
+        >>  448 FOR_ITER                98 (to 648)
+            452 UNPACK_SEQUENCE          2
+            456 STORE_FAST              10 (start)
+            458 STORE_FAST              11 (end)
+
+348         460 LOAD_FAST                8 (body)
+            462 LOAD_FAST               10 (start)
+            464 LOAD_FAST               11 (end)
+            466 BINARY_SLICE
+            468 STORE_FAST              12 (item)
+
+349         470 LOAD_GLOBAL             11 (NULL + re)
+            480 LOAD_ATTR               12 (search)
+            500 LOAD_CONST              11 ('<Name>([^<]*)</Name>')
+            502 LOAD_FAST               12 (item)
+            504 CALL                     2
+            512 STORE_FAST              13 (name)
+
+350         514 LOAD_FAST               13 (name)
+            516 POP_JUMP_IF_FALSE       47 (to 612)
+            518 LOAD_FAST               13 (name)
+            520 LOAD_ATTR               15 (NULL|self + group)
+            540 LOAD_CONST               8 (1)
+            542 CALL                     1
+            550 LOAD_ATTR               17 (NULL|self + strip)
+            570 CALL                     0
+            578 LOAD_ATTR               19 (NULL|self + endswith)
+            598 LOAD_CONST              12 ('m_sizeScalarKFP')
+            600 CALL                     1
+            608 POP_JUMP_IF_FALSE        1 (to 612)
+
+351         610 JUMP_BACKWARD           82 (to 448)
+
+352     >>  612 LOAD_FAST                9 (kept)
+            614 LOAD_ATTR               21 (NULL|self + append)
+            634 LOAD_FAST               12 (item)
+            636 CALL                     1
+            644 POP_TOP
+            646 JUMP_BACKWARD          100 (to 448)
+
+347     >>  648 END_FOR
+
+353         650 LOAD_FAST                7 (close)
+            652 LOAD_GLOBAL              5 (NULL + len)
+            662 LOAD_CONST              10 ('</EvolvedKeyframeProps>')
+            664 CALL                     1
+            672 BINARY_OP                0 (+)
+            676 STORE_FAST              11 (end)
+
+354         678 LOAD_FAST                9 (kept)
+            680 POP_JUMP_IF_TRUE        29 (to 740)
+
+355         682 LOAD_FAST                0 (xml)
+            684 LOAD_CONST              13 (None)
+            686 LOAD_FAST                4 (props)
+            688 BINARY_SLICE
+            690 LOAD_CONST               6 ('<EvolvedKeyframeProps />')
+            692 BINARY_OP                0 (+)
+            696 LOAD_FAST                0 (xml)
+            698 LOAD_FAST               11 (end)
+            700 LOAD_CONST              13 (None)
+            702 BINARY_SLICE
+            704 BINARY_OP                0 (+)
+            708 STORE_FAST               0 (xml)
+
+356         710 LOAD_FAST                4 (props)
+            712 LOAD_GLOBAL              5 (NULL + len)
+            722 LOAD_CONST               6 ('<EvolvedKeyframeProps />')
+            724 CALL                     1
+            732 BINARY_OP                0 (+)
+            736 STORE_FAST               2 (at)
+            738 JUMP_FORWARD            90 (to 920)
+
+358     >>  740 LOAD_FAST                0 (xml)
+            742 LOAD_ATTR               23 (NULL|self + rfind)
+            762 LOAD_CONST              14 ('\n')
+            764 LOAD_CONST               3 (0)
+            766 LOAD_FAST                4 (props)
+            768 CALL                     3
+            776 LOAD_CONST               8 (1)
+            778 BINARY_OP                0 (+)
+            782 STORE_FAST              14 (line)
+
+359         784 LOAD_FAST                0 (xml)
+            786 LOAD_FAST               14 (line)
+            788 LOAD_FAST                4 (props)
+            790 BINARY_SLICE
+            792 STORE_DEREF             17 (indent)
+
+360         794 LOAD_CONST              15 ('')
+            796 LOAD_ATTR               25 (NULL|self + join)
+            816 LOAD_CLOSURE            17 (indent)
+            818 BUILD_TUPLE              1
+            820 LOAD_CONST              16 (<code object <genexpr> at 0x000001EFB8C3A6A0, file "modmaker\picture_rule.py", line 360>)
+            822 MAKE_FUNCTION            8 (closure)
+            824 LOAD_FAST                9 (kept)
+            826 GET_ITER
+            828 CALL                     0
+            836 CALL                     1
+            844 STORE_FAST              15 (inner)
+
+361         846 LOAD_CONST              17 ('<EvolvedKeyframeProps>')
+            848 LOAD_FAST               15 (inner)
+            850 FORMAT_VALUE             0
+            852 LOAD_CONST              14 ('\n')
+            854 LOAD_DEREF              17 (indent)
+            856 FORMAT_VALUE             0
+            858 LOAD_CONST              10 ('</EvolvedKeyframeProps>')
+            860 BUILD_STRING             5
+            862 STORE_FAST              16 (block)
+
+362         864 LOAD_FAST                0 (xml)
+            866 LOAD_CONST              13 (None)
+            868 LOAD_FAST                4 (props)
+            870 BINARY_SLICE
+            872 LOAD_FAST               16 (block)
+            874 BINARY_OP                0 (+)
+            878 LOAD_FAST                0 (xml)
+            880 LOAD_FAST               11 (end)
+            882 LOAD_CONST              13 (None)
+            884 BINARY_SLICE
+            886 BINARY_OP                0 (+)
+            890 STORE_FAST               0 (xml)
+
+363         892 LOAD_FAST                4 (props)
+            894 LOAD_GLOBAL              5 (NULL + len)
+            904 LOAD_FAST               16 (block)
+            906 CALL                     1
+            914 BINARY_OP                0 (+)
+            918 STORE_FAST               2 (at)
+
+329     >>  920 EXTENDED_ARG             1
+            922 JUMP_BACKWARD          447 (to 30)
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C3A6A0, file "modmaker\picture_rule.py", line 360>:
+              0 COPY_FREE_VARS           1
+
+360           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                12 (to 38)
+             14 STORE_FAST               1 (item)
+             16 LOAD_CONST               0 ('\n')
+             18 LOAD_DEREF               2 (indent)
+             20 FORMAT_VALUE             0
+             22 LOAD_CONST               1 (' ')
+             24 LOAD_FAST                1 (item)
+             26 FORMAT_VALUE             0
+             28 BUILD_STRING             4
+             30 YIELD_VALUE              1
+             32 RESUME                   1
+             34 POP_TOP
+             36 JUMP_BACKWARD           14 (to 10)
+        >>   38 END_FOR
+             40 RETURN_CONST             2 (None)
+        >>   42 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             44 RERAISE                  1
+ExceptionTable:
+  6 to 40 -> 42 [0] lasti
+
+Disassembly of <code object turn at 0x000001EFB8BEF0A0, file "modmaker\picture_rule.py", line 367>:
+367           0 RESUME                   0
+
+370           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('natural_motion',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (natural_motion)
+             10 STORE_FAST               1 (natural_motion)
+             12 POP_TOP
+
+371          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               3 (('_rotation_behaviour', '_rotation_place'))
+             18 IMPORT_NAME              2 (modmaker.glitter_png)
+             20 IMPORT_FROM              3 (_rotation_behaviour)
+             22 STORE_FAST               2 (_rotation_behaviour)
+             24 IMPORT_FROM              4 (_rotation_place)
+             26 STORE_FAST               3 (_rotation_place)
+             28 POP_TOP
+
+372          30 LOAD_FAST                1 (natural_motion)
+             32 LOAD_ATTR               11 (NULL|self + on)
+             52 CALL                     0
+             60 POP_JUMP_IF_FALSE        4 (to 70)
+             62 LOAD_CONST               4 ('<Type value="Rotation"')
+             64 LOAD_FAST                0 (item)
+             66 CONTAINS_OP              0
+             68 POP_JUMP_IF_FALSE        2 (to 74)
+
+373     >>   70 LOAD_FAST                0 (item)
+             72 RETURN_VALUE
+
+374     >>   74 PUSH_NULL
+             76 LOAD_FAST                3 (_rotation_place)
+             78 LOAD_FAST                0 (item)
+             80 CALL                     1
+             88 STORE_FAST               4 (at)
+
+375          90 LOAD_FAST                4 (at)
+             92 LOAD_CONST               1 (0)
+             94 COMPARE_OP               2 (<)
+             98 POP_JUMP_IF_TRUE         4 (to 108)
+            100 LOAD_CONST               5 ('<AllBehaviours>')
+            102 LOAD_FAST                0 (item)
+            104 CONTAINS_OP              1
+            106 POP_JUMP_IF_FALSE        2 (to 112)
+
+376     >>  108 LOAD_FAST                0 (item)
+            110 RETURN_VALUE
+
+377     >>  112 LOAD_FAST                1 (natural_motion)
+            114 LOAD_ATTR               13 (NULL|self + picture_turn)
+            134 CALL                     0
+            142 UNPACK_SEQUENCE          2
+            146 STORE_FAST               5 (tilt)
+            148 STORE_FAST               6 (rates)
+
+378         150 LOAD_FAST                0 (item)
+            152 LOAD_CONST               6 (None)
+            154 LOAD_FAST                4 (at)
+            156 BINARY_SLICE
+            158 PUSH_NULL
+            160 LOAD_FAST                2 (_rotation_behaviour)
+            162 LOAD_CONST               7 (0.0)
+            164 LOAD_FAST                6 (rates)
+            166 LOAD_FAST                5 (tilt)
+            168 CALL                     3
+            176 BINARY_OP                0 (+)
+            180 LOAD_FAST                0 (item)
+            182 LOAD_FAST                4 (at)
+            184 LOAD_CONST               6 (None)
+            186 BINARY_SLICE
+            188 BINARY_OP                0 (+)
+            192 RETURN_VALUE
+
+Disassembly of <code object align at 0x000001EFB89C6740, file "modmaker\picture_rule.py", line 381>:
+381           0 RESUME                   0
+
+383           2 LOAD_FAST                0 (xml)
+              4 POP_JUMP_IF_FALSE       12 (to 30)
+              6 LOAD_CONST               1 ('<Name>')
+              8 LOAD_GLOBAL              0 (RULE)
+             18 FORMAT_VALUE             0
+             20 LOAD_CONST               2 ('</Name>')
+             22 BUILD_STRING             3
+             24 LOAD_FAST                0 (xml)
+             26 CONTAINS_OP              1
+             28 POP_JUMP_IF_FALSE        2 (to 34)
+
+384     >>   30 LOAD_FAST                0 (xml)
+             32 RETURN_VALUE
+
+385     >>   34 LOAD_GLOBAL              3 (NULL + _drop_distance_boost)
+             44 LOAD_FAST                0 (xml)
+             46 CALL                     1
+             54 STORE_FAST               0 (xml)
+
+386          56 NOP
+
+387          58 LOAD_GLOBAL              5 (NULL + find_item)
+             68 LOAD_FAST                0 (xml)
+             70 LOAD_CONST               3 ('ParticleRuleDictionary')
+             72 LOAD_GLOBAL              0 (RULE)
+             82 CALL                     3
+             90 STORE_FAST               1 (found)
+
+390          92 LOAD_FAST                1 (found)
+             94 POP_JUMP_IF_NOT_NONE     2 (to 100)
+
+391          96 LOAD_FAST                0 (xml)
+             98 RETURN_VALUE
+
+392     >>  100 LOAD_GLOBAL              9 (NULL + splice)
+            110 LOAD_FAST                0 (xml)
+            112 LOAD_FAST                1 (found)
+            114 LOAD_CONST               4 (0)
+            116 BINARY_SUBSCR
+            120 LOAD_FAST                1 (found)
+            122 LOAD_CONST               5 (1)
+            124 BINARY_SUBSCR
+            128 LOAD_GLOBAL             11 (NULL + turn)
+            138 LOAD_GLOBAL             13 (NULL + _paint_particle)
+            148 LOAD_FAST                1 (found)
+            150 LOAD_CONST               6 (2)
+            152 BINARY_SUBSCR
+            156 CALL                     1
+            164 CALL                     1
+            172 CALL                     4
+            180 STORE_FAST               0 (xml)
+
+393         182 NOP
+
+394         184 LOAD_GLOBAL              5 (NULL + find_item)
+            194 LOAD_FAST                0 (xml)
+            196 LOAD_CONST               7 ('EmitterRuleDictionary')
+            198 LOAD_GLOBAL              0 (RULE)
+            208 CALL                     3
+            216 STORE_FAST               1 (found)
+
+397         218 LOAD_FAST                1 (found)
+            220 POP_JUMP_IF_NONE        32 (to 286)
+
+398         222 LOAD_GLOBAL              9 (NULL + splice)
+            232 LOAD_FAST                0 (xml)
+            234 LOAD_FAST                1 (found)
+            236 LOAD_CONST               4 (0)
+            238 BINARY_SUBSCR
+            242 LOAD_FAST                1 (found)
+            244 LOAD_CONST               5 (1)
+            246 BINARY_SUBSCR
+            250 LOAD_GLOBAL             17 (NULL + _paint_emitter)
+            260 LOAD_FAST                1 (found)
+            262 LOAD_CONST               6 (2)
+            264 BINARY_SUBSCR
+            268 CALL                     1
+            276 CALL                     4
+            284 STORE_FAST               0 (xml)
+
+399     >>  286 LOAD_GLOBAL             15 (NULL + _bind_texture)
+            296 LOAD_FAST                0 (xml)
+            298 CALL                     1
+            306 RETURN_VALUE
+        >>  308 PUSH_EXC_INFO
+
+388         310 LOAD_GLOBAL              6 (ValueError)
+            320 CHECK_EXC_MATCH
+            322 POP_JUMP_IF_FALSE        5 (to 334)
+            324 POP_TOP
+
+389         326 LOAD_FAST                0 (xml)
+            328 SWAP                     2
+            330 POP_EXCEPT
+            332 RETURN_VALUE
+
+388     >>  334 RERAISE                  0
+        >>  336 COPY                     3
+            338 POP_EXCEPT
+            340 RERAISE                  1
+        >>  342 PUSH_EXC_INFO
+
+395         344 LOAD_GLOBAL              6 (ValueError)
+            354 CHECK_EXC_MATCH
+            356 POP_JUMP_IF_FALSE       14 (to 386)
+            358 POP_TOP
+
+396         360 LOAD_GLOBAL             15 (NULL + _bind_texture)
+            370 LOAD_FAST                0 (xml)
+            372 CALL                     1
+            380 SWAP                     2
+            382 POP_EXCEPT
+            384 RETURN_VALUE
+
+395     >>  386 RERAISE                  0
+        >>  388 COPY                     3
+            390 POP_EXCEPT
+            392 RERAISE                  1
+ExceptionTable:
+  58 to 90 -> 308 [0]
+  184 to 216 -> 342 [0]
+  308 to 328 -> 336 [1] lasti
+  334 to 334 -> 336 [1] lasti
+  342 to 380 -> 388 [1] lasti
+  386 to 386 -> 388 [1] lasti
+
+Disassembly of <code object texture_file_ready at 0x000001EFB87CF120, file "modmaker\picture_rule.py", line 402>:
+402           0 RESUME                   0
+
+404           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_FAST                0 (work_dir)
+             54 COPY                     1
+             56 POP_JUMP_IF_TRUE         2 (to 62)
+             58 POP_TOP
+             60 LOAD_CONST               1 ('')
+        >>   62 LOAD_GLOBAL              6 (TEXTURE)
+             72 LOAD_CONST               2 ('.dds')
+             74 BINARY_OP                0 (+)
+             78 CALL                     2
+             86 STORE_FAST               1 (path)
+
+405          88 NOP
+
+406          90 LOAD_GLOBAL              9 (NULL + open)
+            100 LOAD_FAST                1 (path)
+            102 LOAD_CONST               3 ('rb')
+            104 CALL                     2
+            112 BEFORE_WITH
+            114 STORE_FAST               2 (handle)
+
+407         116 LOAD_FAST                2 (handle)
+            118 LOAD_ATTR               11 (NULL|self + read)
+            138 LOAD_CONST               4 (4)
+            140 CALL                     1
+            148 LOAD_CONST               5 (b'DDS ')
+            150 COMPARE_OP              40 (==)
+
+406         154 SWAP                     2
+            156 LOAD_CONST               6 (None)
+            158 LOAD_CONST               6 (None)
+            160 LOAD_CONST               6 (None)
+            162 CALL                     2
+            170 POP_TOP
+            172 RETURN_VALUE
+        >>  174 PUSH_EXC_INFO
+            176 WITH_EXCEPT_START
+            178 POP_JUMP_IF_TRUE         1 (to 182)
+            180 RERAISE                  2
+        >>  182 POP_TOP
+            184 POP_EXCEPT
+            186 POP_TOP
+            188 POP_TOP
+            190 RETURN_CONST             6 (None)
+        >>  192 COPY                     3
+            194 POP_EXCEPT
+            196 RERAISE                  1
+        >>  198 PUSH_EXC_INFO
+
+408         200 LOAD_GLOBAL             12 (OSError)
+            210 CHECK_EXC_MATCH
+            212 POP_JUMP_IF_FALSE        3 (to 220)
+            214 POP_TOP
+
+409         216 POP_EXCEPT
+            218 RETURN_CONST             7 (False)
+
+408     >>  220 RERAISE                  0
+        >>  222 COPY                     3
+            224 POP_EXCEPT
+            226 RERAISE                  1
+ExceptionTable:
+  90 to 112 -> 198 [0]
+  114 to 152 -> 174 [1] lasti
+  154 to 170 -> 198 [0]
+  174 to 182 -> 192 [3] lasti
+  184 to 188 -> 198 [0]
+  192 to 196 -> 198 [0]
+  198 to 214 -> 222 [1] lasti
+  220 to 220 -> 222 [1] lasti
+
+======================================================================
+NESTED: _fmt
+======================================================================
+ 49           0 RESUME                   0
+
+ 50           2 LOAD_GLOBAL              1 (NULL + float)
+             12 LOAD_FAST                0 (number)
+             14 CALL                     1
+             22 LOAD_CONST               1 ('.6g')
+             24 FORMAT_VALUE             4 (with format)
+             26 RETURN_VALUE
+
+======================================================================
+NESTED: _set_tag
+======================================================================
+ 53           0 RESUME                   0
+
+ 54           2 LOAD_FAST                3 (text)
+              4 POP_JUMP_IF_FALSE       22 (to 50)
+
+ 55           6 LOAD_CONST               1 ('<')
+              8 LOAD_FAST                1 (tag)
+             10 FORMAT_VALUE             0
+             12 LOAD_CONST               2 ('>[^<]*</')
+             14 LOAD_FAST                1 (tag)
+             16 FORMAT_VALUE             0
+             18 LOAD_CONST               3 ('>')
+             20 BUILD_STRING             5
+             22 STORE_FAST               4 (pattern)
+
+ 56          24 LOAD_CONST               1 ('<')
+             26 LOAD_FAST                1 (tag)
+             28 FORMAT_VALUE             0
+             30 LOAD_CONST               3 ('>')
+             32 LOAD_FAST                2 (value)
+             34 FORMAT_VALUE             0
+             36 LOAD_CONST               4 ('</')
+             38 LOAD_FAST                1 (tag)
+             40 FORMAT_VALUE             0
+             42 LOAD_CONST               3 ('>')
+             44 BUILD_STRING             7
+             46 STORE_FAST               5 (repl)
+             48 JUMP_FORWARD            15 (to 80)
+
+ 58     >>   50 LOAD_CONST               1 ('<')
+             52 LOAD_FAST                1 (tag)
+             54 FORMAT_VALUE             0
+             56 LOAD_CONST               5 ('\\s+value="[^"]*"\\s*/>')
+             58 BUILD_STRING             3
+             60 STORE_FAST               4 (pattern)
+
+ 59          62 LOAD_CONST               1 ('<')
+             64 LOAD_FAST                1 (tag)
+             66 FORMAT_VALUE             0
+             68 LOAD_CONST               6 (' value="')
+             70 LOAD_FAST                2 (value)
+             72 FORMAT_VALUE             0
+             74 LOAD_CONST               7 ('" />')
+             76 BUILD_STRING             5
+             78 STORE_FAST               5 (repl)
+
+ 60     >>   80 LOAD_GLOBAL              1 (NULL + re)
+             90 LOAD_ATTR                2 (search)
+            110 LOAD_FAST                4 (pattern)
+            112 LOAD_FAST                0 (item)
+            114 CALL                     2
+            122 POP_JUMP_IF_FALSE       25 (to 174)
+
+ 61         124 LOAD_GLOBAL              1 (NULL + re)
+            134 LOAD_ATTR                4 (sub)
+            154 LOAD_FAST                4 (pattern)
+            156 LOAD_FAST                5 (repl)
+            158 LOAD_FAST                0 (item)
+            160 LOAD_CONST               8 (1)
+            162 KW_NAMES                 9 (('count',))
+            164 CALL                     4
+            172 RETURN_VALUE
+
+ 62     >>  174 LOAD_FAST                0 (item)
+            176 RETURN_VALUE
+
+======================================================================
+NESTED: _ensure_keys
+======================================================================
+ 65           0 RESUME                   0
+
+ 67           2 LOAD_CONST               1 ('<Name>')
+              4 LOAD_FAST                1 (name)
+              6 FORMAT_VALUE             0
+              8 LOAD_CONST               2 ('</Name>')
+             10 BUILD_STRING             3
+             12 LOAD_FAST                0 (segment)
+             14 CONTAINS_OP              0
+             16 POP_JUMP_IF_FALSE       13 (to 44)
+
+ 68          18 LOAD_GLOBAL              1 (NULL + _set_keys)
+             28 LOAD_FAST                0 (segment)
+             30 LOAD_FAST                1 (name)
+             32 LOAD_FAST                2 (rows)
+             34 CALL                     3
+             42 RETURN_VALUE
+
+ 69     >>   44 LOAD_GLOBAL              1 (NULL + _set_keys)
+             54 LOAD_CONST               1 ('<Name>')
+             56 LOAD_FAST                1 (name)
+             58 FORMAT_VALUE             0
+             60 LOAD_CONST               3 ('</Name>\n<Keyframes />')
+             62 BUILD_STRING             3
+             64 LOAD_FAST                1 (name)
+             66 LOAD_FAST                2 (rows)
+             68 CALL                     3
+             76 STORE_FAST               3 (block)
+
+ 70          78 LOAD_FAST                0 (segment)
+             80 LOAD_ATTR                3 (NULL|self + rfind)
+            100 LOAD_CONST               4 ('</Item>')
+            102 CALL                     1
+            110 STORE_FAST               4 (cut)
+
+ 71         112 LOAD_FAST                4 (cut)
+            114 LOAD_CONST               5 (0)
+            116 COMPARE_OP               2 (<)
+            120 POP_JUMP_IF_FALSE        8 (to 138)
+
+ 72         122 LOAD_FAST                0 (segment)
+            124 LOAD_CONST               6 ('\n')
+            126 BINARY_OP                0 (+)
+            130 LOAD_FAST                3 (block)
+            132 BINARY_OP                0 (+)
+            136 RETURN_VALUE
+
+ 73     >>  138 LOAD_FAST                0 (segment)
+            140 LOAD_CONST               7 (None)
+            142 LOAD_FAST                4 (cut)
+            144 BINARY_SLICE
+            146 LOAD_FAST                3 (block)
+            148 BINARY_OP                0 (+)
+            152 LOAD_CONST               6 ('\n')
+            154 BINARY_OP                0 (+)
+            158 LOAD_FAST                0 (segment)
+            160 LOAD_FAST                4 (cut)
+            162 LOAD_CONST               7 (None)
+            164 BINARY_SLICE
+            166 BINARY_OP                0 (+)
+            170 RETURN_VALUE
+
+======================================================================
+NESTED: _set_keys
+======================================================================
+ 76           0 RESUME                   0
+
+ 78           2 LOAD_CONST               1 ('<Name>')
+              4 LOAD_FAST                1 (name)
+              6 FORMAT_VALUE             0
+              8 LOAD_CONST               2 ('</Name>')
+             10 BUILD_STRING             3
+             12 STORE_FAST               3 (key)
+
+ 79          14 LOAD_FAST                0 (segment)
+             16 LOAD_ATTR                1 (NULL|self + find)
+             36 LOAD_FAST                3 (key)
+             38 CALL                     1
+             46 STORE_FAST               4 (at)
+
+ 80          48 LOAD_FAST                4 (at)
+             50 LOAD_CONST               3 (0)
+             52 COMPARE_OP               2 (<)
+             56 POP_JUMP_IF_FALSE        2 (to 62)
+
+ 81          58 LOAD_FAST                0 (segment)
+             60 RETURN_VALUE
+
+ 82     >>   62 LOAD_FAST                0 (segment)
+             64 LOAD_ATTR                1 (NULL|self + find)
+             84 LOAD_CONST               4 ('<Keyframes')
+             86 LOAD_FAST                4 (at)
+             88 CALL                     2
+             96 STORE_FAST               5 (start)
+
+ 83          98 LOAD_FAST                5 (start)
+            100 LOAD_CONST               3 (0)
+            102 COMPARE_OP               2 (<)
+            106 POP_JUMP_IF_FALSE        2 (to 112)
+
+ 84         108 LOAD_FAST                0 (segment)
+            110 RETURN_VALUE
+
+ 85     >>  112 LOAD_FAST                0 (segment)
+            114 LOAD_ATTR                1 (NULL|self + find)
+            134 LOAD_CONST               1 ('<Name>')
+            136 LOAD_FAST                4 (at)
+            138 LOAD_GLOBAL              3 (NULL + len)
+            148 LOAD_FAST                3 (key)
+            150 CALL                     1
+            158 BINARY_OP                0 (+)
+            162 CALL                     2
+            170 STORE_FAST               6 (nxt)
+
+ 86         172 LOAD_FAST                6 (nxt)
+            174 LOAD_CONST               5 (-1)
+            176 COMPARE_OP              55 (!=)
+            180 POP_JUMP_IF_FALSE        7 (to 196)
+            182 LOAD_FAST                5 (start)
+            184 LOAD_FAST                6 (nxt)
+            186 COMPARE_OP              68 (>)
+            190 POP_JUMP_IF_FALSE        2 (to 196)
+
+ 87         192 LOAD_FAST                0 (segment)
+            194 RETURN_VALUE
+
+ 88     >>  196 LOAD_FAST                0 (segment)
+            198 LOAD_ATTR                5 (NULL|self + startswith)
+            218 LOAD_CONST               6 ('<Keyframes />')
+            220 LOAD_FAST                5 (start)
+            222 CALL                     2
+            230 POP_JUMP_IF_TRUE        18 (to 268)
+            232 LOAD_FAST                0 (segment)
+            234 LOAD_ATTR                5 (NULL|self + startswith)
+            254 LOAD_CONST               7 ('<Keyframes/>')
+            256 LOAD_FAST                5 (start)
+            258 CALL                     2
+            266 POP_JUMP_IF_FALSE       44 (to 356)
+
+ 89     >>  268 LOAD_FAST                5 (start)
+            270 LOAD_FAST                0 (segment)
+            272 LOAD_ATTR                5 (NULL|self + startswith)
+            292 LOAD_CONST               6 ('<Keyframes />')
+            294 LOAD_FAST                5 (start)
+            296 CALL                     2
+            304 POP_JUMP_IF_FALSE       11 (to 328)
+            306 LOAD_GLOBAL              3 (NULL + len)
+            316 LOAD_CONST               6 ('<Keyframes />')
+            318 CALL                     1
+            326 JUMP_FORWARD            10 (to 348)
+        >>  328 LOAD_GLOBAL              3 (NULL + len)
+            338 LOAD_CONST               7 ('<Keyframes/>')
+            340 CALL                     1
+        >>  348 BINARY_OP                0 (+)
+            352 STORE_FAST               7 (stop)
+            354 JUMP_FORWARD            39 (to 434)
+
+ 91     >>  356 LOAD_FAST                0 (segment)
+            358 LOAD_ATTR                1 (NULL|self + find)
+            378 LOAD_CONST               8 ('</Keyframes>')
+            380 LOAD_FAST                5 (start)
+            382 CALL                     2
+            390 STORE_FAST               8 (close)
+
+ 92         392 LOAD_FAST                8 (close)
+            394 LOAD_CONST               3 (0)
+            396 COMPARE_OP               2 (<)
+            400 POP_JUMP_IF_FALSE        2 (to 406)
+
+ 93         402 LOAD_FAST                0 (segment)
+            404 RETURN_VALUE
+
+ 94     >>  406 LOAD_FAST                8 (close)
+            408 LOAD_GLOBAL              3 (NULL + len)
+            418 LOAD_CONST               8 ('</Keyframes>')
+            420 CALL                     1
+            428 BINARY_OP                0 (+)
+            432 STORE_FAST               7 (stop)
+
+ 95     >>  434 LOAD_FAST                0 (segment)
+            436 LOAD_ATTR                7 (NULL|self + rfind)
+            456 LOAD_CONST               9 ('\n')
+            458 LOAD_CONST               3 (0)
+            460 LOAD_FAST                5 (start)
+            462 CALL                     3
+            470 LOAD_CONST              10 (1)
+            472 BINARY_OP                0 (+)
+            476 STORE_FAST               9 (line)
+
+ 96         478 LOAD_FAST                0 (segment)
+            480 LOAD_FAST                9 (line)
+            482 LOAD_FAST                5 (start)
+            484 BINARY_SLICE
+            486 STORE_FAST              10 (indent)
+
+ 97         488 BUILD_LIST               0
+            490 STORE_FAST              11 (items)
+
+ 98         492 LOAD_CONST              11 (None)
+            494 STORE_FAST              12 (prev)
+
+ 99         496 LOAD_FAST                2 (rows)
+            498 GET_ITER
+        >>  500 FOR_ITER               147 (to 798)
+            504 STORE_FAST              13 (row)
+
+100         506 LOAD_GLOBAL              9 (NULL + float)
+            516 LOAD_FAST               13 (row)
+            518 LOAD_CONST               3 (0)
+            520 BINARY_SUBSCR
+            524 CALL                     1
+            532 STORE_FAST              14 (t)
+
+101         534 LOAD_FAST               12 (prev)
+            536 POP_JUMP_IF_NOT_NONE     2 (to 542)
+            538 LOAD_CONST              12 ('0')
+            540 JUMP_FORWARD             9 (to 560)
+        >>  542 LOAD_CONST              13 (1.0)
+            544 LOAD_FAST               14 (t)
+            546 LOAD_FAST               12 (prev)
+            548 BINARY_OP               10 (-)
+            552 BINARY_OP               11 (/)
+            556 LOAD_CONST              14 ('.6g')
+            558 FORMAT_VALUE             4 (with format)
+        >>  560 STORE_FAST              15 (gap)
+
+102         562 LOAD_FAST               14 (t)
+            564 STORE_FAST              12 (prev)
+
+103         566 LOAD_FAST               13 (row)
+            568 LOAD_CONST              10 (1)
+            570 BINARY_SUBSCR
+            574 LOAD_FAST               13 (row)
+            576 LOAD_CONST              15 (2)
+            578 BINARY_SUBSCR
+            582 LOAD_FAST               13 (row)
+            584 LOAD_CONST              16 (3)
+            586 BINARY_SUBSCR
+            590 LOAD_FAST               13 (row)
+            592 LOAD_CONST              17 (4)
+            594 BINARY_SUBSCR
+            598 BUILD_TUPLE              4
+            600 UNPACK_SEQUENCE          4
+            604 STORE_FAST              16 (x)
+            606 STORE_FAST              17 (y)
+            608 STORE_FAST              18 (z)
+            610 STORE_FAST              19 (w)
+
+104         612 LOAD_FAST               11 (items)
+            614 LOAD_ATTR               11 (NULL|self + append)
+
+105         634 LOAD_FAST               10 (indent)
+            636 FORMAT_VALUE             0
+            638 LOAD_CONST              18 (' <Item>\n')
+
+106         640 LOAD_FAST               10 (indent)
+            642 FORMAT_VALUE             0
+            644 LOAD_CONST              19 ('  <KeyframeTime x="')
+            646 LOAD_GLOBAL             13 (NULL + _fmt)
+            656 LOAD_FAST               14 (t)
+            658 CALL                     1
+            666 FORMAT_VALUE             0
+            668 LOAD_CONST              20 ('" y="')
+            670 LOAD_FAST               15 (gap)
+            672 FORMAT_VALUE             0
+            674 LOAD_CONST              21 ('" z="0" w="0" />\n')
+
+107         676 LOAD_FAST               10 (indent)
+            678 FORMAT_VALUE             0
+            680 LOAD_CONST              22 ('  <KeyframeValue x="')
+            682 LOAD_GLOBAL             13 (NULL + _fmt)
+            692 LOAD_FAST               16 (x)
+            694 CALL                     1
+            702 FORMAT_VALUE             0
+            704 LOAD_CONST              20 ('" y="')
+            706 LOAD_GLOBAL             13 (NULL + _fmt)
+            716 LOAD_FAST               17 (y)
+            718 CALL                     1
+            726 FORMAT_VALUE             0
+            728 LOAD_CONST              23 ('" z="')
+            730 LOAD_GLOBAL             13 (NULL + _fmt)
+            740 LOAD_FAST               18 (z)
+            742 CALL                     1
+            750 FORMAT_VALUE             0
+            752 LOAD_CONST              24 ('" w="')
+            754 LOAD_GLOBAL             13 (NULL + _fmt)
+            764 LOAD_FAST               19 (w)
+            766 CALL                     1
+            774 FORMAT_VALUE             0
+            776 LOAD_CONST              25 ('" />\n')
+
+108         778 LOAD_FAST               10 (indent)
+            780 FORMAT_VALUE             0
+            782 LOAD_CONST              26 (' </Item>')
+
+105         784 BUILD_STRING            20
+
+104         786 CALL                     1
+            794 POP_TOP
+            796 JUMP_BACKWARD          149 (to 500)
+
+ 99     >>  798 END_FOR
+
+110         800 LOAD_CONST              27 ('<Keyframes>\n')
+            802 LOAD_CONST               9 ('\n')
+            804 LOAD_ATTR               15 (NULL|self + join)
+            824 LOAD_FAST               11 (items)
+            826 CALL                     1
+            834 BINARY_OP                0 (+)
+            838 LOAD_CONST               9 ('\n')
+            840 LOAD_FAST               10 (indent)
+            842 FORMAT_VALUE             0
+            844 LOAD_CONST               8 ('</Keyframes>')
+            846 BUILD_STRING             3
+            848 BINARY_OP                0 (+)
+            852 STORE_FAST              20 (block)
+
+111         854 LOAD_FAST                0 (segment)
+            856 LOAD_CONST              11 (None)
+            858 LOAD_FAST                5 (start)
+            860 BINARY_SLICE
+            862 LOAD_FAST               20 (block)
+            864 BINARY_OP                0 (+)
+            868 LOAD_FAST                0 (segment)
+            870 LOAD_FAST                7 (stop)
+            872 LOAD_CONST              11 (None)
+            874 BINARY_SLICE
+            876 BINARY_OP                0 (+)
+            880 RETURN_VALUE
+
+======================================================================
+NESTED: _first_pair
+======================================================================
+114           0 RESUME                   0
+
+115           2 LOAD_CONST               1 ('<Name>')
+              4 LOAD_FAST                1 (name)
+              6 FORMAT_VALUE             0
+              8 LOAD_CONST               2 ('</Name>')
+             10 BUILD_STRING             3
+             12 STORE_FAST               2 (key)
+
+116          14 LOAD_FAST                0 (segment)
+             16 LOAD_ATTR                1 (NULL|self + find)
+             36 LOAD_FAST                2 (key)
+             38 CALL                     1
+             46 STORE_FAST               3 (at)
+
+117          48 LOAD_FAST                3 (at)
+             50 LOAD_CONST               3 (0)
+             52 COMPARE_OP               2 (<)
+             56 POP_JUMP_IF_FALSE        1 (to 60)
+
+118          58 RETURN_CONST             0 (None)
+
+119     >>   60 LOAD_FAST                0 (segment)
+             62 LOAD_ATTR                1 (NULL|self + find)
+             82 LOAD_CONST               1 ('<Name>')
+             84 LOAD_FAST                3 (at)
+             86 LOAD_GLOBAL              3 (NULL + len)
+             96 LOAD_FAST                2 (key)
+             98 CALL                     1
+            106 BINARY_OP                0 (+)
+            110 CALL                     2
+            118 STORE_FAST               4 (nxt)
+
+120         120 LOAD_FAST                4 (nxt)
+            122 LOAD_CONST               3 (0)
+            124 COMPARE_OP              68 (>)
+            128 POP_JUMP_IF_FALSE        2 (to 134)
+            130 LOAD_FAST                4 (nxt)
+            132 JUMP_FORWARD            10 (to 154)
+        >>  134 LOAD_GLOBAL              3 (NULL + len)
+            144 LOAD_FAST                0 (segment)
+            146 CALL                     1
+        >>  154 STORE_FAST               5 (end)
+
+121         156 LOAD_GLOBAL              5 (NULL + re)
+            166 LOAD_ATTR                6 (search)
+            186 LOAD_CONST               4 ('<KeyframeValue x="([^"]*)" y="([^"]*)"')
+            188 LOAD_FAST                0 (segment)
+            190 LOAD_FAST                3 (at)
+            192 LOAD_FAST                5 (end)
+            194 BINARY_SLICE
+            196 CALL                     2
+            204 STORE_FAST               6 (found)
+
+122         206 LOAD_FAST                6 (found)
+            208 POP_JUMP_IF_TRUE         1 (to 212)
+
+123         210 RETURN_CONST             0 (None)
+
+124     >>  212 NOP
+
+125         214 LOAD_GLOBAL              9 (NULL + float)
+            224 LOAD_FAST                6 (found)
+            226 LOAD_ATTR               11 (NULL|self + group)
+            246 LOAD_CONST               5 (1)
+            248 CALL                     1
+            256 CALL                     1
+            264 LOAD_GLOBAL              9 (NULL + float)
+            274 LOAD_FAST                6 (found)
+            276 LOAD_ATTR               11 (NULL|self + group)
+            296 LOAD_CONST               6 (2)
+            298 CALL                     1
+            306 CALL                     1
+            314 BUILD_TUPLE              2
+            316 RETURN_VALUE
+        >>  318 PUSH_EXC_INFO
+
+126         320 LOAD_GLOBAL             12 (ValueError)
+            330 CHECK_EXC_MATCH
+            332 POP_JUMP_IF_FALSE        3 (to 340)
+            334 POP_TOP
+
+127         336 POP_EXCEPT
+            338 RETURN_CONST             0 (None)
+
+126     >>  340 RERAISE                  0
+        >>  342 COPY                     3
+            344 POP_EXCEPT
+            346 RERAISE                  1
+ExceptionTable:
+  214 to 314 -> 318 [0]
+  318 to 334 -> 342 [1] lasti
+  340 to 340 -> 342 [1] lasti
+
+======================================================================
+NESTED: _metres
+======================================================================
+130           0 RESUME                   0
+
+132           2 LOAD_GLOBAL              1 (NULL + _first_pair)
+             12 LOAD_FAST                0 (item)
+             14 LOAD_CONST               1 ('ptxu_Size:m_whdMinKFP')
+             16 CALL                     2
+             24 STORE_FAST               1 (lo)
+
+133          26 LOAD_GLOBAL              1 (NULL + _first_pair)
+             36 LOAD_FAST                0 (item)
+             38 LOAD_CONST               2 ('ptxu_Size:m_whdMaxKFP')
+             40 CALL                     2
+             48 STORE_FAST               2 (hi)
+
+134          50 LOAD_FAST                1 (lo)
+             52 POP_JUMP_IF_FALSE        2 (to 58)
+             54 LOAD_FAST                2 (hi)
+             56 POP_JUMP_IF_TRUE         6 (to 70)
+
+135     >>   58 LOAD_GLOBAL              2 (SKULL_METRES)
+             68 RETURN_VALUE
+
+136     >>   70 LOAD_FAST                1 (lo)
+             72 LOAD_CONST               3 (0)
+             74 BINARY_SUBSCR
+             78 LOAD_FAST                2 (hi)
+             80 LOAD_CONST               3 (0)
+             82 BINARY_SUBSCR
+             86 BINARY_OP                0 (+)
+             90 LOAD_CONST               4 (2.0)
+             92 BINARY_OP               11 (/)
+             96 RETURN_VALUE
+
+======================================================================
+NESTED: _written_spread
+======================================================================
+139           0 RESUME                   0
+
+141           2 LOAD_GLOBAL              1 (NULL + _first_pair)
+             12 LOAD_FAST                0 (item)
+             14 LOAD_CONST               1 ('ptxu_Size:m_whdMinKFP')
+             16 CALL                     2
+             24 STORE_FAST               1 (lo)
+
+142          26 LOAD_GLOBAL              1 (NULL + _first_pair)
+             36 LOAD_FAST                0 (item)
+             38 LOAD_CONST               2 ('ptxu_Size:m_whdMaxKFP')
+             40 CALL                     2
+             48 STORE_FAST               2 (hi)
+
+143          50 LOAD_FAST                1 (lo)
+             52 POP_JUMP_IF_FALSE       16 (to 86)
+             54 LOAD_FAST                2 (hi)
+             56 POP_JUMP_IF_FALSE       14 (to 86)
+             58 LOAD_FAST                1 (lo)
+             60 LOAD_CONST               3 (0)
+             62 BINARY_SUBSCR
+             66 LOAD_FAST                2 (hi)
+             68 LOAD_CONST               3 (0)
+             70 BINARY_SUBSCR
+             74 BINARY_OP                0 (+)
+             78 LOAD_CONST               3 (0)
+             80 COMPARE_OP              26 (<=)
+             84 POP_JUMP_IF_FALSE        6 (to 98)
+
+144     >>   86 LOAD_GLOBAL              2 (SPREAD_MIN)
+             96 RETURN_VALUE
+
+145     >>   98 LOAD_GLOBAL              5 (NULL + abs)
+            108 LOAD_FAST                2 (hi)
+            110 LOAD_CONST               3 (0)
+            112 BINARY_SUBSCR
+            116 LOAD_FAST                1 (lo)
+            118 LOAD_CONST               3 (0)
+            120 BINARY_SUBSCR
+            124 BINARY_OP               10 (-)
+            128 CALL                     1
+            136 LOAD_FAST                2 (hi)
+            138 LOAD_CONST               3 (0)
+            140 BINARY_SUBSCR
+            144 LOAD_FAST                1 (lo)
+            146 LOAD_CONST               3 (0)
+            148 BINARY_SUBSCR
+            152 BINARY_OP                0 (+)
+            156 BINARY_OP               11 (/)
+            160 RETURN_VALUE
+
+======================================================================
+NESTED: size_band
+======================================================================
+156           0 RESUME                   0
+
+158           2 NOP
+
+159           4 LOAD_GLOBAL              1 (NULL + float)
+             14 LOAD_FAST                0 (metres)
+             16 CALL                     1
+             24 STORE_FAST               2 (metres_n)
+
+162     >>   26 LOAD_GLOBAL              9 (NULL + min)
+             36 LOAD_GLOBAL             10 (METRES_MAX)
+             46 LOAD_GLOBAL             13 (NULL + max)
+             56 LOAD_GLOBAL             14 (METRES_MIN)
+             66 LOAD_FAST                2 (metres_n)
+             68 CALL                     2
+             76 CALL                     2
+             84 STORE_FAST               2 (metres_n)
+
+163          86 NOP
+
+164          88 LOAD_GLOBAL              1 (NULL + float)
+             98 LOAD_FAST                1 (spread)
+            100 CALL                     1
+            108 STORE_FAST               3 (spread_n)
+
+167     >>  110 LOAD_GLOBAL              9 (NULL + min)
+            120 LOAD_GLOBAL             18 (SPREAD_MAX)
+            130 LOAD_GLOBAL             13 (NULL + max)
+            140 LOAD_GLOBAL             16 (SPREAD_MIN)
+            150 LOAD_FAST                3 (spread_n)
+            152 CALL                     2
+            160 CALL                     2
+            168 STORE_FAST               3 (spread_n)
+
+168         170 LOAD_FAST                2 (metres_n)
+            172 LOAD_CONST               1 (1.0)
+            174 LOAD_FAST                3 (spread_n)
+            176 BINARY_OP               10 (-)
+            180 BINARY_OP                5 (*)
+            184 LOAD_FAST                2 (metres_n)
+            186 LOAD_CONST               1 (1.0)
+            188 LOAD_FAST                3 (spread_n)
+            190 BINARY_OP                0 (+)
+            194 BINARY_OP                5 (*)
+            198 STORE_FAST               5 (hi)
+            200 STORE_FAST               4 (lo)
+
+169         202 LOAD_GLOBAL             13 (NULL + max)
+            212 LOAD_GLOBAL             20 (WHD_MIN)
+            222 LOAD_GLOBAL             23 (NULL + round)
+            232 LOAD_FAST                4 (lo)
+            234 LOAD_CONST               2 (6)
+            236 CALL                     2
+            244 CALL                     2
+            252 LOAD_GLOBAL              9 (NULL + min)
+            262 LOAD_GLOBAL             24 (WHD_MAX)
+            272 LOAD_GLOBAL             23 (NULL + round)
+            282 LOAD_FAST                5 (hi)
+            284 LOAD_CONST               2 (6)
+            286 CALL                     2
+            294 CALL                     2
+            302 BUILD_TUPLE              2
+            304 RETURN_VALUE
+        >>  306 PUSH_EXC_INFO
+
+160         308 LOAD_GLOBAL              2 (TypeError)
+            318 LOAD_GLOBAL              4 (ValueError)
+            328 BUILD_TUPLE              2
+            330 CHECK_EXC_MATCH
+            332 POP_JUMP_IF_FALSE        9 (to 352)
+            334 POP_TOP
+
+161         336 LOAD_GLOBAL              6 (SKULL_METRES)
+            346 STORE_FAST               2 (metres_n)
+            348 POP_EXCEPT
+            350 JUMP_BACKWARD          163 (to 26)
+
+160     >>  352 RERAISE                  0
+        >>  354 COPY                     3
+            356 POP_EXCEPT
+            358 RERAISE                  1
+        >>  360 PUSH_EXC_INFO
+
+165         362 LOAD_GLOBAL              2 (TypeError)
+            372 LOAD_GLOBAL              4 (ValueError)
+            382 BUILD_TUPLE              2
+            384 CHECK_EXC_MATCH
+            386 POP_JUMP_IF_FALSE        9 (to 406)
+            388 POP_TOP
+
+166         390 LOAD_GLOBAL             16 (SPREAD_MIN)
+            400 STORE_FAST               3 (spread_n)
+            402 POP_EXCEPT
+            404 JUMP_BACKWARD          148 (to 110)
+
+165     >>  406 RERAISE                  0
+        >>  408 COPY                     3
+            410 POP_EXCEPT
+            412 RERAISE                  1
+ExceptionTable:
+  4 to 24 -> 306 [0]
+  88 to 108 -> 360 [0]
+  306 to 346 -> 354 [1] lasti
+  352 to 352 -> 354 [1] lasti
+  360 to 400 -> 408 [1] lasti
+  406 to 406 -> 408 [1] lasti
+
+======================================================================
+NESTED: _peak_alpha
+======================================================================
+172           0 RESUME                   0
+
+173           2 LOAD_CONST               1 ('<Name>ptxu_Colour:m_rgbaMinKFP</Name>')
+              4 STORE_FAST               1 (key)
+
+174           6 LOAD_FAST                0 (item)
+              8 LOAD_ATTR                1 (NULL|self + find)
+             28 LOAD_FAST                1 (key)
+             30 CALL                     1
+             38 STORE_FAST               2 (at)
+
+175          40 LOAD_FAST                2 (at)
+             42 LOAD_CONST               2 (0)
+             44 COMPARE_OP               2 (<)
+             48 POP_JUMP_IF_FALSE        1 (to 52)
+
+176          50 RETURN_CONST             3 (1.0)
+
+177     >>   52 LOAD_FAST                0 (item)
+             54 LOAD_ATTR                1 (NULL|self + find)
+             74 LOAD_CONST               4 ('<Name>')
+             76 LOAD_FAST                2 (at)
+             78 LOAD_GLOBAL              3 (NULL + len)
+             88 LOAD_FAST                1 (key)
+             90 CALL                     1
+             98 BINARY_OP                0 (+)
+            102 CALL                     2
+            110 STORE_FAST               3 (nxt)
+
+178         112 LOAD_FAST                3 (nxt)
+            114 LOAD_CONST               2 (0)
+            116 COMPARE_OP              68 (>)
+            120 POP_JUMP_IF_FALSE        2 (to 126)
+            122 LOAD_FAST                3 (nxt)
+            124 JUMP_FORWARD            10 (to 146)
+        >>  126 LOAD_GLOBAL              3 (NULL + len)
+            136 LOAD_FAST                0 (item)
+            138 CALL                     1
+        >>  146 STORE_FAST               4 (end)
+
+179         148 LOAD_GLOBAL              5 (NULL + re)
+            158 LOAD_ATTR                6 (findall)
+            178 LOAD_CONST               5 ('w="([^"]*)"')
+            180 LOAD_FAST                0 (item)
+            182 LOAD_FAST                2 (at)
+            184 LOAD_FAST                4 (end)
+            186 BINARY_SLICE
+            188 CALL                     2
+            196 STORE_FAST               5 (weights)
+
+180         198 LOAD_CONST               6 (0.0)
+            200 STORE_FAST               6 (peak)
+
+181         202 LOAD_FAST                5 (weights)
+            204 GET_ITER
+        >>  206 FOR_ITER                24 (to 258)
+            210 STORE_FAST               7 (raw)
+
+182         212 NOP
+
+183         214 LOAD_GLOBAL              9 (NULL + max)
+            224 LOAD_FAST                6 (peak)
+            226 LOAD_GLOBAL             11 (NULL + float)
+            236 LOAD_FAST                7 (raw)
+            238 CALL                     1
+            246 CALL                     2
+            254 STORE_FAST               6 (peak)
+            256 JUMP_BACKWARD           26 (to 206)
+
+181     >>  258 END_FOR
+
+186         260 LOAD_FAST                6 (peak)
+            262 LOAD_CONST               2 (0)
+            264 COMPARE_OP              26 (<=)
+            268 POP_JUMP_IF_FALSE        1 (to 272)
+
+187         270 RETURN_CONST             3 (1.0)
+
+188     >>  272 LOAD_GLOBAL             15 (NULL + min)
+            282 LOAD_CONST               3 (1.0)
+            284 LOAD_FAST                6 (peak)
+            286 CALL                     2
+            294 RETURN_VALUE
+        >>  296 PUSH_EXC_INFO
+
+184         298 LOAD_GLOBAL             12 (ValueError)
+            308 CHECK_EXC_MATCH
+            310 POP_JUMP_IF_FALSE        3 (to 318)
+            312 POP_TOP
+
+185         314 POP_EXCEPT
+            316 JUMP_BACKWARD           56 (to 206)
+
+184     >>  318 RERAISE                  0
+        >>  320 COPY                     3
+            322 POP_EXCEPT
+            324 RERAISE                  1
+ExceptionTable:
+  214 to 254 -> 296 [1]
+  296 to 312 -> 320 [2] lasti
+  318 to 318 -> 320 [2] lasti
+
+======================================================================
+NESTED: _zw
+======================================================================
+191           0 RESUME                   0
+
+192           2 LOAD_CONST               1 ('<Name>')
+              4 LOAD_FAST                1 (name)
+              6 FORMAT_VALUE             0
+              8 LOAD_CONST               2 ('</Name>')
+             10 BUILD_STRING             3
+             12 STORE_FAST               2 (key)
+
+193          14 LOAD_FAST                0 (item)
+             16 LOAD_ATTR                1 (NULL|self + find)
+             36 LOAD_FAST                2 (key)
+             38 CALL                     1
+             46 STORE_FAST               3 (at)
+
+194          48 LOAD_FAST                3 (at)
+             50 LOAD_CONST               3 (0)
+             52 COMPARE_OP               2 (<)
+             56 POP_JUMP_IF_FALSE        1 (to 60)
+
+195          58 RETURN_CONST             4 ((1.0, 1.0))
+
+196     >>   60 LOAD_FAST                0 (item)
+             62 LOAD_ATTR                1 (NULL|self + find)
+             82 LOAD_CONST               1 ('<Name>')
+             84 LOAD_FAST                3 (at)
+             86 LOAD_GLOBAL              3 (NULL + len)
+             96 LOAD_FAST                2 (key)
+             98 CALL                     1
+            106 BINARY_OP                0 (+)
+            110 CALL                     2
+            118 STORE_FAST               4 (nxt)
+
+197         120 LOAD_FAST                4 (nxt)
+            122 LOAD_CONST               3 (0)
+            124 COMPARE_OP              68 (>)
+            128 POP_JUMP_IF_FALSE        2 (to 134)
+            130 LOAD_FAST                4 (nxt)
+            132 JUMP_FORWARD            10 (to 154)
+        >>  134 LOAD_GLOBAL              3 (NULL + len)
+            144 LOAD_FAST                0 (item)
+            146 CALL                     1
+        >>  154 STORE_FAST               5 (end)
+
+198         156 LOAD_GLOBAL              5 (NULL + re)
+            166 LOAD_ATTR                6 (search)
+            186 LOAD_CONST               5 ('<KeyframeValue x="[^"]*" y="[^"]*" z="([^"]*)" w="([^"]*)"')
+            188 LOAD_FAST                0 (item)
+            190 LOAD_FAST                3 (at)
+            192 LOAD_FAST                5 (end)
+            194 BINARY_SLICE
+            196 CALL                     2
+            204 STORE_FAST               6 (found)
+
+199         206 LOAD_FAST                6 (found)
+            208 POP_JUMP_IF_TRUE         1 (to 212)
+
+200         210 RETURN_CONST             4 ((1.0, 1.0))
+
+201     >>  212 NOP
+
+202         214 LOAD_GLOBAL              9 (NULL + float)
+            224 LOAD_FAST                6 (found)
+            226 LOAD_ATTR               11 (NULL|self + group)
+            246 LOAD_CONST               6 (1)
+            248 CALL                     1
+            256 CALL                     1
+            264 LOAD_GLOBAL              9 (NULL + float)
+            274 LOAD_FAST                6 (found)
+            276 LOAD_ATTR               11 (NULL|self + group)
+            296 LOAD_CONST               7 (2)
+            298 CALL                     1
+            306 CALL                     1
+            314 BUILD_TUPLE              2
+            316 RETURN_VALUE
+        >>  318 PUSH_EXC_INFO
+
+203         320 LOAD_GLOBAL             12 (ValueError)
+            330 CHECK_EXC_MATCH
+            332 POP_JUMP_IF_FALSE        3 (to 340)
+            334 POP_TOP
+
+204         336 POP_EXCEPT
+            338 RETURN_CONST             4 ((1.0, 1.0))
+
+203     >>  340 RERAISE                  0
+        >>  342 COPY                     3
+            344 POP_EXCEPT
+            346 RERAISE                  1
+ExceptionTable:
+  214 to 314 -> 318 [0]
+  318 to 334 -> 342 [1] lasti
+  340 to 340 -> 342 [1] lasti
+
+======================================================================
+NESTED: _paint_particle
+======================================================================
+207           0 RESUME                   0
+
+208           2 LOAD_GLOBAL              1 (NULL + _set_tag)
+             12 LOAD_FAST                0 (item)
+             14 LOAD_CONST               1 ('ShaderTechnique')
+             16 LOAD_GLOBAL              2 (TECHNIQUE)
+             26 LOAD_CONST               2 (True)
+             28 CALL                     4
+             36 STORE_FAST               0 (item)
+
+209          38 LOAD_GLOBAL              1 (NULL + _set_tag)
+             48 LOAD_FAST                0 (item)
+             50 LOAD_CONST               3 ('BlendSet')
+             52 LOAD_GLOBAL              4 (BLEND)
+             62 LOAD_CONST               4 (False)
+             64 CALL                     4
+             72 STORE_FAST               0 (item)
+
+210          74 LOAD_GLOBAL              1 (NULL + _set_tag)
+             84 LOAD_FAST                0 (item)
+             86 LOAD_CONST               5 ('LightingMode')
+             88 LOAD_GLOBAL              6 (LIGHTING)
+             98 LOAD_CONST               4 (False)
+            100 CALL                     4
+            108 STORE_FAST               0 (item)
+
+211         110 LOAD_GLOBAL              1 (NULL + _set_tag)
+            120 LOAD_FAST                0 (item)
+            122 LOAD_CONST               6 ('ShaderTemplateTechniqueID')
+            124 LOAD_GLOBAL              8 (TECH_ID)
+            134 LOAD_CONST               4 (False)
+            136 CALL                     4
+            144 STORE_FAST               0 (item)
+
+212         146 LOAD_GLOBAL              1 (NULL + _set_tag)
+            156 LOAD_FAST                0 (item)
+            158 LOAD_CONST               7 ('DiffuseMode')
+            160 LOAD_CONST               8 ('0')
+            162 LOAD_CONST               4 (False)
+            164 CALL                     4
+            172 STORE_FAST               0 (item)
+
+213         174 LOAD_GLOBAL              1 (NULL + _set_tag)
+            184 LOAD_FAST                0 (item)
+            186 LOAD_CONST               9 ('IsLit')
+            188 LOAD_CONST               8 ('0')
+            190 LOAD_CONST               4 (False)
+            192 CALL                     4
+            200 STORE_FAST               0 (item)
+
+214         202 LOAD_GLOBAL              1 (NULL + _set_tag)
+            212 LOAD_FAST                0 (item)
+            214 LOAD_CONST              10 ('SortType')
+            216 LOAD_CONST              11 ('1')
+            218 LOAD_CONST               4 (False)
+            220 CALL                     4
+            228 STORE_FAST               0 (item)
+
+215         230 LOAD_GLOBAL             11 (NULL + re)
+            240 LOAD_ATTR               12 (sub)
+            260 LOAD_CONST              12 ('<TextureName>[^<]*</TextureName>')
+            262 LOAD_CONST              13 ('<TextureName>')
+            264 LOAD_GLOBAL             14 (TEXTURE)
+            274 FORMAT_VALUE             0
+            276 LOAD_CONST              14 ('</TextureName>')
+            278 BUILD_STRING             3
+            280 LOAD_FAST                0 (item)
+            282 CALL                     3
+            290 STORE_FAST               0 (item)
+
+216         292 LOAD_GLOBAL             17 (NULL + _peak_alpha)
+            302 LOAD_FAST                0 (item)
+            304 CALL                     1
+            312 STORE_FAST               1 (alpha)
+
+218         314 LOAD_CONST              15 (0.0)
+            316 LOAD_CONST              16 (1.0)
+            318 LOAD_CONST              16 (1.0)
+            320 LOAD_CONST              16 (1.0)
+            322 LOAD_FAST                1 (alpha)
+            324 BUILD_TUPLE              5
+
+219         326 LOAD_CONST              17 ((1.0, 1.0, 1.0, 1.0, 0.0))
+
+217         328 BUILD_TUPLE              2
+            330 STORE_FAST               2 (white)
+
+221         332 LOAD_GLOBAL             19 (NULL + _set_keys)
+            342 LOAD_FAST                0 (item)
+            344 LOAD_CONST              18 ('ptxu_Colour:m_rgbaMinKFP')
+            346 LOAD_FAST                2 (white)
+            348 CALL                     3
+            356 STORE_FAST               0 (item)
+
+222         358 LOAD_GLOBAL             19 (NULL + _set_keys)
+            368 LOAD_FAST                0 (item)
+            370 LOAD_CONST              19 ('ptxu_Colour:m_rgbaMaxKFP')
+            372 LOAD_FAST                2 (white)
+            374 CALL                     3
+            382 STORE_FAST               0 (item)
+
+223         384 LOAD_GLOBAL             19 (NULL + _set_keys)
+            394 LOAD_FAST                0 (item)
+            396 LOAD_CONST              20 ('ptxu_Colour:m_emissiveIntensityKFP')
+            398 LOAD_CONST              21 (((0.0, 1.0, 1.0, 0.0, 0.0),))
+            400 CALL                     3
+            408 STORE_FAST               0 (item)
+
+224         410 LOAD_GLOBAL             21 (NULL + size_band)
+            420 LOAD_GLOBAL             23 (NULL + _metres)
+            430 LOAD_FAST                0 (item)
+            432 CALL                     1
+            440 LOAD_GLOBAL             25 (NULL + _written_spread)
+            450 LOAD_FAST                0 (item)
+            452 CALL                     1
+            460 CALL                     2
+            468 UNPACK_SEQUENCE          2
+            472 STORE_FAST               3 (lo)
+            474 STORE_FAST               4 (hi)
+
+225         476 LOAD_GLOBAL             27 (NULL + _zw)
+            486 LOAD_FAST                0 (item)
+            488 LOAD_CONST              22 ('ptxu_Size:m_whdMinKFP')
+            490 CALL                     2
+            498 UNPACK_SEQUENCE          2
+            502 STORE_FAST               5 (z)
+            504 STORE_FAST               6 (w)
+
+226         506 LOAD_GLOBAL             19 (NULL + _set_keys)
+            516 LOAD_FAST                0 (item)
+            518 LOAD_CONST              22 ('ptxu_Size:m_whdMinKFP')
+            520 LOAD_CONST              15 (0.0)
+            522 LOAD_FAST                3 (lo)
+            524 LOAD_FAST                3 (lo)
+            526 LOAD_FAST                5 (z)
+            528 LOAD_FAST                6 (w)
+            530 BUILD_TUPLE              5
+            532 LOAD_CONST              16 (1.0)
+            534 LOAD_FAST                3 (lo)
+            536 LOAD_FAST                3 (lo)
+            538 LOAD_FAST                5 (z)
+            540 LOAD_FAST                6 (w)
+            542 BUILD_TUPLE              5
+            544 BUILD_TUPLE              2
+            546 CALL                     3
+            554 STORE_FAST               0 (item)
+
+227         556 LOAD_GLOBAL             27 (NULL + _zw)
+            566 LOAD_FAST                0 (item)
+            568 LOAD_CONST              23 ('ptxu_Size:m_whdMaxKFP')
+            570 CALL                     2
+            578 UNPACK_SEQUENCE          2
+            582 STORE_FAST               5 (z)
+            584 STORE_FAST               6 (w)
+
+228         586 LOAD_GLOBAL             19 (NULL + _set_keys)
+            596 LOAD_FAST                0 (item)
+            598 LOAD_CONST              23 ('ptxu_Size:m_whdMaxKFP')
+            600 LOAD_CONST              15 (0.0)
+            602 LOAD_FAST                4 (hi)
+            604 LOAD_FAST                4 (hi)
+            606 LOAD_FAST                5 (z)
+            608 LOAD_FAST                6 (w)
+            610 BUILD_TUPLE              5
+            612 LOAD_CONST              16 (1.0)
+            614 LOAD_FAST                4 (hi)
+            616 LOAD_FAST                4 (hi)
+            618 LOAD_FAST                5 (z)
+            620 LOAD_FAST                6 (w)
+            622 BUILD_TUPLE              5
+            624 BUILD_TUPLE              2
+            626 CALL                     3
+            634 STORE_FAST               0 (item)
+
+229         636 LOAD_FAST                0 (item)
+            638 RETURN_VALUE
+
+======================================================================
+NESTED: _paint_emitter
+======================================================================
+232           0 RESUME                   0
+
+233           2 LOAD_CONST               1 ('<IsOneShot value="')
+              4 LOAD_FAST                0 (item)
+              6 CONTAINS_OP              0
+              8 POP_JUMP_IF_FALSE       25 (to 60)
+
+234          10 LOAD_GLOBAL              1 (NULL + re)
+             20 LOAD_ATTR                2 (sub)
+             40 LOAD_CONST               2 ('<IsOneShot value="[^"]*" />')
+             42 LOAD_CONST               3 ('<IsOneShot value="1" />')
+             44 LOAD_FAST                0 (item)
+             46 LOAD_CONST               4 (1)
+             48 KW_NAMES                 5 (('count',))
+             50 CALL                     4
+             58 STORE_FAST               0 (item)
+
+235     >>   60 LOAD_GLOBAL              5 (NULL + _set_keys)
+             70 LOAD_FAST                0 (item)
+             72 LOAD_CONST               6 ('ptxEmitterRule:m_particleLifeKFP')
+             74 LOAD_CONST               7 ((0.0,))
+             76 LOAD_GLOBAL              6 (LIFE)
+             86 BINARY_OP                0 (+)
+             90 BUILD_TUPLE              1
+             92 CALL                     3
+            100 STORE_FAST               0 (item)
+
+236         102 LOAD_GLOBAL              5 (NULL + _set_keys)
+            112 LOAD_FAST                0 (item)
+            114 LOAD_CONST               8 ('ptxEmitterRule:m_sizeScalarKFP')
+            116 LOAD_CONST               9 (((0.0, 100.0, 100.0, 100.0, 0.0),))
+            118 CALL                     3
+            126 STORE_FAST               0 (item)
+
+239         128 LOAD_GLOBAL              9 (NULL + _ensure_keys)
+            138 LOAD_FAST                0 (item)
+            140 LOAD_CONST              10 ('ptxCreationDomain:m_sizeOuterKFP')
+            142 LOAD_CONST              11 (((0.0, 0.05, 0.05, 0.05, 0.0),))
+            144 CALL                     3
+            152 STORE_FAST               0 (item)
+
+240         154 LOAD_GLOBAL              9 (NULL + _ensure_keys)
+            164 LOAD_FAST                0 (item)
+            166 LOAD_CONST              12 ('ptxTargetDomain:m_sizeOuterKFP')
+            168 LOAD_CONST              13 (((0.0, 1.0, 0.0, 0.0, 0.0),))
+            170 CALL                     3
+            178 STORE_FAST               0 (item)
+
+241         180 LOAD_GLOBAL              9 (NULL + _ensure_keys)
+            190 LOAD_FAST                0 (item)
+            192 LOAD_CONST              14 ('ptxTargetDomain:m_sizeInnerKFP')
+            194 LOAD_CONST              15 (((0.0, 0.85, 0.0, 0.0, 0.0),))
+            196 CALL                     3
+            204 STORE_FAST               0 (item)
+
+242         206 LOAD_GLOBAL              9 (NULL + _ensure_keys)
+            216 LOAD_FAST                0 (item)
+            218 LOAD_CONST              16 ('ptxEmitterRule:m_speedScalarKFP')
+            220 LOAD_CONST               7 ((0.0,))
+            222 LOAD_GLOBAL             10 (SPEED)
+            232 BINARY_OP                0 (+)
+            236 LOAD_CONST              17 ((0.0, 0.0))
+            238 BINARY_OP                0 (+)
+            242 BUILD_TUPLE              1
+            244 CALL                     3
+            252 STORE_FAST               0 (item)
+
+244         254 LOAD_CONST              18 ((0.0, 0.0, 0.0, 0.0))
+
+245         256 LOAD_CONST              19 ((90.0, 0.0, 0.0, 0.0))
+
+246         258 LOAD_CONST              18 ((0.0, 0.0, 0.0, 0.0))
+
+243         260 LOAD_CONST              20 (('ptxCreationDomain:m_sizeInnerKFP', 'ptxCreationDomain:m_rotationKFP', 'ptxTargetDomain:m_positionKFP'))
+            262 BUILD_CONST_KEY_MAP      3
+            264 STORE_FAST               1 (domains)
+
+248         266 LOAD_FAST                1 (domains)
+            268 LOAD_ATTR               13 (NULL|self + items)
+            288 CALL                     0
+            296 GET_ITER
+        >>  298 FOR_ITER                22 (to 346)
+            302 UNPACK_SEQUENCE          2
+            306 STORE_FAST               2 (name)
+            308 STORE_FAST               3 (values)
+
+249         310 LOAD_GLOBAL              5 (NULL + _set_keys)
+            320 LOAD_FAST                0 (item)
+            322 LOAD_FAST                2 (name)
+            324 LOAD_CONST               7 ((0.0,))
+            326 LOAD_FAST                3 (values)
+            328 BINARY_OP                0 (+)
+            332 BUILD_TUPLE              1
+            334 CALL                     3
+            342 STORE_FAST               0 (item)
+            344 JUMP_BACKWARD           24 (to 298)
+
+248     >>  346 END_FOR
+
+250         348 LOAD_FAST                0 (item)
+            350 RETURN_VALUE
+
+======================================================================
+NESTED: _bind_texture
+======================================================================
+253           0 RESUME                   0
+
+255           2 NOP
+
+256           4 LOAD_GLOBAL              1 (NULL + _dict_body)
+             14 LOAD_FAST                0 (xml)
+             16 LOAD_CONST               1 ('TextureDictionary')
+             18 CALL                     2
+             26 UNPACK_SEQUENCE          2
+             30 STORE_FAST               1 (start)
+             32 STORE_FAST               2 (end)
+
+259          34 LOAD_FAST                0 (xml)
+             36 LOAD_FAST                1 (start)
+             38 LOAD_FAST                2 (end)
+             40 BINARY_SLICE
+             42 STORE_FAST               3 (block)
+
+260          44 LOAD_GLOBAL              5 (NULL + _named_item)
+             54 LOAD_FAST                3 (block)
+             56 LOAD_GLOBAL              6 (TEXTURE)
+             66 CALL                     2
+             74 STORE_FAST               4 (found)
+
+261          76 LOAD_FAST                4 (found)
+             78 POP_JUMP_IF_NOT_NONE    89 (to 258)
+
+262          80 LOAD_GLOBAL              5 (NULL + _named_item)
+             90 LOAD_FAST                3 (block)
+             92 LOAD_CONST               3 ('ptfx_sp_sign')
+             94 CALL                     2
+            102 STORE_FAST               5 (sign)
+
+263         104 LOAD_FAST                5 (sign)
+            106 POP_JUMP_IF_NOT_NONE     2 (to 112)
+
+264         108 LOAD_FAST                0 (xml)
+            110 RETURN_VALUE
+
+265     >>  112 LOAD_FAST                5 (sign)
+            114 LOAD_CONST               4 (2)
+            116 BINARY_SUBSCR
+            120 LOAD_ATTR                9 (NULL|self + replace)
+            140 LOAD_CONST               3 ('ptfx_sp_sign')
+            142 LOAD_GLOBAL              6 (TEXTURE)
+            152 CALL                     2
+            160 STORE_FAST               6 (entry)
+
+266         162 LOAD_GLOBAL             11 (NULL + _texture_fields)
+            172 LOAD_FAST                6 (entry)
+            174 CALL                     1
+            182 STORE_FAST               6 (entry)
+
+267         184 LOAD_FAST                3 (block)
+            186 LOAD_CONST               2 (None)
+            188 LOAD_FAST                5 (sign)
+            190 LOAD_CONST               5 (0)
+            192 BINARY_SUBSCR
+            196 BINARY_SLICE
+            198 LOAD_FAST                6 (entry)
+            200 BINARY_OP                0 (+)
+            204 LOAD_CONST               6 ('\n')
+            206 BINARY_OP                0 (+)
+            210 LOAD_FAST                3 (block)
+            212 LOAD_FAST                5 (sign)
+            214 LOAD_CONST               5 (0)
+            216 BINARY_SUBSCR
+            220 LOAD_CONST               2 (None)
+            222 BINARY_SLICE
+            224 BINARY_OP                0 (+)
+            228 STORE_FAST               3 (block)
+
+268         230 LOAD_FAST                0 (xml)
+            232 LOAD_CONST               2 (None)
+            234 LOAD_FAST                1 (start)
+            236 BINARY_SLICE
+            238 LOAD_FAST                3 (block)
+            240 BINARY_OP                0 (+)
+            244 LOAD_FAST                0 (xml)
+            246 LOAD_FAST                2 (end)
+            248 LOAD_CONST               2 (None)
+            250 BINARY_SLICE
+            252 BINARY_OP                0 (+)
+            256 RETURN_VALUE
+
+269     >>  258 LOAD_GLOBAL             11 (NULL + _texture_fields)
+            268 LOAD_FAST                4 (found)
+            270 LOAD_CONST               4 (2)
+            272 BINARY_SUBSCR
+            276 CALL                     1
+            284 STORE_FAST               6 (entry)
+
+270         286 LOAD_FAST                6 (entry)
+            288 LOAD_FAST                4 (found)
+            290 LOAD_CONST               4 (2)
+            292 BINARY_SUBSCR
+            296 COMPARE_OP              40 (==)
+            300 POP_JUMP_IF_FALSE        2 (to 306)
+
+271         302 LOAD_FAST                0 (xml)
+            304 RETURN_VALUE
+
+272     >>  306 LOAD_FAST                3 (block)
+            308 LOAD_CONST               2 (None)
+            310 LOAD_FAST                4 (found)
+            312 LOAD_CONST               5 (0)
+            314 BINARY_SUBSCR
+            318 BINARY_SLICE
+            320 LOAD_FAST                6 (entry)
+            322 BINARY_OP                0 (+)
+            326 LOAD_FAST                3 (block)
+            328 LOAD_FAST                4 (found)
+            330 LOAD_CONST               7 (1)
+            332 BINARY_SUBSCR
+            336 LOAD_CONST               2 (None)
+            338 BINARY_SLICE
+            340 BINARY_OP                0 (+)
+            344 STORE_FAST               3 (block)
+
+273         346 LOAD_FAST                0 (xml)
+            348 LOAD_CONST               2 (None)
+            350 LOAD_FAST                1 (start)
+            352 BINARY_SLICE
+            354 LOAD_FAST                3 (block)
+            356 BINARY_OP                0 (+)
+            360 LOAD_FAST                0 (xml)
+            362 LOAD_FAST                2 (end)
+            364 LOAD_CONST               2 (None)
+            366 BINARY_SLICE
+            368 BINARY_OP                0 (+)
+            372 RETURN_VALUE
+        >>  374 PUSH_EXC_INFO
+
+257         376 LOAD_GLOBAL              2 (ValueError)
+            386 CHECK_EXC_MATCH
+            388 POP_JUMP_IF_FALSE        5 (to 400)
+            390 POP_TOP
+
+258         392 LOAD_FAST                0 (xml)
+            394 SWAP                     2
+            396 POP_EXCEPT
+            398 RETURN_VALUE
+
+257     >>  400 RERAISE                  0
+        >>  402 COPY                     3
+            404 POP_EXCEPT
+            406 RERAISE                  1
+ExceptionTable:
+  4 to 32 -> 374 [0]
+  374 to 394 -> 402 [1] lasti
+  400 to 400 -> 402 [1] lasti
+
+======================================================================
+NESTED: _texture_fields
+======================================================================
+276           0 RESUME                   0
+
+277           2 LOAD_GLOBAL              0 (TEXTURE)
+             12 LOAD_CONST               1 ('.dds')
+             14 BINARY_OP                0 (+)
+             18 STORE_FAST               1 (filename)
+
+278          20 LOAD_GLOBAL              3 (NULL + re)
+             30 LOAD_ATTR                4 (sub)
+             50 LOAD_CONST               2 ('<Width value="\\d+" />')
+             52 LOAD_CONST               3 ('<Width value="')
+             54 LOAD_GLOBAL              6 (SIZE)
+             64 FORMAT_VALUE             0
+             66 LOAD_CONST               4 ('" />')
+             68 BUILD_STRING             3
+             70 LOAD_FAST                0 (item)
+             72 LOAD_CONST               5 (1)
+             74 KW_NAMES                 6 (('count',))
+             76 CALL                     4
+             84 STORE_FAST               0 (item)
+
+279          86 LOAD_GLOBAL              3 (NULL + re)
+             96 LOAD_ATTR                4 (sub)
+            116 LOAD_CONST               7 ('<Height value="\\d+" />')
+            118 LOAD_CONST               8 ('<Height value="')
+            120 LOAD_GLOBAL              6 (SIZE)
+            130 FORMAT_VALUE             0
+            132 LOAD_CONST               4 ('" />')
+            134 BUILD_STRING             3
+            136 LOAD_FAST                0 (item)
+            138 LOAD_CONST               5 (1)
+            140 KW_NAMES                 6 (('count',))
+            142 CALL                     4
+            150 STORE_FAST               0 (item)
+
+280         152 LOAD_GLOBAL              3 (NULL + re)
+            162 LOAD_ATTR                4 (sub)
+            182 LOAD_CONST               9 ('<MipLevels value="\\d+" />')
+            184 LOAD_CONST              10 ('<MipLevels value="')
+            186 LOAD_GLOBAL              8 (MIPS)
+            196 FORMAT_VALUE             0
+            198 LOAD_CONST               4 ('" />')
+            200 BUILD_STRING             3
+            202 LOAD_FAST                0 (item)
+            204 LOAD_CONST               5 (1)
+            206 KW_NAMES                 6 (('count',))
+            208 CALL                     4
+            216 STORE_FAST               0 (item)
+
+281         218 LOAD_CONST              11 ('<Format>')
+            220 LOAD_FAST                0 (item)
+            222 CONTAINS_OP              0
+            224 POP_JUMP_IF_FALSE       34 (to 294)
+
+282         226 LOAD_GLOBAL              3 (NULL + re)
+            236 LOAD_ATTR                4 (sub)
+            256 LOAD_CONST              12 ('<Format>[^<]*</Format>')
+            258 LOAD_CONST              11 ('<Format>')
+            260 LOAD_GLOBAL             10 (FORMAT)
+            270 FORMAT_VALUE             0
+            272 LOAD_CONST              13 ('</Format>')
+            274 BUILD_STRING             3
+            276 LOAD_FAST                0 (item)
+            278 LOAD_CONST               5 (1)
+            280 KW_NAMES                 6 (('count',))
+            282 CALL                     4
+            290 STORE_FAST               0 (item)
+            292 JUMP_FORWARD            27 (to 348)
+
+284     >>  294 LOAD_FAST                0 (item)
+            296 LOAD_ATTR               13 (NULL|self + replace)
+            316 LOAD_CONST              14 ('</Item>')
+            318 LOAD_CONST              15 ('    <Format>')
+            320 LOAD_GLOBAL             10 (FORMAT)
+            330 FORMAT_VALUE             0
+            332 LOAD_CONST              16 ('</Format>\n  </Item>')
+            334 BUILD_STRING             3
+            336 LOAD_CONST               5 (1)
+            338 CALL                     3
+            346 STORE_FAST               0 (item)
+
+285     >>  348 LOAD_CONST              17 ('<FileName>')
+            350 LOAD_FAST                0 (item)
+            352 CONTAINS_OP              0
+            354 POP_JUMP_IF_FALSE       30 (to 416)
+
+286         356 LOAD_GLOBAL              3 (NULL + re)
+            366 LOAD_ATTR                4 (sub)
+            386 LOAD_CONST              18 ('<FileName>[^<]*</FileName>')
+            388 LOAD_CONST              17 ('<FileName>')
+            390 LOAD_FAST                1 (filename)
+            392 FORMAT_VALUE             0
+            394 LOAD_CONST              19 ('</FileName>')
+            396 BUILD_STRING             3
+            398 LOAD_FAST                0 (item)
+            400 LOAD_CONST               5 (1)
+            402 KW_NAMES                 6 (('count',))
+            404 CALL                     4
+            412 STORE_FAST               0 (item)
+            414 JUMP_FORWARD            23 (to 462)
+
+288     >>  416 LOAD_FAST                0 (item)
+            418 LOAD_ATTR               13 (NULL|self + replace)
+            438 LOAD_CONST              14 ('</Item>')
+            440 LOAD_CONST              20 ('    <FileName>')
+            442 LOAD_FAST                1 (filename)
+            444 FORMAT_VALUE             0
+            446 LOAD_CONST              21 ('</FileName>\n  </Item>')
+            448 BUILD_STRING             3
+            450 LOAD_CONST               5 (1)
+            452 CALL                     3
+            460 STORE_FAST               0 (item)
+
+289     >>  462 LOAD_CONST              22 ('<Name>')
+            464 LOAD_GLOBAL              0 (TEXTURE)
+            474 FORMAT_VALUE             0
+            476 LOAD_CONST              23 ('</Name>')
+            478 BUILD_STRING             3
+            480 LOAD_FAST                0 (item)
+            482 CONTAINS_OP              1
+            484 POP_JUMP_IF_FALSE       33 (to 552)
+
+290         486 LOAD_GLOBAL              3 (NULL + re)
+            496 LOAD_ATTR                4 (sub)
+            516 LOAD_CONST              24 ('<Name>[^<]*</Name>')
+            518 LOAD_CONST              22 ('<Name>')
+            520 LOAD_GLOBAL              0 (TEXTURE)
+            530 FORMAT_VALUE             0
+            532 LOAD_CONST              23 ('</Name>')
+            534 BUILD_STRING             3
+            536 LOAD_FAST                0 (item)
+            538 LOAD_CONST               5 (1)
+            540 KW_NAMES                 6 (('count',))
+            542 CALL                     4
+            550 STORE_FAST               0 (item)
+
+291     >>  552 LOAD_FAST                0 (item)
+            554 RETURN_VALUE
+
+======================================================================
+NESTED: _top_items
+======================================================================
+294           0 RESUME                   0
+
+296           2 BUILD_LIST               0
+              4 STORE_FAST               1 (out)
+
+297           6 LOAD_CONST               1 (0)
+              8 STORE_FAST               2 (i)
+
+298          10 NOP
+
+299     >>   12 LOAD_FAST                0 (block)
+             14 LOAD_ATTR                1 (NULL|self + find)
+             34 LOAD_CONST               2 ('<Item>')
+             36 LOAD_FAST                2 (i)
+             38 CALL                     2
+             46 STORE_FAST               3 (start)
+
+300          48 LOAD_FAST                3 (start)
+             50 LOAD_CONST               1 (0)
+             52 COMPARE_OP               2 (<)
+             56 POP_JUMP_IF_FALSE        2 (to 62)
+
+301          58 LOAD_FAST                1 (out)
+             60 RETURN_VALUE
+
+302     >>   62 LOAD_CONST               1 (0)
+             64 LOAD_FAST                3 (start)
+             66 STORE_FAST               5 (j)
+             68 STORE_FAST               4 (depth)
+
+303     >>   70 NOP
+
+304     >>   72 LOAD_FAST                0 (block)
+             74 LOAD_ATTR                1 (NULL|self + find)
+             94 LOAD_CONST               2 ('<Item>')
+             96 LOAD_FAST                5 (j)
+             98 CALL                     2
+            106 STORE_FAST               6 (opened)
+
+305         108 LOAD_FAST                0 (block)
+            110 LOAD_ATTR                1 (NULL|self + find)
+            130 LOAD_CONST               3 ('</Item>')
+            132 LOAD_FAST                5 (j)
+            134 CALL                     2
+            142 STORE_FAST               7 (closed)
+
+306         144 LOAD_FAST                7 (closed)
+            146 LOAD_CONST               1 (0)
+            148 COMPARE_OP               2 (<)
+            152 POP_JUMP_IF_FALSE        2 (to 158)
+
+307         154 LOAD_FAST                1 (out)
+            156 RETURN_VALUE
+
+308     >>  158 LOAD_FAST                6 (opened)
+            160 LOAD_CONST               4 (-1)
+            162 COMPARE_OP              55 (!=)
+            166 POP_JUMP_IF_FALSE       25 (to 218)
+            168 LOAD_FAST                6 (opened)
+            170 LOAD_FAST                7 (closed)
+            172 COMPARE_OP               2 (<)
+            176 POP_JUMP_IF_FALSE       20 (to 218)
+
+309         178 LOAD_FAST                4 (depth)
+            180 LOAD_CONST               5 (1)
+            182 BINARY_OP               13 (+=)
+            186 STORE_FAST               4 (depth)
+
+310         188 LOAD_FAST                6 (opened)
+            190 LOAD_GLOBAL              3 (NULL + len)
+            200 LOAD_CONST               2 ('<Item>')
+            202 CALL                     1
+            210 BINARY_OP                0 (+)
+            214 STORE_FAST               5 (j)
+
+311         216 JUMP_BACKWARD           74 (to 70)
+
+312     >>  218 LOAD_FAST                4 (depth)
+            220 LOAD_CONST               5 (1)
+            222 BINARY_OP               23 (-=)
+            226 STORE_FAST               4 (depth)
+
+313         228 LOAD_FAST                7 (closed)
+            230 LOAD_GLOBAL              3 (NULL + len)
+            240 LOAD_CONST               3 ('</Item>')
+            242 CALL                     1
+            250 BINARY_OP                0 (+)
+            254 STORE_FAST               5 (j)
+
+314         256 LOAD_FAST                4 (depth)
+            258 LOAD_CONST               1 (0)
+            260 COMPARE_OP              40 (==)
+            264 POP_JUMP_IF_FALSE       22 (to 310)
+
+315         266 LOAD_FAST                1 (out)
+            268 LOAD_ATTR                5 (NULL|self + append)
+            288 LOAD_FAST                3 (start)
+            290 LOAD_FAST                5 (j)
+            292 BUILD_TUPLE              2
+            294 CALL                     1
+            302 POP_TOP
+
+316         304 LOAD_FAST                5 (j)
+            306 STORE_FAST               2 (i)
+
+317         308 JUMP_FORWARD             1 (to 312)
+
+303     >>  310 JUMP_BACKWARD          120 (to 72)
+
+298     >>  312 JUMP_BACKWARD          151 (to 12)
+
+======================================================================
+NESTED: _drop_distance_boost
+======================================================================
+              0 MAKE_CELL               17 (indent)
+
+320           2 RESUME                   0
+
+327           4 LOAD_CONST               1 ('<EmitterRule>')
+              6 LOAD_GLOBAL              0 (RULE)
+             16 FORMAT_VALUE             0
+             18 LOAD_CONST               2 ('</EmitterRule>')
+             20 BUILD_STRING             3
+             22 STORE_FAST               1 (marker)
+
+328          24 LOAD_CONST               3 (0)
+             26 STORE_FAST               2 (at)
+
+329     >>   28 NOP
+
+330     >>   30 LOAD_FAST                0 (xml)
+             32 LOAD_ATTR                3 (NULL|self + find)
+             52 LOAD_FAST                1 (marker)
+             54 LOAD_FAST                2 (at)
+             56 CALL                     2
+             64 STORE_FAST               3 (hit)
+
+331          66 LOAD_FAST                3 (hit)
+             68 LOAD_CONST               3 (0)
+             70 COMPARE_OP               2 (<)
+             74 POP_JUMP_IF_FALSE        2 (to 80)
+
+332          76 LOAD_FAST                0 (xml)
+             78 RETURN_VALUE
+
+333     >>   80 LOAD_FAST                0 (xml)
+             82 LOAD_ATTR                3 (NULL|self + find)
+            102 LOAD_CONST               4 ('<EvolvedKeyframeProps')
+            104 LOAD_FAST                3 (hit)
+            106 CALL                     2
+            114 STORE_FAST               4 (props)
+
+334         116 LOAD_FAST                0 (xml)
+            118 LOAD_ATTR                3 (NULL|self + find)
+            138 LOAD_CONST               1 ('<EmitterRule>')
+            140 LOAD_FAST                3 (hit)
+            142 LOAD_GLOBAL              5 (NULL + len)
+            152 LOAD_FAST                1 (marker)
+            154 CALL                     1
+            162 BINARY_OP                0 (+)
+            166 CALL                     2
+            174 STORE_FAST               5 (nxt)
+
+335         176 LOAD_FAST                4 (props)
+            178 LOAD_CONST               3 (0)
+            180 COMPARE_OP               2 (<)
+            184 POP_JUMP_IF_TRUE        10 (to 206)
+            186 LOAD_FAST                5 (nxt)
+            188 LOAD_CONST               5 (-1)
+            190 COMPARE_OP              55 (!=)
+            194 POP_JUMP_IF_FALSE       20 (to 236)
+            196 LOAD_FAST                4 (props)
+            198 LOAD_FAST                5 (nxt)
+            200 COMPARE_OP              68 (>)
+            204 POP_JUMP_IF_FALSE       15 (to 236)
+
+336     >>  206 LOAD_FAST                3 (hit)
+            208 LOAD_GLOBAL              5 (NULL + len)
+            218 LOAD_FAST                1 (marker)
+            220 CALL                     1
+            228 BINARY_OP                0 (+)
+            232 STORE_FAST               2 (at)
+
+337         234 JUMP_BACKWARD          104 (to 28)
+
+338     >>  236 LOAD_FAST                0 (xml)
+            238 LOAD_ATTR                7 (NULL|self + startswith)
+            258 LOAD_CONST               6 ('<EvolvedKeyframeProps />')
+            260 LOAD_FAST                4 (props)
+            262 CALL                     2
+            270 POP_JUMP_IF_TRUE        18 (to 308)
+            272 LOAD_FAST                0 (xml)
+            274 LOAD_ATTR                7 (NULL|self + startswith)
+            294 LOAD_CONST               7 ('<EvolvedKeyframeProps/>')
+            296 LOAD_FAST                4 (props)
+            298 CALL                     2
+            306 POP_JUMP_IF_FALSE        6 (to 320)
+
+339     >>  308 LOAD_FAST                4 (props)
+            310 LOAD_CONST               8 (1)
+            312 BINARY_OP                0 (+)
+            316 STORE_FAST               2 (at)
+
+340         318 JUMP_BACKWARD          146 (to 28)
+
+341     >>  320 LOAD_FAST                0 (xml)
+            322 LOAD_ATTR                3 (NULL|self + find)
+            342 LOAD_CONST               9 ('>')
+            344 LOAD_FAST                4 (props)
+            346 CALL                     2
+            354 LOAD_CONST               8 (1)
+            356 BINARY_OP                0 (+)
+            360 STORE_FAST               6 (open_end)
+
+342         362 LOAD_FAST                0 (xml)
+            364 LOAD_ATTR                3 (NULL|self + find)
+            384 LOAD_CONST              10 ('</EvolvedKeyframeProps>')
+            386 LOAD_FAST                6 (open_end)
+            388 CALL                     2
+            396 STORE_FAST               7 (close)
+
+343         398 LOAD_FAST                7 (close)
+            400 LOAD_CONST               3 (0)
+            402 COMPARE_OP               2 (<)
+            406 POP_JUMP_IF_FALSE        2 (to 412)
+
+344         408 LOAD_FAST                0 (xml)
+            410 RETURN_VALUE
+
+345     >>  412 LOAD_FAST                0 (xml)
+            414 LOAD_FAST                6 (open_end)
+            416 LOAD_FAST                7 (close)
+            418 BINARY_SLICE
+            420 STORE_FAST               8 (body)
+
+346         422 BUILD_LIST               0
+            424 STORE_FAST               9 (kept)
+
+347         426 LOAD_GLOBAL              9 (NULL + _top_items)
+            436 LOAD_FAST                8 (body)
+            438 CALL                     1
+            446 GET_ITER
+        >>  448 FOR_ITER                98 (to 648)
+            452 UNPACK_SEQUENCE          2
+            456 STORE_FAST              10 (start)
+            458 STORE_FAST              11 (end)
+
+348         460 LOAD_FAST                8 (body)
+            462 LOAD_FAST               10 (start)
+            464 LOAD_FAST               11 (end)
+            466 BINARY_SLICE
+            468 STORE_FAST              12 (item)
+
+349         470 LOAD_GLOBAL             11 (NULL + re)
+            480 LOAD_ATTR               12 (search)
+            500 LOAD_CONST              11 ('<Name>([^<]*)</Name>')
+            502 LOAD_FAST               12 (item)
+            504 CALL                     2
+            512 STORE_FAST              13 (name)
+
+350         514 LOAD_FAST               13 (name)
+            516 POP_JUMP_IF_FALSE       47 (to 612)
+            518 LOAD_FAST               13 (name)
+            520 LOAD_ATTR               15 (NULL|self + group)
+            540 LOAD_CONST               8 (1)
+            542 CALL                     1
+            550 LOAD_ATTR               17 (NULL|self + strip)
+            570 CALL                     0
+            578 LOAD_ATTR               19 (NULL|self + endswith)
+            598 LOAD_CONST              12 ('m_sizeScalarKFP')
+            600 CALL                     1
+            608 POP_JUMP_IF_FALSE        1 (to 612)
+
+351         610 JUMP_BACKWARD           82 (to 448)
+
+352     >>  612 LOAD_FAST                9 (kept)
+            614 LOAD_ATTR               21 (NULL|self + append)
+            634 LOAD_FAST               12 (item)
+            636 CALL                     1
+            644 POP_TOP
+            646 JUMP_BACKWARD          100 (to 448)
+
+347     >>  648 END_FOR
+
+353         650 LOAD_FAST                7 (close)
+            652 LOAD_GLOBAL              5 (NULL + len)
+            662 LOAD_CONST              10 ('</EvolvedKeyframeProps>')
+            664 CALL                     1
+            672 BINARY_OP                0 (+)
+            676 STORE_FAST              11 (end)
+
+354         678 LOAD_FAST                9 (kept)
+            680 POP_JUMP_IF_TRUE        29 (to 740)
+
+355         682 LOAD_FAST                0 (xml)
+            684 LOAD_CONST              13 (None)
+            686 LOAD_FAST                4 (props)
+            688 BINARY_SLICE
+            690 LOAD_CONST               6 ('<EvolvedKeyframeProps />')
+            692 BINARY_OP                0 (+)
+            696 LOAD_FAST                0 (xml)
+            698 LOAD_FAST               11 (end)
+            700 LOAD_CONST              13 (None)
+            702 BINARY_SLICE
+            704 BINARY_OP                0 (+)
+            708 STORE_FAST               0 (xml)
+
+356         710 LOAD_FAST                4 (props)
+            712 LOAD_GLOBAL              5 (NULL + len)
+            722 LOAD_CONST               6 ('<EvolvedKeyframeProps />')
+            724 CALL                     1
+            732 BINARY_OP                0 (+)
+            736 STORE_FAST               2 (at)
+            738 JUMP_FORWARD            90 (to 920)
+
+358     >>  740 LOAD_FAST                0 (xml)
+            742 LOAD_ATTR               23 (NULL|self + rfind)
+            762 LOAD_CONST              14 ('\n')
+            764 LOAD_CONST               3 (0)
+            766 LOAD_FAST                4 (props)
+            768 CALL                     3
+            776 LOAD_CONST               8 (1)
+            778 BINARY_OP                0 (+)
+            782 STORE_FAST              14 (line)
+
+359         784 LOAD_FAST                0 (xml)
+            786 LOAD_FAST               14 (line)
+            788 LOAD_FAST                4 (props)
+            790 BINARY_SLICE
+            792 STORE_DEREF             17 (indent)
+
+360         794 LOAD_CONST              15 ('')
+            796 LOAD_ATTR               25 (NULL|self + join)
+            816 LOAD_CLOSURE            17 (indent)
+            818 BUILD_TUPLE              1
+            820 LOAD_CONST              16 (<code object <genexpr> at 0x000001EFB8C3A6A0, file "modmaker\picture_rule.py", line 360>)
+            822 MAKE_FUNCTION            8 (closure)
+            824 LOAD_FAST                9 (kept)
+            826 GET_ITER
+            828 CALL                     0
+            836 CALL                     1
+            844 STORE_FAST              15 (inner)
+
+361         846 LOAD_CONST              17 ('<EvolvedKeyframeProps>')
+            848 LOAD_FAST               15 (inner)
+            850 FORMAT_VALUE             0
+            852 LOAD_CONST              14 ('\n')
+            854 LOAD_DEREF              17 (indent)
+            856 FORMAT_VALUE             0
+            858 LOAD_CONST              10 ('</EvolvedKeyframeProps>')
+            860 BUILD_STRING             5
+            862 STORE_FAST              16 (block)
+
+362         864 LOAD_FAST                0 (xml)
+            866 LOAD_CONST              13 (None)
+            868 LOAD_FAST                4 (props)
+            870 BINARY_SLICE
+            872 LOAD_FAST               16 (block)
+            874 BINARY_OP                0 (+)
+            878 LOAD_FAST                0 (xml)
+            880 LOAD_FAST               11 (end)
+            882 LOAD_CONST              13 (None)
+            884 BINARY_SLICE
+            886 BINARY_OP                0 (+)
+            890 STORE_FAST               0 (xml)
+
+363         892 LOAD_FAST                4 (props)
+            894 LOAD_GLOBAL              5 (NULL + len)
+            904 LOAD_FAST               16 (block)
+            906 CALL                     1
+            914 BINARY_OP                0 (+)
+            918 STORE_FAST               2 (at)
+
+329     >>  920 EXTENDED_ARG             1
+            922 JUMP_BACKWARD          447 (to 30)
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C3A6A0, file "modmaker\picture_rule.py", line 360>:
+              0 COPY_FREE_VARS           1
+
+360           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                12 (to 38)
+             14 STORE_FAST               1 (item)
+             16 LOAD_CONST               0 ('\n')
+             18 LOAD_DEREF               2 (indent)
+             20 FORMAT_VALUE             0
+             22 LOAD_CONST               1 (' ')
+             24 LOAD_FAST                1 (item)
+             26 FORMAT_VALUE             0
+             28 BUILD_STRING             4
+             30 YIELD_VALUE              1
+             32 RESUME                   1
+             34 POP_TOP
+             36 JUMP_BACKWARD           14 (to 10)
+        >>   38 END_FOR
+             40 RETURN_CONST             2 (None)
+        >>   42 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             44 RERAISE                  1
+ExceptionTable:
+  6 to 40 -> 42 [0] lasti
+
+======================================================================
+NESTED: _drop_distance_boost._drop_distance_boost.<locals>.<genexpr>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+360           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                12 (to 38)
+             14 STORE_FAST               1 (item)
+             16 LOAD_CONST               0 ('\n')
+             18 LOAD_DEREF               2 (indent)
+             20 FORMAT_VALUE             0
+             22 LOAD_CONST               1 (' ')
+             24 LOAD_FAST                1 (item)
+             26 FORMAT_VALUE             0
+             28 BUILD_STRING             4
+             30 YIELD_VALUE              1
+             32 RESUME                   1
+             34 POP_TOP
+             36 JUMP_BACKWARD           14 (to 10)
+        >>   38 END_FOR
+             40 RETURN_CONST             2 (None)
+        >>   42 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             44 RERAISE                  1
+ExceptionTable:
+  6 to 40 -> 42 [0] lasti
+
+======================================================================
+NESTED: turn
+======================================================================
+367           0 RESUME                   0
+
+370           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('natural_motion',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (natural_motion)
+             10 STORE_FAST               1 (natural_motion)
+             12 POP_TOP
+
+371          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               3 (('_rotation_behaviour', '_rotation_place'))
+             18 IMPORT_NAME              2 (modmaker.glitter_png)
+             20 IMPORT_FROM              3 (_rotation_behaviour)
+             22 STORE_FAST               2 (_rotation_behaviour)
+             24 IMPORT_FROM              4 (_rotation_place)
+             26 STORE_FAST               3 (_rotation_place)
+             28 POP_TOP
+
+372          30 LOAD_FAST                1 (natural_motion)
+             32 LOAD_ATTR               11 (NULL|self + on)
+             52 CALL                     0
+             60 POP_JUMP_IF_FALSE        4 (to 70)
+             62 LOAD_CONST               4 ('<Type value="Rotation"')
+             64 LOAD_FAST                0 (item)
+             66 CONTAINS_OP              0
+             68 POP_JUMP_IF_FALSE        2 (to 74)
+
+373     >>   70 LOAD_FAST                0 (item)
+             72 RETURN_VALUE
+
+374     >>   74 PUSH_NULL
+             76 LOAD_FAST                3 (_rotation_place)
+             78 LOAD_FAST                0 (item)
+             80 CALL                     1
+             88 STORE_FAST               4 (at)
+
+375          90 LOAD_FAST                4 (at)
+             92 LOAD_CONST               1 (0)
+             94 COMPARE_OP               2 (<)
+             98 POP_JUMP_IF_TRUE         4 (to 108)
+            100 LOAD_CONST               5 ('<AllBehaviours>')
+            102 LOAD_FAST                0 (item)
+            104 CONTAINS_OP              1
+            106 POP_JUMP_IF_FALSE        2 (to 112)
+
+376     >>  108 LOAD_FAST                0 (item)
+            110 RETURN_VALUE
+
+377     >>  112 LOAD_FAST                1 (natural_motion)
+            114 LOAD_ATTR               13 (NULL|self + picture_turn)
+            134 CALL                     0
+            142 UNPACK_SEQUENCE          2
+            146 STORE_FAST               5 (tilt)
+            148 STORE_FAST               6 (rates)
+
+378         150 LOAD_FAST                0 (item)
+            152 LOAD_CONST               6 (None)
+            154 LOAD_FAST                4 (at)
+            156 BINARY_SLICE
+            158 PUSH_NULL
+            160 LOAD_FAST                2 (_rotation_behaviour)
+            162 LOAD_CONST               7 (0.0)
+            164 LOAD_FAST                6 (rates)
+            166 LOAD_FAST                5 (tilt)
+            168 CALL                     3
+            176 BINARY_OP                0 (+)
+            180 LOAD_FAST                0 (item)
+            182 LOAD_FAST                4 (at)
+            184 LOAD_CONST               6 (None)
+            186 BINARY_SLICE
+            188 BINARY_OP                0 (+)
+            192 RETURN_VALUE
+
+======================================================================
+NESTED: align
+======================================================================
+381           0 RESUME                   0
+
+383           2 LOAD_FAST                0 (xml)
+              4 POP_JUMP_IF_FALSE       12 (to 30)
+              6 LOAD_CONST               1 ('<Name>')
+              8 LOAD_GLOBAL              0 (RULE)
+             18 FORMAT_VALUE             0
+             20 LOAD_CONST               2 ('</Name>')
+             22 BUILD_STRING             3
+             24 LOAD_FAST                0 (xml)
+             26 CONTAINS_OP              1
+             28 POP_JUMP_IF_FALSE        2 (to 34)
+
+384     >>   30 LOAD_FAST                0 (xml)
+             32 RETURN_VALUE
+
+385     >>   34 LOAD_GLOBAL              3 (NULL + _drop_distance_boost)
+             44 LOAD_FAST                0 (xml)
+             46 CALL                     1
+             54 STORE_FAST               0 (xml)
+
+386          56 NOP
+
+387          58 LOAD_GLOBAL              5 (NULL + find_item)
+             68 LOAD_FAST                0 (xml)
+             70 LOAD_CONST               3 ('ParticleRuleDictionary')
+             72 LOAD_GLOBAL              0 (RULE)
+             82 CALL                     3
+             90 STORE_FAST               1 (found)
+
+390          92 LOAD_FAST                1 (found)
+             94 POP_JUMP_IF_NOT_NONE     2 (to 100)
+
+391          96 LOAD_FAST                0 (xml)
+             98 RETURN_VALUE
+
+392     >>  100 LOAD_GLOBAL              9 (NULL + splice)
+            110 LOAD_FAST                0 (xml)
+            112 LOAD_FAST                1 (found)
+            114 LOAD_CONST               4 (0)
+            116 BINARY_SUBSCR
+            120 LOAD_FAST                1 (found)
+            122 LOAD_CONST               5 (1)
+            124 BINARY_SUBSCR
+            128 LOAD_GLOBAL             11 (NULL + turn)
+            138 LOAD_GLOBAL             13 (NULL + _paint_particle)
+            148 LOAD_FAST                1 (found)
+            150 LOAD_CONST               6 (2)
+            152 BINARY_SUBSCR
+            156 CALL                     1
+            164 CALL                     1
+            172 CALL                     4
+            180 STORE_FAST               0 (xml)
+
+393         182 NOP
+
+394         184 LOAD_GLOBAL              5 (NULL + find_item)
+            194 LOAD_FAST                0 (xml)
+            196 LOAD_CONST               7 ('EmitterRuleDictionary')
+            198 LOAD_GLOBAL              0 (RULE)
+            208 CALL                     3
+            216 STORE_FAST               1 (found)
+
+397         218 LOAD_FAST                1 (found)
+            220 POP_JUMP_IF_NONE        32 (to 286)
+
+398         222 LOAD_GLOBAL              9 (NULL + splice)
+            232 LOAD_FAST                0 (xml)
+            234 LOAD_FAST                1 (found)
+            236 LOAD_CONST               4 (0)
+            238 BINARY_SUBSCR
+            242 LOAD_FAST                1 (found)
+            244 LOAD_CONST               5 (1)
+            246 BINARY_SUBSCR
+            250 LOAD_GLOBAL             17 (NULL + _paint_emitter)
+            260 LOAD_FAST                1 (found)
+            262 LOAD_CONST               6 (2)
+            264 BINARY_SUBSCR
+            268 CALL                     1
+            276 CALL                     4
+            284 STORE_FAST               0 (xml)
+
+399     >>  286 LOAD_GLOBAL             15 (NULL + _bind_texture)
+            296 LOAD_FAST                0 (xml)
+            298 CALL                     1
+            306 RETURN_VALUE
+        >>  308 PUSH_EXC_INFO
+
+388         310 LOAD_GLOBAL              6 (ValueError)
+            320 CHECK_EXC_MATCH
+            322 POP_JUMP_IF_FALSE        5 (to 334)
+            324 POP_TOP
+
+389         326 LOAD_FAST                0 (xml)
+            328 SWAP                     2
+            330 POP_EXCEPT
+            332 RETURN_VALUE
+
+388     >>  334 RERAISE                  0
+        >>  336 COPY                     3
+            338 POP_EXCEPT
+            340 RERAISE                  1
+        >>  342 PUSH_EXC_INFO
+
+395         344 LOAD_GLOBAL              6 (ValueError)
+            354 CHECK_EXC_MATCH
+            356 POP_JUMP_IF_FALSE       14 (to 386)
+            358 POP_TOP
+
+396         360 LOAD_GLOBAL             15 (NULL + _bind_texture)
+            370 LOAD_FAST                0 (xml)
+            372 CALL                     1
+            380 SWAP                     2
+            382 POP_EXCEPT
+            384 RETURN_VALUE
+
+395     >>  386 RERAISE                  0
+        >>  388 COPY                     3
+            390 POP_EXCEPT
+            392 RERAISE                  1
+ExceptionTable:
+  58 to 90 -> 308 [0]
+  184 to 216 -> 342 [0]
+  308 to 328 -> 336 [1] lasti
+  334 to 334 -> 336 [1] lasti
+  342 to 380 -> 388 [1] lasti
+  386 to 386 -> 388 [1] lasti
+
+======================================================================
+NESTED: texture_file_ready
+======================================================================
+402           0 RESUME                   0
+
+404           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_FAST                0 (work_dir)
+             54 COPY                     1
+             56 POP_JUMP_IF_TRUE         2 (to 62)
+             58 POP_TOP
+             60 LOAD_CONST               1 ('')
+        >>   62 LOAD_GLOBAL              6 (TEXTURE)
+             72 LOAD_CONST               2 ('.dds')
+             74 BINARY_OP                0 (+)
+             78 CALL                     2
+             86 STORE_FAST               1 (path)
+
+405          88 NOP
+
+406          90 LOAD_GLOBAL              9 (NULL + open)
+            100 LOAD_FAST                1 (path)
+            102 LOAD_CONST               3 ('rb')
+            104 CALL                     2
+            112 BEFORE_WITH
+            114 STORE_FAST               2 (handle)
+
+407         116 LOAD_FAST                2 (handle)
+            118 LOAD_ATTR               11 (NULL|self + read)
+            138 LOAD_CONST               4 (4)
+            140 CALL                     1
+            148 LOAD_CONST               5 (b'DDS ')
+            150 COMPARE_OP              40 (==)
+
+406         154 SWAP                     2
+            156 LOAD_CONST               6 (None)
+            158 LOAD_CONST               6 (None)
+            160 LOAD_CONST               6 (None)
+            162 CALL                     2
+            170 POP_TOP
+            172 RETURN_VALUE
+        >>  174 PUSH_EXC_INFO
+            176 WITH_EXCEPT_START
+            178 POP_JUMP_IF_TRUE         1 (to 182)
+            180 RERAISE                  2
+        >>  182 POP_TOP
+            184 POP_EXCEPT
+            186 POP_TOP
+            188 POP_TOP
+            190 RETURN_CONST             6 (None)
+        >>  192 COPY                     3
+            194 POP_EXCEPT
+            196 RERAISE                  1
+        >>  198 PUSH_EXC_INFO
+
+408         200 LOAD_GLOBAL             12 (OSError)
+            210 CHECK_EXC_MATCH
+            212 POP_JUMP_IF_FALSE        3 (to 220)
+            214 POP_TOP
+
+409         216 POP_EXCEPT
+            218 RETURN_CONST             7 (False)
+
+408     >>  220 RERAISE                  0
+        >>  222 COPY                     3
+            224 POP_EXCEPT
+            226 RERAISE                  1
+ExceptionTable:
+  90 to 112 -> 198 [0]
+  114 to 152 -> 174 [1] lasti
+  154 to 170 -> 198 [0]
+  174 to 182 -> 192 [3] lasti
+  184 to 188 -> 198 [0]
+  192 to 196 -> 198 [0]
+  198 to 214 -> 222 [1] lasti
+  220 to 220 -> 222 [1] lasti

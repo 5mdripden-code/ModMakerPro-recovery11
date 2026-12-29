@@ -1,0 +1,25 @@
+/* Lightning + Firework panels. Uses the kit's own colour variables and sign-drop / shape-library classes. */
+.ln-panel{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.ln-cost{border-radius:10px;padding:10px 12px;background:var(--field);box-shadow:inset 0 0 0 1px var(--edge);display:flex;flex-direction:column;gap:8px}
+.ln-cost-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--text)}
+.ln-cells{display:inline-flex;gap:3px}
+.ln-cells i{width:14px;height:12px;border-radius:2px;background:rgba(212,215,221,.14)}
+.ln-cells i.core{background:#d4d7dd}
+.ln-cells i.extra{background:#9fb4ff}
+.ln-cells i.other{background:#6c707a}
+.ln-cost ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--text-2)}
+.ln-cost li{display:flex;justify-content:space-between;gap:10px}
+.ln-cost .ln-total{font-weight:700;color:var(--text);border-top:1px solid var(--edge);padding-top:5px;margin-top:2px}
+.ln-cost[data-full="true"] .ln-total b{color:#ffd27a}
+.ln-extra{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:9px;background:var(--field);box-shadow:inset 0 0 0 1px var(--edge)}
+.ln-extra b{font-size:13px;color:var(--text)} .ln-extra b em{font-style:normal;color:#9fb4ff;font-size:12px;margin-left:6px}
+.ln-extra .bfx-seg button[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.ln-guard{font-size:12px;line-height:1.4;color:#ffd27a;background:rgba(255,196,80,.08);border:1px solid rgba(255,196,80,.35);border-radius:9px;padding:8px 10px}
+.ln-guard[hidden]{display:none}
+.ln-lock{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--text-2)}
+.ln-lock b{color:var(--text)} .ln-lock small{color:var(--dim)}
+.ln-png{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:stretch}
+.ln-png .sgn-pv{width:100%;height:auto;min-height:92px;position:relative}
+.ln-png .sgn-pv img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.ln-png .sgn-pv .sgn-res{position:absolute;right:6px;bottom:6px;z-index:1}
+.ln-missing{margin:8px 0 0;padding:8px 10px;border-radius:8px;font-size:12.5px;color:var(--text);background:rgba(255,170,40,.12);border:1px solid rgba(255,170,40,.45)}

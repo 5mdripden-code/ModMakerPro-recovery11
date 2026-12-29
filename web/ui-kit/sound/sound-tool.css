@@ -1,0 +1,316 @@
+/* 1.7.6 Sound pack tool (sound-tool.js). Everything is scoped under #snd. Look: the orange sign-in screen
+   (discord-gate.css): #f97316 accent, #17181c cards, #2a2b31 edges, green ok, red copyable errors. */
+body.snd-on .main{display:none!important}
+html.snd-live #modtab-sound .soon{display:none!important}
+body.snd-on #export-bar{display:none!important}
+#snd[hidden]{display:none!important}
+#snd{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:0 24px 20px;color:#f4f4f5;user-select:none}
+#snd *{box-sizing:border-box}
+#snd button{font-family:inherit}
+#snd .snd-top{display:flex;align-items:center;gap:14px}
+#snd .snd-badge{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#f97316;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35)}
+#snd .snd-title{flex:1;min-width:0}
+#snd .snd-title h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+#snd .snd-title p{margin:2px 0 0;font-size:12.5px;color:#a1a1aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#snd .snd-name{width:220px;height:36px;border-radius:10px;border:1px solid #2a2b31;background:#0c0c0e;color:#f4f4f5;padding:0 12px;font:inherit;font-weight:600}
+#snd .snd-name:focus{outline:none;border-color:#f97316}
+/* buttons */
+#snd .sn-sb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:7px 14px;border-radius:10px;border:1px solid #34343b;background:#18181b;color:#f4f4f5;font-weight:650;font-size:13px;cursor:pointer;white-space:nowrap}
+#snd .sn-sb:hover:not([disabled]){border-color:#f97316;color:#fff}
+#snd .sn-sb[disabled]{opacity:.45;cursor:default}
+#snd .sn-sb.go{border-color:#f97316;background:#f97316;color:#111}
+#snd .sn-sb.go:hover:not([disabled]){background:#fb923c;border-color:#fb923c;color:#111}
+#snd .sn-sb.big{min-height:44px;padding:10px 20px;font-size:14.5px;border-radius:11px}
+#snd .sn-sb.sm{min-height:30px;padding:4px 10px;font-size:12.5px;border-radius:8px}
+#snd .sn-sb.icon{width:34px;min-height:34px;padding:0}
+#snd .sn-link{border:0;background:none;color:#fb923c;font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+/* step rail */
+#snd .snd-steps{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+#snd .snd-steps li{flex:1;min-width:0}
+#snd .snd-steps button{width:100%;display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:11px;border:1px solid #232327;background:#111214;color:#a1a1aa;font-size:13px;font-weight:650;cursor:pointer;text-align:left}
+#snd .snd-steps button[disabled]{cursor:default;opacity:.55}
+#snd .snd-steps b{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:#1f1f23;color:#d4d4d8}
+#snd .snd-steps span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#snd .snd-steps .on button{border-color:rgba(249,115,22,.6);color:#fff;background:linear-gradient(180deg,#1c1714,#141210)}
+#snd .snd-steps .on b{background:#f97316;color:#111}
+#snd .snd-steps .done b{background:rgba(34,197,94,.16);color:#22c55e}
+/* body card */
+#snd .snd-card{position:relative;flex:1;min-height:0;overflow:auto;padding:20px 22px;border-radius:16px;background:linear-gradient(180deg,#17181c,#111214);border:1px solid #2a2b31}
+#snd .snd-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,#f97316,#fb923c 60%,rgba(249,115,22,0))}
+#snd h3{margin:0 0 4px;font-size:16px;font-weight:700}
+#snd .sn-lead{margin:0 0 16px;color:#a1a1aa;font-size:13px;line-height:1.45;max-width:62em}
+#snd .sn-fam{margin:0 0 14px}
+#snd .sn-fam h4{margin:0 0 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#71717a;font-weight:700}
+#snd .sn-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+#snd .sn-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:52px;justify-content:center;padding:10px 12px;border-radius:12px;border:1px solid #2a2b31;background:#0e0e10;color:#f4f4f5;cursor:pointer;text-align:left}
+#snd .sn-tile:hover{border-color:#f97316}
+#snd .sn-tile.sel{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.18);background:#15110e}
+#snd .sn-tile b{font-size:13.5px;font-weight:700}
+#snd .sn-tile small{font-size:11.5px;color:#8b8b94;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#snd .sn-tile .sn-mark{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#f97316;color:#111;font-size:11px;font-weight:800}
+/* the tiles: Pistol, SMG, Assault rifle + Footsteps */
+#snd .sn-types{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1180px}
+#snd .sn-type{min-height:118px;justify-content:flex-start;gap:6px;padding:16px 18px 16px 18px}
+#snd .sn-type b{font-size:17px;padding-right:22px}
+#snd .sn-type .sn-line{font-size:13px;color:#fdba74;font-weight:600}
+#snd .sn-type small{font-size:12px;display:block;-webkit-line-clamp:unset;overflow:visible;line-height:1.45;color:#a1a1aa}
+#snd .sn-feet{border-style:dashed}
+@media (max-width:1100px){#snd .sn-types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){#snd .sn-types{grid-template-columns:minmax(0,1fr)} #snd .sn-type{min-height:0}}
+/* + Hit and Headshot (decision 8, mockup v2 .tiles.g6): six tiles = 3 x 2; Headshot is optional (dashed + tag) */
+#snd .sn-types.sn-six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){#snd .sn-types.sn-six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){#snd .sn-types.sn-six{grid-template-columns:minmax(0,1fr)}}
+/* a short window (150 % scale and up): tighter tiles so both rows show without scrolling */
+@media (max-height:760px){#snd .sn-types.sn-six{gap:10px} #snd .sn-types.sn-six .sn-type{min-height:0;padding:12px 16px;gap:4px}}
+#snd .sn-sub{border-style:dashed}
+/* the tag sits on the same line as the name (".sn-type small" is a block: this rule has to win over it) */
+#snd small.sn-subtag,#snd .sn-type b small.sn-subtag{display:inline-block;font-size:10.5px;line-height:1.3;color:#a1a1aa;font-weight:500;border:1px solid #3f3f46;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:middle;white-space:nowrap;overflow:visible;-webkit-line-clamp:unset}
+/* soundadd: each gun type's column = its shot tile, then its reload tile right under it (optional, dashed, smaller) */
+#snd .sn-gcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+#snd .sn-gcol>.sn-type:first-child{flex:1 1 auto}
+#snd .sn-type.sn-reload{min-height:0;padding:10px 16px;gap:3px}
+#snd .sn-type.sn-reload b{font-size:14.5px}
+#snd .sn-type.sn-reload .sn-line{font-size:12px}
+#snd .sn-type.sn-reload small{font-size:11.5px;line-height:1.35}
+/* a short window (150 % and up): three rows fit; the reload tiles drop their gun list (the tag stays) */
+@media (max-height:760px){#snd .sn-types.sn-withrel{gap:8px} #snd .sn-types.sn-withrel .sn-gcol{gap:6px}
+  #snd .sn-types.sn-withrel .sn-type{padding:9px 14px;gap:2px} #snd .sn-types.sn-withrel .sn-type.sn-reload{padding:7px 14px}
+  #snd .sn-types.sn-withrel .sn-type.sn-reload>small{display:none}
+  #snd .sn-lead{margin-bottom:10px}}
+/* short and wide: the last row (Footsteps, Headshot) gets half the width each, so its text stays on one line */
+@media (max-height:760px) and (min-width:1101px){#snd .sn-types.sn-six.sn-withrel{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #snd .sn-types.sn-withrel>.sn-gcol{grid-column:span 2} #snd .sn-types.sn-withrel>.sn-type{grid-column:span 3}}
+#snd .sn-hitbox{margin:12px 0 14px}
+#snd .sn-hitbox .sn-note{margin:8px 0 0;max-width:860px}
+#snd .sn-hitbox .sn-fallback{color:#fdba74;font-weight:600}
+/* sources: tabs over one panel */
+#snd .sn-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#snd .sn-tab{padding:7px 14px;border-radius:999px;border:1px solid #2a2b31;background:#0e0e10;color:#d4d4d8;font-size:13px;font-weight:650;cursor:pointer}
+#snd .sn-tab:hover{border-color:#f97316}
+#snd .sn-tab.sel{border-color:#f97316;background:#f97316;color:#111}
+#snd .sn-srcbody{min-height:130px}
+/* style chips */
+#snd .sn-styles{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#snd .sn-style{padding:7px 13px;border-radius:999px;border:1px solid #2a2b31;background:#0e0e10;color:#e4e4e7;font-size:13px;font-weight:650;cursor:pointer}
+#snd .sn-style:hover{border-color:#f97316}
+#snd .sn-style.sel{border-color:#f97316;background:rgba(249,115,22,.16);color:#fff;box-shadow:0 0 0 2px rgba(249,115,22,.18)}
+#snd .sn-custom{cursor:default;border-style:dashed}
+#snd .sn-playrow{margin:2px 0 0}
+#snd .sn-auto{font-size:12.5px;color:#a1a1aa}
+/* layers */
+#snd .sn-layers{display:flex;flex-direction:column;gap:8px;max-width:1040px;margin-bottom:8px}
+#snd .sn-layer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 228px;align-items:end;gap:10px 16px;padding:10px 12px;border-radius:12px;border:1px solid #232327;background:#0e0e10}
+#snd .sn-layer.sel{border-color:rgba(249,115,22,.55)}
+#snd .sn-lname{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;border:0;background:none;color:#f4f4f5;text-align:left;cursor:pointer;padding:0;align-self:center}
+#snd .sn-lname small{font-size:11px;color:#8b8b94;font-weight:600}
+#snd .sn-lname b{font-size:13.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#snd .sn-layer .sn-acts{display:flex;gap:6px;align-self:center;justify-content:flex-start}
+/* More: grouped sliders */
+#snd .sn-more{margin-top:18px;border:1px solid #232327;border-radius:12px;background:#0c0c0e;padding:0 14px;max-width:1180px}
+#snd .sn-more>summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:13.5px;color:#f4f4f5;list-style:none}
+#snd .sn-more>summary::-webkit-details-marker{display:none}
+#snd .sn-more>summary::before{content:"▸";display:inline-block;width:16px;color:#f97316}
+#snd .sn-more[open]>summary::before{content:"▾"}
+#snd .sn-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;padding-bottom:6px}
+#snd .sn-grp{margin:0;padding:10px 12px 4px;border:1px solid #232327;border-radius:10px;min-width:0}
+#snd .sn-grp legend{padding:0 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fdba74;font-weight:700}
+#snd .sn-grp .sn-knob{margin-bottom:8px}
+/* footsteps */
+#snd .sn-feetrow{max-width:720px}
+#snd .sn-wide input[type=range]{height:26px}
+#snd .sn-scale{display:flex;justify-content:space-between;font-size:11.5px;color:#8b8b94;margin-top:2px}
+/* build checklist */
+#snd .sn-check{display:flex;flex-direction:column;gap:6px;max-width:860px}
+#snd .sn-crow{display:grid;grid-template-columns:20px minmax(0,.6fr) minmax(0,1.4fr) minmax(48px,auto);justify-items:start;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;border:1px solid #232327;background:#0e0e10;font-size:13px}
+#snd #snd-feet-note{margin-top:10px}
+#snd .sn-crow .sn-box{box-sizing:border-box;width:20px;height:20px;border-radius:6px;border:1.5px solid #3f3f46;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#111}
+#snd .sn-crow.ok .sn-box{background:#22c55e;border-color:#22c55e}
+#snd .sn-crow .sn-ctext{color:#d4d4d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#snd .sn-crow:not(.ok) .sn-ctext,#snd .sn-dim{color:#8b8b94}#snd .sn-hint{font-size:12px;color:#a1a1aa;margin:2px 0 14px;line-height:1.4}
+#snd .sn-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:130px;padding:18px;border-radius:14px;border:1.5px dashed #3f3f46;background:#0c0c0e;text-align:center;color:#a1a1aa}
+#snd .sn-drop b{color:#f4f4f5;font-size:14.5px}
+#snd .sn-drop.over{border-color:#f97316;background:rgba(249,115,22,.06);color:#fff}
+#snd .sn-drop .sn-formats{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px;color:#d4d4d8;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+#snd .sn-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#snd .sn-section{margin-top:18px}
+/* 1.8.9: Build pack stays in view while step 5 scrolls */
+#snd .sn-gobar{position:sticky;bottom:-20px;z-index:2;margin:18px -22px 0;padding:10px 22px;background:#131417;border-top:1px solid #2a2b31}
+#snd .sn-gobar .sn-bar{flex:1 0 100%;margin:0}
+#snd .sn-section > h4{margin:0 0 8px;font-size:12.5px;color:#d4d4d8;font-weight:700}
+#snd .sn-chips{display:flex;flex-wrap:wrap;gap:8px}
+#snd .sn-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:10px;border:1px solid #2a2b31;background:#0e0e10;font-size:13px}
+#snd .sn-chip.sel{border-color:#f97316}
+#snd .sn-chip small{color:#8b8b94}
+/* editor */
+#snd .sn-wave{position:relative;height:150px;border-radius:12px;background:#0a0a0b;border:1px solid #232327;overflow:hidden;touch-action:none}
+#snd .sn-wave canvas{position:absolute;inset:0;width:100%;height:100%}
+#snd .sn-wave .sn-shade{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.62);pointer-events:none}
+#snd .sn-wave .sn-handle{position:absolute;top:0;bottom:0;width:14px;margin-left:-7px;cursor:ew-resize}
+#snd .sn-wave .sn-handle::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:#f97316}
+#snd .sn-wave .sn-handle::after{content:"";position:absolute;left:1px;top:calc(50% - 14px);width:12px;height:28px;border-radius:5px;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.2)}
+/* 1.9.3: a whole song over the close-up */
+#snd .sn-song{position:relative;height:46px;border-radius:10px;background:#0a0a0b;border:1px solid #232327;overflow:hidden;touch-action:none;cursor:grab}
+#snd .sn-song:active,#snd .sn-wave .sn-grab:active{cursor:grabbing}
+#snd .sn-song:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#snd .sn-song canvas{position:absolute;inset:0;width:100%;height:100%}
+#snd .sn-songpart{position:absolute;top:0;bottom:0;min-width:6px;box-sizing:border-box;border:2px solid #f97316;border-radius:4px;background:rgba(249,115,22,.28);pointer-events:none}
+#snd .sn-times.sn-songtimes{margin:4px 2px 10px}
+#snd .sn-wave .sn-grab{position:absolute;top:0;bottom:0;cursor:grab}
+#snd .sn-pick{margin-top:10px}
+#snd .sn-pick label{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#d4d4d8;font-weight:650}
+#snd .sn-pick input{width:74px;height:30px;padding:0 8px;border-radius:8px;border:1px solid #34343b;background:#0c0c0e;color:#f4f4f5;font:inherit;font-variant-numeric:tabular-nums;user-select:text}
+#snd .sn-pick input:focus{outline:none;border-color:#f97316}
+#snd .sn-pick .sn-note{margin:0;flex:1 1 200px}
+#snd .sn-wave .cursor{position:absolute;top:0;bottom:0;width:1.5px;background:#fff;opacity:.8;pointer-events:none}
+#snd .sn-times{display:flex;justify-content:space-between;font-size:11.5px;color:#8b8b94;margin:6px 2px 0;font-variant-numeric:tabular-nums}
+#snd .sn-ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin-top:16px}
+#snd .sn-knob label{display:flex;justify-content:space-between;font-size:12.5px;color:#d4d4d8;font-weight:650;margin-bottom:6px}
+#snd .sn-knob output{color:#fb923c;font-variant-numeric:tabular-nums}
+#snd .sn-knob input[type=range]{width:100%;accent-color:#f97316;height:22px}
+#snd .sn-toggle{display:flex;align-items:center;gap:10px;font-size:13px;color:#d4d4d8;cursor:pointer}
+#snd .sn-toggle input{width:18px;height:18px;accent-color:#f97316}
+#snd .sn-info{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#snd .sn-info[hidden]{display:none}
+#snd .sn-pill{padding:5px 10px;border-radius:999px;border:1px solid #2a2b31;background:#0e0e10;font-size:12px;color:#d4d4d8;font-variant-numeric:tabular-nums}
+#snd .sn-pill.warn{border-color:rgba(255,200,97,.45);color:#ffc861}
+#snd .sn-pill.ok{border-color:rgba(34,197,94,.45);color:#4ade80}
+/* listen + build */
+#snd .sn-ab{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px}
+#snd .sn-ab .sn-side{padding:14px;border-radius:12px;border:1px solid #2a2b31;background:#0e0e10}
+#snd .sn-ab .sn-side b{display:block;margin-bottom:8px}
+#snd .sn-list{display:flex;flex-direction:column;gap:6px;max-width:860px}
+#snd .sn-item{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) auto;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid #232327;background:#0e0e10;font-size:13px}
+#snd .sn-item small{color:#8b8b94}
+#snd .sn-item .sn-acts{display:flex;gap:6px}
+#snd .sn-empty{padding:14px;border-radius:12px;border:1px dashed #3f3f46;color:#a1a1aa;font-size:13px}
+#snd .sn-opts{display:flex;flex-wrap:wrap;gap:8px}
+#snd .sn-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:180px;padding:10px 12px;border-radius:10px;border:1px solid #2a2b31;background:#0e0e10;color:#f4f4f5;cursor:pointer;text-align:left;font-size:13px;font-weight:650}
+#snd .sn-opt small{font-weight:500;color:#8b8b94;font-size:11.5px}
+#snd .sn-opt.sel{border-color:#f97316;background:#15110e}
+#snd .sn-status{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#0c0c0e;border:1px solid #232327;font-size:13px;max-width:860px}
+#snd .sn-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:#71717a}
+#snd .sn-dot.ok{background:#22c55e}
+#snd .sn-dot.warn{background:#ffc861}
+#snd .sn-result{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.05);max-width:860px}
+#snd .sn-result h4{margin:0 0 6px;font-size:14px;color:#4ade80}
+#snd .sn-result ul{margin:6px 0 0;padding-left:18px;color:#d4d4d8;font-size:12.5px;line-height:1.5}
+#snd .sn-note{font-size:12px;color:#8b8b94;line-height:1.45;max-width:860px;margin-top:12px}
+#snd .sn-bar{height:6px;border-radius:6px;background:#232327;overflow:hidden;max-width:520px;margin-top:10px}
+#snd .sn-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#f97316,#fb923c);transition:width .2s}
+/* bottom nav + errors */
+#snd .snd-nav{display:flex;align-items:center;gap:12px}
+#snd .snd-sum{flex:1;min-width:0;font-size:12.5px;color:#a1a1aa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#snd .snd-err{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);font-size:13px}
+#snd .snd-err[hidden]{display:none}
+#snd .snd-err.sn-know{background:rgba(249,115,22,.06);border-color:rgba(249,115,22,.3)}
+#snd .snd-err .sn-t{flex:1;min-width:0;user-select:text}
+#snd .snd-err .sn-t small{display:block;margin-top:4px;color:#a1a1aa;font-family:var(--mono,monospace);font-size:11.5px;white-space:pre-wrap;word-break:break-word}
+#snd .snd-err .sn-x{border:0;background:none;color:#a1a1aa;cursor:pointer;font-size:16px;line-height:1}
+#snd .sn-busy{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid rgba(249,115,22,.25);border-top-color:#f97316;animation:sndspin .9s linear infinite;vertical-align:-2px}
+@keyframes sndspin{to{transform:rotate(360deg)}}
+@media (max-width:1320px){#snd .sn-ctl{grid-template-columns:repeat(2,minmax(0,1fr))} #snd .snd-title p{display:none}}
+/* narrow (high Windows scaling): tighter rail, smaller name box */
+@media (max-width:900px){#snd .snd-steps{gap:4px} #snd .snd-steps button{gap:6px;padding:7px 8px;font-size:12.5px} #snd .snd-name{width:min(220px,30vw)} #snd .sn-ctl{grid-template-columns:minmax(0,1fr)}
+  #snd .sn-layer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} #snd .sn-layer .sn-acts{grid-column:1/-1} #snd .sn-crow{grid-template-columns:20px minmax(0,1fr) minmax(48px,auto)} #snd .sn-crow .sn-ctext{grid-column:2/3;grid-row:2}}
+/* short window: the whole tool scrolls, so the editor never shrinks to a sliver */
+@media (max-height:640px){#snd{overflow:auto} #snd .snd-card{flex:none;overflow:visible} #snd .sn-wave{height:120px}}
+
+/* ---- soundparity (Dec 14 2026): match the approved mockup (mmui-sound.pages.dev). Appended block; earlier rules stay. ---- */
+/* small buttons: the page uses class "sn-sm" (the old rule only matched "sm", so every small button was full size) */
+#snd .sn-sb.sn-sm{min-height:30px;padding:4px 10px;font-size:12.5px;border-radius:8px}
+/* keyboard: a clear orange focus ring on everything you can tab to */
+#snd button:focus-visible,#snd input:focus-visible,#snd summary:focus-visible,#snd [tabindex]:focus-visible,#snd .sn-tab:focus-visible{outline:2px solid #f97316;outline-offset:2px}
+#snd .sn-wave .sn-handle:focus-visible{outline:none}
+#snd .sn-wave .sn-handle:focus-visible::after{box-shadow:0 0 0 3px #fff}
+#snd input[type=range]:focus-visible{outline-offset:0}
+/* step 2: drop zone on top, segmented source tabs */
+#snd .sn-drop{min-height:140px;padding:20px;border-radius:16px;background:radial-gradient(400px 120px at 50% 0,rgba(249,115,22,.05),transparent),#0c0c0e}
+#snd .sn-dropic{color:#f97316;display:inline-flex}
+#snd .sn-tabs{gap:4px;margin:18px 0 4px;padding:4px;background:#141418;border:1px solid #26262c;border-radius:12px;width:fit-content;max-width:100%}
+#snd .sn-tab{border:0;border-radius:9px;background:transparent;color:#a1a1aa;font-weight:600;padding:8px 14px}
+#snd .sn-tab:hover{color:#f4f4f5}
+#snd .sn-tab.sel{background:#f97316;color:#1a0d03}
+#snd .sn-tab small{opacity:.75;margin-left:4px}
+#snd .sn-srcbody{min-height:110px;margin-top:14px}
+#snd .sn-srcbody>h4,#snd .sn-fx>h4,#snd .sn-mixer h4{margin:0 0 10px;font-size:12.5px;color:#d4d4d8;font-weight:700}
+#snd .sn-fam h5{margin:0 0 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#71717a;font-weight:700}
+#snd .sn-chip{border-radius:999px;padding:5px 6px 5px 13px;gap:9px;font-weight:650;font-size:12.5px}
+#snd .sn-picking{margin-bottom:12px}
+/* step 3: sound style card with chips (each has its own play), quick sliders, More */
+#snd .sn-fx{padding:16px 18px;border-radius:16px;border:1px solid #2a2b31;background:#0d0d0f;max-width:1180px}
+#snd .sn-pst{display:inline-flex;align-items:center;gap:2px;padding:4px 5px 4px 4px;border-radius:999px;border:1px solid #2a2b31;background:#0e0e10}
+#snd .sn-pst .sn-style{border:0;background:none;padding:4px 8px 4px 10px;font-weight:700;box-shadow:none}
+#snd .sn-pst.sel{border-color:#f97316;background:#1a120c;color:#fff;box-shadow:0 0 0 3px rgba(249,115,22,.14)}
+#snd .sn-pst .sn-sb.sn-sm{min-height:26px;padding:2px 9px;border-radius:999px}
+#snd .sn-quick{margin-top:14px;gap:18px 26px}
+#snd .sn-ctl .sn-knob{min-width:0}
+#snd .sn-more{background:#151519;border-color:#2a2a31;border-radius:14px;padding:0;overflow:hidden}
+#snd .sn-more>summary{display:flex;align-items:baseline;gap:12px;padding:13px 16px;min-width:0}
+#snd .sn-more>summary small{font-weight:500;color:#8b8b94;font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#snd .sn-more[open]{border-color:#3a2a1c}
+#snd .sn-more .sn-groups{padding:4px 16px 12px}
+#snd .sn-dis{opacity:.45}
+#snd .sn-auto{display:flex;align-items:center;gap:8px;margin:12px 0 2px;color:#e4e4e7;font-size:13px}
+#snd .sn-auto small{color:#71717a;font-size:11.5px;margin-left:6px}
+/* layers (mixer) */
+#snd .sn-mixer{max-width:1180px}
+#snd .sn-layers{max-width:none}
+#snd .sn-layer{grid-template-columns:28px minmax(110px,1.1fr) auto minmax(140px,1fr) minmax(140px,1fr) auto;align-items:center;background:#151519;border-color:#2a2a31}
+#snd .sn-lnum{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2a1a0e;color:#fdba74;font-weight:700;font-size:12px}
+#snd .sn-lname{display:flex;flex-direction:column;min-width:0}
+#snd .sn-lname b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+#snd .sn-lname small{color:#8b8b94;font-size:11.5px}
+#snd .sn-layer .sn-knob label{margin-bottom:2px}
+/* layer 1's Offset is the fixed 0 ms the other layer is timed from: text, no slider, same height as a slider row */
+#snd .sn-lref small{display:flex;align-items:center;min-height:22px;color:#8b8b94;font-size:11.5px;font-weight:600;line-height:1.25}
+#snd .sn-ladd{justify-self:start;align-self:flex-start;border-style:dashed}
+/* listen: small waveforms */
+#snd .sn-ab .sn-side{display:flex;flex-direction:column;gap:10px;align-items:flex-start;background:#0c0c0e}
+#snd .sn-ab .sn-side:first-child{border-color:rgba(249,115,22,.4);background:linear-gradient(180deg,#17110c,#0c0c0e)}
+#snd .sn-ab .sn-side b{margin:0}
+#snd .sn-mini{width:100%;height:46px;border-radius:9px;background:#08080a;border:1px solid #1d1d21}
+#snd .sn-item{grid-template-columns:minmax(0,.6fr) minmax(0,1.6fr) auto}
+/* build: checklist like the mockup (orange tick) */
+#snd .sn-check-h .sn-ckn{color:#a1a1aa;font-weight:500;font-size:12px;margin-left:8px}
+#snd .sn-crow.ok .sn-box{background:#f97316;border-color:#f97316;color:#0a0a0a}
+#snd .sn-crow.ok .sn-ctext{color:#e4e4e7}
+/* toast */
+#snd .snd-toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1b1b1f;border:1px solid rgba(34,197,94,.5);color:#bbf7d0;padding:10px 18px;border-radius:12px;font-weight:650;font-size:13px;z-index:40;transition:.25s;pointer-events:none;max-width:90vw}
+#snd .snd-toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:1320px){#snd .sn-layer{grid-template-columns:28px minmax(0,1fr) auto} #snd .sn-layer .sn-knob{grid-column:2/-1} #snd .sn-layer>.sn-sb{grid-column:2/-1;justify-self:start} #snd .sn-layer>span:empty{display:none}}
+@media (max-width:900px){#snd .sn-quick{grid-template-columns:repeat(2,minmax(0,1fr))} #snd .sn-more>summary small{display:none} #snd .sn-ab{grid-template-columns:minmax(0,1fr)}
+  #snd .sn-item{grid-template-columns:minmax(0,1fr) auto} #snd .sn-item>small{grid-column:1/-1;grid-row:2}}/* soundadd: FULL SHOT button (your sound + the game's own click and echo) with its Beta badge */
+#snd .sn-full{display:inline-flex;align-items:center;gap:4px}
+#snd .sn-off{opacity:.45}                                   /* t3snd: footsteps switched off */
+#snd .sn-feet-on{margin-bottom:8px}
+/* t3audio: one drop zone for sounds, videos and a YouTube link */
+#snd .sn-drop .sn-vidfmt{font-weight:500;color:#a1a1aa}
+#snd .sn-linkrow{display:flex;gap:8px;width:100%;max-width:460px;margin:2px 0}
+#snd .sn-linkrow input{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:9px;border:1px solid #3f3f46;background:#111114;color:#f4f4f5;font:inherit;font-size:13px}
+#snd .sn-linkrow input::placeholder{color:#71717a}
+#snd .sn-drop .sn-rights{color:#71717a;font-size:11.5px}
+#snd .sn-drop .sn-dropbar{width:100%;max-width:320px}
+#snd .sn-drop:focus-visible{outline:2px solid #f97316;outline-offset:2px}
+
+/* t3 (item 14): the Edit step back arrow, same link look as the rest of the tool */
+#snd-change.sn-back{display:inline-block;margin:0 0 6px;padding:0}
+
+/* 1.8.8 what you start from: the two choices, the loaded pack's banner and the Read Sound Pack panel, above every step */
+#snd .snd-base{flex:0 0 auto;padding:10px 12px;border-radius:12px;background:#111214;border:1px solid #232327}
+#snd .snd-base[hidden]{display:none}
+#snd .snd-base.pack{border-color:rgba(249,115,22,.55);background:linear-gradient(180deg,#1c1714,#141210)}
+#snd .snd-base-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+#snd .snd-from{display:flex;gap:6px}
+#snd .snd-from .sn-sb.sel{border-color:#f97316;background:#2a1a0e;color:#fdba74}
+#snd .snd-base-t{flex:1 1 320px;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.4}
+#snd .snd-base-t b{display:block;max-height:4.2em;overflow:auto}
+#snd .snd-base-t small{display:block;max-height:4.2em;overflow:auto;font-size:12px;color:#a1a1aa}
+#snd .snd-base-t small span{margin-right:10px}
+#snd .snd-packs{margin-top:12px;padding-top:12px;border-top:1px solid #2a2b31}
+#snd .snd-packs .sn-lead{margin-bottom:10px}
+#snd .snd-packs .sn-opts{align-items:center}
+#snd .snd-packs .sn-opt:hover:not([disabled]){border-color:#f97316}
+#snd .snd-packs .sn-opt[disabled]{opacity:.45;cursor:default}
+#snd .snd-base-p{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:#d4d4d8}
+#snd .snd-base-p .sn-bar{flex:1;margin:0}

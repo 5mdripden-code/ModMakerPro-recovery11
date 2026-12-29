@@ -1,0 +1,47 @@
+/* Library (library-picker.js): the tabs and the 3D Shapes / Animated tiles inside the texture library's sheet (texlib/texlib-picker.css) */
+.lp-tabs{display:flex;gap:4px;margin:0 22px 12px;border-bottom:1px solid #2a2b31}
+.lp-tabs button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 14px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;
+  color:#a1a1aa;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.lp-tabs button:hover{color:#f4f4f5}
+.lp-tabs button.on{color:#fff;border-bottom-color:#f97316}
+.lp-tabs .txl-dot{margin-left:0}
+.lp-tabs button:focus-visible,.lp-body button:focus-visible,.txl-card .txl-x:focus-visible,.txl-card .txl-q:focus-visible{outline:2px solid #f97316;outline-offset:2px}
+.lp-tabs button:focus-visible{outline-offset:-3px;border-radius:9px}
+.lp-cells{display:grid;grid-template-columns:repeat(auto-fill,104px);gap:10px;padding:3px}
+.lp-cells.lp-wide{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-width:680px}
+/* the 3D shapes: a name takes a second line when it needs one, and the tiles of its row grow with it */
+.lp-cells:not(.lp-wide):not(.lp-clips) .lp-tile{height:auto;min-height:124px}
+.lp-cells:not(.lp-wide):not(.lp-clips) .lp-tile b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:break-word;text-align:center}
+.lp-tile[disabled]{opacity:.5;cursor:default}
+.lp-wide .lp-tile{height:auto;min-height:150px;justify-content:flex-start;padding-bottom:10px}
+.lp-wide .lp-tile b{white-space:normal}
+.lp-wide .lp-tile small{white-space:normal;color:#a1a1aa;font-size:12px;line-height:1.35;text-align:center}
+.lp-tile.lp-add{border-style:dashed;border-color:#f97316}
+.lp-tile.lp-over{background:rgba(249,115,22,.16)}
+.txl-face.lp-word,.txl-face.lp-plus,.txl-face.lp-play{display:inline-flex;align-items:center;justify-content:center}
+.lp-word b{font-size:12px;font-weight:800;color:#f4f4f5}
+.lp-tile .lp-word b{font-size:26px}.txl-face.big.lp-word b{font-size:48px}
+.lp-word u{text-decoration:none;padding:1px 7px;border-radius:6px;background:#3f3f46}
+.txl-face.lp-plus i,.txl-face.lp-play i{position:static;width:26px;height:26px;background:#fdba74}
+.txl-face.lp-plus i{clip-path:polygon(43% 0,57% 0,57% 43%,100% 43%,100% 57%,57% 57%,57% 100%,43% 100%,43% 57%,0 57%,0 43%,43% 43%)}
+.txl-face.lp-play i{clip-path:polygon(18% 6%,92% 50%,18% 94%)}
+.txl-row .lp-play i{width:12px;height:12px}
+.lp-rights{color:#a1a1aa;font-size:12px}
+.lp-busy{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:11px;background:#0c0c0e;border:1px solid #2a2b31}
+@media (prefers-reduced-motion:reduce){#txl-modal *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.txl-cell.lp-tile small{position:static;padding:0;border-radius:0;background:none;font-weight:400}
+.lp-cells:not(.lp-wide):not(.lp-clips) .lp-add .txl-face{height:68px}
+.lp-cells:not(.lp-wide):not(.lp-clips) .lp-add b{white-space:normal;text-align:center;line-height:1.25}
+.lp-cells:not(.lp-wide) .lp-add small{display:none}
+.lp-wide .lp-tile{width:auto}
+/* the animated particles: at least so wide that a name of 18 letters can be read, and a row always fills the sheet */
+.lp-cells.lp-clips{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.lp-clips .lp-tile{width:auto;padding-left:3px;padding-right:3px}
+/* one of them (anim-library.js): the still, and over it, while it plays, one cell of its sheet on the same spot */
+.txl-cell .al-face img,.al-clip{position:absolute;inset:auto;left:5px;top:5px;width:78px;height:78px}
+.al-clip{overflow:hidden;visibility:hidden}
+.txl-cell .al-clip img{left:0;top:0;max-width:none;object-fit:fill}
+.al-on .al-clip{visibility:visible}
+.al-on>img{visibility:hidden}
+/* the card between two sides, as high as it was: the new side's colors and its row, until the host has the rest */
+.lp-ahead{display:flex;flex-direction:column;gap:12px}

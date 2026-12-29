@@ -1,0 +1,6 @@
+/* Blood FX quick wins (bfx-quickwins.js): the Your PNGs strip on Confetti / Marbles. */
+.bfx-qw-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.bfx-qw-png{display:flex;flex-direction:column;align-items:center;gap:2px;width:64px;font-size:11px;text-align:center}
+.bfx-qw-png img,.bfx-qw-png .bfx-ph{width:48px;height:48px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,.06)}
+.bfx-qw-png small{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bfx-qw-row [data-qw-png-add]{width:48px;height:48px;font-size:22px;line-height:1}

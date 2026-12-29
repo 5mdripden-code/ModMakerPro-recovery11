@@ -1,0 +1,272 @@
+"""Checked-in proven levels for the ref-17 one-shot picture pack.
+
+``proven_levels.json`` is the source for the smoke-glow ceiling and for the
+export regression. New features add layers, events or fields. A change to an
+existing layer updates the golden on purpose and is noted in the PR.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('Checked-in proven levels for the ref-17 one-shot picture pack.\n\n``proven_levels.json`` is the source for the smoke-glow ceiling and for the\nexport regression. New features add layers, events or fields. A change to an\nexisting layer updates the golden on purpose and is noted in the PR.\n')
+              6 STORE_NAME               0 (__doc__)
+
+  7           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+  9          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (json)
+             26 STORE_NAME               3 (json)
+
+ 10          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (os)
+             34 STORE_NAME               4 (os)
+
+ 11          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               4 (('Any', 'Dict'))
+             40 IMPORT_NAME              5 (typing)
+             42 IMPORT_FROM              6 (Any)
+             44 STORE_NAME               6 (Any)
+             46 IMPORT_FROM              7 (Dict)
+             48 STORE_NAME               7 (Dict)
+             50 POP_TOP
+
+ 13          52 LOAD_NAME                4 (os)
+             54 LOAD_ATTR               16 (path)
+             74 LOAD_ATTR               19 (NULL|self + join)
+             94 LOAD_NAME                4 (os)
+             96 LOAD_ATTR               16 (path)
+            116 LOAD_ATTR               21 (NULL|self + dirname)
+            136 LOAD_NAME                4 (os)
+            138 LOAD_ATTR               16 (path)
+            158 LOAD_ATTR               23 (NULL|self + abspath)
+            178 LOAD_NAME               12 (__file__)
+            180 CALL                     1
+            188 CALL                     1
+            196 LOAD_CONST               5 ('proven_levels.json')
+            198 CALL                     2
+            206 STORE_NAME              13 (_PATH)
+
+ 16         208 BUILD_MAP                0
+            210 STORE_NAME              14 (_glow)
+            212 LOAD_CONST               6 ('Dict[str, float]')
+            214 LOAD_NAME               15 (__annotations__)
+            216 LOAD_CONST               7 ('_glow')
+            218 STORE_SUBSCR
+
+ 19         222 LOAD_CONST              10 (('return', 'Dict[str, Any]'))
+            224 LOAD_CONST               8 (<code object load at 0x000001EFB8772D30, file "modmaker\baselines\__init__.py", line 19>)
+            226 MAKE_FUNCTION            4 (annotations)
+            228 STORE_NAME              16 (load)
+
+ 27         230 LOAD_CONST              11 (('return', 'float'))
+            232 LOAD_CONST               9 (<code object smoke_glow_max at 0x000001EFB87CE8B0, file "modmaker\baselines\__init__.py", line 27>)
+            234 MAKE_FUNCTION            4 (annotations)
+            236 STORE_NAME              17 (smoke_glow_max)
+            238 RETURN_CONST             3 (None)
+
+Disassembly of <code object load at 0x000001EFB8772D30, file "modmaker\baselines\__init__.py", line 19>:
+ 19           0 RESUME                   0
+
+ 20           2 LOAD_GLOBAL              1 (NULL + open)
+             12 LOAD_GLOBAL              2 (_PATH)
+             22 LOAD_CONST               1 ('utf-8')
+             24 KW_NAMES                 2 (('encoding',))
+             26 CALL                     2
+             34 BEFORE_WITH
+             36 STORE_FAST               0 (handle)
+
+ 21          38 LOAD_GLOBAL              5 (NULL + json)
+             48 LOAD_ATTR                6 (load)
+             68 LOAD_FAST                0 (handle)
+             70 CALL                     1
+             78 STORE_FAST               1 (data)
+
+ 20          80 LOAD_CONST               0 (None)
+             82 LOAD_CONST               0 (None)
+             84 LOAD_CONST               0 (None)
+             86 CALL                     2
+             94 POP_TOP
+
+ 22     >>   96 LOAD_GLOBAL              9 (NULL + isinstance)
+            106 LOAD_FAST_CHECK          1 (data)
+            108 LOAD_GLOBAL             10 (dict)
+            118 CALL                     2
+            126 POP_JUMP_IF_TRUE        11 (to 150)
+
+ 23         128 LOAD_GLOBAL             13 (NULL + ValueError)
+            138 LOAD_CONST               3 ('proven levels must be an object')
+            140 CALL                     1
+            148 RAISE_VARARGS            1
+
+ 24     >>  150 LOAD_FAST                1 (data)
+            152 RETURN_VALUE
+
+ 20     >>  154 PUSH_EXC_INFO
+            156 WITH_EXCEPT_START
+            158 POP_JUMP_IF_TRUE         1 (to 162)
+            160 RERAISE                  2
+        >>  162 POP_TOP
+            164 POP_EXCEPT
+            166 POP_TOP
+            168 POP_TOP
+            170 JUMP_BACKWARD           38 (to 96)
+        >>  172 COPY                     3
+            174 POP_EXCEPT
+            176 RERAISE                  1
+ExceptionTable:
+  36 to 78 -> 154 [1] lasti
+  154 to 162 -> 172 [3] lasti
+
+Disassembly of <code object smoke_glow_max at 0x000001EFB87CE8B0, file "modmaker\baselines\__init__.py", line 27>:
+ 27           0 RESUME                   0
+
+ 30           2 LOAD_GLOBAL              0 (_PATH)
+             12 LOAD_GLOBAL              2 (_glow)
+             22 CONTAINS_OP              1
+             24 POP_JUMP_IF_FALSE       88 (to 202)
+
+ 31          26 LOAD_GLOBAL              5 (NULL + load)
+             36 CALL                     0
+             44 LOAD_ATTR                7 (NULL|self + get)
+             64 LOAD_CONST               1 ('sliders')
+             66 CALL                     1
+             74 COPY                     1
+             76 POP_JUMP_IF_TRUE         2 (to 82)
+             78 POP_TOP
+             80 BUILD_MAP                0
+        >>   82 STORE_FAST               0 (sliders)
+
+ 32          84 LOAD_FAST                0 (sliders)
+             86 LOAD_ATTR                7 (NULL|self + get)
+            106 LOAD_CONST               2 ('smoke-glow')
+            108 CALL                     1
+            116 COPY                     1
+            118 POP_JUMP_IF_TRUE         2 (to 124)
+            120 POP_TOP
+            122 BUILD_MAP                0
+        >>  124 STORE_FAST               1 (row)
+
+ 33         126 LOAD_GLOBAL              9 (NULL + float)
+            136 LOAD_FAST                1 (row)
+            138 LOAD_ATTR                7 (NULL|self + get)
+            158 LOAD_CONST               3 ('max')
+            160 LOAD_CONST               4 (0.4)
+            162 CALL                     2
+            170 CALL                     1
+            178 LOAD_GLOBAL              2 (_glow)
+            188 LOAD_GLOBAL              0 (_PATH)
+            198 STORE_SUBSCR
+
+ 34     >>  202 LOAD_GLOBAL              2 (_glow)
+            212 LOAD_GLOBAL              0 (_PATH)
+            222 BINARY_SUBSCR
+            226 RETURN_VALUE
+
+======================================================================
+NESTED: load
+======================================================================
+ 19           0 RESUME                   0
+
+ 20           2 LOAD_GLOBAL              1 (NULL + open)
+             12 LOAD_GLOBAL              2 (_PATH)
+             22 LOAD_CONST               1 ('utf-8')
+             24 KW_NAMES                 2 (('encoding',))
+             26 CALL                     2
+             34 BEFORE_WITH
+             36 STORE_FAST               0 (handle)
+
+ 21          38 LOAD_GLOBAL              5 (NULL + json)
+             48 LOAD_ATTR                6 (load)
+             68 LOAD_FAST                0 (handle)
+             70 CALL                     1
+             78 STORE_FAST               1 (data)
+
+ 20          80 LOAD_CONST               0 (None)
+             82 LOAD_CONST               0 (None)
+             84 LOAD_CONST               0 (None)
+             86 CALL                     2
+             94 POP_TOP
+
+ 22     >>   96 LOAD_GLOBAL              9 (NULL + isinstance)
+            106 LOAD_FAST_CHECK          1 (data)
+            108 LOAD_GLOBAL             10 (dict)
+            118 CALL                     2
+            126 POP_JUMP_IF_TRUE        11 (to 150)
+
+ 23         128 LOAD_GLOBAL             13 (NULL + ValueError)
+            138 LOAD_CONST               3 ('proven levels must be an object')
+            140 CALL                     1
+            148 RAISE_VARARGS            1
+
+ 24     >>  150 LOAD_FAST                1 (data)
+            152 RETURN_VALUE
+
+ 20     >>  154 PUSH_EXC_INFO
+            156 WITH_EXCEPT_START
+            158 POP_JUMP_IF_TRUE         1 (to 162)
+            160 RERAISE                  2
+        >>  162 POP_TOP
+            164 POP_EXCEPT
+            166 POP_TOP
+            168 POP_TOP
+            170 JUMP_BACKWARD           38 (to 96)
+        >>  172 COPY                     3
+            174 POP_EXCEPT
+            176 RERAISE                  1
+ExceptionTable:
+  36 to 78 -> 154 [1] lasti
+  154 to 162 -> 172 [3] lasti
+
+======================================================================
+NESTED: smoke_glow_max
+======================================================================
+ 27           0 RESUME                   0
+
+ 30           2 LOAD_GLOBAL              0 (_PATH)
+             12 LOAD_GLOBAL              2 (_glow)
+             22 CONTAINS_OP              1
+             24 POP_JUMP_IF_FALSE       88 (to 202)
+
+ 31          26 LOAD_GLOBAL              5 (NULL + load)
+             36 CALL                     0
+             44 LOAD_ATTR                7 (NULL|self + get)
+             64 LOAD_CONST               1 ('sliders')
+             66 CALL                     1
+             74 COPY                     1
+             76 POP_JUMP_IF_TRUE         2 (to 82)
+             78 POP_TOP
+             80 BUILD_MAP                0
+        >>   82 STORE_FAST               0 (sliders)
+
+ 32          84 LOAD_FAST                0 (sliders)
+             86 LOAD_ATTR                7 (NULL|self + get)
+            106 LOAD_CONST               2 ('smoke-glow')
+            108 CALL                     1
+            116 COPY                     1
+            118 POP_JUMP_IF_TRUE         2 (to 124)
+            120 POP_TOP
+            122 BUILD_MAP                0
+        >>  124 STORE_FAST               1 (row)
+
+ 33         126 LOAD_GLOBAL              9 (NULL + float)
+            136 LOAD_FAST                1 (row)
+            138 LOAD_ATTR                7 (NULL|self + get)
+            158 LOAD_CONST               3 ('max')
+            160 LOAD_CONST               4 (0.4)
+            162 CALL                     2
+            170 CALL                     1
+            178 LOAD_GLOBAL              2 (_glow)
+            188 LOAD_GLOBAL              0 (_PATH)
+            198 STORE_SUBSCR
+
+ 34     >>  202 LOAD_GLOBAL              2 (_glow)
+            212 LOAD_GLOBAL              0 (_PATH)
+            222 BINARY_SUBSCR
+            226 RETURN_VALUE

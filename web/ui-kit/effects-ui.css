@@ -1,0 +1,39 @@
+/* 1.2.4 (H2) Effects dropdown + presets. Black & silver tokens (rebrand I). LOOK NEEDS JAY'S OK. */
+.efx{display:flex;flex-direction:column;gap:9px;padding:10px 0 12px;border-bottom:1px solid var(--line,rgba(255,255,255,.08));margin-bottom:10px}
+.efx-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.efx-meter{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim)}
+.efx-meter b{font-weight:700;color:var(--text,#f3f5f8);letter-spacing:.02em}
+.efx-cells{display:inline-flex;gap:2px}
+.efx-cells i{width:7px;height:12px;border-radius:2px;background:rgba(212,215,221,.14)}
+.efx-cells i.on{background:#d4d7dd}
+.efx-meter[data-full="true"] .efx-cells i.on{background:#f5f6f8;box-shadow:0 0 6px rgba(212,215,221,.35)}
+.efx-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.efx-pr{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border-radius:9px;border:1px solid rgba(212,215,221,.16);background:rgba(255,255,255,.03);color:var(--text,#f3f5f8);cursor:pointer;text-align:left}
+.efx-pr small{font-size:11px;color:var(--dim)}
+.efx-pr:hover{border-color:rgba(212,215,221,.34)}
+.efx-pr.sel{background:var(--sp-grad-satin,linear-gradient(180deg,#f5f6f8,#a9adb6));color:#0a0a0c;border-color:transparent}
+.efx-pr.sel small{color:#2a2c31}
+.efx-slots{display:flex;flex-direction:column;gap:6px}
+.efx-slot{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.03);border:1px dashed rgba(212,215,221,.22)}
+.efx-slot-t{display:flex;flex-direction:column;flex:1;min-width:0}
+.efx-slot-t small{font-size:11px;color:var(--dim)}
+.efx-slot img{width:30px;height:30px;object-fit:contain;border-radius:5px;background:#16171a}
+.efx-fn{font-size:11px;color:var(--dim);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#efx-pick{display:flex;flex-direction:column;gap:7px}
+#efx-pick[hidden]{display:none}
+.efx-select{width:100%;padding:8px 10px;border-radius:8px;background:#121315;color:var(--text,#f3f5f8);border:1px solid rgba(212,215,221,.22);font:inherit}
+.efx-select option:disabled{color:#6b6e75}
+.efx-size{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px}
+.efx-size[hidden]{display:none}
+.efx-size input{width:100%;accent-color:#d4d7dd}
+.efx-size b{font-size:12px;min-width:38px;text-align:right}
+.efx-why{font-size:12px;color:var(--dim);min-height:0}
+.efx-why:empty{display:none}
+/* a preset owns every event: the other Blood FX steps change nothing, so they are dimmed (UX-NOTES §1) */
+body.efx-preset-on #step-flash,body.efx-preset-on #step-sparks,body.efx-preset-on #step-burst{opacity:.45}
+body.efx-preset-on #step-smoke-body>:not(.efx){opacity:.45;pointer-events:none}
+/* test4 (Jay 12:31 PM): another effect (or None) in the smoke slot hides Smoke's own size / opacity / glow / colour.
+   The Smoke on/off switch stays clickable (it is the same on/off as None); nothing in the step is ever made dead. */
+body.efx-not-smoke #smoke-size,body.efx-not-smoke #smoke-opacity,body.efx-not-smoke #smoke-glow,body.efx-not-smoke #smoke-colour{display:none}
+.efx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.efx-pv[hidden]{display:none}

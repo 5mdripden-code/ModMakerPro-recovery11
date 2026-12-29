@@ -1,0 +1,12 @@
+.fx-cat{margin:0 0 14px}
+.fx-cat h2{margin:12px 0 6px;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#9aa)}
+.fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.fx-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:72px;padding:8px;text-align:left;color:inherit;background:var(--panel,#0c1016);border:1px solid var(--line,#2a2838);border-radius:10px;cursor:pointer}
+.fx-tile img{width:100%;height:72px;object-fit:cover;border-radius:6px;background:#000}
+.fx-name{font-weight:700}
+.fx-desc{font-size:11.5px;line-height:1.35;color:var(--muted,#9aa)}
+.fx-flag{margin-top:auto;font-size:10px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--accent,#d4d7dd)}
+.fx-tile.soon{cursor:not-allowed;opacity:.78}
+.fx-tile.soon .fx-flag{color:var(--muted,#9aa)}
+.fx-tile.on{box-shadow:0 0 0 2px var(--bg,#07090d),0 0 0 4px var(--accent,#d4d7dd)}
+.fx-tile:disabled{pointer-events:none}

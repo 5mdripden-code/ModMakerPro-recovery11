@@ -1,0 +1,2183 @@
+"""Where the buyer's timecycle_mods_4.xml is, without asking (1.2.4, F; avoids the no_timecycle prompt).
+
+A loose timecycle_mods_4.xml in FiveM.app\citizen\common\data\timecycle is used when it is there (an older
+FiveM, a picked file, or one ModMaker installed). Current FiveM ships no such file (1.7.6.1: the live install has
+no timecycle folder at all), so the original is GTA's own copy inside update\update.rpf
+(common\data\timecycle\timecycle_mods_4.xml). That copy is read once with ``yptool expor"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ("Where the buyer's timecycle_mods_4.xml is, without asking (1.2.4, F; avoids the no_timecycle prompt).\n\nA loose timecycle_mods_4.xml in FiveM.app\\citizen\\common\\data\\timecycle is used when it is there (an older\nFiveM, a picked file, or one ModMaker installed). Current FiveM ships no such file (1.7.6.1: the live install has\nno timecycle folder at all), so the original is GTA's own copy inside update\\update.rpf\n(common\\data\\timecycle\\timecycle_mods_4.xml). That copy is read once with ``yptool export-gamefile`` into\nModMaker's cache folder and read again only when update.rpf changes.\n\nOrder (first file that exists wins):\n  1. %LOCALAPPDATA%\\FiveM\\FiveM.app\\...      the default install (unchanged: it still wins, so a FiveM folder\n                                                 saved for Blood FX never overrides it)\n  1b. the file the user chose in the picker before  (Batch 1 A4: no no_timecycle on every later export)\n  2. the FiveM folder saved in game-paths.json   (Setup's FiveM picker)\n  3. game_paths.find_fivem()                     registry, uninstall keys, shortcuts, drive scan\n  4. GTA's update.rpf copy (gta_update)          saved / detected GTA folder, cached under <home>\\cache\\killfx\nGame and FiveM folders are only read; the GTA copy is written to ModMaker's own cache folder.\n")
+              4 STORE_NAME               0 (__doc__)
+
+ 18           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 20          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (json)
+             24 STORE_NAME               3 (json)
+
+ 21          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (os)
+             32 STORE_NAME               4 (os)
+
+ 22          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               4 (('Optional', 'Tuple'))
+             38 IMPORT_NAME              5 (typing)
+             40 IMPORT_FROM              6 (Optional)
+             42 STORE_NAME               6 (Optional)
+             44 IMPORT_FROM              7 (Tuple)
+             46 STORE_NAME               7 (Tuple)
+             48 POP_TOP
+
+ 24          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               5 (('game_paths',))
+             54 IMPORT_NAME              8 (modmaker)
+             56 IMPORT_FROM              9 (game_paths)
+             58 STORE_NAME               9 (game_paths)
+             60 POP_TOP
+
+ 26          62 LOAD_CONST               6 (('citizen', 'common', 'data', 'timecycle', 'timecycle_mods_4.xml'))
+             64 STORE_NAME              10 (BUYER_REL)
+
+ 27          66 LOAD_CONST               7 ('common\\data\\timecycle\\timecycle_mods_4.xml')
+             68 STORE_NAME              11 (GTA_INNER)
+
+ 28          70 LOAD_CONST               8 ('hud_def_desat_cold_kill')
+             72 STORE_NAME              12 (MODIFIER)
+
+ 31          74 LOAD_CONST              20 (('app', 'Optional[str]', 'return', 'str'))
+             76 LOAD_CONST               9 (<code object _in_app at 0x000001EFB8BEF3C0, file "modmaker\killfx_detect.py", line 31>)
+             78 MAKE_FUNCTION            4 (annotations)
+             80 STORE_NAME              13 (_in_app)
+
+ 39          82 LOAD_CONST              21 (('return', 'str'))
+             84 LOAD_CONST              10 (<code object gta_cache_dir at 0x000001EFB8C4D7F0, file "modmaker\killfx_detect.py", line 39>)
+             86 MAKE_FUNCTION            4 (annotations)
+             88 STORE_NAME              14 (gta_cache_dir)
+
+ 44          90 LOAD_CONST              22 (('gta', 'str', 'return', 'str'))
+             92 LOAD_CONST              11 (<code object _stamp at 0x000001EFB8A60A30, file "modmaker\killfx_detect.py", line 44>)
+             94 MAKE_FUNCTION            4 (annotations)
+             96 STORE_NAME              15 (_stamp)
+
+ 58          98 LOAD_CONST              23 (('path', 'str', 'return', 'bool'))
+            100 LOAD_CONST              12 (<code object _has_modifier at 0x000001EFB8733CB0, file "modmaker\killfx_detect.py", line 58>)
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME              16 (_has_modifier)
+
+ 66         106 LOAD_CONST              24 (('return', 'dict'))
+            108 LOAD_CONST              13 (<code object _tool_env at 0x000001EFB8C55FB0, file "modmaker\killfx_detect.py", line 66>)
+            110 MAKE_FUNCTION            4 (annotations)
+            112 STORE_NAME              17 (_tool_env)
+
+ 74         114 LOAD_CONST              25 (('gta', 'Optional[str]', 'return', 'str'))
+            116 LOAD_CONST              14 (<code object from_gta at 0x000001EFB89A8140, file "modmaker\killfx_detect.py", line 74>)
+            118 MAKE_FUNCTION            4 (annotations)
+            120 STORE_NAME              18 (from_gta)
+
+113         122 LOAD_CONST              26 (('env', 'Optional[game_paths.Env]', 'saved', 'dict', 'return', 'Optional[str]'))
+            124 LOAD_CONST              15 (<code object _gta_dir at 0x000001EFB8BEF0A0, file "modmaker\killfx_detect.py", line 113>)
+            126 MAKE_FUNCTION            4 (annotations)
+            128 STORE_NAME              19 (_gta_dir)
+
+122         130 LOAD_CONST              23 (('path', 'str', 'return', 'bool'))
+            132 LOAD_CONST              16 (<code object is_gta_copy at 0x000001EFB89BBAA0, file "modmaker\killfx_detect.py", line 122>)
+            134 MAKE_FUNCTION            4 (annotations)
+            136 STORE_NAME              20 (is_gta_copy)
+
+130         138 LOAD_CONST              27 ((None,))
+            140 LOAD_CONST              28 (('env', 'Optional[game_paths.Env]', 'return', 'str'))
+            142 LOAD_CONST              17 (<code object install_target at 0x000001EFB8D1B590, file "modmaker\killfx_detect.py", line 130>)
+            144 MAKE_FUNCTION            5 (defaults, annotations)
+            146 STORE_NAME              21 (install_target)
+
+145         148 LOAD_CONST              27 ((None,))
+            150 LOAD_CONST              29 (('env', 'Optional[game_paths.Env]', 'return', 'Tuple[str, str]'))
+            152 LOAD_CONST              18 (<code object detect_timecycle at 0x000001EFB8D1B260, file "modmaker\killfx_detect.py", line 145>)
+            154 MAKE_FUNCTION            5 (defaults, annotations)
+            156 STORE_NAME              22 (detect_timecycle)
+
+175         158 LOAD_CONST              27 ((None,))
+            160 LOAD_CONST              28 (('env', 'Optional[game_paths.Env]', 'return', 'str'))
+            162 LOAD_CONST              19 (<code object timecycle_path at 0x000001EFB8BAFE50, file "modmaker\killfx_detect.py", line 175>)
+            164 MAKE_FUNCTION            5 (defaults, annotations)
+            166 STORE_NAME              23 (timecycle_path)
+            168 RETURN_CONST             3 (None)
+
+Disassembly of <code object _in_app at 0x000001EFB8BEF3C0, file "modmaker\killfx_detect.py", line 31>:
+ 31           0 RESUME                   0
+
+ 32           2 LOAD_FAST                0 (app)
+              4 POP_JUMP_IF_TRUE         1 (to 8)
+
+ 33           6 RETURN_CONST             1 ('')
+
+ 34     >>    8 LOAD_GLOBAL              1 (NULL + game_paths)
+             18 LOAD_ATTR                2 (fivem_app_of)
+             38 LOAD_FAST                0 (app)
+             40 CALL                     1
+             48 COPY                     1
+             50 POP_JUMP_IF_TRUE         2 (to 56)
+             52 POP_TOP
+             54 LOAD_FAST                0 (app)
+        >>   56 STORE_FAST               1 (real)
+
+ 35          58 LOAD_GLOBAL              5 (NULL + os)
+             68 LOAD_ATTR                6 (path)
+             88 LOAD_ATTR                8 (join)
+            108 LOAD_FAST                1 (real)
+            110 BUILD_LIST               1
+            112 LOAD_GLOBAL             10 (BUYER_REL)
+            122 LIST_EXTEND              1
+            124 CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+            126 CALL_FUNCTION_EX         0
+            128 STORE_FAST               2 (p)
+
+ 36         130 LOAD_GLOBAL              4 (os)
+            140 LOAD_ATTR                6 (path)
+            160 LOAD_ATTR               13 (NULL|self + isfile)
+            180 LOAD_FAST                2 (p)
+            182 CALL                     1
+            190 POP_JUMP_IF_FALSE        2 (to 196)
+            192 LOAD_FAST                2 (p)
+            194 RETURN_VALUE
+        >>  196 LOAD_CONST               1 ('')
+            198 RETURN_VALUE
+
+Disassembly of <code object gta_cache_dir at 0x000001EFB8C4D7F0, file "modmaker\killfx_detect.py", line 39>:
+ 39           0 RESUME                   0
+
+ 40           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('home_dir',))
+              6 IMPORT_NAME              0 (modmaker.settings)
+              8 IMPORT_FROM              1 (home_dir)
+             10 STORE_FAST               0 (home_dir)
+             12 POP_TOP
+
+ 41          14 LOAD_GLOBAL              4 (os)
+             24 LOAD_ATTR                6 (path)
+             44 LOAD_ATTR                9 (NULL|self + join)
+             64 LOAD_GLOBAL             11 (NULL + str)
+             74 PUSH_NULL
+             76 LOAD_FAST                0 (home_dir)
+             78 CALL                     0
+             86 CALL                     1
+             94 LOAD_CONST               3 ('cache')
+             96 LOAD_CONST               4 ('killfx')
+             98 CALL                     3
+            106 RETURN_VALUE
+
+Disassembly of <code object _stamp at 0x000001EFB8A60A30, file "modmaker\killfx_detect.py", line 44>:
+ 44           0 RESUME                   0
+
+ 46           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_FAST                0 (gta)
+             54 LOAD_CONST               1 ('update')
+             56 CALL                     2
+             64 STORE_FAST               1 (up)
+
+ 47          66 NOP
+
+ 48          68 LOAD_GLOBAL              7 (NULL + sorted)
+             78 LOAD_CONST               2 (<code object <genexpr> at 0x000001EFB8732D90, file "modmaker\killfx_detect.py", line 48>)
+             80 MAKE_FUNCTION            0
+             82 LOAD_GLOBAL              1 (NULL + os)
+             92 LOAD_ATTR                8 (listdir)
+            112 LOAD_FAST                1 (up)
+            114 CALL                     1
+            122 GET_ITER
+            124 CALL                     0
+            132 CALL                     1
+            140 STORE_FAST               2 (names)
+
+ 51         142 BUILD_LIST               0
+            144 STORE_FAST               3 (parts)
+
+ 52         146 LOAD_FAST                2 (names)
+            148 GET_ITER
+        >>  150 FOR_ITER               121 (to 396)
+            154 STORE_FAST               4 (name)
+
+ 53         156 LOAD_GLOBAL              1 (NULL + os)
+            166 LOAD_ATTR               12 (stat)
+            186 LOAD_GLOBAL              0 (os)
+            196 LOAD_ATTR                2 (path)
+            216 LOAD_ATTR                5 (NULL|self + join)
+            236 LOAD_FAST                1 (up)
+            238 LOAD_FAST                4 (name)
+            240 CALL                     2
+            248 CALL                     1
+            256 STORE_FAST               5 (st)
+
+ 54         258 LOAD_FAST                3 (parts)
+            260 LOAD_ATTR               15 (NULL|self + append)
+            280 LOAD_FAST                4 (name)
+            282 LOAD_ATTR               17 (NULL|self + lower)
+            302 CALL                     0
+            310 FORMAT_VALUE             0
+            312 LOAD_CONST               4 (':')
+            314 LOAD_FAST                5 (st)
+            316 LOAD_ATTR               18 (st_size)
+            336 FORMAT_VALUE             0
+            338 LOAD_CONST               4 (':')
+            340 LOAD_GLOBAL             21 (NULL + int)
+            350 LOAD_FAST                5 (st)
+            352 LOAD_ATTR               22 (st_mtime)
+            372 CALL                     1
+            380 FORMAT_VALUE             0
+            382 BUILD_STRING             5
+            384 CALL                     1
+            392 POP_TOP
+            394 JUMP_BACKWARD          123 (to 150)
+
+ 52     >>  396 END_FOR
+
+ 55         398 LOAD_CONST               5 ('|')
+            400 LOAD_ATTR                5 (NULL|self + join)
+            420 LOAD_FAST                3 (parts)
+            422 CALL                     1
+            430 RETURN_VALUE
+        >>  432 PUSH_EXC_INFO
+
+ 49         434 LOAD_GLOBAL             10 (OSError)
+            444 CHECK_EXC_MATCH
+            446 POP_JUMP_IF_FALSE        3 (to 454)
+            448 POP_TOP
+
+ 50         450 POP_EXCEPT
+            452 RETURN_CONST             3 ('')
+
+ 49     >>  454 RERAISE                  0
+        >>  456 COPY                     3
+            458 POP_EXCEPT
+            460 RERAISE                  1
+ExceptionTable:
+  68 to 140 -> 432 [0]
+  432 to 448 -> 456 [1] lasti
+  454 to 454 -> 456 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8732D90, file "modmaker\killfx_detect.py", line 48>:
+ 48           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                70 (to 152)
+             12 STORE_FAST               1 (n)
+             14 LOAD_FAST                1 (n)
+             16 LOAD_ATTR                1 (NULL|self + lower)
+             36 CALL                     0
+             44 LOAD_ATTR                3 (NULL|self + startswith)
+             64 LOAD_CONST               0 ('update')
+             66 CALL                     1
+             74 POP_JUMP_IF_TRUE         1 (to 78)
+             76 JUMP_BACKWARD           35 (to 8)
+        >>   78 LOAD_FAST                1 (n)
+             80 LOAD_ATTR                1 (NULL|self + lower)
+            100 CALL                     0
+            108 LOAD_ATTR                5 (NULL|self + endswith)
+            128 LOAD_CONST               1 ('.rpf')
+            130 CALL                     1
+            138 POP_JUMP_IF_TRUE         1 (to 142)
+            140 JUMP_BACKWARD           67 (to 8)
+        >>  142 LOAD_FAST                1 (n)
+            144 YIELD_VALUE              1
+            146 RESUME                   1
+            148 POP_TOP
+            150 JUMP_BACKWARD           72 (to 8)
+        >>  152 END_FOR
+            154 RETURN_CONST             2 (None)
+        >>  156 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            158 RERAISE                  1
+ExceptionTable:
+  4 to 74 -> 156 [0] lasti
+  78 to 138 -> 156 [0] lasti
+  142 to 154 -> 156 [0] lasti
+
+Disassembly of <code object _has_modifier at 0x000001EFB8733CB0, file "modmaker\killfx_detect.py", line 58>:
+ 58           0 RESUME                   0
+
+ 59           2 NOP
+
+ 60           4 LOAD_GLOBAL              1 (NULL + open)
+             14 LOAD_FAST                0 (path)
+             16 LOAD_CONST               1 ('utf-8')
+             18 LOAD_CONST               2 ('replace')
+             20 KW_NAMES                 3 (('encoding', 'errors'))
+             22 CALL                     3
+             30 BEFORE_WITH
+             32 STORE_FAST               1 (fh)
+
+ 61          34 LOAD_GLOBAL              2 (MODIFIER)
+             44 LOAD_FAST                1 (fh)
+             46 LOAD_ATTR                5 (NULL|self + read)
+             66 CALL                     0
+             74 CONTAINS_OP              0
+
+ 60          76 SWAP                     2
+             78 LOAD_CONST               0 (None)
+             80 LOAD_CONST               0 (None)
+             82 LOAD_CONST               0 (None)
+             84 CALL                     2
+             92 POP_TOP
+             94 RETURN_VALUE
+        >>   96 PUSH_EXC_INFO
+             98 WITH_EXCEPT_START
+            100 POP_JUMP_IF_TRUE         1 (to 104)
+            102 RERAISE                  2
+        >>  104 POP_TOP
+            106 POP_EXCEPT
+            108 POP_TOP
+            110 POP_TOP
+            112 RETURN_CONST             0 (None)
+        >>  114 COPY                     3
+            116 POP_EXCEPT
+            118 RERAISE                  1
+        >>  120 PUSH_EXC_INFO
+
+ 62         122 LOAD_GLOBAL              6 (OSError)
+            132 CHECK_EXC_MATCH
+            134 POP_JUMP_IF_FALSE        3 (to 142)
+            136 POP_TOP
+
+ 63         138 POP_EXCEPT
+            140 RETURN_CONST             4 (False)
+
+ 62     >>  142 RERAISE                  0
+        >>  144 COPY                     3
+            146 POP_EXCEPT
+            148 RERAISE                  1
+ExceptionTable:
+  4 to 30 -> 120 [0]
+  32 to 74 -> 96 [1] lasti
+  76 to 92 -> 120 [0]
+  96 to 104 -> 114 [3] lasti
+  106 to 110 -> 120 [0]
+  114 to 118 -> 120 [0]
+  120 to 136 -> 144 [1] lasti
+  142 to 142 -> 144 [1] lasti
+
+Disassembly of <code object _tool_env at 0x000001EFB8C55FB0, file "modmaker\killfx_detect.py", line 66>:
+ 66           0 RESUME                   0
+
+ 67           2 NOP
+
+ 68           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (('firstrun',))
+              8 IMPORT_NAME              0 (modmaker)
+             10 IMPORT_FROM              1 (firstrun)
+             12 STORE_FAST               0 (firstrun)
+             14 POP_TOP
+
+ 69          16 LOAD_FAST                0 (firstrun)
+             18 LOAD_ATTR                5 (NULL|self + bundled_cw_env)
+             38 CALL                     0
+             46 RETURN_VALUE
+        >>   48 PUSH_EXC_INFO
+
+ 70          50 LOAD_GLOBAL              6 (Exception)
+             60 CHECK_EXC_MATCH
+             62 POP_JUMP_IF_FALSE        5 (to 74)
+             64 POP_TOP
+
+ 71          66 BUILD_MAP                0
+             68 SWAP                     2
+             70 POP_EXCEPT
+             72 RETURN_VALUE
+
+ 70     >>   74 RERAISE                  0
+        >>   76 COPY                     3
+             78 POP_EXCEPT
+             80 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 48 [0]
+  48 to 68 -> 76 [1] lasti
+  74 to 74 -> 76 [1] lasti
+
+Disassembly of <code object from_gta at 0x000001EFB89A8140, file "modmaker\killfx_detect.py", line 74>:
+ 74           0 RESUME                   0
+
+ 76           2 LOAD_FAST                0 (gta)
+              4 POP_JUMP_IF_FALSE       62 (to 130)
+              6 LOAD_GLOBAL              0 (os)
+             16 LOAD_ATTR                2 (path)
+             36 LOAD_ATTR                5 (NULL|self + isfile)
+             56 LOAD_GLOBAL              0 (os)
+             66 LOAD_ATTR                2 (path)
+             86 LOAD_ATTR                7 (NULL|self + join)
+            106 LOAD_FAST                0 (gta)
+            108 LOAD_CONST               1 ('update')
+            110 LOAD_CONST               2 ('update.rpf')
+            112 CALL                     3
+            120 CALL                     1
+            128 POP_JUMP_IF_TRUE         1 (to 132)
+
+ 77     >>  130 RETURN_CONST             3 ('')
+
+ 78     >>  132 LOAD_GLOBAL              9 (NULL + gta_cache_dir)
+            142 CALL                     0
+            150 STORE_FAST               1 (folder)
+
+ 79         152 LOAD_GLOBAL              0 (os)
+            162 LOAD_ATTR                2 (path)
+            182 LOAD_ATTR                7 (NULL|self + join)
+            202 LOAD_FAST                1 (folder)
+            204 LOAD_CONST               4 ('timecycle_mods_4.xml')
+            206 CALL                     2
+            214 STORE_FAST               2 (out)
+
+ 80         216 LOAD_GLOBAL              0 (os)
+            226 LOAD_ATTR                2 (path)
+            246 LOAD_ATTR                7 (NULL|self + join)
+            266 LOAD_FAST                1 (folder)
+            268 LOAD_CONST               5 ('source.json')
+            270 CALL                     2
+            278 STORE_FAST               3 (meta)
+
+ 81         280 LOAD_GLOBAL             11 (NULL + _stamp)
+            290 LOAD_FAST                0 (gta)
+            292 CALL                     1
+            300 STORE_FAST               4 (stamp)
+
+ 82         302 NOP
+
+ 83         304 LOAD_GLOBAL             13 (NULL + open)
+            314 LOAD_FAST                3 (meta)
+            316 LOAD_CONST               6 ('utf-8')
+            318 KW_NAMES                 7 (('encoding',))
+            320 CALL                     2
+            328 BEFORE_WITH
+            330 STORE_FAST               5 (fh)
+
+ 84         332 LOAD_GLOBAL             15 (NULL + json)
+            342 LOAD_ATTR               16 (load)
+            362 LOAD_FAST                5 (fh)
+            364 CALL                     1
+            372 STORE_FAST               6 (row)
+
+ 83         374 LOAD_CONST               8 (None)
+            376 LOAD_CONST               8 (None)
+            378 LOAD_CONST               8 (None)
+            380 CALL                     2
+            388 POP_TOP
+
+ 85     >>  390 LOAD_FAST_CHECK          6 (row)
+            392 LOAD_ATTR               19 (NULL|self + get)
+            412 LOAD_CONST               9 ('gta')
+            414 CALL                     1
+            422 LOAD_GLOBAL              0 (os)
+            432 LOAD_ATTR                2 (path)
+            452 LOAD_ATTR               21 (NULL|self + abspath)
+            472 LOAD_FAST                0 (gta)
+            474 CALL                     1
+            482 COMPARE_OP              40 (==)
+            486 POP_JUMP_IF_FALSE       33 (to 554)
+            488 LOAD_FAST                6 (row)
+            490 LOAD_ATTR               19 (NULL|self + get)
+            510 LOAD_CONST              10 ('stamp')
+            512 CALL                     1
+            520 LOAD_FAST                4 (stamp)
+            522 COMPARE_OP              40 (==)
+            526 POP_JUMP_IF_FALSE       13 (to 554)
+            528 LOAD_GLOBAL             23 (NULL + _has_modifier)
+            538 LOAD_FAST                2 (out)
+            540 CALL                     1
+            548 POP_JUMP_IF_FALSE        2 (to 554)
+
+ 86         550 LOAD_FAST                2 (out)
+            552 RETURN_VALUE
+
+ 89     >>  554 LOAD_CONST              11 (0)
+            556 LOAD_CONST              12 (('sky_yptool',))
+            558 IMPORT_NAME             15 (modmaker)
+            560 IMPORT_FROM             16 (sky_yptool)
+            562 STORE_FAST               7 (sky_yptool)
+            564 POP_TOP
+
+ 90         566 LOAD_GLOBAL              1 (NULL + os)
+            576 LOAD_ATTR               34 (makedirs)
+            596 LOAD_FAST                1 (folder)
+            598 LOAD_CONST              13 (True)
+            600 KW_NAMES                14 (('exist_ok',))
+            602 CALL                     2
+            610 POP_TOP
+
+ 91         612 LOAD_FAST                2 (out)
+            614 LOAD_CONST              15 ('.new')
+            616 BINARY_OP                0 (+)
+            620 STORE_FAST               8 (tmp)
+
+ 92         622 NOP
+
+ 93         624 LOAD_GLOBAL              1 (NULL + os)
+            634 LOAD_ATTR               36 (remove)
+            654 LOAD_FAST                8 (tmp)
+            656 CALL                     1
+            664 POP_TOP
+
+ 96     >>  666 NOP
+
+ 97         668 LOAD_FAST                7 (sky_yptool)
+            670 LOAD_ATTR               39 (NULL|self + default_runner)
+
+ 98         690 LOAD_CONST              16 ('export-gamefile')
+            692 LOAD_CONST              17 ('--gta-dir')
+            694 LOAD_FAST                0 (gta)
+            696 LOAD_CONST              18 ('--path')
+            698 LOAD_GLOBAL             40 (GTA_INNER)
+            708 LOAD_CONST              19 ('--out')
+            710 LOAD_FAST                8 (tmp)
+            712 BUILD_LIST               7
+            714 LOAD_GLOBAL             43 (NULL + _tool_env)
+            724 CALL                     0
+
+ 97         732 CALL                     2
+            740 STORE_FAST               9 (result)
+
+101         742 LOAD_GLOBAL             47 (NULL + getattr)
+            752 LOAD_FAST                9 (result)
+            754 LOAD_CONST              20 ('returncode')
+            756 LOAD_CONST              21 (1)
+            758 CALL                     3
+            766 LOAD_CONST              11 (0)
+            768 COMPARE_OP              55 (!=)
+            772 POP_JUMP_IF_TRUE        11 (to 796)
+            774 LOAD_GLOBAL             23 (NULL + _has_modifier)
+            784 LOAD_FAST                8 (tmp)
+            786 CALL                     1
+            794 POP_JUMP_IF_TRUE        23 (to 842)
+
+102     >>  796 NOP
+
+103         798 LOAD_GLOBAL              1 (NULL + os)
+            808 LOAD_ATTR               36 (remove)
+            828 LOAD_FAST                8 (tmp)
+            830 CALL                     1
+            838 POP_TOP
+
+106         840 RETURN_CONST             3 ('')
+
+107     >>  842 LOAD_GLOBAL              1 (NULL + os)
+            852 LOAD_ATTR               48 (replace)
+            872 LOAD_FAST                8 (tmp)
+            874 LOAD_FAST                2 (out)
+            876 CALL                     2
+            884 POP_TOP
+
+108         886 LOAD_GLOBAL             13 (NULL + open)
+            896 LOAD_FAST                3 (meta)
+            898 LOAD_CONST              22 ('w')
+            900 LOAD_CONST               6 ('utf-8')
+            902 KW_NAMES                 7 (('encoding',))
+            904 CALL                     3
+            912 BEFORE_WITH
+            914 STORE_FAST               5 (fh)
+
+109         916 LOAD_GLOBAL             15 (NULL + json)
+            926 LOAD_ATTR               50 (dump)
+            946 LOAD_GLOBAL              0 (os)
+            956 LOAD_ATTR                2 (path)
+            976 LOAD_ATTR               21 (NULL|self + abspath)
+            996 LOAD_FAST                0 (gta)
+            998 CALL                     1
+           1006 LOAD_FAST                4 (stamp)
+           1008 LOAD_CONST              23 ('update\\update.rpf\\')
+           1010 LOAD_GLOBAL             40 (GTA_INNER)
+           1020 BINARY_OP                0 (+)
+           1024 LOAD_CONST              24 (('gta', 'stamp', 'from'))
+           1026 BUILD_CONST_KEY_MAP      3
+           1028 LOAD_FAST                5 (fh)
+           1030 CALL                     2
+           1038 POP_TOP
+
+108        1040 LOAD_CONST               8 (None)
+           1042 LOAD_CONST               8 (None)
+           1044 LOAD_CONST               8 (None)
+           1046 CALL                     2
+           1054 POP_TOP
+
+110        1056 LOAD_FAST                2 (out)
+           1058 RETURN_VALUE
+
+ 83     >> 1060 PUSH_EXC_INFO
+           1062 WITH_EXCEPT_START
+           1064 POP_JUMP_IF_TRUE         1 (to 1068)
+           1066 RERAISE                  2
+        >> 1068 POP_TOP
+           1070 POP_EXCEPT
+           1072 POP_TOP
+           1074 POP_TOP
+           1076 EXTENDED_ARG             1
+           1078 JUMP_BACKWARD          345 (to 390)
+        >> 1080 COPY                     3
+           1082 POP_EXCEPT
+           1084 RERAISE                  1
+        >> 1086 PUSH_EXC_INFO
+
+ 87        1088 LOAD_GLOBAL             24 (OSError)
+           1098 LOAD_GLOBAL             26 (ValueError)
+           1108 LOAD_GLOBAL             28 (AttributeError)
+           1118 BUILD_TUPLE              3
+           1120 CHECK_EXC_MATCH
+           1122 POP_JUMP_IF_FALSE        4 (to 1132)
+           1124 POP_TOP
+
+ 88        1126 POP_EXCEPT
+           1128 EXTENDED_ARG             1
+           1130 JUMP_BACKWARD          289 (to 554)
+
+ 87     >> 1132 RERAISE                  0
+        >> 1134 COPY                     3
+           1136 POP_EXCEPT
+           1138 RERAISE                  1
+        >> 1140 PUSH_EXC_INFO
+
+ 94        1142 LOAD_GLOBAL             24 (OSError)
+           1152 CHECK_EXC_MATCH
+           1154 POP_JUMP_IF_FALSE        3 (to 1162)
+           1156 POP_TOP
+
+ 95        1158 POP_EXCEPT
+           1160 JUMP_BACKWARD          248 (to 666)
+
+ 94     >> 1162 RERAISE                  0
+        >> 1164 COPY                     3
+           1166 POP_EXCEPT
+           1168 RERAISE                  1
+        >> 1170 PUSH_EXC_INFO
+
+ 99        1172 LOAD_GLOBAL             44 (Exception)
+           1182 CHECK_EXC_MATCH
+           1184 POP_JUMP_IF_FALSE        3 (to 1192)
+           1186 POP_TOP
+
+100        1188 POP_EXCEPT
+           1190 RETURN_CONST             3 ('')
+
+ 99     >> 1192 RERAISE                  0
+        >> 1194 COPY                     3
+           1196 POP_EXCEPT
+           1198 RERAISE                  1
+        >> 1200 PUSH_EXC_INFO
+
+104        1202 LOAD_GLOBAL             24 (OSError)
+           1212 CHECK_EXC_MATCH
+           1214 POP_JUMP_IF_FALSE        3 (to 1222)
+           1216 POP_TOP
+
+105        1218 POP_EXCEPT
+
+106        1220 RETURN_CONST             3 ('')
+
+104     >> 1222 RERAISE                  0
+        >> 1224 COPY                     3
+           1226 POP_EXCEPT
+           1228 RERAISE                  1
+
+108     >> 1230 PUSH_EXC_INFO
+           1232 WITH_EXCEPT_START
+           1234 POP_JUMP_IF_TRUE         1 (to 1238)
+           1236 RERAISE                  2
+        >> 1238 POP_TOP
+           1240 POP_EXCEPT
+           1242 POP_TOP
+           1244 POP_TOP
+
+110        1246 LOAD_FAST                2 (out)
+           1248 RETURN_VALUE
+        >> 1250 COPY                     3
+           1252 POP_EXCEPT
+           1254 RERAISE                  1
+ExceptionTable:
+  304 to 328 -> 1086 [0]
+  330 to 372 -> 1060 [1] lasti
+  374 to 550 -> 1086 [0]
+  624 to 664 -> 1140 [0]
+  668 to 740 -> 1170 [0]
+  798 to 838 -> 1200 [0]
+  914 to 1038 -> 1230 [1] lasti
+  1060 to 1068 -> 1080 [3] lasti
+  1070 to 1084 -> 1086 [0]
+  1086 to 1124 -> 1134 [1] lasti
+  1132 to 1132 -> 1134 [1] lasti
+  1140 to 1156 -> 1164 [1] lasti
+  1162 to 1162 -> 1164 [1] lasti
+  1170 to 1186 -> 1194 [1] lasti
+  1192 to 1192 -> 1194 [1] lasti
+  1200 to 1216 -> 1224 [1] lasti
+  1222 to 1222 -> 1224 [1] lasti
+  1230 to 1238 -> 1250 [3] lasti
+
+Disassembly of <code object _gta_dir at 0x000001EFB8BEF0A0, file "modmaker\killfx_detect.py", line 113>:
+113           0 RESUME                   0
+
+115           2 NOP
+
+116           4 LOAD_GLOBAL              1 (NULL + game_paths)
+             14 LOAD_ATTR                2 (find_gta)
+             34 LOAD_FAST                0 (env)
+             36 LOAD_CONST               1 (<code object <lambda> at 0x000001EFB8C2BDF0, file "modmaker\killfx_detect.py", line 116>)
+             38 MAKE_FUNCTION            0
+             40 KW_NAMES                 2 (('env', 'log'))
+             42 CALL                     2
+             50 STORE_FAST               2 (got)
+
+119     >>   52 LOAD_FAST                2 (got)
+             54 COPY                     1
+             56 POP_JUMP_IF_TRUE        53 (to 164)
+             58 POP_TOP
+             60 LOAD_GLOBAL              1 (NULL + game_paths)
+             70 LOAD_ATTR                6 (gta_dir_from)
+             90 LOAD_GLOBAL              9 (NULL + str)
+            100 LOAD_FAST                1 (saved)
+            102 LOAD_ATTR               11 (NULL|self + get)
+            122 LOAD_CONST               4 ('gtaDir')
+            124 CALL                     1
+            132 COPY                     1
+            134 POP_JUMP_IF_TRUE         2 (to 140)
+            136 POP_TOP
+            138 LOAD_CONST               5 ('')
+        >>  140 CALL                     1
+            148 CALL                     1
+            156 COPY                     1
+            158 POP_JUMP_IF_TRUE         2 (to 164)
+            160 POP_TOP
+            162 LOAD_CONST               3 (None)
+        >>  164 RETURN_VALUE
+        >>  166 PUSH_EXC_INFO
+
+117         168 LOAD_GLOBAL              4 (Exception)
+            178 CHECK_EXC_MATCH
+            180 POP_JUMP_IF_FALSE        5 (to 192)
+            182 POP_TOP
+
+118         184 LOAD_CONST               3 (None)
+            186 STORE_FAST               2 (got)
+            188 POP_EXCEPT
+            190 JUMP_BACKWARD           70 (to 52)
+
+117     >>  192 RERAISE                  0
+        >>  194 COPY                     3
+            196 POP_EXCEPT
+            198 RERAISE                  1
+ExceptionTable:
+  4 to 50 -> 166 [0]
+  166 to 186 -> 194 [1] lasti
+  192 to 192 -> 194 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8C2BDF0, file "modmaker\killfx_detect.py", line 116>:
+116           0 RESUME                   0
+              2 RETURN_CONST             0 (None)
+
+Disassembly of <code object is_gta_copy at 0x000001EFB89BBAA0, file "modmaker\killfx_detect.py", line 122>:
+122           0 RESUME                   0
+
+124           2 LOAD_FAST                0 (path)
+              4 POP_JUMP_IF_TRUE         1 (to 8)
+
+125           6 RETURN_CONST             1 (False)
+
+126     >>    8 LOAD_GLOBAL              0 (os)
+             18 LOAD_ATTR                2 (path)
+             38 LOAD_ATTR                5 (NULL|self + join)
+             58 LOAD_GLOBAL              7 (NULL + gta_cache_dir)
+             68 CALL                     0
+             76 LOAD_CONST               2 ('timecycle_mods_4.xml')
+             78 CALL                     2
+             86 STORE_FAST               1 (mine)
+
+127          88 LOAD_GLOBAL              0 (os)
+             98 LOAD_ATTR                2 (path)
+            118 LOAD_ATTR                9 (NULL|self + normcase)
+            138 LOAD_GLOBAL              0 (os)
+            148 LOAD_ATTR                2 (path)
+            168 LOAD_ATTR               11 (NULL|self + abspath)
+            188 LOAD_FAST                0 (path)
+            190 CALL                     1
+            198 CALL                     1
+            206 LOAD_GLOBAL              0 (os)
+            216 LOAD_ATTR                2 (path)
+            236 LOAD_ATTR                9 (NULL|self + normcase)
+            256 LOAD_GLOBAL              0 (os)
+            266 LOAD_ATTR                2 (path)
+            286 LOAD_ATTR               11 (NULL|self + abspath)
+            306 LOAD_FAST                1 (mine)
+            308 CALL                     1
+            316 CALL                     1
+            324 COMPARE_OP              40 (==)
+            328 RETURN_VALUE
+
+Disassembly of <code object install_target at 0x000001EFB8D1B590, file "modmaker\killfx_detect.py", line 130>:
+130           0 RESUME                   0
+
+133           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 LOAD_ATTR                5 (NULL|self + get)
+             52 LOAD_CONST               1 ('LOCALAPPDATA')
+             54 CALL                     1
+             62 COPY                     1
+             64 POP_JUMP_IF_TRUE         2 (to 70)
+             66 POP_TOP
+             68 LOAD_CONST               2 ('')
+        >>   70 STORE_FAST               1 (local)
+
+134          72 LOAD_FAST                1 (local)
+             74 POP_JUMP_IF_FALSE       33 (to 142)
+             76 LOAD_GLOBAL              0 (os)
+             86 LOAD_ATTR                6 (path)
+            106 LOAD_ATTR                9 (NULL|self + join)
+            126 LOAD_FAST                1 (local)
+            128 LOAD_CONST               3 ('FiveM')
+            130 LOAD_CONST               4 ('FiveM.app')
+            132 CALL                     3
+            140 JUMP_FORWARD             1 (to 144)
+        >>  142 LOAD_CONST               2 ('')
+        >>  144 STORE_FAST               2 (app)
+
+135         146 LOAD_FAST                2 (app)
+            148 POP_JUMP_IF_FALSE       61 (to 272)
+            150 LOAD_GLOBAL              0 (os)
+            160 LOAD_ATTR                6 (path)
+            180 LOAD_ATTR               11 (NULL|self + isdir)
+            200 LOAD_GLOBAL              0 (os)
+            210 LOAD_ATTR                6 (path)
+            230 LOAD_ATTR                9 (NULL|self + join)
+            250 LOAD_FAST                2 (app)
+            252 LOAD_CONST               5 ('citizen')
+            254 CALL                     2
+            262 CALL                     1
+            270 POP_JUMP_IF_TRUE        48 (to 368)
+
+136     >>  272 NOP
+
+137         274 LOAD_GLOBAL             13 (NULL + game_paths)
+            284 LOAD_ATTR               14 (fivem_app_of)
+            304 LOAD_GLOBAL             13 (NULL + game_paths)
+            314 LOAD_ATTR               16 (find_fivem)
+            334 LOAD_FAST                0 (env)
+            336 LOAD_CONST               6 (<code object <lambda> at 0x000001EFB8C2BAB0, file "modmaker\killfx_detect.py", line 137>)
+            338 MAKE_FUNCTION            0
+            340 KW_NAMES                 7 (('env', 'log'))
+            342 CALL                     2
+            350 CALL                     1
+            358 COPY                     1
+            360 POP_JUMP_IF_TRUE         2 (to 366)
+            362 POP_TOP
+            364 LOAD_CONST               2 ('')
+        >>  366 STORE_FAST               2 (app)
+
+140     >>  368 LOAD_FAST                2 (app)
+            370 POP_JUMP_IF_FALSE       61 (to 494)
+            372 LOAD_GLOBAL              0 (os)
+            382 LOAD_ATTR                6 (path)
+            402 LOAD_ATTR               11 (NULL|self + isdir)
+            422 LOAD_GLOBAL              0 (os)
+            432 LOAD_ATTR                6 (path)
+            452 LOAD_ATTR                9 (NULL|self + join)
+            472 LOAD_FAST                2 (app)
+            474 LOAD_CONST               5 ('citizen')
+            476 CALL                     2
+            484 CALL                     1
+            492 POP_JUMP_IF_TRUE         1 (to 496)
+
+141     >>  494 RETURN_CONST             2 ('')
+
+142     >>  496 LOAD_GLOBAL              1 (NULL + os)
+            506 LOAD_ATTR                6 (path)
+            526 LOAD_ATTR                8 (join)
+            546 LOAD_FAST                2 (app)
+            548 BUILD_LIST               1
+            550 LOAD_GLOBAL             20 (BUYER_REL)
+            560 LIST_EXTEND              1
+            562 CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+            564 CALL_FUNCTION_EX         0
+            566 RETURN_VALUE
+        >>  568 PUSH_EXC_INFO
+
+138         570 LOAD_GLOBAL             18 (Exception)
+            580 CHECK_EXC_MATCH
+            582 POP_JUMP_IF_FALSE        5 (to 594)
+            584 POP_TOP
+
+139         586 LOAD_CONST               2 ('')
+            588 STORE_FAST               2 (app)
+            590 POP_EXCEPT
+            592 JUMP_BACKWARD          113 (to 368)
+
+138     >>  594 RERAISE                  0
+        >>  596 COPY                     3
+            598 POP_EXCEPT
+            600 RERAISE                  1
+ExceptionTable:
+  274 to 366 -> 568 [0]
+  568 to 588 -> 596 [1] lasti
+  594 to 594 -> 596 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8C2BAB0, file "modmaker\killfx_detect.py", line 137>:
+137           0 RESUME                   0
+              2 RETURN_CONST             0 (None)
+
+Disassembly of <code object detect_timecycle at 0x000001EFB8D1B260, file "modmaker\killfx_detect.py", line 145>:
+145           0 RESUME                   0
+
+147           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 LOAD_ATTR                5 (NULL|self + get)
+             52 LOAD_CONST               1 ('LOCALAPPDATA')
+             54 CALL                     1
+             62 COPY                     1
+             64 POP_JUMP_IF_TRUE         2 (to 70)
+             66 POP_TOP
+             68 LOAD_CONST               2 ('')
+        >>   70 STORE_FAST               1 (local)
+
+148          72 LOAD_FAST                1 (local)
+             74 POP_JUMP_IF_FALSE       73 (to 222)
+
+149          76 LOAD_GLOBAL              1 (NULL + os)
+             86 LOAD_ATTR                6 (path)
+            106 LOAD_ATTR                8 (join)
+            126 LOAD_FAST                1 (local)
+            128 LOAD_CONST               3 ('FiveM')
+            130 LOAD_CONST               4 ('FiveM.app')
+            132 BUILD_LIST               3
+            134 LOAD_GLOBAL             10 (BUYER_REL)
+            144 LIST_EXTEND              1
+            146 CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+            148 CALL_FUNCTION_EX         0
+            150 STORE_FAST               2 (p)
+
+150         152 LOAD_GLOBAL              0 (os)
+            162 LOAD_ATTR                6 (path)
+            182 LOAD_ATTR               13 (NULL|self + isfile)
+            202 LOAD_FAST                2 (p)
+            204 CALL                     1
+            212 POP_JUMP_IF_FALSE        4 (to 222)
+
+151         214 LOAD_FAST                2 (p)
+            216 LOAD_CONST               5 ('localappdata')
+            218 BUILD_TUPLE              2
+            220 RETURN_VALUE
+
+152     >>  222 LOAD_FAST                0 (env)
+            224 POP_JUMP_IF_NOT_NONE    28 (to 282)
+
+153         226 LOAD_CONST               7 (0)
+            228 LOAD_CONST               8 (('killfx_modifier',))
+            230 IMPORT_NAME              7 (modmaker)
+            232 IMPORT_FROM              8 (killfx_modifier)
+            234 STORE_FAST               3 (killfx_modifier)
+            236 POP_TOP
+
+154         238 LOAD_FAST                3 (killfx_modifier)
+            240 LOAD_ATTR               19 (NULL|self + remembered_timecycle)
+            260 CALL                     0
+            268 STORE_FAST               4 (picked)
+
+155         270 LOAD_FAST                4 (picked)
+            272 POP_JUMP_IF_FALSE        4 (to 282)
+
+156         274 LOAD_FAST                4 (picked)
+            276 LOAD_CONST               9 ('picked')
+            278 BUILD_TUPLE              2
+            280 RETURN_VALUE
+
+157     >>  282 LOAD_FAST                0 (env)
+            284 POP_JUMP_IF_NOT_NONE    20 (to 326)
+            286 LOAD_GLOBAL             21 (NULL + game_paths)
+            296 LOAD_ATTR               22 (load_saved)
+            316 CALL                     0
+            324 JUMP_FORWARD             1 (to 328)
+        >>  326 BUILD_MAP                0
+        >>  328 STORE_FAST               5 (saved)
+
+158         330 LOAD_CONST              10 (('fivemDir', 'fivemApp', 'fivem'))
+            332 GET_ITER
+        >>  334 FOR_ITER                49 (to 436)
+            338 STORE_FAST               6 (key)
+
+159         340 LOAD_GLOBAL             25 (NULL + _in_app)
+            350 LOAD_GLOBAL             27 (NULL + str)
+            360 LOAD_FAST                5 (saved)
+            362 LOAD_ATTR                5 (NULL|self + get)
+            382 LOAD_FAST                6 (key)
+            384 CALL                     1
+            392 COPY                     1
+            394 POP_JUMP_IF_TRUE         2 (to 400)
+            396 POP_TOP
+            398 LOAD_CONST               2 ('')
+        >>  400 CALL                     1
+            408 CALL                     1
+            416 STORE_FAST               2 (p)
+
+160         418 LOAD_FAST                2 (p)
+            420 POP_JUMP_IF_TRUE         1 (to 424)
+            422 JUMP_BACKWARD           45 (to 334)
+
+161     >>  424 LOAD_FAST                2 (p)
+            426 LOAD_CONST              11 ('saved_fivem')
+            428 BUILD_TUPLE              2
+            430 SWAP                     2
+            432 POP_TOP
+            434 RETURN_VALUE
+
+158     >>  436 END_FOR
+
+162         438 NOP
+
+163         440 LOAD_GLOBAL             21 (NULL + game_paths)
+            450 LOAD_ATTR               28 (find_fivem)
+            470 LOAD_FAST                0 (env)
+            472 LOAD_CONST              12 (<code object <lambda> at 0x000001EFB8C2A8D0, file "modmaker\killfx_detect.py", line 163>)
+            474 MAKE_FUNCTION            0
+            476 KW_NAMES                13 (('env', 'log'))
+            478 CALL                     2
+            486 STORE_FAST               7 (app)
+
+166     >>  488 LOAD_GLOBAL             25 (NULL + _in_app)
+            498 LOAD_FAST                7 (app)
+            500 CALL                     1
+            508 STORE_FAST               2 (p)
+
+167         510 LOAD_FAST                2 (p)
+            512 POP_JUMP_IF_FALSE        4 (to 522)
+
+168         514 LOAD_FAST                2 (p)
+            516 LOAD_CONST              14 ('fivem_detect')
+            518 BUILD_TUPLE              2
+            520 RETURN_VALUE
+
+169     >>  522 LOAD_GLOBAL             33 (NULL + from_gta)
+            532 LOAD_GLOBAL             35 (NULL + _gta_dir)
+            542 LOAD_FAST                0 (env)
+            544 LOAD_FAST                5 (saved)
+            546 CALL                     2
+            554 CALL                     1
+            562 STORE_FAST               2 (p)
+
+170         564 LOAD_FAST                2 (p)
+            566 POP_JUMP_IF_FALSE        4 (to 576)
+
+171         568 LOAD_FAST                2 (p)
+            570 LOAD_CONST              15 ('gta_update')
+            572 BUILD_TUPLE              2
+            574 RETURN_VALUE
+
+172     >>  576 RETURN_CONST            16 (('', 'none'))
+        >>  578 PUSH_EXC_INFO
+
+164         580 LOAD_GLOBAL             30 (Exception)
+            590 CHECK_EXC_MATCH
+            592 POP_JUMP_IF_FALSE        5 (to 604)
+            594 POP_TOP
+
+165         596 LOAD_CONST               6 (None)
+            598 STORE_FAST               7 (app)
+            600 POP_EXCEPT
+            602 JUMP_BACKWARD           58 (to 488)
+
+164     >>  604 RERAISE                  0
+        >>  606 COPY                     3
+            608 POP_EXCEPT
+            610 RERAISE                  1
+ExceptionTable:
+  440 to 486 -> 578 [0]
+  578 to 598 -> 606 [1] lasti
+  604 to 604 -> 606 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8C2A8D0, file "modmaker\killfx_detect.py", line 163>:
+163           0 RESUME                   0
+              2 RETURN_CONST             0 (None)
+
+Disassembly of <code object timecycle_path at 0x000001EFB8BAFE50, file "modmaker\killfx_detect.py", line 175>:
+175           0 RESUME                   0
+
+176           2 LOAD_GLOBAL              1 (NULL + detect_timecycle)
+             12 LOAD_FAST                0 (env)
+             14 CALL                     1
+             22 LOAD_CONST               1 (0)
+             24 BINARY_SUBSCR
+             28 RETURN_VALUE
+
+======================================================================
+NESTED: _in_app
+======================================================================
+ 31           0 RESUME                   0
+
+ 32           2 LOAD_FAST                0 (app)
+              4 POP_JUMP_IF_TRUE         1 (to 8)
+
+ 33           6 RETURN_CONST             1 ('')
+
+ 34     >>    8 LOAD_GLOBAL              1 (NULL + game_paths)
+             18 LOAD_ATTR                2 (fivem_app_of)
+             38 LOAD_FAST                0 (app)
+             40 CALL                     1
+             48 COPY                     1
+             50 POP_JUMP_IF_TRUE         2 (to 56)
+             52 POP_TOP
+             54 LOAD_FAST                0 (app)
+        >>   56 STORE_FAST               1 (real)
+
+ 35          58 LOAD_GLOBAL              5 (NULL + os)
+             68 LOAD_ATTR                6 (path)
+             88 LOAD_ATTR                8 (join)
+            108 LOAD_FAST                1 (real)
+            110 BUILD_LIST               1
+            112 LOAD_GLOBAL             10 (BUYER_REL)
+            122 LIST_EXTEND              1
+            124 CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+            126 CALL_FUNCTION_EX         0
+            128 STORE_FAST               2 (p)
+
+ 36         130 LOAD_GLOBAL              4 (os)
+            140 LOAD_ATTR                6 (path)
+            160 LOAD_ATTR               13 (NULL|self + isfile)
+            180 LOAD_FAST                2 (p)
+            182 CALL                     1
+            190 POP_JUMP_IF_FALSE        2 (to 196)
+            192 LOAD_FAST                2 (p)
+            194 RETURN_VALUE
+        >>  196 LOAD_CONST               1 ('')
+            198 RETURN_VALUE
+
+======================================================================
+NESTED: gta_cache_dir
+======================================================================
+ 39           0 RESUME                   0
+
+ 40           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('home_dir',))
+              6 IMPORT_NAME              0 (modmaker.settings)
+              8 IMPORT_FROM              1 (home_dir)
+             10 STORE_FAST               0 (home_dir)
+             12 POP_TOP
+
+ 41          14 LOAD_GLOBAL              4 (os)
+             24 LOAD_ATTR                6 (path)
+             44 LOAD_ATTR                9 (NULL|self + join)
+             64 LOAD_GLOBAL             11 (NULL + str)
+             74 PUSH_NULL
+             76 LOAD_FAST                0 (home_dir)
+             78 CALL                     0
+             86 CALL                     1
+             94 LOAD_CONST               3 ('cache')
+             96 LOAD_CONST               4 ('killfx')
+             98 CALL                     3
+            106 RETURN_VALUE
+
+======================================================================
+NESTED: _stamp
+======================================================================
+ 44           0 RESUME                   0
+
+ 46           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_FAST                0 (gta)
+             54 LOAD_CONST               1 ('update')
+             56 CALL                     2
+             64 STORE_FAST               1 (up)
+
+ 47          66 NOP
+
+ 48          68 LOAD_GLOBAL              7 (NULL + sorted)
+             78 LOAD_CONST               2 (<code object <genexpr> at 0x000001EFB8732D90, file "modmaker\killfx_detect.py", line 48>)
+             80 MAKE_FUNCTION            0
+             82 LOAD_GLOBAL              1 (NULL + os)
+             92 LOAD_ATTR                8 (listdir)
+            112 LOAD_FAST                1 (up)
+            114 CALL                     1
+            122 GET_ITER
+            124 CALL                     0
+            132 CALL                     1
+            140 STORE_FAST               2 (names)
+
+ 51         142 BUILD_LIST               0
+            144 STORE_FAST               3 (parts)
+
+ 52         146 LOAD_FAST                2 (names)
+            148 GET_ITER
+        >>  150 FOR_ITER               121 (to 396)
+            154 STORE_FAST               4 (name)
+
+ 53         156 LOAD_GLOBAL              1 (NULL + os)
+            166 LOAD_ATTR               12 (stat)
+            186 LOAD_GLOBAL              0 (os)
+            196 LOAD_ATTR                2 (path)
+            216 LOAD_ATTR                5 (NULL|self + join)
+            236 LOAD_FAST                1 (up)
+            238 LOAD_FAST                4 (name)
+            240 CALL                     2
+            248 CALL                     1
+            256 STORE_FAST               5 (st)
+
+ 54         258 LOAD_FAST                3 (parts)
+            260 LOAD_ATTR               15 (NULL|self + append)
+            280 LOAD_FAST                4 (name)
+            282 LOAD_ATTR               17 (NULL|self + lower)
+            302 CALL                     0
+            310 FORMAT_VALUE             0
+            312 LOAD_CONST               4 (':')
+            314 LOAD_FAST                5 (st)
+            316 LOAD_ATTR               18 (st_size)
+            336 FORMAT_VALUE             0
+            338 LOAD_CONST               4 (':')
+            340 LOAD_GLOBAL             21 (NULL + int)
+            350 LOAD_FAST                5 (st)
+            352 LOAD_ATTR               22 (st_mtime)
+            372 CALL                     1
+            380 FORMAT_VALUE             0
+            382 BUILD_STRING             5
+            384 CALL                     1
+            392 POP_TOP
+            394 JUMP_BACKWARD          123 (to 150)
+
+ 52     >>  396 END_FOR
+
+ 55         398 LOAD_CONST               5 ('|')
+            400 LOAD_ATTR                5 (NULL|self + join)
+            420 LOAD_FAST                3 (parts)
+            422 CALL                     1
+            430 RETURN_VALUE
+        >>  432 PUSH_EXC_INFO
+
+ 49         434 LOAD_GLOBAL             10 (OSError)
+            444 CHECK_EXC_MATCH
+            446 POP_JUMP_IF_FALSE        3 (to 454)
+            448 POP_TOP
+
+ 50         450 POP_EXCEPT
+            452 RETURN_CONST             3 ('')
+
+ 49     >>  454 RERAISE                  0
+        >>  456 COPY                     3
+            458 POP_EXCEPT
+            460 RERAISE                  1
+ExceptionTable:
+  68 to 140 -> 432 [0]
+  432 to 448 -> 456 [1] lasti
+  454 to 454 -> 456 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8732D90, file "modmaker\killfx_detect.py", line 48>:
+ 48           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                70 (to 152)
+             12 STORE_FAST               1 (n)
+             14 LOAD_FAST                1 (n)
+             16 LOAD_ATTR                1 (NULL|self + lower)
+             36 CALL                     0
+             44 LOAD_ATTR                3 (NULL|self + startswith)
+             64 LOAD_CONST               0 ('update')
+             66 CALL                     1
+             74 POP_JUMP_IF_TRUE         1 (to 78)
+             76 JUMP_BACKWARD           35 (to 8)
+        >>   78 LOAD_FAST                1 (n)
+             80 LOAD_ATTR                1 (NULL|self + lower)
+            100 CALL                     0
+            108 LOAD_ATTR                5 (NULL|self + endswith)
+            128 LOAD_CONST               1 ('.rpf')
+            130 CALL                     1
+            138 POP_JUMP_IF_TRUE         1 (to 142)
+            140 JUMP_BACKWARD           67 (to 8)
+        >>  142 LOAD_FAST                1 (n)
+            144 YIELD_VALUE              1
+            146 RESUME                   1
+            148 POP_TOP
+            150 JUMP_BACKWARD           72 (to 8)
+        >>  152 END_FOR
+            154 RETURN_CONST             2 (None)
+        >>  156 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            158 RERAISE                  1
+ExceptionTable:
+  4 to 74 -> 156 [0] lasti
+  78 to 138 -> 156 [0] lasti
+  142 to 154 -> 156 [0] lasti
+
+======================================================================
+NESTED: _stamp._stamp.<locals>.<genexpr>
+======================================================================
+ 48           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                70 (to 152)
+             12 STORE_FAST               1 (n)
+             14 LOAD_FAST                1 (n)
+             16 LOAD_ATTR                1 (NULL|self + lower)
+             36 CALL                     0
+             44 LOAD_ATTR                3 (NULL|self + startswith)
+             64 LOAD_CONST               0 ('update')
+             66 CALL                     1
+             74 POP_JUMP_IF_TRUE         1 (to 78)
+             76 JUMP_BACKWARD           35 (to 8)
+        >>   78 LOAD_FAST                1 (n)
+             80 LOAD_ATTR                1 (NULL|self + lower)
+            100 CALL                     0
+            108 LOAD_ATTR                5 (NULL|self + endswith)
+            128 LOAD_CONST               1 ('.rpf')
+            130 CALL                     1
+            138 POP_JUMP_IF_TRUE         1 (to 142)
+            140 JUMP_BACKWARD           67 (to 8)
+        >>  142 LOAD_FAST                1 (n)
+            144 YIELD_VALUE              1
+            146 RESUME                   1
+            148 POP_TOP
+            150 JUMP_BACKWARD           72 (to 8)
+        >>  152 END_FOR
+            154 RETURN_CONST             2 (None)
+        >>  156 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            158 RERAISE                  1
+ExceptionTable:
+  4 to 74 -> 156 [0] lasti
+  78 to 138 -> 156 [0] lasti
+  142 to 154 -> 156 [0] lasti
+
+======================================================================
+NESTED: _has_modifier
+======================================================================
+ 58           0 RESUME                   0
+
+ 59           2 NOP
+
+ 60           4 LOAD_GLOBAL              1 (NULL + open)
+             14 LOAD_FAST                0 (path)
+             16 LOAD_CONST               1 ('utf-8')
+             18 LOAD_CONST               2 ('replace')
+             20 KW_NAMES                 3 (('encoding', 'errors'))
+             22 CALL                     3
+             30 BEFORE_WITH
+             32 STORE_FAST               1 (fh)
+
+ 61          34 LOAD_GLOBAL              2 (MODIFIER)
+             44 LOAD_FAST                1 (fh)
+             46 LOAD_ATTR                5 (NULL|self + read)
+             66 CALL                     0
+             74 CONTAINS_OP              0
+
+ 60          76 SWAP                     2
+             78 LOAD_CONST               0 (None)
+             80 LOAD_CONST               0 (None)
+             82 LOAD_CONST               0 (None)
+             84 CALL                     2
+             92 POP_TOP
+             94 RETURN_VALUE
+        >>   96 PUSH_EXC_INFO
+             98 WITH_EXCEPT_START
+            100 POP_JUMP_IF_TRUE         1 (to 104)
+            102 RERAISE                  2
+        >>  104 POP_TOP
+            106 POP_EXCEPT
+            108 POP_TOP
+            110 POP_TOP
+            112 RETURN_CONST             0 (None)
+        >>  114 COPY                     3
+            116 POP_EXCEPT
+            118 RERAISE                  1
+        >>  120 PUSH_EXC_INFO
+
+ 62         122 LOAD_GLOBAL              6 (OSError)
+            132 CHECK_EXC_MATCH
+            134 POP_JUMP_IF_FALSE        3 (to 142)
+            136 POP_TOP
+
+ 63         138 POP_EXCEPT
+            140 RETURN_CONST             4 (False)
+
+ 62     >>  142 RERAISE                  0
+        >>  144 COPY                     3
+            146 POP_EXCEPT
+            148 RERAISE                  1
+ExceptionTable:
+  4 to 30 -> 120 [0]
+  32 to 74 -> 96 [1] lasti
+  76 to 92 -> 120 [0]
+  96 to 104 -> 114 [3] lasti
+  106 to 110 -> 120 [0]
+  114 to 118 -> 120 [0]
+  120 to 136 -> 144 [1] lasti
+  142 to 142 -> 144 [1] lasti
+
+======================================================================
+NESTED: _tool_env
+======================================================================
+ 66           0 RESUME                   0
+
+ 67           2 NOP
+
+ 68           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (('firstrun',))
+              8 IMPORT_NAME              0 (modmaker)
+             10 IMPORT_FROM              1 (firstrun)
+             12 STORE_FAST               0 (firstrun)
+             14 POP_TOP
+
+ 69          16 LOAD_FAST                0 (firstrun)
+             18 LOAD_ATTR                5 (NULL|self + bundled_cw_env)
+             38 CALL                     0
+             46 RETURN_VALUE
+        >>   48 PUSH_EXC_INFO
+
+ 70          50 LOAD_GLOBAL              6 (Exception)
+             60 CHECK_EXC_MATCH
+             62 POP_JUMP_IF_FALSE        5 (to 74)
+             64 POP_TOP
+
+ 71          66 BUILD_MAP                0
+             68 SWAP                     2
+             70 POP_EXCEPT
+             72 RETURN_VALUE
+
+ 70     >>   74 RERAISE                  0
+        >>   76 COPY                     3
+             78 POP_EXCEPT
+             80 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 48 [0]
+  48 to 68 -> 76 [1] lasti
+  74 to 74 -> 76 [1] lasti
+
+======================================================================
+NESTED: from_gta
+======================================================================
+ 74           0 RESUME                   0
+
+ 76           2 LOAD_FAST                0 (gta)
+              4 POP_JUMP_IF_FALSE       62 (to 130)
+              6 LOAD_GLOBAL              0 (os)
+             16 LOAD_ATTR                2 (path)
+             36 LOAD_ATTR                5 (NULL|self + isfile)
+             56 LOAD_GLOBAL              0 (os)
+             66 LOAD_ATTR                2 (path)
+             86 LOAD_ATTR                7 (NULL|self + join)
+            106 LOAD_FAST                0 (gta)
+            108 LOAD_CONST               1 ('update')
+            110 LOAD_CONST               2 ('update.rpf')
+            112 CALL                     3
+            120 CALL                     1
+            128 POP_JUMP_IF_TRUE         1 (to 132)
+
+ 77     >>  130 RETURN_CONST             3 ('')
+
+ 78     >>  132 LOAD_GLOBAL              9 (NULL + gta_cache_dir)
+            142 CALL                     0
+            150 STORE_FAST               1 (folder)
+
+ 79         152 LOAD_GLOBAL              0 (os)
+            162 LOAD_ATTR                2 (path)
+            182 LOAD_ATTR                7 (NULL|self + join)
+            202 LOAD_FAST                1 (folder)
+            204 LOAD_CONST               4 ('timecycle_mods_4.xml')
+            206 CALL                     2
+            214 STORE_FAST               2 (out)
+
+ 80         216 LOAD_GLOBAL              0 (os)
+            226 LOAD_ATTR                2 (path)
+            246 LOAD_ATTR                7 (NULL|self + join)
+            266 LOAD_FAST                1 (folder)
+            268 LOAD_CONST               5 ('source.json')
+            270 CALL                     2
+            278 STORE_FAST               3 (meta)
+
+ 81         280 LOAD_GLOBAL             11 (NULL + _stamp)
+            290 LOAD_FAST                0 (gta)
+            292 CALL                     1
+            300 STORE_FAST               4 (stamp)
+
+ 82         302 NOP
+
+ 83         304 LOAD_GLOBAL             13 (NULL + open)
+            314 LOAD_FAST                3 (meta)
+            316 LOAD_CONST               6 ('utf-8')
+            318 KW_NAMES                 7 (('encoding',))
+            320 CALL                     2
+            328 BEFORE_WITH
+            330 STORE_FAST               5 (fh)
+
+ 84         332 LOAD_GLOBAL             15 (NULL + json)
+            342 LOAD_ATTR               16 (load)
+            362 LOAD_FAST                5 (fh)
+            364 CALL                     1
+            372 STORE_FAST               6 (row)
+
+ 83         374 LOAD_CONST               8 (None)
+            376 LOAD_CONST               8 (None)
+            378 LOAD_CONST               8 (None)
+            380 CALL                     2
+            388 POP_TOP
+
+ 85     >>  390 LOAD_FAST_CHECK          6 (row)
+            392 LOAD_ATTR               19 (NULL|self + get)
+            412 LOAD_CONST               9 ('gta')
+            414 CALL                     1
+            422 LOAD_GLOBAL              0 (os)
+            432 LOAD_ATTR                2 (path)
+            452 LOAD_ATTR               21 (NULL|self + abspath)
+            472 LOAD_FAST                0 (gta)
+            474 CALL                     1
+            482 COMPARE_OP              40 (==)
+            486 POP_JUMP_IF_FALSE       33 (to 554)
+            488 LOAD_FAST                6 (row)
+            490 LOAD_ATTR               19 (NULL|self + get)
+            510 LOAD_CONST              10 ('stamp')
+            512 CALL                     1
+            520 LOAD_FAST                4 (stamp)
+            522 COMPARE_OP              40 (==)
+            526 POP_JUMP_IF_FALSE       13 (to 554)
+            528 LOAD_GLOBAL             23 (NULL + _has_modifier)
+            538 LOAD_FAST                2 (out)
+            540 CALL                     1
+            548 POP_JUMP_IF_FALSE        2 (to 554)
+
+ 86         550 LOAD_FAST                2 (out)
+            552 RETURN_VALUE
+
+ 89     >>  554 LOAD_CONST              11 (0)
+            556 LOAD_CONST              12 (('sky_yptool',))
+            558 IMPORT_NAME             15 (modmaker)
+            560 IMPORT_FROM             16 (sky_yptool)
+            562 STORE_FAST               7 (sky_yptool)
+            564 POP_TOP
+
+ 90         566 LOAD_GLOBAL              1 (NULL + os)
+            576 LOAD_ATTR               34 (makedirs)
+            596 LOAD_FAST                1 (folder)
+            598 LOAD_CONST              13 (True)
+            600 KW_NAMES                14 (('exist_ok',))
+            602 CALL                     2
+            610 POP_TOP
+
+ 91         612 LOAD_FAST                2 (out)
+            614 LOAD_CONST              15 ('.new')
+            616 BINARY_OP                0 (+)
+            620 STORE_FAST               8 (tmp)
+
+ 92         622 NOP
+
+ 93         624 LOAD_GLOBAL              1 (NULL + os)
+            634 LOAD_ATTR               36 (remove)
+            654 LOAD_FAST                8 (tmp)
+            656 CALL                     1
+            664 POP_TOP
+
+ 96     >>  666 NOP
+
+ 97         668 LOAD_FAST                7 (sky_yptool)
+            670 LOAD_ATTR               39 (NULL|self + default_runner)
+
+ 98         690 LOAD_CONST              16 ('export-gamefile')
+            692 LOAD_CONST              17 ('--gta-dir')
+            694 LOAD_FAST                0 (gta)
+            696 LOAD_CONST              18 ('--path')
+            698 LOAD_GLOBAL             40 (GTA_INNER)
+            708 LOAD_CONST              19 ('--out')
+            710 LOAD_FAST                8 (tmp)
+            712 BUILD_LIST               7
+            714 LOAD_GLOBAL             43 (NULL + _tool_env)
+            724 CALL                     0
+
+ 97         732 CALL                     2
+            740 STORE_FAST               9 (result)
+
+101         742 LOAD_GLOBAL             47 (NULL + getattr)
+            752 LOAD_FAST                9 (result)
+            754 LOAD_CONST              20 ('returncode')
+            756 LOAD_CONST              21 (1)
+            758 CALL                     3
+            766 LOAD_CONST              11 (0)
+            768 COMPARE_OP              55 (!=)
+            772 POP_JUMP_IF_TRUE        11 (to 796)
+            774 LOAD_GLOBAL             23 (NULL + _has_modifier)
+            784 LOAD_FAST                8 (tmp)
+            786 CALL                     1
+            794 POP_JUMP_IF_TRUE        23 (to 842)
+
+102     >>  796 NOP
+
+103         798 LOAD_GLOBAL              1 (NULL + os)
+            808 LOAD_ATTR               36 (remove)
+            828 LOAD_FAST                8 (tmp)
+            830 CALL                     1
+            838 POP_TOP
+
+106         840 RETURN_CONST             3 ('')
+
+107     >>  842 LOAD_GLOBAL              1 (NULL + os)
+            852 LOAD_ATTR               48 (replace)
+            872 LOAD_FAST                8 (tmp)
+            874 LOAD_FAST                2 (out)
+            876 CALL                     2
+            884 POP_TOP
+
+108         886 LOAD_GLOBAL             13 (NULL + open)
+            896 LOAD_FAST                3 (meta)
+            898 LOAD_CONST              22 ('w')
+            900 LOAD_CONST               6 ('utf-8')
+            902 KW_NAMES                 7 (('encoding',))
+            904 CALL                     3
+            912 BEFORE_WITH
+            914 STORE_FAST               5 (fh)
+
+109         916 LOAD_GLOBAL             15 (NULL + json)
+            926 LOAD_ATTR               50 (dump)
+            946 LOAD_GLOBAL              0 (os)
+            956 LOAD_ATTR                2 (path)
+            976 LOAD_ATTR               21 (NULL|self + abspath)
+            996 LOAD_FAST                0 (gta)
+            998 CALL                     1
+           1006 LOAD_FAST                4 (stamp)
+           1008 LOAD_CONST              23 ('update\\update.rpf\\')
+           1010 LOAD_GLOBAL             40 (GTA_INNER)
+           1020 BINARY_OP                0 (+)
+           1024 LOAD_CONST              24 (('gta', 'stamp', 'from'))
+           1026 BUILD_CONST_KEY_MAP      3
+           1028 LOAD_FAST                5 (fh)
+           1030 CALL                     2
+           1038 POP_TOP
+
+108        1040 LOAD_CONST               8 (None)
+           1042 LOAD_CONST               8 (None)
+           1044 LOAD_CONST               8 (None)
+           1046 CALL                     2
+           1054 POP_TOP
+
+110        1056 LOAD_FAST                2 (out)
+           1058 RETURN_VALUE
+
+ 83     >> 1060 PUSH_EXC_INFO
+           1062 WITH_EXCEPT_START
+           1064 POP_JUMP_IF_TRUE         1 (to 1068)
+           1066 RERAISE                  2
+        >> 1068 POP_TOP
+           1070 POP_EXCEPT
+           1072 POP_TOP
+           1074 POP_TOP
+           1076 EXTENDED_ARG             1
+           1078 JUMP_BACKWARD          345 (to 390)
+        >> 1080 COPY                     3
+           1082 POP_EXCEPT
+           1084 RERAISE                  1
+        >> 1086 PUSH_EXC_INFO
+
+ 87        1088 LOAD_GLOBAL             24 (OSError)
+           1098 LOAD_GLOBAL             26 (ValueError)
+           1108 LOAD_GLOBAL             28 (AttributeError)
+           1118 BUILD_TUPLE              3
+           1120 CHECK_EXC_MATCH
+           1122 POP_JUMP_IF_FALSE        4 (to 1132)
+           1124 POP_TOP
+
+ 88        1126 POP_EXCEPT
+           1128 EXTENDED_ARG             1
+           1130 JUMP_BACKWARD          289 (to 554)
+
+ 87     >> 1132 RERAISE                  0
+        >> 1134 COPY                     3
+           1136 POP_EXCEPT
+           1138 RERAISE                  1
+        >> 1140 PUSH_EXC_INFO
+
+ 94        1142 LOAD_GLOBAL             24 (OSError)
+           1152 CHECK_EXC_MATCH
+           1154 POP_JUMP_IF_FALSE        3 (to 1162)
+           1156 POP_TOP
+
+ 95        1158 POP_EXCEPT
+           1160 JUMP_BACKWARD          248 (to 666)
+
+ 94     >> 1162 RERAISE                  0
+        >> 1164 COPY                     3
+           1166 POP_EXCEPT
+           1168 RERAISE                  1
+        >> 1170 PUSH_EXC_INFO
+
+ 99        1172 LOAD_GLOBAL             44 (Exception)
+           1182 CHECK_EXC_MATCH
+           1184 POP_JUMP_IF_FALSE        3 (to 1192)
+           1186 POP_TOP
+
+100        1188 POP_EXCEPT
+           1190 RETURN_CONST             3 ('')
+
+ 99     >> 1192 RERAISE                  0
+        >> 1194 COPY                     3
+           1196 POP_EXCEPT
+           1198 RERAISE                  1
+        >> 1200 PUSH_EXC_INFO
+
+104        1202 LOAD_GLOBAL             24 (OSError)
+           1212 CHECK_EXC_MATCH
+           1214 POP_JUMP_IF_FALSE        3 (to 1222)
+           1216 POP_TOP
+
+105        1218 POP_EXCEPT
+
+106        1220 RETURN_CONST             3 ('')
+
+104     >> 1222 RERAISE                  0
+        >> 1224 COPY                     3
+           1226 POP_EXCEPT
+           1228 RERAISE                  1
+
+108     >> 1230 PUSH_EXC_INFO
+           1232 WITH_EXCEPT_START
+           1234 POP_JUMP_IF_TRUE         1 (to 1238)
+           1236 RERAISE                  2
+        >> 1238 POP_TOP
+           1240 POP_EXCEPT
+           1242 POP_TOP
+           1244 POP_TOP
+
+110        1246 LOAD_FAST                2 (out)
+           1248 RETURN_VALUE
+        >> 1250 COPY                     3
+           1252 POP_EXCEPT
+           1254 RERAISE                  1
+ExceptionTable:
+  304 to 328 -> 1086 [0]
+  330 to 372 -> 1060 [1] lasti
+  374 to 550 -> 1086 [0]
+  624 to 664 -> 1140 [0]
+  668 to 740 -> 1170 [0]
+  798 to 838 -> 1200 [0]
+  914 to 1038 -> 1230 [1] lasti
+  1060 to 1068 -> 1080 [3] lasti
+  1070 to 1084 -> 1086 [0]
+  1086 to 1124 -> 1134 [1] lasti
+  1132 to 1132 -> 1134 [1] lasti
+  1140 to 1156 -> 1164 [1] lasti
+  1162 to 1162 -> 1164 [1] lasti
+  1170 to 1186 -> 1194 [1] lasti
+  1192 to 1192 -> 1194 [1] lasti
+  1200 to 1216 -> 1224 [1] lasti
+  1222 to 1222 -> 1224 [1] lasti
+  1230 to 1238 -> 1250 [3] lasti
+
+======================================================================
+NESTED: _gta_dir
+======================================================================
+113           0 RESUME                   0
+
+115           2 NOP
+
+116           4 LOAD_GLOBAL              1 (NULL + game_paths)
+             14 LOAD_ATTR                2 (find_gta)
+             34 LOAD_FAST                0 (env)
+             36 LOAD_CONST               1 (<code object <lambda> at 0x000001EFB8C2BDF0, file "modmaker\killfx_detect.py", line 116>)
+             38 MAKE_FUNCTION            0
+             40 KW_NAMES                 2 (('env', 'log'))
+             42 CALL                     2
+             50 STORE_FAST               2 (got)
+
+119     >>   52 LOAD_FAST                2 (got)
+             54 COPY                     1
+             56 POP_JUMP_IF_TRUE        53 (to 164)
+             58 POP_TOP
+             60 LOAD_GLOBAL              1 (NULL + game_paths)
+             70 LOAD_ATTR                6 (gta_dir_from)
+             90 LOAD_GLOBAL              9 (NULL + str)
+            100 LOAD_FAST                1 (saved)
+            102 LOAD_ATTR               11 (NULL|self + get)
+            122 LOAD_CONST               4 ('gtaDir')
+            124 CALL                     1
+            132 COPY                     1
+            134 POP_JUMP_IF_TRUE         2 (to 140)
+            136 POP_TOP
+            138 LOAD_CONST               5 ('')
+        >>  140 CALL                     1
+            148 CALL                     1
+            156 COPY                     1
+            158 POP_JUMP_IF_TRUE         2 (to 164)
+            160 POP_TOP
+            162 LOAD_CONST               3 (None)
+        >>  164 RETURN_VALUE
+        >>  166 PUSH_EXC_INFO
+
+117         168 LOAD_GLOBAL              4 (Exception)
+            178 CHECK_EXC_MATCH
+            180 POP_JUMP_IF_FALSE        5 (to 192)
+            182 POP_TOP
+
+118         184 LOAD_CONST               3 (None)
+            186 STORE_FAST               2 (got)
+            188 POP_EXCEPT
+            190 JUMP_BACKWARD           70 (to 52)
+
+117     >>  192 RERAISE                  0
+        >>  194 COPY                     3
+            196 POP_EXCEPT
+            198 RERAISE                  1
+ExceptionTable:
+  4 to 50 -> 166 [0]
+  166 to 186 -> 194 [1] lasti
+  192 to 192 -> 194 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8C2BDF0, file "modmaker\killfx_detect.py", line 116>:
+116           0 RESUME                   0
+              2 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: _gta_dir._gta_dir.<locals>.<lambda>
+======================================================================
+116           0 RESUME                   0
+              2 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: is_gta_copy
+======================================================================
+122           0 RESUME                   0
+
+124           2 LOAD_FAST                0 (path)
+              4 POP_JUMP_IF_TRUE         1 (to 8)
+
+125           6 RETURN_CONST             1 (False)
+
+126     >>    8 LOAD_GLOBAL              0 (os)
+             18 LOAD_ATTR                2 (path)
+             38 LOAD_ATTR                5 (NULL|self + join)
+             58 LOAD_GLOBAL              7 (NULL + gta_cache_dir)
+             68 CALL                     0
+             76 LOAD_CONST               2 ('timecycle_mods_4.xml')
+             78 CALL                     2
+             86 STORE_FAST               1 (mine)
+
+127          88 LOAD_GLOBAL              0 (os)
+             98 LOAD_ATTR                2 (path)
+            118 LOAD_ATTR                9 (NULL|self + normcase)
+            138 LOAD_GLOBAL              0 (os)
+            148 LOAD_ATTR                2 (path)
+            168 LOAD_ATTR               11 (NULL|self + abspath)
+            188 LOAD_FAST                0 (path)
+            190 CALL                     1
+            198 CALL                     1
+            206 LOAD_GLOBAL              0 (os)
+            216 LOAD_ATTR                2 (path)
+            236 LOAD_ATTR                9 (NULL|self + normcase)
+            256 LOAD_GLOBAL              0 (os)
+            266 LOAD_ATTR                2 (path)
+            286 LOAD_ATTR               11 (NULL|self + abspath)
+            306 LOAD_FAST                1 (mine)
+            308 CALL                     1
+            316 CALL                     1
+            324 COMPARE_OP              40 (==)
+            328 RETURN_VALUE
+
+======================================================================
+NESTED: install_target
+======================================================================
+130           0 RESUME                   0
+
+133           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 LOAD_ATTR                5 (NULL|self + get)
+             52 LOAD_CONST               1 ('LOCALAPPDATA')
+             54 CALL                     1
+             62 COPY                     1
+             64 POP_JUMP_IF_TRUE         2 (to 70)
+             66 POP_TOP
+             68 LOAD_CONST               2 ('')
+        >>   70 STORE_FAST               1 (local)
+
+134          72 LOAD_FAST                1 (local)
+             74 POP_JUMP_IF_FALSE       33 (to 142)
+             76 LOAD_GLOBAL              0 (os)
+             86 LOAD_ATTR                6 (path)
+            106 LOAD_ATTR                9 (NULL|self + join)
+            126 LOAD_FAST                1 (local)
+            128 LOAD_CONST               3 ('FiveM')
+            130 LOAD_CONST               4 ('FiveM.app')
+            132 CALL                     3
+            140 JUMP_FORWARD             1 (to 144)
+        >>  142 LOAD_CONST               2 ('')
+        >>  144 STORE_FAST               2 (app)
+
+135         146 LOAD_FAST                2 (app)
+            148 POP_JUMP_IF_FALSE       61 (to 272)
+            150 LOAD_GLOBAL              0 (os)
+            160 LOAD_ATTR                6 (path)
+            180 LOAD_ATTR               11 (NULL|self + isdir)
+            200 LOAD_GLOBAL              0 (os)
+            210 LOAD_ATTR                6 (path)
+            230 LOAD_ATTR                9 (NULL|self + join)
+            250 LOAD_FAST                2 (app)
+            252 LOAD_CONST               5 ('citizen')
+            254 CALL                     2
+            262 CALL                     1
+            270 POP_JUMP_IF_TRUE        48 (to 368)
+
+136     >>  272 NOP
+
+137         274 LOAD_GLOBAL             13 (NULL + game_paths)
+            284 LOAD_ATTR               14 (fivem_app_of)
+            304 LOAD_GLOBAL             13 (NULL + game_paths)
+            314 LOAD_ATTR               16 (find_fivem)
+            334 LOAD_FAST                0 (env)
+            336 LOAD_CONST               6 (<code object <lambda> at 0x000001EFB8C2BAB0, file "modmaker\killfx_detect.py", line 137>)
+            338 MAKE_FUNCTION            0
+            340 KW_NAMES                 7 (('env', 'log'))
+            342 CALL                     2
+            350 CALL                     1
+            358 COPY                     1
+            360 POP_JUMP_IF_TRUE         2 (to 366)
+            362 POP_TOP
+            364 LOAD_CONST               2 ('')
+        >>  366 STORE_FAST               2 (app)
+
+140     >>  368 LOAD_FAST                2 (app)
+            370 POP_JUMP_IF_FALSE       61 (to 494)
+            372 LOAD_GLOBAL              0 (os)
+            382 LOAD_ATTR                6 (path)
+            402 LOAD_ATTR               11 (NULL|self + isdir)
+            422 LOAD_GLOBAL              0 (os)
+            432 LOAD_ATTR                6 (path)
+            452 LOAD_ATTR                9 (NULL|self + join)
+            472 LOAD_FAST                2 (app)
+            474 LOAD_CONST               5 ('citizen')
+            476 CALL                     2
+            484 CALL                     1
+            492 POP_JUMP_IF_TRUE         1 (to 496)
+
+141     >>  494 RETURN_CONST             2 ('')
+
+142     >>  496 LOAD_GLOBAL              1 (NULL + os)
+            506 LOAD_ATTR                6 (path)
+            526 LOAD_ATTR                8 (join)
+            546 LOAD_FAST                2 (app)
+            548 BUILD_LIST               1
+            550 LOAD_GLOBAL             20 (BUYER_REL)
+            560 LIST_EXTEND              1
+            562 CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+            564 CALL_FUNCTION_EX         0
+            566 RETURN_VALUE
+        >>  568 PUSH_EXC_INFO
+
+138         570 LOAD_GLOBAL             18 (Exception)
+            580 CHECK_EXC_MATCH
+            582 POP_JUMP_IF_FALSE        5 (to 594)
+            584 POP_TOP
+
+139         586 LOAD_CONST               2 ('')
+            588 STORE_FAST               2 (app)
+            590 POP_EXCEPT
+            592 JUMP_BACKWARD          113 (to 368)
+
+138     >>  594 RERAISE                  0
+        >>  596 COPY                     3
+            598 POP_EXCEPT
+            600 RERAISE                  1
+ExceptionTable:
+  274 to 366 -> 568 [0]
+  568 to 588 -> 596 [1] lasti
+  594 to 594 -> 596 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8C2BAB0, file "modmaker\killfx_detect.py", line 137>:
+137           0 RESUME                   0
+              2 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: install_target.install_target.<locals>.<lambda>
+======================================================================
+137           0 RESUME                   0
+              2 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: detect_timecycle
+======================================================================
+145           0 RESUME                   0
+
+147           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 LOAD_ATTR                5 (NULL|self + get)
+             52 LOAD_CONST               1 ('LOCALAPPDATA')
+             54 CALL                     1
+             62 COPY                     1
+             64 POP_JUMP_IF_TRUE         2 (to 70)
+             66 POP_TOP
+             68 LOAD_CONST               2 ('')
+        >>   70 STORE_FAST               1 (local)
+
+148          72 LOAD_FAST                1 (local)
+             74 POP_JUMP_IF_FALSE       73 (to 222)
+
+149          76 LOAD_GLOBAL              1 (NULL + os)
+             86 LOAD_ATTR                6 (path)
+            106 LOAD_ATTR                8 (join)
+            126 LOAD_FAST                1 (local)
+            128 LOAD_CONST               3 ('FiveM')
+            130 LOAD_CONST               4 ('FiveM.app')
+            132 BUILD_LIST               3
+            134 LOAD_GLOBAL             10 (BUYER_REL)
+            144 LIST_EXTEND              1
+            146 CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+            148 CALL_FUNCTION_EX         0
+            150 STORE_FAST               2 (p)
+
+150         152 LOAD_GLOBAL              0 (os)
+            162 LOAD_ATTR                6 (path)
+            182 LOAD_ATTR               13 (NULL|self + isfile)
+            202 LOAD_FAST                2 (p)
+            204 CALL                     1
+            212 POP_JUMP_IF_FALSE        4 (to 222)
+
+151         214 LOAD_FAST                2 (p)
+            216 LOAD_CONST               5 ('localappdata')
+            218 BUILD_TUPLE              2
+            220 RETURN_VALUE
+
+152     >>  222 LOAD_FAST                0 (env)
+            224 POP_JUMP_IF_NOT_NONE    28 (to 282)
+
+153         226 LOAD_CONST               7 (0)
+            228 LOAD_CONST               8 (('killfx_modifier',))
+            230 IMPORT_NAME              7 (modmaker)
+            232 IMPORT_FROM              8 (killfx_modifier)
+            234 STORE_FAST               3 (killfx_modifier)
+            236 POP_TOP
+
+154         238 LOAD_FAST                3 (killfx_modifier)
+            240 LOAD_ATTR               19 (NULL|self + remembered_timecycle)
+            260 CALL                     0
+            268 STORE_FAST               4 (picked)
+
+155         270 LOAD_FAST                4 (picked)
+            272 POP_JUMP_IF_FALSE        4 (to 282)
+
+156         274 LOAD_FAST                4 (picked)
+            276 LOAD_CONST               9 ('picked')
+            278 BUILD_TUPLE              2
+            280 RETURN_VALUE
+
+157     >>  282 LOAD_FAST                0 (env)
+            284 POP_JUMP_IF_NOT_NONE    20 (to 326)
+            286 LOAD_GLOBAL             21 (NULL + game_paths)
+            296 LOAD_ATTR               22 (load_saved)
+            316 CALL                     0
+            324 JUMP_FORWARD             1 (to 328)
+        >>  326 BUILD_MAP                0
+        >>  328 STORE_FAST               5 (saved)
+
+158         330 LOAD_CONST              10 (('fivemDir', 'fivemApp', 'fivem'))
+            332 GET_ITER
+        >>  334 FOR_ITER                49 (to 436)
+            338 STORE_FAST               6 (key)
+
+159         340 LOAD_GLOBAL             25 (NULL + _in_app)
+            350 LOAD_GLOBAL             27 (NULL + str)
+            360 LOAD_FAST                5 (saved)
+            362 LOAD_ATTR                5 (NULL|self + get)
+            382 LOAD_FAST                6 (key)
+            384 CALL                     1
+            392 COPY                     1
+            394 POP_JUMP_IF_TRUE         2 (to 400)
+            396 POP_TOP
+            398 LOAD_CONST               2 ('')
+        >>  400 CALL                     1
+            408 CALL                     1
+            416 STORE_FAST               2 (p)
+
+160         418 LOAD_FAST                2 (p)
+            420 POP_JUMP_IF_TRUE         1 (to 424)
+            422 JUMP_BACKWARD           45 (to 334)
+
+161     >>  424 LOAD_FAST                2 (p)
+            426 LOAD_CONST              11 ('saved_fivem')
+            428 BUILD_TUPLE              2
+            430 SWAP                     2
+            432 POP_TOP
+            434 RETURN_VALUE
+
+158     >>  436 END_FOR
+
+162         438 NOP
+
+163         440 LOAD_GLOBAL             21 (NULL + game_paths)
+            450 LOAD_ATTR               28 (find_fivem)
+            470 LOAD_FAST                0 (env)
+            472 LOAD_CONST              12 (<code object <lambda> at 0x000001EFB8C2A8D0, file "modmaker\killfx_detect.py", line 163>)
+            474 MAKE_FUNCTION            0
+            476 KW_NAMES                13 (('env', 'log'))
+            478 CALL                     2
+            486 STORE_FAST               7 (app)
+
+166     >>  488 LOAD_GLOBAL             25 (NULL + _in_app)
+            498 LOAD_FAST                7 (app)
+            500 CALL                     1
+            508 STORE_FAST               2 (p)
+
+167         510 LOAD_FAST                2 (p)
+            512 POP_JUMP_IF_FALSE        4 (to 522)
+
+168         514 LOAD_FAST                2 (p)
+            516 LOAD_CONST              14 ('fivem_detect')
+            518 BUILD_TUPLE              2
+            520 RETURN_VALUE
+
+169     >>  522 LOAD_GLOBAL             33 (NULL + from_gta)
+            532 LOAD_GLOBAL             35 (NULL + _gta_dir)
+            542 LOAD_FAST                0 (env)
+            544 LOAD_FAST                5 (saved)
+            546 CALL                     2
+            554 CALL                     1
+            562 STORE_FAST               2 (p)
+
+170         564 LOAD_FAST                2 (p)
+            566 POP_JUMP_IF_FALSE        4 (to 576)
+
+171         568 LOAD_FAST                2 (p)
+            570 LOAD_CONST              15 ('gta_update')
+            572 BUILD_TUPLE              2
+            574 RETURN_VALUE
+
+172     >>  576 RETURN_CONST            16 (('', 'none'))
+        >>  578 PUSH_EXC_INFO
+
+164         580 LOAD_GLOBAL             30 (Exception)
+            590 CHECK_EXC_MATCH
+            592 POP_JUMP_IF_FALSE        5 (to 604)
+            594 POP_TOP
+
+165         596 LOAD_CONST               6 (None)
+            598 STORE_FAST               7 (app)
+            600 POP_EXCEPT
+            602 JUMP_BACKWARD           58 (to 488)
+
+164     >>  604 RERAISE                  0
+        >>  606 COPY                     3
+            608 POP_EXCEPT
+            610 RERAISE                  1
+ExceptionTable:
+  440 to 486 -> 578 [0]
+  578 to 598 -> 606 [1] lasti
+  604 to 604 -> 606 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8C2A8D0, file "modmaker\killfx_detect.py", line 163>:
+163           0 RESUME                   0
+              2 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: detect_timecycle.detect_timecycle.<locals>.<lambda>
+======================================================================
+163           0 RESUME                   0
+              2 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: timecycle_path
+======================================================================
+175           0 RESUME                   0
+
+176           2 LOAD_GLOBAL              1 (NULL + detect_timecycle)
+             12 LOAD_FAST                0 (env)
+             14 CALL                     1
+             22 LOAD_CONST               1 (0)
+             24 BINARY_SUBSCR
+             28 RETURN_VALUE

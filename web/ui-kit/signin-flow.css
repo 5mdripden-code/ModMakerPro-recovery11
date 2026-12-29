@@ -1,0 +1,286 @@
+/* ModMaker 1.7.6 (claude/n176-signin): the Discord sign-in screens. Look = Jay's approved mockup "signin-discord"
+   (Dec 15 2026): dark card, Discord blurple buttons, orange accents. Only drawn while the host says
+   license.signInFlow.discordOnly (accounts.discordOnlySignIn, default off); see signin-flow.js.
+   Everything is scoped under #mm-signin / #mm-signin-bar, sizes in px with a compact layout for short windows so
+   50/100/150/200 % scaling all fit without scrolling. Above the Discord gate (z 75-77), below the account screens
+   (#mm-account z 80) and the popouts (.rs-plans z 9999). */
+#mm-signin{--o:#f97316;--o2:#fb923c;--o3:#fdba74;--line:#2a2a30;--line2:#3a3a42;--fg:#f4f4f5;--mut:#a1a1aa;--dim:#8b8b95;
+  --red:#f87171;--redbg:rgba(239,68,68,.08);--redline:rgba(239,68,68,.35);--dc:#5865F2;
+  position:fixed;inset:0;z-index:78;display:flex;flex-direction:column;align-items:center;overflow:auto;padding:32px 16px 40px;box-sizing:border-box;
+  color:var(--fg);font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-align:left;
+  background:radial-gradient(ellipse 70% 45% at 50% -5%,rgba(249,115,22,.13),rgba(12,12,14,0) 70%),radial-gradient(ellipse 40% 30% at 50% 110%,rgba(249,115,22,.05),rgba(12,12,14,0) 70%),#0c0c0e}
+#mm-signin *{box-sizing:border-box}
+#mm-signin[data-need="0"]{background:radial-gradient(ellipse 70% 45% at 50% -5%,rgba(249,115,22,.13),rgba(12,12,14,0) 70%),rgba(8,8,10,.96)}
+/* The frameless title bar (40px: drag, minimise, maximise, close) stays above the screen; body.native-frame has none. */
+html.sf-open #titlebar{position:relative;z-index:79}
+body:not(.native-frame) #mm-signin{top:40px}
+#mm-signin .sf-in{margin:auto;width:100%;display:flex;flex-direction:column;align-items:center}
+#mm-signin button,#mm-signin input{font:inherit;color:inherit}
+#mm-signin button{cursor:pointer}
+#mm-signin button:disabled{cursor:default;opacity:.6}
+#mm-signin a{color:var(--fg);text-decoration:none;cursor:pointer}
+#mm-signin a:hover{text-decoration:underline;text-underline-offset:3px}
+#mm-signin :focus-visible{outline:2px solid rgba(249,115,22,.7);outline-offset:2px}
+
+.sf-brand{display:flex;flex-direction:column;align-items:center;margin-bottom:22px}
+.sf-brand img{width:84px;height:auto}
+.sf-wm{margin-top:10px;font-size:15px;font-weight:600;letter-spacing:.01em;display:flex;align-items:center;gap:6px}
+.sf-pro{font-size:10.5px;font-weight:700;letter-spacing:.04em;background:linear-gradient(90deg,#f97316,#fb923c);color:#111;border-radius:4px;padding:0 5px;line-height:17px}
+
+.sf-card{position:relative;width:min(412px,100%);border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,#19191d,#151518);box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 24px 60px rgba(0,0,0,.55);overflow:hidden;animation:sf-rise .28s ease both}
+@keyframes sf-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sf-card.sf-wide{width:min(440px,100%)}
+.sf-h{padding:26px 28px 0;text-align:center}
+.sf-card h1{margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.012em;color:var(--fg)}
+.sf-h p,.sf-sub{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+.sf-b{padding:22px 28px 26px}
+.sf-b.sf-top{padding-top:26px}
+.sf-f{border-top:1px solid #232328;background:rgba(0,0,0,.18);padding:14px 28px;text-align:center;font-size:13px;color:var(--mut)}
+.sf-f a{font-weight:500}
+.sf-f a.sf-quiet{color:var(--mut);font-weight:400}
+.sf-below{margin:18px 0 0;max-width:400px;text-align:center;color:var(--dim);font-size:12px;line-height:1.55}
+.sf-below b{color:#a1a1aa;font-weight:500}
+.sf-center{text-align:center}
+.sf-x{position:absolute;right:8px;top:8px;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--dim);display:grid;place-items:center;z-index:1}
+.sf-x:hover{background:#202026;color:#fff}
+.sf-x svg{width:12px;height:12px}
+/* Beta badge + note: the shared look (beta-badge.css on claude/n176-integration), copied so this branch stands alone */
+.sf-beta{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;color:#fdba74;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.55);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.sf-beta-note{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;line-height:1.35;color:#fdba74;white-space:nowrap}
+.sf-beta-note::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.6)}
+.sf-betarow{margin-top:14px;display:flex;justify-content:center}
+
+/* stepper */
+.sf-steps{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:18px;font-size:12px;color:var(--dim)}
+.sf-steps .s{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sf-steps .n{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;border:1px solid var(--line2);color:var(--mut)}
+.sf-steps .s.on{color:var(--fg)}
+.sf-steps .s.on .n{background:var(--o);border-color:var(--o);color:#111}
+.sf-steps .s.done{color:var(--mut)}
+.sf-steps .s.done .n{background:rgba(249,115,22,.14);border-color:rgba(249,115,22,.5);color:var(--o2)}
+.sf-steps .bar{width:28px;height:1px;background:var(--line2)}
+.sf-steps .n svg{width:10px;height:10px}
+
+/* buttons */
+.sf-btn{width:100%;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:500;font-size:14px;line-height:1.2;text-align:center;transition:background .15s,border-color .15s,transform .05s}
+.sf-btn:active{transform:translateY(1px)}
+.sf-btn svg{width:18px;height:18px;flex:none}
+.sf-btn.primary{background:linear-gradient(180deg,#fb8a3c,#f97316);color:#140a02;font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 18px rgba(249,115,22,.22)}
+.sf-btn.primary:hover{background:linear-gradient(180deg,#fd9a55,#fb7f22)}
+.sf-btn.discord{background:var(--dc);color:#fff;font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.12) inset}
+.sf-btn.discord:hover{background:#6571f5}
+.sf-btn.outline{background:#1d1d21;border-color:var(--line2);color:var(--fg)}
+.sf-btn.outline:hover{background:#242429;border-color:#4a4a54}
+.sf-btn.ghost{background:transparent;color:var(--mut)}
+.sf-btn.ghost:hover{color:var(--fg);background:#1d1d21}
+.sf-btn.sm{min-height:34px;font-size:13px;width:auto}
+.sf-stack{display:grid;gap:10px}
+.sf-or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.sf-or::before,.sf-or::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* form */
+.sf-field{margin-bottom:14px}
+.sf-field label{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:500;color:#e4e4e7;margin-bottom:6px}
+.sf-field label a{font-weight:400;font-size:12.5px;color:var(--mut)}
+.sf-field label a:hover{color:var(--fg)}
+.sf-inp{position:relative}
+.sf-inp input{width:100%;height:40px;border-radius:8px;border:1px solid var(--line2);background:#101013;padding:0 12px;font-size:14px;color:var(--fg);transition:border-color .15s,box-shadow .15s}
+.sf-inp input.sf-pw{padding-right:40px}
+.sf-inp input::placeholder{color:#5f5f68}
+.sf-inp input:hover{border-color:#48484f}
+.sf-inp input:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3px rgba(249,115,22,.18)}
+.sf-eye{position:absolute;right:4px;top:4px;width:32px;height:32px;border:0;background:transparent;color:var(--dim);border-radius:6px;display:grid;place-items:center}
+.sf-eye:hover{color:var(--fg)}
+.sf-eye svg{width:16px;height:16px}
+.sf-hint{margin:6px 0 0;font-size:12px;color:var(--dim)}
+.sf-meter{display:flex;gap:4px;margin-top:8px}
+.sf-meter i{flex:1;height:3px;border-radius:2px;background:#26262c}
+.sf-meter i.on{background:var(--o)}
+.sf-actions{margin-top:18px}
+.sf-note{margin:0 0 14px;padding:9px 12px;border-radius:9px;border:1px solid #232328;background:#121215;font-size:13px;color:#d4d4d8}
+
+/* link Discord */
+.sf-linkart{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 20px}
+.sf-tile{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;border:1px solid var(--line);background:#121215;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.sf-tile img{width:44px;height:auto}
+.sf-tile.dc{background:linear-gradient(180deg,#6571f5,#5865F2);border-color:rgba(255,255,255,.12)}
+.sf-tile.dc svg{width:32px;height:32px;color:#fff}
+.sf-linkline{display:flex;align-items:center;color:var(--o2)}
+.sf-linkline i{width:18px;height:2px;background:linear-gradient(90deg,rgba(249,115,22,.2),rgba(249,115,22,.9));display:block}
+.sf-linkline i.r{background:linear-gradient(90deg,rgba(249,115,22,.9),rgba(249,115,22,.2))}
+.sf-linkline .k{width:26px;height:26px;border-radius:50%;border:1px solid rgba(249,115,22,.45);background:rgba(249,115,22,.1);display:grid;place-items:center}
+.sf-linkline .k svg{width:13px;height:13px}
+.sf-req{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--o3);background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.35);border-radius:999px;padding:2px 9px;margin:0 auto 14px}
+.sf-perks{list-style:none;margin:18px 0 20px;padding:12px 14px;border-radius:10px;border:1px solid #232328;background:#121215;display:grid;gap:9px;text-align:left}
+.sf-perks li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#d4d4d8}
+.sf-perks li svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--o2)}
+.sf-perks li svg.dc{color:#8b95f7}
+.sf-perks li b{color:var(--fg);font-weight:500}
+.sf-signedas{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;border:1px solid #232328;background:#121215;margin-bottom:18px;font-size:13px;text-align:left}
+.sf-signedas .ic{width:26px;height:26px;flex:none;border-radius:50%;background:#222228;display:grid;place-items:center;color:var(--mut)}
+.sf-signedas .ic svg{width:14px;height:14px}
+.sf-signedas .e{color:var(--fg);font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sf-signedas .s{margin-left:auto;flex:none;font-size:11.5px;color:#86efac;display:flex;align-items:center;gap:5px}
+.sf-signedas .s::before{content:"";width:6px;height:6px;border-radius:50%;background:#4ade80}
+.sf-okic{width:52px;height:52px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.4);color:var(--o2)}
+.sf-okic svg{width:24px;height:24px}
+
+/* waiting for Discord */
+.sf-load{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 2px}
+.sf-spin{position:relative;width:84px;height:84px;margin-bottom:20px}
+.sf-spin .ring{position:absolute;inset:0;border-radius:50%;border:3px solid #26262c;border-top-color:var(--o);border-right-color:rgba(249,115,22,.45);animation:sf-spin 1s linear infinite}
+@keyframes sf-spin{to{transform:rotate(360deg)}}
+.sf-spin .core{position:absolute;inset:12px;border-radius:50%;background:linear-gradient(180deg,#6571f5,#5865F2);display:grid;place-items:center;box-shadow:0 8px 22px rgba(88,101,242,.35)}
+.sf-spin .core svg{width:32px;height:32px;color:#fff}
+.sf-lsteps{width:100%;margin:20px 0 4px;display:grid;gap:8px;text-align:left}
+.sf-ls{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim);padding:8px 12px;border-radius:8px;border:1px solid #232328;background:#121215}
+.sf-ls .d{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none}
+.sf-ls .d svg{display:none;width:9px;height:9px}
+.sf-ls.done{color:#d4d4d8}
+.sf-ls.done .d{background:rgba(249,115,22,.15);border-color:rgba(249,115,22,.55);color:var(--o2)}
+.sf-ls.done .d svg{display:block}
+.sf-ls.act{color:var(--fg);border-color:rgba(249,115,22,.3)}
+.sf-ls.act .d{border-color:var(--o);border-top-color:transparent;animation:sf-spin .8s linear infinite}
+.sf-cancel{margin-top:18px;display:flex;justify-content:center}
+
+/* errors: always selectable, always with a Copy button */
+.sf-alert{display:flex;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid var(--redline);background:var(--redbg);margin-bottom:14px;text-align:left}
+.sf-alert>svg{width:20px;height:20px;flex:none;color:var(--red);margin-top:1px}
+.sf-alert .at{font-weight:600;font-size:13.5px;color:#fecaca;user-select:text;-webkit-user-select:text;cursor:text;overflow-wrap:anywhere}
+.sf-alert .ad{font-size:13px;color:#e4c9c9;margin-top:3px;line-height:1.5;user-select:text;-webkit-user-select:text}
+.sf-alert .sf-copy{margin-left:auto;align-self:flex-start;flex:none}
+.sf-erric{width:46px;height:46px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--redbg);border:1px solid var(--redline);color:var(--red)}
+.sf-erric svg{width:22px;height:22px}
+.sf-errhead{margin-bottom:14px}
+.sf-errcode{border:1px solid var(--line);border-radius:9px;background:#0e0e11;overflow:hidden;margin-bottom:16px;text-align:left}
+.sf-errcode .eh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 12px;border-bottom:1px solid #202026;font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.sf-copy{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 9px;border-radius:6px;border:1px solid var(--line2);background:#1d1d21;color:#e4e4e7;font-size:12px;text-transform:none;letter-spacing:0;white-space:nowrap}
+.sf-copy:hover{background:#26262c;border-color:#4a4a54}
+.sf-copy.ok{color:#86efac;border-color:rgba(74,222,128,.4)}
+.sf-copy svg{width:13px;height:13px}
+.sf-errcode pre{margin:0;padding:11px 12px;font:12px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;color:#d4d4d8;white-space:pre-wrap;word-break:break-word;user-select:all;-webkit-user-select:all;cursor:text}
+.sf-support{margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--dim)}
+.sf-support a{color:var(--mut);text-decoration:underline;text-underline-offset:2px}
+.sf-grace{margin-top:14px;padding-top:12px;border-top:1px solid #232328;text-align:center}
+.sf-grace p{margin:0 0 8px;font-size:12px;color:var(--dim)}
+.sf-upd{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+
+/* "Not now": a slim bar keeps Link Discord in view (same look as the 1.7.4 offline bar) */
+#mm-signin-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:74;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:8px 10px 8px 14px;border-radius:12px;
+  background:#17181c;border:1px solid #2a2b31;box-shadow:0 12px 34px rgba(0,0,0,.5);color:#e4e4e7;font:13px/1.4 Inter,"Segoe UI",system-ui,sans-serif}
+#mm-signin-bar .dot{width:8px;height:8px;border-radius:50%;background:#f97316;flex:0 0 auto}
+#mm-signin-bar button{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:6px 12px;border-radius:8px;border:0;background:#5865F2;color:#fff;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+#mm-signin-bar button:hover{background:#6571f5}
+#mm-signin-bar button:focus-visible{outline:2px solid #fb923c;outline-offset:2px}
+#mm-signin-bar svg{width:15px;height:15px}
+
+/* ---- a 900 px high window (100 %): a little less air so the tallest states (an error plus Continue offline) need no scrolling */
+@media (max-height:960px){
+  #mm-signin{padding:20px 16px 20px}
+  .sf-brand{margin-bottom:16px}
+  .sf-brand img{width:60px}
+  .sf-erric{display:none}
+  .sf-below{margin-top:14px}
+  .sf-betarow{margin-top:10px}
+}
+/* ---- shorter windows (150 % of a 1440x900 window = 960x600) : smaller brand, tighter card */
+@media (max-height:780px){
+  #mm-signin{padding:12px 16px 14px}
+  .sf-brand{flex-direction:row;gap:9px;margin-bottom:10px}
+  .sf-brand img{width:30px}
+  .sf-wm{margin-top:0}
+  .sf-card h1{font-size:18px}
+  .sf-h{padding:14px 26px 0}
+  .sf-b{padding:14px 26px 16px}
+  .sf-b.sf-top{padding-top:16px}
+  .sf-f{padding:9px 26px}
+  .sf-below{margin-top:8px;max-width:560px}
+  .sf-below .sf-extra{display:none}
+  .sf-or{margin:10px 0}
+  .sf-field{margin-bottom:8px}
+  .sf-field label{margin-bottom:4px}
+  .sf-actions{margin-top:12px}
+  .sf-btn{min-height:36px}
+  .sf-inp input{height:36px}
+  .sf-eye{top:2px}
+  /* a state with an extra message (an error line, Continue offline, an update): the brand row and the hint make room */
+  #mm-signin[data-tall="1"] .sf-brand,#mm-signin[data-tall="1"] .sf-below,#mm-signin[data-tall="1"] .sf-support{display:none}
+  #mm-signin[data-view="error"] .sf-grace p{display:none}
+  .sf-stack.sf-two{grid-template-columns:1fr 1fr}
+  .sf-stack.sf-two>.sf-btn:first-child:nth-last-child(odd){grid-column:1 / -1}
+  .sf-errcode pre{font-size:11.5px}
+  .sf-grace{margin-top:10px;padding-top:10px}
+  .sf-grace p{margin-bottom:6px}
+  .sf-steps{margin-bottom:12px}
+  .sf-linkart{margin:2px 0 12px}
+  .sf-tile{width:48px;height:48px;border-radius:13px}
+  .sf-tile img{width:36px}
+  .sf-tile.dc svg{width:26px;height:26px}
+  .sf-perks{margin:12px 0 14px;padding:9px 12px;gap:6px}
+  .sf-signedas{margin-bottom:12px}
+  .sf-spin{width:64px;height:64px;margin-bottom:12px}
+  .sf-spin .core{inset:9px}
+  .sf-spin .core svg{width:24px;height:24px}
+  .sf-lsteps{margin:12px 0 2px;gap:6px}
+  .sf-ls{padding:6px 12px}
+  .sf-cancel{margin-top:12px}
+  .sf-erric{display:none}
+  .sf-errhead{margin-bottom:10px}
+  .sf-alert{margin-bottom:10px;padding:10px 12px}
+  .sf-errcode{margin-bottom:12px}
+  .sf-errcode pre{padding:8px 12px;line-height:1.5}
+  .sf-stack{gap:8px}
+  .sf-support{margin-top:8px}
+  .sf-okic{width:44px;height:44px;margin-bottom:10px}
+  .sf-betarow{margin-top:10px}
+}
+/* ---- very short windows (200 % = 720x450, 410 px under the title bar): only what is needed to act */
+@media (max-height:520px){
+  #mm-signin{padding:6px 12px 8px}
+  .sf-brand,.sf-below,.sf-linkart,.sf-perks,.sf-lsteps,.sf-meter,.sf-support,.sf-grace p{display:none}
+  #mm-signin[data-tall="1"] .sf-h p{display:none}
+  .sf-formmsg .sf-alert{padding:6px 8px;margin-bottom:6px}
+  .sf-formmsg .sf-alert>svg{display:none}
+  .sf-formmsg .sf-alert .at{font-size:12px;line-height:1.35}
+  .sf-card h1{font-size:17px}
+  .sf-h{padding:10px 20px 0}
+  .sf-h p,.sf-sub{font-size:12.5px;margin-top:2px}
+  .sf-b{padding:10px 20px 10px}
+  .sf-b.sf-top{padding-top:12px}
+  .sf-f{padding:5px 20px;font-size:12.5px}
+  .sf-btn{min-height:34px;font-size:13px}
+  .sf-btn svg{width:16px;height:16px}
+  .sf-inp input{height:34px;font-size:13px}
+  .sf-eye{top:1px}
+  .sf-or{margin:8px 0}
+  .sf-field{margin-bottom:7px}
+  .sf-field label{margin-bottom:3px;font-size:12.5px}
+  .sf-actions{margin-top:10px}
+  .sf-hint{margin-top:4px;font-size:11.5px}
+  .sf-steps{margin-bottom:8px}
+  .sf-req{margin-bottom:8px}
+  .sf-signedas{margin-bottom:10px;padding:6px 10px}
+  .sf-spin{width:52px;height:52px;margin-bottom:8px}
+  .sf-spin .core{inset:8px}
+  .sf-cancel{margin-top:10px}
+  .sf-alert{padding:8px 10px;gap:9px;margin-bottom:8px}
+  .sf-alert .at{font-size:13px}
+  .sf-alert .ad{font-size:12.5px;line-height:1.4}
+  .sf-errcode{margin-bottom:8px}
+  .sf-errcode .eh{padding:3px 4px 3px 10px;font-size:10.5px}
+  .sf-errcode pre{padding:6px 10px;font-size:11px;line-height:1.45;max-height:76px;overflow:auto}   /* 4 lines show; the rest scrolls, Copy error takes all of it */
+  #mm-signin[data-view="error"] .sf-b.sf-top{padding-top:8px}
+  /* error cards carry the longest text and up to three buttons: a short window is still wide (200 % = 720 px),
+     so the card widens instead of growing taller (fewer wrapped lines, button labels on one line) */
+  #mm-signin[data-view="error"] .sf-card{width:min(540px,100%)}
+  .sf-alert .ad{margin-top:1px}
+  .sf-stack{gap:6px}
+  .sf-okic{display:none}
+  .sf-betarow{margin-top:5px}
+  .sf-beta-note{font-size:11.5px}
+  .sf-grace{margin-top:8px;padding-top:8px}
+  .sf-upd{margin-top:8px}
+  .sf-note{margin-bottom:8px;padding:6px 10px;font-size:12.5px}
+  .sf-errhead{margin-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){ .sf-card{animation:none} .sf-spin .ring,.sf-ls.act .d{animation-duration:2.4s} }

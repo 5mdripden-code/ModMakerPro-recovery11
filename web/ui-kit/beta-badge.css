@@ -1,0 +1,14 @@
+/* 1.7.6 shared Beta badge + "Beta: still being tested" note (Jay, Dec 14 2026, 5:10 PM PT).
+   Rule: every newly added tool wears a small "Beta" badge on its top tab and a one-line note at the top of its
+   panel, until Jay says to remove it. This file is the ONE look for both, used by every place (helpers and the
+   list of places: beta-badge.js). Orange reference look (discord-gate.css): #f97316 accent, soft orange text.
+   Sizes are in px like the other tab pills (.mt .soon / .mt .new), so the badge scales with them at 50-200 %.
+   Not scoped under a tool id on purpose: tabs, tiles and panels of different tools share it. */
+.mm-beta{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;font-family:inherit;font-size:9.5px;font-weight:800;font-style:normal;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;text-decoration:none;color:#fdba74;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.55);border-radius:6px;padding:1px 6px;white-space:nowrap;vertical-align:middle}
+.mm-beta[hidden]{display:none!important}
+/* a tab that wears the Beta badge shows no "New" / "Soon" pill next to it (Beta replaces them) */
+.mm-beta-on>.new,.mm-beta-on>.soon{display:none!important}
+/* the one-line note: a small orange dot, then the words */
+.mm-beta-note{display:inline-flex;align-items:center;gap:7px;flex:none;box-sizing:border-box;margin:0;font-family:inherit;font-size:12px;font-weight:600;font-style:normal;letter-spacing:0;line-height:1.35;text-transform:none;color:#fdba74;white-space:nowrap;vertical-align:middle}
+.mm-beta-note::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#f97316;box-shadow:0 0 6px rgba(249,115,22,.6)}
+.mm-beta-note[hidden]{display:none!important}

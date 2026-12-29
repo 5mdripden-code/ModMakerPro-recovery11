@@ -1,0 +1,33 @@
+/* 1.8.2 Muzzle flash texture (tracers/muzzle-texswap.js). Scoped to .mzt / #mzt-*; uses the kit's tokens so the reskin applies. */
+.mzt{display:flex;flex-direction:column;gap:8px;margin-top:6px;padding-top:8px;border-top:1px solid var(--edge,rgba(255,255,255,.08))}
+.mzt.mzt-off{opacity:.45}
+.mzt-tiles{display:flex;flex-wrap:wrap;gap:5px}
+.mzt-tile{display:flex;flex-direction:column;align-items:center;gap:3px;width:54px;padding:5px 3px 4px;border-radius:8px;cursor:pointer;
+  background:var(--raise,rgba(255,255,255,.04));border:1px solid var(--edge,rgba(255,255,255,.08));color:var(--muted);font:inherit}
+.mzt-tile:hover{background:var(--raise-hi,rgba(255,255,255,.07));color:var(--text)}
+.mzt-tile.on{background:var(--accent-soft,rgba(212,215,221,.12));border-color:var(--accent-edge,rgba(212,215,221,.45));color:var(--text)}
+.mzt-tile b{font-size:11px;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50px}
+.mzt-pic{position:relative;display:block;width:36px;height:36px;border-radius:6px;overflow:hidden;background:#18181c}
+.mzt-pic>i,.mzt-sw>i{position:absolute;inset:0;background-size:contain;background-position:center;background-repeat:no-repeat;font-style:normal}
+.mzt-pic>img,.mzt-sw>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mzt-pic.mzt-stock>i{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--dim,#8a8f98)}
+.mzt-png .mzt-pic.mzt-stock>i{font-size:18px}
+.mzt-tint{-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-mode:luminance;mask-mode:luminance}
+.mzt-now{display:flex;align-items:center;gap:10px}
+.mzt-sw{position:relative;flex:none;width:48px;height:48px;border-radius:8px;overflow:hidden;background:#18181c;border:1px solid var(--edge,rgba(255,255,255,.08))}
+.mzt-sw.mzt-stock{display:flex;align-items:center;justify-content:center}
+.mzt-sw.mzt-stock>b{font-size:11px;color:var(--dim,#8a8f98)}
+.mzt-sw>.mzt-wait{background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:mzt-wait 1s linear infinite}
+@keyframes mzt-wait{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.mzt-name{display:flex;flex-direction:column;min-width:0}
+.mzt-name b{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mzt-name small{font-size:11.5px;color:var(--dim,#8a8f98)}
+.mzt-opt{min-height:30px}
+/* 1.8.3: one Texture Library button in place of the tile row */
+.mzt-lib{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:4px 12px 4px 4px;border-radius:11px;cursor:pointer;text-align:left;font:inherit;color:var(--text);
+  background:var(--raise,rgba(255,255,255,.04));border:1px solid var(--edge,rgba(255,255,255,.08))}
+.mzt-lib:hover{border-color:var(--accent-edge,#f97316);background:var(--raise-hi,rgba(255,255,255,.07))}
+.mzt-lib:focus-visible{outline:2px solid var(--accent-edge,#f97316);outline-offset:2px}
+.mzt-lib .mzt-name{flex:1 1 auto}
+.mzt-lib em{font-style:normal;font-weight:600;font-size:12px;color:var(--accent,#f97316);white-space:nowrap}

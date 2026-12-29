@@ -1,0 +1,317 @@
+{
+ "version": 1,
+ "about": "One source of truth for every slider's range, step and default, in the units the page shows. The page reads controls.js (written from this file by `python -m modmaker.controls --write-js`), the host defaults and clamps from this file, and tests/test_controls_schema.py fails when any other copy drifts. `default` is what a new design starts with and exports; `neutral` (when given) is the engine template value the slider marks.",
+ "changed1_2_0": {
+  "particle-size": {
+   "was": {
+    "min": 0.25,
+    "max": 2,
+    "step": 0.05,
+    "default": 0.55
+   },
+   "why": "Jay: particles smaller and capped smaller. Stock blood sprites are 0.12-0.40 m."
+  },
+  "glitter-size": {
+   "was": {
+    "max": 200,
+    "default": 100
+   },
+   "why": "Same. 60 % puts glitter at about stock blood-mist scale (0.37 m)."
+  },
+  "smoke-size": {
+   "was": {
+    "max": 200
+   },
+   "why": "GPU cap: 200 % made 3.9 m smoke sprites, bigger than the game's own 3.3 m billows."
+  }
+ },
+ "controls": {
+  "sign-scale": {
+   "min": 50,
+   "max": 200,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  },
+  "smoke-size": {
+   "min": 5,
+   "max": 250,
+   "step": 1,
+   "default": 70,
+   "unit": "%",
+   "neutral": 100
+  },
+  "smoke-opacity": {
+   "min": 25,
+   "max": 100,
+   "step": 1,
+   "default": 38,
+   "unit": "%",
+   "neutral": 100
+  },
+  "smoke-glow": {
+   "min": 0.3,
+   "max": 0.4,
+   "step": 0.05,
+   "default": 0.4,
+   "unit": "×"
+  },
+  "flash-strength": {
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  },
+  "particle-size": {
+   "min": 0.1,
+   "max": 0.8,
+   "step": 0.02,
+   "default": 0.3,
+   "unit": "m"
+  },
+  "particle-size-var": {
+   "min": 0,
+   "max": 0.9,
+   "step": 0.05,
+   "default": 0.3,
+   "unit": ""
+  },
+  "particle-speed": {
+   "min": 0.1,
+   "max": 3,
+   "step": 0.1,
+   "default": 1,
+   "unit": "×"
+  },
+  "particle-spread": {
+   "min": 20,
+   "max": 360,
+   "step": 10,
+   "default": 140,
+   "unit": "°"
+  },
+  "particle-gravity": {
+   "min": 0,
+   "max": 2,
+   "step": 0.1,
+   "default": 1,
+   "unit": "×"
+  },
+  "particle-spin": {
+   "min": 0,
+   "max": 540,
+   "step": 10,
+   "default": 360,
+   "unit": "°/s"
+  },
+  "particle-opacity": {
+   "min": 40,
+   "max": 100,
+   "step": 1,
+   "default": 100,
+   "unit": "%"
+  },
+  "particle-flow": {
+   "min": 10,
+   "max": 200,
+   "step": 1,
+   "default": 100,
+   "unit": "%"
+  },
+  "picture-spread": {
+   "min": 25,
+   "max": 300,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  },
+  "picture-speed": {
+   "min": 20,
+   "max": 120,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  },
+  "picture-gravity": {
+   "min": -100,
+   "max": 100,
+   "step": 5,
+   "default": 0,
+   "unit": "%"
+  },
+  "picture-drag": {
+   "min": 25,
+   "max": 300,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  },
+  "picture-life": {
+   "min": 50,
+   "max": 200,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  },
+  "picture-fade": {
+   "min": 0,
+   "max": 90,
+   "step": 5,
+   "default": 0,
+   "unit": "%"
+  },
+  "picture-flip": {
+   "min": 0,
+   "max": 360,
+   "step": 15,
+   "default": 0,
+   "unit": "°/s"
+  },
+  "pictureThrowM": {
+   "min": 0.2,
+   "max": 4,
+   "step": 0.1,
+   "default": 1,
+   "unit": "m"
+  },
+  "spark-spread": {
+   "min": 20,
+   "max": 360,
+   "step": 5,
+   "default": 360,
+   "unit": "°"
+  },
+  "sparkThrowM": {
+   "min": 0.3,
+   "max": 4,
+   "step": 0.1,
+   "default": 2.5,
+   "unit": "m"
+  },
+  "spark-fall": {
+   "min": 0,
+   "max": 3,
+   "step": 0.1,
+   "default": 0.5,
+   "unit": "×",
+   "neutral": 1
+  },
+  "spark-length": {
+   "min": 30,
+   "max": 250,
+   "step": 1,
+   "default": 130,
+   "unit": "%",
+   "neutral": 100
+  },
+  "spark-amount": {
+   "min": 10,
+   "max": 200,
+   "step": 1,
+   "default": 100,
+   "unit": "%"
+  },
+  "spark-speed": {
+   "min": 50,
+   "max": 200,
+   "step": 1,
+   "default": 100,
+   "unit": "%"
+  },
+  "spark-drag": {
+   "min": 0.2,
+   "max": 2,
+   "step": 0.05,
+   "default": 1,
+   "unit": "×"
+  },
+  "spark-glow": {
+   "min": 0.5,
+   "max": 2,
+   "step": 0.1,
+   "default": 1,
+   "unit": "×"
+  },
+  "glitter-amount": {
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "default": 100,
+   "unit": "%"
+  },
+  "glitter-size": {
+   "min": 20,
+   "max": 100,
+   "step": 1,
+   "default": 60,
+   "unit": "%",
+   "neutral": 100
+  },
+  "timing-hang": {
+   "min": 50,
+   "max": 200,
+   "step": 1,
+   "default": 100,
+   "unit": "%"
+  },
+  "timing-drift": {
+   "min": 30,
+   "max": 150,
+   "step": 1,
+   "default": 100,
+   "unit": "%"
+  },
+  "timing-rise": {
+   "min": 0,
+   "max": 200,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  },
+  "sign-opacity": {
+   "min": 10,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  },
+  "flash-size": {
+   "min": 25,
+   "max": 250,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  },
+  "extra-sprite-size": {
+   "min": 25,
+   "max": 250,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  },
+  "spark-opacity": {
+   "min": 10,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  },
+  "glitter-opacity": {
+   "min": 10,
+   "max": 100,
+   "step": 5,
+   "default": 100,
+   "unit": "%"
+  }
+ },
+ "changed1_2_5": {
+  "smoke-size": {
+   "was": {
+    "min": 10,
+    "max": 150
+   },
+   "why": "Jay 2026-11-04: Smoke size 5-250 %. Sprites stay inside the 3.5 m GPU cap; past it the cloud spreads wider (no extra particles). killfx gets 0.1-2.0, the host scales the rest."
+  }
+ }
+}

@@ -1,0 +1,298 @@
+"""ModMaker app version (dotted numbers). The updater compares this with latest.json.
+
+The product, company and copyright here are what every Windows file shows in its
+version resource: the launcher (packaging/write_version_info.py), the PyInstaller exes
+(packaging/modmaker.spec) and the setup (packaging/modmaker.iss via build_win.ps1).
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('ModMaker app version (dotted numbers). The updater compares this with latest.json.\n\nThe product, company and copyright here are what every Windows file shows in its\nversion resource: the launcher (packaging/write_version_info.py), the PyInstaller exes\n(packaging/modmaker.spec) and the setup (packaging/modmaker.iss via build_win.ps1).\n')
+              4 STORE_NAME               0 (__doc__)
+
+  7           6 LOAD_CONST               1 ('1.9.3')
+              8 STORE_NAME               1 (APP_VERSION)
+
+ 10          10 LOAD_NAME                1 (APP_VERSION)
+             12 STORE_NAME               2 (APP_VERSION_LABEL)
+
+ 11          14 LOAD_CONST               2 ('ModMaker Pro')
+             16 STORE_NAME               3 (APP_PRODUCT)
+
+ 12          18 LOAD_CONST               3 ('StreamProofed')
+             20 STORE_NAME               4 (APP_COMPANY)
+
+ 13          22 LOAD_CONST               4 ('Copyright 2026 StreamProofed')
+             24 STORE_NAME               5 (APP_COPYRIGHT)
+
+ 16          26 LOAD_NAME                1 (APP_VERSION)
+             28 BUILD_TUPLE              1
+             30 LOAD_CONST               5 ('version')
+             32 LOAD_NAME                6 (str)
+             34 LOAD_CONST               6 ('return')
+             36 LOAD_NAME                6 (str)
+             38 BUILD_TUPLE              4
+             40 LOAD_CONST               7 (<code object server_version at 0x000001EFB872FC50, file "modmaker\version.py", line 16>)
+             42 MAKE_FUNCTION            5 (defaults, annotations)
+             44 STORE_NAME               7 (server_version)
+
+ 27          46 PUSH_NULL
+             48 LOAD_NAME                7 (server_version)
+             50 CALL                     0
+             58 STORE_NAME               8 (SERVER_VERSION)
+
+ 30          60 LOAD_NAME                1 (APP_VERSION)
+             62 BUILD_TUPLE              1
+             64 LOAD_CONST               5 ('version')
+             66 LOAD_NAME                6 (str)
+             68 LOAD_CONST               6 ('return')
+             70 LOAD_NAME                6 (str)
+             72 BUILD_TUPLE              4
+             74 LOAD_CONST               8 (<code object version_quad at 0x000001EFB8C64850, file "modmaker\version.py", line 30>)
+             76 MAKE_FUNCTION            5 (defaults, annotations)
+             78 STORE_NAME               9 (version_quad)
+             80 RETURN_CONST             9 (None)
+
+Disassembly of <code object server_version at 0x000001EFB872FC50, file "modmaker\version.py", line 16>:
+ 16           0 RESUME                   0
+
+ 23           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (version)
+             14 CALL                     1
+             22 LOAD_ATTR                3 (NULL|self + split)
+             42 LOAD_CONST               1 ('.')
+             44 CALL                     1
+             52 GET_ITER
+             54 LOAD_FAST_AND_CLEAR      1 (p)
+             56 SWAP                     2
+             58 BUILD_LIST               0
+             60 SWAP                     2
+        >>   62 FOR_ITER                28 (to 122)
+             66 STORE_FAST               1 (p)
+             68 LOAD_FAST                1 (p)
+             70 LOAD_CONST               2 ('')
+             72 COMPARE_OP              55 (!=)
+             76 POP_JUMP_IF_TRUE         1 (to 80)
+             78 JUMP_BACKWARD            9 (to 62)
+        >>   80 LOAD_GLOBAL              1 (NULL + str)
+             90 LOAD_GLOBAL              5 (NULL + int)
+            100 LOAD_FAST                1 (p)
+            102 CALL                     1
+            110 CALL                     1
+            118 LIST_APPEND              2
+            120 JUMP_BACKWARD           30 (to 62)
+        >>  122 END_FOR
+            124 SWAP                     2
+            126 STORE_FAST               1 (p)
+            128 LOAD_CONST               3 (None)
+            130 LOAD_CONST               4 (3)
+            132 BINARY_SLICE
+            134 STORE_FAST               2 (parts)
+
+ 24         136 LOAD_CONST               1 ('.')
+            138 LOAD_ATTR                7 (NULL|self + join)
+            158 LOAD_FAST                2 (parts)
+            160 LOAD_CONST               5 ('0')
+            162 BUILD_LIST               1
+            164 LOAD_CONST               4 (3)
+            166 LOAD_GLOBAL              9 (NULL + len)
+            176 LOAD_FAST                2 (parts)
+            178 CALL                     1
+            186 BINARY_OP               10 (-)
+            190 BINARY_OP                5 (*)
+            194 BINARY_OP                0 (+)
+            198 CALL                     1
+            206 RETURN_VALUE
+        >>  208 SWAP                     2
+            210 POP_TOP
+
+ 23         212 SWAP                     2
+            214 STORE_FAST               1 (p)
+            216 RERAISE                  0
+ExceptionTable:
+  58 to 76 -> 208 [2]
+  80 to 122 -> 208 [2]
+
+Disassembly of <code object version_quad at 0x000001EFB8C64850, file "modmaker\version.py", line 30>:
+ 30           0 RESUME                   0
+
+ 32           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (version)
+             14 CALL                     1
+             22 LOAD_ATTR                3 (NULL|self + split)
+             42 LOAD_CONST               1 ('.')
+             44 CALL                     1
+             52 GET_ITER
+             54 LOAD_FAST_AND_CLEAR      1 (p)
+             56 SWAP                     2
+             58 BUILD_LIST               0
+             60 SWAP                     2
+        >>   62 FOR_ITER                28 (to 122)
+             66 STORE_FAST               1 (p)
+             68 LOAD_FAST                1 (p)
+             70 LOAD_CONST               2 ('')
+             72 COMPARE_OP              55 (!=)
+             76 POP_JUMP_IF_TRUE         1 (to 80)
+             78 JUMP_BACKWARD            9 (to 62)
+        >>   80 LOAD_GLOBAL              1 (NULL + str)
+             90 LOAD_GLOBAL              5 (NULL + int)
+            100 LOAD_FAST                1 (p)
+            102 CALL                     1
+            110 CALL                     1
+            118 LIST_APPEND              2
+            120 JUMP_BACKWARD           30 (to 62)
+        >>  122 END_FOR
+            124 SWAP                     2
+            126 STORE_FAST               1 (p)
+            128 LOAD_CONST               3 (None)
+            130 LOAD_CONST               4 (4)
+            132 BINARY_SLICE
+            134 STORE_FAST               2 (parts)
+
+ 33         136 LOAD_CONST               1 ('.')
+            138 LOAD_ATTR                7 (NULL|self + join)
+            158 LOAD_FAST                2 (parts)
+            160 LOAD_CONST               5 ('0')
+            162 BUILD_LIST               1
+            164 LOAD_CONST               4 (4)
+            166 LOAD_GLOBAL              9 (NULL + len)
+            176 LOAD_FAST                2 (parts)
+            178 CALL                     1
+            186 BINARY_OP               10 (-)
+            190 BINARY_OP                5 (*)
+            194 BINARY_OP                0 (+)
+            198 CALL                     1
+            206 RETURN_VALUE
+        >>  208 SWAP                     2
+            210 POP_TOP
+
+ 32         212 SWAP                     2
+            214 STORE_FAST               1 (p)
+            216 RERAISE                  0
+ExceptionTable:
+  58 to 76 -> 208 [2]
+  80 to 122 -> 208 [2]
+
+======================================================================
+NESTED: server_version
+======================================================================
+ 16           0 RESUME                   0
+
+ 23           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (version)
+             14 CALL                     1
+             22 LOAD_ATTR                3 (NULL|self + split)
+             42 LOAD_CONST               1 ('.')
+             44 CALL                     1
+             52 GET_ITER
+             54 LOAD_FAST_AND_CLEAR      1 (p)
+             56 SWAP                     2
+             58 BUILD_LIST               0
+             60 SWAP                     2
+        >>   62 FOR_ITER                28 (to 122)
+             66 STORE_FAST               1 (p)
+             68 LOAD_FAST                1 (p)
+             70 LOAD_CONST               2 ('')
+             72 COMPARE_OP              55 (!=)
+             76 POP_JUMP_IF_TRUE         1 (to 80)
+             78 JUMP_BACKWARD            9 (to 62)
+        >>   80 LOAD_GLOBAL              1 (NULL + str)
+             90 LOAD_GLOBAL              5 (NULL + int)
+            100 LOAD_FAST                1 (p)
+            102 CALL                     1
+            110 CALL                     1
+            118 LIST_APPEND              2
+            120 JUMP_BACKWARD           30 (to 62)
+        >>  122 END_FOR
+            124 SWAP                     2
+            126 STORE_FAST               1 (p)
+            128 LOAD_CONST               3 (None)
+            130 LOAD_CONST               4 (3)
+            132 BINARY_SLICE
+            134 STORE_FAST               2 (parts)
+
+ 24         136 LOAD_CONST               1 ('.')
+            138 LOAD_ATTR                7 (NULL|self + join)
+            158 LOAD_FAST                2 (parts)
+            160 LOAD_CONST               5 ('0')
+            162 BUILD_LIST               1
+            164 LOAD_CONST               4 (3)
+            166 LOAD_GLOBAL              9 (NULL + len)
+            176 LOAD_FAST                2 (parts)
+            178 CALL                     1
+            186 BINARY_OP               10 (-)
+            190 BINARY_OP                5 (*)
+            194 BINARY_OP                0 (+)
+            198 CALL                     1
+            206 RETURN_VALUE
+        >>  208 SWAP                     2
+            210 POP_TOP
+
+ 23         212 SWAP                     2
+            214 STORE_FAST               1 (p)
+            216 RERAISE                  0
+ExceptionTable:
+  58 to 76 -> 208 [2]
+  80 to 122 -> 208 [2]
+
+======================================================================
+NESTED: version_quad
+======================================================================
+ 30           0 RESUME                   0
+
+ 32           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (version)
+             14 CALL                     1
+             22 LOAD_ATTR                3 (NULL|self + split)
+             42 LOAD_CONST               1 ('.')
+             44 CALL                     1
+             52 GET_ITER
+             54 LOAD_FAST_AND_CLEAR      1 (p)
+             56 SWAP                     2
+             58 BUILD_LIST               0
+             60 SWAP                     2
+        >>   62 FOR_ITER                28 (to 122)
+             66 STORE_FAST               1 (p)
+             68 LOAD_FAST                1 (p)
+             70 LOAD_CONST               2 ('')
+             72 COMPARE_OP              55 (!=)
+             76 POP_JUMP_IF_TRUE         1 (to 80)
+             78 JUMP_BACKWARD            9 (to 62)
+        >>   80 LOAD_GLOBAL              1 (NULL + str)
+             90 LOAD_GLOBAL              5 (NULL + int)
+            100 LOAD_FAST                1 (p)
+            102 CALL                     1
+            110 CALL                     1
+            118 LIST_APPEND              2
+            120 JUMP_BACKWARD           30 (to 62)
+        >>  122 END_FOR
+            124 SWAP                     2
+            126 STORE_FAST               1 (p)
+            128 LOAD_CONST               3 (None)
+            130 LOAD_CONST               4 (4)
+            132 BINARY_SLICE
+            134 STORE_FAST               2 (parts)
+
+ 33         136 LOAD_CONST               1 ('.')
+            138 LOAD_ATTR                7 (NULL|self + join)
+            158 LOAD_FAST                2 (parts)
+            160 LOAD_CONST               5 ('0')
+            162 BUILD_LIST               1
+            164 LOAD_CONST               4 (4)
+            166 LOAD_GLOBAL              9 (NULL + len)
+            176 LOAD_FAST                2 (parts)
+            178 CALL                     1
+            186 BINARY_OP               10 (-)
+            190 BINARY_OP                5 (*)
+            194 BINARY_OP                0 (+)
+            198 CALL                     1
+            206 RETURN_VALUE
+        >>  208 SWAP                     2
+            210 POP_TOP
+
+ 32         212 SWAP                     2
+            214 STORE_FAST               1 (p)
+            216 RERAISE                  0
+ExceptionTable:
+  58 to 76 -> 208 [2]
+  80 to 122 -> 208 [2]

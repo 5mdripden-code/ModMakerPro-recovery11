@@ -1,0 +1,161 @@
+"""The free-trial sentences the app shows. The Worker sends the same words.
+
+The length is the Worker setting MODMAKER_TRIAL_MS (default 2 hours). These two
+sentences are the default. A different length uses the same shape with that length.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('The free-trial sentences the app shows. The Worker sends the same words.\n\nThe length is the Worker setting MODMAKER_TRIAL_MS (default 2 hours). These two\nsentences are the default. A different length uses the same shape with that length.\n')
+              4 STORE_NAME               0 (__doc__)
+
+  7           6 LOAD_CONST               1 ('Your 2 free hours are up. Pick a plan to keep exporting.')
+              8 STORE_NAME               1 (ENDED)
+
+  8          10 LOAD_CONST               2 ('Connect to the internet to use your free trial.')
+             12 STORE_NAME               2 (OFFLINE)
+
+  9          14 LOAD_CONST               3 ('Start your 2-hour trial to export.')
+             16 STORE_NAME               3 (START)
+
+ 12          18 LOAD_CONST               4 ('minutes')
+             20 LOAD_NAME                4 (int)
+             22 LOAD_CONST               5 ('return')
+             24 LOAD_NAME                5 (str)
+             26 BUILD_TUPLE              4
+             28 LOAD_CONST               6 (<code object left at 0x000001EFB8A83E50, file "modmaker\trial_copy.py", line 12>)
+             30 MAKE_FUNCTION            4 (annotations)
+             32 STORE_NAME               6 (left)
+
+ 16          34 LOAD_CONST              10 ((2,))
+             36 LOAD_CONST               7 ('hours')
+             38 LOAD_NAME                7 (float)
+             40 LOAD_CONST               5 ('return')
+             42 LOAD_NAME                5 (str)
+             44 BUILD_TUPLE              4
+             46 LOAD_CONST               8 (<code object ended at 0x000001EFB8A965B0, file "modmaker\trial_copy.py", line 16>)
+             48 MAKE_FUNCTION            5 (defaults, annotations)
+             50 STORE_NAME               8 (ended)
+             52 RETURN_CONST             9 (None)
+
+Disassembly of <code object left at 0x000001EFB8A83E50, file "modmaker\trial_copy.py", line 12>:
+ 12           0 RESUME                   0
+
+ 13           2 LOAD_CONST               1 ('Free trial: ')
+              4 LOAD_GLOBAL              1 (NULL + int)
+             14 LOAD_FAST                0 (minutes)
+             16 CALL                     1
+             24 FORMAT_VALUE             0
+             26 LOAD_CONST               2 (' min left')
+             28 BUILD_STRING             3
+             30 RETURN_VALUE
+
+Disassembly of <code object ended at 0x000001EFB8A965B0, file "modmaker\trial_copy.py", line 16>:
+ 16           0 RESUME                   0
+
+ 17           2 LOAD_FAST                0 (hours)
+              4 LOAD_CONST               1 (2)
+              6 COMPARE_OP              40 (==)
+             10 POP_JUMP_IF_FALSE        6 (to 24)
+
+ 18          12 LOAD_GLOBAL              0 (ENDED)
+             22 RETURN_VALUE
+
+ 19     >>   24 LOAD_FAST                0 (hours)
+             26 LOAD_CONST               2 (1)
+             28 COMPARE_OP              40 (==)
+             32 POP_JUMP_IF_FALSE        1 (to 36)
+
+ 20          34 RETURN_CONST             3 ('Your 1 free hour is up. Pick a plan to keep exporting.')
+
+ 21     >>   36 LOAD_GLOBAL              3 (NULL + float)
+             46 LOAD_FAST                0 (hours)
+             48 CALL                     1
+             56 LOAD_ATTR                5 (NULL|self + is_integer)
+             76 CALL                     0
+             84 POP_JUMP_IF_FALSE       20 (to 126)
+             86 LOAD_GLOBAL              7 (NULL + str)
+             96 LOAD_GLOBAL              9 (NULL + int)
+            106 LOAD_FAST                0 (hours)
+            108 CALL                     1
+            116 CALL                     1
+            124 JUMP_FORWARD            29 (to 184)
+        >>  126 LOAD_GLOBAL              7 (NULL + str)
+            136 LOAD_GLOBAL             11 (NULL + round)
+            146 LOAD_GLOBAL              3 (NULL + float)
+            156 LOAD_FAST                0 (hours)
+            158 CALL                     1
+            166 LOAD_CONST               2 (1)
+            168 CALL                     2
+            176 CALL                     1
+        >>  184 STORE_FAST               1 (label)
+
+ 22         186 LOAD_CONST               4 ('Your ')
+            188 LOAD_FAST                1 (label)
+            190 FORMAT_VALUE             0
+            192 LOAD_CONST               5 (' free hours are up. Pick a plan to keep exporting.')
+            194 BUILD_STRING             3
+            196 RETURN_VALUE
+
+======================================================================
+NESTED: left
+======================================================================
+ 12           0 RESUME                   0
+
+ 13           2 LOAD_CONST               1 ('Free trial: ')
+              4 LOAD_GLOBAL              1 (NULL + int)
+             14 LOAD_FAST                0 (minutes)
+             16 CALL                     1
+             24 FORMAT_VALUE             0
+             26 LOAD_CONST               2 (' min left')
+             28 BUILD_STRING             3
+             30 RETURN_VALUE
+
+======================================================================
+NESTED: ended
+======================================================================
+ 16           0 RESUME                   0
+
+ 17           2 LOAD_FAST                0 (hours)
+              4 LOAD_CONST               1 (2)
+              6 COMPARE_OP              40 (==)
+             10 POP_JUMP_IF_FALSE        6 (to 24)
+
+ 18          12 LOAD_GLOBAL              0 (ENDED)
+             22 RETURN_VALUE
+
+ 19     >>   24 LOAD_FAST                0 (hours)
+             26 LOAD_CONST               2 (1)
+             28 COMPARE_OP              40 (==)
+             32 POP_JUMP_IF_FALSE        1 (to 36)
+
+ 20          34 RETURN_CONST             3 ('Your 1 free hour is up. Pick a plan to keep exporting.')
+
+ 21     >>   36 LOAD_GLOBAL              3 (NULL + float)
+             46 LOAD_FAST                0 (hours)
+             48 CALL                     1
+             56 LOAD_ATTR                5 (NULL|self + is_integer)
+             76 CALL                     0
+             84 POP_JUMP_IF_FALSE       20 (to 126)
+             86 LOAD_GLOBAL              7 (NULL + str)
+             96 LOAD_GLOBAL              9 (NULL + int)
+            106 LOAD_FAST                0 (hours)
+            108 CALL                     1
+            116 CALL                     1
+            124 JUMP_FORWARD            29 (to 184)
+        >>  126 LOAD_GLOBAL              7 (NULL + str)
+            136 LOAD_GLOBAL             11 (NULL + round)
+            146 LOAD_GLOBAL              3 (NULL + float)
+            156 LOAD_FAST                0 (hours)
+            158 CALL                     1
+            166 LOAD_CONST               2 (1)
+            168 CALL                     2
+            176 CALL                     1
+        >>  184 STORE_FAST               1 (label)
+
+ 22         186 LOAD_CONST               4 ('Your ')
+            188 LOAD_FAST                1 (label)
+            190 FORMAT_VALUE             0
+            192 LOAD_CONST               5 (' free hours are up. Pick a plan to keep exporting.')
+            194 BUILD_STRING             3
+            196 RETURN_VALUE

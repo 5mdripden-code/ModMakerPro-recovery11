@@ -1,0 +1,20 @@
+/* 1.9.2 (app-192.js): the finished looks for the first pack, and the refer line after an export. In the app's own surfaces and orange. */
+.first192{margin:8px 0 12px;padding:12px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent-edge)}
+.first192[hidden]{display:none}
+.f192-h{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text-2)}
+.f192-h>span{flex:1;min-width:0}
+.f192-h b{color:var(--text);font-weight:700}
+.f192-x{flex:none;min-height:24px;padding:0 6px;border:0;background:none;color:var(--dim);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer}
+.f192-x:hover{color:var(--text)}
+.f192-r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.f192-r button{display:flex;flex-direction:column;gap:6px;padding:4px 4px 7px;border:1px solid var(--edge);border-radius:10px;background:rgba(0,0,0,.28);color:var(--text);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer}
+.f192-r img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:7px;background:#15181f}
+.f192-r button:hover:not(:disabled){border-color:var(--accent-edge)}
+.f192-r button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.f192-r button:disabled{cursor:default;opacity:.7}
+.f192-b{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:12.5px;color:var(--text-2)}
+.first192 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.refer192{margin:12px 0 0;font-size:12.5px;line-height:1.45;color:var(--dim)}
+.refer192 .link{font-size:inherit}
+#dlg-xr:not([data-state="pass"]) .refer192{display:none}
+@media (max-width:1100px){.f192-r{grid-template-columns:repeat(2,minmax(0,1fr))}}

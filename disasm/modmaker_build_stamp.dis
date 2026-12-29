@@ -1,0 +1,8 @@
+  0           0 RESUME                   0
+
+  2           2 LOAD_CONST               0 (False)
+              4 STORE_NAME               0 (TEST_BUILD)
+
+  3           6 LOAD_CONST               1 ('10aec15cdaf1841de585e68bdbe128fc62b77382')
+              8 STORE_NAME               1 (SOURCE_COMMIT)
+             10 RETURN_CONST             2 (None)

@@ -1,0 +1,27 @@
+/* 1.9.1: the congratulations card (a new key, the free 2 hours): one column in the middle under the SP crest. The card, its button, the clock and the
+   chip are the kit's own (discord-gate.css, app.css); the ring is the closed ring of the loading screen (its geometry and colours, index.html). */
+.cg-card{display:flex;flex-direction:column;align-items:center;width:min(428px,100%);padding:30px 30px 30px;text-align:center}
+.cg-card>*{flex-shrink:0;max-width:100%}
+.cg-hero{position:relative;width:132px;height:132px;margin:0 0 18px}
+.cg-hero svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cg-ring,.cg-soft{fill:none;stroke:#fa8229;stroke-width:3.5}
+.cg-soft{stroke:rgba(249,115,22,.75);filter:blur(4px)}
+.cg-glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.22),rgba(249,115,22,0) 68%)}
+.cg-hero img{position:absolute;inset:0;margin:auto;width:88px;height:auto}
+.cg-plan{margin:0 0 12px}
+.cg-plan span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cg-plan .dot{flex:none}
+.cg-card .dg-lead{margin-bottom:20px;text-wrap:balance}
+.cg-card .dg-lead span{display:inline-block}   /* a sentence stays together where it can */
+.cg-card .dt-clock,.cg-card .dt-note{align-self:stretch}
+.cg-card .dt-clock{margin-top:0}
+.cg-card .dt-note{text-wrap:balance}
+.cg-card .dt-acts{margin:0}
+.cg-card .dg-go{width:auto;min-width:168px}
+@media (max-height:640px){
+  .cg-card{padding:18px 20px}
+  .cg-hero{width:88px;height:88px;margin-bottom:10px}
+  .cg-hero img{width:58px}
+  .cg-plan{margin-bottom:8px}
+  .cg-card .dg-lead{margin-bottom:12px}
+}

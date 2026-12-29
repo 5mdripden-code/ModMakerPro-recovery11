@@ -1,0 +1,1486 @@
+"""AI auto-settings for ModMaker via LiteLLM, schema-validated JSON.
+
+All network access uses only the Python standard library. The LiteLLM API key
+is read from the ``MM_LITELLM_KEY`` environment variable and is never logged.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('AI auto-settings for ModMaker via LiteLLM, schema-validated JSON.\n\nAll network access uses only the Python standard library. The LiteLLM API key\nis read from the ``MM_LITELLM_KEY`` environment variable and is never logged.\n')
+              6 STORE_NAME               0 (__doc__)
+
+  7           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (None)
+             12 IMPORT_NAME              1 (dataclasses)
+             14 STORE_NAME               1 (dataclasses)
+
+  8          16 LOAD_CONST               1 (0)
+             18 LOAD_CONST               2 (None)
+             20 IMPORT_NAME              2 (json)
+             22 STORE_NAME               2 (json)
+
+  9          24 LOAD_CONST               1 (0)
+             26 LOAD_CONST               2 (None)
+             28 IMPORT_NAME              3 (os)
+             30 STORE_NAME               3 (os)
+
+ 10          32 LOAD_CONST               1 (0)
+             34 LOAD_CONST               2 (None)
+             36 IMPORT_NAME              4 (re)
+             38 STORE_NAME               4 (re)
+
+ 11          40 LOAD_CONST               1 (0)
+             42 LOAD_CONST               3 (('Callable', 'Dict', 'List', 'Optional'))
+             44 IMPORT_NAME              5 (typing)
+             46 IMPORT_FROM              6 (Callable)
+             48 STORE_NAME               6 (Callable)
+             50 IMPORT_FROM              7 (Dict)
+             52 STORE_NAME               7 (Dict)
+             54 IMPORT_FROM              8 (List)
+             56 STORE_NAME               8 (List)
+             58 IMPORT_FROM              9 (Optional)
+             60 STORE_NAME               9 (Optional)
+             62 POP_TOP
+
+ 12          64 LOAD_CONST               1 (0)
+             66 LOAD_CONST               4 (('Request', 'urlopen'))
+             68 IMPORT_NAME             10 (urllib.request)
+             70 IMPORT_FROM             11 (Request)
+             72 STORE_NAME              11 (Request)
+             74 IMPORT_FROM             12 (urlopen)
+             76 STORE_NAME              12 (urlopen)
+             78 POP_TOP
+
+ 14          80 LOAD_CONST               1 (0)
+             82 LOAD_CONST               5 (('Params',))
+             84 IMPORT_NAME             13 (kfxbuilder.params)
+             86 IMPORT_FROM             14 (Params)
+             88 STORE_NAME              14 (Params)
+             90 POP_TOP
+
+ 15          92 LOAD_CONST               1 (0)
+             94 LOAD_CONST               6 (('verified_context',))
+             96 IMPORT_NAME             15 (modmaker.ssl_trust)
+             98 IMPORT_FROM             16 (verified_context)
+            100 STORE_NAME              16 (verified_context)
+            102 POP_TOP
+
+ 18         104 LOAD_CONST               7 ('color')
+            106 LOAD_CONST               8 (False)
+            108 LOAD_CONST               9 (('type', 'required'))
+            110 BUILD_CONST_KEY_MAP      2
+
+ 19         112 LOAD_CONST               7 ('color')
+            114 LOAD_CONST               8 (False)
+            116 LOAD_CONST               9 (('type', 'required'))
+            118 BUILD_CONST_KEY_MAP      2
+
+ 20         120 LOAD_CONST               7 ('color')
+            122 LOAD_CONST               8 (False)
+            124 LOAD_CONST               9 (('type', 'required'))
+            126 BUILD_CONST_KEY_MAP      2
+
+ 21         128 LOAD_CONST               7 ('color')
+            130 LOAD_CONST               8 (False)
+            132 LOAD_CONST               9 (('type', 'required'))
+            134 BUILD_CONST_KEY_MAP      2
+
+ 22         136 LOAD_CONST               7 ('color')
+            138 LOAD_CONST               8 (False)
+            140 LOAD_CONST               9 (('type', 'required'))
+            142 BUILD_CONST_KEY_MAP      2
+
+ 23         144 LOAD_CONST              10 ('float')
+            146 LOAD_CONST              11 (0.1)
+            148 LOAD_CONST              12 (2.0)
+            150 LOAD_CONST               8 (False)
+            152 LOAD_CONST              13 (('type', 'min', 'max', 'required'))
+            154 BUILD_CONST_KEY_MAP      4
+
+ 24         156 LOAD_CONST              10 ('float')
+            158 LOAD_CONST              11 (0.1)
+            160 LOAD_CONST              14 (1.0)
+            162 LOAD_CONST               8 (False)
+            164 LOAD_CONST              13 (('type', 'min', 'max', 'required'))
+            166 BUILD_CONST_KEY_MAP      4
+
+ 25         168 LOAD_CONST              10 ('float')
+            170 LOAD_CONST              15 (0.3)
+            172 LOAD_CONST              16 (2.5)
+            174 LOAD_CONST               8 (False)
+            176 LOAD_CONST              13 (('type', 'min', 'max', 'required'))
+            178 BUILD_CONST_KEY_MAP      4
+
+ 17         180 LOAD_CONST              17 (('smoke', 'sparks', 'flash', 'glitter', 'splat', 'smoke_size', 'smoke_opacity', 'spark_length'))
+            182 BUILD_CONST_KEY_MAP      8
+            184 STORE_NAME              17 (SCHEMA)
+            186 LOAD_NAME                7 (Dict)
+            188 LOAD_NAME               18 (str)
+            190 LOAD_NAME                7 (Dict)
+            192 LOAD_NAME               18 (str)
+            194 LOAD_NAME               19 (object)
+            196 BUILD_TUPLE              2
+            198 BINARY_SUBSCR
+            202 BUILD_TUPLE              2
+            204 BINARY_SUBSCR
+            208 LOAD_NAME               20 (__annotations__)
+            210 LOAD_CONST              18 ('SCHEMA')
+            212 STORE_SUBSCR
+
+ 28         216 PUSH_NULL
+            218 LOAD_NAME                4 (re)
+            220 LOAD_ATTR               42 (compile)
+            240 LOAD_CONST              19 ('^#[0-9A-Fa-f]{6}$')
+            242 CALL                     1
+            250 STORE_NAME              22 (_COLOR_RE)
+
+ 31         252 LOAD_CONST              20 ("You are a helpful assistant that configures particle effects for a GTA V firework mod. Given a description, return a single JSON object matching this schema exactly. All fields are optional; include only fields that apply. Colors must be strings in '#RRGGBB' hex format.\n\nSchema:\n- smoke: '#RRGGBB'\n- sparks: '#RRGGBB'\n- flash: '#RRGGBB'\n- glitter: '#RRGGBB'\n- splat: '#RRGGBB'\n- smoke_size: float 0.1 - 2.0\n- smoke_opacity: float 0.1 - 1.0\n- spark_length: float 0.3 - 2.5\n\nReturn only the JSON object, optionally inside a ```json fence.")
+
+ 30         254 STORE_NAME              23 (_SYSTEM_PROMPT)
+
+ 48         256 LOAD_CONST              21 ('d')
+            258 LOAD_NAME               19 (object)
+            260 LOAD_CONST              22 ('return')
+            262 LOAD_NAME                8 (List)
+            264 LOAD_NAME               18 (str)
+            266 BINARY_SUBSCR
+            270 BUILD_TUPLE              4
+            272 LOAD_CONST              23 (<code object validate_settings at 0x000001EFB8D1F7E0, file "modmaker\autosettings.py", line 48>)
+            274 MAKE_FUNCTION            4 (annotations)
+            276 STORE_NAME              24 (validate_settings)
+
+ 76         278 LOAD_CONST              24 ('text')
+            280 LOAD_NAME               18 (str)
+            282 LOAD_CONST              22 ('return')
+            284 LOAD_NAME                7 (Dict)
+            286 LOAD_NAME               18 (str)
+            288 LOAD_NAME               19 (object)
+            290 BUILD_TUPLE              2
+            292 BINARY_SUBSCR
+            296 BUILD_TUPLE              4
+            298 LOAD_CONST              25 (<code object parse_reply at 0x000001EFB8D44F70, file "modmaker\autosettings.py", line 76>)
+            300 MAKE_FUNCTION            4 (annotations)
+            302 STORE_NAME              25 (parse_reply)
+
+ 94         304 LOAD_CONST              36 (('eval-kimi-code',))
+            306 LOAD_CONST              26 ('messages')
+            308 LOAD_NAME                8 (List)
+            310 LOAD_NAME                7 (Dict)
+            312 LOAD_NAME               18 (str)
+            314 LOAD_NAME               18 (str)
+            316 BUILD_TUPLE              2
+            318 BINARY_SUBSCR
+            322 BINARY_SUBSCR
+            326 LOAD_CONST              27 ('model')
+            328 LOAD_NAME               18 (str)
+            330 LOAD_CONST              22 ('return')
+            332 LOAD_NAME               18 (str)
+            334 BUILD_TUPLE              6
+            336 LOAD_CONST              28 (<code object _default_call at 0x000001EFB8D3CDF0, file "modmaker\autosettings.py", line 94>)
+            338 MAKE_FUNCTION            5 (defaults, annotations)
+            340 STORE_NAME              26 (_default_call)
+
+129         342 LOAD_CONST              37 ((None,))
+            344 LOAD_CONST              29 ('description')
+            346 LOAD_NAME               18 (str)
+            348 LOAD_CONST              30 ('errors')
+            350 LOAD_NAME                9 (Optional)
+            352 LOAD_NAME                8 (List)
+            354 LOAD_NAME               18 (str)
+            356 BINARY_SUBSCR
+            360 BINARY_SUBSCR
+            364 LOAD_CONST              22 ('return')
+            366 LOAD_NAME                8 (List)
+            368 LOAD_NAME                7 (Dict)
+            370 LOAD_NAME               18 (str)
+            372 LOAD_NAME               18 (str)
+            374 BUILD_TUPLE              2
+            376 BINARY_SUBSCR
+            380 BINARY_SUBSCR
+            384 BUILD_TUPLE              6
+            386 LOAD_CONST              31 (<code object _build_messages at 0x000001EFB8BCDCF0, file "modmaker\autosettings.py", line 129>)
+            388 MAKE_FUNCTION            5 (defaults, annotations)
+            390 STORE_NAME              27 (_build_messages)
+
+147         392 NOP
+
+148         394 NOP
+
+145         396 LOAD_CONST              38 ((None, 'eval-kimi-code'))
+            398 LOAD_CONST              29 ('description')
+
+146         400 LOAD_NAME               18 (str)
+
+145         402 LOAD_CONST              32 ('call')
+
+147         404 LOAD_NAME                9 (Optional)
+            406 LOAD_NAME                6 (Callable)
+            408 LOAD_NAME                8 (List)
+            410 LOAD_NAME                7 (Dict)
+            412 LOAD_NAME               18 (str)
+            414 LOAD_NAME               18 (str)
+            416 BUILD_TUPLE              2
+            418 BINARY_SUBSCR
+            422 BINARY_SUBSCR
+            426 BUILD_LIST               1
+            428 LOAD_NAME               18 (str)
+            430 BUILD_TUPLE              2
+            432 BINARY_SUBSCR
+            436 BINARY_SUBSCR
+
+145         440 LOAD_CONST              27 ('model')
+
+148         442 LOAD_NAME               18 (str)
+
+145         444 LOAD_CONST              22 ('return')
+
+149         446 LOAD_NAME                7 (Dict)
+            448 LOAD_NAME               18 (str)
+            450 LOAD_NAME               19 (object)
+            452 BUILD_TUPLE              2
+            454 BINARY_SUBSCR
+
+145         458 BUILD_TUPLE              8
+            460 LOAD_CONST              33 (<code object suggest at 0x000001EFB899FFB0, file "modmaker\autosettings.py", line 145>)
+            462 MAKE_FUNCTION            5 (defaults, annotations)
+            464 STORE_NAME              28 (suggest)
+
+179         466 LOAD_CONST              34 ('params')
+            468 LOAD_NAME               14 (Params)
+            470 LOAD_CONST              21 ('d')
+            472 LOAD_NAME                7 (Dict)
+            474 LOAD_NAME               18 (str)
+            476 LOAD_NAME               19 (object)
+            478 BUILD_TUPLE              2
+            480 BINARY_SUBSCR
+            484 LOAD_CONST              22 ('return')
+            486 LOAD_NAME               14 (Params)
+            488 BUILD_TUPLE              6
+            490 LOAD_CONST              35 (<code object apply_settings at 0x000001EFB8BEF0A0, file "modmaker\autosettings.py", line 179>)
+            492 MAKE_FUNCTION            4 (annotations)
+            494 STORE_NAME              29 (apply_settings)
+            496 RETURN_CONST             2 (None)
+
+Disassembly of <code object validate_settings at 0x000001EFB8D1F7E0, file "modmaker\autosettings.py", line 48>:
+ 48           0 RESUME                   0
+
+ 50           2 BUILD_LIST               0
+              4 STORE_FAST               1 (errors)
+
+ 51           6 LOAD_GLOBAL              1 (NULL + isinstance)
+             16 LOAD_FAST                0 (d)
+             18 LOAD_GLOBAL              2 (dict)
+             28 CALL                     2
+             36 POP_JUMP_IF_TRUE         3 (to 44)
+
+ 52          38 LOAD_CONST               1 ('settings must be a JSON object')
+             40 BUILD_LIST               1
+             42 RETURN_VALUE
+
+ 54     >>   44 LOAD_FAST                0 (d)
+             46 LOAD_ATTR                5 (NULL|self + items)
+             66 CALL                     0
+             74 GET_ITER
+        >>   76 FOR_ITER               232 (to 544)
+             80 UNPACK_SEQUENCE          2
+             84 STORE_FAST               2 (key)
+             86 STORE_FAST               3 (value)
+
+ 55          88 LOAD_GLOBAL              6 (SCHEMA)
+             98 LOAD_ATTR                9 (NULL|self + get)
+            118 LOAD_FAST                2 (key)
+            120 CALL                     1
+            128 STORE_FAST               4 (spec)
+
+ 56         130 LOAD_FAST                4 (spec)
+            132 POP_JUMP_IF_NOT_NONE    21 (to 176)
+
+ 57         134 LOAD_FAST                1 (errors)
+            136 LOAD_ATTR               11 (NULL|self + append)
+            156 LOAD_CONST               2 ('unknown key: ')
+            158 LOAD_FAST                2 (key)
+            160 FORMAT_VALUE             0
+            162 BUILD_STRING             2
+            164 CALL                     1
+            172 POP_TOP
+
+ 58         174 JUMP_BACKWARD           50 (to 76)
+
+ 60     >>  176 LOAD_FAST                4 (spec)
+            178 LOAD_CONST               3 ('type')
+            180 BINARY_SUBSCR
+            184 STORE_FAST               5 (kind)
+
+ 61         186 LOAD_FAST                5 (kind)
+            188 LOAD_CONST               4 ('color')
+            190 COMPARE_OP              40 (==)
+            194 POP_JUMP_IF_FALSE       59 (to 314)
+
+ 62         196 LOAD_GLOBAL              1 (NULL + isinstance)
+            206 LOAD_FAST                3 (value)
+            208 LOAD_GLOBAL             12 (str)
+            218 CALL                     2
+            226 POP_JUMP_IF_FALSE       22 (to 272)
+            228 LOAD_GLOBAL             14 (_COLOR_RE)
+            238 LOAD_ATTR               17 (NULL|self + fullmatch)
+            258 LOAD_FAST                3 (value)
+            260 CALL                     1
+            268 POP_JUMP_IF_FALSE        1 (to 272)
+            270 JUMP_BACKWARD           98 (to 76)
+
+ 63     >>  272 LOAD_FAST                1 (errors)
+            274 LOAD_ATTR               11 (NULL|self + append)
+            294 LOAD_FAST                2 (key)
+            296 FORMAT_VALUE             0
+            298 LOAD_CONST               5 (" must be a '#RRGGBB' hex string")
+            300 BUILD_STRING             2
+            302 CALL                     1
+            310 POP_TOP
+            312 JUMP_BACKWARD          119 (to 76)
+
+ 64     >>  314 LOAD_FAST                5 (kind)
+            316 LOAD_CONST               6 ('float')
+            318 COMPARE_OP              40 (==)
+            322 POP_JUMP_IF_TRUE         1 (to 326)
+            324 JUMP_BACKWARD          125 (to 76)
+
+ 65     >>  326 LOAD_GLOBAL              1 (NULL + isinstance)
+            336 LOAD_FAST                3 (value)
+            338 LOAD_GLOBAL             18 (int)
+            348 LOAD_GLOBAL             20 (float)
+            358 BUILD_TUPLE              2
+            360 CALL                     2
+            368 POP_JUMP_IF_FALSE       16 (to 402)
+            370 LOAD_GLOBAL              1 (NULL + isinstance)
+            380 LOAD_FAST                3 (value)
+            382 LOAD_GLOBAL             22 (bool)
+            392 CALL                     2
+            400 POP_JUMP_IF_FALSE       21 (to 444)
+
+ 66     >>  402 LOAD_FAST                1 (errors)
+            404 LOAD_ATTR               11 (NULL|self + append)
+            424 LOAD_FAST                2 (key)
+            426 FORMAT_VALUE             0
+            428 LOAD_CONST               7 (' must be a number')
+            430 BUILD_STRING             2
+            432 CALL                     1
+            440 POP_TOP
+
+ 67         442 JUMP_BACKWARD          184 (to 76)
+
+ 68     >>  444 LOAD_FAST                4 (spec)
+            446 LOAD_CONST               8 ('min')
+            448 BINARY_SUBSCR
+            452 STORE_FAST               6 (lo)
+
+ 69         454 LOAD_FAST                4 (spec)
+            456 LOAD_CONST               9 ('max')
+            458 BINARY_SUBSCR
+            462 STORE_FAST               7 (hi)
+
+ 70         464 LOAD_FAST                6 (lo)
+            466 LOAD_FAST                3 (value)
+            468 SWAP                     2
+            470 COPY                     2
+            472 COMPARE_OP              26 (<=)
+            476 POP_JUMP_IF_FALSE        6 (to 490)
+            478 LOAD_FAST                7 (hi)
+            480 COMPARE_OP              26 (<=)
+            484 POP_JUMP_IF_FALSE        1 (to 488)
+            486 JUMP_BACKWARD          206 (to 76)
+        >>  488 JUMP_FORWARD             1 (to 492)
+        >>  490 POP_TOP
+
+ 71     >>  492 LOAD_FAST                1 (errors)
+            494 LOAD_ATTR               11 (NULL|self + append)
+            514 LOAD_FAST                2 (key)
+            516 FORMAT_VALUE             0
+            518 LOAD_CONST              10 (' must be between ')
+            520 LOAD_FAST                6 (lo)
+            522 FORMAT_VALUE             0
+            524 LOAD_CONST              11 (' and ')
+            526 LOAD_FAST                7 (hi)
+            528 FORMAT_VALUE             0
+            530 BUILD_STRING             5
+            532 CALL                     1
+            540 POP_TOP
+            542 JUMP_BACKWARD          234 (to 76)
+
+ 54     >>  544 END_FOR
+
+ 73         546 LOAD_FAST                1 (errors)
+            548 RETURN_VALUE
+
+Disassembly of <code object parse_reply at 0x000001EFB8D44F70, file "modmaker\autosettings.py", line 76>:
+ 76           0 RESUME                   0
+
+ 81           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (search)
+             32 LOAD_CONST               1 ('```json\\s*(.*?)\\s*```')
+             34 LOAD_FAST                0 (text)
+             36 LOAD_GLOBAL              0 (re)
+             46 LOAD_ATTR                4 (DOTALL)
+             66 CALL                     3
+             74 STORE_FAST               1 (match)
+
+ 82          76 LOAD_FAST                1 (match)
+             78 POP_JUMP_IF_FALSE       31 (to 142)
+             80 LOAD_FAST                1 (match)
+             82 LOAD_ATTR                7 (NULL|self + group)
+            102 LOAD_CONST               2 (1)
+            104 CALL                     1
+            112 LOAD_ATTR                9 (NULL|self + strip)
+            132 CALL                     0
+            140 JUMP_FORWARD            15 (to 172)
+        >>  142 LOAD_FAST                0 (text)
+            144 LOAD_ATTR                9 (NULL|self + strip)
+            164 CALL                     0
+        >>  172 STORE_FAST               2 (payload)
+
+ 83         174 LOAD_FAST                2 (payload)
+            176 POP_JUMP_IF_TRUE        11 (to 200)
+
+ 84         178 LOAD_GLOBAL             11 (NULL + ValueError)
+            188 LOAD_CONST               3 ('no JSON object found in reply')
+            190 CALL                     1
+            198 RAISE_VARARGS            1
+
+ 85     >>  200 NOP
+
+ 86         202 LOAD_GLOBAL             13 (NULL + json)
+            212 LOAD_ATTR               14 (loads)
+            232 LOAD_FAST                2 (payload)
+            234 CALL                     1
+            242 STORE_FAST               3 (data)
+
+ 89         244 LOAD_GLOBAL             19 (NULL + isinstance)
+            254 LOAD_FAST                3 (data)
+            256 LOAD_GLOBAL             20 (dict)
+            266 CALL                     2
+            274 POP_JUMP_IF_TRUE        11 (to 298)
+
+ 90         276 LOAD_GLOBAL             11 (NULL + ValueError)
+            286 LOAD_CONST               6 ('reply JSON is not an object')
+            288 CALL                     1
+            296 RAISE_VARARGS            1
+
+ 91     >>  298 LOAD_FAST                3 (data)
+            300 RETURN_VALUE
+        >>  302 PUSH_EXC_INFO
+
+ 87         304 LOAD_GLOBAL             12 (json)
+            314 LOAD_ATTR               16 (JSONDecodeError)
+            334 CHECK_EXC_MATCH
+            336 POP_JUMP_IF_FALSE       20 (to 378)
+            338 STORE_FAST               4 (exc)
+
+ 88         340 LOAD_GLOBAL             11 (NULL + ValueError)
+            350 LOAD_CONST               4 ('invalid JSON: ')
+            352 LOAD_FAST                4 (exc)
+            354 FORMAT_VALUE             0
+            356 BUILD_STRING             2
+            358 CALL                     1
+            366 LOAD_FAST                4 (exc)
+            368 RAISE_VARARGS            2
+        >>  370 LOAD_CONST               5 (None)
+            372 STORE_FAST               4 (exc)
+            374 DELETE_FAST              4 (exc)
+            376 RERAISE                  1
+
+ 87     >>  378 RERAISE                  0
+        >>  380 COPY                     3
+            382 POP_EXCEPT
+            384 RERAISE                  1
+ExceptionTable:
+  202 to 242 -> 302 [0]
+  302 to 338 -> 380 [1] lasti
+  340 to 368 -> 370 [1] lasti
+  370 to 378 -> 380 [1] lasti
+
+Disassembly of <code object _default_call at 0x000001EFB8D3CDF0, file "modmaker\autosettings.py", line 94>:
+ 94           0 RESUME                   0
+
+ 96           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 LOAD_ATTR                5 (NULL|self + get)
+             52 LOAD_CONST               1 ('MM_LITELLM_KEY')
+             54 CALL                     1
+             62 STORE_FAST               2 (key)
+
+ 97          64 LOAD_FAST                2 (key)
+             66 POP_JUMP_IF_TRUE        11 (to 90)
+
+ 98          68 LOAD_GLOBAL              7 (NULL + ValueError)
+             78 LOAD_CONST               2 ('MM_LITELLM_KEY environment variable is not set')
+             80 CALL                     1
+             88 RAISE_VARARGS            1
+
+100     >>   90 LOAD_GLOBAL              9 (NULL + json)
+            100 LOAD_ATTR               10 (dumps)
+
+102         120 LOAD_FAST                1 (model)
+
+103         122 LOAD_FAST                0 (messages)
+
+101         124 LOAD_CONST               3 (('model', 'messages'))
+            126 BUILD_CONST_KEY_MAP      2
+
+100         128 CALL                     1
+
+105         136 LOAD_ATTR               13 (NULL|self + encode)
+            156 LOAD_CONST               4 ('utf-8')
+            158 CALL                     1
+
+100         166 STORE_FAST               3 (body)
+
+107         168 LOAD_GLOBAL             15 (NULL + Request)
+
+108         178 LOAD_CONST               5 ('http://127.0.0.1:4000/v1/chat/completions')
+
+109         180 LOAD_FAST                3 (body)
+
+111         182 LOAD_CONST               6 ('application/json')
+
+112         184 LOAD_CONST               7 ('Bearer ')
+            186 LOAD_FAST                2 (key)
+            188 FORMAT_VALUE             0
+            190 BUILD_STRING             2
+
+110         192 LOAD_CONST               8 (('Content-Type', 'Authorization'))
+            194 BUILD_CONST_KEY_MAP      2
+
+114         196 LOAD_CONST               9 ('POST')
+
+107         198 KW_NAMES                10 (('data', 'headers', 'method'))
+            200 CALL                     4
+            208 STORE_FAST               4 (request)
+
+117         210 LOAD_GLOBAL             17 (NULL + urlopen)
+            220 LOAD_FAST                4 (request)
+            222 LOAD_CONST              11 (60)
+            224 LOAD_GLOBAL             19 (NULL + verified_context)
+            234 CALL                     0
+            242 KW_NAMES                12 (('timeout', 'context'))
+            244 CALL                     3
+            252 BEFORE_WITH
+            254 STORE_FAST               5 (response)
+
+118         256 LOAD_GLOBAL              9 (NULL + json)
+            266 LOAD_ATTR               20 (loads)
+            286 LOAD_FAST                5 (response)
+            288 LOAD_ATTR               23 (NULL|self + read)
+            308 CALL                     0
+            316 LOAD_ATTR               25 (NULL|self + decode)
+            336 LOAD_CONST               4 ('utf-8')
+            338 CALL                     1
+            346 CALL                     1
+            354 STORE_FAST               6 (reply)
+
+117         356 LOAD_CONST              13 (None)
+            358 LOAD_CONST              13 (None)
+            360 LOAD_CONST              13 (None)
+            362 CALL                     2
+            370 POP_TOP
+
+120     >>  372 LOAD_FAST_CHECK          6 (reply)
+            374 LOAD_ATTR                5 (NULL|self + get)
+            394 LOAD_CONST              14 ('choices')
+            396 BUILD_LIST               0
+            398 CALL                     2
+            406 STORE_FAST               7 (choices)
+
+121         408 LOAD_FAST                7 (choices)
+            410 POP_JUMP_IF_TRUE        11 (to 434)
+
+122         412 LOAD_GLOBAL              7 (NULL + ValueError)
+            422 LOAD_CONST              15 ('LiteLLM response contained no choices')
+            424 CALL                     1
+            432 RAISE_VARARGS            1
+
+123     >>  434 LOAD_FAST                7 (choices)
+            436 LOAD_CONST              16 (0)
+            438 BINARY_SUBSCR
+            442 LOAD_ATTR                5 (NULL|self + get)
+            462 LOAD_CONST              17 ('message')
+            464 BUILD_MAP                0
+            466 CALL                     2
+            474 LOAD_ATTR                5 (NULL|self + get)
+            494 LOAD_CONST              18 ('content')
+            496 LOAD_CONST              19 ('')
+            498 CALL                     2
+            506 STORE_FAST               8 (content)
+
+124         508 LOAD_GLOBAL             27 (NULL + isinstance)
+            518 LOAD_FAST                8 (content)
+            520 LOAD_GLOBAL             28 (str)
+            530 CALL                     2
+            538 POP_JUMP_IF_TRUE        11 (to 562)
+
+125         540 LOAD_GLOBAL              7 (NULL + ValueError)
+            550 LOAD_CONST              20 ('LiteLLM response content is not a string')
+            552 CALL                     1
+            560 RAISE_VARARGS            1
+
+126     >>  562 LOAD_FAST                8 (content)
+            564 RETURN_VALUE
+
+117     >>  566 PUSH_EXC_INFO
+            568 WITH_EXCEPT_START
+            570 POP_JUMP_IF_TRUE         1 (to 574)
+            572 RERAISE                  2
+        >>  574 POP_TOP
+            576 POP_EXCEPT
+            578 POP_TOP
+            580 POP_TOP
+            582 JUMP_BACKWARD          106 (to 372)
+        >>  584 COPY                     3
+            586 POP_EXCEPT
+            588 RERAISE                  1
+ExceptionTable:
+  254 to 354 -> 566 [1] lasti
+  566 to 574 -> 584 [3] lasti
+
+Disassembly of <code object _build_messages at 0x000001EFB8BCDCF0, file "modmaker\autosettings.py", line 129>:
+129           0 RESUME                   0
+
+131           2 LOAD_CONST               1 ('system')
+              4 LOAD_GLOBAL              0 (_SYSTEM_PROMPT)
+             14 LOAD_CONST               2 (('role', 'content'))
+             16 BUILD_CONST_KEY_MAP      2
+
+132          18 LOAD_CONST               3 ('user')
+             20 LOAD_FAST                0 (description)
+             22 LOAD_CONST               2 (('role', 'content'))
+             24 BUILD_CONST_KEY_MAP      2
+
+130          26 BUILD_LIST               2
+             28 STORE_FAST               2 (messages)
+
+134          30 LOAD_FAST                1 (errors)
+             32 POP_JUMP_IF_FALSE       38 (to 110)
+
+135          34 LOAD_FAST                2 (messages)
+             36 LOAD_ATTR                3 (NULL|self + append)
+
+137          56 LOAD_CONST               3 ('user')
+
+138          58 LOAD_CONST               4 ('The previous reply was invalid. Fix these errors and return a corrected JSON object only:\n- ')
+
+139          60 LOAD_CONST               5 ('\n- ')
+             62 LOAD_ATTR                5 (NULL|self + join)
+             82 LOAD_FAST                1 (errors)
+             84 CALL                     1
+
+138          92 BINARY_OP                0 (+)
+
+136          96 LOAD_CONST               2 (('role', 'content'))
+             98 BUILD_CONST_KEY_MAP      2
+
+135         100 CALL                     1
+            108 POP_TOP
+
+142     >>  110 LOAD_FAST                2 (messages)
+            112 RETURN_VALUE
+
+Disassembly of <code object suggest at 0x000001EFB899FFB0, file "modmaker\autosettings.py", line 145>:
+              0 MAKE_CELL                2 (model)
+
+145           2 RESUME                   0
+
+157           4 LOAD_FAST                1 (call)
+              6 POP_JUMP_IF_NONE         2 (to 12)
+              8 LOAD_FAST                1 (call)
+             10 JUMP_FORWARD             4 (to 20)
+        >>   12 LOAD_CLOSURE             2 (model)
+             14 BUILD_TUPLE              1
+             16 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8A83E50, file "modmaker\autosettings.py", line 157>)
+             18 MAKE_FUNCTION            8 (closure)
+        >>   20 STORE_FAST               3 (caller)
+
+159          22 LOAD_GLOBAL              1 (NULL + _build_messages)
+             32 LOAD_FAST                0 (description)
+             34 CALL                     1
+             42 STORE_FAST               4 (messages)
+
+160          44 PUSH_NULL
+             46 LOAD_FAST                3 (caller)
+             48 LOAD_FAST                4 (messages)
+             50 CALL                     1
+             58 STORE_FAST               5 (reply)
+
+161          60 NOP
+
+162          62 LOAD_GLOBAL              3 (NULL + parse_reply)
+             72 LOAD_FAST                5 (reply)
+             74 CALL                     1
+             82 STORE_FAST               6 (settings)
+
+166          84 LOAD_GLOBAL              5 (NULL + validate_settings)
+             94 LOAD_FAST                6 (settings)
+             96 CALL                     1
+            104 STORE_FAST               7 (errors)
+
+168     >>  106 LOAD_FAST                7 (errors)
+            108 POP_JUMP_IF_FALSE       73 (to 256)
+
+169         110 LOAD_GLOBAL              1 (NULL + _build_messages)
+            120 LOAD_FAST                0 (description)
+            122 LOAD_FAST                7 (errors)
+            124 CALL                     2
+            132 STORE_FAST               4 (messages)
+
+170         134 PUSH_NULL
+            136 LOAD_FAST                3 (caller)
+            138 LOAD_FAST                4 (messages)
+            140 CALL                     1
+            148 STORE_FAST               5 (reply)
+
+171         150 LOAD_GLOBAL              3 (NULL + parse_reply)
+            160 LOAD_FAST                5 (reply)
+            162 CALL                     1
+            170 STORE_FAST               6 (settings)
+
+172         172 LOAD_GLOBAL              5 (NULL + validate_settings)
+            182 LOAD_FAST                6 (settings)
+            184 CALL                     1
+            192 STORE_FAST               7 (errors)
+
+173         194 LOAD_FAST                7 (errors)
+            196 POP_JUMP_IF_FALSE       29 (to 256)
+
+174         198 LOAD_GLOBAL              7 (NULL + ValueError)
+            208 LOAD_CONST               3 ('settings validation failed: ')
+            210 LOAD_CONST               4 ('; ')
+            212 LOAD_ATTR               11 (NULL|self + join)
+            232 LOAD_FAST                7 (errors)
+            234 CALL                     1
+            242 BINARY_OP                0 (+)
+            246 CALL                     1
+            254 RAISE_VARARGS            1
+
+176     >>  256 LOAD_FAST_CHECK          6 (settings)
+            258 RETURN_VALUE
+        >>  260 PUSH_EXC_INFO
+
+163         262 LOAD_GLOBAL              6 (ValueError)
+            272 CHECK_EXC_MATCH
+            274 POP_JUMP_IF_FALSE       22 (to 320)
+            276 STORE_FAST               8 (exc)
+
+164         278 LOAD_GLOBAL              9 (NULL + str)
+            288 LOAD_FAST                8 (exc)
+            290 CALL                     1
+            298 BUILD_LIST               1
+            300 STORE_FAST               7 (errors)
+            302 POP_EXCEPT
+            304 LOAD_CONST               1 (None)
+            306 STORE_FAST               8 (exc)
+            308 DELETE_FAST              8 (exc)
+            310 JUMP_BACKWARD          103 (to 106)
+        >>  312 LOAD_CONST               1 (None)
+            314 STORE_FAST               8 (exc)
+            316 DELETE_FAST              8 (exc)
+            318 RERAISE                  1
+
+163     >>  320 RERAISE                  0
+        >>  322 COPY                     3
+            324 POP_EXCEPT
+            326 RERAISE                  1
+ExceptionTable:
+  62 to 82 -> 260 [0]
+  260 to 276 -> 322 [1] lasti
+  278 to 300 -> 312 [1] lasti
+  312 to 320 -> 322 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8A83E50, file "modmaker\autosettings.py", line 157>:
+              0 COPY_FREE_VARS           1
+
+157           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + _default_call)
+             14 LOAD_FAST                0 (msgs)
+             16 LOAD_DEREF               1 (model)
+             18 KW_NAMES                 1 (('model',))
+             20 CALL                     2
+             28 RETURN_VALUE
+
+Disassembly of <code object apply_settings at 0x000001EFB8BEF0A0, file "modmaker\autosettings.py", line 179>:
+179           0 RESUME                   0
+
+181           2 LOAD_GLOBAL              1 (NULL + set)
+             12 LOAD_GLOBAL              2 (SCHEMA)
+             22 LOAD_ATTR                5 (NULL|self + keys)
+             42 CALL                     0
+             50 CALL                     1
+             58 STORE_FAST               2 (allowed)
+
+182          60 LOAD_FAST                1 (d)
+             62 LOAD_ATTR                7 (NULL|self + items)
+             82 CALL                     0
+             90 GET_ITER
+             92 LOAD_FAST_AND_CLEAR      3 (k)
+             94 LOAD_FAST_AND_CLEAR      4 (v)
+             96 SWAP                     3
+             98 BUILD_MAP                0
+            100 SWAP                     2
+        >>  102 FOR_ITER                13 (to 132)
+            106 UNPACK_SEQUENCE          2
+            110 STORE_FAST               3 (k)
+            112 STORE_FAST               4 (v)
+            114 LOAD_FAST                3 (k)
+            116 LOAD_FAST                2 (allowed)
+            118 CONTAINS_OP              0
+            120 POP_JUMP_IF_TRUE         1 (to 124)
+            122 JUMP_BACKWARD           11 (to 102)
+        >>  124 LOAD_FAST                3 (k)
+            126 LOAD_FAST                4 (v)
+            128 MAP_ADD                  2
+            130 JUMP_BACKWARD           15 (to 102)
+        >>  132 END_FOR
+            134 STORE_FAST               5 (updates)
+            136 STORE_FAST               3 (k)
+            138 STORE_FAST               4 (v)
+
+183         140 LOAD_GLOBAL              9 (NULL + dataclasses)
+            150 LOAD_ATTR               10 (replace)
+            170 LOAD_FAST                0 (params)
+            172 BUILD_TUPLE              1
+            174 BUILD_MAP                0
+            176 LOAD_FAST                5 (updates)
+            178 DICT_MERGE               1
+            180 CALL_FUNCTION_EX         1
+            182 RETURN_VALUE
+        >>  184 SWAP                     2
+            186 POP_TOP
+
+182         188 SWAP                     3
+            190 STORE_FAST               4 (v)
+            192 STORE_FAST               3 (k)
+            194 RERAISE                  0
+ExceptionTable:
+  98 to 120 -> 184 [3]
+  124 to 132 -> 184 [3]
+
+======================================================================
+NESTED: validate_settings
+======================================================================
+ 48           0 RESUME                   0
+
+ 50           2 BUILD_LIST               0
+              4 STORE_FAST               1 (errors)
+
+ 51           6 LOAD_GLOBAL              1 (NULL + isinstance)
+             16 LOAD_FAST                0 (d)
+             18 LOAD_GLOBAL              2 (dict)
+             28 CALL                     2
+             36 POP_JUMP_IF_TRUE         3 (to 44)
+
+ 52          38 LOAD_CONST               1 ('settings must be a JSON object')
+             40 BUILD_LIST               1
+             42 RETURN_VALUE
+
+ 54     >>   44 LOAD_FAST                0 (d)
+             46 LOAD_ATTR                5 (NULL|self + items)
+             66 CALL                     0
+             74 GET_ITER
+        >>   76 FOR_ITER               232 (to 544)
+             80 UNPACK_SEQUENCE          2
+             84 STORE_FAST               2 (key)
+             86 STORE_FAST               3 (value)
+
+ 55          88 LOAD_GLOBAL              6 (SCHEMA)
+             98 LOAD_ATTR                9 (NULL|self + get)
+            118 LOAD_FAST                2 (key)
+            120 CALL                     1
+            128 STORE_FAST               4 (spec)
+
+ 56         130 LOAD_FAST                4 (spec)
+            132 POP_JUMP_IF_NOT_NONE    21 (to 176)
+
+ 57         134 LOAD_FAST                1 (errors)
+            136 LOAD_ATTR               11 (NULL|self + append)
+            156 LOAD_CONST               2 ('unknown key: ')
+            158 LOAD_FAST                2 (key)
+            160 FORMAT_VALUE             0
+            162 BUILD_STRING             2
+            164 CALL                     1
+            172 POP_TOP
+
+ 58         174 JUMP_BACKWARD           50 (to 76)
+
+ 60     >>  176 LOAD_FAST                4 (spec)
+            178 LOAD_CONST               3 ('type')
+            180 BINARY_SUBSCR
+            184 STORE_FAST               5 (kind)
+
+ 61         186 LOAD_FAST                5 (kind)
+            188 LOAD_CONST               4 ('color')
+            190 COMPARE_OP              40 (==)
+            194 POP_JUMP_IF_FALSE       59 (to 314)
+
+ 62         196 LOAD_GLOBAL              1 (NULL + isinstance)
+            206 LOAD_FAST                3 (value)
+            208 LOAD_GLOBAL             12 (str)
+            218 CALL                     2
+            226 POP_JUMP_IF_FALSE       22 (to 272)
+            228 LOAD_GLOBAL             14 (_COLOR_RE)
+            238 LOAD_ATTR               17 (NULL|self + fullmatch)
+            258 LOAD_FAST                3 (value)
+            260 CALL                     1
+            268 POP_JUMP_IF_FALSE        1 (to 272)
+            270 JUMP_BACKWARD           98 (to 76)
+
+ 63     >>  272 LOAD_FAST                1 (errors)
+            274 LOAD_ATTR               11 (NULL|self + append)
+            294 LOAD_FAST                2 (key)
+            296 FORMAT_VALUE             0
+            298 LOAD_CONST               5 (" must be a '#RRGGBB' hex string")
+            300 BUILD_STRING             2
+            302 CALL                     1
+            310 POP_TOP
+            312 JUMP_BACKWARD          119 (to 76)
+
+ 64     >>  314 LOAD_FAST                5 (kind)
+            316 LOAD_CONST               6 ('float')
+            318 COMPARE_OP              40 (==)
+            322 POP_JUMP_IF_TRUE         1 (to 326)
+            324 JUMP_BACKWARD          125 (to 76)
+
+ 65     >>  326 LOAD_GLOBAL              1 (NULL + isinstance)
+            336 LOAD_FAST                3 (value)
+            338 LOAD_GLOBAL             18 (int)
+            348 LOAD_GLOBAL             20 (float)
+            358 BUILD_TUPLE              2
+            360 CALL                     2
+            368 POP_JUMP_IF_FALSE       16 (to 402)
+            370 LOAD_GLOBAL              1 (NULL + isinstance)
+            380 LOAD_FAST                3 (value)
+            382 LOAD_GLOBAL             22 (bool)
+            392 CALL                     2
+            400 POP_JUMP_IF_FALSE       21 (to 444)
+
+ 66     >>  402 LOAD_FAST                1 (errors)
+            404 LOAD_ATTR               11 (NULL|self + append)
+            424 LOAD_FAST                2 (key)
+            426 FORMAT_VALUE             0
+            428 LOAD_CONST               7 (' must be a number')
+            430 BUILD_STRING             2
+            432 CALL                     1
+            440 POP_TOP
+
+ 67         442 JUMP_BACKWARD          184 (to 76)
+
+ 68     >>  444 LOAD_FAST                4 (spec)
+            446 LOAD_CONST               8 ('min')
+            448 BINARY_SUBSCR
+            452 STORE_FAST               6 (lo)
+
+ 69         454 LOAD_FAST                4 (spec)
+            456 LOAD_CONST               9 ('max')
+            458 BINARY_SUBSCR
+            462 STORE_FAST               7 (hi)
+
+ 70         464 LOAD_FAST                6 (lo)
+            466 LOAD_FAST                3 (value)
+            468 SWAP                     2
+            470 COPY                     2
+            472 COMPARE_OP              26 (<=)
+            476 POP_JUMP_IF_FALSE        6 (to 490)
+            478 LOAD_FAST                7 (hi)
+            480 COMPARE_OP              26 (<=)
+            484 POP_JUMP_IF_FALSE        1 (to 488)
+            486 JUMP_BACKWARD          206 (to 76)
+        >>  488 JUMP_FORWARD             1 (to 492)
+        >>  490 POP_TOP
+
+ 71     >>  492 LOAD_FAST                1 (errors)
+            494 LOAD_ATTR               11 (NULL|self + append)
+            514 LOAD_FAST                2 (key)
+            516 FORMAT_VALUE             0
+            518 LOAD_CONST              10 (' must be between ')
+            520 LOAD_FAST                6 (lo)
+            522 FORMAT_VALUE             0
+            524 LOAD_CONST              11 (' and ')
+            526 LOAD_FAST                7 (hi)
+            528 FORMAT_VALUE             0
+            530 BUILD_STRING             5
+            532 CALL                     1
+            540 POP_TOP
+            542 JUMP_BACKWARD          234 (to 76)
+
+ 54     >>  544 END_FOR
+
+ 73         546 LOAD_FAST                1 (errors)
+            548 RETURN_VALUE
+
+======================================================================
+NESTED: parse_reply
+======================================================================
+ 76           0 RESUME                   0
+
+ 81           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (search)
+             32 LOAD_CONST               1 ('```json\\s*(.*?)\\s*```')
+             34 LOAD_FAST                0 (text)
+             36 LOAD_GLOBAL              0 (re)
+             46 LOAD_ATTR                4 (DOTALL)
+             66 CALL                     3
+             74 STORE_FAST               1 (match)
+
+ 82          76 LOAD_FAST                1 (match)
+             78 POP_JUMP_IF_FALSE       31 (to 142)
+             80 LOAD_FAST                1 (match)
+             82 LOAD_ATTR                7 (NULL|self + group)
+            102 LOAD_CONST               2 (1)
+            104 CALL                     1
+            112 LOAD_ATTR                9 (NULL|self + strip)
+            132 CALL                     0
+            140 JUMP_FORWARD            15 (to 172)
+        >>  142 LOAD_FAST                0 (text)
+            144 LOAD_ATTR                9 (NULL|self + strip)
+            164 CALL                     0
+        >>  172 STORE_FAST               2 (payload)
+
+ 83         174 LOAD_FAST                2 (payload)
+            176 POP_JUMP_IF_TRUE        11 (to 200)
+
+ 84         178 LOAD_GLOBAL             11 (NULL + ValueError)
+            188 LOAD_CONST               3 ('no JSON object found in reply')
+            190 CALL                     1
+            198 RAISE_VARARGS            1
+
+ 85     >>  200 NOP
+
+ 86         202 LOAD_GLOBAL             13 (NULL + json)
+            212 LOAD_ATTR               14 (loads)
+            232 LOAD_FAST                2 (payload)
+            234 CALL                     1
+            242 STORE_FAST               3 (data)
+
+ 89         244 LOAD_GLOBAL             19 (NULL + isinstance)
+            254 LOAD_FAST                3 (data)
+            256 LOAD_GLOBAL             20 (dict)
+            266 CALL                     2
+            274 POP_JUMP_IF_TRUE        11 (to 298)
+
+ 90         276 LOAD_GLOBAL             11 (NULL + ValueError)
+            286 LOAD_CONST               6 ('reply JSON is not an object')
+            288 CALL                     1
+            296 RAISE_VARARGS            1
+
+ 91     >>  298 LOAD_FAST                3 (data)
+            300 RETURN_VALUE
+        >>  302 PUSH_EXC_INFO
+
+ 87         304 LOAD_GLOBAL             12 (json)
+            314 LOAD_ATTR               16 (JSONDecodeError)
+            334 CHECK_EXC_MATCH
+            336 POP_JUMP_IF_FALSE       20 (to 378)
+            338 STORE_FAST               4 (exc)
+
+ 88         340 LOAD_GLOBAL             11 (NULL + ValueError)
+            350 LOAD_CONST               4 ('invalid JSON: ')
+            352 LOAD_FAST                4 (exc)
+            354 FORMAT_VALUE             0
+            356 BUILD_STRING             2
+            358 CALL                     1
+            366 LOAD_FAST                4 (exc)
+            368 RAISE_VARARGS            2
+        >>  370 LOAD_CONST               5 (None)
+            372 STORE_FAST               4 (exc)
+            374 DELETE_FAST              4 (exc)
+            376 RERAISE                  1
+
+ 87     >>  378 RERAISE                  0
+        >>  380 COPY                     3
+            382 POP_EXCEPT
+            384 RERAISE                  1
+ExceptionTable:
+  202 to 242 -> 302 [0]
+  302 to 338 -> 380 [1] lasti
+  340 to 368 -> 370 [1] lasti
+  370 to 378 -> 380 [1] lasti
+
+======================================================================
+NESTED: _default_call
+======================================================================
+ 94           0 RESUME                   0
+
+ 96           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (environ)
+             32 LOAD_ATTR                5 (NULL|self + get)
+             52 LOAD_CONST               1 ('MM_LITELLM_KEY')
+             54 CALL                     1
+             62 STORE_FAST               2 (key)
+
+ 97          64 LOAD_FAST                2 (key)
+             66 POP_JUMP_IF_TRUE        11 (to 90)
+
+ 98          68 LOAD_GLOBAL              7 (NULL + ValueError)
+             78 LOAD_CONST               2 ('MM_LITELLM_KEY environment variable is not set')
+             80 CALL                     1
+             88 RAISE_VARARGS            1
+
+100     >>   90 LOAD_GLOBAL              9 (NULL + json)
+            100 LOAD_ATTR               10 (dumps)
+
+102         120 LOAD_FAST                1 (model)
+
+103         122 LOAD_FAST                0 (messages)
+
+101         124 LOAD_CONST               3 (('model', 'messages'))
+            126 BUILD_CONST_KEY_MAP      2
+
+100         128 CALL                     1
+
+105         136 LOAD_ATTR               13 (NULL|self + encode)
+            156 LOAD_CONST               4 ('utf-8')
+            158 CALL                     1
+
+100         166 STORE_FAST               3 (body)
+
+107         168 LOAD_GLOBAL             15 (NULL + Request)
+
+108         178 LOAD_CONST               5 ('http://127.0.0.1:4000/v1/chat/completions')
+
+109         180 LOAD_FAST                3 (body)
+
+111         182 LOAD_CONST               6 ('application/json')
+
+112         184 LOAD_CONST               7 ('Bearer ')
+            186 LOAD_FAST                2 (key)
+            188 FORMAT_VALUE             0
+            190 BUILD_STRING             2
+
+110         192 LOAD_CONST               8 (('Content-Type', 'Authorization'))
+            194 BUILD_CONST_KEY_MAP      2
+
+114         196 LOAD_CONST               9 ('POST')
+
+107         198 KW_NAMES                10 (('data', 'headers', 'method'))
+            200 CALL                     4
+            208 STORE_FAST               4 (request)
+
+117         210 LOAD_GLOBAL             17 (NULL + urlopen)
+            220 LOAD_FAST                4 (request)
+            222 LOAD_CONST              11 (60)
+            224 LOAD_GLOBAL             19 (NULL + verified_context)
+            234 CALL                     0
+            242 KW_NAMES                12 (('timeout', 'context'))
+            244 CALL                     3
+            252 BEFORE_WITH
+            254 STORE_FAST               5 (response)
+
+118         256 LOAD_GLOBAL              9 (NULL + json)
+            266 LOAD_ATTR               20 (loads)
+            286 LOAD_FAST                5 (response)
+            288 LOAD_ATTR               23 (NULL|self + read)
+            308 CALL                     0
+            316 LOAD_ATTR               25 (NULL|self + decode)
+            336 LOAD_CONST               4 ('utf-8')
+            338 CALL                     1
+            346 CALL                     1
+            354 STORE_FAST               6 (reply)
+
+117         356 LOAD_CONST              13 (None)
+            358 LOAD_CONST              13 (None)
+            360 LOAD_CONST              13 (None)
+            362 CALL                     2
+            370 POP_TOP
+
+120     >>  372 LOAD_FAST_CHECK          6 (reply)
+            374 LOAD_ATTR                5 (NULL|self + get)
+            394 LOAD_CONST              14 ('choices')
+            396 BUILD_LIST               0
+            398 CALL                     2
+            406 STORE_FAST               7 (choices)
+
+121         408 LOAD_FAST                7 (choices)
+            410 POP_JUMP_IF_TRUE        11 (to 434)
+
+122         412 LOAD_GLOBAL              7 (NULL + ValueError)
+            422 LOAD_CONST              15 ('LiteLLM response contained no choices')
+            424 CALL                     1
+            432 RAISE_VARARGS            1
+
+123     >>  434 LOAD_FAST                7 (choices)
+            436 LOAD_CONST              16 (0)
+            438 BINARY_SUBSCR
+            442 LOAD_ATTR                5 (NULL|self + get)
+            462 LOAD_CONST              17 ('message')
+            464 BUILD_MAP                0
+            466 CALL                     2
+            474 LOAD_ATTR                5 (NULL|self + get)
+            494 LOAD_CONST              18 ('content')
+            496 LOAD_CONST              19 ('')
+            498 CALL                     2
+            506 STORE_FAST               8 (content)
+
+124         508 LOAD_GLOBAL             27 (NULL + isinstance)
+            518 LOAD_FAST                8 (content)
+            520 LOAD_GLOBAL             28 (str)
+            530 CALL                     2
+            538 POP_JUMP_IF_TRUE        11 (to 562)
+
+125         540 LOAD_GLOBAL              7 (NULL + ValueError)
+            550 LOAD_CONST              20 ('LiteLLM response content is not a string')
+            552 CALL                     1
+            560 RAISE_VARARGS            1
+
+126     >>  562 LOAD_FAST                8 (content)
+            564 RETURN_VALUE
+
+117     >>  566 PUSH_EXC_INFO
+            568 WITH_EXCEPT_START
+            570 POP_JUMP_IF_TRUE         1 (to 574)
+            572 RERAISE                  2
+        >>  574 POP_TOP
+            576 POP_EXCEPT
+            578 POP_TOP
+            580 POP_TOP
+            582 JUMP_BACKWARD          106 (to 372)
+        >>  584 COPY                     3
+            586 POP_EXCEPT
+            588 RERAISE                  1
+ExceptionTable:
+  254 to 354 -> 566 [1] lasti
+  566 to 574 -> 584 [3] lasti
+
+======================================================================
+NESTED: _build_messages
+======================================================================
+129           0 RESUME                   0
+
+131           2 LOAD_CONST               1 ('system')
+              4 LOAD_GLOBAL              0 (_SYSTEM_PROMPT)
+             14 LOAD_CONST               2 (('role', 'content'))
+             16 BUILD_CONST_KEY_MAP      2
+
+132          18 LOAD_CONST               3 ('user')
+             20 LOAD_FAST                0 (description)
+             22 LOAD_CONST               2 (('role', 'content'))
+             24 BUILD_CONST_KEY_MAP      2
+
+130          26 BUILD_LIST               2
+             28 STORE_FAST               2 (messages)
+
+134          30 LOAD_FAST                1 (errors)
+             32 POP_JUMP_IF_FALSE       38 (to 110)
+
+135          34 LOAD_FAST                2 (messages)
+             36 LOAD_ATTR                3 (NULL|self + append)
+
+137          56 LOAD_CONST               3 ('user')
+
+138          58 LOAD_CONST               4 ('The previous reply was invalid. Fix these errors and return a corrected JSON object only:\n- ')
+
+139          60 LOAD_CONST               5 ('\n- ')
+             62 LOAD_ATTR                5 (NULL|self + join)
+             82 LOAD_FAST                1 (errors)
+             84 CALL                     1
+
+138          92 BINARY_OP                0 (+)
+
+136          96 LOAD_CONST               2 (('role', 'content'))
+             98 BUILD_CONST_KEY_MAP      2
+
+135         100 CALL                     1
+            108 POP_TOP
+
+142     >>  110 LOAD_FAST                2 (messages)
+            112 RETURN_VALUE
+
+======================================================================
+NESTED: suggest
+======================================================================
+              0 MAKE_CELL                2 (model)
+
+145           2 RESUME                   0
+
+157           4 LOAD_FAST                1 (call)
+              6 POP_JUMP_IF_NONE         2 (to 12)
+              8 LOAD_FAST                1 (call)
+             10 JUMP_FORWARD             4 (to 20)
+        >>   12 LOAD_CLOSURE             2 (model)
+             14 BUILD_TUPLE              1
+             16 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8A83E50, file "modmaker\autosettings.py", line 157>)
+             18 MAKE_FUNCTION            8 (closure)
+        >>   20 STORE_FAST               3 (caller)
+
+159          22 LOAD_GLOBAL              1 (NULL + _build_messages)
+             32 LOAD_FAST                0 (description)
+             34 CALL                     1
+             42 STORE_FAST               4 (messages)
+
+160          44 PUSH_NULL
+             46 LOAD_FAST                3 (caller)
+             48 LOAD_FAST                4 (messages)
+             50 CALL                     1
+             58 STORE_FAST               5 (reply)
+
+161          60 NOP
+
+162          62 LOAD_GLOBAL              3 (NULL + parse_reply)
+             72 LOAD_FAST                5 (reply)
+             74 CALL                     1
+             82 STORE_FAST               6 (settings)
+
+166          84 LOAD_GLOBAL              5 (NULL + validate_settings)
+             94 LOAD_FAST                6 (settings)
+             96 CALL                     1
+            104 STORE_FAST               7 (errors)
+
+168     >>  106 LOAD_FAST                7 (errors)
+            108 POP_JUMP_IF_FALSE       73 (to 256)
+
+169         110 LOAD_GLOBAL              1 (NULL + _build_messages)
+            120 LOAD_FAST                0 (description)
+            122 LOAD_FAST                7 (errors)
+            124 CALL                     2
+            132 STORE_FAST               4 (messages)
+
+170         134 PUSH_NULL
+            136 LOAD_FAST                3 (caller)
+            138 LOAD_FAST                4 (messages)
+            140 CALL                     1
+            148 STORE_FAST               5 (reply)
+
+171         150 LOAD_GLOBAL              3 (NULL + parse_reply)
+            160 LOAD_FAST                5 (reply)
+            162 CALL                     1
+            170 STORE_FAST               6 (settings)
+
+172         172 LOAD_GLOBAL              5 (NULL + validate_settings)
+            182 LOAD_FAST                6 (settings)
+            184 CALL                     1
+            192 STORE_FAST               7 (errors)
+
+173         194 LOAD_FAST                7 (errors)
+            196 POP_JUMP_IF_FALSE       29 (to 256)
+
+174         198 LOAD_GLOBAL              7 (NULL + ValueError)
+            208 LOAD_CONST               3 ('settings validation failed: ')
+            210 LOAD_CONST               4 ('; ')
+            212 LOAD_ATTR               11 (NULL|self + join)
+            232 LOAD_FAST                7 (errors)
+            234 CALL                     1
+            242 BINARY_OP                0 (+)
+            246 CALL                     1
+            254 RAISE_VARARGS            1
+
+176     >>  256 LOAD_FAST_CHECK          6 (settings)
+            258 RETURN_VALUE
+        >>  260 PUSH_EXC_INFO
+
+163         262 LOAD_GLOBAL              6 (ValueError)
+            272 CHECK_EXC_MATCH
+            274 POP_JUMP_IF_FALSE       22 (to 320)
+            276 STORE_FAST               8 (exc)
+
+164         278 LOAD_GLOBAL              9 (NULL + str)
+            288 LOAD_FAST                8 (exc)
+            290 CALL                     1
+            298 BUILD_LIST               1
+            300 STORE_FAST               7 (errors)
+            302 POP_EXCEPT
+            304 LOAD_CONST               1 (None)
+            306 STORE_FAST               8 (exc)
+            308 DELETE_FAST              8 (exc)
+            310 JUMP_BACKWARD          103 (to 106)
+        >>  312 LOAD_CONST               1 (None)
+            314 STORE_FAST               8 (exc)
+            316 DELETE_FAST              8 (exc)
+            318 RERAISE                  1
+
+163     >>  320 RERAISE                  0
+        >>  322 COPY                     3
+            324 POP_EXCEPT
+            326 RERAISE                  1
+ExceptionTable:
+  62 to 82 -> 260 [0]
+  260 to 276 -> 322 [1] lasti
+  278 to 300 -> 312 [1] lasti
+  312 to 320 -> 322 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8A83E50, file "modmaker\autosettings.py", line 157>:
+              0 COPY_FREE_VARS           1
+
+157           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + _default_call)
+             14 LOAD_FAST                0 (msgs)
+             16 LOAD_DEREF               1 (model)
+             18 KW_NAMES                 1 (('model',))
+             20 CALL                     2
+             28 RETURN_VALUE
+
+======================================================================
+NESTED: suggest.suggest.<locals>.<lambda>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+157           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + _default_call)
+             14 LOAD_FAST                0 (msgs)
+             16 LOAD_DEREF               1 (model)
+             18 KW_NAMES                 1 (('model',))
+             20 CALL                     2
+             28 RETURN_VALUE
+
+======================================================================
+NESTED: apply_settings
+======================================================================
+179           0 RESUME                   0
+
+181           2 LOAD_GLOBAL              1 (NULL + set)
+             12 LOAD_GLOBAL              2 (SCHEMA)
+             22 LOAD_ATTR                5 (NULL|self + keys)
+             42 CALL                     0
+             50 CALL                     1
+             58 STORE_FAST               2 (allowed)
+
+182          60 LOAD_FAST                1 (d)
+             62 LOAD_ATTR                7 (NULL|self + items)
+             82 CALL                     0
+             90 GET_ITER
+             92 LOAD_FAST_AND_CLEAR      3 (k)
+             94 LOAD_FAST_AND_CLEAR      4 (v)
+             96 SWAP                     3
+             98 BUILD_MAP                0
+            100 SWAP                     2
+        >>  102 FOR_ITER                13 (to 132)
+            106 UNPACK_SEQUENCE          2
+            110 STORE_FAST               3 (k)
+            112 STORE_FAST               4 (v)
+            114 LOAD_FAST                3 (k)
+            116 LOAD_FAST                2 (allowed)
+            118 CONTAINS_OP              0
+            120 POP_JUMP_IF_TRUE         1 (to 124)
+            122 JUMP_BACKWARD           11 (to 102)
+        >>  124 LOAD_FAST                3 (k)
+            126 LOAD_FAST                4 (v)
+            128 MAP_ADD                  2
+            130 JUMP_BACKWARD           15 (to 102)
+        >>  132 END_FOR
+            134 STORE_FAST               5 (updates)
+            136 STORE_FAST               3 (k)
+            138 STORE_FAST               4 (v)
+
+183         140 LOAD_GLOBAL              9 (NULL + dataclasses)
+            150 LOAD_ATTR               10 (replace)
+            170 LOAD_FAST                0 (params)
+            172 BUILD_TUPLE              1
+            174 BUILD_MAP                0
+            176 LOAD_FAST                5 (updates)
+            178 DICT_MERGE               1
+            180 CALL_FUNCTION_EX         1
+            182 RETURN_VALUE
+        >>  184 SWAP                     2
+            186 POP_TOP
+
+182         188 SWAP                     3
+            190 STORE_FAST               4 (v)
+            192 STORE_FAST               3 (k)
+            194 RERAISE                  0
+ExceptionTable:
+  98 to 120 -> 184 [3]
+  124 to 132 -> 184 [3]

@@ -1,0 +1,3674 @@
+"""1.8.8: texture library requests answered off the window's thread (webbridge.texlib with a ``reply`` token).
+
+Up to 1.8.7 every request ran inside the page's bridge call, on the thread that paints the window: a first open
+downloaded each picture one after another there and the window froze until the last one. Now a request that needs the
+network, the disk or a picture made answers ``{ok, pending: <token>}`` at once and its result follows with ``send``:
+
+  {reply, thumbs: {id: url}}     one pictur"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('1.8.8: texture library requests answered off the window\'s thread (webbridge.texlib with a ``reply`` token).\n\nUp to 1.8.7 every request ran inside the page\'s bridge call, on the thread that paints the window: a first open\ndownloaded each picture one after another there and the window froze until the last one. Now a request that needs the\nnetwork, the disk or a picture made answers ``{ok, pending: <token>}`` at once and its result follows with ``send``:\n\n  {reply, thumbs: {id: url}}     one picture that is ready (op "thumbs" only; they arrive as they come in)\n  {reply, result: {...}}         the answer of bridge.call, once, always last. For "thumbs" it names ``failed`` and\n                                 ``skipped`` (a newer view of the grid replaced this one before the picture was started)\n\nWhat is already in memory is answered in the call itself, as before. The checks are the sources\' own (https, hosts,\nsizes, sha256): nothing here reads a file or the network by itself.\n\nThreads are daemons that end when there is nothing to do, so closing the app never waits for a download. ``alive()``\nFalse (the window is closing) drops everything not started.\n')
+              6 STORE_NAME               0 (__doc__)
+
+ 17           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+ 19          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (heapq)
+             26 STORE_NAME               3 (heapq)
+
+ 20          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (itertools)
+             34 STORE_NAME               4 (itertools)
+
+ 21          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               3 (None)
+             40 IMPORT_NAME              5 (threading)
+             42 STORE_NAME               5 (threading)
+
+ 22          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               4 (('Any', 'Callable', 'Dict', 'List', 'Optional'))
+             48 IMPORT_NAME              6 (typing)
+             50 IMPORT_FROM              7 (Any)
+             52 STORE_NAME               7 (Any)
+             54 IMPORT_FROM              8 (Callable)
+             56 STORE_NAME               8 (Callable)
+             58 IMPORT_FROM              9 (Dict)
+             60 STORE_NAME               9 (Dict)
+             62 IMPORT_FROM             10 (List)
+             64 STORE_NAME              10 (List)
+             66 IMPORT_FROM             11 (Optional)
+             68 STORE_NAME              11 (Optional)
+             70 POP_TOP
+
+ 24          72 LOAD_CONST               1 (0)
+             74 LOAD_CONST               5 (('bridge', 'effects', 'legacy', 'sources'))
+             76 IMPORT_NAME             12 (modmaker.texlib)
+             78 IMPORT_FROM             13 (bridge)
+             80 STORE_NAME              13 (bridge)
+             82 IMPORT_FROM             14 (effects)
+             84 STORE_NAME              14 (effects)
+             86 IMPORT_FROM             15 (legacy)
+             88 STORE_NAME              15 (legacy)
+             90 IMPORT_FROM             16 (sources)
+             92 STORE_NAME              16 (sources)
+             94 POP_TOP
+
+ 26          96 LOAD_CONST               6 (6)
+             98 STORE_NAME              17 (PICTURE_WORKERS)
+
+ 27         100 LOAD_CONST               7 (5.0)
+            102 STORE_NAME              18 (IDLE_S)
+
+ 28         104 LOAD_CONST               8 (('page', 'list'))
+            106 STORE_NAME              19 (READS)
+
+ 31         108 PUSH_NULL
+            110 LOAD_BUILD_CLASS
+            112 LOAD_CONST               9 (<code object Lane at 0x000001EFB8ADC8A0, file "modmaker\texlib\loader.py", line 31>)
+            114 MAKE_FUNCTION            0
+            116 LOAD_CONST              10 ('Lane')
+            118 CALL                     2
+            126 STORE_NAME              20 (Lane)
+
+ 75         128 PUSH_NULL
+            130 LOAD_NAME               20 (Lane)
+            132 LOAD_CONST              11 ('texlib-ops')
+            134 LOAD_CONST              12 (1)
+            136 CALL                     2
+            144 STORE_NAME              21 (OPS_LANE)
+
+ 76         146 PUSH_NULL
+            148 LOAD_NAME               20 (Lane)
+            150 LOAD_CONST              13 ('texlib-preview')
+            152 LOAD_CONST              14 (3)
+            154 CALL                     2
+            162 STORE_NAME              22 (PREVIEW_LANE)
+
+ 77         164 PUSH_NULL
+            166 LOAD_NAME               20 (Lane)
+            168 LOAD_CONST              15 ('texlib-pictures')
+            170 LOAD_NAME               17 (PICTURE_WORKERS)
+            172 LOAD_CONST              16 (True)
+            174 KW_NAMES                17 (('newest_first',))
+            176 CALL                     3
+            184 STORE_NAME              23 (PICTURE_LANE)
+
+ 78         186 PUSH_NULL
+            188 LOAD_NAME               20 (Lane)
+            190 LOAD_CONST              18 ('texlib-animated')
+            192 LOAD_CONST              19 (4)
+            194 LOAD_CONST              16 (True)
+            196 KW_NAMES                17 (('newest_first',))
+            198 CALL                     3
+            206 STORE_NAME              24 (ANIMATED_LANE)
+
+ 79         208 PUSH_NULL
+            210 LOAD_NAME                4 (itertools)
+            212 LOAD_ATTR               50 (count)
+            232 LOAD_CONST              12 (1)
+            234 CALL                     1
+            242 STORE_NAME              26 (_BATCH)
+
+ 80         244 LOAD_CONST              20 ('now')
+            246 LOAD_CONST               3 (None)
+            248 BUILD_MAP                1
+            250 STORE_NAME              27 (_VIEW)
+            252 LOAD_CONST              21 ('Dict[str, Any]')
+            254 LOAD_NAME               28 (__annotations__)
+            256 LOAD_CONST              22 ('_VIEW')
+            258 STORE_SUBSCR
+
+ 83         262 LOAD_CONST              29 (('text', 'str', 'args', 'Any', 'return', 'None'))
+            264 LOAD_CONST              23 (<code object _log at 0x000001EFB8BB3CF0, file "modmaker\texlib\loader.py", line 83>)
+            266 MAKE_FUNCTION            4 (annotations)
+            268 STORE_NAME              29 (_log)
+
+ 91         270 PUSH_NULL
+            272 LOAD_BUILD_CLASS
+            274 LOAD_CONST              24 (<code object _Pictures at 0x000001EFB8C3A5B0, file "modmaker\texlib\loader.py", line 91>)
+            276 MAKE_FUNCTION            0
+            278 LOAD_CONST              25 ('_Pictures')
+            280 CALL                     2
+            288 STORE_NAME              30 (_Pictures)
+
+126         290 LOAD_CONST              30 (('return', 'None'))
+            292 LOAD_CONST              26 (<code object prime_tls at 0x000001EFB8733B50, file "modmaker\texlib\loader.py", line 126>)
+            294 MAKE_FUNCTION            4 (annotations)
+            296 STORE_NAME              31 (prime_tls)
+
+137         298 LOAD_CONST              27 (<code object <lambda> at 0x000001EFB8C2A730, file "modmaker\texlib\loader.py", line 137>)
+            300 MAKE_FUNCTION            0
+            302 LOAD_CONST               3 (None)
+
+136         304 BUILD_TUPLE              2
+
+137         306 NOP
+
+136         308 NOP
+
+137         310 NOP
+
+136         312 NOP
+
+137         314 NOP
+
+136         316 LOAD_CONST              31 (('op', 'Any', 'args', 'Dict[str, Any]', 'reply', 'str', 'send', 'Callable[[Dict[str, Any]], None]', 'alive', 'Callable[[], bool]', 'synced', 'Optional[Callable]', 'return', 'Dict[str, Any]'))
+            318 LOAD_CONST              28 (<code object ask at 0x000001EFB8D8DDD0, file "modmaker\texlib\loader.py", line 136>)
+            320 MAKE_FUNCTION            5 (defaults, annotations)
+            322 STORE_NAME              32 (ask)
+            324 RETURN_CONST             3 (None)
+
+Disassembly of <code object Lane at 0x000001EFB8ADC8A0, file "modmaker\texlib\loader.py", line 31>:
+ 31           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Lane')
+              8 STORE_NAME               2 (__qualname__)
+
+ 32          10 LOAD_CONST               1 ('Jobs on at most ``size`` daemon threads. In order, or the newest batch first (what is on screen now).')
+             12 STORE_NAME               3 (__doc__)
+
+ 34          14 LOAD_CONST               6 ((False,))
+             16 LOAD_CONST               7 (('name', 'str', 'size', 'int', 'newest_first', 'bool'))
+             18 LOAD_CONST               2 (<code object __init__ at 0x000001EFB87737B0, file "modmaker\texlib\loader.py", line 34>)
+             20 MAKE_FUNCTION            5 (defaults, annotations)
+             22 STORE_NAME               4 (__init__)
+
+ 41          24 LOAD_CONST               8 ((0,))
+             26 LOAD_CONST               9 (('jobs', 'List[Callable[[], None]]', 'batch', 'int', 'return', 'bool'))
+             28 LOAD_CONST               3 (<code object put at 0x000001EFB89A8CE0, file "modmaker\texlib\loader.py", line 41>)
+             30 MAKE_FUNCTION            5 (defaults, annotations)
+             32 STORE_NAME               5 (put)
+
+ 58          34 LOAD_CONST              10 (('return', 'None'))
+             36 LOAD_CONST               4 (<code object _run at 0x000001EFB8CF8A60, file "modmaker\texlib\loader.py", line 58>)
+             38 MAKE_FUNCTION            4 (annotations)
+             40 STORE_NAME               6 (_run)
+             42 RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB87737B0, file "modmaker\texlib\loader.py", line 34>:
+ 34           0 RESUME                   0
+
+ 35           2 LOAD_FAST                1 (name)
+              4 LOAD_FAST                2 (size)
+              6 LOAD_FAST                3 (newest_first)
+              8 SWAP                     3
+             10 LOAD_FAST                0 (self)
+             12 STORE_ATTR               0 (name)
+             22 LOAD_FAST                0 (self)
+             24 STORE_ATTR               1 (size)
+             34 LOAD_FAST                0 (self)
+             36 STORE_ATTR               2 (newest_first)
+
+ 36          46 LOAD_GLOBAL              7 (NULL + threading)
+             56 LOAD_ATTR                8 (Condition)
+             76 CALL                     0
+             84 LOAD_FAST                0 (self)
+             86 STORE_ATTR               5 (_cond)
+
+ 37          96 BUILD_LIST               0
+             98 LOAD_FAST                0 (self)
+            100 STORE_ATTR               6 (_jobs)
+
+ 38         110 LOAD_CONST               1 (0)
+            112 COPY                     1
+            114 LOAD_FAST                0 (self)
+            116 STORE_ATTR               7 (_threads)
+            126 LOAD_FAST                0 (self)
+            128 STORE_ATTR               8 (_idle)
+
+ 39         138 LOAD_GLOBAL             19 (NULL + itertools)
+            148 LOAD_ATTR               20 (count)
+            168 CALL                     0
+            176 LOAD_FAST                0 (self)
+            178 STORE_ATTR              11 (_seq)
+            188 RETURN_CONST             0 (None)
+
+Disassembly of <code object put at 0x000001EFB89A8CE0, file "modmaker\texlib\loader.py", line 41>:
+ 41           0 RESUME                   0
+
+ 43           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_cond)
+             24 BEFORE_WITH
+             26 POP_TOP
+
+ 44          28 LOAD_FAST                1 (jobs)
+             30 GET_ITER
+        >>   32 FOR_ITER                71 (to 178)
+             36 STORE_FAST               3 (job)
+
+ 45          38 LOAD_GLOBAL              3 (NULL + heapq)
+             48 LOAD_ATTR                4 (heappush)
+             68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                6 (_jobs)
+             90 LOAD_FAST                0 (self)
+             92 LOAD_ATTR                8 (newest_first)
+            112 POP_JUMP_IF_FALSE        3 (to 120)
+            114 LOAD_FAST                2 (batch)
+            116 UNARY_NEGATIVE
+            118 JUMP_FORWARD             1 (to 122)
+        >>  120 LOAD_CONST               1 (0)
+        >>  122 LOAD_GLOBAL             11 (NULL + next)
+            132 LOAD_FAST                0 (self)
+            134 LOAD_ATTR               12 (_seq)
+            154 CALL                     1
+            162 LOAD_FAST                3 (job)
+            164 BUILD_TUPLE              3
+            166 CALL                     2
+            174 POP_TOP
+            176 JUMP_BACKWARD           73 (to 32)
+
+ 44     >>  178 END_FOR
+
+ 46         180 LOAD_GLOBAL             15 (NULL + range)
+            190 LOAD_GLOBAL             17 (NULL + min)
+            200 LOAD_FAST                0 (self)
+            202 LOAD_ATTR               18 (size)
+            222 LOAD_FAST                0 (self)
+            224 LOAD_ATTR               20 (_threads)
+            244 BINARY_OP               10 (-)
+            248 LOAD_GLOBAL             23 (NULL + len)
+            258 LOAD_FAST                0 (self)
+            260 LOAD_ATTR                6 (_jobs)
+            280 CALL                     1
+            288 LOAD_FAST                0 (self)
+            290 LOAD_ATTR               24 (_idle)
+            310 BINARY_OP               10 (-)
+            314 CALL                     2
+            322 CALL                     1
+            330 GET_ITER
+        >>  332 FOR_ITER                82 (to 500)
+            336 STORE_FAST               4 (_)
+
+ 47         338 NOP
+
+ 48         340 LOAD_GLOBAL             27 (NULL + threading)
+            350 LOAD_ATTR               28 (Thread)
+            370 LOAD_FAST                0 (self)
+            372 LOAD_ATTR               30 (_run)
+            392 LOAD_FAST                0 (self)
+            394 LOAD_ATTR               32 (name)
+            414 LOAD_CONST               2 (True)
+            416 KW_NAMES                 3 (('target', 'name', 'daemon'))
+            418 CALL                     3
+            426 LOAD_ATTR               35 (NULL|self + start)
+            446 CALL                     0
+            454 POP_TOP
+
+ 51         456 LOAD_FAST                0 (self)
+            458 COPY                     1
+            460 LOAD_ATTR               20 (_threads)
+            480 LOAD_CONST               4 (1)
+            482 BINARY_OP               13 (+=)
+            486 SWAP                     2
+            488 STORE_ATTR              10 (_threads)
+            498 JUMP_BACKWARD           84 (to 332)
+
+ 46     >>  500 END_FOR
+
+ 52     >>  502 LOAD_FAST                0 (self)
+            504 LOAD_ATTR               20 (_threads)
+            524 POP_JUMP_IF_TRUE        36 (to 598)
+
+ 53         526 LOAD_FAST                0 (self)
+            528 LOAD_ATTR                6 (_jobs)
+            548 LOAD_ATTR               39 (NULL|self + clear)
+            568 CALL                     0
+            576 POP_TOP
+
+ 54         578 NOP
+
+ 43         580 LOAD_CONST               5 (None)
+            582 LOAD_CONST               5 (None)
+            584 LOAD_CONST               5 (None)
+            586 CALL                     2
+            594 POP_TOP
+            596 RETURN_CONST             6 (False)
+
+ 55     >>  598 LOAD_FAST                0 (self)
+            600 LOAD_ATTR                0 (_cond)
+            620 LOAD_ATTR               41 (NULL|self + notify_all)
+            640 CALL                     0
+            648 POP_TOP
+
+ 56         650 NOP
+
+ 43         652 LOAD_CONST               5 (None)
+            654 LOAD_CONST               5 (None)
+            656 LOAD_CONST               5 (None)
+            658 CALL                     2
+            666 POP_TOP
+            668 RETURN_CONST             2 (True)
+        >>  670 PUSH_EXC_INFO
+
+ 49         672 LOAD_GLOBAL             36 (RuntimeError)
+            682 CHECK_EXC_MATCH
+            684 POP_JUMP_IF_FALSE        4 (to 694)
+            686 POP_TOP
+
+ 50         688 POP_EXCEPT
+            690 POP_TOP
+            692 JUMP_BACKWARD           96 (to 502)
+
+ 49     >>  694 RERAISE                  0
+        >>  696 COPY                     3
+            698 POP_EXCEPT
+            700 RERAISE                  1
+
+ 43     >>  702 PUSH_EXC_INFO
+            704 WITH_EXCEPT_START
+            706 POP_JUMP_IF_TRUE         1 (to 710)
+            708 RERAISE                  2
+        >>  710 POP_TOP
+            712 POP_EXCEPT
+            714 POP_TOP
+            716 POP_TOP
+            718 RETURN_CONST             5 (None)
+        >>  720 COPY                     3
+            722 POP_EXCEPT
+            724 RERAISE                  1
+ExceptionTable:
+  26 to 336 -> 702 [1] lasti
+  340 to 454 -> 670 [2]
+  456 to 578 -> 702 [1] lasti
+  598 to 650 -> 702 [1] lasti
+  670 to 686 -> 696 [3] lasti
+  688 to 692 -> 702 [1] lasti
+  694 to 694 -> 696 [3] lasti
+  696 to 700 -> 702 [1] lasti
+  702 to 710 -> 720 [3] lasti
+
+Disassembly of <code object _run at 0x000001EFB8CF8A60, file "modmaker\texlib\loader.py", line 58>:
+ 58           0 RESUME                   0
+
+ 59           2 NOP
+
+ 60     >>    4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_cond)
+             26 BEFORE_WITH
+             28 POP_TOP
+
+ 61          30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                2 (_jobs)
+             52 POP_JUMP_IF_TRUE       131 (to 316)
+
+ 62     >>   54 LOAD_FAST                0 (self)
+             56 COPY                     1
+             58 LOAD_ATTR                4 (_idle)
+             78 LOAD_CONST               1 (1)
+             80 BINARY_OP               13 (+=)
+             84 SWAP                     2
+             86 STORE_ATTR               2 (_idle)
+
+ 63          96 LOAD_FAST                0 (self)
+             98 LOAD_ATTR                0 (_cond)
+            118 LOAD_ATTR                7 (NULL|self + wait)
+            138 LOAD_GLOBAL              8 (IDLE_S)
+            148 CALL                     1
+            156 STORE_FAST               1 (woken)
+
+ 64         158 LOAD_FAST                0 (self)
+            160 COPY                     1
+            162 LOAD_ATTR                4 (_idle)
+            182 LOAD_CONST               1 (1)
+            184 BINARY_OP               23 (-=)
+            188 SWAP                     2
+            190 STORE_ATTR               2 (_idle)
+
+ 65         200 LOAD_FAST                1 (woken)
+            202 POP_JUMP_IF_TRUE        43 (to 290)
+            204 LOAD_FAST                0 (self)
+            206 LOAD_ATTR                2 (_jobs)
+            226 POP_JUMP_IF_TRUE        31 (to 290)
+
+ 66         228 LOAD_FAST                0 (self)
+            230 COPY                     1
+            232 LOAD_ATTR               10 (_threads)
+            252 LOAD_CONST               1 (1)
+            254 BINARY_OP               23 (-=)
+            258 SWAP                     2
+            260 STORE_ATTR               5 (_threads)
+
+ 67         270 NOP
+
+ 60         272 LOAD_CONST               0 (None)
+            274 LOAD_CONST               0 (None)
+            276 LOAD_CONST               0 (None)
+            278 CALL                     2
+            286 POP_TOP
+            288 RETURN_CONST             0 (None)
+
+ 61     >>  290 LOAD_FAST                0 (self)
+            292 LOAD_ATTR                2 (_jobs)
+            312 POP_JUMP_IF_TRUE         1 (to 316)
+            314 JUMP_BACKWARD          131 (to 54)
+
+ 68     >>  316 LOAD_GLOBAL             13 (NULL + heapq)
+            326 LOAD_ATTR               14 (heappop)
+            346 LOAD_FAST                0 (self)
+            348 LOAD_ATTR                2 (_jobs)
+            368 CALL                     1
+            376 LOAD_CONST               2 (2)
+            378 BINARY_SUBSCR
+            382 STORE_FAST               2 (job)
+
+ 60         384 LOAD_CONST               0 (None)
+            386 LOAD_CONST               0 (None)
+            388 LOAD_CONST               0 (None)
+            390 CALL                     2
+            398 POP_TOP
+
+ 69     >>  400 NOP
+
+ 70         402 PUSH_NULL
+            404 LOAD_FAST_CHECK          2 (job)
+            406 CALL                     0
+            414 POP_TOP
+
+ 59     >>  416 JUMP_BACKWARD          207 (to 4)
+
+ 60     >>  418 PUSH_EXC_INFO
+            420 WITH_EXCEPT_START
+            422 POP_JUMP_IF_TRUE         1 (to 426)
+            424 RERAISE                  2
+        >>  426 POP_TOP
+            428 POP_EXCEPT
+            430 POP_TOP
+            432 POP_TOP
+            434 JUMP_BACKWARD           18 (to 400)
+        >>  436 COPY                     3
+            438 POP_EXCEPT
+            440 RERAISE                  1
+        >>  442 PUSH_EXC_INFO
+
+ 71         444 LOAD_GLOBAL             16 (Exception)
+            454 CHECK_EXC_MATCH
+            456 POP_JUMP_IF_FALSE       53 (to 564)
+            458 STORE_FAST               3 (exc)
+
+ 72         460 LOAD_GLOBAL             19 (NULL + _log)
+            470 LOAD_CONST               3 ('texlib %s: %s: %s')
+            472 LOAD_FAST                0 (self)
+            474 LOAD_ATTR               20 (name)
+            494 LOAD_GLOBAL             23 (NULL + type)
+            504 LOAD_FAST                3 (exc)
+            506 CALL                     1
+            514 LOAD_ATTR               24 (__name__)
+            534 LOAD_FAST                3 (exc)
+            536 CALL                     4
+            544 POP_TOP
+            546 POP_EXCEPT
+            548 LOAD_CONST               0 (None)
+            550 STORE_FAST               3 (exc)
+            552 DELETE_FAST              3 (exc)
+            554 JUMP_BACKWARD           70 (to 416)
+        >>  556 LOAD_CONST               0 (None)
+            558 STORE_FAST               3 (exc)
+            560 DELETE_FAST              3 (exc)
+            562 RERAISE                  1
+
+ 71     >>  564 RERAISE                  0
+        >>  566 COPY                     3
+            568 POP_EXCEPT
+            570 RERAISE                  1
+ExceptionTable:
+  28 to 270 -> 418 [1] lasti
+  290 to 312 -> 418 [1] lasti
+  316 to 382 -> 418 [1] lasti
+  402 to 414 -> 442 [0]
+  418 to 426 -> 436 [3] lasti
+  442 to 458 -> 566 [1] lasti
+  460 to 544 -> 556 [1] lasti
+  556 to 564 -> 566 [1] lasti
+
+Disassembly of <code object _log at 0x000001EFB8BB3CF0, file "modmaker\texlib\loader.py", line 83>:
+ 83           0 RESUME                   0
+
+ 84           2 NOP
+
+ 85           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (('applog',))
+              8 IMPORT_NAME              0 (modmaker)
+             10 IMPORT_FROM              1 (applog)
+             12 STORE_FAST               2 (applog)
+             14 POP_TOP
+
+ 86          16 PUSH_NULL
+             18 LOAD_FAST                2 (applog)
+             20 LOAD_ATTR                4 (warning)
+             40 LOAD_FAST                0 (text)
+             42 BUILD_LIST               1
+             44 LOAD_FAST                1 (args)
+             46 LIST_EXTEND              1
+             48 CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+             50 CALL_FUNCTION_EX         0
+             52 POP_TOP
+             54 RETURN_CONST             0 (None)
+        >>   56 PUSH_EXC_INFO
+
+ 87          58 LOAD_GLOBAL              6 (Exception)
+             68 CHECK_EXC_MATCH
+             70 POP_JUMP_IF_FALSE        3 (to 78)
+             72 POP_TOP
+
+ 88          74 POP_EXCEPT
+             76 RETURN_CONST             0 (None)
+
+ 87     >>   78 RERAISE                  0
+        >>   80 COPY                     3
+             82 POP_EXCEPT
+             84 RERAISE                  1
+ExceptionTable:
+  4 to 52 -> 56 [0]
+  56 to 72 -> 80 [1] lasti
+  78 to 78 -> 80 [1] lasti
+
+Disassembly of <code object _Pictures at 0x000001EFB8C3A5B0, file "modmaker\texlib\loader.py", line 91>:
+ 91           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('_Pictures')
+              8 STORE_NAME               2 (__qualname__)
+
+ 92          10 LOAD_CONST               1 ('One "thumbs" request: its pictures arrive one by one, then the result.')
+             12 STORE_NAME               3 (__doc__)
+
+ 94          14 LOAD_CONST               7 (('ids', 'List[str]', 'failed', 'List[str]', 'view', 'Any', 'tell', 'Callable', 'alive', 'Callable[[], bool]'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB872FC50, file "modmaker\texlib\loader.py", line 94>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+ 99          22 LOAD_CONST               8 (('return', 'bool'))
+             24 LOAD_CONST               3 (<code object start at 0x000001EFB8BEFB90, file "modmaker\texlib\loader.py", line 99>)
+             26 MAKE_FUNCTION            4 (annotations)
+             28 STORE_NAME               5 (start)
+
+105          30 LOAD_CONST               9 (('tid', 'str', 'return', 'None'))
+             32 LOAD_CONST               4 (<code object one at 0x000001EFB8D14F80, file "modmaker\texlib\loader.py", line 105>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               6 (one)
+
+121          38 LOAD_CONST              10 (('return', 'None'))
+             40 LOAD_CONST               5 (<code object finish at 0x000001EFB8BFCFF0, file "modmaker\texlib\loader.py", line 121>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               7 (finish)
+             46 RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB872FC50, file "modmaker\texlib\loader.py", line 94>:
+ 94           0 RESUME                   0
+
+ 95           2 LOAD_FAST                1 (cat)
+              4 LOAD_FAST                2 (st)
+              6 LOAD_FAST                3 (ids)
+              8 LOAD_FAST                5 (view)
+             10 LOAD_FAST                6 (tell)
+             12 LOAD_FAST                7 (alive)
+             14 BUILD_TUPLE              6
+             16 UNPACK_SEQUENCE          6
+             20 LOAD_FAST                0 (self)
+             22 STORE_ATTR               0 (cat)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               1 (st)
+             44 LOAD_FAST                0 (self)
+             46 STORE_ATTR               2 (ids)
+             56 LOAD_FAST                0 (self)
+             58 STORE_ATTR               3 (view)
+             68 LOAD_FAST                0 (self)
+             70 STORE_ATTR               4 (tell)
+             80 LOAD_FAST                0 (self)
+             82 STORE_ATTR               5 (alive)
+
+ 96          92 LOAD_GLOBAL             13 (NULL + list)
+            102 LOAD_FAST                4 (failed)
+            104 CALL                     1
+            112 BUILD_LIST               0
+            114 LOAD_GLOBAL             15 (NULL + len)
+            124 LOAD_FAST                3 (ids)
+            126 CALL                     1
+            134 SWAP                     3
+            136 LOAD_FAST                0 (self)
+            138 STORE_ATTR               8 (failed)
+            148 LOAD_FAST                0 (self)
+            150 STORE_ATTR               9 (skipped)
+            160 LOAD_FAST                0 (self)
+            162 STORE_ATTR              10 (left)
+
+ 97         172 LOAD_GLOBAL             23 (NULL + threading)
+            182 LOAD_ATTR               24 (Lock)
+            202 CALL                     0
+            210 LOAD_FAST                0 (self)
+            212 STORE_ATTR              13 (lock)
+            222 RETURN_CONST             0 (None)
+
+Disassembly of <code object start at 0x000001EFB8BEFB90, file "modmaker\texlib\loader.py", line 99>:
+              0 MAKE_CELL                0 (self)
+
+ 99           2 RESUME                   0
+
+100           4 LOAD_DEREF               0 (self)
+              6 LOAD_ATTR                0 (ids)
+             26 POP_JUMP_IF_TRUE        17 (to 62)
+
+101          28 LOAD_DEREF               0 (self)
+             30 LOAD_ATTR                3 (NULL|self + finish)
+             50 CALL                     0
+             58 POP_TOP
+
+102          60 RETURN_CONST             1 (True)
+
+103     >>   62 LOAD_GLOBAL              4 (PICTURE_LANE)
+             72 LOAD_ATTR                7 (NULL|self + put)
+             92 LOAD_DEREF               0 (self)
+             94 LOAD_ATTR                0 (ids)
+            114 GET_ITER
+            116 LOAD_FAST_AND_CLEAR      1 (t)
+            118 SWAP                     2
+            120 BUILD_LIST               0
+            122 SWAP                     2
+        >>  124 FOR_ITER                 9 (to 146)
+            128 STORE_FAST               1 (t)
+            130 LOAD_FAST                1 (t)
+            132 BUILD_TUPLE              1
+            134 LOAD_CLOSURE             0 (self)
+            136 BUILD_TUPLE              1
+            138 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C3B3C0, file "modmaker\texlib\loader.py", line 103>)
+            140 MAKE_FUNCTION            9 (defaults, closure)
+            142 LIST_APPEND              2
+            144 JUMP_BACKWARD           11 (to 124)
+        >>  146 END_FOR
+            148 SWAP                     2
+            150 STORE_FAST               1 (t)
+            152 LOAD_GLOBAL              9 (NULL + next)
+            162 LOAD_GLOBAL             10 (_BATCH)
+            172 CALL                     1
+            180 CALL                     2
+            188 RETURN_VALUE
+        >>  190 SWAP                     2
+            192 POP_TOP
+            194 SWAP                     2
+            196 STORE_FAST               1 (t)
+            198 RERAISE                  0
+ExceptionTable:
+  120 to 146 -> 190 [4]
+
+Disassembly of <code object <lambda> at 0x000001EFB8C3B3C0, file "modmaker\texlib\loader.py", line 103>:
+              0 COPY_FREE_VARS           1
+
+103           2 RESUME                   0
+              4 LOAD_DEREF               1 (self)
+              6 LOAD_ATTR                1 (NULL|self + one)
+             26 LOAD_FAST                0 (t)
+             28 CALL                     1
+             36 RETURN_VALUE
+
+Disassembly of <code object one at 0x000001EFB8D14F80, file "modmaker\texlib\loader.py", line 105>:
+105           0 RESUME                   0
+
+106           2 LOAD_CONST               0 (None)
+              4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                1 (NULL|self + alive)
+             26 CALL                     0
+             34 UNARY_NOT
+             36 COPY                     1
+             38 POP_JUMP_IF_TRUE        38 (to 116)
+             40 POP_TOP
+             42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                2 (view)
+             64 LOAD_CONST               0 (None)
+             66 IS_OP                    1
+             68 COPY                     1
+             70 POP_JUMP_IF_FALSE       22 (to 116)
+             72 POP_TOP
+             74 LOAD_FAST                0 (self)
+             76 LOAD_ATTR                2 (view)
+             96 LOAD_GLOBAL              4 (_VIEW)
+            106 LOAD_CONST               1 ('now')
+            108 BINARY_SUBSCR
+            112 COMPARE_OP              55 (!=)
+        >>  116 STORE_FAST               3 (skip)
+            118 STORE_FAST               2 (url)
+
+107         120 NOP
+
+108         122 LOAD_FAST                3 (skip)
+            124 POP_JUMP_IF_TRUE        66 (to 258)
+
+109         126 LOAD_GLOBAL              7 (NULL + bridge)
+            136 LOAD_ATTR                8 (thumb_url)
+            156 LOAD_FAST                0 (self)
+            158 LOAD_ATTR               10 (st)
+            178 LOAD_FAST                0 (self)
+            180 LOAD_ATTR               12 (cat)
+            200 LOAD_FAST                1 (tid)
+            202 CALL                     3
+            210 STORE_FAST               2 (url)
+
+110         212 LOAD_FAST                2 (url)
+            214 POP_JUMP_IF_NONE        21 (to 258)
+
+111         216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR               15 (NULL|self + tell)
+            238 LOAD_CONST               2 ('thumbs')
+            240 LOAD_FAST                1 (tid)
+            242 LOAD_FAST                2 (url)
+            244 BUILD_MAP                1
+            246 BUILD_MAP                1
+            248 CALL                     1
+            256 POP_TOP
+
+113     >>  258 LOAD_FAST                0 (self)
+            260 LOAD_ATTR               16 (lock)
+            280 BEFORE_WITH
+            282 POP_TOP
+
+114         284 LOAD_FAST                2 (url)
+            286 POP_JUMP_IF_NOT_NONE    41 (to 370)
+
+115         288 LOAD_FAST                3 (skip)
+            290 POP_JUMP_IF_FALSE       12 (to 316)
+            292 LOAD_FAST                0 (self)
+            294 LOAD_ATTR               18 (skipped)
+            314 JUMP_FORWARD            11 (to 338)
+        >>  316 LOAD_FAST                0 (self)
+            318 LOAD_ATTR               20 (failed)
+        >>  338 LOAD_ATTR               23 (NULL|self + append)
+            358 LOAD_FAST                1 (tid)
+            360 CALL                     1
+            368 POP_TOP
+
+116     >>  370 LOAD_FAST                0 (self)
+            372 COPY                     1
+            374 LOAD_ATTR               24 (left)
+            394 LOAD_CONST               3 (1)
+            396 BINARY_OP               23 (-=)
+            400 SWAP                     2
+            402 STORE_ATTR              12 (left)
+
+117         412 LOAD_FAST                0 (self)
+            414 LOAD_ATTR               24 (left)
+            434 UNARY_NOT
+            436 STORE_FAST               4 (last)
+
+113         438 LOAD_CONST               0 (None)
+            440 LOAD_CONST               0 (None)
+            442 LOAD_CONST               0 (None)
+            444 CALL                     2
+            452 POP_TOP
+
+118     >>  454 LOAD_FAST_CHECK          4 (last)
+            456 POP_JUMP_IF_FALSE       17 (to 492)
+
+119         458 LOAD_FAST                0 (self)
+            460 LOAD_ATTR               27 (NULL|self + finish)
+            480 CALL                     0
+            488 POP_TOP
+            490 RETURN_CONST             0 (None)
+
+118     >>  492 RETURN_CONST             0 (None)
+
+113     >>  494 PUSH_EXC_INFO
+            496 WITH_EXCEPT_START
+            498 POP_JUMP_IF_TRUE         1 (to 502)
+            500 RERAISE                  2
+        >>  502 POP_TOP
+            504 POP_EXCEPT
+            506 POP_TOP
+            508 POP_TOP
+            510 JUMP_BACKWARD           29 (to 454)
+        >>  512 COPY                     3
+            514 POP_EXCEPT
+            516 RERAISE                  1
+        >>  518 PUSH_EXC_INFO
+            520 LOAD_FAST                0 (self)
+            522 LOAD_ATTR               16 (lock)
+            542 BEFORE_WITH
+            544 POP_TOP
+
+114         546 LOAD_FAST                2 (url)
+            548 POP_JUMP_IF_NOT_NONE    41 (to 632)
+
+115         550 LOAD_FAST                3 (skip)
+            552 POP_JUMP_IF_FALSE       12 (to 578)
+            554 LOAD_FAST                0 (self)
+            556 LOAD_ATTR               18 (skipped)
+            576 JUMP_FORWARD            11 (to 600)
+        >>  578 LOAD_FAST                0 (self)
+            580 LOAD_ATTR               20 (failed)
+        >>  600 LOAD_ATTR               23 (NULL|self + append)
+            620 LOAD_FAST                1 (tid)
+            622 CALL                     1
+            630 POP_TOP
+
+116     >>  632 LOAD_FAST                0 (self)
+            634 COPY                     1
+            636 LOAD_ATTR               24 (left)
+            656 LOAD_CONST               3 (1)
+            658 BINARY_OP               23 (-=)
+            662 SWAP                     2
+            664 STORE_ATTR              12 (left)
+
+117         674 LOAD_FAST                0 (self)
+            676 LOAD_ATTR               24 (left)
+            696 UNARY_NOT
+            698 STORE_FAST               4 (last)
+
+113         700 LOAD_CONST               0 (None)
+            702 LOAD_CONST               0 (None)
+            704 LOAD_CONST               0 (None)
+            706 CALL                     2
+            714 POP_TOP
+            716 JUMP_FORWARD            12 (to 742)
+        >>  718 PUSH_EXC_INFO
+            720 WITH_EXCEPT_START
+            722 POP_JUMP_IF_TRUE         1 (to 726)
+            724 RERAISE                  2
+        >>  726 POP_TOP
+            728 POP_EXCEPT
+            730 POP_TOP
+            732 POP_TOP
+            734 JUMP_FORWARD             3 (to 742)
+        >>  736 COPY                     3
+            738 POP_EXCEPT
+            740 RERAISE                  1
+
+118     >>  742 LOAD_FAST_CHECK          4 (last)
+            744 POP_JUMP_IF_FALSE       17 (to 780)
+
+119         746 LOAD_FAST                0 (self)
+            748 LOAD_ATTR               27 (NULL|self + finish)
+            768 CALL                     0
+            776 POP_TOP
+            778 RERAISE                  0
+
+118     >>  780 RERAISE                  0
+        >>  782 COPY                     3
+            784 POP_EXCEPT
+            786 RERAISE                  1
+ExceptionTable:
+  122 to 256 -> 518 [0]
+  282 to 436 -> 494 [1] lasti
+  494 to 502 -> 512 [3] lasti
+  518 to 542 -> 782 [1] lasti
+  544 to 698 -> 718 [3] lasti
+  700 to 716 -> 782 [1] lasti
+  718 to 726 -> 736 [5] lasti
+  728 to 780 -> 782 [1] lasti
+
+Disassembly of <code object finish at 0x000001EFB8BFCFF0, file "modmaker\texlib\loader.py", line 121>:
+121           0 RESUME                   0
+
+122           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + tell)
+             24 LOAD_CONST               1 ('result')
+             26 LOAD_CONST               2 (True)
+             28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                2 (cat)
+             50 LOAD_ATTR                4 (id)
+             70 BUILD_MAP                0
+             72 LOAD_FAST                0 (self)
+             74 LOAD_ATTR                6 (failed)
+
+123          94 LOAD_FAST                0 (self)
+             96 LOAD_ATTR                8 (skipped)
+
+122         116 LOAD_CONST               3 (('ok', 'category', 'thumbs', 'failed', 'skipped'))
+            118 BUILD_CONST_KEY_MAP      5
+            120 BUILD_MAP                1
+            122 CALL                     1
+            130 POP_TOP
+            132 RETURN_CONST             0 (None)
+
+Disassembly of <code object prime_tls at 0x000001EFB8733B50, file "modmaker\texlib\loader.py", line 126>:
+126           0 RESUME                   0
+
+129           2 NOP
+
+130           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (('ssl_trust',))
+              8 IMPORT_NAME              0 (modmaker)
+             10 IMPORT_FROM              1 (ssl_trust)
+             12 STORE_FAST               0 (ssl_trust)
+             14 POP_TOP
+
+131          16 LOAD_FAST                0 (ssl_trust)
+             18 LOAD_ATTR                5 (NULL|self + prime)
+             38 CALL                     0
+             46 POP_TOP
+             48 RETURN_CONST             4 (None)
+        >>   50 PUSH_EXC_INFO
+
+132          52 LOAD_GLOBAL              6 (Exception)
+             62 CHECK_EXC_MATCH
+             64 POP_JUMP_IF_FALSE       41 (to 148)
+             66 STORE_FAST               1 (exc)
+
+133          68 LOAD_GLOBAL              9 (NULL + _log)
+             78 LOAD_CONST               3 ('texlib tls: %s')
+             80 LOAD_GLOBAL             11 (NULL + type)
+             90 LOAD_FAST                1 (exc)
+             92 CALL                     1
+            100 LOAD_ATTR               12 (__name__)
+            120 CALL                     2
+            128 POP_TOP
+            130 POP_EXCEPT
+            132 LOAD_CONST               4 (None)
+            134 STORE_FAST               1 (exc)
+            136 DELETE_FAST              1 (exc)
+            138 RETURN_CONST             4 (None)
+        >>  140 LOAD_CONST               4 (None)
+            142 STORE_FAST               1 (exc)
+            144 DELETE_FAST              1 (exc)
+            146 RERAISE                  1
+
+132     >>  148 RERAISE                  0
+        >>  150 COPY                     3
+            152 POP_EXCEPT
+            154 RERAISE                  1
+ExceptionTable:
+  4 to 46 -> 50 [0]
+  50 to 66 -> 150 [1] lasti
+  68 to 128 -> 140 [1] lasti
+  140 to 148 -> 150 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8C2A730, file "modmaker\texlib\loader.py", line 137>:
+137           0 RESUME                   0
+              2 RETURN_CONST             1 (True)
+
+Disassembly of <code object ask at 0x000001EFB8D8DDD0, file "modmaker\texlib\loader.py", line 136>:
+              0 MAKE_CELL                0 (op)
+              2 MAKE_CELL                1 (args)
+              4 MAKE_CELL                2 (reply)
+              6 MAKE_CELL                3 (send)
+              8 MAKE_CELL                4 (alive)
+             10 MAKE_CELL                5 (synced)
+             12 MAKE_CELL               13 (cat)
+             14 MAKE_CELL               14 (later)
+             16 MAKE_CELL               15 (now)
+             18 MAKE_CELL               16 (tell)
+             20 MAKE_CELL               17 (view)
+
+136          22 RESUME                   0
+
+140          24 LOAD_GLOBAL              1 (NULL + str)
+             34 LOAD_DEREF               0 (op)
+             36 COPY                     1
+             38 POP_JUMP_IF_TRUE         2 (to 44)
+             40 POP_TOP
+             42 LOAD_CONST               1 ('')
+        >>   44 CALL                     1
+             52 LOAD_GLOBAL              3 (NULL + dict)
+             62 LOAD_DEREF               1 (args)
+             64 COPY                     1
+             66 POP_JUMP_IF_TRUE         2 (to 72)
+             68 POP_TOP
+             70 BUILD_MAP                0
+        >>   72 CALL                     1
+             80 SWAP                     2
+             82 STORE_DEREF              0 (op)
+             84 STORE_DEREF              1 (args)
+
+141          86 LOAD_DEREF               1 (args)
+             88 LOAD_ATTR                5 (NULL|self + pop)
+            108 LOAD_CONST               2 ('view')
+            110 LOAD_CONST               3 (None)
+            112 CALL                     2
+            120 STORE_DEREF             17 (view)
+
+142         122 LOAD_CONST               4 (True)
+            124 LOAD_DEREF               2 (reply)
+            126 LOAD_CONST               5 (('ok', 'pending'))
+            128 BUILD_CONST_KEY_MAP      2
+            130 STORE_FAST               6 (pending)
+
+144         132 LOAD_CONST              18 (('msg', 'Dict[str, Any]', 'return', 'None'))
+            134 LOAD_CLOSURE             4 (alive)
+            136 LOAD_CLOSURE             2 (reply)
+            138 LOAD_CLOSURE             3 (send)
+            140 BUILD_TUPLE              3
+            142 LOAD_CONST               6 (<code object tell at 0x000001EFB8C5CD20, file "modmaker\texlib\loader.py", line 144>)
+            144 MAKE_FUNCTION           12 (annotations, closure)
+            146 STORE_DEREF             16 (tell)
+
+151         148 LOAD_CONST              19 (('return', 'Dict[str, Any]'))
+            150 LOAD_CLOSURE             1 (args)
+            152 LOAD_CLOSURE             0 (op)
+            154 LOAD_CLOSURE             5 (synced)
+            156 BUILD_TUPLE              3
+            158 LOAD_CONST               7 (<code object now at 0x000001EFB8BFCEA0, file "modmaker\texlib\loader.py", line 151>)
+            160 MAKE_FUNCTION           12 (annotations, closure)
+            162 STORE_DEREF             15 (now)
+
+157         164 LOAD_CONST              20 (('return', 'None'))
+            166 LOAD_CLOSURE             4 (alive)
+            168 LOAD_CLOSURE            15 (now)
+            170 LOAD_CLOSURE            16 (tell)
+            172 BUILD_TUPLE              3
+            174 LOAD_CONST               8 (<code object later at 0x000001EFB8C59530, file "modmaker\texlib\loader.py", line 157>)
+            176 MAKE_FUNCTION           12 (annotations, closure)
+            178 STORE_DEREF             14 (later)
+
+161         180 LOAD_GLOBAL              7 (NULL + sources)
+            190 LOAD_ATTR                8 (ready)
+            210 CALL                     0
+            218 STORE_FAST               7 (ready)
+
+162         220 LOAD_DEREF               0 (op)
+            222 LOAD_GLOBAL             10 (bridge)
+            232 LOAD_ATTR               12 (OPS)
+            252 CONTAINS_OP              1
+            254 POP_JUMP_IF_TRUE        51 (to 358)
+            256 LOAD_DEREF               0 (op)
+            258 LOAD_CONST               9 ('page')
+            260 COMPARE_OP              55 (!=)
+            264 POP_JUMP_IF_FALSE       36 (to 338)
+            266 LOAD_GLOBAL             15 (NULL + legacy)
+            276 LOAD_ATTR               16 (is_category)
+            296 LOAD_DEREF               1 (args)
+            298 LOAD_ATTR               19 (NULL|self + get)
+            318 LOAD_CONST              10 ('category')
+            320 CALL                     1
+            328 CALL                     1
+            336 POP_JUMP_IF_TRUE        10 (to 358)
+        >>  338 LOAD_DEREF               0 (op)
+            340 LOAD_GLOBAL             20 (READS)
+            350 CONTAINS_OP              0
+            352 POP_JUMP_IF_FALSE        9 (to 372)
+            354 LOAD_FAST                7 (ready)
+            356 POP_JUMP_IF_FALSE        7 (to 372)
+
+163     >>  358 PUSH_NULL
+            360 LOAD_DEREF              15 (now)
+            362 CALL                     0
+            370 RETURN_VALUE
+
+164     >>  372 LOAD_GLOBAL             23 (NULL + prime_tls)
+            382 CALL                     0
+            390 POP_TOP
+
+165         392 LOAD_DEREF               0 (op)
+            394 LOAD_CONST              11 ('thumbs')
+            396 COMPARE_OP              40 (==)
+            400 POP_JUMP_IF_FALSE      210 (to 822)
+
+166         402 LOAD_DEREF              17 (view)
+            404 POP_JUMP_IF_NONE         9 (to 424)
+
+167         406 LOAD_DEREF              17 (view)
+            408 LOAD_GLOBAL             24 (_VIEW)
+            418 LOAD_CONST              12 ('now')
+            420 STORE_SUBSCR
+
+168     >>  424 LOAD_GLOBAL             27 (NULL + effects)
+            434 LOAD_ATTR               28 (category)
+            454 LOAD_GLOBAL              1 (NULL + str)
+            464 LOAD_DEREF               1 (args)
+            466 LOAD_ATTR               19 (NULL|self + get)
+            486 LOAD_CONST              10 ('category')
+            488 CALL                     1
+            496 COPY                     1
+            498 POP_JUMP_IF_TRUE         2 (to 504)
+            500 POP_TOP
+            502 LOAD_CONST               1 ('')
+        >>  504 CALL                     1
+            512 CALL                     1
+            520 STORE_DEREF             13 (cat)
+
+169         522 LOAD_DEREF              13 (cat)
+            524 POP_JUMP_IF_TRUE         7 (to 540)
+
+170         526 PUSH_NULL
+            528 LOAD_DEREF              15 (now)
+            530 CALL                     0
+            538 RETURN_VALUE
+
+171     >>  540 LOAD_FAST                7 (ready)
+            542 POP_JUMP_IF_FALSE       97 (to 738)
+
+172         544 LOAD_GLOBAL             11 (NULL + bridge)
+            554 LOAD_ATTR               30 (known_thumbs)
+            574 LOAD_FAST                7 (ready)
+            576 LOAD_DEREF              13 (cat)
+            578 LOAD_DEREF               1 (args)
+            580 CALL                     3
+            588 UNPACK_SEQUENCE          3
+            592 STORE_FAST               8 (have)
+            594 STORE_FAST               9 (todo)
+            596 STORE_FAST              10 (failed)
+
+173         598 LOAD_FAST                9 (todo)
+            600 POP_JUMP_IF_TRUE        17 (to 636)
+
+174         602 LOAD_CONST               4 (True)
+            604 LOAD_DEREF              13 (cat)
+            606 LOAD_ATTR               32 (id)
+            626 LOAD_FAST                8 (have)
+            628 LOAD_FAST               10 (failed)
+            630 LOAD_CONST              13 (('ok', 'category', 'thumbs', 'failed'))
+            632 BUILD_CONST_KEY_MAP      4
+            634 RETURN_VALUE
+
+175     >>  636 LOAD_GLOBAL             35 (NULL + _Pictures)
+            646 LOAD_DEREF              13 (cat)
+            648 LOAD_FAST                7 (ready)
+            650 LOAD_FAST                9 (todo)
+            652 LOAD_FAST               10 (failed)
+            654 LOAD_DEREF              17 (view)
+            656 LOAD_DEREF              16 (tell)
+            658 LOAD_DEREF               4 (alive)
+            660 CALL                     7
+            668 LOAD_ATTR               37 (NULL|self + start)
+            688 CALL                     0
+            696 POP_JUMP_IF_FALSE       13 (to 724)
+
+176         698 LOAD_GLOBAL              3 (NULL + dict)
+            708 LOAD_FAST                6 (pending)
+            710 LOAD_FAST                8 (have)
+            712 KW_NAMES                14 (('thumbs',))
+            714 CALL                     2
+            722 RETURN_VALUE
+
+177     >>  724 PUSH_NULL
+            726 LOAD_DEREF              15 (now)
+            728 CALL                     0
+            736 RETURN_VALUE
+
+179     >>  738 LOAD_CONST              20 (('return', 'None'))
+            740 LOAD_CLOSURE             4 (alive)
+            742 LOAD_CLOSURE             1 (args)
+            744 LOAD_CLOSURE            13 (cat)
+            746 LOAD_CLOSURE            14 (later)
+            748 LOAD_CLOSURE            16 (tell)
+            750 LOAD_CLOSURE            17 (view)
+            752 BUILD_TUPLE              6
+            754 LOAD_CONST              15 (<code object first at 0x000001EFB870E470, file "modmaker\texlib\loader.py", line 179>)
+            756 MAKE_FUNCTION           12 (annotations, closure)
+            758 STORE_FAST              11 (first)
+
+191         760 LOAD_GLOBAL             38 (OPS_LANE)
+            770 LOAD_ATTR               41 (NULL|self + put)
+            790 LOAD_FAST               11 (first)
+            792 BUILD_LIST               1
+            794 CALL                     1
+            802 POP_JUMP_IF_FALSE        2 (to 808)
+            804 LOAD_FAST                6 (pending)
+            806 RETURN_VALUE
+        >>  808 PUSH_NULL
+            810 LOAD_DEREF              15 (now)
+            812 CALL                     0
+            820 RETURN_VALUE
+
+192     >>  822 LOAD_DEREF               0 (op)
+            824 LOAD_CONST              16 ('preview')
+            826 COMPARE_OP              40 (==)
+            830 POP_JUMP_IF_FALSE       61 (to 954)
+
+193         832 LOAD_FAST                7 (ready)
+            834 POP_JUMP_IF_FALSE       22 (to 880)
+            836 LOAD_GLOBAL             11 (NULL + bridge)
+            846 LOAD_ATTR               42 (known_preview)
+            866 LOAD_FAST                7 (ready)
+            868 LOAD_DEREF               1 (args)
+            870 CALL                     2
+            878 JUMP_FORWARD             1 (to 882)
+        >>  880 LOAD_CONST               3 (None)
+        >>  882 STORE_FAST              12 (got)
+
+194         884 LOAD_FAST               12 (got)
+            886 POP_JUMP_IF_NONE         2 (to 892)
+
+195         888 LOAD_FAST               12 (got)
+            890 RETURN_VALUE
+
+196     >>  892 LOAD_GLOBAL             44 (PREVIEW_LANE)
+            902 LOAD_ATTR               41 (NULL|self + put)
+            922 LOAD_DEREF              14 (later)
+            924 BUILD_LIST               1
+            926 CALL                     1
+            934 POP_JUMP_IF_FALSE        2 (to 940)
+            936 LOAD_FAST                6 (pending)
+            938 RETURN_VALUE
+        >>  940 PUSH_NULL
+            942 LOAD_DEREF              15 (now)
+            944 CALL                     0
+            952 RETURN_VALUE
+
+197     >>  954 LOAD_DEREF               0 (op)
+            956 LOAD_CONST              17 ('animated')
+            958 COMPARE_OP              40 (==)
+            962 POP_JUMP_IF_FALSE       45 (to 1054)
+
+198         964 LOAD_GLOBAL             46 (ANIMATED_LANE)
+            974 LOAD_ATTR               41 (NULL|self + put)
+            994 LOAD_DEREF              14 (later)
+            996 BUILD_LIST               1
+            998 LOAD_GLOBAL             49 (NULL + next)
+           1008 LOAD_GLOBAL             50 (_BATCH)
+           1018 CALL                     1
+           1026 CALL                     2
+           1034 POP_JUMP_IF_FALSE        2 (to 1040)
+           1036 LOAD_FAST                6 (pending)
+           1038 RETURN_VALUE
+        >> 1040 PUSH_NULL
+           1042 LOAD_DEREF              15 (now)
+           1044 CALL                     0
+           1052 RETURN_VALUE
+
+199     >> 1054 LOAD_GLOBAL             38 (OPS_LANE)
+           1064 LOAD_ATTR               41 (NULL|self + put)
+           1084 LOAD_DEREF              14 (later)
+           1086 BUILD_LIST               1
+           1088 CALL                     1
+           1096 POP_JUMP_IF_FALSE        2 (to 1102)
+           1098 LOAD_FAST                6 (pending)
+           1100 RETURN_VALUE
+        >> 1102 PUSH_NULL
+           1104 LOAD_DEREF              15 (now)
+           1106 CALL                     0
+           1114 RETURN_VALUE
+
+Disassembly of <code object tell at 0x000001EFB8C5CD20, file "modmaker\texlib\loader.py", line 144>:
+              0 COPY_FREE_VARS           3
+
+144           2 RESUME                   0
+
+145           4 PUSH_NULL
+              6 LOAD_DEREF               2 (alive)
+              8 CALL                     0
+             16 POP_JUMP_IF_FALSE       21 (to 60)
+
+146          18 NOP
+
+147          20 PUSH_NULL
+             22 LOAD_DEREF               4 (send)
+             24 LOAD_GLOBAL              1 (NULL + dict)
+             34 LOAD_FAST                0 (msg)
+             36 LOAD_DEREF               3 (reply)
+             38 KW_NAMES                 1 (('reply',))
+             40 CALL                     2
+             48 CALL                     1
+             56 POP_TOP
+             58 RETURN_CONST             0 (None)
+
+145     >>   60 RETURN_CONST             0 (None)
+        >>   62 PUSH_EXC_INFO
+
+148          64 LOAD_GLOBAL              2 (Exception)
+             74 CHECK_EXC_MATCH
+             76 POP_JUMP_IF_FALSE       41 (to 160)
+             78 STORE_FAST               1 (exc)
+
+149          80 LOAD_GLOBAL              5 (NULL + _log)
+             90 LOAD_CONST               2 ('texlib reply dropped: %s')
+             92 LOAD_GLOBAL              7 (NULL + type)
+            102 LOAD_FAST                1 (exc)
+            104 CALL                     1
+            112 LOAD_ATTR                8 (__name__)
+            132 CALL                     2
+            140 POP_TOP
+            142 POP_EXCEPT
+            144 LOAD_CONST               0 (None)
+            146 STORE_FAST               1 (exc)
+            148 DELETE_FAST              1 (exc)
+            150 RETURN_CONST             0 (None)
+        >>  152 LOAD_CONST               0 (None)
+            154 STORE_FAST               1 (exc)
+            156 DELETE_FAST              1 (exc)
+            158 RERAISE                  1
+
+148     >>  160 RERAISE                  0
+        >>  162 COPY                     3
+            164 POP_EXCEPT
+            166 RERAISE                  1
+ExceptionTable:
+  20 to 56 -> 62 [0]
+  62 to 78 -> 162 [1] lasti
+  80 to 140 -> 152 [1] lasti
+  152 to 160 -> 162 [1] lasti
+
+Disassembly of <code object now at 0x000001EFB8BFCEA0, file "modmaker\texlib\loader.py", line 151>:
+              0 COPY_FREE_VARS           3
+
+151           2 RESUME                   0
+
+152           4 LOAD_GLOBAL              1 (NULL + bridge)
+             14 LOAD_ATTR                2 (call)
+             34 LOAD_DEREF               2 (op)
+             36 LOAD_DEREF               1 (args)
+             38 CALL                     2
+             46 STORE_FAST               0 (res)
+
+153          48 LOAD_DEREF               2 (op)
+             50 LOAD_GLOBAL              0 (bridge)
+             60 LOAD_ATTR                4 (SYNC_OPS)
+             80 CONTAINS_OP              0
+             82 POP_JUMP_IF_FALSE       23 (to 130)
+             84 LOAD_DEREF               3 (synced)
+             86 POP_JUMP_IF_NONE        21 (to 130)
+
+154          88 LOAD_GLOBAL              1 (NULL + bridge)
+             98 LOAD_ATTR                6 (start_sync)
+            118 LOAD_DEREF               3 (synced)
+            120 CALL                     1
+            128 POP_TOP
+
+155     >>  130 LOAD_FAST                0 (res)
+            132 RETURN_VALUE
+
+Disassembly of <code object later at 0x000001EFB8C59530, file "modmaker\texlib\loader.py", line 157>:
+              0 COPY_FREE_VARS           3
+
+157           2 RESUME                   0
+
+158           4 PUSH_NULL
+              6 LOAD_DEREF               0 (alive)
+              8 CALL                     0
+             16 POP_JUMP_IF_FALSE       16 (to 50)
+
+159          18 PUSH_NULL
+             20 LOAD_DEREF               2 (tell)
+             22 LOAD_CONST               1 ('result')
+             24 PUSH_NULL
+             26 LOAD_DEREF               1 (now)
+             28 CALL                     0
+             36 BUILD_MAP                1
+             38 CALL                     1
+             46 POP_TOP
+             48 RETURN_CONST             0 (None)
+
+158     >>   50 RETURN_CONST             0 (None)
+
+Disassembly of <code object first at 0x000001EFB870E470, file "modmaker\texlib\loader.py", line 179>:
+              0 COPY_FREE_VARS           6
+
+179           2 RESUME                   0
+
+180           4 PUSH_NULL
+              6 LOAD_DEREF               4 (alive)
+              8 CALL                     0
+             16 POP_JUMP_IF_TRUE         1 (to 20)
+
+181          18 RETURN_CONST             0 (None)
+
+182     >>   20 NOP
+
+183          22 LOAD_GLOBAL              1 (NULL + sources)
+             32 LOAD_ATTR                2 (store)
+             52 CALL                     0
+             60 STORE_FAST               0 (st)
+
+184          62 LOAD_GLOBAL              5 (NULL + bridge)
+             72 LOAD_ATTR                6 (known_thumbs)
+             92 LOAD_FAST                0 (st)
+             94 LOAD_DEREF               6 (cat)
+             96 LOAD_DEREF               5 (args)
+             98 CALL                     3
+            106 UNPACK_SEQUENCE          3
+            110 STORE_FAST               1 (have)
+            112 STORE_FAST               2 (todo)
+            114 STORE_FAST               3 (failed)
+
+185         116 LOAD_FAST                1 (have)
+            118 POP_JUMP_IF_FALSE       10 (to 140)
+
+186         120 PUSH_NULL
+            122 LOAD_DEREF               8 (tell)
+            124 LOAD_CONST               1 ('thumbs')
+            126 LOAD_FAST                1 (have)
+            128 BUILD_MAP                1
+            130 CALL                     1
+            138 POP_TOP
+
+187     >>  140 LOAD_GLOBAL              9 (NULL + _Pictures)
+            150 LOAD_DEREF               6 (cat)
+            152 LOAD_FAST                0 (st)
+            154 LOAD_FAST                2 (todo)
+            156 LOAD_FAST                3 (failed)
+            158 LOAD_DEREF               9 (view)
+            160 LOAD_DEREF               8 (tell)
+            162 LOAD_DEREF               4 (alive)
+            164 CALL                     7
+            172 LOAD_ATTR               11 (NULL|self + start)
+            192 CALL                     0
+            200 POP_JUMP_IF_TRUE         8 (to 218)
+
+188         202 PUSH_NULL
+            204 LOAD_DEREF               7 (later)
+            206 CALL                     0
+            214 POP_TOP
+            216 RETURN_CONST             0 (None)
+
+187     >>  218 RETURN_CONST             0 (None)
+        >>  220 PUSH_EXC_INFO
+
+189         222 LOAD_GLOBAL             12 (Exception)
+            232 CHECK_EXC_MATCH
+            234 POP_JUMP_IF_FALSE       10 (to 256)
+            236 POP_TOP
+
+190         238 PUSH_NULL
+            240 LOAD_DEREF               7 (later)
+            242 CALL                     0
+            250 POP_TOP
+            252 POP_EXCEPT
+            254 RETURN_CONST             0 (None)
+
+189     >>  256 RERAISE                  0
+        >>  258 COPY                     3
+            260 POP_EXCEPT
+            262 RERAISE                  1
+ExceptionTable:
+  22 to 214 -> 220 [0]
+  220 to 250 -> 258 [1] lasti
+  256 to 256 -> 258 [1] lasti
+
+======================================================================
+NESTED: Lane
+======================================================================
+ 31           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Lane')
+              8 STORE_NAME               2 (__qualname__)
+
+ 32          10 LOAD_CONST               1 ('Jobs on at most ``size`` daemon threads. In order, or the newest batch first (what is on screen now).')
+             12 STORE_NAME               3 (__doc__)
+
+ 34          14 LOAD_CONST               6 ((False,))
+             16 LOAD_CONST               7 (('name', 'str', 'size', 'int', 'newest_first', 'bool'))
+             18 LOAD_CONST               2 (<code object __init__ at 0x000001EFB87737B0, file "modmaker\texlib\loader.py", line 34>)
+             20 MAKE_FUNCTION            5 (defaults, annotations)
+             22 STORE_NAME               4 (__init__)
+
+ 41          24 LOAD_CONST               8 ((0,))
+             26 LOAD_CONST               9 (('jobs', 'List[Callable[[], None]]', 'batch', 'int', 'return', 'bool'))
+             28 LOAD_CONST               3 (<code object put at 0x000001EFB89A8CE0, file "modmaker\texlib\loader.py", line 41>)
+             30 MAKE_FUNCTION            5 (defaults, annotations)
+             32 STORE_NAME               5 (put)
+
+ 58          34 LOAD_CONST              10 (('return', 'None'))
+             36 LOAD_CONST               4 (<code object _run at 0x000001EFB8CF8A60, file "modmaker\texlib\loader.py", line 58>)
+             38 MAKE_FUNCTION            4 (annotations)
+             40 STORE_NAME               6 (_run)
+             42 RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB87737B0, file "modmaker\texlib\loader.py", line 34>:
+ 34           0 RESUME                   0
+
+ 35           2 LOAD_FAST                1 (name)
+              4 LOAD_FAST                2 (size)
+              6 LOAD_FAST                3 (newest_first)
+              8 SWAP                     3
+             10 LOAD_FAST                0 (self)
+             12 STORE_ATTR               0 (name)
+             22 LOAD_FAST                0 (self)
+             24 STORE_ATTR               1 (size)
+             34 LOAD_FAST                0 (self)
+             36 STORE_ATTR               2 (newest_first)
+
+ 36          46 LOAD_GLOBAL              7 (NULL + threading)
+             56 LOAD_ATTR                8 (Condition)
+             76 CALL                     0
+             84 LOAD_FAST                0 (self)
+             86 STORE_ATTR               5 (_cond)
+
+ 37          96 BUILD_LIST               0
+             98 LOAD_FAST                0 (self)
+            100 STORE_ATTR               6 (_jobs)
+
+ 38         110 LOAD_CONST               1 (0)
+            112 COPY                     1
+            114 LOAD_FAST                0 (self)
+            116 STORE_ATTR               7 (_threads)
+            126 LOAD_FAST                0 (self)
+            128 STORE_ATTR               8 (_idle)
+
+ 39         138 LOAD_GLOBAL             19 (NULL + itertools)
+            148 LOAD_ATTR               20 (count)
+            168 CALL                     0
+            176 LOAD_FAST                0 (self)
+            178 STORE_ATTR              11 (_seq)
+            188 RETURN_CONST             0 (None)
+
+Disassembly of <code object put at 0x000001EFB89A8CE0, file "modmaker\texlib\loader.py", line 41>:
+ 41           0 RESUME                   0
+
+ 43           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_cond)
+             24 BEFORE_WITH
+             26 POP_TOP
+
+ 44          28 LOAD_FAST                1 (jobs)
+             30 GET_ITER
+        >>   32 FOR_ITER                71 (to 178)
+             36 STORE_FAST               3 (job)
+
+ 45          38 LOAD_GLOBAL              3 (NULL + heapq)
+             48 LOAD_ATTR                4 (heappush)
+             68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                6 (_jobs)
+             90 LOAD_FAST                0 (self)
+             92 LOAD_ATTR                8 (newest_first)
+            112 POP_JUMP_IF_FALSE        3 (to 120)
+            114 LOAD_FAST                2 (batch)
+            116 UNARY_NEGATIVE
+            118 JUMP_FORWARD             1 (to 122)
+        >>  120 LOAD_CONST               1 (0)
+        >>  122 LOAD_GLOBAL             11 (NULL + next)
+            132 LOAD_FAST                0 (self)
+            134 LOAD_ATTR               12 (_seq)
+            154 CALL                     1
+            162 LOAD_FAST                3 (job)
+            164 BUILD_TUPLE              3
+            166 CALL                     2
+            174 POP_TOP
+            176 JUMP_BACKWARD           73 (to 32)
+
+ 44     >>  178 END_FOR
+
+ 46         180 LOAD_GLOBAL             15 (NULL + range)
+            190 LOAD_GLOBAL             17 (NULL + min)
+            200 LOAD_FAST                0 (self)
+            202 LOAD_ATTR               18 (size)
+            222 LOAD_FAST                0 (self)
+            224 LOAD_ATTR               20 (_threads)
+            244 BINARY_OP               10 (-)
+            248 LOAD_GLOBAL             23 (NULL + len)
+            258 LOAD_FAST                0 (self)
+            260 LOAD_ATTR                6 (_jobs)
+            280 CALL                     1
+            288 LOAD_FAST                0 (self)
+            290 LOAD_ATTR               24 (_idle)
+            310 BINARY_OP               10 (-)
+            314 CALL                     2
+            322 CALL                     1
+            330 GET_ITER
+        >>  332 FOR_ITER                82 (to 500)
+            336 STORE_FAST               4 (_)
+
+ 47         338 NOP
+
+ 48         340 LOAD_GLOBAL             27 (NULL + threading)
+            350 LOAD_ATTR               28 (Thread)
+            370 LOAD_FAST                0 (self)
+            372 LOAD_ATTR               30 (_run)
+            392 LOAD_FAST                0 (self)
+            394 LOAD_ATTR               32 (name)
+            414 LOAD_CONST               2 (True)
+            416 KW_NAMES                 3 (('target', 'name', 'daemon'))
+            418 CALL                     3
+            426 LOAD_ATTR               35 (NULL|self + start)
+            446 CALL                     0
+            454 POP_TOP
+
+ 51         456 LOAD_FAST                0 (self)
+            458 COPY                     1
+            460 LOAD_ATTR               20 (_threads)
+            480 LOAD_CONST               4 (1)
+            482 BINARY_OP               13 (+=)
+            486 SWAP                     2
+            488 STORE_ATTR              10 (_threads)
+            498 JUMP_BACKWARD           84 (to 332)
+
+ 46     >>  500 END_FOR
+
+ 52     >>  502 LOAD_FAST                0 (self)
+            504 LOAD_ATTR               20 (_threads)
+            524 POP_JUMP_IF_TRUE        36 (to 598)
+
+ 53         526 LOAD_FAST                0 (self)
+            528 LOAD_ATTR                6 (_jobs)
+            548 LOAD_ATTR               39 (NULL|self + clear)
+            568 CALL                     0
+            576 POP_TOP
+
+ 54         578 NOP
+
+ 43         580 LOAD_CONST               5 (None)
+            582 LOAD_CONST               5 (None)
+            584 LOAD_CONST               5 (None)
+            586 CALL                     2
+            594 POP_TOP
+            596 RETURN_CONST             6 (False)
+
+ 55     >>  598 LOAD_FAST                0 (self)
+            600 LOAD_ATTR                0 (_cond)
+            620 LOAD_ATTR               41 (NULL|self + notify_all)
+            640 CALL                     0
+            648 POP_TOP
+
+ 56         650 NOP
+
+ 43         652 LOAD_CONST               5 (None)
+            654 LOAD_CONST               5 (None)
+            656 LOAD_CONST               5 (None)
+            658 CALL                     2
+            666 POP_TOP
+            668 RETURN_CONST             2 (True)
+        >>  670 PUSH_EXC_INFO
+
+ 49         672 LOAD_GLOBAL             36 (RuntimeError)
+            682 CHECK_EXC_MATCH
+            684 POP_JUMP_IF_FALSE        4 (to 694)
+            686 POP_TOP
+
+ 50         688 POP_EXCEPT
+            690 POP_TOP
+            692 JUMP_BACKWARD           96 (to 502)
+
+ 49     >>  694 RERAISE                  0
+        >>  696 COPY                     3
+            698 POP_EXCEPT
+            700 RERAISE                  1
+
+ 43     >>  702 PUSH_EXC_INFO
+            704 WITH_EXCEPT_START
+            706 POP_JUMP_IF_TRUE         1 (to 710)
+            708 RERAISE                  2
+        >>  710 POP_TOP
+            712 POP_EXCEPT
+            714 POP_TOP
+            716 POP_TOP
+            718 RETURN_CONST             5 (None)
+        >>  720 COPY                     3
+            722 POP_EXCEPT
+            724 RERAISE                  1
+ExceptionTable:
+  26 to 336 -> 702 [1] lasti
+  340 to 454 -> 670 [2]
+  456 to 578 -> 702 [1] lasti
+  598 to 650 -> 702 [1] lasti
+  670 to 686 -> 696 [3] lasti
+  688 to 692 -> 702 [1] lasti
+  694 to 694 -> 696 [3] lasti
+  696 to 700 -> 702 [1] lasti
+  702 to 710 -> 720 [3] lasti
+
+Disassembly of <code object _run at 0x000001EFB8CF8A60, file "modmaker\texlib\loader.py", line 58>:
+ 58           0 RESUME                   0
+
+ 59           2 NOP
+
+ 60     >>    4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_cond)
+             26 BEFORE_WITH
+             28 POP_TOP
+
+ 61          30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                2 (_jobs)
+             52 POP_JUMP_IF_TRUE       131 (to 316)
+
+ 62     >>   54 LOAD_FAST                0 (self)
+             56 COPY                     1
+             58 LOAD_ATTR                4 (_idle)
+             78 LOAD_CONST               1 (1)
+             80 BINARY_OP               13 (+=)
+             84 SWAP                     2
+             86 STORE_ATTR               2 (_idle)
+
+ 63          96 LOAD_FAST                0 (self)
+             98 LOAD_ATTR                0 (_cond)
+            118 LOAD_ATTR                7 (NULL|self + wait)
+            138 LOAD_GLOBAL              8 (IDLE_S)
+            148 CALL                     1
+            156 STORE_FAST               1 (woken)
+
+ 64         158 LOAD_FAST                0 (self)
+            160 COPY                     1
+            162 LOAD_ATTR                4 (_idle)
+            182 LOAD_CONST               1 (1)
+            184 BINARY_OP               23 (-=)
+            188 SWAP                     2
+            190 STORE_ATTR               2 (_idle)
+
+ 65         200 LOAD_FAST                1 (woken)
+            202 POP_JUMP_IF_TRUE        43 (to 290)
+            204 LOAD_FAST                0 (self)
+            206 LOAD_ATTR                2 (_jobs)
+            226 POP_JUMP_IF_TRUE        31 (to 290)
+
+ 66         228 LOAD_FAST                0 (self)
+            230 COPY                     1
+            232 LOAD_ATTR               10 (_threads)
+            252 LOAD_CONST               1 (1)
+            254 BINARY_OP               23 (-=)
+            258 SWAP                     2
+            260 STORE_ATTR               5 (_threads)
+
+ 67         270 NOP
+
+ 60         272 LOAD_CONST               0 (None)
+            274 LOAD_CONST               0 (None)
+            276 LOAD_CONST               0 (None)
+            278 CALL                     2
+            286 POP_TOP
+            288 RETURN_CONST             0 (None)
+
+ 61     >>  290 LOAD_FAST                0 (self)
+            292 LOAD_ATTR                2 (_jobs)
+            312 POP_JUMP_IF_TRUE         1 (to 316)
+            314 JUMP_BACKWARD          131 (to 54)
+
+ 68     >>  316 LOAD_GLOBAL             13 (NULL + heapq)
+            326 LOAD_ATTR               14 (heappop)
+            346 LOAD_FAST                0 (self)
+            348 LOAD_ATTR                2 (_jobs)
+            368 CALL                     1
+            376 LOAD_CONST               2 (2)
+            378 BINARY_SUBSCR
+            382 STORE_FAST               2 (job)
+
+ 60         384 LOAD_CONST               0 (None)
+            386 LOAD_CONST               0 (None)
+            388 LOAD_CONST               0 (None)
+            390 CALL                     2
+            398 POP_TOP
+
+ 69     >>  400 NOP
+
+ 70         402 PUSH_NULL
+            404 LOAD_FAST_CHECK          2 (job)
+            406 CALL                     0
+            414 POP_TOP
+
+ 59     >>  416 JUMP_BACKWARD          207 (to 4)
+
+ 60     >>  418 PUSH_EXC_INFO
+            420 WITH_EXCEPT_START
+            422 POP_JUMP_IF_TRUE         1 (to 426)
+            424 RERAISE                  2
+        >>  426 POP_TOP
+            428 POP_EXCEPT
+            430 POP_TOP
+            432 POP_TOP
+            434 JUMP_BACKWARD           18 (to 400)
+        >>  436 COPY                     3
+            438 POP_EXCEPT
+            440 RERAISE                  1
+        >>  442 PUSH_EXC_INFO
+
+ 71         444 LOAD_GLOBAL             16 (Exception)
+            454 CHECK_EXC_MATCH
+            456 POP_JUMP_IF_FALSE       53 (to 564)
+            458 STORE_FAST               3 (exc)
+
+ 72         460 LOAD_GLOBAL             19 (NULL + _log)
+            470 LOAD_CONST               3 ('texlib %s: %s: %s')
+            472 LOAD_FAST                0 (self)
+            474 LOAD_ATTR               20 (name)
+            494 LOAD_GLOBAL             23 (NULL + type)
+            504 LOAD_FAST                3 (exc)
+            506 CALL                     1
+            514 LOAD_ATTR               24 (__name__)
+            534 LOAD_FAST                3 (exc)
+            536 CALL                     4
+            544 POP_TOP
+            546 POP_EXCEPT
+            548 LOAD_CONST               0 (None)
+            550 STORE_FAST               3 (exc)
+            552 DELETE_FAST              3 (exc)
+            554 JUMP_BACKWARD           70 (to 416)
+        >>  556 LOAD_CONST               0 (None)
+            558 STORE_FAST               3 (exc)
+            560 DELETE_FAST              3 (exc)
+            562 RERAISE                  1
+
+ 71     >>  564 RERAISE                  0
+        >>  566 COPY                     3
+            568 POP_EXCEPT
+            570 RERAISE                  1
+ExceptionTable:
+  28 to 270 -> 418 [1] lasti
+  290 to 312 -> 418 [1] lasti
+  316 to 382 -> 418 [1] lasti
+  402 to 414 -> 442 [0]
+  418 to 426 -> 436 [3] lasti
+  442 to 458 -> 566 [1] lasti
+  460 to 544 -> 556 [1] lasti
+  556 to 564 -> 566 [1] lasti
+
+======================================================================
+NESTED: Lane.Lane.__init__
+======================================================================
+ 34           0 RESUME                   0
+
+ 35           2 LOAD_FAST                1 (name)
+              4 LOAD_FAST                2 (size)
+              6 LOAD_FAST                3 (newest_first)
+              8 SWAP                     3
+             10 LOAD_FAST                0 (self)
+             12 STORE_ATTR               0 (name)
+             22 LOAD_FAST                0 (self)
+             24 STORE_ATTR               1 (size)
+             34 LOAD_FAST                0 (self)
+             36 STORE_ATTR               2 (newest_first)
+
+ 36          46 LOAD_GLOBAL              7 (NULL + threading)
+             56 LOAD_ATTR                8 (Condition)
+             76 CALL                     0
+             84 LOAD_FAST                0 (self)
+             86 STORE_ATTR               5 (_cond)
+
+ 37          96 BUILD_LIST               0
+             98 LOAD_FAST                0 (self)
+            100 STORE_ATTR               6 (_jobs)
+
+ 38         110 LOAD_CONST               1 (0)
+            112 COPY                     1
+            114 LOAD_FAST                0 (self)
+            116 STORE_ATTR               7 (_threads)
+            126 LOAD_FAST                0 (self)
+            128 STORE_ATTR               8 (_idle)
+
+ 39         138 LOAD_GLOBAL             19 (NULL + itertools)
+            148 LOAD_ATTR               20 (count)
+            168 CALL                     0
+            176 LOAD_FAST                0 (self)
+            178 STORE_ATTR              11 (_seq)
+            188 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: Lane.Lane.put
+======================================================================
+ 41           0 RESUME                   0
+
+ 43           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_cond)
+             24 BEFORE_WITH
+             26 POP_TOP
+
+ 44          28 LOAD_FAST                1 (jobs)
+             30 GET_ITER
+        >>   32 FOR_ITER                71 (to 178)
+             36 STORE_FAST               3 (job)
+
+ 45          38 LOAD_GLOBAL              3 (NULL + heapq)
+             48 LOAD_ATTR                4 (heappush)
+             68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                6 (_jobs)
+             90 LOAD_FAST                0 (self)
+             92 LOAD_ATTR                8 (newest_first)
+            112 POP_JUMP_IF_FALSE        3 (to 120)
+            114 LOAD_FAST                2 (batch)
+            116 UNARY_NEGATIVE
+            118 JUMP_FORWARD             1 (to 122)
+        >>  120 LOAD_CONST               1 (0)
+        >>  122 LOAD_GLOBAL             11 (NULL + next)
+            132 LOAD_FAST                0 (self)
+            134 LOAD_ATTR               12 (_seq)
+            154 CALL                     1
+            162 LOAD_FAST                3 (job)
+            164 BUILD_TUPLE              3
+            166 CALL                     2
+            174 POP_TOP
+            176 JUMP_BACKWARD           73 (to 32)
+
+ 44     >>  178 END_FOR
+
+ 46         180 LOAD_GLOBAL             15 (NULL + range)
+            190 LOAD_GLOBAL             17 (NULL + min)
+            200 LOAD_FAST                0 (self)
+            202 LOAD_ATTR               18 (size)
+            222 LOAD_FAST                0 (self)
+            224 LOAD_ATTR               20 (_threads)
+            244 BINARY_OP               10 (-)
+            248 LOAD_GLOBAL             23 (NULL + len)
+            258 LOAD_FAST                0 (self)
+            260 LOAD_ATTR                6 (_jobs)
+            280 CALL                     1
+            288 LOAD_FAST                0 (self)
+            290 LOAD_ATTR               24 (_idle)
+            310 BINARY_OP               10 (-)
+            314 CALL                     2
+            322 CALL                     1
+            330 GET_ITER
+        >>  332 FOR_ITER                82 (to 500)
+            336 STORE_FAST               4 (_)
+
+ 47         338 NOP
+
+ 48         340 LOAD_GLOBAL             27 (NULL + threading)
+            350 LOAD_ATTR               28 (Thread)
+            370 LOAD_FAST                0 (self)
+            372 LOAD_ATTR               30 (_run)
+            392 LOAD_FAST                0 (self)
+            394 LOAD_ATTR               32 (name)
+            414 LOAD_CONST               2 (True)
+            416 KW_NAMES                 3 (('target', 'name', 'daemon'))
+            418 CALL                     3
+            426 LOAD_ATTR               35 (NULL|self + start)
+            446 CALL                     0
+            454 POP_TOP
+
+ 51         456 LOAD_FAST                0 (self)
+            458 COPY                     1
+            460 LOAD_ATTR               20 (_threads)
+            480 LOAD_CONST               4 (1)
+            482 BINARY_OP               13 (+=)
+            486 SWAP                     2
+            488 STORE_ATTR              10 (_threads)
+            498 JUMP_BACKWARD           84 (to 332)
+
+ 46     >>  500 END_FOR
+
+ 52     >>  502 LOAD_FAST                0 (self)
+            504 LOAD_ATTR               20 (_threads)
+            524 POP_JUMP_IF_TRUE        36 (to 598)
+
+ 53         526 LOAD_FAST                0 (self)
+            528 LOAD_ATTR                6 (_jobs)
+            548 LOAD_ATTR               39 (NULL|self + clear)
+            568 CALL                     0
+            576 POP_TOP
+
+ 54         578 NOP
+
+ 43         580 LOAD_CONST               5 (None)
+            582 LOAD_CONST               5 (None)
+            584 LOAD_CONST               5 (None)
+            586 CALL                     2
+            594 POP_TOP
+            596 RETURN_CONST             6 (False)
+
+ 55     >>  598 LOAD_FAST                0 (self)
+            600 LOAD_ATTR                0 (_cond)
+            620 LOAD_ATTR               41 (NULL|self + notify_all)
+            640 CALL                     0
+            648 POP_TOP
+
+ 56         650 NOP
+
+ 43         652 LOAD_CONST               5 (None)
+            654 LOAD_CONST               5 (None)
+            656 LOAD_CONST               5 (None)
+            658 CALL                     2
+            666 POP_TOP
+            668 RETURN_CONST             2 (True)
+        >>  670 PUSH_EXC_INFO
+
+ 49         672 LOAD_GLOBAL             36 (RuntimeError)
+            682 CHECK_EXC_MATCH
+            684 POP_JUMP_IF_FALSE        4 (to 694)
+            686 POP_TOP
+
+ 50         688 POP_EXCEPT
+            690 POP_TOP
+            692 JUMP_BACKWARD           96 (to 502)
+
+ 49     >>  694 RERAISE                  0
+        >>  696 COPY                     3
+            698 POP_EXCEPT
+            700 RERAISE                  1
+
+ 43     >>  702 PUSH_EXC_INFO
+            704 WITH_EXCEPT_START
+            706 POP_JUMP_IF_TRUE         1 (to 710)
+            708 RERAISE                  2
+        >>  710 POP_TOP
+            712 POP_EXCEPT
+            714 POP_TOP
+            716 POP_TOP
+            718 RETURN_CONST             5 (None)
+        >>  720 COPY                     3
+            722 POP_EXCEPT
+            724 RERAISE                  1
+ExceptionTable:
+  26 to 336 -> 702 [1] lasti
+  340 to 454 -> 670 [2]
+  456 to 578 -> 702 [1] lasti
+  598 to 650 -> 702 [1] lasti
+  670 to 686 -> 696 [3] lasti
+  688 to 692 -> 702 [1] lasti
+  694 to 694 -> 696 [3] lasti
+  696 to 700 -> 702 [1] lasti
+  702 to 710 -> 720 [3] lasti
+
+======================================================================
+NESTED: Lane.Lane._run
+======================================================================
+ 58           0 RESUME                   0
+
+ 59           2 NOP
+
+ 60     >>    4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                0 (_cond)
+             26 BEFORE_WITH
+             28 POP_TOP
+
+ 61          30 LOAD_FAST                0 (self)
+             32 LOAD_ATTR                2 (_jobs)
+             52 POP_JUMP_IF_TRUE       131 (to 316)
+
+ 62     >>   54 LOAD_FAST                0 (self)
+             56 COPY                     1
+             58 LOAD_ATTR                4 (_idle)
+             78 LOAD_CONST               1 (1)
+             80 BINARY_OP               13 (+=)
+             84 SWAP                     2
+             86 STORE_ATTR               2 (_idle)
+
+ 63          96 LOAD_FAST                0 (self)
+             98 LOAD_ATTR                0 (_cond)
+            118 LOAD_ATTR                7 (NULL|self + wait)
+            138 LOAD_GLOBAL              8 (IDLE_S)
+            148 CALL                     1
+            156 STORE_FAST               1 (woken)
+
+ 64         158 LOAD_FAST                0 (self)
+            160 COPY                     1
+            162 LOAD_ATTR                4 (_idle)
+            182 LOAD_CONST               1 (1)
+            184 BINARY_OP               23 (-=)
+            188 SWAP                     2
+            190 STORE_ATTR               2 (_idle)
+
+ 65         200 LOAD_FAST                1 (woken)
+            202 POP_JUMP_IF_TRUE        43 (to 290)
+            204 LOAD_FAST                0 (self)
+            206 LOAD_ATTR                2 (_jobs)
+            226 POP_JUMP_IF_TRUE        31 (to 290)
+
+ 66         228 LOAD_FAST                0 (self)
+            230 COPY                     1
+            232 LOAD_ATTR               10 (_threads)
+            252 LOAD_CONST               1 (1)
+            254 BINARY_OP               23 (-=)
+            258 SWAP                     2
+            260 STORE_ATTR               5 (_threads)
+
+ 67         270 NOP
+
+ 60         272 LOAD_CONST               0 (None)
+            274 LOAD_CONST               0 (None)
+            276 LOAD_CONST               0 (None)
+            278 CALL                     2
+            286 POP_TOP
+            288 RETURN_CONST             0 (None)
+
+ 61     >>  290 LOAD_FAST                0 (self)
+            292 LOAD_ATTR                2 (_jobs)
+            312 POP_JUMP_IF_TRUE         1 (to 316)
+            314 JUMP_BACKWARD          131 (to 54)
+
+ 68     >>  316 LOAD_GLOBAL             13 (NULL + heapq)
+            326 LOAD_ATTR               14 (heappop)
+            346 LOAD_FAST                0 (self)
+            348 LOAD_ATTR                2 (_jobs)
+            368 CALL                     1
+            376 LOAD_CONST               2 (2)
+            378 BINARY_SUBSCR
+            382 STORE_FAST               2 (job)
+
+ 60         384 LOAD_CONST               0 (None)
+            386 LOAD_CONST               0 (None)
+            388 LOAD_CONST               0 (None)
+            390 CALL                     2
+            398 POP_TOP
+
+ 69     >>  400 NOP
+
+ 70         402 PUSH_NULL
+            404 LOAD_FAST_CHECK          2 (job)
+            406 CALL                     0
+            414 POP_TOP
+
+ 59     >>  416 JUMP_BACKWARD          207 (to 4)
+
+ 60     >>  418 PUSH_EXC_INFO
+            420 WITH_EXCEPT_START
+            422 POP_JUMP_IF_TRUE         1 (to 426)
+            424 RERAISE                  2
+        >>  426 POP_TOP
+            428 POP_EXCEPT
+            430 POP_TOP
+            432 POP_TOP
+            434 JUMP_BACKWARD           18 (to 400)
+        >>  436 COPY                     3
+            438 POP_EXCEPT
+            440 RERAISE                  1
+        >>  442 PUSH_EXC_INFO
+
+ 71         444 LOAD_GLOBAL             16 (Exception)
+            454 CHECK_EXC_MATCH
+            456 POP_JUMP_IF_FALSE       53 (to 564)
+            458 STORE_FAST               3 (exc)
+
+ 72         460 LOAD_GLOBAL             19 (NULL + _log)
+            470 LOAD_CONST               3 ('texlib %s: %s: %s')
+            472 LOAD_FAST                0 (self)
+            474 LOAD_ATTR               20 (name)
+            494 LOAD_GLOBAL             23 (NULL + type)
+            504 LOAD_FAST                3 (exc)
+            506 CALL                     1
+            514 LOAD_ATTR               24 (__name__)
+            534 LOAD_FAST                3 (exc)
+            536 CALL                     4
+            544 POP_TOP
+            546 POP_EXCEPT
+            548 LOAD_CONST               0 (None)
+            550 STORE_FAST               3 (exc)
+            552 DELETE_FAST              3 (exc)
+            554 JUMP_BACKWARD           70 (to 416)
+        >>  556 LOAD_CONST               0 (None)
+            558 STORE_FAST               3 (exc)
+            560 DELETE_FAST              3 (exc)
+            562 RERAISE                  1
+
+ 71     >>  564 RERAISE                  0
+        >>  566 COPY                     3
+            568 POP_EXCEPT
+            570 RERAISE                  1
+ExceptionTable:
+  28 to 270 -> 418 [1] lasti
+  290 to 312 -> 418 [1] lasti
+  316 to 382 -> 418 [1] lasti
+  402 to 414 -> 442 [0]
+  418 to 426 -> 436 [3] lasti
+  442 to 458 -> 566 [1] lasti
+  460 to 544 -> 556 [1] lasti
+  556 to 564 -> 566 [1] lasti
+
+======================================================================
+NESTED: _log
+======================================================================
+ 83           0 RESUME                   0
+
+ 84           2 NOP
+
+ 85           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (('applog',))
+              8 IMPORT_NAME              0 (modmaker)
+             10 IMPORT_FROM              1 (applog)
+             12 STORE_FAST               2 (applog)
+             14 POP_TOP
+
+ 86          16 PUSH_NULL
+             18 LOAD_FAST                2 (applog)
+             20 LOAD_ATTR                4 (warning)
+             40 LOAD_FAST                0 (text)
+             42 BUILD_LIST               1
+             44 LOAD_FAST                1 (args)
+             46 LIST_EXTEND              1
+             48 CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+             50 CALL_FUNCTION_EX         0
+             52 POP_TOP
+             54 RETURN_CONST             0 (None)
+        >>   56 PUSH_EXC_INFO
+
+ 87          58 LOAD_GLOBAL              6 (Exception)
+             68 CHECK_EXC_MATCH
+             70 POP_JUMP_IF_FALSE        3 (to 78)
+             72 POP_TOP
+
+ 88          74 POP_EXCEPT
+             76 RETURN_CONST             0 (None)
+
+ 87     >>   78 RERAISE                  0
+        >>   80 COPY                     3
+             82 POP_EXCEPT
+             84 RERAISE                  1
+ExceptionTable:
+  4 to 52 -> 56 [0]
+  56 to 72 -> 80 [1] lasti
+  78 to 78 -> 80 [1] lasti
+
+======================================================================
+NESTED: _Pictures
+======================================================================
+ 91           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('_Pictures')
+              8 STORE_NAME               2 (__qualname__)
+
+ 92          10 LOAD_CONST               1 ('One "thumbs" request: its pictures arrive one by one, then the result.')
+             12 STORE_NAME               3 (__doc__)
+
+ 94          14 LOAD_CONST               7 (('ids', 'List[str]', 'failed', 'List[str]', 'view', 'Any', 'tell', 'Callable', 'alive', 'Callable[[], bool]'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB872FC50, file "modmaker\texlib\loader.py", line 94>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+ 99          22 LOAD_CONST               8 (('return', 'bool'))
+             24 LOAD_CONST               3 (<code object start at 0x000001EFB8BEFB90, file "modmaker\texlib\loader.py", line 99>)
+             26 MAKE_FUNCTION            4 (annotations)
+             28 STORE_NAME               5 (start)
+
+105          30 LOAD_CONST               9 (('tid', 'str', 'return', 'None'))
+             32 LOAD_CONST               4 (<code object one at 0x000001EFB8D14F80, file "modmaker\texlib\loader.py", line 105>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               6 (one)
+
+121          38 LOAD_CONST              10 (('return', 'None'))
+             40 LOAD_CONST               5 (<code object finish at 0x000001EFB8BFCFF0, file "modmaker\texlib\loader.py", line 121>)
+             42 MAKE_FUNCTION            4 (annotations)
+             44 STORE_NAME               7 (finish)
+             46 RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB872FC50, file "modmaker\texlib\loader.py", line 94>:
+ 94           0 RESUME                   0
+
+ 95           2 LOAD_FAST                1 (cat)
+              4 LOAD_FAST                2 (st)
+              6 LOAD_FAST                3 (ids)
+              8 LOAD_FAST                5 (view)
+             10 LOAD_FAST                6 (tell)
+             12 LOAD_FAST                7 (alive)
+             14 BUILD_TUPLE              6
+             16 UNPACK_SEQUENCE          6
+             20 LOAD_FAST                0 (self)
+             22 STORE_ATTR               0 (cat)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               1 (st)
+             44 LOAD_FAST                0 (self)
+             46 STORE_ATTR               2 (ids)
+             56 LOAD_FAST                0 (self)
+             58 STORE_ATTR               3 (view)
+             68 LOAD_FAST                0 (self)
+             70 STORE_ATTR               4 (tell)
+             80 LOAD_FAST                0 (self)
+             82 STORE_ATTR               5 (alive)
+
+ 96          92 LOAD_GLOBAL             13 (NULL + list)
+            102 LOAD_FAST                4 (failed)
+            104 CALL                     1
+            112 BUILD_LIST               0
+            114 LOAD_GLOBAL             15 (NULL + len)
+            124 LOAD_FAST                3 (ids)
+            126 CALL                     1
+            134 SWAP                     3
+            136 LOAD_FAST                0 (self)
+            138 STORE_ATTR               8 (failed)
+            148 LOAD_FAST                0 (self)
+            150 STORE_ATTR               9 (skipped)
+            160 LOAD_FAST                0 (self)
+            162 STORE_ATTR              10 (left)
+
+ 97         172 LOAD_GLOBAL             23 (NULL + threading)
+            182 LOAD_ATTR               24 (Lock)
+            202 CALL                     0
+            210 LOAD_FAST                0 (self)
+            212 STORE_ATTR              13 (lock)
+            222 RETURN_CONST             0 (None)
+
+Disassembly of <code object start at 0x000001EFB8BEFB90, file "modmaker\texlib\loader.py", line 99>:
+              0 MAKE_CELL                0 (self)
+
+ 99           2 RESUME                   0
+
+100           4 LOAD_DEREF               0 (self)
+              6 LOAD_ATTR                0 (ids)
+             26 POP_JUMP_IF_TRUE        17 (to 62)
+
+101          28 LOAD_DEREF               0 (self)
+             30 LOAD_ATTR                3 (NULL|self + finish)
+             50 CALL                     0
+             58 POP_TOP
+
+102          60 RETURN_CONST             1 (True)
+
+103     >>   62 LOAD_GLOBAL              4 (PICTURE_LANE)
+             72 LOAD_ATTR                7 (NULL|self + put)
+             92 LOAD_DEREF               0 (self)
+             94 LOAD_ATTR                0 (ids)
+            114 GET_ITER
+            116 LOAD_FAST_AND_CLEAR      1 (t)
+            118 SWAP                     2
+            120 BUILD_LIST               0
+            122 SWAP                     2
+        >>  124 FOR_ITER                 9 (to 146)
+            128 STORE_FAST               1 (t)
+            130 LOAD_FAST                1 (t)
+            132 BUILD_TUPLE              1
+            134 LOAD_CLOSURE             0 (self)
+            136 BUILD_TUPLE              1
+            138 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C3B3C0, file "modmaker\texlib\loader.py", line 103>)
+            140 MAKE_FUNCTION            9 (defaults, closure)
+            142 LIST_APPEND              2
+            144 JUMP_BACKWARD           11 (to 124)
+        >>  146 END_FOR
+            148 SWAP                     2
+            150 STORE_FAST               1 (t)
+            152 LOAD_GLOBAL              9 (NULL + next)
+            162 LOAD_GLOBAL             10 (_BATCH)
+            172 CALL                     1
+            180 CALL                     2
+            188 RETURN_VALUE
+        >>  190 SWAP                     2
+            192 POP_TOP
+            194 SWAP                     2
+            196 STORE_FAST               1 (t)
+            198 RERAISE                  0
+ExceptionTable:
+  120 to 146 -> 190 [4]
+
+Disassembly of <code object <lambda> at 0x000001EFB8C3B3C0, file "modmaker\texlib\loader.py", line 103>:
+              0 COPY_FREE_VARS           1
+
+103           2 RESUME                   0
+              4 LOAD_DEREF               1 (self)
+              6 LOAD_ATTR                1 (NULL|self + one)
+             26 LOAD_FAST                0 (t)
+             28 CALL                     1
+             36 RETURN_VALUE
+
+Disassembly of <code object one at 0x000001EFB8D14F80, file "modmaker\texlib\loader.py", line 105>:
+105           0 RESUME                   0
+
+106           2 LOAD_CONST               0 (None)
+              4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                1 (NULL|self + alive)
+             26 CALL                     0
+             34 UNARY_NOT
+             36 COPY                     1
+             38 POP_JUMP_IF_TRUE        38 (to 116)
+             40 POP_TOP
+             42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                2 (view)
+             64 LOAD_CONST               0 (None)
+             66 IS_OP                    1
+             68 COPY                     1
+             70 POP_JUMP_IF_FALSE       22 (to 116)
+             72 POP_TOP
+             74 LOAD_FAST                0 (self)
+             76 LOAD_ATTR                2 (view)
+             96 LOAD_GLOBAL              4 (_VIEW)
+            106 LOAD_CONST               1 ('now')
+            108 BINARY_SUBSCR
+            112 COMPARE_OP              55 (!=)
+        >>  116 STORE_FAST               3 (skip)
+            118 STORE_FAST               2 (url)
+
+107         120 NOP
+
+108         122 LOAD_FAST                3 (skip)
+            124 POP_JUMP_IF_TRUE        66 (to 258)
+
+109         126 LOAD_GLOBAL              7 (NULL + bridge)
+            136 LOAD_ATTR                8 (thumb_url)
+            156 LOAD_FAST                0 (self)
+            158 LOAD_ATTR               10 (st)
+            178 LOAD_FAST                0 (self)
+            180 LOAD_ATTR               12 (cat)
+            200 LOAD_FAST                1 (tid)
+            202 CALL                     3
+            210 STORE_FAST               2 (url)
+
+110         212 LOAD_FAST                2 (url)
+            214 POP_JUMP_IF_NONE        21 (to 258)
+
+111         216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR               15 (NULL|self + tell)
+            238 LOAD_CONST               2 ('thumbs')
+            240 LOAD_FAST                1 (tid)
+            242 LOAD_FAST                2 (url)
+            244 BUILD_MAP                1
+            246 BUILD_MAP                1
+            248 CALL                     1
+            256 POP_TOP
+
+113     >>  258 LOAD_FAST                0 (self)
+            260 LOAD_ATTR               16 (lock)
+            280 BEFORE_WITH
+            282 POP_TOP
+
+114         284 LOAD_FAST                2 (url)
+            286 POP_JUMP_IF_NOT_NONE    41 (to 370)
+
+115         288 LOAD_FAST                3 (skip)
+            290 POP_JUMP_IF_FALSE       12 (to 316)
+            292 LOAD_FAST                0 (self)
+            294 LOAD_ATTR               18 (skipped)
+            314 JUMP_FORWARD            11 (to 338)
+        >>  316 LOAD_FAST                0 (self)
+            318 LOAD_ATTR               20 (failed)
+        >>  338 LOAD_ATTR               23 (NULL|self + append)
+            358 LOAD_FAST                1 (tid)
+            360 CALL                     1
+            368 POP_TOP
+
+116     >>  370 LOAD_FAST                0 (self)
+            372 COPY                     1
+            374 LOAD_ATTR               24 (left)
+            394 LOAD_CONST               3 (1)
+            396 BINARY_OP               23 (-=)
+            400 SWAP                     2
+            402 STORE_ATTR              12 (left)
+
+117         412 LOAD_FAST                0 (self)
+            414 LOAD_ATTR               24 (left)
+            434 UNARY_NOT
+            436 STORE_FAST               4 (last)
+
+113         438 LOAD_CONST               0 (None)
+            440 LOAD_CONST               0 (None)
+            442 LOAD_CONST               0 (None)
+            444 CALL                     2
+            452 POP_TOP
+
+118     >>  454 LOAD_FAST_CHECK          4 (last)
+            456 POP_JUMP_IF_FALSE       17 (to 492)
+
+119         458 LOAD_FAST                0 (self)
+            460 LOAD_ATTR               27 (NULL|self + finish)
+            480 CALL                     0
+            488 POP_TOP
+            490 RETURN_CONST             0 (None)
+
+118     >>  492 RETURN_CONST             0 (None)
+
+113     >>  494 PUSH_EXC_INFO
+            496 WITH_EXCEPT_START
+            498 POP_JUMP_IF_TRUE         1 (to 502)
+            500 RERAISE                  2
+        >>  502 POP_TOP
+            504 POP_EXCEPT
+            506 POP_TOP
+            508 POP_TOP
+            510 JUMP_BACKWARD           29 (to 454)
+        >>  512 COPY                     3
+            514 POP_EXCEPT
+            516 RERAISE                  1
+        >>  518 PUSH_EXC_INFO
+            520 LOAD_FAST                0 (self)
+            522 LOAD_ATTR               16 (lock)
+            542 BEFORE_WITH
+            544 POP_TOP
+
+114         546 LOAD_FAST                2 (url)
+            548 POP_JUMP_IF_NOT_NONE    41 (to 632)
+
+115         550 LOAD_FAST                3 (skip)
+            552 POP_JUMP_IF_FALSE       12 (to 578)
+            554 LOAD_FAST                0 (self)
+            556 LOAD_ATTR               18 (skipped)
+            576 JUMP_FORWARD            11 (to 600)
+        >>  578 LOAD_FAST                0 (self)
+            580 LOAD_ATTR               20 (failed)
+        >>  600 LOAD_ATTR               23 (NULL|self + append)
+            620 LOAD_FAST                1 (tid)
+            622 CALL                     1
+            630 POP_TOP
+
+116     >>  632 LOAD_FAST                0 (self)
+            634 COPY                     1
+            636 LOAD_ATTR               24 (left)
+            656 LOAD_CONST               3 (1)
+            658 BINARY_OP               23 (-=)
+            662 SWAP                     2
+            664 STORE_ATTR              12 (left)
+
+117         674 LOAD_FAST                0 (self)
+            676 LOAD_ATTR               24 (left)
+            696 UNARY_NOT
+            698 STORE_FAST               4 (last)
+
+113         700 LOAD_CONST               0 (None)
+            702 LOAD_CONST               0 (None)
+            704 LOAD_CONST               0 (None)
+            706 CALL                     2
+            714 POP_TOP
+            716 JUMP_FORWARD            12 (to 742)
+        >>  718 PUSH_EXC_INFO
+            720 WITH_EXCEPT_START
+            722 POP_JUMP_IF_TRUE         1 (to 726)
+            724 RERAISE                  2
+        >>  726 POP_TOP
+            728 POP_EXCEPT
+            730 POP_TOP
+            732 POP_TOP
+            734 JUMP_FORWARD             3 (to 742)
+        >>  736 COPY                     3
+            738 POP_EXCEPT
+            740 RERAISE                  1
+
+118     >>  742 LOAD_FAST_CHECK          4 (last)
+            744 POP_JUMP_IF_FALSE       17 (to 780)
+
+119         746 LOAD_FAST                0 (self)
+            748 LOAD_ATTR               27 (NULL|self + finish)
+            768 CALL                     0
+            776 POP_TOP
+            778 RERAISE                  0
+
+118     >>  780 RERAISE                  0
+        >>  782 COPY                     3
+            784 POP_EXCEPT
+            786 RERAISE                  1
+ExceptionTable:
+  122 to 256 -> 518 [0]
+  282 to 436 -> 494 [1] lasti
+  494 to 502 -> 512 [3] lasti
+  518 to 542 -> 782 [1] lasti
+  544 to 698 -> 718 [3] lasti
+  700 to 716 -> 782 [1] lasti
+  718 to 726 -> 736 [5] lasti
+  728 to 780 -> 782 [1] lasti
+
+Disassembly of <code object finish at 0x000001EFB8BFCFF0, file "modmaker\texlib\loader.py", line 121>:
+121           0 RESUME                   0
+
+122           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + tell)
+             24 LOAD_CONST               1 ('result')
+             26 LOAD_CONST               2 (True)
+             28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                2 (cat)
+             50 LOAD_ATTR                4 (id)
+             70 BUILD_MAP                0
+             72 LOAD_FAST                0 (self)
+             74 LOAD_ATTR                6 (failed)
+
+123          94 LOAD_FAST                0 (self)
+             96 LOAD_ATTR                8 (skipped)
+
+122         116 LOAD_CONST               3 (('ok', 'category', 'thumbs', 'failed', 'skipped'))
+            118 BUILD_CONST_KEY_MAP      5
+            120 BUILD_MAP                1
+            122 CALL                     1
+            130 POP_TOP
+            132 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: _Pictures._Pictures.__init__
+======================================================================
+ 94           0 RESUME                   0
+
+ 95           2 LOAD_FAST                1 (cat)
+              4 LOAD_FAST                2 (st)
+              6 LOAD_FAST                3 (ids)
+              8 LOAD_FAST                5 (view)
+             10 LOAD_FAST                6 (tell)
+             12 LOAD_FAST                7 (alive)
+             14 BUILD_TUPLE              6
+             16 UNPACK_SEQUENCE          6
+             20 LOAD_FAST                0 (self)
+             22 STORE_ATTR               0 (cat)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               1 (st)
+             44 LOAD_FAST                0 (self)
+             46 STORE_ATTR               2 (ids)
+             56 LOAD_FAST                0 (self)
+             58 STORE_ATTR               3 (view)
+             68 LOAD_FAST                0 (self)
+             70 STORE_ATTR               4 (tell)
+             80 LOAD_FAST                0 (self)
+             82 STORE_ATTR               5 (alive)
+
+ 96          92 LOAD_GLOBAL             13 (NULL + list)
+            102 LOAD_FAST                4 (failed)
+            104 CALL                     1
+            112 BUILD_LIST               0
+            114 LOAD_GLOBAL             15 (NULL + len)
+            124 LOAD_FAST                3 (ids)
+            126 CALL                     1
+            134 SWAP                     3
+            136 LOAD_FAST                0 (self)
+            138 STORE_ATTR               8 (failed)
+            148 LOAD_FAST                0 (self)
+            150 STORE_ATTR               9 (skipped)
+            160 LOAD_FAST                0 (self)
+            162 STORE_ATTR              10 (left)
+
+ 97         172 LOAD_GLOBAL             23 (NULL + threading)
+            182 LOAD_ATTR               24 (Lock)
+            202 CALL                     0
+            210 LOAD_FAST                0 (self)
+            212 STORE_ATTR              13 (lock)
+            222 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: _Pictures._Pictures.start
+======================================================================
+              0 MAKE_CELL                0 (self)
+
+ 99           2 RESUME                   0
+
+100           4 LOAD_DEREF               0 (self)
+              6 LOAD_ATTR                0 (ids)
+             26 POP_JUMP_IF_TRUE        17 (to 62)
+
+101          28 LOAD_DEREF               0 (self)
+             30 LOAD_ATTR                3 (NULL|self + finish)
+             50 CALL                     0
+             58 POP_TOP
+
+102          60 RETURN_CONST             1 (True)
+
+103     >>   62 LOAD_GLOBAL              4 (PICTURE_LANE)
+             72 LOAD_ATTR                7 (NULL|self + put)
+             92 LOAD_DEREF               0 (self)
+             94 LOAD_ATTR                0 (ids)
+            114 GET_ITER
+            116 LOAD_FAST_AND_CLEAR      1 (t)
+            118 SWAP                     2
+            120 BUILD_LIST               0
+            122 SWAP                     2
+        >>  124 FOR_ITER                 9 (to 146)
+            128 STORE_FAST               1 (t)
+            130 LOAD_FAST                1 (t)
+            132 BUILD_TUPLE              1
+            134 LOAD_CLOSURE             0 (self)
+            136 BUILD_TUPLE              1
+            138 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C3B3C0, file "modmaker\texlib\loader.py", line 103>)
+            140 MAKE_FUNCTION            9 (defaults, closure)
+            142 LIST_APPEND              2
+            144 JUMP_BACKWARD           11 (to 124)
+        >>  146 END_FOR
+            148 SWAP                     2
+            150 STORE_FAST               1 (t)
+            152 LOAD_GLOBAL              9 (NULL + next)
+            162 LOAD_GLOBAL             10 (_BATCH)
+            172 CALL                     1
+            180 CALL                     2
+            188 RETURN_VALUE
+        >>  190 SWAP                     2
+            192 POP_TOP
+            194 SWAP                     2
+            196 STORE_FAST               1 (t)
+            198 RERAISE                  0
+ExceptionTable:
+  120 to 146 -> 190 [4]
+
+Disassembly of <code object <lambda> at 0x000001EFB8C3B3C0, file "modmaker\texlib\loader.py", line 103>:
+              0 COPY_FREE_VARS           1
+
+103           2 RESUME                   0
+              4 LOAD_DEREF               1 (self)
+              6 LOAD_ATTR                1 (NULL|self + one)
+             26 LOAD_FAST                0 (t)
+             28 CALL                     1
+             36 RETURN_VALUE
+
+======================================================================
+NESTED: _Pictures.start._Pictures.start.<locals>.<lambda>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+103           2 RESUME                   0
+              4 LOAD_DEREF               1 (self)
+              6 LOAD_ATTR                1 (NULL|self + one)
+             26 LOAD_FAST                0 (t)
+             28 CALL                     1
+             36 RETURN_VALUE
+
+======================================================================
+NESTED: _Pictures._Pictures.one
+======================================================================
+105           0 RESUME                   0
+
+106           2 LOAD_CONST               0 (None)
+              4 LOAD_FAST                0 (self)
+              6 LOAD_ATTR                1 (NULL|self + alive)
+             26 CALL                     0
+             34 UNARY_NOT
+             36 COPY                     1
+             38 POP_JUMP_IF_TRUE        38 (to 116)
+             40 POP_TOP
+             42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                2 (view)
+             64 LOAD_CONST               0 (None)
+             66 IS_OP                    1
+             68 COPY                     1
+             70 POP_JUMP_IF_FALSE       22 (to 116)
+             72 POP_TOP
+             74 LOAD_FAST                0 (self)
+             76 LOAD_ATTR                2 (view)
+             96 LOAD_GLOBAL              4 (_VIEW)
+            106 LOAD_CONST               1 ('now')
+            108 BINARY_SUBSCR
+            112 COMPARE_OP              55 (!=)
+        >>  116 STORE_FAST               3 (skip)
+            118 STORE_FAST               2 (url)
+
+107         120 NOP
+
+108         122 LOAD_FAST                3 (skip)
+            124 POP_JUMP_IF_TRUE        66 (to 258)
+
+109         126 LOAD_GLOBAL              7 (NULL + bridge)
+            136 LOAD_ATTR                8 (thumb_url)
+            156 LOAD_FAST                0 (self)
+            158 LOAD_ATTR               10 (st)
+            178 LOAD_FAST                0 (self)
+            180 LOAD_ATTR               12 (cat)
+            200 LOAD_FAST                1 (tid)
+            202 CALL                     3
+            210 STORE_FAST               2 (url)
+
+110         212 LOAD_FAST                2 (url)
+            214 POP_JUMP_IF_NONE        21 (to 258)
+
+111         216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR               15 (NULL|self + tell)
+            238 LOAD_CONST               2 ('thumbs')
+            240 LOAD_FAST                1 (tid)
+            242 LOAD_FAST                2 (url)
+            244 BUILD_MAP                1
+            246 BUILD_MAP                1
+            248 CALL                     1
+            256 POP_TOP
+
+113     >>  258 LOAD_FAST                0 (self)
+            260 LOAD_ATTR               16 (lock)
+            280 BEFORE_WITH
+            282 POP_TOP
+
+114         284 LOAD_FAST                2 (url)
+            286 POP_JUMP_IF_NOT_NONE    41 (to 370)
+
+115         288 LOAD_FAST                3 (skip)
+            290 POP_JUMP_IF_FALSE       12 (to 316)
+            292 LOAD_FAST                0 (self)
+            294 LOAD_ATTR               18 (skipped)
+            314 JUMP_FORWARD            11 (to 338)
+        >>  316 LOAD_FAST                0 (self)
+            318 LOAD_ATTR               20 (failed)
+        >>  338 LOAD_ATTR               23 (NULL|self + append)
+            358 LOAD_FAST                1 (tid)
+            360 CALL                     1
+            368 POP_TOP
+
+116     >>  370 LOAD_FAST                0 (self)
+            372 COPY                     1
+            374 LOAD_ATTR               24 (left)
+            394 LOAD_CONST               3 (1)
+            396 BINARY_OP               23 (-=)
+            400 SWAP                     2
+            402 STORE_ATTR              12 (left)
+
+117         412 LOAD_FAST                0 (self)
+            414 LOAD_ATTR               24 (left)
+            434 UNARY_NOT
+            436 STORE_FAST               4 (last)
+
+113         438 LOAD_CONST               0 (None)
+            440 LOAD_CONST               0 (None)
+            442 LOAD_CONST               0 (None)
+            444 CALL                     2
+            452 POP_TOP
+
+118     >>  454 LOAD_FAST_CHECK          4 (last)
+            456 POP_JUMP_IF_FALSE       17 (to 492)
+
+119         458 LOAD_FAST                0 (self)
+            460 LOAD_ATTR               27 (NULL|self + finish)
+            480 CALL                     0
+            488 POP_TOP
+            490 RETURN_CONST             0 (None)
+
+118     >>  492 RETURN_CONST             0 (None)
+
+113     >>  494 PUSH_EXC_INFO
+            496 WITH_EXCEPT_START
+            498 POP_JUMP_IF_TRUE         1 (to 502)
+            500 RERAISE                  2
+        >>  502 POP_TOP
+            504 POP_EXCEPT
+            506 POP_TOP
+            508 POP_TOP
+            510 JUMP_BACKWARD           29 (to 454)
+        >>  512 COPY                     3
+            514 POP_EXCEPT
+            516 RERAISE                  1
+        >>  518 PUSH_EXC_INFO
+            520 LOAD_FAST                0 (self)
+            522 LOAD_ATTR               16 (lock)
+            542 BEFORE_WITH
+            544 POP_TOP
+
+114         546 LOAD_FAST                2 (url)
+            548 POP_JUMP_IF_NOT_NONE    41 (to 632)
+
+115         550 LOAD_FAST                3 (skip)
+            552 POP_JUMP_IF_FALSE       12 (to 578)
+            554 LOAD_FAST                0 (self)
+            556 LOAD_ATTR               18 (skipped)
+            576 JUMP_FORWARD            11 (to 600)
+        >>  578 LOAD_FAST                0 (self)
+            580 LOAD_ATTR               20 (failed)
+        >>  600 LOAD_ATTR               23 (NULL|self + append)
+            620 LOAD_FAST                1 (tid)
+            622 CALL                     1
+            630 POP_TOP
+
+116     >>  632 LOAD_FAST                0 (self)
+            634 COPY                     1
+            636 LOAD_ATTR               24 (left)
+            656 LOAD_CONST               3 (1)
+            658 BINARY_OP               23 (-=)
+            662 SWAP                     2
+            664 STORE_ATTR              12 (left)
+
+117         674 LOAD_FAST                0 (self)
+            676 LOAD_ATTR               24 (left)
+            696 UNARY_NOT
+            698 STORE_FAST               4 (last)
+
+113         700 LOAD_CONST               0 (None)
+            702 LOAD_CONST               0 (None)
+            704 LOAD_CONST               0 (None)
+            706 CALL                     2
+            714 POP_TOP
+            716 JUMP_FORWARD            12 (to 742)
+        >>  718 PUSH_EXC_INFO
+            720 WITH_EXCEPT_START
+            722 POP_JUMP_IF_TRUE         1 (to 726)
+            724 RERAISE                  2
+        >>  726 POP_TOP
+            728 POP_EXCEPT
+            730 POP_TOP
+            732 POP_TOP
+            734 JUMP_FORWARD             3 (to 742)
+        >>  736 COPY                     3
+            738 POP_EXCEPT
+            740 RERAISE                  1
+
+118     >>  742 LOAD_FAST_CHECK          4 (last)
+            744 POP_JUMP_IF_FALSE       17 (to 780)
+
+119         746 LOAD_FAST                0 (self)
+            748 LOAD_ATTR               27 (NULL|self + finish)
+            768 CALL                     0
+            776 POP_TOP
+            778 RERAISE                  0
+
+118     >>  780 RERAISE                  0
+        >>  782 COPY                     3
+            784 POP_EXCEPT
+            786 RERAISE                  1
+ExceptionTable:
+  122 to 256 -> 518 [0]
+  282 to 436 -> 494 [1] lasti
+  494 to 502 -> 512 [3] lasti
+  518 to 542 -> 782 [1] lasti
+  544 to 698 -> 718 [3] lasti
+  700 to 716 -> 782 [1] lasti
+  718 to 726 -> 736 [5] lasti
+  728 to 780 -> 782 [1] lasti
+
+======================================================================
+NESTED: _Pictures._Pictures.finish
+======================================================================
+121           0 RESUME                   0
+
+122           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + tell)
+             24 LOAD_CONST               1 ('result')
+             26 LOAD_CONST               2 (True)
+             28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                2 (cat)
+             50 LOAD_ATTR                4 (id)
+             70 BUILD_MAP                0
+             72 LOAD_FAST                0 (self)
+             74 LOAD_ATTR                6 (failed)
+
+123          94 LOAD_FAST                0 (self)
+             96 LOAD_ATTR                8 (skipped)
+
+122         116 LOAD_CONST               3 (('ok', 'category', 'thumbs', 'failed', 'skipped'))
+            118 BUILD_CONST_KEY_MAP      5
+            120 BUILD_MAP                1
+            122 CALL                     1
+            130 POP_TOP
+            132 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: prime_tls
+======================================================================
+126           0 RESUME                   0
+
+129           2 NOP
+
+130           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (('ssl_trust',))
+              8 IMPORT_NAME              0 (modmaker)
+             10 IMPORT_FROM              1 (ssl_trust)
+             12 STORE_FAST               0 (ssl_trust)
+             14 POP_TOP
+
+131          16 LOAD_FAST                0 (ssl_trust)
+             18 LOAD_ATTR                5 (NULL|self + prime)
+             38 CALL                     0
+             46 POP_TOP
+             48 RETURN_CONST             4 (None)
+        >>   50 PUSH_EXC_INFO
+
+132          52 LOAD_GLOBAL              6 (Exception)
+             62 CHECK_EXC_MATCH
+             64 POP_JUMP_IF_FALSE       41 (to 148)
+             66 STORE_FAST               1 (exc)
+
+133          68 LOAD_GLOBAL              9 (NULL + _log)
+             78 LOAD_CONST               3 ('texlib tls: %s')
+             80 LOAD_GLOBAL             11 (NULL + type)
+             90 LOAD_FAST                1 (exc)
+             92 CALL                     1
+            100 LOAD_ATTR               12 (__name__)
+            120 CALL                     2
+            128 POP_TOP
+            130 POP_EXCEPT
+            132 LOAD_CONST               4 (None)
+            134 STORE_FAST               1 (exc)
+            136 DELETE_FAST              1 (exc)
+            138 RETURN_CONST             4 (None)
+        >>  140 LOAD_CONST               4 (None)
+            142 STORE_FAST               1 (exc)
+            144 DELETE_FAST              1 (exc)
+            146 RERAISE                  1
+
+132     >>  148 RERAISE                  0
+        >>  150 COPY                     3
+            152 POP_EXCEPT
+            154 RERAISE                  1
+ExceptionTable:
+  4 to 46 -> 50 [0]
+  50 to 66 -> 150 [1] lasti
+  68 to 128 -> 140 [1] lasti
+  140 to 148 -> 150 [1] lasti
+
+======================================================================
+NESTED: <lambda>
+======================================================================
+137           0 RESUME                   0
+              2 RETURN_CONST             1 (True)
+
+======================================================================
+NESTED: ask
+======================================================================
+              0 MAKE_CELL                0 (op)
+              2 MAKE_CELL                1 (args)
+              4 MAKE_CELL                2 (reply)
+              6 MAKE_CELL                3 (send)
+              8 MAKE_CELL                4 (alive)
+             10 MAKE_CELL                5 (synced)
+             12 MAKE_CELL               13 (cat)
+             14 MAKE_CELL               14 (later)
+             16 MAKE_CELL               15 (now)
+             18 MAKE_CELL               16 (tell)
+             20 MAKE_CELL               17 (view)
+
+136          22 RESUME                   0
+
+140          24 LOAD_GLOBAL              1 (NULL + str)
+             34 LOAD_DEREF               0 (op)
+             36 COPY                     1
+             38 POP_JUMP_IF_TRUE         2 (to 44)
+             40 POP_TOP
+             42 LOAD_CONST               1 ('')
+        >>   44 CALL                     1
+             52 LOAD_GLOBAL              3 (NULL + dict)
+             62 LOAD_DEREF               1 (args)
+             64 COPY                     1
+             66 POP_JUMP_IF_TRUE         2 (to 72)
+             68 POP_TOP
+             70 BUILD_MAP                0
+        >>   72 CALL                     1
+             80 SWAP                     2
+             82 STORE_DEREF              0 (op)
+             84 STORE_DEREF              1 (args)
+
+141          86 LOAD_DEREF               1 (args)
+             88 LOAD_ATTR                5 (NULL|self + pop)
+            108 LOAD_CONST               2 ('view')
+            110 LOAD_CONST               3 (None)
+            112 CALL                     2
+            120 STORE_DEREF             17 (view)
+
+142         122 LOAD_CONST               4 (True)
+            124 LOAD_DEREF               2 (reply)
+            126 LOAD_CONST               5 (('ok', 'pending'))
+            128 BUILD_CONST_KEY_MAP      2
+            130 STORE_FAST               6 (pending)
+
+144         132 LOAD_CONST              18 (('msg', 'Dict[str, Any]', 'return', 'None'))
+            134 LOAD_CLOSURE             4 (alive)
+            136 LOAD_CLOSURE             2 (reply)
+            138 LOAD_CLOSURE             3 (send)
+            140 BUILD_TUPLE              3
+            142 LOAD_CONST               6 (<code object tell at 0x000001EFB8C5CD20, file "modmaker\texlib\loader.py", line 144>)
+            144 MAKE_FUNCTION           12 (annotations, closure)
+            146 STORE_DEREF             16 (tell)
+
+151         148 LOAD_CONST              19 (('return', 'Dict[str, Any]'))
+            150 LOAD_CLOSURE             1 (args)
+            152 LOAD_CLOSURE             0 (op)
+            154 LOAD_CLOSURE             5 (synced)
+            156 BUILD_TUPLE              3
+            158 LOAD_CONST               7 (<code object now at 0x000001EFB8BFCEA0, file "modmaker\texlib\loader.py", line 151>)
+            160 MAKE_FUNCTION           12 (annotations, closure)
+            162 STORE_DEREF             15 (now)
+
+157         164 LOAD_CONST              20 (('return', 'None'))
+            166 LOAD_CLOSURE             4 (alive)
+            168 LOAD_CLOSURE            15 (now)
+            170 LOAD_CLOSURE            16 (tell)
+            172 BUILD_TUPLE              3
+            174 LOAD_CONST               8 (<code object later at 0x000001EFB8C59530, file "modmaker\texlib\loader.py", line 157>)
+            176 MAKE_FUNCTION           12 (annotations, closure)
+            178 STORE_DEREF             14 (later)
+
+161         180 LOAD_GLOBAL              7 (NULL + sources)
+            190 LOAD_ATTR                8 (ready)
+            210 CALL                     0
+            218 STORE_FAST               7 (ready)
+
+162         220 LOAD_DEREF               0 (op)
+            222 LOAD_GLOBAL             10 (bridge)
+            232 LOAD_ATTR               12 (OPS)
+            252 CONTAINS_OP              1
+            254 POP_JUMP_IF_TRUE        51 (to 358)
+            256 LOAD_DEREF               0 (op)
+            258 LOAD_CONST               9 ('page')
+            260 COMPARE_OP              55 (!=)
+            264 POP_JUMP_IF_FALSE       36 (to 338)
+            266 LOAD_GLOBAL             15 (NULL + legacy)
+            276 LOAD_ATTR               16 (is_category)
+            296 LOAD_DEREF               1 (args)
+            298 LOAD_ATTR               19 (NULL|self + get)
+            318 LOAD_CONST              10 ('category')
+            320 CALL                     1
+            328 CALL                     1
+            336 POP_JUMP_IF_TRUE        10 (to 358)
+        >>  338 LOAD_DEREF               0 (op)
+            340 LOAD_GLOBAL             20 (READS)
+            350 CONTAINS_OP              0
+            352 POP_JUMP_IF_FALSE        9 (to 372)
+            354 LOAD_FAST                7 (ready)
+            356 POP_JUMP_IF_FALSE        7 (to 372)
+
+163     >>  358 PUSH_NULL
+            360 LOAD_DEREF              15 (now)
+            362 CALL                     0
+            370 RETURN_VALUE
+
+164     >>  372 LOAD_GLOBAL             23 (NULL + prime_tls)
+            382 CALL                     0
+            390 POP_TOP
+
+165         392 LOAD_DEREF               0 (op)
+            394 LOAD_CONST              11 ('thumbs')
+            396 COMPARE_OP              40 (==)
+            400 POP_JUMP_IF_FALSE      210 (to 822)
+
+166         402 LOAD_DEREF              17 (view)
+            404 POP_JUMP_IF_NONE         9 (to 424)
+
+167         406 LOAD_DEREF              17 (view)
+            408 LOAD_GLOBAL             24 (_VIEW)
+            418 LOAD_CONST              12 ('now')
+            420 STORE_SUBSCR
+
+168     >>  424 LOAD_GLOBAL             27 (NULL + effects)
+            434 LOAD_ATTR               28 (category)
+            454 LOAD_GLOBAL              1 (NULL + str)
+            464 LOAD_DEREF               1 (args)
+            466 LOAD_ATTR               19 (NULL|self + get)
+            486 LOAD_CONST              10 ('category')
+            488 CALL                     1
+            496 COPY                     1
+            498 POP_JUMP_IF_TRUE         2 (to 504)
+            500 POP_TOP
+            502 LOAD_CONST               1 ('')
+        >>  504 CALL                     1
+            512 CALL                     1
+            520 STORE_DEREF             13 (cat)
+
+169         522 LOAD_DEREF              13 (cat)
+            524 POP_JUMP_IF_TRUE         7 (to 540)
+
+170         526 PUSH_NULL
+            528 LOAD_DEREF              15 (now)
+            530 CALL                     0
+            538 RETURN_VALUE
+
+171     >>  540 LOAD_FAST                7 (ready)
+            542 POP_JUMP_IF_FALSE       97 (to 738)
+
+172         544 LOAD_GLOBAL             11 (NULL + bridge)
+            554 LOAD_ATTR               30 (known_thumbs)
+            574 LOAD_FAST                7 (ready)
+            576 LOAD_DEREF              13 (cat)
+            578 LOAD_DEREF               1 (args)
+            580 CALL                     3
+            588 UNPACK_SEQUENCE          3
+            592 STORE_FAST               8 (have)
+            594 STORE_FAST               9 (todo)
+            596 STORE_FAST              10 (failed)
+
+173         598 LOAD_FAST                9 (todo)
+            600 POP_JUMP_IF_TRUE        17 (to 636)
+
+174         602 LOAD_CONST               4 (True)
+            604 LOAD_DEREF              13 (cat)
+            606 LOAD_ATTR               32 (id)
+            626 LOAD_FAST                8 (have)
+            628 LOAD_FAST               10 (failed)
+            630 LOAD_CONST              13 (('ok', 'category', 'thumbs', 'failed'))
+            632 BUILD_CONST_KEY_MAP      4
+            634 RETURN_VALUE
+
+175     >>  636 LOAD_GLOBAL             35 (NULL + _Pictures)
+            646 LOAD_DEREF              13 (cat)
+            648 LOAD_FAST                7 (ready)
+            650 LOAD_FAST                9 (todo)
+            652 LOAD_FAST               10 (failed)
+            654 LOAD_DEREF              17 (view)
+            656 LOAD_DEREF              16 (tell)
+            658 LOAD_DEREF               4 (alive)
+            660 CALL                     7
+            668 LOAD_ATTR               37 (NULL|self + start)
+            688 CALL                     0
+            696 POP_JUMP_IF_FALSE       13 (to 724)
+
+176         698 LOAD_GLOBAL              3 (NULL + dict)
+            708 LOAD_FAST                6 (pending)
+            710 LOAD_FAST                8 (have)
+            712 KW_NAMES                14 (('thumbs',))
+            714 CALL                     2
+            722 RETURN_VALUE
+
+177     >>  724 PUSH_NULL
+            726 LOAD_DEREF              15 (now)
+            728 CALL                     0
+            736 RETURN_VALUE
+
+179     >>  738 LOAD_CONST              20 (('return', 'None'))
+            740 LOAD_CLOSURE             4 (alive)
+            742 LOAD_CLOSURE             1 (args)
+            744 LOAD_CLOSURE            13 (cat)
+            746 LOAD_CLOSURE            14 (later)
+            748 LOAD_CLOSURE            16 (tell)
+            750 LOAD_CLOSURE            17 (view)
+            752 BUILD_TUPLE              6
+            754 LOAD_CONST              15 (<code object first at 0x000001EFB870E470, file "modmaker\texlib\loader.py", line 179>)
+            756 MAKE_FUNCTION           12 (annotations, closure)
+            758 STORE_FAST              11 (first)
+
+191         760 LOAD_GLOBAL             38 (OPS_LANE)
+            770 LOAD_ATTR               41 (NULL|self + put)
+            790 LOAD_FAST               11 (first)
+            792 BUILD_LIST               1
+            794 CALL                     1
+            802 POP_JUMP_IF_FALSE        2 (to 808)
+            804 LOAD_FAST                6 (pending)
+            806 RETURN_VALUE
+        >>  808 PUSH_NULL
+            810 LOAD_DEREF              15 (now)
+            812 CALL                     0
+            820 RETURN_VALUE
+
+192     >>  822 LOAD_DEREF               0 (op)
+            824 LOAD_CONST              16 ('preview')
+            826 COMPARE_OP              40 (==)
+            830 POP_JUMP_IF_FALSE       61 (to 954)
+
+193         832 LOAD_FAST                7 (ready)
+            834 POP_JUMP_IF_FALSE       22 (to 880)
+            836 LOAD_GLOBAL             11 (NULL + bridge)
+            846 LOAD_ATTR               42 (known_preview)
+            866 LOAD_FAST                7 (ready)
+            868 LOAD_DEREF               1 (args)
+            870 CALL                     2
+            878 JUMP_FORWARD             1 (to 882)
+        >>  880 LOAD_CONST               3 (None)
+        >>  882 STORE_FAST              12 (got)
+
+194         884 LOAD_FAST               12 (got)
+            886 POP_JUMP_IF_NONE         2 (to 892)
+
+195         888 LOAD_FAST               12 (got)
+            890 RETURN_VALUE
+
+196     >>  892 LOAD_GLOBAL             44 (PREVIEW_LANE)
+            902 LOAD_ATTR               41 (NULL|self + put)
+            922 LOAD_DEREF              14 (later)
+            924 BUILD_LIST               1
+            926 CALL                     1
+            934 POP_JUMP_IF_FALSE        2 (to 940)
+            936 LOAD_FAST                6 (pending)
+            938 RETURN_VALUE
+        >>  940 PUSH_NULL
+            942 LOAD_DEREF              15 (now)
+            944 CALL                     0
+            952 RETURN_VALUE
+
+197     >>  954 LOAD_DEREF               0 (op)
+            956 LOAD_CONST              17 ('animated')
+            958 COMPARE_OP              40 (==)
+            962 POP_JUMP_IF_FALSE       45 (to 1054)
+
+198         964 LOAD_GLOBAL             46 (ANIMATED_LANE)
+            974 LOAD_ATTR               41 (NULL|self + put)
+            994 LOAD_DEREF              14 (later)
+            996 BUILD_LIST               1
+            998 LOAD_GLOBAL             49 (NULL + next)
+           1008 LOAD_GLOBAL             50 (_BATCH)
+           1018 CALL                     1
+           1026 CALL                     2
+           1034 POP_JUMP_IF_FALSE        2 (to 1040)
+           1036 LOAD_FAST                6 (pending)
+           1038 RETURN_VALUE
+        >> 1040 PUSH_NULL
+           1042 LOAD_DEREF              15 (now)
+           1044 CALL                     0
+           1052 RETURN_VALUE
+
+199     >> 1054 LOAD_GLOBAL             38 (OPS_LANE)
+           1064 LOAD_ATTR               41 (NULL|self + put)
+           1084 LOAD_DEREF              14 (later)
+           1086 BUILD_LIST               1
+           1088 CALL                     1
+           1096 POP_JUMP_IF_FALSE        2 (to 1102)
+           1098 LOAD_FAST                6 (pending)
+           1100 RETURN_VALUE
+        >> 1102 PUSH_NULL
+           1104 LOAD_DEREF              15 (now)
+           1106 CALL                     0
+           1114 RETURN_VALUE
+
+Disassembly of <code object tell at 0x000001EFB8C5CD20, file "modmaker\texlib\loader.py", line 144>:
+              0 COPY_FREE_VARS           3
+
+144           2 RESUME                   0
+
+145           4 PUSH_NULL
+              6 LOAD_DEREF               2 (alive)
+              8 CALL                     0
+             16 POP_JUMP_IF_FALSE       21 (to 60)
+
+146          18 NOP
+
+147          20 PUSH_NULL
+             22 LOAD_DEREF               4 (send)
+             24 LOAD_GLOBAL              1 (NULL + dict)
+             34 LOAD_FAST                0 (msg)
+             36 LOAD_DEREF               3 (reply)
+             38 KW_NAMES                 1 (('reply',))
+             40 CALL                     2
+             48 CALL                     1
+             56 POP_TOP
+             58 RETURN_CONST             0 (None)
+
+145     >>   60 RETURN_CONST             0 (None)
+        >>   62 PUSH_EXC_INFO
+
+148          64 LOAD_GLOBAL              2 (Exception)
+             74 CHECK_EXC_MATCH
+             76 POP_JUMP_IF_FALSE       41 (to 160)
+             78 STORE_FAST               1 (exc)
+
+149          80 LOAD_GLOBAL              5 (NULL + _log)
+             90 LOAD_CONST               2 ('texlib reply dropped: %s')
+             92 LOAD_GLOBAL              7 (NULL + type)
+            102 LOAD_FAST                1 (exc)
+            104 CALL                     1
+            112 LOAD_ATTR                8 (__name__)
+            132 CALL                     2
+            140 POP_TOP
+            142 POP_EXCEPT
+            144 LOAD_CONST               0 (None)
+            146 STORE_FAST               1 (exc)
+            148 DELETE_FAST              1 (exc)
+            150 RETURN_CONST             0 (None)
+        >>  152 LOAD_CONST               0 (None)
+            154 STORE_FAST               1 (exc)
+            156 DELETE_FAST              1 (exc)
+            158 RERAISE                  1
+
+148     >>  160 RERAISE                  0
+        >>  162 COPY                     3
+            164 POP_EXCEPT
+            166 RERAISE                  1
+ExceptionTable:
+  20 to 56 -> 62 [0]
+  62 to 78 -> 162 [1] lasti
+  80 to 140 -> 152 [1] lasti
+  152 to 160 -> 162 [1] lasti
+
+Disassembly of <code object now at 0x000001EFB8BFCEA0, file "modmaker\texlib\loader.py", line 151>:
+              0 COPY_FREE_VARS           3
+
+151           2 RESUME                   0
+
+152           4 LOAD_GLOBAL              1 (NULL + bridge)
+             14 LOAD_ATTR                2 (call)
+             34 LOAD_DEREF               2 (op)
+             36 LOAD_DEREF               1 (args)
+             38 CALL                     2
+             46 STORE_FAST               0 (res)
+
+153          48 LOAD_DEREF               2 (op)
+             50 LOAD_GLOBAL              0 (bridge)
+             60 LOAD_ATTR                4 (SYNC_OPS)
+             80 CONTAINS_OP              0
+             82 POP_JUMP_IF_FALSE       23 (to 130)
+             84 LOAD_DEREF               3 (synced)
+             86 POP_JUMP_IF_NONE        21 (to 130)
+
+154          88 LOAD_GLOBAL              1 (NULL + bridge)
+             98 LOAD_ATTR                6 (start_sync)
+            118 LOAD_DEREF               3 (synced)
+            120 CALL                     1
+            128 POP_TOP
+
+155     >>  130 LOAD_FAST                0 (res)
+            132 RETURN_VALUE
+
+Disassembly of <code object later at 0x000001EFB8C59530, file "modmaker\texlib\loader.py", line 157>:
+              0 COPY_FREE_VARS           3
+
+157           2 RESUME                   0
+
+158           4 PUSH_NULL
+              6 LOAD_DEREF               0 (alive)
+              8 CALL                     0
+             16 POP_JUMP_IF_FALSE       16 (to 50)
+
+159          18 PUSH_NULL
+             20 LOAD_DEREF               2 (tell)
+             22 LOAD_CONST               1 ('result')
+             24 PUSH_NULL
+             26 LOAD_DEREF               1 (now)
+             28 CALL                     0
+             36 BUILD_MAP                1
+             38 CALL                     1
+             46 POP_TOP
+             48 RETURN_CONST             0 (None)
+
+158     >>   50 RETURN_CONST             0 (None)
+
+Disassembly of <code object first at 0x000001EFB870E470, file "modmaker\texlib\loader.py", line 179>:
+              0 COPY_FREE_VARS           6
+
+179           2 RESUME                   0
+
+180           4 PUSH_NULL
+              6 LOAD_DEREF               4 (alive)
+              8 CALL                     0
+             16 POP_JUMP_IF_TRUE         1 (to 20)
+
+181          18 RETURN_CONST             0 (None)
+
+182     >>   20 NOP
+
+183          22 LOAD_GLOBAL              1 (NULL + sources)
+             32 LOAD_ATTR                2 (store)
+             52 CALL                     0
+             60 STORE_FAST               0 (st)
+
+184          62 LOAD_GLOBAL              5 (NULL + bridge)
+             72 LOAD_ATTR                6 (known_thumbs)
+             92 LOAD_FAST                0 (st)
+             94 LOAD_DEREF               6 (cat)
+             96 LOAD_DEREF               5 (args)
+             98 CALL                     3
+            106 UNPACK_SEQUENCE          3
+            110 STORE_FAST               1 (have)
+            112 STORE_FAST               2 (todo)
+            114 STORE_FAST               3 (failed)
+
+185         116 LOAD_FAST                1 (have)
+            118 POP_JUMP_IF_FALSE       10 (to 140)
+
+186         120 PUSH_NULL
+            122 LOAD_DEREF               8 (tell)
+            124 LOAD_CONST               1 ('thumbs')
+            126 LOAD_FAST                1 (have)
+            128 BUILD_MAP                1
+            130 CALL                     1
+            138 POP_TOP
+
+187     >>  140 LOAD_GLOBAL              9 (NULL + _Pictures)
+            150 LOAD_DEREF               6 (cat)
+            152 LOAD_FAST                0 (st)
+            154 LOAD_FAST                2 (todo)
+            156 LOAD_FAST                3 (failed)
+            158 LOAD_DEREF               9 (view)
+            160 LOAD_DEREF               8 (tell)
+            162 LOAD_DEREF               4 (alive)
+            164 CALL                     7
+            172 LOAD_ATTR               11 (NULL|self + start)
+            192 CALL                     0
+            200 POP_JUMP_IF_TRUE         8 (to 218)
+
+188         202 PUSH_NULL
+            204 LOAD_DEREF               7 (later)
+            206 CALL                     0
+            214 POP_TOP
+            216 RETURN_CONST             0 (None)
+
+187     >>  218 RETURN_CONST             0 (None)
+        >>  220 PUSH_EXC_INFO
+
+189         222 LOAD_GLOBAL             12 (Exception)
+            232 CHECK_EXC_MATCH
+            234 POP_JUMP_IF_FALSE       10 (to 256)
+            236 POP_TOP
+
+190         238 PUSH_NULL
+            240 LOAD_DEREF               7 (later)
+            242 CALL                     0
+            250 POP_TOP
+            252 POP_EXCEPT
+            254 RETURN_CONST             0 (None)
+
+189     >>  256 RERAISE                  0
+        >>  258 COPY                     3
+            260 POP_EXCEPT
+            262 RERAISE                  1
+ExceptionTable:
+  22 to 214 -> 220 [0]
+  220 to 250 -> 258 [1] lasti
+  256 to 256 -> 258 [1] lasti
+
+======================================================================
+NESTED: ask.ask.<locals>.tell
+======================================================================
+              0 COPY_FREE_VARS           3
+
+144           2 RESUME                   0
+
+145           4 PUSH_NULL
+              6 LOAD_DEREF               2 (alive)
+              8 CALL                     0
+             16 POP_JUMP_IF_FALSE       21 (to 60)
+
+146          18 NOP
+
+147          20 PUSH_NULL
+             22 LOAD_DEREF               4 (send)
+             24 LOAD_GLOBAL              1 (NULL + dict)
+             34 LOAD_FAST                0 (msg)
+             36 LOAD_DEREF               3 (reply)
+             38 KW_NAMES                 1 (('reply',))
+             40 CALL                     2
+             48 CALL                     1
+             56 POP_TOP
+             58 RETURN_CONST             0 (None)
+
+145     >>   60 RETURN_CONST             0 (None)
+        >>   62 PUSH_EXC_INFO
+
+148          64 LOAD_GLOBAL              2 (Exception)
+             74 CHECK_EXC_MATCH
+             76 POP_JUMP_IF_FALSE       41 (to 160)
+             78 STORE_FAST               1 (exc)
+
+149          80 LOAD_GLOBAL              5 (NULL + _log)
+             90 LOAD_CONST               2 ('texlib reply dropped: %s')
+             92 LOAD_GLOBAL              7 (NULL + type)
+            102 LOAD_FAST                1 (exc)
+            104 CALL                     1
+            112 LOAD_ATTR                8 (__name__)
+            132 CALL                     2
+            140 POP_TOP
+            142 POP_EXCEPT
+            144 LOAD_CONST               0 (None)
+            146 STORE_FAST               1 (exc)
+            148 DELETE_FAST              1 (exc)
+            150 RETURN_CONST             0 (None)
+        >>  152 LOAD_CONST               0 (None)
+            154 STORE_FAST               1 (exc)
+            156 DELETE_FAST              1 (exc)
+            158 RERAISE                  1
+
+148     >>  160 RERAISE                  0
+        >>  162 COPY                     3
+            164 POP_EXCEPT
+            166 RERAISE                  1
+ExceptionTable:
+  20 to 56 -> 62 [0]
+  62 to 78 -> 162 [1] lasti
+  80 to 140 -> 152 [1] lasti
+  152 to 160 -> 162 [1] lasti
+
+======================================================================
+NESTED: ask.ask.<locals>.now
+======================================================================
+              0 COPY_FREE_VARS           3
+
+151           2 RESUME                   0
+
+152           4 LOAD_GLOBAL              1 (NULL + bridge)
+             14 LOAD_ATTR                2 (call)
+             34 LOAD_DEREF               2 (op)
+             36 LOAD_DEREF               1 (args)
+             38 CALL                     2
+             46 STORE_FAST               0 (res)
+
+153          48 LOAD_DEREF               2 (op)
+             50 LOAD_GLOBAL              0 (bridge)
+             60 LOAD_ATTR                4 (SYNC_OPS)
+             80 CONTAINS_OP              0
+             82 POP_JUMP_IF_FALSE       23 (to 130)
+             84 LOAD_DEREF               3 (synced)
+             86 POP_JUMP_IF_NONE        21 (to 130)
+
+154          88 LOAD_GLOBAL              1 (NULL + bridge)
+             98 LOAD_ATTR                6 (start_sync)
+            118 LOAD_DEREF               3 (synced)
+            120 CALL                     1
+            128 POP_TOP
+
+155     >>  130 LOAD_FAST                0 (res)
+            132 RETURN_VALUE
+
+======================================================================
+NESTED: ask.ask.<locals>.later
+======================================================================
+              0 COPY_FREE_VARS           3
+
+157           2 RESUME                   0
+
+158           4 PUSH_NULL
+              6 LOAD_DEREF               0 (alive)
+              8 CALL                     0
+             16 POP_JUMP_IF_FALSE       16 (to 50)
+
+159          18 PUSH_NULL
+             20 LOAD_DEREF               2 (tell)
+             22 LOAD_CONST               1 ('result')
+             24 PUSH_NULL
+             26 LOAD_DEREF               1 (now)
+             28 CALL                     0
+             36 BUILD_MAP                1
+             38 CALL                     1
+             46 POP_TOP
+             48 RETURN_CONST             0 (None)
+
+158     >>   50 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ask.ask.<locals>.first
+======================================================================
+              0 COPY_FREE_VARS           6
+
+179           2 RESUME                   0
+
+180           4 PUSH_NULL
+              6 LOAD_DEREF               4 (alive)
+              8 CALL                     0
+             16 POP_JUMP_IF_TRUE         1 (to 20)
+
+181          18 RETURN_CONST             0 (None)
+
+182     >>   20 NOP
+
+183          22 LOAD_GLOBAL              1 (NULL + sources)
+             32 LOAD_ATTR                2 (store)
+             52 CALL                     0
+             60 STORE_FAST               0 (st)
+
+184          62 LOAD_GLOBAL              5 (NULL + bridge)
+             72 LOAD_ATTR                6 (known_thumbs)
+             92 LOAD_FAST                0 (st)
+             94 LOAD_DEREF               6 (cat)
+             96 LOAD_DEREF               5 (args)
+             98 CALL                     3
+            106 UNPACK_SEQUENCE          3
+            110 STORE_FAST               1 (have)
+            112 STORE_FAST               2 (todo)
+            114 STORE_FAST               3 (failed)
+
+185         116 LOAD_FAST                1 (have)
+            118 POP_JUMP_IF_FALSE       10 (to 140)
+
+186         120 PUSH_NULL
+            122 LOAD_DEREF               8 (tell)
+            124 LOAD_CONST               1 ('thumbs')
+            126 LOAD_FAST                1 (have)
+            128 BUILD_MAP                1
+            130 CALL                     1
+            138 POP_TOP
+
+187     >>  140 LOAD_GLOBAL              9 (NULL + _Pictures)
+            150 LOAD_DEREF               6 (cat)
+            152 LOAD_FAST                0 (st)
+            154 LOAD_FAST                2 (todo)
+            156 LOAD_FAST                3 (failed)
+            158 LOAD_DEREF               9 (view)
+            160 LOAD_DEREF               8 (tell)
+            162 LOAD_DEREF               4 (alive)
+            164 CALL                     7
+            172 LOAD_ATTR               11 (NULL|self + start)
+            192 CALL                     0
+            200 POP_JUMP_IF_TRUE         8 (to 218)
+
+188         202 PUSH_NULL
+            204 LOAD_DEREF               7 (later)
+            206 CALL                     0
+            214 POP_TOP
+            216 RETURN_CONST             0 (None)
+
+187     >>  218 RETURN_CONST             0 (None)
+        >>  220 PUSH_EXC_INFO
+
+189         222 LOAD_GLOBAL             12 (Exception)
+            232 CHECK_EXC_MATCH
+            234 POP_JUMP_IF_FALSE       10 (to 256)
+            236 POP_TOP
+
+190         238 PUSH_NULL
+            240 LOAD_DEREF               7 (later)
+            242 CALL                     0
+            250 POP_TOP
+            252 POP_EXCEPT
+            254 RETURN_CONST             0 (None)
+
+189     >>  256 RERAISE                  0
+        >>  258 COPY                     3
+            260 POP_EXCEPT
+            262 RERAISE                  1
+ExceptionTable:
+  22 to 214 -> 220 [0]
+  220 to 250 -> 258 [1] lasti
+  256 to 256 -> 258 [1] lasti

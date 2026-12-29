@@ -1,0 +1,15 @@
+"""ModMaker Pro Sound Pack Tool (1.7.6 job "sound").
+
+Plug-in package: nothing outside this package imports it except the one bridge hook. Pieces:
+  wav.py      WAV read/write (pure Python)
+  mfdecode.py MP3 (and other compressed audio) through Windows Media Foundation, via ctypes
+  audio_in.py load any supported file into a mono float clip
+  dsp.py      trim, gain, fades, normalise, limiter, resample, analysis
+  adpcm.py    IMA ADPCM in the AWC block layout
+  awc.py      AWC wave bank reader/write"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('ModMaker Pro Sound Pack Tool (1.7.6 job "sound").\n\nPlug-in package: nothing outside this package imports it except the one bridge hook. Pieces:\n  wav.py      WAV read/write (pure Python)\n  mfdecode.py MP3 (and other compressed audio) through Windows Media Foundation, via ctypes\n  audio_in.py load any supported file into a mono float clip\n  dsp.py      trim, gain, fades, normalise, limiter, resample, analysis\n  adpcm.py    IMA ADPCM in the AWC block layout\n  awc.py      AWC wave bank reader/writer\n  bank.py     replace waves inside a vanilla bank\n  groups.py   the weapon-group manifest (groups.json)\n  pack.py     DLC audio pack (dlc.rpf + assembly.xml), pack check, install / restore\n  project.py  project save/load\n  bridge.py   UI calls\nNo Rockstar audio and no third-party sounds ship in this package.\n')
+              4 STORE_NAME               0 (__doc__)
+              6 RETURN_CONST             1 (None)

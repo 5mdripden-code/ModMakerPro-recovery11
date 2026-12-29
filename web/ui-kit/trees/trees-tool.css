@@ -1,0 +1,251 @@
+/* 1.7.6 Trees & bushes tool (trees-tool.js). Everything is scoped under #trees-tool. The rules are the approved
+   mockup's (mmui-trees.pages.dev, Jay Dec 14 2026), with the rules of controls that were dropped left out. Look: the
+   orange sign-in screen (discord-gate.css) as in sound/sound-tool.css: #f97316 accent, #17181c cards, #2a2b31 edges,
+   green ok, red copyable errors. */
+body.trs-on .main{display:none!important}
+html.trs-live #modtab-trees .soon{display:none!important}
+body.trs-on #export-bar{display:none!important}
+#trees-tool[hidden]{display:none!important}
+#trees-tool{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:0 24px 18px;color:#f4f4f5}
+#trees-tool *{box-sizing:border-box}
+#trees-tool button{font-family:inherit}
+#trees-tool .trs-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#trees-tool .trs-badge{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#f97316;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35)}
+#trees-tool .trs-title{flex:1;min-width:220px}
+#trees-tool .trs-title h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+/* the shared Beta note (beta-badge.css) sits in this row, where the mockup had its Mockup pill */
+/* buttons */
+#trees-tool .tr-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:7px 14px;border-radius:10px;border:1px solid #34343b;background:#18181b;color:#f4f4f5;font-weight:650;font-size:13px;cursor:pointer;white-space:nowrap}
+#trees-tool .tr-b:hover:not([disabled]){border-color:#f97316;color:#fff}
+#trees-tool .tr-b[disabled]{opacity:.45;cursor:default}
+#trees-tool .tr-b.go{border-color:#f97316;background:#f97316;color:#111}
+#trees-tool .tr-b.go:hover:not([disabled]){background:#fb923c;border-color:#fb923c;color:#111}
+#trees-tool .tr-b.big{min-height:44px;padding:10px 20px;font-size:14.5px;border-radius:11px;flex:1}
+#trees-tool .tr-b.sm{min-height:30px;padding:4px 10px;font-size:12.5px;border-radius:8px}
+#trees-tool .tr-link{border:0;background:none;color:#fb923c;font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0}
+/* 1.8.9: Build pack stays in view when the side column scrolls (1280 x 720 and shorter) */
+#trees-tool .trs-pack>.tr-row{position:sticky;bottom:0;z-index:1;padding:8px 0;background:#121316}
+/* copyable error */
+#trees-tool .trs-err{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(239,68,68,.55);background:rgba(239,68,68,.08)}
+#trees-tool .trs-err[hidden]{display:none}
+#trees-tool .trs-err .tr-t{flex:1;white-space:pre-wrap;font-size:12.5px;color:#fecaca;user-select:text;-webkit-user-select:text;cursor:text;overflow-wrap:anywhere;max-height:7.5em;overflow:auto}
+#trees-tool .tr-x{border:0;background:none;color:#a1a1aa;font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
+/* body: controls left, preview + pack right */
+#trees-tool .trs-body{flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:minmax(0,1fr);gap:14px}
+/* each column scrolls on its own, so the preview and the Build button stay reachable */
+#trees-tool .trs-ctl,#trees-tool .trs-side{max-height:100%;overflow:auto;padding-right:2px}
+#trees-tool .trs-ctl{display:flex;flex-direction:column;gap:10px;min-width:0}
+#trees-tool .trs-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:760px){#trees-tool .trs-body{overflow:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:none} #trees-tool .trs-ctl,#trees-tool .trs-side{max-height:none;overflow:visible} #trees-tool .trs-side{order:-1}}
+#trees-tool>*{width:100%;max-width:1560px;margin-left:auto;margin-right:auto}
+#trees-tool .tr-sec,#trees-tool .tr-card{position:relative;padding:14px 16px;border-radius:14px;background:linear-gradient(180deg,#17181c,#111214);border:1px solid #2a2b31}
+#trees-tool .tr-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#f97316,#fb923c 60%,rgba(249,115,22,0))}
+#trees-tool .tr-sec-h{display:flex;align-items:center;gap:10px;margin:0 0 4px;flex-wrap:wrap}
+#trees-tool h3{margin:0;font-size:15px;font-weight:700;flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+#trees-tool .tr-made{font-size:11px;font-weight:700;color:#22c55e;background:rgba(34,197,94,.12);border-radius:999px;padding:1px 8px}
+#trees-tool .tr-made[hidden]{display:none}
+#trees-tool .tr-note{margin:6px 0 0;color:#8b8b94;font-size:12px;line-height:1.4}
+#trees-tool .tr-mk{margin:8px 0 0;font-size:11.5px;color:#fdba74;border-left:2px solid #f97316;padding:2px 0 2px 8px}
+/* preview */
+#trees-tool .tr-tabs{display:inline-flex;background:#0e0e11;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+#trees-tool .tr-tabs button{border:0;background:transparent;color:#c4c4cc;font-size:12.5px;font-weight:650;padding:5px 11px;border-radius:7px;cursor:pointer}
+#trees-tool .tr-tabs button.sel{background:linear-gradient(180deg,rgba(249,115,22,.30),rgba(249,115,22,.18));box-shadow:inset 0 0 0 1px rgba(249,115,22,.55);color:#fff}
+#trees-tool .trs-ab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+#trees-tool .trs-ab figure{margin:0;min-width:0}
+#trees-tool .trs-ab figcaption{font-size:12px;color:#a1a1aa;margin:0 0 5px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trees-tool .trs-ab canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:10px;border:1px solid #2a2b31;background:#000}
+#trees-tool .tr-tag{font-weight:800;font-size:10.5px;border-radius:6px;padding:1px 7px;background:#2a2b31;color:#d4d4d8}
+#trees-tool .tr-tag.on{background:linear-gradient(90deg,#f97316,#fb923c);color:#111}
+/* pack card */
+#trees-tool .tr-count{font-size:12.5px;color:#a1a1aa}
+#trees-tool .tr-count b{color:#f97316;font-size:15px}
+#trees-tool .trs-list{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:3px}
+#trees-tool .tr-ck{width:18px;height:18px;flex:0 0 auto;border-radius:50%;border:1px solid #3f3f46;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+#trees-tool .trs-list .done .tr-ck{border-color:transparent;background:rgba(34,197,94,.16);color:#22c55e}
+#trees-tool .tr-il{font-weight:650;color:#d4d4d8;white-space:nowrap}
+#trees-tool .tr-iv{margin-left:auto;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#trees-tool .trs-list .done .tr-iv{color:#fdba74}
+#trees-tool .tr-status{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#d4d4d8;margin:0 0 10px;flex-wrap:wrap}
+#trees-tool .tr-status>span:nth-child(2){flex:1;min-width:180px}
+#trees-tool .tr-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+#trees-tool .tr-dot.ok{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.7)}
+#trees-tool .tr-dot.warn{background:#f59e0b}
+#trees-tool .tr-row{display:flex;gap:8px;align-items:center}
+#trees-tool .tr-prog{height:6px;border-radius:999px;background:#1f1f23;overflow:hidden;margin:0 0 4px}
+#trees-tool .tr-prog div{height:100%;background:linear-gradient(90deg,#f97316,#fb923c);transition:width .2s}
+#trees-tool .tr-busy{width:14px;height:14px;border-radius:50%;border:2px solid rgba(0,0,0,.25);border-top-color:currentColor;animation:trspin .8s linear infinite}
+@keyframes trspin{to{transform:rotate(360deg)}}
+#trees-tool .tr-result{margin-top:10px;padding:10px 12px;border-radius:11px;border:1px solid rgba(34,197,94,.45);background:rgba(34,197,94,.07)}
+#trees-tool .tr-result h4{margin:0 0 4px;font-size:13.5px;color:#4ade80}
+#trees-tool .tr-result p{margin:0;font-size:12px;color:#c4c4cc;overflow-wrap:anywhere}
+#trees-tool .tr-result code,#trees-tool .tr-result .tr-path{user-select:text;-webkit-user-select:text;cursor:text}
+#trees-tool .tr-result p.tr-mk{margin:8px 0 0;font-size:11.5px;color:#fdba74}
+/* t176fix 3: the pack in FiveM (Install / Take it out / Open folder) under the pack card */
+#trees-tool .tr-fivem{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+#trees-tool .tr-fivem .tr-status{margin:0 0 8px}
+#trees-tool .tr-fivem .tr-row{flex-wrap:wrap}
+#trees-tool .tr-fivem code{user-select:text;-webkit-user-select:text;cursor:text;overflow-wrap:anywhere}
+#trees-tool .tr-fivem .tr-done{color:#4ade80}
+@media (prefers-reduced-motion:reduce){#trees-tool .tr-busy{animation:none}}
+
+/* Remove: a toggle, off by default, with its warning always on screen under it */
+#trees-tool .tr-togrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;background:#0e0e10;border:1px solid #2a2b31}
+#trees-tool .tr-togtxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#trees-tool .tr-togtxt b{font-size:13px;color:#f4f4f5}
+#trees-tool .tr-togstate{font-size:12px;font-weight:800;color:#a1a1aa;min-width:24px;text-align:right}
+#trees-tool .tr-togstate.on{color:#fb923c}
+#trees-tool .tr-tog{width:40px;height:22px;border-radius:999px;background:#1f2731;position:relative;flex:none;border:0;padding:0;cursor:pointer;transition:background .18s}
+#trees-tool .tr-tog::after{content:"";position:absolute;left:4px;top:4px;width:14px;height:14px;border-radius:50%;background:#8b96a8;transition:left .18s,background .18s}
+#trees-tool .tr-tog.on{background:#f97316}
+#trees-tool .tr-tog.on::after{left:22px;background:#111}
+#trees-tool .tr-tog:focus-visible{outline:2px solid #fb923c;outline-offset:2px}
+#trees-tool .tr-warn{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:8px 11px;border-radius:10px;border:1px solid rgba(249,115,22,.45);background:rgba(249,115,22,.09);color:#fed7aa;font-size:12.5px;line-height:1.45;white-space:normal}
+#trees-tool .tr-sec.tr-gone{opacity:.55}
+#trees-tool .tr-sec.tr-gone::after{content:"Remove is on, so the tint won't show.";display:block;margin-top:8px;font-size:12px;color:#fdba74}
+
+/* Tint colour: one colour for trees and bushes */
+#trees-tool .tr-tintrow{display:flex;align-items:center;gap:12px;margin:2px 0 10px}
+#trees-tool .tr-tintpick{position:relative;display:inline-flex;width:64px;height:40px;border-radius:11px;border:1px solid #3f3f46;background:#0e0e10;padding:4px;cursor:pointer;flex:none}
+#trees-tool .tr-tintpick:hover{border-color:#f97316}
+#trees-tool .tr-tintpick input[type=color]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+#trees-tool .tr-tintpick input[type=color]:disabled{cursor:default}
+#trees-tool .tr-tintsw{display:block;width:100%;height:100%;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+#trees-tool .tr-tintpick:focus-within{outline:2px solid #fb923c;outline-offset:2px}
+#trees-tool .tr-tinttxt{display:flex;flex-direction:column;gap:1px;min-width:0}
+#trees-tool .tr-tinttxt b{font-size:13px;color:#f4f4f5}
+#trees-tool .tr-tinttxt span{font-size:12px;color:#a1a1aa;font-variant-numeric:tabular-nums}
+#trees-tool .tr-tintsw.none{background:repeating-linear-gradient(45deg,#2a2b31 0 6px,#1a1b1f 6px 12px)}
+#trees-tool .trs-list-static li{display:flex;align-items:center;gap:9px;padding:6px 8px;color:#a1a1aa;font-size:12.5px}
+/* 200 % Windows scale (app window 720 pt wide): keep the two-column layout so the Tint colour and Remove controls stay in view */
+@media (max-width:760px) and (min-width:640px){
+ #trees-tool .trs-body{overflow:hidden;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:minmax(0,1fr)}
+ #trees-tool .trs-ctl,#trees-tool .trs-side{max-height:100%;overflow:auto}
+ #trees-tool .trs-side{order:0}
+ #trees-tool .trs-ab{grid-template-columns:1fr 1fr}
+ #trees-tool{padding:0 14px 10px;gap:8px}
+ #trees-tool .tr-sec,#trees-tool .tr-card{padding:10px 12px}
+}
+/* Short app windows (200 % Windows scale, 720 x 450 pt): tighten spacing so both controls, the warning, the preview and Build fit without scrolling */
+@media (max-height:560px){
+ #trees-tool{gap:6px;padding-bottom:6px}
+ #trees-tool .trs-top{gap:10px}
+ #trees-tool .trs-badge{width:32px;height:32px;border-radius:10px}
+ #trees-tool .trs-title h2{font-size:16px}
+ #trees-tool .trs-body{gap:10px}
+ #trees-tool .trs-ctl,#trees-tool .trs-side{gap:6px}
+ #trees-tool .tr-sec,#trees-tool .tr-card{padding:7px 10px}
+ #trees-tool .tr-sec-h{margin:0 0 3px}
+ #trees-tool h3{font-size:13.5px}
+ #trees-tool .tr-tintrow{margin:0}
+ #trees-tool .tr-tintpick{width:52px;height:30px}
+ #trees-tool .tr-togrow{padding:5px 10px}
+ #trees-tool .tr-warn{margin-top:5px;padding:4px 9px;font-size:11.5px}
+ #trees-tool .trs-ab{margin-top:4px;gap:8px}
+ #trees-tool .trs-ab figcaption{margin-bottom:3px}
+ #trees-tool .trs-list{margin:2px 0 6px;gap:1px}
+ #trees-tool .trs-list-static li{padding:2px 6px}
+ #trees-tool .tr-b.big{min-height:34px;padding:6px 14px;font-size:13.5px}
+ #trees-tool .tr-status{margin-bottom:6px}
+}
+/* Very short windows (200 % Windows scale): the pack card becomes one row (count + Build pack + Reset all) so it is fully visible.
+   Fixed against the mockup (found by the scaling shots): the row may WRAP. In the mockup it could not, so "Reset all" was cut off at
+   the right edge, and the "Read my game" line, the progress bar and the result were squeezed into the same row and cut too. */
+@media (max-height:560px){
+ #trees-tool .trs-pack{display:flex;align-items:center;gap:6px 6px;flex-wrap:wrap;padding:9px 8px 7px}
+ #trees-tool .trs-pack .tr-sec-h{margin:0;flex:0 0 auto;min-width:0;flex-wrap:nowrap;white-space:nowrap}
+ #trees-tool .trs-pack .trs-list,#trees-tool .trs-pack .tr-note{display:none}
+ #trees-tool .trs-pack .tr-row{flex:none;margin-left:auto;gap:6px}
+ #trees-tool .trs-pack .tr-b.big{flex:none;min-height:30px;padding:4px 9px}
+ #trees-tool .trs-pack .tr-b{min-height:30px;padding:4px 7px}
+ #trees-tool .trs-pack .tr-status{margin:0}
+ #trees-tool .trs-pack .tr-result{margin-top:0}
+ #trees-tool .trs-err{padding:6px 10px}
+ #trees-tool .trs-err .tr-t{max-height:3.1em}
+ #trees-tool .trs-pack .tr-result,#trees-tool .trs-pack .tr-status,#trees-tool .trs-pack .tr-prog{flex-basis:100%}
+ #trees-tool .trs-pack .tr-fivem{flex-basis:100%;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:0;padding-top:6px}
+ #trees-tool .trs-pack .tr-fivem .tr-status{flex:1 1 140px;margin:0}
+ #trees-tool .trs-pack .tr-fivem .tr-row{margin-left:auto}
+ #trees-tool .trs-pack .tr-fivem .tr-done{display:block;flex-basis:100%;margin:0}
+ #trees-tool .trs-ab canvas{aspect-ratio:auto;height:68px;object-fit:cover}
+ #trees-tool .trs-pack .tr-sec-h h3{flex:none;white-space:nowrap;font-size:13px}
+ #trees-tool .trs-pack .tr-count{white-space:nowrap;margin-left:2px;font-size:12px}
+ #trees-tool .trs-pack .tr-count b{font-size:14px}
+}
+/* 150 % Windows scale (app window 960 x 600 pt). Not in the mockup (found by the scaling shots): there the right column had to be
+   scrolled to reach Build pack. Same parts, same order; only tighter spacing and a shorter preview picture, so Build pack is in view. */
+@media (min-height:561px) and (max-height:660px){
+ #trees-tool{gap:8px;padding-bottom:8px}
+ #trees-tool .trs-badge{width:34px;height:34px;border-radius:10px}
+ #trees-tool .trs-body{gap:12px}
+ #trees-tool .trs-ctl,#trees-tool .trs-side{gap:8px}
+ #trees-tool .tr-sec,#trees-tool .tr-card{padding:10px 14px}
+ #trees-tool .trs-ab{margin-top:6px}
+ #trees-tool .trs-ab canvas{aspect-ratio:auto;height:84px;object-fit:cover}
+ #trees-tool .trs-list{margin:2px 0 6px;gap:0}
+ #trees-tool .trs-list-static li{padding:3px 8px}
+ #trees-tool .tr-status{margin:0 0 6px}
+ #trees-tool .tr-b.big{min-height:36px;padding:6px 16px}
+ #trees-tool .tr-result{margin-top:8px;padding:8px 10px}
+}
+
+/* 1.8.2 Bush colours: Single / Multi per bush / Random mix, 2-3 colour pickers, pattern, shuffle and combo chips */
+#trees-tool .tr-bmodes{margin:4px 0 0}
+#trees-tool .tr-bmore{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+#trees-tool .tr-bcols{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#trees-tool .tr-bpick{width:52px;height:36px}
+#trees-tool .tr-brow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#trees-tool .tr-blab{font-size:12.5px;color:#a1a1aa;font-weight:650}
+#trees-tool .tr-chips{display:flex;flex-wrap:wrap;gap:6px}
+#trees-tool .tr-chip{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:3px 10px 3px 5px;border-radius:999px;border:1px solid #34343b;background:#0e0e10;color:#d4d4d8;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+#trees-tool .tr-chip:hover:not([disabled]){border-color:#f97316;color:#fff}
+#trees-tool .tr-chip.sel{border-color:#f97316;box-shadow:inset 0 0 0 1px rgba(249,115,22,.55);color:#fff}
+#trees-tool .tr-chip[disabled]{opacity:.45;cursor:default}
+#trees-tool .tr-chipsw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+#trees-tool .tr-dealsw{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 2px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+#trees-tool .tr-bmore[hidden],#trees-tool .tr-brow[hidden],#trees-tool .tr-bpick[hidden],#trees-tool .tr-bcols .tr-b[hidden],#trees-tool .tr-bcols .tr-link[hidden]{display:none!important}
+#trees-tool .tr-sec.tr-bgone{opacity:.55}
+#trees-tool .tr-sec.tr-bgone::after{content:"Remove is on, so the bushes are hidden.";display:block;margin-top:8px;font-size:12px;color:#fdba74}
+/* 1.8.3 Bush texture: one Texture Library button (as the 1.8.3 Muzzle / Hit Marker rows) + a Stock button while a texture is picked */
+#trees-tool .tr-btex{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px;padding-bottom:10px;border-bottom:1px solid #2a2b31}
+#trees-tool .tr-btex-h{justify-content:space-between}
+#trees-tool .tr-btex-h .tr-made{margin-right:auto}
+#trees-tool .tr-stock{min-height:24px;padding:2px 10px;border-radius:8px;border:1px solid #34343b;background:#0e0e10;color:#d4d4d8;font-size:12px;font-weight:650;cursor:pointer}
+#trees-tool .tr-stock:hover:not([disabled]){border-color:#f97316;color:#fff}
+#trees-tool .tr-stock[hidden]{display:none!important}
+#trees-tool .tr-btex-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:4px 12px 4px 4px;border-radius:11px;cursor:pointer;text-align:left;font:inherit;color:#f4f4f5;
+  background:#0e0e10;border:1px solid #34343b}
+#trees-tool .tr-btex-btn:hover:not([disabled]){border-color:#f97316;background:#141416}
+#trees-tool .tr-btex-btn:focus-visible{outline:2px solid #f97316;outline-offset:2px}
+#trees-tool .tr-btex-btn.on{border-color:rgba(249,115,22,.55)}
+#trees-tool .tr-btex-btn[disabled]{opacity:.5;cursor:default}
+#trees-tool .tr-btex-sw{position:relative;flex:none;width:48px;height:48px;border-radius:8px;overflow:hidden;background:#18181c;border:1px solid #2a2b31}
+#trees-tool .tr-btex-sw>i{position:absolute;inset:2px;font-style:normal;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#trees-tool .tr-btex-sw.tr-btex-stocksw{display:flex;align-items:center;justify-content:center}
+#trees-tool .tr-btex-sw.tr-btex-stocksw>b{font-size:11px;color:#8a8f98}
+#trees-tool .tr-btex-sw>.tr-btex-wait{background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);animation:tr-btex-wait 1s linear infinite}
+@keyframes tr-btex-wait{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#trees-tool .tr-btex-name{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+#trees-tool .tr-btex-name b{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trees-tool .tr-btex-name small{font-size:11.5px;color:#8a8f98}
+#trees-tool .tr-btex-btn em{font-style:normal;font-weight:650;font-size:12px;color:#f97316;white-space:nowrap}
+#trees-tool .tr-btex-msg[hidden]{display:none}
+/* 1.8.9 a shared design wants Remove on: the question under the warning */
+#trees-tool .tr-ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;line-height:1.4;color:#f4f4f5}
+#trees-tool .tr-ask>span{flex:1 1 100%}
+#trees-tool .tr-ask[hidden]{display:none}
+/* 1.8.8 Palm fronds: the frond strip */
+#trees-tool .tr-frond{display:flex;align-items:center;gap:12px}
+#trees-tool .tr-frond[hidden]{display:none!important}
+#trees-tool .tr-frond canvas{flex:none;width:192px;height:48px;border-radius:8px;border:1px solid #2a2b31}
+#trees-tool .tr-frond small{font-size:11.5px;line-height:1.35;color:#a1a1aa}
+/* 1.8.7 Bush texture style: Pattern / Leaf card, two choices with one sentence each (shown once a texture is picked) */
+#trees-tool .tr-bstyle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#trees-tool .tr-bstyle[hidden]{display:none!important}
+#trees-tool .tr-bstyle-opt{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border-radius:10px;cursor:pointer;text-align:left;font:inherit;color:#f4f4f5;background:#0e0e11;border:1px solid #2a2b31}
+#trees-tool .tr-bstyle-opt b{font-size:13px;font-weight:650}
+#trees-tool .tr-bstyle-opt small{font-size:11.5px;line-height:1.35;color:#a1a1aa}
+#trees-tool .tr-bstyle-opt:hover:not([disabled]){border-color:#f97316}
+#trees-tool .tr-bstyle-opt:focus-visible{outline:2px solid #f97316;outline-offset:2px}
+#trees-tool .tr-bstyle-opt.sel{background:linear-gradient(180deg,rgba(249,115,22,.22),rgba(249,115,22,.10));border-color:rgba(249,115,22,.7)}
+#trees-tool .tr-bstyle-opt[disabled]{opacity:.5;cursor:default}
+@media (max-width:520px){#trees-tool .tr-bstyle{grid-template-columns:1fr}}

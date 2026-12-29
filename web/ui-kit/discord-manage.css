@@ -1,0 +1,7 @@
+/* Account tab Discord card (discord-manage.js, claude/181-account-discord). Uses the account screens' card/btn styles. */
+#discord-manage{margin-top:14px}
+.dm-card .card-b>p{margin:0 0 6px}
+.dm-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dm-confirm{border:1px solid rgba(239,68,68,.35);border-radius:10px;padding:12px;margin-top:6px}
+.dm-confirm p{margin:0 0 6px}
+#dm-switch-note{margin-top:10px}

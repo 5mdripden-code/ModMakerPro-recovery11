@@ -1,0 +1,2167 @@
+"""The earlier texture library inside the new one (1.7.6 texmerge, Jay Dec 17 4:16 AM PT: "now there's two libraries,
+the old textures should be imported to the new section right?").
+
+Every texture the earlier library offered (``modmaker.texture_library``: the 3 stock flash pictures, the 6 shapes,
+Your PNG and the 113 offered library textures) is an entry here. One category of the one texture library sheet
+offers them:
+
+    lib-shapes   Shapes          Default glow, Starburst sparkle, Star (the sto"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('The earlier texture library inside the new one (1.7.6 texmerge, Jay Dec 17 4:16 AM PT: "now there\'s two libraries,\nthe old textures should be imported to the new section right?").\n\nEvery texture the earlier library offered (``modmaker.texture_library``: the 3 stock flash pictures, the 6 shapes,\nYour PNG and the 113 offered library textures) is an entry here. One category of the one texture library sheet\noffers them:\n\n    lib-shapes   Shapes          Default glow, Starburst sparkle, Star (the stock GTA flash pictures, labelled "(GTA)"),\n                                 Star, Skull, Crown,\n                                 Chrome sparkle, SP logo, Diamond, Your PNG\n\n1.8.1 (Jay, Dec 20 2026: two sets of the same thing is pointless; the ChatGPT sprite-sheet textures stay): the earlier\n"sparks", "smoke" and "flash" groups (they were the rail\'s Bolts & glints, Smoke & haze and Flash & glow, the same\nthings as the Sparks, Smoke, Flash and Glow libraries) are no longer offered, and neither is the earlier "icons"\ngroup (the rail\'s Icons: Crescent moon, Spade, Club, Blood drop, Blood splat, Crosshair, Snowflake; Jay, Dec 20 2026,\n4:09 PM PT: "get rid of those"). Their entries sit in ``lib-retired``,\nwhich the rail never lists and which lists nothing. Their DDS files and rows stay (library-extra.json, unchanged), so\na saved project that names one still loads, shows that look on its Texture row (labelled "(retired)", with Restore\nstock) and exports exactly as before; it just cannot be picked again.\n\nIds are NOT renamed: an entry\'s id is the earlier id (``star``, ``001-slim-bolt`` ...). Picking one writes the very\nsame design key the earlier picker wrote (``hs-marbles-lib``, ``hs-confetti-lib``, ``hs-flash-texture``, ``fw-lib``),\nso a saved project that names an earlier id loads as that entry and exports through the unchanged\n``texture_library`` path, byte for byte as before. Nothing here touches a pack.\n\nThese categories feed the four places the earlier picker was on: Flash, Marbles, Confetti and the Firework texture\n(``SLOTS``), with the earlier rules (Blood FX quick wins: Your PNG is now offered on Flash too), and on Flash "Default glow" IS the stock\ntexture (the Stock card), so it is not listed twice there.\n\nRows the earlier library registered but never offered stay registered and resolve here (``resolve``), but are not\nlisted, exactly as before: the 9 clipped-edge textures (Jay 2026-12-03 "nothing with cut off edges") and the heart\nshape (cut, Jay 2026-12-03). Stock GTA stays the default everywhere: an untouched design has no library key.\n')
+              6 STORE_NAME               0 (__doc__)
+
+ 34           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+ 36          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (os)
+             26 STORE_NAME               3 (os)
+
+ 37          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               4 (('Any', 'Dict', 'List', 'Optional', 'Tuple'))
+             32 IMPORT_NAME              4 (typing)
+             34 IMPORT_FROM              5 (Any)
+             36 STORE_NAME               5 (Any)
+             38 IMPORT_FROM              6 (Dict)
+             40 STORE_NAME               6 (Dict)
+             42 IMPORT_FROM              7 (List)
+             44 STORE_NAME               7 (List)
+             46 IMPORT_FROM              8 (Optional)
+             48 STORE_NAME               8 (Optional)
+             50 IMPORT_FROM              9 (Tuple)
+             52 STORE_NAME               9 (Tuple)
+             54 POP_TOP
+
+ 39          56 LOAD_CONST               1 (0)
+             58 LOAD_CONST               5 (('texture_library',))
+             60 IMPORT_NAME             10 (modmaker)
+             62 IMPORT_FROM             11 (texture_library)
+             64 STORE_NAME              12 (tl)
+             66 POP_TOP
+
+ 41          68 LOAD_CONST               6 ('builtin')
+             70 STORE_NAME              13 (ORIGIN)
+
+ 44          72 LOAD_CONST               7 (('hs-flash-texture', 'default-glow', 'hs-flash-png'))
+
+ 45          74 LOAD_CONST               8 (('hs-marbles-lib', 'classic', 'hs-marbles-png'))
+
+ 46          76 LOAD_CONST               9 (('hs-confetti-lib', 'classic', 'hs-confetti-png'))
+
+ 47          78 LOAD_CONST              10 (('fw-lib', 'classic', 'fw-tex-png'))
+
+ 43          80 LOAD_CONST              11 (('flash', 'marbles', 'confetti', 'firework'))
+             82 BUILD_CONST_KEY_MAP      4
+             84 STORE_NAME              14 (KEYS)
+             86 LOAD_CONST              12 ('Dict[str, Tuple[str, str, str]]')
+             88 LOAD_NAME               15 (__annotations__)
+             90 LOAD_CONST              13 ('KEYS')
+             92 STORE_SUBSCR
+
+ 49          96 PUSH_NULL
+             98 LOAD_NAME               16 (tuple)
+            100 LOAD_NAME               14 (KEYS)
+            102 CALL                     1
+            110 STORE_NAME              17 (SLOTS)
+            112 LOAD_CONST              14 ('Tuple[str, ...]')
+            114 LOAD_NAME               15 (__annotations__)
+            116 LOAD_CONST              15 ('SLOTS')
+            118 STORE_SUBSCR
+
+ 50         122 LOAD_CONST              16 (('', 'classic', 'default'))
+            124 STORE_NAME              18 (STOCK_VALUES)
+
+ 53         126 LOAD_CONST              17 ((('lib-shapes', 'Shapes', None, 'Stars, skulls, crowns and logos (and Your PNG).'),))
+            128 STORE_NAME              19 (CATEGORIES)
+            130 LOAD_CONST              18 ('Tuple[Tuple[str, str, Optional[str], str], ...]')
+            132 LOAD_NAME               15 (__annotations__)
+            134 LOAD_CONST              19 ('CATEGORIES')
+            136 STORE_SUBSCR
+
+ 56         140 PUSH_NULL
+            142 LOAD_NAME               16 (tuple)
+            144 LOAD_CONST              20 (<code object <genexpr> at 0x000001EFB8ADC030, file "modmaker\texlib\legacy.py", line 56>)
+            146 MAKE_FUNCTION            0
+            148 LOAD_NAME               19 (CATEGORIES)
+            150 GET_ITER
+            152 CALL                     0
+            160 CALL                     1
+            168 STORE_NAME              20 (CATEGORY_IDS)
+            170 LOAD_CONST              14 ('Tuple[str, ...]')
+            172 LOAD_NAME               15 (__annotations__)
+            174 LOAD_CONST              21 ('CATEGORY_IDS')
+            176 STORE_SUBSCR
+
+ 59         180 LOAD_CONST              22 ('lib-retired')
+            182 STORE_NAME              21 (RETIRED)
+
+ 60         184 LOAD_CONST              23 (('sparks', 'smoke', 'flash', 'icons'))
+            186 STORE_NAME              22 (RETIRED_GROUPS)
+            188 LOAD_CONST              14 ('Tuple[str, ...]')
+            190 LOAD_NAME               15 (__annotations__)
+            192 LOAD_CONST              24 ('RETIRED_GROUPS')
+            194 STORE_SUBSCR
+
+ 61         198 LOAD_CONST              25 (' (retired)')
+            200 STORE_NAME              23 (RETIRED_SUFFIX)
+
+ 62         202 LOAD_NAME               19 (CATEGORIES)
+            204 GET_ITER
+            206 LOAD_FAST_AND_CLEAR      0 (cid)
+            208 LOAD_FAST_AND_CLEAR      1 (_)
+            210 LOAD_FAST_AND_CLEAR      2 (g)
+            212 SWAP                     4
+            214 BUILD_MAP                0
+            216 SWAP                     2
+        >>  218 FOR_ITER                13 (to 248)
+            222 UNPACK_SEQUENCE          4
+            226 STORE_FAST               0 (cid)
+            228 STORE_FAST               1 (_)
+            230 STORE_FAST               2 (g)
+            232 STORE_FAST               1 (_)
+            234 LOAD_FAST                2 (g)
+            236 POP_JUMP_IF_TRUE         1 (to 240)
+            238 JUMP_BACKWARD           11 (to 218)
+        >>  240 LOAD_FAST                2 (g)
+            242 LOAD_FAST                0 (cid)
+            244 MAP_ADD                  2
+            246 JUMP_BACKWARD           15 (to 218)
+        >>  248 END_FOR
+            250 SWAP                     4
+            252 STORE_FAST               2 (g)
+            254 STORE_FAST               1 (_)
+            256 STORE_FAST               0 (cid)
+            258 STORE_NAME              24 (_GROUP_CAT)
+
+ 63         260 LOAD_NAME               24 (_GROUP_CAT)
+            262 LOAD_ATTR               51 (NULL|self + update)
+            282 LOAD_NAME               22 (RETIRED_GROUPS)
+            284 GET_ITER
+            286 LOAD_FAST_AND_CLEAR      2 (g)
+            288 SWAP                     2
+            290 BUILD_MAP                0
+            292 SWAP                     2
+        >>  294 FOR_ITER                 5 (to 308)
+            298 STORE_FAST               2 (g)
+            300 LOAD_FAST                2 (g)
+            302 LOAD_NAME               21 (RETIRED)
+            304 MAP_ADD                  2
+            306 JUMP_BACKWARD            7 (to 294)
+        >>  308 END_FOR
+            310 SWAP                     2
+            312 STORE_FAST               2 (g)
+            314 CALL                     1
+            322 POP_TOP
+
+ 64         324 LOAD_CONST              26 ('texture-library/')
+            326 STORE_NAME              26 (WEB)
+
+ 67         328 LOAD_CONST              43 (('return', 'List[Dict[str, Any]]'))
+            330 LOAD_CONST              27 (<code object _shape_rows at 0x000001EFB8D8D3C0, file "modmaker\texlib\legacy.py", line 67>)
+            332 MAKE_FUNCTION            4 (annotations)
+            334 STORE_NAME              27 (_shape_rows)
+
+ 85         336 LOAD_CONST              44 (('return', 'Dict[str, List[Dict[str, Any]]]'))
+            338 LOAD_CONST              28 (<code object _entries at 0x000001EFB8A5A3E0, file "modmaker\texlib\legacy.py", line 85>)
+            340 MAKE_FUNCTION            4 (annotations)
+            342 STORE_NAME              28 (_entries)
+
+109         344 PUSH_NULL
+            346 LOAD_NAME               28 (_entries)
+            348 CALL                     0
+            356 STORE_NAME              29 (ENTRIES)
+
+110         358 LOAD_NAME               29 (ENTRIES)
+            360 LOAD_ATTR               61 (NULL|self + values)
+            380 CALL                     0
+            388 GET_ITER
+            390 LOAD_FAST_AND_CLEAR      3 (rows)
+            392 LOAD_FAST_AND_CLEAR      4 (e)
+            394 SWAP                     3
+            396 BUILD_MAP                0
+            398 SWAP                     2
+        >>  400 FOR_ITER                15 (to 434)
+            404 STORE_FAST               3 (rows)
+            406 LOAD_FAST                3 (rows)
+            408 GET_ITER
+        >>  410 FOR_ITER                 8 (to 430)
+            414 STORE_FAST               4 (e)
+            416 LOAD_FAST                4 (e)
+            418 LOAD_CONST              29 ('id')
+            420 BINARY_SUBSCR
+            424 LOAD_FAST                4 (e)
+            426 MAP_ADD                  3
+            428 JUMP_BACKWARD           10 (to 410)
+        >>  430 END_FOR
+            432 JUMP_BACKWARD           17 (to 400)
+        >>  434 END_FOR
+            436 SWAP                     3
+            438 STORE_FAST               4 (e)
+            440 STORE_FAST               3 (rows)
+            442 STORE_NAME              31 (_BY_ID)
+            444 LOAD_CONST              30 ('Dict[str, Dict[str, Any]]')
+            446 LOAD_NAME               15 (__annotations__)
+            448 LOAD_CONST              31 ('_BY_ID')
+            450 STORE_SUBSCR
+
+112         454 PUSH_NULL
+            456 LOAD_NAME               16 (tuple)
+            458 LOAD_NAME               12 (tl)
+            460 LOAD_ATTR               64 (LIBRARY_HIDDEN)
+            480 CALL                     1
+            488 PUSH_NULL
+            490 LOAD_NAME               16 (tuple)
+            492 LOAD_NAME               12 (tl)
+            494 LOAD_ATTR               66 (DEFERRED)
+            514 CALL                     1
+            522 BINARY_OP                0 (+)
+            526 STORE_NAME              34 (HIDDEN)
+            528 LOAD_CONST              14 ('Tuple[str, ...]')
+            530 LOAD_NAME               15 (__annotations__)
+            532 LOAD_CONST              32 ('HIDDEN')
+            534 STORE_SUBSCR
+
+115         538 LOAD_CONST              45 (('cid', 'Any', 'return', 'bool'))
+            540 LOAD_CONST              33 (<code object is_category at 0x000001EFB8C56790, file "modmaker\texlib\legacy.py", line 115>)
+            542 MAKE_FUNCTION            4 (annotations)
+            544 STORE_NAME              35 (is_category)
+
+120         546 LOAD_CONST              46 (('return', 'List[str]'))
+            548 LOAD_CONST              34 (<code object retired_ids at 0x000001EFB8C03770, file "modmaker\texlib\legacy.py", line 120>)
+            550 MAKE_FUNCTION            4 (annotations)
+            552 STORE_NAME              36 (retired_ids)
+
+125         554 LOAD_CONST              47 (('cid', 'str', 'return', 'str'))
+            556 LOAD_CONST              35 (<code object label at 0x000001EFB8C3E010, file "modmaker\texlib\legacy.py", line 125>)
+            558 MAKE_FUNCTION            4 (annotations)
+            560 STORE_NAME              37 (label)
+
+131         562 LOAD_CONST              48 ((None,))
+            564 LOAD_CONST              49 (('cid', 'str', 'slot', 'Optional[str]', 'return', 'List[Dict[str, Any]]'))
+            566 LOAD_CONST              36 (<code object offered at 0x000001EFB87CEF70, file "modmaker\texlib\legacy.py", line 131>)
+            568 MAKE_FUNCTION            5 (defaults, annotations)
+            570 STORE_NAME              38 (offered)
+
+142         572 LOAD_CONST              50 (('old_id', 'Any', 'return', 'Optional[Dict[str, Any]]'))
+            574 LOAD_CONST              37 (<code object resolve at 0x000001EFB87CE550, file "modmaker\texlib\legacy.py", line 142>)
+            576 MAKE_FUNCTION            4 (annotations)
+            578 STORE_NAME              39 (resolve)
+
+156         580 LOAD_CONST              51 (('ui', 'Dict[str, Any]', 'slot', 'str', 'return', 'Optional[Dict[str, Any]]'))
+            582 LOAD_CONST              38 (<code object choice at 0x000001EFB87CEA60, file "modmaker\texlib\legacy.py", line 156>)
+            584 MAKE_FUNCTION            4 (annotations)
+            586 STORE_NAME              40 (choice)
+
+168         588 LOAD_CONST              52 (('return', 'Dict[str, str]'))
+            590 LOAD_CONST              39 (<code object id_map at 0x000001EFB87B8CB0, file "modmaker\texlib\legacy.py", line 168>)
+            592 MAKE_FUNCTION            4 (annotations)
+            594 STORE_NAME              41 (id_map)
+
+174         596 LOAD_CONST              43 (('return', 'List[Dict[str, Any]]'))
+            598 LOAD_CONST              40 (<code object page_categories at 0x000001EFB8D1B9D0, file "modmaker\texlib\legacy.py", line 174>)
+            600 MAKE_FUNCTION            4 (annotations)
+            602 STORE_NAME              42 (page_categories)
+
+189         604 LOAD_CONST              53 (('return', 'Dict[str, Any]'))
+            606 LOAD_CONST              41 (<code object page_info at 0x000001EFB87EFE00, file "modmaker\texlib\legacy.py", line 189>)
+            608 MAKE_FUNCTION            4 (annotations)
+            610 STORE_NAME              43 (page_info)
+
+194         612 LOAD_CONST              54 (('rel', 'str', 'return', 'str'))
+            614 LOAD_CONST              42 (<code object web_file at 0x000001EFB872F770, file "modmaker\texlib\legacy.py", line 194>)
+            616 MAKE_FUNCTION            4 (annotations)
+            618 STORE_NAME              44 (web_file)
+            620 RETURN_CONST             3 (None)
+        >>  622 SWAP                     2
+            624 POP_TOP
+
+ 62         626 SWAP                     4
+            628 STORE_FAST               2 (g)
+            630 STORE_FAST               1 (_)
+            632 STORE_FAST               0 (cid)
+            634 RERAISE                  0
+        >>  636 SWAP                     2
+            638 POP_TOP
+
+ 63         640 SWAP                     2
+            642 STORE_FAST               2 (g)
+            644 RERAISE                  0
+        >>  646 SWAP                     2
+            648 POP_TOP
+
+110         650 SWAP                     3
+            652 STORE_FAST               4 (e)
+            654 STORE_FAST               3 (rows)
+            656 RERAISE                  0
+ExceptionTable:
+  214 to 236 -> 622 [4]
+  240 to 248 -> 622 [4]
+  290 to 308 -> 636 [4]
+  396 to 434 -> 646 [3]
+
+Disassembly of <code object <genexpr> at 0x000001EFB8ADC030, file "modmaker\texlib\legacy.py", line 56>:
+ 56           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                 9 (to 30)
+             12 STORE_FAST               1 (c)
+             14 LOAD_FAST                1 (c)
+             16 LOAD_CONST               0 (0)
+             18 BINARY_SUBSCR
+             22 YIELD_VALUE              1
+             24 RESUME                   1
+             26 POP_TOP
+             28 JUMP_BACKWARD           11 (to 8)
+        >>   30 END_FOR
+             32 RETURN_CONST             1 (None)
+        >>   34 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             36 RERAISE                  1
+ExceptionTable:
+  4 to 32 -> 34 [0] lasti
+
+Disassembly of <code object _shape_rows at 0x000001EFB8D8D3C0, file "modmaker\texlib\legacy.py", line 67>:
+ 67           0 RESUME                   0
+
+ 68           2 BUILD_LIST               0
+              4 STORE_FAST               0 (rows)
+
+ 69           6 LOAD_GLOBAL              0 (tl)
+             16 LOAD_ATTR                2 (STOCK_FLASH)
+             36 GET_ITER
+        >>   38 FOR_ITER                45 (to 132)
+             42 UNPACK_SEQUENCE          3
+             46 STORE_FAST               1 (sid)
+             48 STORE_FAST               2 (label)
+             50 STORE_FAST               3 (_tex)
+
+ 71          52 LOAD_FAST                0 (rows)
+             54 LOAD_ATTR                5 (NULL|self + append)
+             74 LOAD_FAST                1 (sid)
+             76 LOAD_FAST                2 (label)
+             78 LOAD_CONST               1 (' (GTA)')
+             80 BINARY_OP                0 (+)
+             84 LOAD_CONST               2 ('fixed')
+             86 LOAD_CONST               3 ('stock')
+             88 LOAD_CONST               4 ('glow')
+             90 BUILD_LIST               2
+
+ 72          92 LOAD_GLOBAL              6 (WEB)
+            102 LOAD_FAST                1 (sid)
+            104 BINARY_OP                0 (+)
+            108 LOAD_CONST               5 ('.png')
+            110 BINARY_OP                0 (+)
+            114 LOAD_CONST               6 (True)
+
+ 71         116 LOAD_CONST               7 (('id', 'label', 'kind', 'tags', 'thumb', 'stockPicture'))
+            118 BUILD_CONST_KEY_MAP      6
+            120 CALL                     1
+            128 POP_TOP
+            130 JUMP_BACKWARD           47 (to 38)
+
+ 69     >>  132 END_FOR
+
+ 73         134 LOAD_GLOBAL              0 (tl)
+            144 LOAD_ATTR                8 (SHAPES)
+            164 GET_ITER
+        >>  166 FOR_ITER               147 (to 464)
+            170 UNPACK_SEQUENCE          2
+            174 STORE_FAST               1 (sid)
+            176 STORE_FAST               2 (label)
+
+ 74         178 LOAD_FAST                1 (sid)
+            180 LOAD_GLOBAL              0 (tl)
+            190 LOAD_ATTR               10 (CLASSIC)
+            210 BUILD_TUPLE              1
+            212 CONTAINS_OP              0
+            214 POP_JUMP_IF_TRUE        36 (to 288)
+            216 LOAD_FAST                1 (sid)
+            218 LOAD_GLOBAL              0 (tl)
+            228 LOAD_ATTR               12 (STOCK_TEX)
+            248 CONTAINS_OP              0
+            250 POP_JUMP_IF_TRUE        18 (to 288)
+            252 LOAD_FAST                1 (sid)
+            254 LOAD_GLOBAL              0 (tl)
+            264 LOAD_ATTR               14 (LIBRARY)
+            284 CONTAINS_OP              0
+            286 POP_JUMP_IF_FALSE        1 (to 290)
+
+ 75     >>  288 JUMP_BACKWARD           62 (to 166)
+
+ 76     >>  290 LOAD_FAST                1 (sid)
+            292 LOAD_GLOBAL              0 (tl)
+            302 LOAD_ATTR               16 (PNG)
+            322 COMPARE_OP              40 (==)
+            326 POP_JUMP_IF_FALSE       33 (to 394)
+
+ 77         328 LOAD_FAST                0 (rows)
+            330 LOAD_ATTR                5 (NULL|self + append)
+            350 LOAD_FAST                1 (sid)
+            352 LOAD_CONST               8 ('Your PNG')
+            354 LOAD_CONST               9 ('tintable')
+            356 LOAD_CONST              10 ('yours')
+            358 BUILD_LIST               1
+
+ 78         360 LOAD_GLOBAL              6 (WEB)
+            370 LOAD_CONST              11 ('png-icon.png')
+            372 BINARY_OP                0 (+)
+            376 LOAD_CONST               6 (True)
+
+ 77         378 LOAD_CONST              12 (('id', 'label', 'kind', 'tags', 'thumb', 'png'))
+            380 BUILD_CONST_KEY_MAP      6
+            382 CALL                     1
+            390 POP_TOP
+
+ 79         392 JUMP_BACKWARD          114 (to 166)
+
+ 80     >>  394 LOAD_FAST                0 (rows)
+            396 LOAD_ATTR                5 (NULL|self + append)
+            416 LOAD_FAST                1 (sid)
+            418 LOAD_FAST                2 (label)
+            420 LOAD_CONST               9 ('tintable')
+            422 LOAD_CONST              13 ('shape')
+            424 BUILD_LIST               1
+
+ 81         426 LOAD_GLOBAL              6 (WEB)
+            436 LOAD_FAST                1 (sid)
+            438 BINARY_OP                0 (+)
+            442 LOAD_CONST              14 ('-w.png')
+            444 BINARY_OP                0 (+)
+
+ 80         448 LOAD_CONST              15 (('id', 'label', 'kind', 'tags', 'thumb'))
+            450 BUILD_CONST_KEY_MAP      5
+            452 CALL                     1
+            460 POP_TOP
+            462 JUMP_BACKWARD          149 (to 166)
+
+ 73     >>  464 END_FOR
+
+ 82         466 LOAD_FAST                0 (rows)
+            468 RETURN_VALUE
+
+Disassembly of <code object _entries at 0x000001EFB8A5A3E0, file "modmaker\texlib\legacy.py", line 85>:
+ 85           0 RESUME                   0
+
+ 86           2 LOAD_GLOBAL              0 (CATEGORY_IDS)
+             12 LOAD_GLOBAL              2 (RETIRED)
+             22 BUILD_TUPLE              1
+             24 BINARY_OP                0 (+)
+             28 GET_ITER
+             30 LOAD_FAST_AND_CLEAR      0 (cid)
+             32 SWAP                     2
+             34 BUILD_MAP                0
+             36 SWAP                     2
+        >>   38 FOR_ITER                 5 (to 52)
+             42 STORE_FAST               0 (cid)
+             44 LOAD_FAST                0 (cid)
+             46 BUILD_LIST               0
+             48 MAP_ADD                  2
+             50 JUMP_BACKWARD            7 (to 38)
+        >>   52 END_FOR
+             54 STORE_FAST               1 (out)
+             56 STORE_FAST               0 (cid)
+
+ 87          58 LOAD_GLOBAL              5 (NULL + _shape_rows)
+             68 CALL                     0
+             76 LOAD_FAST                1 (out)
+             78 LOAD_CONST               1 ('lib-shapes')
+             80 STORE_SUBSCR
+
+ 88          84 LOAD_GLOBAL              6 (tl)
+             94 LOAD_ATTR                8 (LIBRARY_ROWS)
+            114 GET_ITER
+        >>  116 EXTENDED_ARG             1
+            118 FOR_ITER               257 (to 636)
+            122 STORE_FAST               2 (r)
+
+ 89         124 LOAD_FAST                2 (r)
+            126 LOAD_ATTR               11 (NULL|self + get)
+            146 LOAD_CONST               2 ('hidden')
+            148 CALL                     1
+            156 POP_JUMP_IF_FALSE        1 (to 160)
+
+ 90         158 JUMP_BACKWARD           22 (to 116)
+
+ 91     >>  160 LOAD_GLOBAL             12 (_GROUP_CAT)
+            170 LOAD_ATTR               11 (NULL|self + get)
+            190 LOAD_GLOBAL             15 (NULL + str)
+            200 LOAD_FAST                2 (r)
+            202 LOAD_ATTR               11 (NULL|self + get)
+            222 LOAD_CONST               3 ('category')
+            224 CALL                     1
+            232 COPY                     1
+            234 POP_JUMP_IF_TRUE         2 (to 240)
+            236 POP_TOP
+            238 LOAD_CONST               4 ('')
+        >>  240 CALL                     1
+            248 CALL                     1
+            256 STORE_FAST               0 (cid)
+
+ 92         258 LOAD_FAST                0 (cid)
+            260 POP_JUMP_IF_TRUE         1 (to 264)
+
+ 93         262 JUMP_BACKWARD           74 (to 116)
+
+ 94     >>  264 LOAD_GLOBAL             15 (NULL + str)
+            274 LOAD_FAST                2 (r)
+            276 LOAD_ATTR               11 (NULL|self + get)
+            296 LOAD_CONST               3 ('category')
+            298 CALL                     1
+            306 CALL                     1
+            314 BUILD_LIST               1
+            316 LOAD_FAST                2 (r)
+            318 LOAD_ATTR               11 (NULL|self + get)
+            338 LOAD_CONST               5 ('align')
+            340 CALL                     1
+            348 LOAD_CONST               6 ('streak')
+            350 COMPARE_OP              40 (==)
+            354 POP_JUMP_IF_FALSE        3 (to 362)
+            356 LOAD_CONST               6 ('streak')
+            358 BUILD_LIST               1
+            360 JUMP_FORWARD             1 (to 364)
+        >>  362 BUILD_LIST               0
+        >>  364 BINARY_OP                0 (+)
+            368 STORE_FAST               3 (tags)
+
+ 95         370 LOAD_GLOBAL             15 (NULL + str)
+            380 LOAD_FAST                2 (r)
+            382 LOAD_ATTR               11 (NULL|self + get)
+            402 LOAD_CONST               7 ('label')
+            404 CALL                     1
+            412 COPY                     1
+            414 POP_JUMP_IF_TRUE         5 (to 426)
+            416 POP_TOP
+            418 LOAD_FAST                2 (r)
+            420 LOAD_CONST               8 ('id')
+            422 BINARY_SUBSCR
+        >>  426 CALL                     1
+            434 LOAD_FAST                0 (cid)
+            436 LOAD_GLOBAL              2 (RETIRED)
+            446 COMPARE_OP              40 (==)
+            450 POP_JUMP_IF_FALSE        6 (to 464)
+            452 LOAD_GLOBAL             16 (RETIRED_SUFFIX)
+            462 JUMP_FORWARD             1 (to 466)
+        >>  464 LOAD_CONST               4 ('')
+        >>  466 BINARY_OP                0 (+)
+            470 STORE_FAST               4 (lab)
+
+ 96         472 LOAD_FAST                1 (out)
+            474 LOAD_FAST                0 (cid)
+            476 BINARY_SUBSCR
+            480 LOAD_ATTR               19 (NULL|self + append)
+            500 LOAD_GLOBAL             15 (NULL + str)
+            510 LOAD_FAST                2 (r)
+            512 LOAD_CONST               8 ('id')
+            514 BINARY_SUBSCR
+            518 CALL                     1
+            526 LOAD_FAST                4 (lab)
+            528 LOAD_CONST               9 ('tintable')
+
+ 97         530 LOAD_FAST                3 (tags)
+            532 LOAD_GLOBAL             20 (WEB)
+            542 LOAD_GLOBAL             15 (NULL + str)
+            552 LOAD_FAST                2 (r)
+            554 LOAD_CONST               8 ('id')
+            556 BINARY_SUBSCR
+            560 CALL                     1
+            568 BINARY_OP                0 (+)
+            572 LOAD_CONST              10 ('-w.png')
+            574 BINARY_OP                0 (+)
+            578 LOAD_FAST                2 (r)
+            580 LOAD_ATTR               11 (NULL|self + get)
+            600 LOAD_CONST               5 ('align')
+            602 CALL                     1
+            610 COPY                     1
+            612 POP_JUMP_IF_TRUE         2 (to 618)
+            614 POP_TOP
+            616 LOAD_CONST              11 ('flat')
+
+ 96     >>  618 LOAD_CONST              12 (('id', 'label', 'kind', 'tags', 'thumb', 'align'))
+            620 BUILD_CONST_KEY_MAP      6
+            622 CALL                     1
+            630 POP_TOP
+            632 EXTENDED_ARG             1
+            634 JUMP_BACKWARD          260 (to 116)
+
+ 88     >>  636 END_FOR
+
+ 98         638 LOAD_FAST                1 (out)
+            640 LOAD_ATTR               23 (NULL|self + items)
+            660 CALL                     0
+            668 GET_ITER
+        >>  670 FOR_ITER                77 (to 828)
+            674 UNPACK_SEQUENCE          2
+            678 STORE_FAST               0 (cid)
+            680 STORE_FAST               5 (rows)
+
+ 99         682 LOAD_FAST                5 (rows)
+            684 GET_ITER
+        >>  686 FOR_ITER                67 (to 824)
+            690 STORE_FAST               6 (e)
+
+100         692 LOAD_FAST                6 (e)
+            694 LOAD_ATTR               25 (NULL|self + setdefault)
+            714 LOAD_CONST              13 ('origin')
+            716 LOAD_GLOBAL             26 (ORIGIN)
+            726 CALL                     2
+            734 POP_TOP
+
+101         736 LOAD_FAST                6 (e)
+            738 LOAD_ATTR               25 (NULL|self + setdefault)
+            758 LOAD_CONST              14 ('version')
+            760 LOAD_CONST              15 (1)
+            762 CALL                     2
+            770 POP_TOP
+
+102         772 LOAD_CONST              16 (True)
+            774 LOAD_FAST                6 (e)
+            776 LOAD_CONST              17 ('legacy')
+            778 STORE_SUBSCR
+
+103         782 LOAD_FAST                0 (cid)
+            784 LOAD_FAST                6 (e)
+            786 LOAD_CONST               3 ('category')
+            788 STORE_SUBSCR
+
+104         792 LOAD_FAST                0 (cid)
+            794 LOAD_GLOBAL              2 (RETIRED)
+            804 COMPARE_OP              40 (==)
+            808 POP_JUMP_IF_TRUE         1 (to 812)
+            810 JUMP_BACKWARD           63 (to 686)
+
+105     >>  812 LOAD_CONST              16 (True)
+            814 LOAD_FAST                6 (e)
+            816 LOAD_CONST              18 ('retired')
+            818 STORE_SUBSCR
+            822 JUMP_BACKWARD           69 (to 686)
+
+ 99     >>  824 END_FOR
+            826 JUMP_BACKWARD           79 (to 670)
+
+ 98     >>  828 END_FOR
+
+106         830 LOAD_FAST                1 (out)
+            832 RETURN_VALUE
+        >>  834 SWAP                     2
+            836 POP_TOP
+
+ 86         838 SWAP                     2
+            840 STORE_FAST               0 (cid)
+            842 RERAISE                  0
+ExceptionTable:
+  34 to 52 -> 834 [2]
+
+Disassembly of <code object is_category at 0x000001EFB8C56790, file "modmaker\texlib\legacy.py", line 115>:
+115           0 RESUME                   0
+
+117           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (cid)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_GLOBAL              2 (CATEGORY_IDS)
+             40 CONTAINS_OP              0
+             42 COPY                     1
+             44 POP_JUMP_IF_TRUE        22 (to 90)
+             46 POP_TOP
+             48 LOAD_GLOBAL              1 (NULL + str)
+             58 LOAD_FAST                0 (cid)
+             60 COPY                     1
+             62 POP_JUMP_IF_TRUE         2 (to 68)
+             64 POP_TOP
+             66 LOAD_CONST               1 ('')
+        >>   68 CALL                     1
+             76 LOAD_GLOBAL              4 (RETIRED)
+             86 COMPARE_OP              40 (==)
+        >>   90 RETURN_VALUE
+
+Disassembly of <code object retired_ids at 0x000001EFB8C03770, file "modmaker\texlib\legacy.py", line 120>:
+120           0 RESUME                   0
+
+122           2 LOAD_GLOBAL              0 (ENTRIES)
+             12 LOAD_GLOBAL              2 (RETIRED)
+             22 BINARY_SUBSCR
+             26 GET_ITER
+             28 LOAD_FAST_AND_CLEAR      0 (e)
+             30 SWAP                     2
+             32 BUILD_LIST               0
+             34 SWAP                     2
+        >>   36 FOR_ITER                 7 (to 54)
+             40 STORE_FAST               0 (e)
+             42 LOAD_FAST                0 (e)
+             44 LOAD_CONST               1 ('id')
+             46 BINARY_SUBSCR
+             50 LIST_APPEND              2
+             52 JUMP_BACKWARD            9 (to 36)
+        >>   54 END_FOR
+             56 SWAP                     2
+             58 STORE_FAST               0 (e)
+             60 RETURN_VALUE
+        >>   62 SWAP                     2
+             64 POP_TOP
+             66 SWAP                     2
+             68 STORE_FAST               0 (e)
+             70 RERAISE                  0
+ExceptionTable:
+  32 to 54 -> 62 [2]
+
+Disassembly of <code object label at 0x000001EFB8C3E010, file "modmaker\texlib\legacy.py", line 125>:
+              0 MAKE_CELL                0 (cid)
+
+125           2 RESUME                   0
+
+126           4 LOAD_DEREF               0 (cid)
+              6 LOAD_GLOBAL              0 (RETIRED)
+             16 COMPARE_OP              40 (==)
+             20 POP_JUMP_IF_FALSE        1 (to 24)
+
+127          22 RETURN_CONST             1 ('Retired')
+
+128     >>   24 LOAD_GLOBAL              3 (NULL + next)
+             34 LOAD_CLOSURE             0 (cid)
+             36 BUILD_TUPLE              1
+             38 LOAD_CONST               2 (<code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\texlib\legacy.py", line 128>)
+             40 MAKE_FUNCTION            8 (closure)
+             42 LOAD_GLOBAL              4 (CATEGORIES)
+             52 GET_ITER
+             54 CALL                     0
+             62 LOAD_DEREF               0 (cid)
+             64 CALL                     2
+             72 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\texlib\legacy.py", line 128>:
+              0 COPY_FREE_VARS           1
+
+128           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                18 (to 50)
+             14 STORE_FAST               1 (c)
+             16 LOAD_FAST                1 (c)
+             18 LOAD_CONST               0 (0)
+             20 BINARY_SUBSCR
+             24 LOAD_DEREF               2 (cid)
+             26 COMPARE_OP              40 (==)
+             30 POP_JUMP_IF_TRUE         1 (to 34)
+             32 JUMP_BACKWARD           12 (to 10)
+        >>   34 LOAD_FAST                1 (c)
+             36 LOAD_CONST               1 (1)
+             38 BINARY_SUBSCR
+             42 YIELD_VALUE              1
+             44 RESUME                   1
+             46 POP_TOP
+             48 JUMP_BACKWARD           20 (to 10)
+        >>   50 END_FOR
+             52 RETURN_CONST             2 (None)
+        >>   54 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             56 RERAISE                  1
+ExceptionTable:
+  6 to 30 -> 54 [0] lasti
+  34 to 52 -> 54 [0] lasti
+
+Disassembly of <code object offered at 0x000001EFB87CEF70, file "modmaker\texlib\legacy.py", line 131>:
+131           0 RESUME                   0
+
+134           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (cid)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_GLOBAL              2 (CATEGORY_IDS)
+             40 CONTAINS_OP              1
+             42 POP_JUMP_IF_FALSE        2 (to 48)
+
+135          44 BUILD_LIST               0
+             46 RETURN_VALUE
+
+136     >>   48 LOAD_GLOBAL              4 (ENTRIES)
+             58 LOAD_ATTR                7 (NULL|self + get)
+             78 LOAD_GLOBAL              1 (NULL + str)
+             88 LOAD_FAST                0 (cid)
+             90 COPY                     1
+             92 POP_JUMP_IF_TRUE         2 (to 98)
+             94 POP_TOP
+             96 LOAD_CONST               1 ('')
+        >>   98 CALL                     1
+            106 BUILD_LIST               0
+            108 CALL                     2
+            116 STORE_FAST               2 (rows)
+
+137         118 LOAD_FAST                1 (slot)
+            120 LOAD_CONST               2 ('flash')
+            122 COMPARE_OP              40 (==)
+            126 POP_JUMP_IF_FALSE       34 (to 196)
+
+138         128 LOAD_FAST                2 (rows)
+            130 GET_ITER
+            132 LOAD_FAST_AND_CLEAR      3 (e)
+            134 SWAP                     2
+            136 BUILD_LIST               0
+            138 SWAP                     2
+        >>  140 FOR_ITER                23 (to 190)
+            144 STORE_FAST               3 (e)
+            146 LOAD_FAST                3 (e)
+            148 LOAD_CONST               3 ('id')
+            150 BINARY_SUBSCR
+            154 LOAD_GLOBAL              8 (KEYS)
+            164 LOAD_CONST               2 ('flash')
+            166 BINARY_SUBSCR
+            170 LOAD_CONST               4 (1)
+            172 BINARY_SUBSCR
+            176 COMPARE_OP              55 (!=)
+            180 POP_JUMP_IF_TRUE         1 (to 184)
+            182 JUMP_BACKWARD           22 (to 140)
+        >>  184 LOAD_FAST                3 (e)
+            186 LIST_APPEND              2
+            188 JUMP_BACKWARD           25 (to 140)
+        >>  190 END_FOR
+            192 STORE_FAST               2 (rows)
+            194 STORE_FAST               3 (e)
+
+139     >>  196 LOAD_GLOBAL             11 (NULL + list)
+            206 LOAD_FAST                2 (rows)
+            208 CALL                     1
+            216 RETURN_VALUE
+        >>  218 SWAP                     2
+            220 POP_TOP
+
+138         222 SWAP                     2
+            224 STORE_FAST               3 (e)
+            226 RERAISE                  0
+ExceptionTable:
+  136 to 180 -> 218 [2]
+  184 to 190 -> 218 [2]
+
+Disassembly of <code object resolve at 0x000001EFB87CE550, file "modmaker\texlib\legacy.py", line 142>:
+142           0 RESUME                   0
+
+145           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (old_id)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + strip)
+             50 CALL                     0
+             58 LOAD_ATTR                5 (NULL|self + lower)
+             78 CALL                     0
+             86 STORE_FAST               1 (sid)
+
+146          88 LOAD_FAST                1 (sid)
+             90 POP_JUMP_IF_FALSE        8 (to 108)
+             92 LOAD_FAST                1 (sid)
+             94 LOAD_GLOBAL              6 (STOCK_VALUES)
+            104 CONTAINS_OP              0
+            106 POP_JUMP_IF_FALSE        1 (to 110)
+
+147     >>  108 RETURN_CONST             2 (None)
+
+148     >>  110 LOAD_GLOBAL              8 (_BY_ID)
+            120 LOAD_ATTR               11 (NULL|self + get)
+            140 LOAD_FAST                1 (sid)
+            142 CALL                     1
+            150 STORE_FAST               2 (hit)
+
+149         152 LOAD_FAST                2 (hit)
+            154 POP_JUMP_IF_FALSE        2 (to 160)
+
+150         156 LOAD_FAST                2 (hit)
+            158 RETURN_VALUE
+
+151     >>  160 LOAD_FAST                1 (sid)
+            162 LOAD_GLOBAL             12 (HIDDEN)
+            172 CONTAINS_OP              0
+            174 POP_JUMP_IF_FALSE       27 (to 230)
+
+152         176 LOAD_FAST                1 (sid)
+            178 LOAD_GLOBAL             15 (NULL + tl)
+            188 LOAD_ATTR               16 (label)
+            208 LOAD_FAST                1 (sid)
+            210 CALL                     1
+            218 LOAD_CONST               1 ('')
+            220 LOAD_CONST               3 (True)
+            222 LOAD_CONST               3 (True)
+            224 LOAD_CONST               4 (('id', 'label', 'category', 'legacy', 'hidden'))
+            226 BUILD_CONST_KEY_MAP      5
+            228 RETURN_VALUE
+
+153     >>  230 RETURN_CONST             2 (None)
+
+Disassembly of <code object choice at 0x000001EFB87CEA60, file "modmaker\texlib\legacy.py", line 156>:
+156           0 RESUME                   0
+
+158           2 LOAD_GLOBAL              0 (KEYS)
+             12 LOAD_FAST                1 (slot)
+             14 BINARY_SUBSCR
+             18 UNPACK_SEQUENCE          3
+             22 STORE_FAST               2 (key)
+             24 STORE_FAST               3 (stock)
+             26 STORE_FAST               4 (_png)
+
+159          28 LOAD_GLOBAL              3 (NULL + str)
+             38 LOAD_FAST                0 (ui)
+             40 COPY                     1
+             42 POP_JUMP_IF_TRUE         2 (to 48)
+             44 POP_TOP
+             46 BUILD_MAP                0
+        >>   48 LOAD_ATTR                5 (NULL|self + get)
+             68 LOAD_FAST                2 (key)
+             70 CALL                     1
+             78 COPY                     1
+             80 POP_JUMP_IF_TRUE         2 (to 86)
+             82 POP_TOP
+             84 LOAD_CONST               1 ('')
+        >>   86 CALL                     1
+             94 LOAD_ATTR                7 (NULL|self + strip)
+            114 CALL                     0
+            122 LOAD_ATTR                9 (NULL|self + lower)
+            142 CALL                     0
+            150 STORE_FAST               5 (sid)
+
+160         152 LOAD_FAST                5 (sid)
+            154 POP_JUMP_IF_FALSE       13 (to 182)
+            156 LOAD_FAST                5 (sid)
+            158 LOAD_FAST                3 (stock)
+            160 COMPARE_OP              40 (==)
+            164 POP_JUMP_IF_TRUE         8 (to 182)
+            166 LOAD_FAST                5 (sid)
+            168 LOAD_GLOBAL             10 (STOCK_VALUES)
+            178 CONTAINS_OP              0
+            180 POP_JUMP_IF_FALSE        1 (to 184)
+
+161     >>  182 RETURN_CONST             2 (None)
+
+162     >>  184 LOAD_GLOBAL             13 (NULL + resolve)
+            194 LOAD_FAST                5 (sid)
+            196 CALL                     1
+            204 STORE_FAST               6 (hit)
+
+163         206 LOAD_FAST                6 (hit)
+            208 POP_JUMP_IF_TRUE         1 (to 212)
+
+164         210 RETURN_CONST             2 (None)
+
+165     >>  212 LOAD_FAST                6 (hit)
+            214 LOAD_CONST               3 ('category')
+            216 BINARY_SUBSCR
+            220 LOAD_FAST                6 (hit)
+            222 LOAD_CONST               4 ('id')
+            224 BINARY_SUBSCR
+            228 LOAD_CONST               5 (True)
+            230 LOAD_CONST               6 (('category', 'id', 'legacy'))
+            232 BUILD_CONST_KEY_MAP      3
+            234 RETURN_VALUE
+
+Disassembly of <code object id_map at 0x000001EFB87B8CB0, file "modmaker\texlib\legacy.py", line 168>:
+168           0 RESUME                   0
+
+171           2 LOAD_GLOBAL              0 (ENTRIES)
+             12 LOAD_ATTR                3 (NULL|self + values)
+             32 CALL                     0
+             40 GET_ITER
+             42 LOAD_FAST_AND_CLEAR      0 (rows)
+             44 LOAD_FAST_AND_CLEAR      1 (e)
+             46 SWAP                     3
+             48 BUILD_MAP                0
+             50 SWAP                     2
+        >>   52 FOR_ITER                18 (to 92)
+             56 STORE_FAST               0 (rows)
+             58 LOAD_FAST                0 (rows)
+             60 GET_ITER
+        >>   62 FOR_ITER                11 (to 88)
+             66 STORE_FAST               1 (e)
+             68 LOAD_FAST                1 (e)
+             70 LOAD_CONST               1 ('id')
+             72 BINARY_SUBSCR
+             76 LOAD_FAST                1 (e)
+             78 LOAD_CONST               2 ('category')
+             80 BINARY_SUBSCR
+             84 MAP_ADD                  3
+             86 JUMP_BACKWARD           13 (to 62)
+        >>   88 END_FOR
+             90 JUMP_BACKWARD           20 (to 52)
+        >>   92 END_FOR
+             94 SWAP                     3
+             96 STORE_FAST               1 (e)
+             98 STORE_FAST               0 (rows)
+            100 RETURN_VALUE
+        >>  102 SWAP                     2
+            104 POP_TOP
+            106 SWAP                     3
+            108 STORE_FAST               1 (e)
+            110 STORE_FAST               0 (rows)
+            112 RERAISE                  0
+ExceptionTable:
+  48 to 92 -> 102 [3]
+
+Disassembly of <code object page_categories at 0x000001EFB8D1B9D0, file "modmaker\texlib\legacy.py", line 174>:
+              0 MAKE_CELL                8 (counts)
+
+174           2 RESUME                   0
+
+176           4 BUILD_LIST               0
+              6 STORE_FAST               0 (out)
+
+177           8 LOAD_GLOBAL              0 (CATEGORIES)
+             18 GET_ITER
+        >>   20 FOR_ITER               151 (to 326)
+             24 UNPACK_SEQUENCE          4
+             28 STORE_FAST               1 (cid)
+             30 STORE_FAST               2 (lab)
+             32 STORE_FAST               3 (_g)
+             34 STORE_FAST               4 (blurb)
+
+178          36 LOAD_GLOBAL              2 (ENTRIES)
+             46 LOAD_FAST                1 (cid)
+             48 BINARY_SUBSCR
+             52 STORE_FAST               5 (rows)
+
+179          54 BUILD_MAP                0
+             56 STORE_DEREF              8 (counts)
+
+180          58 LOAD_FAST                5 (rows)
+             60 GET_ITER
+        >>   62 FOR_ITER                52 (to 170)
+             66 STORE_FAST               6 (e)
+
+181          68 LOAD_FAST                6 (e)
+             70 LOAD_ATTR                5 (NULL|self + get)
+             90 LOAD_CONST               1 ('tags')
+             92 CALL                     1
+            100 COPY                     1
+            102 POP_JUMP_IF_TRUE         2 (to 108)
+            104 POP_TOP
+            106 BUILD_LIST               0
+        >>  108 GET_ITER
+        >>  110 FOR_ITER                26 (to 166)
+            114 STORE_FAST               7 (t)
+
+182         116 LOAD_DEREF               8 (counts)
+            118 LOAD_ATTR                5 (NULL|self + get)
+            138 LOAD_FAST                7 (t)
+            140 LOAD_CONST               2 (0)
+            142 CALL                     2
+            150 LOAD_CONST               3 (1)
+            152 BINARY_OP                0 (+)
+            156 LOAD_DEREF               8 (counts)
+            158 LOAD_FAST                7 (t)
+            160 STORE_SUBSCR
+            164 JUMP_BACKWARD           28 (to 110)
+
+181     >>  166 END_FOR
+            168 JUMP_BACKWARD           54 (to 62)
+
+180     >>  170 END_FOR
+
+183         172 LOAD_FAST                0 (out)
+            174 LOAD_ATTR                7 (NULL|self + append)
+            194 LOAD_FAST                1 (cid)
+            196 LOAD_FAST                2 (lab)
+            198 LOAD_GLOBAL              8 (SLOTS)
+            208 LOAD_CONST               2 (0)
+            210 BINARY_SUBSCR
+            214 LOAD_GLOBAL             11 (NULL + list)
+            224 LOAD_GLOBAL              8 (SLOTS)
+            234 CALL                     1
+            242 LOAD_CONST               4 (True)
+
+184         244 LOAD_CONST               5 ('live')
+            246 LOAD_FAST                4 (blurb)
+            248 LOAD_GLOBAL             13 (NULL + len)
+            258 LOAD_FAST                5 (rows)
+            260 CALL                     1
+            268 LOAD_CONST               2 (0)
+
+185         270 LOAD_GLOBAL             15 (NULL + sorted)
+            280 LOAD_DEREF               8 (counts)
+            282 LOAD_CLOSURE             8 (counts)
+            284 BUILD_TUPLE              1
+            286 LOAD_CONST               6 (<code object <lambda> at 0x000001EFB8A81D10, file "modmaker\texlib\legacy.py", line 185>)
+            288 MAKE_FUNCTION            8 (closure)
+            290 KW_NAMES                 7 (('key',))
+            292 CALL                     2
+            300 LOAD_CONST               8 (None)
+            302 LOAD_CONST               9 (12)
+            304 BINARY_SLICE
+            306 LOAD_FAST                5 (rows)
+            308 UNARY_NOT
+
+183         310 LOAD_CONST              10 (('id', 'label', 'slot', 'slots', 'legacy', 'status', 'blurb', 'count', 'mine', 'tags', 'comingSoon'))
+            312 BUILD_CONST_KEY_MAP     11
+            314 CALL                     1
+            322 POP_TOP
+            324 JUMP_BACKWARD          153 (to 20)
+
+177     >>  326 END_FOR
+
+186         328 LOAD_FAST                0 (out)
+            330 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8A81D10, file "modmaker\texlib\legacy.py", line 185>:
+              0 COPY_FREE_VARS           1
+
+185           2 RESUME                   0
+              4 LOAD_DEREF               1 (counts)
+              6 LOAD_FAST                0 (t)
+              8 BINARY_SUBSCR
+             12 UNARY_NEGATIVE
+             14 LOAD_FAST                0 (t)
+             16 BUILD_TUPLE              2
+             18 RETURN_VALUE
+
+Disassembly of <code object page_info at 0x000001EFB87EFE00, file "modmaker\texlib\legacy.py", line 189>:
+189           0 RESUME                   0
+
+190           2 LOAD_GLOBAL              0 (KEYS)
+             12 LOAD_ATTR                3 (NULL|self + items)
+             32 CALL                     0
+             40 GET_ITER
+             42 LOAD_FAST_AND_CLEAR      0 (s)
+             44 LOAD_FAST_AND_CLEAR      1 (k)
+             46 LOAD_FAST_AND_CLEAR      2 (d)
+             48 LOAD_FAST_AND_CLEAR      3 (p)
+             50 SWAP                     5
+             52 BUILD_MAP                0
+             54 SWAP                     2
+        >>   56 FOR_ITER                16 (to 92)
+             60 UNPACK_SEQUENCE          2
+             64 STORE_FAST               0 (s)
+             66 UNPACK_SEQUENCE          3
+             70 STORE_FAST               1 (k)
+             72 STORE_FAST               2 (d)
+             74 STORE_FAST               3 (p)
+             76 LOAD_FAST                0 (s)
+             78 LOAD_FAST                1 (k)
+             80 LOAD_FAST                2 (d)
+             82 LOAD_FAST                3 (p)
+             84 LOAD_CONST               1 (('key', 'stock', 'png'))
+             86 BUILD_CONST_KEY_MAP      3
+             88 MAP_ADD                  2
+             90 JUMP_BACKWARD           18 (to 56)
+        >>   92 END_FOR
+             94 SWAP                     5
+             96 STORE_FAST               3 (p)
+             98 STORE_FAST               2 (d)
+            100 STORE_FAST               1 (k)
+            102 STORE_FAST               0 (s)
+
+191         104 LOAD_GLOBAL              5 (NULL + id_map)
+            114 CALL                     0
+            122 LOAD_GLOBAL              7 (NULL + list)
+            132 LOAD_GLOBAL              8 (SLOTS)
+            142 CALL                     1
+
+190         150 LOAD_CONST               2 (('keys', 'ids', 'slots'))
+            152 BUILD_CONST_KEY_MAP      3
+            154 RETURN_VALUE
+        >>  156 SWAP                     2
+            158 POP_TOP
+            160 SWAP                     5
+            162 STORE_FAST               3 (p)
+            164 STORE_FAST               2 (d)
+            166 STORE_FAST               1 (k)
+            168 STORE_FAST               0 (s)
+            170 RERAISE                  0
+ExceptionTable:
+  52 to 92 -> 156 [5]
+
+Disassembly of <code object web_file at 0x000001EFB872F770, file "modmaker\texlib\legacy.py", line 194>:
+194           0 RESUME                   0
+
+195           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_GLOBAL              0 (os)
+             62 LOAD_ATTR                2 (path)
+             82 LOAD_ATTR                7 (NULL|self + dirname)
+            102 LOAD_GLOBAL              8 (tl)
+            112 LOAD_ATTR               10 (WEB_DIR)
+            132 CALL                     1
+            140 LOAD_FAST                0 (rel)
+            142 LOAD_ATTR               13 (NULL|self + replace)
+            162 LOAD_CONST               1 ('/')
+            164 LOAD_GLOBAL              0 (os)
+            174 LOAD_ATTR               14 (sep)
+            194 CALL                     2
+            202 CALL                     2
+            210 RETURN_VALUE
+
+======================================================================
+NESTED: <genexpr>
+======================================================================
+ 56           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                 9 (to 30)
+             12 STORE_FAST               1 (c)
+             14 LOAD_FAST                1 (c)
+             16 LOAD_CONST               0 (0)
+             18 BINARY_SUBSCR
+             22 YIELD_VALUE              1
+             24 RESUME                   1
+             26 POP_TOP
+             28 JUMP_BACKWARD           11 (to 8)
+        >>   30 END_FOR
+             32 RETURN_CONST             1 (None)
+        >>   34 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             36 RERAISE                  1
+ExceptionTable:
+  4 to 32 -> 34 [0] lasti
+
+======================================================================
+NESTED: _shape_rows
+======================================================================
+ 67           0 RESUME                   0
+
+ 68           2 BUILD_LIST               0
+              4 STORE_FAST               0 (rows)
+
+ 69           6 LOAD_GLOBAL              0 (tl)
+             16 LOAD_ATTR                2 (STOCK_FLASH)
+             36 GET_ITER
+        >>   38 FOR_ITER                45 (to 132)
+             42 UNPACK_SEQUENCE          3
+             46 STORE_FAST               1 (sid)
+             48 STORE_FAST               2 (label)
+             50 STORE_FAST               3 (_tex)
+
+ 71          52 LOAD_FAST                0 (rows)
+             54 LOAD_ATTR                5 (NULL|self + append)
+             74 LOAD_FAST                1 (sid)
+             76 LOAD_FAST                2 (label)
+             78 LOAD_CONST               1 (' (GTA)')
+             80 BINARY_OP                0 (+)
+             84 LOAD_CONST               2 ('fixed')
+             86 LOAD_CONST               3 ('stock')
+             88 LOAD_CONST               4 ('glow')
+             90 BUILD_LIST               2
+
+ 72          92 LOAD_GLOBAL              6 (WEB)
+            102 LOAD_FAST                1 (sid)
+            104 BINARY_OP                0 (+)
+            108 LOAD_CONST               5 ('.png')
+            110 BINARY_OP                0 (+)
+            114 LOAD_CONST               6 (True)
+
+ 71         116 LOAD_CONST               7 (('id', 'label', 'kind', 'tags', 'thumb', 'stockPicture'))
+            118 BUILD_CONST_KEY_MAP      6
+            120 CALL                     1
+            128 POP_TOP
+            130 JUMP_BACKWARD           47 (to 38)
+
+ 69     >>  132 END_FOR
+
+ 73         134 LOAD_GLOBAL              0 (tl)
+            144 LOAD_ATTR                8 (SHAPES)
+            164 GET_ITER
+        >>  166 FOR_ITER               147 (to 464)
+            170 UNPACK_SEQUENCE          2
+            174 STORE_FAST               1 (sid)
+            176 STORE_FAST               2 (label)
+
+ 74         178 LOAD_FAST                1 (sid)
+            180 LOAD_GLOBAL              0 (tl)
+            190 LOAD_ATTR               10 (CLASSIC)
+            210 BUILD_TUPLE              1
+            212 CONTAINS_OP              0
+            214 POP_JUMP_IF_TRUE        36 (to 288)
+            216 LOAD_FAST                1 (sid)
+            218 LOAD_GLOBAL              0 (tl)
+            228 LOAD_ATTR               12 (STOCK_TEX)
+            248 CONTAINS_OP              0
+            250 POP_JUMP_IF_TRUE        18 (to 288)
+            252 LOAD_FAST                1 (sid)
+            254 LOAD_GLOBAL              0 (tl)
+            264 LOAD_ATTR               14 (LIBRARY)
+            284 CONTAINS_OP              0
+            286 POP_JUMP_IF_FALSE        1 (to 290)
+
+ 75     >>  288 JUMP_BACKWARD           62 (to 166)
+
+ 76     >>  290 LOAD_FAST                1 (sid)
+            292 LOAD_GLOBAL              0 (tl)
+            302 LOAD_ATTR               16 (PNG)
+            322 COMPARE_OP              40 (==)
+            326 POP_JUMP_IF_FALSE       33 (to 394)
+
+ 77         328 LOAD_FAST                0 (rows)
+            330 LOAD_ATTR                5 (NULL|self + append)
+            350 LOAD_FAST                1 (sid)
+            352 LOAD_CONST               8 ('Your PNG')
+            354 LOAD_CONST               9 ('tintable')
+            356 LOAD_CONST              10 ('yours')
+            358 BUILD_LIST               1
+
+ 78         360 LOAD_GLOBAL              6 (WEB)
+            370 LOAD_CONST              11 ('png-icon.png')
+            372 BINARY_OP                0 (+)
+            376 LOAD_CONST               6 (True)
+
+ 77         378 LOAD_CONST              12 (('id', 'label', 'kind', 'tags', 'thumb', 'png'))
+            380 BUILD_CONST_KEY_MAP      6
+            382 CALL                     1
+            390 POP_TOP
+
+ 79         392 JUMP_BACKWARD          114 (to 166)
+
+ 80     >>  394 LOAD_FAST                0 (rows)
+            396 LOAD_ATTR                5 (NULL|self + append)
+            416 LOAD_FAST                1 (sid)
+            418 LOAD_FAST                2 (label)
+            420 LOAD_CONST               9 ('tintable')
+            422 LOAD_CONST              13 ('shape')
+            424 BUILD_LIST               1
+
+ 81         426 LOAD_GLOBAL              6 (WEB)
+            436 LOAD_FAST                1 (sid)
+            438 BINARY_OP                0 (+)
+            442 LOAD_CONST              14 ('-w.png')
+            444 BINARY_OP                0 (+)
+
+ 80         448 LOAD_CONST              15 (('id', 'label', 'kind', 'tags', 'thumb'))
+            450 BUILD_CONST_KEY_MAP      5
+            452 CALL                     1
+            460 POP_TOP
+            462 JUMP_BACKWARD          149 (to 166)
+
+ 73     >>  464 END_FOR
+
+ 82         466 LOAD_FAST                0 (rows)
+            468 RETURN_VALUE
+
+======================================================================
+NESTED: _entries
+======================================================================
+ 85           0 RESUME                   0
+
+ 86           2 LOAD_GLOBAL              0 (CATEGORY_IDS)
+             12 LOAD_GLOBAL              2 (RETIRED)
+             22 BUILD_TUPLE              1
+             24 BINARY_OP                0 (+)
+             28 GET_ITER
+             30 LOAD_FAST_AND_CLEAR      0 (cid)
+             32 SWAP                     2
+             34 BUILD_MAP                0
+             36 SWAP                     2
+        >>   38 FOR_ITER                 5 (to 52)
+             42 STORE_FAST               0 (cid)
+             44 LOAD_FAST                0 (cid)
+             46 BUILD_LIST               0
+             48 MAP_ADD                  2
+             50 JUMP_BACKWARD            7 (to 38)
+        >>   52 END_FOR
+             54 STORE_FAST               1 (out)
+             56 STORE_FAST               0 (cid)
+
+ 87          58 LOAD_GLOBAL              5 (NULL + _shape_rows)
+             68 CALL                     0
+             76 LOAD_FAST                1 (out)
+             78 LOAD_CONST               1 ('lib-shapes')
+             80 STORE_SUBSCR
+
+ 88          84 LOAD_GLOBAL              6 (tl)
+             94 LOAD_ATTR                8 (LIBRARY_ROWS)
+            114 GET_ITER
+        >>  116 EXTENDED_ARG             1
+            118 FOR_ITER               257 (to 636)
+            122 STORE_FAST               2 (r)
+
+ 89         124 LOAD_FAST                2 (r)
+            126 LOAD_ATTR               11 (NULL|self + get)
+            146 LOAD_CONST               2 ('hidden')
+            148 CALL                     1
+            156 POP_JUMP_IF_FALSE        1 (to 160)
+
+ 90         158 JUMP_BACKWARD           22 (to 116)
+
+ 91     >>  160 LOAD_GLOBAL             12 (_GROUP_CAT)
+            170 LOAD_ATTR               11 (NULL|self + get)
+            190 LOAD_GLOBAL             15 (NULL + str)
+            200 LOAD_FAST                2 (r)
+            202 LOAD_ATTR               11 (NULL|self + get)
+            222 LOAD_CONST               3 ('category')
+            224 CALL                     1
+            232 COPY                     1
+            234 POP_JUMP_IF_TRUE         2 (to 240)
+            236 POP_TOP
+            238 LOAD_CONST               4 ('')
+        >>  240 CALL                     1
+            248 CALL                     1
+            256 STORE_FAST               0 (cid)
+
+ 92         258 LOAD_FAST                0 (cid)
+            260 POP_JUMP_IF_TRUE         1 (to 264)
+
+ 93         262 JUMP_BACKWARD           74 (to 116)
+
+ 94     >>  264 LOAD_GLOBAL             15 (NULL + str)
+            274 LOAD_FAST                2 (r)
+            276 LOAD_ATTR               11 (NULL|self + get)
+            296 LOAD_CONST               3 ('category')
+            298 CALL                     1
+            306 CALL                     1
+            314 BUILD_LIST               1
+            316 LOAD_FAST                2 (r)
+            318 LOAD_ATTR               11 (NULL|self + get)
+            338 LOAD_CONST               5 ('align')
+            340 CALL                     1
+            348 LOAD_CONST               6 ('streak')
+            350 COMPARE_OP              40 (==)
+            354 POP_JUMP_IF_FALSE        3 (to 362)
+            356 LOAD_CONST               6 ('streak')
+            358 BUILD_LIST               1
+            360 JUMP_FORWARD             1 (to 364)
+        >>  362 BUILD_LIST               0
+        >>  364 BINARY_OP                0 (+)
+            368 STORE_FAST               3 (tags)
+
+ 95         370 LOAD_GLOBAL             15 (NULL + str)
+            380 LOAD_FAST                2 (r)
+            382 LOAD_ATTR               11 (NULL|self + get)
+            402 LOAD_CONST               7 ('label')
+            404 CALL                     1
+            412 COPY                     1
+            414 POP_JUMP_IF_TRUE         5 (to 426)
+            416 POP_TOP
+            418 LOAD_FAST                2 (r)
+            420 LOAD_CONST               8 ('id')
+            422 BINARY_SUBSCR
+        >>  426 CALL                     1
+            434 LOAD_FAST                0 (cid)
+            436 LOAD_GLOBAL              2 (RETIRED)
+            446 COMPARE_OP              40 (==)
+            450 POP_JUMP_IF_FALSE        6 (to 464)
+            452 LOAD_GLOBAL             16 (RETIRED_SUFFIX)
+            462 JUMP_FORWARD             1 (to 466)
+        >>  464 LOAD_CONST               4 ('')
+        >>  466 BINARY_OP                0 (+)
+            470 STORE_FAST               4 (lab)
+
+ 96         472 LOAD_FAST                1 (out)
+            474 LOAD_FAST                0 (cid)
+            476 BINARY_SUBSCR
+            480 LOAD_ATTR               19 (NULL|self + append)
+            500 LOAD_GLOBAL             15 (NULL + str)
+            510 LOAD_FAST                2 (r)
+            512 LOAD_CONST               8 ('id')
+            514 BINARY_SUBSCR
+            518 CALL                     1
+            526 LOAD_FAST                4 (lab)
+            528 LOAD_CONST               9 ('tintable')
+
+ 97         530 LOAD_FAST                3 (tags)
+            532 LOAD_GLOBAL             20 (WEB)
+            542 LOAD_GLOBAL             15 (NULL + str)
+            552 LOAD_FAST                2 (r)
+            554 LOAD_CONST               8 ('id')
+            556 BINARY_SUBSCR
+            560 CALL                     1
+            568 BINARY_OP                0 (+)
+            572 LOAD_CONST              10 ('-w.png')
+            574 BINARY_OP                0 (+)
+            578 LOAD_FAST                2 (r)
+            580 LOAD_ATTR               11 (NULL|self + get)
+            600 LOAD_CONST               5 ('align')
+            602 CALL                     1
+            610 COPY                     1
+            612 POP_JUMP_IF_TRUE         2 (to 618)
+            614 POP_TOP
+            616 LOAD_CONST              11 ('flat')
+
+ 96     >>  618 LOAD_CONST              12 (('id', 'label', 'kind', 'tags', 'thumb', 'align'))
+            620 BUILD_CONST_KEY_MAP      6
+            622 CALL                     1
+            630 POP_TOP
+            632 EXTENDED_ARG             1
+            634 JUMP_BACKWARD          260 (to 116)
+
+ 88     >>  636 END_FOR
+
+ 98         638 LOAD_FAST                1 (out)
+            640 LOAD_ATTR               23 (NULL|self + items)
+            660 CALL                     0
+            668 GET_ITER
+        >>  670 FOR_ITER                77 (to 828)
+            674 UNPACK_SEQUENCE          2
+            678 STORE_FAST               0 (cid)
+            680 STORE_FAST               5 (rows)
+
+ 99         682 LOAD_FAST                5 (rows)
+            684 GET_ITER
+        >>  686 FOR_ITER                67 (to 824)
+            690 STORE_FAST               6 (e)
+
+100         692 LOAD_FAST                6 (e)
+            694 LOAD_ATTR               25 (NULL|self + setdefault)
+            714 LOAD_CONST              13 ('origin')
+            716 LOAD_GLOBAL             26 (ORIGIN)
+            726 CALL                     2
+            734 POP_TOP
+
+101         736 LOAD_FAST                6 (e)
+            738 LOAD_ATTR               25 (NULL|self + setdefault)
+            758 LOAD_CONST              14 ('version')
+            760 LOAD_CONST              15 (1)
+            762 CALL                     2
+            770 POP_TOP
+
+102         772 LOAD_CONST              16 (True)
+            774 LOAD_FAST                6 (e)
+            776 LOAD_CONST              17 ('legacy')
+            778 STORE_SUBSCR
+
+103         782 LOAD_FAST                0 (cid)
+            784 LOAD_FAST                6 (e)
+            786 LOAD_CONST               3 ('category')
+            788 STORE_SUBSCR
+
+104         792 LOAD_FAST                0 (cid)
+            794 LOAD_GLOBAL              2 (RETIRED)
+            804 COMPARE_OP              40 (==)
+            808 POP_JUMP_IF_TRUE         1 (to 812)
+            810 JUMP_BACKWARD           63 (to 686)
+
+105     >>  812 LOAD_CONST              16 (True)
+            814 LOAD_FAST                6 (e)
+            816 LOAD_CONST              18 ('retired')
+            818 STORE_SUBSCR
+            822 JUMP_BACKWARD           69 (to 686)
+
+ 99     >>  824 END_FOR
+            826 JUMP_BACKWARD           79 (to 670)
+
+ 98     >>  828 END_FOR
+
+106         830 LOAD_FAST                1 (out)
+            832 RETURN_VALUE
+        >>  834 SWAP                     2
+            836 POP_TOP
+
+ 86         838 SWAP                     2
+            840 STORE_FAST               0 (cid)
+            842 RERAISE                  0
+ExceptionTable:
+  34 to 52 -> 834 [2]
+
+======================================================================
+NESTED: is_category
+======================================================================
+115           0 RESUME                   0
+
+117           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (cid)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_GLOBAL              2 (CATEGORY_IDS)
+             40 CONTAINS_OP              0
+             42 COPY                     1
+             44 POP_JUMP_IF_TRUE        22 (to 90)
+             46 POP_TOP
+             48 LOAD_GLOBAL              1 (NULL + str)
+             58 LOAD_FAST                0 (cid)
+             60 COPY                     1
+             62 POP_JUMP_IF_TRUE         2 (to 68)
+             64 POP_TOP
+             66 LOAD_CONST               1 ('')
+        >>   68 CALL                     1
+             76 LOAD_GLOBAL              4 (RETIRED)
+             86 COMPARE_OP              40 (==)
+        >>   90 RETURN_VALUE
+
+======================================================================
+NESTED: retired_ids
+======================================================================
+120           0 RESUME                   0
+
+122           2 LOAD_GLOBAL              0 (ENTRIES)
+             12 LOAD_GLOBAL              2 (RETIRED)
+             22 BINARY_SUBSCR
+             26 GET_ITER
+             28 LOAD_FAST_AND_CLEAR      0 (e)
+             30 SWAP                     2
+             32 BUILD_LIST               0
+             34 SWAP                     2
+        >>   36 FOR_ITER                 7 (to 54)
+             40 STORE_FAST               0 (e)
+             42 LOAD_FAST                0 (e)
+             44 LOAD_CONST               1 ('id')
+             46 BINARY_SUBSCR
+             50 LIST_APPEND              2
+             52 JUMP_BACKWARD            9 (to 36)
+        >>   54 END_FOR
+             56 SWAP                     2
+             58 STORE_FAST               0 (e)
+             60 RETURN_VALUE
+        >>   62 SWAP                     2
+             64 POP_TOP
+             66 SWAP                     2
+             68 STORE_FAST               0 (e)
+             70 RERAISE                  0
+ExceptionTable:
+  32 to 54 -> 62 [2]
+
+======================================================================
+NESTED: label
+======================================================================
+              0 MAKE_CELL                0 (cid)
+
+125           2 RESUME                   0
+
+126           4 LOAD_DEREF               0 (cid)
+              6 LOAD_GLOBAL              0 (RETIRED)
+             16 COMPARE_OP              40 (==)
+             20 POP_JUMP_IF_FALSE        1 (to 24)
+
+127          22 RETURN_CONST             1 ('Retired')
+
+128     >>   24 LOAD_GLOBAL              3 (NULL + next)
+             34 LOAD_CLOSURE             0 (cid)
+             36 BUILD_TUPLE              1
+             38 LOAD_CONST               2 (<code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\texlib\legacy.py", line 128>)
+             40 MAKE_FUNCTION            8 (closure)
+             42 LOAD_GLOBAL              4 (CATEGORIES)
+             52 GET_ITER
+             54 CALL                     0
+             62 LOAD_DEREF               0 (cid)
+             64 CALL                     2
+             72 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8AC6830, file "modmaker\texlib\legacy.py", line 128>:
+              0 COPY_FREE_VARS           1
+
+128           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                18 (to 50)
+             14 STORE_FAST               1 (c)
+             16 LOAD_FAST                1 (c)
+             18 LOAD_CONST               0 (0)
+             20 BINARY_SUBSCR
+             24 LOAD_DEREF               2 (cid)
+             26 COMPARE_OP              40 (==)
+             30 POP_JUMP_IF_TRUE         1 (to 34)
+             32 JUMP_BACKWARD           12 (to 10)
+        >>   34 LOAD_FAST                1 (c)
+             36 LOAD_CONST               1 (1)
+             38 BINARY_SUBSCR
+             42 YIELD_VALUE              1
+             44 RESUME                   1
+             46 POP_TOP
+             48 JUMP_BACKWARD           20 (to 10)
+        >>   50 END_FOR
+             52 RETURN_CONST             2 (None)
+        >>   54 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             56 RERAISE                  1
+ExceptionTable:
+  6 to 30 -> 54 [0] lasti
+  34 to 52 -> 54 [0] lasti
+
+======================================================================
+NESTED: label.label.<locals>.<genexpr>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+128           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                18 (to 50)
+             14 STORE_FAST               1 (c)
+             16 LOAD_FAST                1 (c)
+             18 LOAD_CONST               0 (0)
+             20 BINARY_SUBSCR
+             24 LOAD_DEREF               2 (cid)
+             26 COMPARE_OP              40 (==)
+             30 POP_JUMP_IF_TRUE         1 (to 34)
+             32 JUMP_BACKWARD           12 (to 10)
+        >>   34 LOAD_FAST                1 (c)
+             36 LOAD_CONST               1 (1)
+             38 BINARY_SUBSCR
+             42 YIELD_VALUE              1
+             44 RESUME                   1
+             46 POP_TOP
+             48 JUMP_BACKWARD           20 (to 10)
+        >>   50 END_FOR
+             52 RETURN_CONST             2 (None)
+        >>   54 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             56 RERAISE                  1
+ExceptionTable:
+  6 to 30 -> 54 [0] lasti
+  34 to 52 -> 54 [0] lasti
+
+======================================================================
+NESTED: offered
+======================================================================
+131           0 RESUME                   0
+
+134           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (cid)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_GLOBAL              2 (CATEGORY_IDS)
+             40 CONTAINS_OP              1
+             42 POP_JUMP_IF_FALSE        2 (to 48)
+
+135          44 BUILD_LIST               0
+             46 RETURN_VALUE
+
+136     >>   48 LOAD_GLOBAL              4 (ENTRIES)
+             58 LOAD_ATTR                7 (NULL|self + get)
+             78 LOAD_GLOBAL              1 (NULL + str)
+             88 LOAD_FAST                0 (cid)
+             90 COPY                     1
+             92 POP_JUMP_IF_TRUE         2 (to 98)
+             94 POP_TOP
+             96 LOAD_CONST               1 ('')
+        >>   98 CALL                     1
+            106 BUILD_LIST               0
+            108 CALL                     2
+            116 STORE_FAST               2 (rows)
+
+137         118 LOAD_FAST                1 (slot)
+            120 LOAD_CONST               2 ('flash')
+            122 COMPARE_OP              40 (==)
+            126 POP_JUMP_IF_FALSE       34 (to 196)
+
+138         128 LOAD_FAST                2 (rows)
+            130 GET_ITER
+            132 LOAD_FAST_AND_CLEAR      3 (e)
+            134 SWAP                     2
+            136 BUILD_LIST               0
+            138 SWAP                     2
+        >>  140 FOR_ITER                23 (to 190)
+            144 STORE_FAST               3 (e)
+            146 LOAD_FAST                3 (e)
+            148 LOAD_CONST               3 ('id')
+            150 BINARY_SUBSCR
+            154 LOAD_GLOBAL              8 (KEYS)
+            164 LOAD_CONST               2 ('flash')
+            166 BINARY_SUBSCR
+            170 LOAD_CONST               4 (1)
+            172 BINARY_SUBSCR
+            176 COMPARE_OP              55 (!=)
+            180 POP_JUMP_IF_TRUE         1 (to 184)
+            182 JUMP_BACKWARD           22 (to 140)
+        >>  184 LOAD_FAST                3 (e)
+            186 LIST_APPEND              2
+            188 JUMP_BACKWARD           25 (to 140)
+        >>  190 END_FOR
+            192 STORE_FAST               2 (rows)
+            194 STORE_FAST               3 (e)
+
+139     >>  196 LOAD_GLOBAL             11 (NULL + list)
+            206 LOAD_FAST                2 (rows)
+            208 CALL                     1
+            216 RETURN_VALUE
+        >>  218 SWAP                     2
+            220 POP_TOP
+
+138         222 SWAP                     2
+            224 STORE_FAST               3 (e)
+            226 RERAISE                  0
+ExceptionTable:
+  136 to 180 -> 218 [2]
+  184 to 190 -> 218 [2]
+
+======================================================================
+NESTED: resolve
+======================================================================
+142           0 RESUME                   0
+
+145           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (old_id)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + strip)
+             50 CALL                     0
+             58 LOAD_ATTR                5 (NULL|self + lower)
+             78 CALL                     0
+             86 STORE_FAST               1 (sid)
+
+146          88 LOAD_FAST                1 (sid)
+             90 POP_JUMP_IF_FALSE        8 (to 108)
+             92 LOAD_FAST                1 (sid)
+             94 LOAD_GLOBAL              6 (STOCK_VALUES)
+            104 CONTAINS_OP              0
+            106 POP_JUMP_IF_FALSE        1 (to 110)
+
+147     >>  108 RETURN_CONST             2 (None)
+
+148     >>  110 LOAD_GLOBAL              8 (_BY_ID)
+            120 LOAD_ATTR               11 (NULL|self + get)
+            140 LOAD_FAST                1 (sid)
+            142 CALL                     1
+            150 STORE_FAST               2 (hit)
+
+149         152 LOAD_FAST                2 (hit)
+            154 POP_JUMP_IF_FALSE        2 (to 160)
+
+150         156 LOAD_FAST                2 (hit)
+            158 RETURN_VALUE
+
+151     >>  160 LOAD_FAST                1 (sid)
+            162 LOAD_GLOBAL             12 (HIDDEN)
+            172 CONTAINS_OP              0
+            174 POP_JUMP_IF_FALSE       27 (to 230)
+
+152         176 LOAD_FAST                1 (sid)
+            178 LOAD_GLOBAL             15 (NULL + tl)
+            188 LOAD_ATTR               16 (label)
+            208 LOAD_FAST                1 (sid)
+            210 CALL                     1
+            218 LOAD_CONST               1 ('')
+            220 LOAD_CONST               3 (True)
+            222 LOAD_CONST               3 (True)
+            224 LOAD_CONST               4 (('id', 'label', 'category', 'legacy', 'hidden'))
+            226 BUILD_CONST_KEY_MAP      5
+            228 RETURN_VALUE
+
+153     >>  230 RETURN_CONST             2 (None)
+
+======================================================================
+NESTED: choice
+======================================================================
+156           0 RESUME                   0
+
+158           2 LOAD_GLOBAL              0 (KEYS)
+             12 LOAD_FAST                1 (slot)
+             14 BINARY_SUBSCR
+             18 UNPACK_SEQUENCE          3
+             22 STORE_FAST               2 (key)
+             24 STORE_FAST               3 (stock)
+             26 STORE_FAST               4 (_png)
+
+159          28 LOAD_GLOBAL              3 (NULL + str)
+             38 LOAD_FAST                0 (ui)
+             40 COPY                     1
+             42 POP_JUMP_IF_TRUE         2 (to 48)
+             44 POP_TOP
+             46 BUILD_MAP                0
+        >>   48 LOAD_ATTR                5 (NULL|self + get)
+             68 LOAD_FAST                2 (key)
+             70 CALL                     1
+             78 COPY                     1
+             80 POP_JUMP_IF_TRUE         2 (to 86)
+             82 POP_TOP
+             84 LOAD_CONST               1 ('')
+        >>   86 CALL                     1
+             94 LOAD_ATTR                7 (NULL|self + strip)
+            114 CALL                     0
+            122 LOAD_ATTR                9 (NULL|self + lower)
+            142 CALL                     0
+            150 STORE_FAST               5 (sid)
+
+160         152 LOAD_FAST                5 (sid)
+            154 POP_JUMP_IF_FALSE       13 (to 182)
+            156 LOAD_FAST                5 (sid)
+            158 LOAD_FAST                3 (stock)
+            160 COMPARE_OP              40 (==)
+            164 POP_JUMP_IF_TRUE         8 (to 182)
+            166 LOAD_FAST                5 (sid)
+            168 LOAD_GLOBAL             10 (STOCK_VALUES)
+            178 CONTAINS_OP              0
+            180 POP_JUMP_IF_FALSE        1 (to 184)
+
+161     >>  182 RETURN_CONST             2 (None)
+
+162     >>  184 LOAD_GLOBAL             13 (NULL + resolve)
+            194 LOAD_FAST                5 (sid)
+            196 CALL                     1
+            204 STORE_FAST               6 (hit)
+
+163         206 LOAD_FAST                6 (hit)
+            208 POP_JUMP_IF_TRUE         1 (to 212)
+
+164         210 RETURN_CONST             2 (None)
+
+165     >>  212 LOAD_FAST                6 (hit)
+            214 LOAD_CONST               3 ('category')
+            216 BINARY_SUBSCR
+            220 LOAD_FAST                6 (hit)
+            222 LOAD_CONST               4 ('id')
+            224 BINARY_SUBSCR
+            228 LOAD_CONST               5 (True)
+            230 LOAD_CONST               6 (('category', 'id', 'legacy'))
+            232 BUILD_CONST_KEY_MAP      3
+            234 RETURN_VALUE
+
+======================================================================
+NESTED: id_map
+======================================================================
+168           0 RESUME                   0
+
+171           2 LOAD_GLOBAL              0 (ENTRIES)
+             12 LOAD_ATTR                3 (NULL|self + values)
+             32 CALL                     0
+             40 GET_ITER
+             42 LOAD_FAST_AND_CLEAR      0 (rows)
+             44 LOAD_FAST_AND_CLEAR      1 (e)
+             46 SWAP                     3
+             48 BUILD_MAP                0
+             50 SWAP                     2
+        >>   52 FOR_ITER                18 (to 92)
+             56 STORE_FAST               0 (rows)
+             58 LOAD_FAST                0 (rows)
+             60 GET_ITER
+        >>   62 FOR_ITER                11 (to 88)
+             66 STORE_FAST               1 (e)
+             68 LOAD_FAST                1 (e)
+             70 LOAD_CONST               1 ('id')
+             72 BINARY_SUBSCR
+             76 LOAD_FAST                1 (e)
+             78 LOAD_CONST               2 ('category')
+             80 BINARY_SUBSCR
+             84 MAP_ADD                  3
+             86 JUMP_BACKWARD           13 (to 62)
+        >>   88 END_FOR
+             90 JUMP_BACKWARD           20 (to 52)
+        >>   92 END_FOR
+             94 SWAP                     3
+             96 STORE_FAST               1 (e)
+             98 STORE_FAST               0 (rows)
+            100 RETURN_VALUE
+        >>  102 SWAP                     2
+            104 POP_TOP
+            106 SWAP                     3
+            108 STORE_FAST               1 (e)
+            110 STORE_FAST               0 (rows)
+            112 RERAISE                  0
+ExceptionTable:
+  48 to 92 -> 102 [3]
+
+======================================================================
+NESTED: page_categories
+======================================================================
+              0 MAKE_CELL                8 (counts)
+
+174           2 RESUME                   0
+
+176           4 BUILD_LIST               0
+              6 STORE_FAST               0 (out)
+
+177           8 LOAD_GLOBAL              0 (CATEGORIES)
+             18 GET_ITER
+        >>   20 FOR_ITER               151 (to 326)
+             24 UNPACK_SEQUENCE          4
+             28 STORE_FAST               1 (cid)
+             30 STORE_FAST               2 (lab)
+             32 STORE_FAST               3 (_g)
+             34 STORE_FAST               4 (blurb)
+
+178          36 LOAD_GLOBAL              2 (ENTRIES)
+             46 LOAD_FAST                1 (cid)
+             48 BINARY_SUBSCR
+             52 STORE_FAST               5 (rows)
+
+179          54 BUILD_MAP                0
+             56 STORE_DEREF              8 (counts)
+
+180          58 LOAD_FAST                5 (rows)
+             60 GET_ITER
+        >>   62 FOR_ITER                52 (to 170)
+             66 STORE_FAST               6 (e)
+
+181          68 LOAD_FAST                6 (e)
+             70 LOAD_ATTR                5 (NULL|self + get)
+             90 LOAD_CONST               1 ('tags')
+             92 CALL                     1
+            100 COPY                     1
+            102 POP_JUMP_IF_TRUE         2 (to 108)
+            104 POP_TOP
+            106 BUILD_LIST               0
+        >>  108 GET_ITER
+        >>  110 FOR_ITER                26 (to 166)
+            114 STORE_FAST               7 (t)
+
+182         116 LOAD_DEREF               8 (counts)
+            118 LOAD_ATTR                5 (NULL|self + get)
+            138 LOAD_FAST                7 (t)
+            140 LOAD_CONST               2 (0)
+            142 CALL                     2
+            150 LOAD_CONST               3 (1)
+            152 BINARY_OP                0 (+)
+            156 LOAD_DEREF               8 (counts)
+            158 LOAD_FAST                7 (t)
+            160 STORE_SUBSCR
+            164 JUMP_BACKWARD           28 (to 110)
+
+181     >>  166 END_FOR
+            168 JUMP_BACKWARD           54 (to 62)
+
+180     >>  170 END_FOR
+
+183         172 LOAD_FAST                0 (out)
+            174 LOAD_ATTR                7 (NULL|self + append)
+            194 LOAD_FAST                1 (cid)
+            196 LOAD_FAST                2 (lab)
+            198 LOAD_GLOBAL              8 (SLOTS)
+            208 LOAD_CONST               2 (0)
+            210 BINARY_SUBSCR
+            214 LOAD_GLOBAL             11 (NULL + list)
+            224 LOAD_GLOBAL              8 (SLOTS)
+            234 CALL                     1
+            242 LOAD_CONST               4 (True)
+
+184         244 LOAD_CONST               5 ('live')
+            246 LOAD_FAST                4 (blurb)
+            248 LOAD_GLOBAL             13 (NULL + len)
+            258 LOAD_FAST                5 (rows)
+            260 CALL                     1
+            268 LOAD_CONST               2 (0)
+
+185         270 LOAD_GLOBAL             15 (NULL + sorted)
+            280 LOAD_DEREF               8 (counts)
+            282 LOAD_CLOSURE             8 (counts)
+            284 BUILD_TUPLE              1
+            286 LOAD_CONST               6 (<code object <lambda> at 0x000001EFB8A81D10, file "modmaker\texlib\legacy.py", line 185>)
+            288 MAKE_FUNCTION            8 (closure)
+            290 KW_NAMES                 7 (('key',))
+            292 CALL                     2
+            300 LOAD_CONST               8 (None)
+            302 LOAD_CONST               9 (12)
+            304 BINARY_SLICE
+            306 LOAD_FAST                5 (rows)
+            308 UNARY_NOT
+
+183         310 LOAD_CONST              10 (('id', 'label', 'slot', 'slots', 'legacy', 'status', 'blurb', 'count', 'mine', 'tags', 'comingSoon'))
+            312 BUILD_CONST_KEY_MAP     11
+            314 CALL                     1
+            322 POP_TOP
+            324 JUMP_BACKWARD          153 (to 20)
+
+177     >>  326 END_FOR
+
+186         328 LOAD_FAST                0 (out)
+            330 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8A81D10, file "modmaker\texlib\legacy.py", line 185>:
+              0 COPY_FREE_VARS           1
+
+185           2 RESUME                   0
+              4 LOAD_DEREF               1 (counts)
+              6 LOAD_FAST                0 (t)
+              8 BINARY_SUBSCR
+             12 UNARY_NEGATIVE
+             14 LOAD_FAST                0 (t)
+             16 BUILD_TUPLE              2
+             18 RETURN_VALUE
+
+======================================================================
+NESTED: page_categories.page_categories.<locals>.<lambda>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+185           2 RESUME                   0
+              4 LOAD_DEREF               1 (counts)
+              6 LOAD_FAST                0 (t)
+              8 BINARY_SUBSCR
+             12 UNARY_NEGATIVE
+             14 LOAD_FAST                0 (t)
+             16 BUILD_TUPLE              2
+             18 RETURN_VALUE
+
+======================================================================
+NESTED: page_info
+======================================================================
+189           0 RESUME                   0
+
+190           2 LOAD_GLOBAL              0 (KEYS)
+             12 LOAD_ATTR                3 (NULL|self + items)
+             32 CALL                     0
+             40 GET_ITER
+             42 LOAD_FAST_AND_CLEAR      0 (s)
+             44 LOAD_FAST_AND_CLEAR      1 (k)
+             46 LOAD_FAST_AND_CLEAR      2 (d)
+             48 LOAD_FAST_AND_CLEAR      3 (p)
+             50 SWAP                     5
+             52 BUILD_MAP                0
+             54 SWAP                     2
+        >>   56 FOR_ITER                16 (to 92)
+             60 UNPACK_SEQUENCE          2
+             64 STORE_FAST               0 (s)
+             66 UNPACK_SEQUENCE          3
+             70 STORE_FAST               1 (k)
+             72 STORE_FAST               2 (d)
+             74 STORE_FAST               3 (p)
+             76 LOAD_FAST                0 (s)
+             78 LOAD_FAST                1 (k)
+             80 LOAD_FAST                2 (d)
+             82 LOAD_FAST                3 (p)
+             84 LOAD_CONST               1 (('key', 'stock', 'png'))
+             86 BUILD_CONST_KEY_MAP      3
+             88 MAP_ADD                  2
+             90 JUMP_BACKWARD           18 (to 56)
+        >>   92 END_FOR
+             94 SWAP                     5
+             96 STORE_FAST               3 (p)
+             98 STORE_FAST               2 (d)
+            100 STORE_FAST               1 (k)
+            102 STORE_FAST               0 (s)
+
+191         104 LOAD_GLOBAL              5 (NULL + id_map)
+            114 CALL                     0
+            122 LOAD_GLOBAL              7 (NULL + list)
+            132 LOAD_GLOBAL              8 (SLOTS)
+            142 CALL                     1
+
+190         150 LOAD_CONST               2 (('keys', 'ids', 'slots'))
+            152 BUILD_CONST_KEY_MAP      3
+            154 RETURN_VALUE
+        >>  156 SWAP                     2
+            158 POP_TOP
+            160 SWAP                     5
+            162 STORE_FAST               3 (p)
+            164 STORE_FAST               2 (d)
+            166 STORE_FAST               1 (k)
+            168 STORE_FAST               0 (s)
+            170 RERAISE                  0
+ExceptionTable:
+  52 to 92 -> 156 [5]
+
+======================================================================
+NESTED: web_file
+======================================================================
+194           0 RESUME                   0
+
+195           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_GLOBAL              0 (os)
+             62 LOAD_ATTR                2 (path)
+             82 LOAD_ATTR                7 (NULL|self + dirname)
+            102 LOAD_GLOBAL              8 (tl)
+            112 LOAD_ATTR               10 (WEB_DIR)
+            132 CALL                     1
+            140 LOAD_FAST                0 (rel)
+            142 LOAD_ATTR               13 (NULL|self + replace)
+            162 LOAD_CONST               1 ('/')
+            164 LOAD_GLOBAL              0 (os)
+            174 LOAD_ATTR               14 (sep)
+            194 CALL                     2
+            202 CALL                     2
+            210 RETURN_VALUE

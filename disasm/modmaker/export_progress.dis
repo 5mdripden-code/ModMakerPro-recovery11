@@ -1,0 +1,3668 @@
+"""1.2.4 (G) export progress for a loading screen: engine side only, no UI.
+
+The bridge emits onExportProgress(event) through one export, in this order:
+
+    check -> textures -> engine -> pack -> verify -> done
+
+event = {task: "export", stepId, label, pct (0-100, never goes down), index (1-6), count (6), ok?}
+On a failure, one last event with stepId "done", ok false and
+    error = {stepId, label, code, message}    (stepId/label = the step that failed; a pack that built and
+                       """
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('1.2.4 (G) export progress for a loading screen: engine side only, no UI.\n\nThe bridge emits onExportProgress(event) through one export, in this order:\n\n    check -> textures -> engine -> pack -> verify -> done\n\nevent = {task: "export", stepId, label, pct (0-100, never goes down), index (1-6), count (6), ok?}\nOn a failure, one last event with stepId "done", ok false and\n    error = {stepId, label, code, message}    (stepId/label = the step that failed; a pack that built and\n                                               checked but could not be saved fails on "done", label "Saving the pack")\nOn success the last event is stepId "done", pct 100, ok true. One export ends with exactly one done event.\n\nThe old onProgress {task:"export", stage, pct, step, steps} events are unchanged; this is a second, finer\nstream for a loading screen. Nothing here touches the disk.\n\nHow the build steps move (checked on the box with the pinned killfx.py, Nov 3 2026): killfx prints its whole\nreport AFTER the build ("BUILD OK <name>.rpf", the per-layer lines, "pack layout: yptool ...", "verify: ...").\nSo during the build a Ticker moves textures -> engine by time, against the last build\'s duration on this PC\n(45 s before the first build, about the 1.2.3 default on Jay\'s PC), creeping and never passing 79 %. The first\nreport line naming the rpf moves to pack. Keyword lines still move a step forward if an engine streams them.\nA step can be skipped, never repeated.\n\n1.7.4 (export job, Dec 13 2026): after the engine exits, run_build\'s post-engine steps (event budget, Effect, GPU fit,\nthe deferred yptool repack, layer check) run for 10-45 s with no output while the screen says "Packing the rpf".\npack events now carry elapsed (s), stepPct (0-99 by time against the last build\'s packing time) and a live line\n("Packing the rpf · 0:12 (last build took about 0:43)"). The textures/engine ticker and the pack clock both use the\nlast build\'s measured times (settings.json exportTimings), not the fixed 45 s default.\n')
+              6 STORE_NAME               0 (__doc__)
+
+ 29           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+ 31          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (math)
+             26 STORE_NAME               3 (math)
+
+ 32          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (re)
+             34 STORE_NAME               4 (re)
+
+ 33          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               3 (None)
+             40 IMPORT_NAME              5 (threading)
+             42 STORE_NAME               5 (threading)
+
+ 34          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               3 (None)
+             48 IMPORT_NAME              6 (time)
+             50 STORE_NAME               6 (time)
+
+ 35          52 LOAD_CONST               1 (0)
+             54 LOAD_CONST               4 (('Any', 'Callable', 'Dict', 'List', 'Optional', 'Tuple'))
+             56 IMPORT_NAME              7 (typing)
+             58 IMPORT_FROM              8 (Any)
+             60 STORE_NAME               8 (Any)
+             62 IMPORT_FROM              9 (Callable)
+             64 STORE_NAME               9 (Callable)
+             66 IMPORT_FROM             10 (Dict)
+             68 STORE_NAME              10 (Dict)
+             70 IMPORT_FROM             11 (List)
+             72 STORE_NAME              11 (List)
+             74 IMPORT_FROM             12 (Optional)
+             76 STORE_NAME              12 (Optional)
+             78 IMPORT_FROM             13 (Tuple)
+             80 STORE_NAME              13 (Tuple)
+             82 POP_TOP
+
+ 37          84 BUILD_LIST               0
+             86 LOAD_CONST               5 ((('check', 'Checking your design', 0, 4), ('textures', 'Building textures', 5, 35), ('engine', 'Building the effect', 36, 79), ('pack', 'Packing the rpf', 80, 86), ('verify', 'Checking the pack', 87, 97), ('done', 'Done', 100, 100)))
+             88 LIST_EXTEND              1
+             90 STORE_NAME              14 (STEPS)
+             92 LOAD_CONST               6 ('List[Tuple[str, str, int, int]]')
+             94 LOAD_NAME               15 (__annotations__)
+             96 LOAD_CONST               7 ('STEPS')
+             98 STORE_SUBSCR
+
+ 45         102 LOAD_NAME               14 (STEPS)
+            104 GET_ITER
+            106 LOAD_FAST_AND_CLEAR      0 (s)
+            108 SWAP                     2
+            110 BUILD_LIST               0
+            112 SWAP                     2
+        >>  114 FOR_ITER                 7 (to 132)
+            118 STORE_FAST               0 (s)
+            120 LOAD_FAST                0 (s)
+            122 LOAD_CONST               1 (0)
+            124 BINARY_SUBSCR
+            128 LIST_APPEND              2
+            130 JUMP_BACKWARD            9 (to 114)
+        >>  132 END_FOR
+            134 SWAP                     2
+            136 STORE_FAST               0 (s)
+            138 STORE_NAME              16 (IDS)
+
+ 46         140 LOAD_NAME               14 (STEPS)
+            142 GET_ITER
+            144 LOAD_FAST_AND_CLEAR      0 (s)
+            146 SWAP                     2
+            148 BUILD_MAP                0
+            150 SWAP                     2
+        >>  152 FOR_ITER                 8 (to 172)
+            156 STORE_FAST               0 (s)
+            158 LOAD_FAST                0 (s)
+            160 LOAD_CONST               1 (0)
+            162 BINARY_SUBSCR
+            166 LOAD_FAST                0 (s)
+            168 MAP_ADD                  2
+            170 JUMP_BACKWARD           10 (to 152)
+        >>  172 END_FOR
+            174 SWAP                     2
+            176 STORE_FAST               0 (s)
+            178 STORE_NAME              17 (_BY_ID)
+
+ 48         180 PUSH_NULL
+            182 LOAD_NAME                4 (re)
+            184 LOAD_ATTR               36 (compile)
+            204 LOAD_CONST               8 ('textur|\\.dds\\b|\\.ytd\\b|\\.png\\b|bc7|mipmap|sprite')
+            206 LOAD_NAME                4 (re)
+            208 LOAD_ATTR               38 (I)
+            228 CALL                     2
+            236 STORE_NAME              20 (_TEXTURE)
+
+ 49         238 PUSH_NULL
+            240 LOAD_NAME                4 (re)
+            242 LOAD_ATTR               36 (compile)
+            262 LOAD_CONST               9 ('\\.ypt\\b|yptool|ptfx|\\.xml\\b|emitter|effect rule|fxlist|particle')
+            264 LOAD_NAME                4 (re)
+            266 LOAD_ATTR               38 (I)
+            286 CALL                     2
+            294 STORE_NAME              21 (_ENGINE)
+
+ 50         296 PUSH_NULL
+            298 LOAD_NAME                4 (re)
+            300 LOAD_ATTR               36 (compile)
+            320 LOAD_CONST              10 ('\\.rpf\\b|packing|pack(ed)? (the )?rpf|archive')
+            322 LOAD_NAME                4 (re)
+            324 LOAD_ATTR               38 (I)
+            344 CALL                     2
+            352 STORE_NAME              22 (_PACK)
+
+ 53         354 LOAD_CONST              25 (('step_id', 'str', 'return', 'str'))
+            356 LOAD_CONST              11 (<code object label_of at 0x000001EFB8C3A2E0, file "modmaker\export_progress.py", line 53>)
+            358 MAKE_FUNCTION            4 (annotations)
+            360 STORE_NAME              23 (label_of)
+
+ 57         362 PUSH_NULL
+            364 LOAD_BUILD_CLASS
+            366 LOAD_CONST              12 (<code object Tracker at 0x000001EFB8C4CD40, file "modmaker\export_progress.py", line 57>)
+            368 MAKE_FUNCTION            0
+            370 LOAD_CONST              13 ('Tracker')
+            372 CALL                     2
+            380 STORE_NAME              24 (Tracker)
+
+173         382 PUSH_NULL
+            384 LOAD_BUILD_CLASS
+            386 LOAD_CONST              14 (<code object Ticker at 0x000001EFB8C58E30, file "modmaker\export_progress.py", line 173>)
+            388 MAKE_FUNCTION            0
+            390 LOAD_CONST              15 ('Ticker')
+            392 CALL                     2
+            400 STORE_NAME              25 (Ticker)
+
+201         402 LOAD_CONST              16 (45.0)
+            404 STORE_NAME              26 (DEFAULT_BUILD_SECS)
+
+204         406 LOAD_CONST              17 (30.0)
+            408 STORE_NAME              27 (DEFAULT_PACK_SECS)
+
+206         410 LOAD_CONST              18 ('exportTimings')
+            412 STORE_NAME              28 (TIMINGS_KEY)
+
+209         414 LOAD_CONST              26 (('secs', 'float', 'return', 'str'))
+            416 LOAD_CONST              19 (<code object clock at 0x000001EFB8C3D9B0, file "modmaker\export_progress.py", line 209>)
+            418 MAKE_FUNCTION            4 (annotations)
+            420 STORE_NAME              29 (clock)
+
+214         422 LOAD_CONST              27 (('secs', 'float', 'expected', 'Optional[float]', 'return', 'str'))
+            424 LOAD_CONST              20 (<code object pack_live at 0x000001EFB8BCD070, file "modmaker\export_progress.py", line 214>)
+            426 MAKE_FUNCTION            4 (annotations)
+            428 STORE_NAME              30 (pack_live)
+
+224         430 LOAD_CONST              28 (('saved', 'Any', 'return', 'Dict[str, float]'))
+            432 LOAD_CONST              21 (<code object load_timings at 0x000001EFB878EDB0, file "modmaker\export_progress.py", line 224>)
+            434 MAKE_FUNCTION            4 (annotations)
+            436 STORE_NAME              31 (load_timings)
+
+238         438 LOAD_CONST              29 (('step', 'str', 'text', 'str', 'return', 'str'))
+            440 LOAD_CONST              22 (<code object advance at 0x000001EFB877A5B0, file "modmaker\export_progress.py", line 238>)
+            442 MAKE_FUNCTION            4 (annotations)
+            444 STORE_NAME              32 (advance)
+
+250         446 LOAD_CONST              30 (('steps', 'str', 'return', 'str'))
+            448 LOAD_CONST              23 (<code object furthest at 0x000001EFB8BCE470, file "modmaker\export_progress.py", line 250>)
+            450 MAKE_FUNCTION            4 (annotations)
+            452 STORE_NAME              33 (furthest)
+
+255         454 LOAD_CONST              31 (('',))
+            456 LOAD_CONST              32 (('funnel_stage', 'Optional[str]', 'tracker_step', 'str', 'error_text', 'str', 'return', 'str'))
+            458 LOAD_CONST              24 (<code object failed_step at 0x000001EFB8C4CE70, file "modmaker\export_progress.py", line 255>)
+            460 MAKE_FUNCTION            5 (defaults, annotations)
+            462 STORE_NAME              34 (failed_step)
+            464 RETURN_CONST             3 (None)
+        >>  466 SWAP                     2
+            468 POP_TOP
+
+ 45         470 SWAP                     2
+            472 STORE_FAST               0 (s)
+            474 RERAISE                  0
+        >>  476 SWAP                     2
+            478 POP_TOP
+
+ 46         480 SWAP                     2
+            482 STORE_FAST               0 (s)
+            484 RERAISE                  0
+ExceptionTable:
+  110 to 132 -> 466 [2]
+  148 to 172 -> 476 [2]
+
+Disassembly of <code object label_of at 0x000001EFB8C3A2E0, file "modmaker\export_progress.py", line 53>:
+ 53           0 RESUME                   0
+
+ 54           2 LOAD_FAST                0 (step_id)
+              4 LOAD_GLOBAL              0 (_BY_ID)
+             14 CONTAINS_OP              0
+             16 POP_JUMP_IF_FALSE       12 (to 42)
+             18 LOAD_GLOBAL              0 (_BY_ID)
+             28 LOAD_FAST                0 (step_id)
+             30 BINARY_SUBSCR
+             34 LOAD_CONST               1 (1)
+             36 BINARY_SUBSCR
+             40 RETURN_VALUE
+        >>   42 LOAD_FAST                0 (step_id)
+             44 RETURN_VALUE
+
+Disassembly of <code object Tracker at 0x000001EFB8C4CD40, file "modmaker\export_progress.py", line 57>:
+ 57           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Tracker')
+              8 STORE_NAME               2 (__qualname__)
+
+ 58          10 LOAD_CONST               1 ("One export's progress. emit(event) gets every event; call from one thread (the UI thread).")
+             12 STORE_NAME               3 (__doc__)
+
+ 60          14 LOAD_CONST              13 (('emit', 'Callable[[Dict[str, Any]], None]', 'return', 'None'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB87EFB20, file "modmaker\export_progress.py", line 60>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+ 73          22 LOAD_CONST              14 (('event', 'Dict[str, Any]', 'return', 'None'))
+             24 LOAD_CONST               3 (<code object _send at 0x000001EFB87B8CB0, file "modmaker\export_progress.py", line 73>)
+             26 MAKE_FUNCTION            4 (annotations)
+             28 STORE_NAME               5 (_send)
+
+ 80          30 LOAD_CONST              15 (('step_id', 'str', 'pct', 'int', 'return', 'Dict[str, Any]'))
+             32 LOAD_CONST               4 (<code object _event at 0x000001EFB8D31F50, file "modmaker\export_progress.py", line 80>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               6 (_event)
+
+ 92          38 LOAD_CONST              16 ((None,))
+             40 LOAD_CONST              17 (('step_id', 'str', 'pct', 'Optional[int]', 'return', 'None'))
+             42 LOAD_CONST               6 (<code object to at 0x000001EFB8D0A460, file "modmaker\export_progress.py", line 92>)
+             44 MAKE_FUNCTION            5 (defaults, annotations)
+             46 STORE_NAME               7 (to)
+
+111          48 LOAD_CONST              18 (('text', 'str', 'return', 'None'))
+             50 LOAD_CONST               7 (<code object line at 0x000001EFB8779C50, file "modmaker\export_progress.py", line 111>)
+             52 MAKE_FUNCTION            4 (annotations)
+             54 STORE_NAME               8 (line)
+
+120          56 LOAD_CONST              19 (('return', 'Optional[float]'))
+             58 LOAD_CONST               8 (<code object pack_seconds at 0x000001EFB8BCE0B0, file "modmaker\export_progress.py", line 120>)
+             60 MAKE_FUNCTION            4 (annotations)
+             62 STORE_NAME               9 (pack_seconds)
+
+124          64 LOAD_CONST              20 (('return', 'None'))
+             66 LOAD_CONST               9 (<code object tick_pack at 0x000001EFB899F4C0, file "modmaker\export_progress.py", line 124>)
+             68 MAKE_FUNCTION            4 (annotations)
+             70 STORE_NAME              10 (tick_pack)
+
+141          72 LOAD_CONST              21 (('elapsed', 'float', 'expected', 'float', 'return', 'None'))
+             74 LOAD_CONST              10 (<code object tick at 0x000001EFB85391A0, file "modmaker\export_progress.py", line 141>)
+             76 MAKE_FUNCTION            4 (annotations)
+             78 STORE_NAME              11 (tick)
+
+156          80 LOAD_CONST              22 (('step_id', 'Optional[str]', 'code', 'str', 'message', 'str', 'return', 'None'))
+             82 LOAD_CONST              11 (<code object fail at 0x000001EFB87B2CC0, file "modmaker\export_progress.py", line 156>)
+             84 MAKE_FUNCTION            4 (annotations)
+             86 STORE_NAME              12 (fail)
+
+165          88 LOAD_CONST              20 (('return', 'None'))
+             90 LOAD_CONST              12 (<code object ok at 0x000001EFB8732D90, file "modmaker\export_progress.py", line 165>)
+             92 MAKE_FUNCTION            4 (annotations)
+             94 STORE_NAME              13 (ok)
+             96 RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB87EFB20, file "modmaker\export_progress.py", line 60>:
+ 60           0 RESUME                   0
+
+ 61           2 LOAD_FAST                1 (emit)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_emit)
+
+ 62          16 LOAD_CONST               1 ('')
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (step)
+
+ 63          30 LOAD_CONST               1 ('')
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (build)
+
+ 64          44 LOAD_CONST               2 (0)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (pct)
+
+ 65          58 LOAD_CONST               3 (False)
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (finished)
+
+ 66          72 BUILD_LIST               0
+             74 LOAD_FAST                0 (self)
+             76 STORE_ATTR               5 (events)
+
+ 67          86 LOAD_CONST               2 (0)
+             88 LOAD_FAST                0 (self)
+             90 STORE_ATTR               6 (_lines)
+
+ 68         100 LOAD_GLOBAL             14 (DEFAULT_PACK_SECS)
+            110 LOAD_FAST                0 (self)
+            112 STORE_ATTR               8 (pack_expected)
+
+ 69         122 LOAD_CONST               0 (None)
+            124 LOAD_FAST                0 (self)
+            126 STORE_ATTR               9 (_pack_t0)
+
+ 70         136 LOAD_CONST               2 (0)
+            138 LOAD_FAST                0 (self)
+            140 STORE_ATTR              10 (_pack_step_pct)
+
+ 71         150 LOAD_CONST               4 (-1)
+            152 LOAD_FAST                0 (self)
+            154 STORE_ATTR              11 (_pack_shown)
+            164 RETURN_CONST             0 (None)
+
+Disassembly of <code object _send at 0x000001EFB87B8CB0, file "modmaker\export_progress.py", line 73>:
+ 73           0 RESUME                   0
+
+ 74           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (events)
+             24 LOAD_ATTR                3 (NULL|self + append)
+             44 LOAD_FAST                1 (event)
+             46 CALL                     1
+             54 POP_TOP
+
+ 75          56 NOP
+
+ 76          58 LOAD_FAST                0 (self)
+             60 LOAD_ATTR                5 (NULL|self + _emit)
+             80 LOAD_FAST                1 (event)
+             82 CALL                     1
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
+        >>   94 PUSH_EXC_INFO
+
+ 77          96 LOAD_GLOBAL              6 (Exception)
+            106 CHECK_EXC_MATCH
+            108 POP_JUMP_IF_FALSE        3 (to 116)
+            110 POP_TOP
+
+ 78         112 POP_EXCEPT
+            114 RETURN_CONST             0 (None)
+
+ 77     >>  116 RERAISE                  0
+        >>  118 COPY                     3
+            120 POP_EXCEPT
+            122 RERAISE                  1
+ExceptionTable:
+  58 to 90 -> 94 [0]
+  94 to 110 -> 118 [1] lasti
+  116 to 116 -> 118 [1] lasti
+
+Disassembly of <code object _event at 0x000001EFB8D31F50, file "modmaker\export_progress.py", line 80>:
+ 80           0 RESUME                   0
+
+ 81           2 LOAD_CONST               1 ('export')
+              4 LOAD_FAST                1 (step_id)
+              6 LOAD_GLOBAL              1 (NULL + label_of)
+             16 LOAD_FAST                1 (step_id)
+             18 CALL                     1
+             26 LOAD_GLOBAL              3 (NULL + int)
+             36 LOAD_FAST                2 (pct)
+             38 CALL                     1
+
+ 82          46 LOAD_GLOBAL              4 (IDS)
+             56 LOAD_ATTR                7 (NULL|self + index)
+             76 LOAD_FAST                1 (step_id)
+             78 CALL                     1
+             86 LOAD_CONST               2 (1)
+             88 BINARY_OP                0 (+)
+             92 LOAD_GLOBAL              9 (NULL + len)
+            102 LOAD_GLOBAL              4 (IDS)
+            112 CALL                     1
+
+ 81         120 LOAD_CONST               3 (('task', 'stepId', 'label', 'pct', 'index', 'count'))
+            122 BUILD_CONST_KEY_MAP      6
+            124 STORE_FAST               3 (ev)
+
+ 83         126 LOAD_FAST                1 (step_id)
+            128 LOAD_CONST               4 ('pack')
+            130 COMPARE_OP              40 (==)
+            134 POP_JUMP_IF_FALSE      109 (to 354)
+            136 LOAD_FAST                0 (self)
+            138 LOAD_ATTR               10 (_pack_t0)
+            158 POP_JUMP_IF_NONE        97 (to 354)
+
+ 86         160 LOAD_GLOBAL             13 (NULL + max)
+            170 LOAD_CONST               5 (0)
+            172 LOAD_GLOBAL              3 (NULL + int)
+            182 LOAD_GLOBAL             15 (NULL + time)
+            192 LOAD_ATTR               16 (monotonic)
+            212 CALL                     0
+            220 LOAD_FAST                0 (self)
+            222 LOAD_ATTR               10 (_pack_t0)
+            242 BINARY_OP               10 (-)
+            246 CALL                     1
+            254 CALL                     2
+            262 STORE_FAST               4 (secs)
+
+ 87         264 LOAD_FAST                4 (secs)
+            266 LOAD_FAST                3 (ev)
+            268 LOAD_CONST               6 ('elapsed')
+            270 STORE_SUBSCR
+
+ 88         274 LOAD_FAST                0 (self)
+            276 LOAD_ATTR               18 (_pack_step_pct)
+            296 LOAD_FAST                3 (ev)
+            298 LOAD_CONST               7 ('stepPct')
+            300 STORE_SUBSCR
+
+ 89         304 LOAD_GLOBAL             21 (NULL + pack_live)
+            314 LOAD_FAST                4 (secs)
+            316 LOAD_FAST                0 (self)
+            318 LOAD_ATTR               22 (pack_expected)
+            338 CALL                     2
+            346 LOAD_FAST                3 (ev)
+            348 LOAD_CONST               8 ('live')
+            350 STORE_SUBSCR
+
+ 90     >>  354 LOAD_FAST                3 (ev)
+            356 RETURN_VALUE
+
+Disassembly of <code object to at 0x000001EFB8D0A460, file "modmaker\export_progress.py", line 92>:
+ 92           0 RESUME                   0
+
+ 94           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_TRUE        13 (to 52)
+             26 LOAD_FAST                1 (step_id)
+             28 LOAD_GLOBAL              2 (_BY_ID)
+             38 CONTAINS_OP              1
+             40 POP_JUMP_IF_TRUE         5 (to 52)
+             42 LOAD_FAST                1 (step_id)
+             44 LOAD_CONST               1 ('done')
+             46 COMPARE_OP              40 (==)
+             50 POP_JUMP_IF_FALSE        1 (to 54)
+
+ 95     >>   52 RETURN_CONST             2 (None)
+
+ 96     >>   54 LOAD_FAST                0 (self)
+             56 LOAD_ATTR                4 (step)
+             76 POP_JUMP_IF_FALSE       54 (to 186)
+             78 LOAD_GLOBAL              6 (IDS)
+             88 LOAD_ATTR                9 (NULL|self + index)
+            108 LOAD_FAST                1 (step_id)
+            110 CALL                     1
+            118 LOAD_GLOBAL              6 (IDS)
+            128 LOAD_ATTR                9 (NULL|self + index)
+            148 LOAD_FAST                0 (self)
+            150 LOAD_ATTR                4 (step)
+            170 CALL                     1
+            178 COMPARE_OP               2 (<)
+            182 POP_JUMP_IF_FALSE        1 (to 186)
+
+ 97         184 RETURN_CONST             2 (None)
+
+ 98     >>  186 LOAD_GLOBAL              2 (_BY_ID)
+            196 LOAD_FAST                1 (step_id)
+            198 BINARY_SUBSCR
+            202 UNPACK_SEQUENCE          4
+            206 STORE_FAST               3 (_id)
+            208 STORE_FAST               4 (_label)
+            210 STORE_FAST               5 (start)
+            212 STORE_FAST               6 (cap)
+
+ 99         214 LOAD_FAST                2 (pct)
+            216 POP_JUMP_IF_NOT_NONE     2 (to 222)
+            218 LOAD_FAST                5 (start)
+            220 JUMP_FORWARD            30 (to 282)
+        >>  222 LOAD_GLOBAL             11 (NULL + max)
+            232 LOAD_FAST                5 (start)
+            234 LOAD_GLOBAL             13 (NULL + min)
+            244 LOAD_FAST                6 (cap)
+            246 LOAD_GLOBAL             15 (NULL + int)
+            256 LOAD_FAST                2 (pct)
+            258 CALL                     1
+            266 CALL                     2
+            274 CALL                     2
+        >>  282 STORE_FAST               7 (want)
+
+100         284 LOAD_FAST                1 (step_id)
+            286 LOAD_FAST                0 (self)
+            288 LOAD_ATTR                4 (step)
+            308 COMPARE_OP              40 (==)
+            312 POP_JUMP_IF_FALSE       16 (to 346)
+            314 LOAD_FAST                7 (want)
+            316 LOAD_FAST                0 (self)
+            318 LOAD_ATTR               16 (pct)
+            338 COMPARE_OP              26 (<=)
+            342 POP_JUMP_IF_FALSE        1 (to 346)
+
+101         344 RETURN_CONST             2 (None)
+
+102     >>  346 LOAD_FAST                1 (step_id)
+            348 LOAD_FAST                0 (self)
+            350 LOAD_ATTR                4 (step)
+            370 COMPARE_OP              55 (!=)
+            374 POP_JUMP_IF_FALSE       52 (to 480)
+
+103         376 LOAD_CONST               3 (0)
+            378 LOAD_FAST                0 (self)
+            380 STORE_ATTR               9 (_lines)
+
+104         390 LOAD_FAST                1 (step_id)
+            392 LOAD_CONST               4 ('pack')
+            394 COMPARE_OP              40 (==)
+            398 POP_JUMP_IF_FALSE       40 (to 480)
+
+105         400 LOAD_GLOBAL             21 (NULL + time)
+            410 LOAD_ATTR               22 (monotonic)
+            430 CALL                     0
+            438 LOAD_CONST               3 (0)
+            440 LOAD_CONST               3 (0)
+            442 SWAP                     3
+            444 LOAD_FAST                0 (self)
+            446 STORE_ATTR              12 (_pack_t0)
+            456 LOAD_FAST                0 (self)
+            458 STORE_ATTR              13 (_pack_step_pct)
+            468 LOAD_FAST                0 (self)
+            470 STORE_ATTR              14 (_pack_shown)
+
+106     >>  480 LOAD_FAST                1 (step_id)
+            482 LOAD_GLOBAL             11 (NULL + max)
+            492 LOAD_FAST                0 (self)
+            494 LOAD_ATTR               16 (pct)
+            514 LOAD_FAST                7 (want)
+            516 CALL                     2
+            524 SWAP                     2
+            526 LOAD_FAST                0 (self)
+            528 STORE_ATTR               2 (step)
+            538 LOAD_FAST                0 (self)
+            540 STORE_ATTR               8 (pct)
+
+107         550 LOAD_FAST                1 (step_id)
+            552 LOAD_CONST               5 (('textures', 'engine', 'pack'))
+            554 CONTAINS_OP              0
+            556 POP_JUMP_IF_FALSE        7 (to 572)
+
+108         558 LOAD_FAST                1 (step_id)
+            560 LOAD_FAST                0 (self)
+            562 STORE_ATTR              15 (build)
+
+109     >>  572 LOAD_FAST                0 (self)
+            574 LOAD_ATTR               33 (NULL|self + _send)
+            594 LOAD_FAST                0 (self)
+            596 LOAD_ATTR               35 (NULL|self + _event)
+            616 LOAD_FAST                1 (step_id)
+            618 LOAD_FAST                0 (self)
+            620 LOAD_ATTR               16 (pct)
+            640 CALL                     2
+            648 CALL                     1
+            656 POP_TOP
+            658 RETURN_CONST             2 (None)
+
+Disassembly of <code object line at 0x000001EFB8779C50, file "modmaker\export_progress.py", line 111>:
+111           0 RESUME                   0
+
+113           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+114          26 RETURN_CONST             1 (None)
+
+115     >>   28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                3 (NULL|self + to)
+             50 LOAD_GLOBAL              5 (NULL + advance)
+             60 LOAD_FAST                0 (self)
+             62 LOAD_ATTR                6 (step)
+             82 LOAD_FAST                1 (text)
+             84 CALL                     2
+             92 CALL                     1
+            100 POP_TOP
+
+116         102 LOAD_FAST                0 (self)
+            104 COPY                     1
+            106 LOAD_ATTR                8 (_lines)
+            126 LOAD_CONST               2 (1)
+            128 BINARY_OP               13 (+=)
+            132 SWAP                     2
+            134 STORE_ATTR               4 (_lines)
+
+117         144 LOAD_GLOBAL             10 (_BY_ID)
+            154 LOAD_FAST                0 (self)
+            156 LOAD_ATTR                6 (step)
+            176 BINARY_SUBSCR
+            180 UNPACK_SEQUENCE          4
+            184 STORE_FAST               2 (_id)
+            186 STORE_FAST               3 (_label)
+            188 STORE_FAST               4 (start)
+            190 STORE_FAST               5 (cap)
+
+118         192 LOAD_FAST                0 (self)
+            194 LOAD_ATTR                3 (NULL|self + to)
+            214 LOAD_FAST                0 (self)
+            216 LOAD_ATTR                6 (step)
+            236 LOAD_FAST                4 (start)
+            238 LOAD_FAST                0 (self)
+            240 LOAD_ATTR                8 (_lines)
+            260 LOAD_CONST               3 (2)
+            262 BINARY_OP                5 (*)
+            266 BINARY_OP                0 (+)
+            270 CALL                     2
+            278 POP_TOP
+            280 RETURN_CONST             1 (None)
+
+Disassembly of <code object pack_seconds at 0x000001EFB8BCE0B0, file "modmaker\export_progress.py", line 120>:
+120           0 RESUME                   0
+
+122           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_pack_t0)
+             24 POP_JUMP_IF_NOT_NONE     2 (to 30)
+             26 LOAD_CONST               1 (None)
+             28 RETURN_VALUE
+        >>   30 LOAD_GLOBAL              3 (NULL + max)
+             40 LOAD_CONST               2 (0.0)
+             42 LOAD_GLOBAL              5 (NULL + time)
+             52 LOAD_ATTR                6 (monotonic)
+             72 CALL                     0
+             80 LOAD_FAST                0 (self)
+             82 LOAD_ATTR                0 (_pack_t0)
+            102 BINARY_OP               10 (-)
+            106 CALL                     2
+            114 RETURN_VALUE
+
+Disassembly of <code object tick_pack at 0x000001EFB899F4C0, file "modmaker\export_progress.py", line 124>:
+124           0 RESUME                   0
+
+127           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_TRUE        27 (to 80)
+             26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                2 (step)
+             48 LOAD_CONST               1 ('pack')
+             50 COMPARE_OP              55 (!=)
+             54 POP_JUMP_IF_TRUE        12 (to 80)
+             56 LOAD_FAST                0 (self)
+             58 LOAD_ATTR                4 (_pack_t0)
+             78 POP_JUMP_IF_NOT_NONE     1 (to 82)
+
+128     >>   80 RETURN_CONST             2 (None)
+
+129     >>   82 LOAD_GLOBAL              7 (NULL + time)
+             92 LOAD_ATTR                8 (monotonic)
+            112 CALL                     0
+            120 LOAD_FAST                0 (self)
+            122 LOAD_ATTR                4 (_pack_t0)
+            142 BINARY_OP               10 (-)
+            146 STORE_FAST               1 (secs)
+
+130         148 LOAD_CONST               3 (1)
+            150 LOAD_GLOBAL             11 (NULL + math)
+            160 LOAD_ATTR               12 (exp)
+            180 LOAD_CONST               4 (-2.2)
+            182 LOAD_FAST                1 (secs)
+            184 BINARY_OP                5 (*)
+            188 LOAD_GLOBAL             15 (NULL + max)
+            198 LOAD_CONST               5 (1.0)
+            200 LOAD_GLOBAL             17 (NULL + float)
+            210 LOAD_FAST                0 (self)
+            212 LOAD_ATTR               18 (pack_expected)
+            232 CALL                     1
+            240 CALL                     2
+            248 BINARY_OP               11 (/)
+            252 CALL                     1
+            260 BINARY_OP               10 (-)
+            264 STORE_FAST               2 (frac)
+
+131         266 LOAD_GLOBAL             21 (NULL + min)
+            276 LOAD_CONST               6 (95)
+            278 LOAD_GLOBAL             23 (NULL + int)
+            288 LOAD_CONST               7 (100)
+            290 LOAD_FAST                2 (frac)
+            292 BINARY_OP                5 (*)
+            296 CALL                     1
+            304 CALL                     2
+            312 STORE_FAST               3 (step_pct)
+
+132         314 LOAD_GLOBAL             24 (_BY_ID)
+            324 LOAD_CONST               1 ('pack')
+            326 BINARY_SUBSCR
+            330 UNPACK_SEQUENCE          4
+            334 STORE_FAST               4 (_id)
+            336 STORE_FAST               5 (_label)
+            338 STORE_FAST               6 (start)
+            340 STORE_FAST               7 (cap)
+
+133         342 LOAD_FAST                6 (start)
+            344 LOAD_GLOBAL             23 (NULL + int)
+            354 LOAD_FAST                7 (cap)
+            356 LOAD_FAST                6 (start)
+            358 BINARY_OP               10 (-)
+            362 LOAD_FAST                2 (frac)
+            364 BINARY_OP                5 (*)
+            368 CALL                     1
+            376 BINARY_OP                0 (+)
+            380 STORE_FAST               8 (pct)
+
+134         382 LOAD_FAST                3 (step_pct)
+            384 LOAD_FAST                0 (self)
+            386 LOAD_ATTR               26 (_pack_step_pct)
+            406 COMPARE_OP              26 (<=)
+            410 POP_JUMP_IF_FALSE       25 (to 462)
+            412 LOAD_GLOBAL             23 (NULL + int)
+            422 LOAD_FAST                1 (secs)
+            424 CALL                     1
+            432 LOAD_FAST                0 (self)
+            434 LOAD_ATTR               28 (_pack_shown)
+            454 COMPARE_OP              40 (==)
+            458 POP_JUMP_IF_FALSE        1 (to 462)
+
+135         460 RETURN_CONST             2 (None)
+
+136     >>  462 LOAD_GLOBAL             15 (NULL + max)
+            472 LOAD_FAST                0 (self)
+            474 LOAD_ATTR               26 (_pack_step_pct)
+            494 LOAD_FAST                3 (step_pct)
+            496 CALL                     2
+            504 LOAD_FAST                0 (self)
+            506 STORE_ATTR              13 (_pack_step_pct)
+
+137         516 LOAD_GLOBAL             23 (NULL + int)
+            526 LOAD_FAST                1 (secs)
+            528 CALL                     1
+            536 LOAD_FAST                0 (self)
+            538 STORE_ATTR              14 (_pack_shown)
+
+138         548 LOAD_GLOBAL             15 (NULL + max)
+            558 LOAD_FAST                0 (self)
+            560 LOAD_ATTR               30 (pct)
+            580 LOAD_GLOBAL             21 (NULL + min)
+            590 LOAD_FAST                7 (cap)
+            592 LOAD_FAST                8 (pct)
+            594 CALL                     2
+            602 CALL                     2
+            610 LOAD_FAST                0 (self)
+            612 STORE_ATTR              15 (pct)
+
+139         622 LOAD_FAST                0 (self)
+            624 LOAD_ATTR               33 (NULL|self + _send)
+            644 LOAD_FAST                0 (self)
+            646 LOAD_ATTR               35 (NULL|self + _event)
+            666 LOAD_CONST               1 ('pack')
+            668 LOAD_FAST                0 (self)
+            670 LOAD_ATTR               30 (pct)
+            690 CALL                     2
+            698 CALL                     1
+            706 POP_TOP
+            708 RETURN_CONST             2 (None)
+
+Disassembly of <code object tick at 0x000001EFB85391A0, file "modmaker\export_progress.py", line 141>:
+141           0 RESUME                   0
+
+144           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (step)
+             24 LOAD_CONST               1 ('pack')
+             26 COMPARE_OP              40 (==)
+             30 POP_JUMP_IF_FALSE       17 (to 66)
+
+145          32 LOAD_FAST                0 (self)
+             34 LOAD_ATTR                3 (NULL|self + tick_pack)
+             54 CALL                     0
+             62 POP_TOP
+
+146          64 RETURN_CONST             2 (None)
+
+147     >>   66 LOAD_FAST                0 (self)
+             68 LOAD_ATTR                4 (finished)
+             88 POP_JUMP_IF_TRUE        14 (to 118)
+             90 LOAD_FAST                0 (self)
+             92 LOAD_ATTR                0 (step)
+            112 LOAD_CONST               3 (('textures', 'engine'))
+            114 CONTAINS_OP              1
+            116 POP_JUMP_IF_FALSE        1 (to 120)
+
+148     >>  118 RETURN_CONST             2 (None)
+
+149     >>  120 LOAD_GLOBAL              7 (NULL + max)
+            130 LOAD_CONST               4 (0.0)
+            132 LOAD_GLOBAL              9 (NULL + float)
+            142 LOAD_FAST                1 (elapsed)
+            144 CALL                     1
+            152 CALL                     2
+            160 LOAD_GLOBAL              7 (NULL + max)
+            170 LOAD_CONST               5 (1.0)
+            172 LOAD_GLOBAL              9 (NULL + float)
+            182 LOAD_FAST                2 (expected)
+            184 CALL                     1
+            192 CALL                     2
+            200 BINARY_OP               11 (/)
+            204 STORE_FAST               3 (frac)
+
+150         206 LOAD_FAST                3 (frac)
+            208 LOAD_CONST               6 (0.35)
+            210 COMPARE_OP               2 (<)
+            214 POP_JUMP_IF_FALSE       52 (to 320)
+            216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR                0 (step)
+            238 LOAD_CONST               7 ('textures')
+            240 COMPARE_OP              40 (==)
+            244 POP_JUMP_IF_FALSE       37 (to 320)
+
+151         246 LOAD_FAST                0 (self)
+            248 LOAD_ATTR               11 (NULL|self + to)
+            268 LOAD_CONST               7 ('textures')
+            270 LOAD_CONST               8 (5)
+            272 LOAD_GLOBAL             13 (NULL + int)
+            282 LOAD_FAST                3 (frac)
+            284 LOAD_CONST               6 (0.35)
+            286 BINARY_OP               11 (/)
+            290 LOAD_CONST               9 (30)
+            292 BINARY_OP                5 (*)
+            296 CALL                     1
+            304 BINARY_OP                0 (+)
+            308 CALL                     2
+            316 POP_TOP
+            318 RETURN_CONST             2 (None)
+
+153     >>  320 LOAD_FAST                3 (frac)
+            322 LOAD_CONST               6 (0.35)
+            324 COMPARE_OP              68 (>)
+            328 POP_JUMP_IF_FALSE        8 (to 346)
+            330 LOAD_FAST                3 (frac)
+            332 LOAD_CONST               6 (0.35)
+            334 BINARY_OP               10 (-)
+            338 LOAD_CONST              10 (0.65)
+            340 BINARY_OP               11 (/)
+            344 JUMP_FORWARD             1 (to 348)
+        >>  346 LOAD_CONST               4 (0.0)
+        >>  348 STORE_FAST               4 (over)
+
+154         350 LOAD_FAST                0 (self)
+            352 LOAD_ATTR               11 (NULL|self + to)
+            372 LOAD_CONST              11 ('engine')
+            374 LOAD_CONST              12 (36)
+            376 LOAD_GLOBAL             13 (NULL + int)
+            386 LOAD_CONST              13 (43)
+            388 LOAD_CONST              14 (1)
+            390 LOAD_GLOBAL             15 (NULL + math)
+            400 LOAD_ATTR               16 (exp)
+            420 LOAD_CONST              15 (-2.2)
+            422 LOAD_FAST                4 (over)
+            424 BINARY_OP                5 (*)
+            428 CALL                     1
+            436 BINARY_OP               10 (-)
+            440 BINARY_OP                5 (*)
+            444 CALL                     1
+            452 BINARY_OP                0 (+)
+            456 CALL                     2
+            464 POP_TOP
+            466 RETURN_CONST             2 (None)
+
+Disassembly of <code object fail at 0x000001EFB87B2CC0, file "modmaker\export_progress.py", line 156>:
+156           0 RESUME                   0
+
+157           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+158          26 RETURN_CONST             0 (None)
+
+159     >>   28 LOAD_FAST                1 (step_id)
+             30 LOAD_GLOBAL              2 (_BY_ID)
+             40 CONTAINS_OP              0
+             42 POP_JUMP_IF_FALSE        2 (to 48)
+             44 LOAD_FAST                1 (step_id)
+             46 JUMP_FORWARD            15 (to 78)
+        >>   48 LOAD_FAST                0 (self)
+             50 LOAD_ATTR                4 (step)
+             70 COPY                     1
+             72 POP_JUMP_IF_TRUE         2 (to 78)
+             74 POP_TOP
+             76 LOAD_CONST               1 ('check')
+        >>   78 STORE_FAST               4 (failed)
+
+160          80 LOAD_CONST               2 (True)
+             82 LOAD_FAST                0 (self)
+             84 STORE_ATTR               0 (finished)
+
+161          94 LOAD_FAST                0 (self)
+             96 LOAD_ATTR                7 (NULL|self + _send)
+            116 LOAD_GLOBAL              9 (NULL + dict)
+            126 LOAD_FAST                0 (self)
+            128 LOAD_ATTR               11 (NULL|self + _event)
+            148 LOAD_CONST               3 ('done')
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR               12 (pct)
+            172 CALL                     2
+            180 LOAD_CONST               4 (False)
+
+162         182 LOAD_FAST                4 (failed)
+            184 LOAD_FAST                4 (failed)
+            186 LOAD_CONST               3 ('done')
+            188 COMPARE_OP              40 (==)
+            192 POP_JUMP_IF_FALSE        2 (to 198)
+            194 LOAD_CONST               5 ('Saving the pack')
+            196 JUMP_FORWARD            10 (to 218)
+        >>  198 LOAD_GLOBAL             15 (NULL + label_of)
+            208 LOAD_FAST                4 (failed)
+            210 CALL                     1
+        >>  218 LOAD_GLOBAL             17 (NULL + str)
+            228 LOAD_FAST                2 (code)
+            230 COPY                     1
+            232 POP_JUMP_IF_TRUE         2 (to 238)
+            234 POP_TOP
+            236 LOAD_CONST               6 ('export_failed')
+        >>  238 CALL                     1
+
+163         246 LOAD_GLOBAL             17 (NULL + str)
+            256 LOAD_FAST                3 (message)
+            258 COPY                     1
+            260 POP_JUMP_IF_TRUE         2 (to 266)
+            262 POP_TOP
+            264 LOAD_CONST               7 ('The export stopped.')
+        >>  266 CALL                     1
+
+162         274 LOAD_CONST               8 (('stepId', 'label', 'code', 'message'))
+            276 BUILD_CONST_KEY_MAP      4
+
+161         278 KW_NAMES                 9 (('ok', 'error'))
+            280 CALL                     3
+            288 CALL                     1
+            296 POP_TOP
+            298 RETURN_CONST             0 (None)
+
+Disassembly of <code object ok at 0x000001EFB8732D90, file "modmaker\export_progress.py", line 165>:
+165           0 RESUME                   0
+
+166           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+167          26 RETURN_CONST             0 (None)
+
+168     >>   28 LOAD_CONST               1 (True)
+             30 LOAD_FAST                0 (self)
+             32 STORE_ATTR               0 (finished)
+
+169          42 LOAD_CONST               2 (100)
+             44 LOAD_FAST                0 (self)
+             46 STORE_ATTR               1 (pct)
+
+170          56 LOAD_FAST                0 (self)
+             58 LOAD_ATTR                5 (NULL|self + _send)
+             78 LOAD_GLOBAL              7 (NULL + dict)
+             88 LOAD_FAST                0 (self)
+             90 LOAD_ATTR                9 (NULL|self + _event)
+            110 LOAD_CONST               3 ('done')
+            112 LOAD_CONST               2 (100)
+            114 CALL                     2
+            122 LOAD_CONST               1 (True)
+            124 KW_NAMES                 4 (('ok',))
+            126 CALL                     2
+            134 CALL                     1
+            142 POP_TOP
+            144 RETURN_CONST             0 (None)
+
+Disassembly of <code object Ticker at 0x000001EFB8C58E30, file "modmaker\export_progress.py", line 173>:
+173           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Ticker')
+              8 STORE_NAME               2 (__qualname__)
+
+174          10 LOAD_CONST               1 ('Posts tracker.tick(elapsed, expected) every `interval` seconds (0.5 s) on a daemon thread until stop().')
+             12 STORE_NAME               3 (__doc__)
+
+177          14 NOP
+
+176          16 LOAD_CONST               7 ((0.5,))
+
+177          18 NOP
+
+176          20 NOP
+
+177          22 NOP
+
+176          24 LOAD_CONST               8 (('post', 'Callable[[Callable[[], None]], None]', 'tracker', 'Tracker', 'expected', 'float', 'interval', 'float', 'return', 'None'))
+             26 LOAD_CONST               2 (<code object __init__ at 0x000001EFB872FC50, file "modmaker\export_progress.py", line 176>)
+             28 MAKE_FUNCTION            5 (defaults, annotations)
+             30 STORE_NAME               4 (__init__)
+
+183          32 LOAD_CONST               9 (('return', "'Ticker'"))
+             34 LOAD_CONST               3 (<code object start at 0x000001EFB8772D30, file "modmaker\export_progress.py", line 183>)
+             36 MAKE_FUNCTION            4 (annotations)
+             38 STORE_NAME               5 (start)
+
+189          40 LOAD_CONST              10 (('return', 'None'))
+             42 LOAD_CONST               4 (<code object _run at 0x000001EFB87B2AD0, file "modmaker\export_progress.py", line 189>)
+             44 MAKE_FUNCTION            4 (annotations)
+             46 STORE_NAME               6 (_run)
+
+197          48 LOAD_CONST              10 (('return', 'None'))
+             50 LOAD_CONST               5 (<code object stop at 0x000001EFB8C58830, file "modmaker\export_progress.py", line 197>)
+             52 MAKE_FUNCTION            4 (annotations)
+             54 STORE_NAME               7 (stop)
+             56 RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB872FC50, file "modmaker\export_progress.py", line 176>:
+176           0 RESUME                   0
+
+178           2 LOAD_FAST                1 (post)
+              4 LOAD_FAST                2 (tracker)
+              6 LOAD_GLOBAL              1 (NULL + float)
+             16 LOAD_FAST                3 (expected)
+             18 CALL                     1
+             26 LOAD_GLOBAL              1 (NULL + float)
+             36 LOAD_FAST                4 (interval)
+             38 CALL                     1
+             46 BUILD_TUPLE              4
+             48 UNPACK_SEQUENCE          4
+             52 LOAD_FAST                0 (self)
+             54 STORE_ATTR               1 (post)
+             64 LOAD_FAST                0 (self)
+             66 STORE_ATTR               2 (tracker)
+             76 LOAD_FAST                0 (self)
+             78 STORE_ATTR               3 (expected)
+             88 LOAD_FAST                0 (self)
+             90 STORE_ATTR               4 (interval)
+
+179         100 LOAD_GLOBAL             11 (NULL + threading)
+            110 LOAD_ATTR               12 (Event)
+            130 CALL                     0
+            138 LOAD_FAST                0 (self)
+            140 STORE_ATTR               7 (_stop)
+
+180         150 LOAD_GLOBAL             17 (NULL + time)
+            160 LOAD_ATTR               18 (monotonic)
+            180 CALL                     0
+            188 LOAD_FAST                0 (self)
+            190 STORE_ATTR              10 (_t0)
+
+181         200 LOAD_CONST               0 (None)
+            202 LOAD_FAST                0 (self)
+            204 STORE_ATTR              11 (_thread)
+            214 RETURN_CONST             0 (None)
+
+Disassembly of <code object start at 0x000001EFB8772D30, file "modmaker\export_progress.py", line 183>:
+183           0 RESUME                   0
+
+184           2 LOAD_GLOBAL              1 (NULL + time)
+             12 LOAD_ATTR                2 (monotonic)
+             32 CALL                     0
+             40 LOAD_FAST                0 (self)
+             42 STORE_ATTR               2 (_t0)
+
+185          52 LOAD_GLOBAL              7 (NULL + threading)
+             62 LOAD_ATTR                8 (Thread)
+             82 LOAD_FAST                0 (self)
+             84 LOAD_ATTR               10 (_run)
+            104 LOAD_CONST               1 ('export-progress')
+            106 LOAD_CONST               2 (True)
+            108 KW_NAMES                 3 (('target', 'name', 'daemon'))
+            110 CALL                     3
+            118 LOAD_FAST                0 (self)
+            120 STORE_ATTR               6 (_thread)
+
+186         130 LOAD_FAST                0 (self)
+            132 LOAD_ATTR               12 (_thread)
+            152 LOAD_ATTR               15 (NULL|self + start)
+            172 CALL                     0
+            180 POP_TOP
+
+187         182 LOAD_FAST                0 (self)
+            184 RETURN_VALUE
+
+Disassembly of <code object _run at 0x000001EFB87B2AD0, file "modmaker\export_progress.py", line 189>:
+              0 MAKE_CELL                0 (self)
+
+189           2 RESUME                   0
+
+190           4 LOAD_DEREF               0 (self)
+              6 LOAD_ATTR                0 (_stop)
+             26 LOAD_ATTR                3 (NULL|self + wait)
+             46 LOAD_DEREF               0 (self)
+             48 LOAD_ATTR                4 (interval)
+             68 CALL                     1
+             76 POP_JUMP_IF_TRUE        95 (to 268)
+
+191     >>   78 LOAD_GLOBAL              7 (NULL + time)
+             88 LOAD_ATTR                8 (monotonic)
+            108 CALL                     0
+            116 LOAD_DEREF               0 (self)
+            118 LOAD_ATTR               10 (_t0)
+            138 BINARY_OP               10 (-)
+            142 STORE_FAST               1 (elapsed)
+
+192         144 NOP
+
+193         146 LOAD_DEREF               0 (self)
+            148 LOAD_ATTR               13 (NULL|self + post)
+            168 LOAD_FAST                1 (elapsed)
+            170 BUILD_TUPLE              1
+            172 LOAD_CLOSURE             0 (self)
+            174 BUILD_TUPLE              1
+            176 LOAD_CONST               1 (<code object <lambda> at 0x000001EFB8C3DCE0, file "modmaker\export_progress.py", line 193>)
+            178 MAKE_FUNCTION            9 (defaults, closure)
+            180 CALL                     1
+            188 POP_TOP
+
+190         190 LOAD_DEREF               0 (self)
+            192 LOAD_ATTR                0 (_stop)
+            212 LOAD_ATTR                3 (NULL|self + wait)
+            232 LOAD_DEREF               0 (self)
+            234 LOAD_ATTR                4 (interval)
+            254 CALL                     1
+            262 POP_JUMP_IF_TRUE         1 (to 266)
+            264 JUMP_BACKWARD           94 (to 78)
+        >>  266 RETURN_CONST             0 (None)
+        >>  268 RETURN_CONST             0 (None)
+        >>  270 PUSH_EXC_INFO
+
+194         272 LOAD_GLOBAL             14 (Exception)
+            282 CHECK_EXC_MATCH
+            284 POP_JUMP_IF_FALSE        3 (to 292)
+            286 POP_TOP
+
+195         288 POP_EXCEPT
+            290 RETURN_CONST             0 (None)
+
+194     >>  292 RERAISE                  0
+        >>  294 COPY                     3
+            296 POP_EXCEPT
+            298 RERAISE                  1
+ExceptionTable:
+  146 to 188 -> 270 [0]
+  270 to 286 -> 294 [1] lasti
+  292 to 292 -> 294 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8C3DCE0, file "modmaker\export_progress.py", line 193>:
+              0 COPY_FREE_VARS           1
+
+193           2 RESUME                   0
+              4 LOAD_DEREF               1 (self)
+              6 LOAD_ATTR                0 (tracker)
+             26 LOAD_ATTR                3 (NULL|self + tick)
+             46 LOAD_FAST                0 (e)
+             48 LOAD_DEREF               1 (self)
+             50 LOAD_ATTR                4 (expected)
+             70 CALL                     2
+             78 RETURN_VALUE
+
+Disassembly of <code object stop at 0x000001EFB8C58830, file "modmaker\export_progress.py", line 197>:
+197           0 RESUME                   0
+
+198           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_stop)
+             24 LOAD_ATTR                3 (NULL|self + set)
+             44 CALL                     0
+             52 POP_TOP
+             54 RETURN_CONST             0 (None)
+
+Disassembly of <code object clock at 0x000001EFB8C3D9B0, file "modmaker\export_progress.py", line 209>:
+209           0 RESUME                   0
+
+210           2 LOAD_GLOBAL              1 (NULL + max)
+             12 LOAD_CONST               1 (0)
+             14 LOAD_GLOBAL              3 (NULL + int)
+             24 LOAD_FAST                0 (secs)
+             26 CALL                     1
+             34 CALL                     2
+             42 STORE_FAST               1 (s)
+
+211          44 LOAD_FAST                1 (s)
+             46 LOAD_CONST               2 (60)
+             48 BINARY_OP                2 (//)
+             52 FORMAT_VALUE             0
+             54 LOAD_CONST               3 (':')
+             56 LOAD_FAST                1 (s)
+             58 LOAD_CONST               2 (60)
+             60 BINARY_OP                6 (%)
+             64 LOAD_CONST               4 ('02d')
+             66 FORMAT_VALUE             4 (with format)
+             68 BUILD_STRING             3
+             70 RETURN_VALUE
+
+Disassembly of <code object pack_live at 0x000001EFB8BCD070, file "modmaker\export_progress.py", line 214>:
+214           0 RESUME                   0
+
+216           2 LOAD_CONST               1 ('Packing the rpf · ')
+              4 LOAD_GLOBAL              1 (NULL + clock)
+             14 LOAD_FAST                0 (secs)
+             16 CALL                     1
+             24 FORMAT_VALUE             0
+             26 BUILD_STRING             2
+             28 STORE_FAST               2 (text)
+
+217          30 LOAD_FAST                1 (expected)
+             32 POP_JUMP_IF_FALSE       30 (to 94)
+             34 LOAD_FAST                1 (expected)
+             36 LOAD_CONST               2 (2)
+             38 COMPARE_OP              92 (>=)
+             42 POP_JUMP_IF_FALSE       25 (to 94)
+             44 LOAD_FAST                0 (secs)
+             46 LOAD_FAST                1 (expected)
+             48 COMPARE_OP               2 (<)
+             52 POP_JUMP_IF_FALSE       20 (to 94)
+
+218          54 LOAD_FAST                2 (text)
+             56 LOAD_CONST               3 (' (last build took about ')
+             58 LOAD_GLOBAL              1 (NULL + clock)
+             68 LOAD_FAST                1 (expected)
+             70 CALL                     1
+             78 FORMAT_VALUE             0
+             80 LOAD_CONST               4 (')')
+             82 BUILD_STRING             3
+             84 BINARY_OP               13 (+=)
+             88 STORE_FAST               2 (text)
+
+221          90 LOAD_FAST                2 (text)
+             92 RETURN_VALUE
+
+219     >>   94 LOAD_FAST                1 (expected)
+             96 POP_JUMP_IF_FALSE       10 (to 118)
+             98 LOAD_FAST                0 (secs)
+            100 LOAD_FAST                1 (expected)
+            102 COMPARE_OP              92 (>=)
+            106 POP_JUMP_IF_FALSE        5 (to 118)
+
+220         108 LOAD_FAST                2 (text)
+            110 LOAD_CONST               5 (" (still packing, ModMaker hasn't frozen)")
+            112 BINARY_OP               13 (+=)
+            116 STORE_FAST               2 (text)
+
+221     >>  118 LOAD_FAST                2 (text)
+            120 RETURN_VALUE
+
+Disassembly of <code object load_timings at 0x000001EFB878EDB0, file "modmaker\export_progress.py", line 224>:
+224           0 RESUME                   0
+
+226           2 BUILD_MAP                0
+              4 STORE_FAST               1 (out)
+
+227           6 LOAD_GLOBAL              1 (NULL + isinstance)
+             16 LOAD_FAST                0 (saved)
+             18 LOAD_GLOBAL              2 (dict)
+             28 CALL                     2
+             36 POP_JUMP_IF_FALSE       86 (to 210)
+
+228          38 LOAD_CONST               1 (('build', 'pack'))
+             40 GET_ITER
+        >>   42 FOR_ITER                81 (to 208)
+             46 STORE_FAST               2 (k)
+
+229          48 NOP
+
+230          50 LOAD_GLOBAL              5 (NULL + float)
+             60 LOAD_FAST                0 (saved)
+             62 LOAD_ATTR                7 (NULL|self + get)
+             82 LOAD_FAST                2 (k)
+             84 CALL                     1
+             92 CALL                     1
+            100 STORE_FAST               3 (v)
+
+233         102 LOAD_GLOBAL             13 (NULL + math)
+            112 LOAD_ATTR               14 (isfinite)
+            132 LOAD_FAST                3 (v)
+            134 CALL                     1
+            142 POP_JUMP_IF_TRUE         1 (to 146)
+            144 JUMP_BACKWARD           52 (to 42)
+        >>  146 LOAD_CONST               2 (1.0)
+            148 LOAD_FAST                3 (v)
+            150 SWAP                     2
+            152 COPY                     2
+            154 COMPARE_OP              26 (<=)
+            158 POP_JUMP_IF_FALSE        6 (to 172)
+            160 LOAD_CONST               3 (900.0)
+            162 COMPARE_OP              26 (<=)
+            166 POP_JUMP_IF_TRUE         1 (to 170)
+            168 JUMP_BACKWARD           64 (to 42)
+        >>  170 JUMP_FORWARD             2 (to 176)
+        >>  172 POP_TOP
+            174 JUMP_BACKWARD           67 (to 42)
+
+234     >>  176 LOAD_GLOBAL             17 (NULL + round)
+            186 LOAD_FAST                3 (v)
+            188 LOAD_CONST               4 (1)
+            190 CALL                     2
+            198 LOAD_FAST                1 (out)
+            200 LOAD_FAST                2 (k)
+            202 STORE_SUBSCR
+            206 JUMP_BACKWARD           83 (to 42)
+
+228     >>  208 END_FOR
+
+235     >>  210 LOAD_FAST                1 (out)
+            212 RETURN_VALUE
+        >>  214 PUSH_EXC_INFO
+
+231         216 LOAD_GLOBAL              8 (TypeError)
+            226 LOAD_GLOBAL             10 (ValueError)
+            236 BUILD_TUPLE              2
+            238 CHECK_EXC_MATCH
+            240 POP_JUMP_IF_FALSE        3 (to 248)
+            242 POP_TOP
+
+232         244 POP_EXCEPT
+            246 JUMP_BACKWARD          103 (to 42)
+
+231     >>  248 RERAISE                  0
+        >>  250 COPY                     3
+            252 POP_EXCEPT
+            254 RERAISE                  1
+ExceptionTable:
+  50 to 100 -> 214 [1]
+  214 to 242 -> 250 [2] lasti
+  248 to 248 -> 250 [2] lasti
+
+Disassembly of <code object advance at 0x000001EFB877A5B0, file "modmaker\export_progress.py", line 238>:
+238           0 RESUME                   0
+
+240           2 LOAD_FAST                0 (step)
+              4 LOAD_CONST               1 (('textures', 'engine', 'pack'))
+              6 CONTAINS_OP              0
+              8 POP_JUMP_IF_FALSE        2 (to 14)
+             10 LOAD_FAST                0 (step)
+             12 JUMP_FORWARD             1 (to 16)
+        >>   14 LOAD_CONST               2 ('textures')
+        >>   16 STORE_FAST               2 (now)
+
+241          18 LOAD_GLOBAL              0 (_PACK)
+             28 LOAD_ATTR                3 (NULL|self + search)
+             48 LOAD_FAST                1 (text)
+             50 COPY                     1
+             52 POP_JUMP_IF_TRUE         2 (to 58)
+             54 POP_TOP
+             56 LOAD_CONST               3 ('')
+        >>   58 CALL                     1
+             66 POP_JUMP_IF_FALSE        3 (to 74)
+
+242          68 LOAD_CONST               4 ('pack')
+             70 STORE_FAST               3 (want)
+             72 JUMP_FORWARD            55 (to 184)
+
+243     >>   74 LOAD_GLOBAL              4 (_ENGINE)
+             84 LOAD_ATTR                3 (NULL|self + search)
+            104 LOAD_FAST                1 (text)
+            106 COPY                     1
+            108 POP_JUMP_IF_TRUE         2 (to 114)
+            110 POP_TOP
+            112 LOAD_CONST               3 ('')
+        >>  114 CALL                     1
+            122 POP_JUMP_IF_FALSE       28 (to 180)
+            124 LOAD_GLOBAL              6 (_TEXTURE)
+            134 LOAD_ATTR                3 (NULL|self + search)
+            154 LOAD_FAST                1 (text)
+            156 COPY                     1
+            158 POP_JUMP_IF_TRUE         2 (to 164)
+            160 POP_TOP
+            162 LOAD_CONST               3 ('')
+        >>  164 CALL                     1
+            172 POP_JUMP_IF_TRUE         3 (to 180)
+
+244         174 LOAD_CONST               5 ('engine')
+            176 STORE_FAST               3 (want)
+            178 JUMP_FORWARD             2 (to 184)
+
+246     >>  180 LOAD_FAST                2 (now)
+            182 STORE_FAST               3 (want)
+
+247     >>  184 LOAD_GLOBAL              8 (IDS)
+            194 LOAD_ATTR               11 (NULL|self + index)
+            214 LOAD_FAST                3 (want)
+            216 CALL                     1
+            224 LOAD_GLOBAL              8 (IDS)
+            234 LOAD_ATTR               11 (NULL|self + index)
+            254 LOAD_FAST                2 (now)
+            256 CALL                     1
+            264 COMPARE_OP              68 (>)
+            268 POP_JUMP_IF_FALSE        2 (to 274)
+            270 LOAD_FAST                3 (want)
+            272 RETURN_VALUE
+        >>  274 LOAD_FAST                2 (now)
+            276 RETURN_VALUE
+
+Disassembly of <code object furthest at 0x000001EFB8BCE470, file "modmaker\export_progress.py", line 250>:
+250           0 RESUME                   0
+
+251           2 LOAD_FAST                0 (steps)
+              4 GET_ITER
+              6 LOAD_FAST_AND_CLEAR      1 (s)
+              8 SWAP                     2
+             10 BUILD_LIST               0
+             12 SWAP                     2
+        >>   14 FOR_ITER                13 (to 44)
+             18 STORE_FAST               1 (s)
+             20 LOAD_FAST                1 (s)
+             22 LOAD_GLOBAL              0 (_BY_ID)
+             32 CONTAINS_OP              0
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+             36 JUMP_BACKWARD           12 (to 14)
+        >>   38 LOAD_FAST                1 (s)
+             40 LIST_APPEND              2
+             42 JUMP_BACKWARD           15 (to 14)
+        >>   44 END_FOR
+             46 STORE_FAST               2 (known)
+             48 STORE_FAST               1 (s)
+
+252          50 LOAD_FAST                2 (known)
+             52 POP_JUMP_IF_FALSE       27 (to 108)
+             54 LOAD_GLOBAL              3 (NULL + max)
+             64 LOAD_FAST                2 (known)
+             66 LOAD_GLOBAL              4 (IDS)
+             76 LOAD_ATTR                6 (index)
+             96 KW_NAMES                 1 (('key',))
+             98 CALL                     2
+            106 RETURN_VALUE
+        >>  108 LOAD_CONST               2 ('')
+            110 RETURN_VALUE
+        >>  112 SWAP                     2
+            114 POP_TOP
+
+251         116 SWAP                     2
+            118 STORE_FAST               1 (s)
+            120 RERAISE                  0
+ExceptionTable:
+  10 to 34 -> 112 [2]
+  38 to 44 -> 112 [2]
+
+Disassembly of <code object failed_step at 0x000001EFB8C4CE70, file "modmaker\export_progress.py", line 255>:
+255           0 RESUME                   0
+
+258           2 LOAD_FAST                0 (funnel_stage)
+              4 LOAD_CONST               1 ('build')
+              6 COMPARE_OP              40 (==)
+             10 POP_JUMP_IF_FALSE       32 (to 76)
+
+259          12 LOAD_FAST                2 (error_text)
+             14 POP_JUMP_IF_FALSE       22 (to 60)
+             16 LOAD_GLOBAL              0 (_TEXTURE)
+             26 LOAD_ATTR                3 (NULL|self + search)
+             46 LOAD_FAST                2 (error_text)
+             48 CALL                     1
+             56 POP_JUMP_IF_FALSE        1 (to 60)
+
+260          58 RETURN_CONST             2 ('textures')
+
+261     >>   60 LOAD_FAST                1 (tracker_step)
+             62 LOAD_CONST               3 (('textures', 'engine', 'pack'))
+             64 CONTAINS_OP              0
+             66 POP_JUMP_IF_FALSE        2 (to 72)
+             68 LOAD_FAST                1 (tracker_step)
+             70 RETURN_VALUE
+        >>   72 LOAD_CONST               4 ('engine')
+             74 RETURN_VALUE
+
+262     >>   76 LOAD_FAST                0 (funnel_stage)
+             78 LOAD_CONST               5 ('validate')
+             80 COMPARE_OP              40 (==)
+             84 POP_JUMP_IF_FALSE        1 (to 88)
+
+263          86 RETURN_CONST             6 ('verify')
+
+264     >>   88 LOAD_FAST                0 (funnel_stage)
+             90 LOAD_CONST               7 ('write')
+             92 COMPARE_OP              40 (==)
+             96 POP_JUMP_IF_FALSE        1 (to 100)
+
+265          98 RETURN_CONST             8 ('done')
+
+266     >>  100 LOAD_FAST                1 (tracker_step)
+            102 COPY                     1
+            104 POP_JUMP_IF_TRUE         2 (to 110)
+            106 POP_TOP
+            108 LOAD_CONST               9 ('check')
+        >>  110 RETURN_VALUE
+
+======================================================================
+NESTED: label_of
+======================================================================
+ 53           0 RESUME                   0
+
+ 54           2 LOAD_FAST                0 (step_id)
+              4 LOAD_GLOBAL              0 (_BY_ID)
+             14 CONTAINS_OP              0
+             16 POP_JUMP_IF_FALSE       12 (to 42)
+             18 LOAD_GLOBAL              0 (_BY_ID)
+             28 LOAD_FAST                0 (step_id)
+             30 BINARY_SUBSCR
+             34 LOAD_CONST               1 (1)
+             36 BINARY_SUBSCR
+             40 RETURN_VALUE
+        >>   42 LOAD_FAST                0 (step_id)
+             44 RETURN_VALUE
+
+======================================================================
+NESTED: Tracker
+======================================================================
+ 57           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Tracker')
+              8 STORE_NAME               2 (__qualname__)
+
+ 58          10 LOAD_CONST               1 ("One export's progress. emit(event) gets every event; call from one thread (the UI thread).")
+             12 STORE_NAME               3 (__doc__)
+
+ 60          14 LOAD_CONST              13 (('emit', 'Callable[[Dict[str, Any]], None]', 'return', 'None'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB87EFB20, file "modmaker\export_progress.py", line 60>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+ 73          22 LOAD_CONST              14 (('event', 'Dict[str, Any]', 'return', 'None'))
+             24 LOAD_CONST               3 (<code object _send at 0x000001EFB87B8CB0, file "modmaker\export_progress.py", line 73>)
+             26 MAKE_FUNCTION            4 (annotations)
+             28 STORE_NAME               5 (_send)
+
+ 80          30 LOAD_CONST              15 (('step_id', 'str', 'pct', 'int', 'return', 'Dict[str, Any]'))
+             32 LOAD_CONST               4 (<code object _event at 0x000001EFB8D31F50, file "modmaker\export_progress.py", line 80>)
+             34 MAKE_FUNCTION            4 (annotations)
+             36 STORE_NAME               6 (_event)
+
+ 92          38 LOAD_CONST              16 ((None,))
+             40 LOAD_CONST              17 (('step_id', 'str', 'pct', 'Optional[int]', 'return', 'None'))
+             42 LOAD_CONST               6 (<code object to at 0x000001EFB8D0A460, file "modmaker\export_progress.py", line 92>)
+             44 MAKE_FUNCTION            5 (defaults, annotations)
+             46 STORE_NAME               7 (to)
+
+111          48 LOAD_CONST              18 (('text', 'str', 'return', 'None'))
+             50 LOAD_CONST               7 (<code object line at 0x000001EFB8779C50, file "modmaker\export_progress.py", line 111>)
+             52 MAKE_FUNCTION            4 (annotations)
+             54 STORE_NAME               8 (line)
+
+120          56 LOAD_CONST              19 (('return', 'Optional[float]'))
+             58 LOAD_CONST               8 (<code object pack_seconds at 0x000001EFB8BCE0B0, file "modmaker\export_progress.py", line 120>)
+             60 MAKE_FUNCTION            4 (annotations)
+             62 STORE_NAME               9 (pack_seconds)
+
+124          64 LOAD_CONST              20 (('return', 'None'))
+             66 LOAD_CONST               9 (<code object tick_pack at 0x000001EFB899F4C0, file "modmaker\export_progress.py", line 124>)
+             68 MAKE_FUNCTION            4 (annotations)
+             70 STORE_NAME              10 (tick_pack)
+
+141          72 LOAD_CONST              21 (('elapsed', 'float', 'expected', 'float', 'return', 'None'))
+             74 LOAD_CONST              10 (<code object tick at 0x000001EFB85391A0, file "modmaker\export_progress.py", line 141>)
+             76 MAKE_FUNCTION            4 (annotations)
+             78 STORE_NAME              11 (tick)
+
+156          80 LOAD_CONST              22 (('step_id', 'Optional[str]', 'code', 'str', 'message', 'str', 'return', 'None'))
+             82 LOAD_CONST              11 (<code object fail at 0x000001EFB87B2CC0, file "modmaker\export_progress.py", line 156>)
+             84 MAKE_FUNCTION            4 (annotations)
+             86 STORE_NAME              12 (fail)
+
+165          88 LOAD_CONST              20 (('return', 'None'))
+             90 LOAD_CONST              12 (<code object ok at 0x000001EFB8732D90, file "modmaker\export_progress.py", line 165>)
+             92 MAKE_FUNCTION            4 (annotations)
+             94 STORE_NAME              13 (ok)
+             96 RETURN_CONST             5 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB87EFB20, file "modmaker\export_progress.py", line 60>:
+ 60           0 RESUME                   0
+
+ 61           2 LOAD_FAST                1 (emit)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_emit)
+
+ 62          16 LOAD_CONST               1 ('')
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (step)
+
+ 63          30 LOAD_CONST               1 ('')
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (build)
+
+ 64          44 LOAD_CONST               2 (0)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (pct)
+
+ 65          58 LOAD_CONST               3 (False)
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (finished)
+
+ 66          72 BUILD_LIST               0
+             74 LOAD_FAST                0 (self)
+             76 STORE_ATTR               5 (events)
+
+ 67          86 LOAD_CONST               2 (0)
+             88 LOAD_FAST                0 (self)
+             90 STORE_ATTR               6 (_lines)
+
+ 68         100 LOAD_GLOBAL             14 (DEFAULT_PACK_SECS)
+            110 LOAD_FAST                0 (self)
+            112 STORE_ATTR               8 (pack_expected)
+
+ 69         122 LOAD_CONST               0 (None)
+            124 LOAD_FAST                0 (self)
+            126 STORE_ATTR               9 (_pack_t0)
+
+ 70         136 LOAD_CONST               2 (0)
+            138 LOAD_FAST                0 (self)
+            140 STORE_ATTR              10 (_pack_step_pct)
+
+ 71         150 LOAD_CONST               4 (-1)
+            152 LOAD_FAST                0 (self)
+            154 STORE_ATTR              11 (_pack_shown)
+            164 RETURN_CONST             0 (None)
+
+Disassembly of <code object _send at 0x000001EFB87B8CB0, file "modmaker\export_progress.py", line 73>:
+ 73           0 RESUME                   0
+
+ 74           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (events)
+             24 LOAD_ATTR                3 (NULL|self + append)
+             44 LOAD_FAST                1 (event)
+             46 CALL                     1
+             54 POP_TOP
+
+ 75          56 NOP
+
+ 76          58 LOAD_FAST                0 (self)
+             60 LOAD_ATTR                5 (NULL|self + _emit)
+             80 LOAD_FAST                1 (event)
+             82 CALL                     1
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
+        >>   94 PUSH_EXC_INFO
+
+ 77          96 LOAD_GLOBAL              6 (Exception)
+            106 CHECK_EXC_MATCH
+            108 POP_JUMP_IF_FALSE        3 (to 116)
+            110 POP_TOP
+
+ 78         112 POP_EXCEPT
+            114 RETURN_CONST             0 (None)
+
+ 77     >>  116 RERAISE                  0
+        >>  118 COPY                     3
+            120 POP_EXCEPT
+            122 RERAISE                  1
+ExceptionTable:
+  58 to 90 -> 94 [0]
+  94 to 110 -> 118 [1] lasti
+  116 to 116 -> 118 [1] lasti
+
+Disassembly of <code object _event at 0x000001EFB8D31F50, file "modmaker\export_progress.py", line 80>:
+ 80           0 RESUME                   0
+
+ 81           2 LOAD_CONST               1 ('export')
+              4 LOAD_FAST                1 (step_id)
+              6 LOAD_GLOBAL              1 (NULL + label_of)
+             16 LOAD_FAST                1 (step_id)
+             18 CALL                     1
+             26 LOAD_GLOBAL              3 (NULL + int)
+             36 LOAD_FAST                2 (pct)
+             38 CALL                     1
+
+ 82          46 LOAD_GLOBAL              4 (IDS)
+             56 LOAD_ATTR                7 (NULL|self + index)
+             76 LOAD_FAST                1 (step_id)
+             78 CALL                     1
+             86 LOAD_CONST               2 (1)
+             88 BINARY_OP                0 (+)
+             92 LOAD_GLOBAL              9 (NULL + len)
+            102 LOAD_GLOBAL              4 (IDS)
+            112 CALL                     1
+
+ 81         120 LOAD_CONST               3 (('task', 'stepId', 'label', 'pct', 'index', 'count'))
+            122 BUILD_CONST_KEY_MAP      6
+            124 STORE_FAST               3 (ev)
+
+ 83         126 LOAD_FAST                1 (step_id)
+            128 LOAD_CONST               4 ('pack')
+            130 COMPARE_OP              40 (==)
+            134 POP_JUMP_IF_FALSE      109 (to 354)
+            136 LOAD_FAST                0 (self)
+            138 LOAD_ATTR               10 (_pack_t0)
+            158 POP_JUMP_IF_NONE        97 (to 354)
+
+ 86         160 LOAD_GLOBAL             13 (NULL + max)
+            170 LOAD_CONST               5 (0)
+            172 LOAD_GLOBAL              3 (NULL + int)
+            182 LOAD_GLOBAL             15 (NULL + time)
+            192 LOAD_ATTR               16 (monotonic)
+            212 CALL                     0
+            220 LOAD_FAST                0 (self)
+            222 LOAD_ATTR               10 (_pack_t0)
+            242 BINARY_OP               10 (-)
+            246 CALL                     1
+            254 CALL                     2
+            262 STORE_FAST               4 (secs)
+
+ 87         264 LOAD_FAST                4 (secs)
+            266 LOAD_FAST                3 (ev)
+            268 LOAD_CONST               6 ('elapsed')
+            270 STORE_SUBSCR
+
+ 88         274 LOAD_FAST                0 (self)
+            276 LOAD_ATTR               18 (_pack_step_pct)
+            296 LOAD_FAST                3 (ev)
+            298 LOAD_CONST               7 ('stepPct')
+            300 STORE_SUBSCR
+
+ 89         304 LOAD_GLOBAL             21 (NULL + pack_live)
+            314 LOAD_FAST                4 (secs)
+            316 LOAD_FAST                0 (self)
+            318 LOAD_ATTR               22 (pack_expected)
+            338 CALL                     2
+            346 LOAD_FAST                3 (ev)
+            348 LOAD_CONST               8 ('live')
+            350 STORE_SUBSCR
+
+ 90     >>  354 LOAD_FAST                3 (ev)
+            356 RETURN_VALUE
+
+Disassembly of <code object to at 0x000001EFB8D0A460, file "modmaker\export_progress.py", line 92>:
+ 92           0 RESUME                   0
+
+ 94           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_TRUE        13 (to 52)
+             26 LOAD_FAST                1 (step_id)
+             28 LOAD_GLOBAL              2 (_BY_ID)
+             38 CONTAINS_OP              1
+             40 POP_JUMP_IF_TRUE         5 (to 52)
+             42 LOAD_FAST                1 (step_id)
+             44 LOAD_CONST               1 ('done')
+             46 COMPARE_OP              40 (==)
+             50 POP_JUMP_IF_FALSE        1 (to 54)
+
+ 95     >>   52 RETURN_CONST             2 (None)
+
+ 96     >>   54 LOAD_FAST                0 (self)
+             56 LOAD_ATTR                4 (step)
+             76 POP_JUMP_IF_FALSE       54 (to 186)
+             78 LOAD_GLOBAL              6 (IDS)
+             88 LOAD_ATTR                9 (NULL|self + index)
+            108 LOAD_FAST                1 (step_id)
+            110 CALL                     1
+            118 LOAD_GLOBAL              6 (IDS)
+            128 LOAD_ATTR                9 (NULL|self + index)
+            148 LOAD_FAST                0 (self)
+            150 LOAD_ATTR                4 (step)
+            170 CALL                     1
+            178 COMPARE_OP               2 (<)
+            182 POP_JUMP_IF_FALSE        1 (to 186)
+
+ 97         184 RETURN_CONST             2 (None)
+
+ 98     >>  186 LOAD_GLOBAL              2 (_BY_ID)
+            196 LOAD_FAST                1 (step_id)
+            198 BINARY_SUBSCR
+            202 UNPACK_SEQUENCE          4
+            206 STORE_FAST               3 (_id)
+            208 STORE_FAST               4 (_label)
+            210 STORE_FAST               5 (start)
+            212 STORE_FAST               6 (cap)
+
+ 99         214 LOAD_FAST                2 (pct)
+            216 POP_JUMP_IF_NOT_NONE     2 (to 222)
+            218 LOAD_FAST                5 (start)
+            220 JUMP_FORWARD            30 (to 282)
+        >>  222 LOAD_GLOBAL             11 (NULL + max)
+            232 LOAD_FAST                5 (start)
+            234 LOAD_GLOBAL             13 (NULL + min)
+            244 LOAD_FAST                6 (cap)
+            246 LOAD_GLOBAL             15 (NULL + int)
+            256 LOAD_FAST                2 (pct)
+            258 CALL                     1
+            266 CALL                     2
+            274 CALL                     2
+        >>  282 STORE_FAST               7 (want)
+
+100         284 LOAD_FAST                1 (step_id)
+            286 LOAD_FAST                0 (self)
+            288 LOAD_ATTR                4 (step)
+            308 COMPARE_OP              40 (==)
+            312 POP_JUMP_IF_FALSE       16 (to 346)
+            314 LOAD_FAST                7 (want)
+            316 LOAD_FAST                0 (self)
+            318 LOAD_ATTR               16 (pct)
+            338 COMPARE_OP              26 (<=)
+            342 POP_JUMP_IF_FALSE        1 (to 346)
+
+101         344 RETURN_CONST             2 (None)
+
+102     >>  346 LOAD_FAST                1 (step_id)
+            348 LOAD_FAST                0 (self)
+            350 LOAD_ATTR                4 (step)
+            370 COMPARE_OP              55 (!=)
+            374 POP_JUMP_IF_FALSE       52 (to 480)
+
+103         376 LOAD_CONST               3 (0)
+            378 LOAD_FAST                0 (self)
+            380 STORE_ATTR               9 (_lines)
+
+104         390 LOAD_FAST                1 (step_id)
+            392 LOAD_CONST               4 ('pack')
+            394 COMPARE_OP              40 (==)
+            398 POP_JUMP_IF_FALSE       40 (to 480)
+
+105         400 LOAD_GLOBAL             21 (NULL + time)
+            410 LOAD_ATTR               22 (monotonic)
+            430 CALL                     0
+            438 LOAD_CONST               3 (0)
+            440 LOAD_CONST               3 (0)
+            442 SWAP                     3
+            444 LOAD_FAST                0 (self)
+            446 STORE_ATTR              12 (_pack_t0)
+            456 LOAD_FAST                0 (self)
+            458 STORE_ATTR              13 (_pack_step_pct)
+            468 LOAD_FAST                0 (self)
+            470 STORE_ATTR              14 (_pack_shown)
+
+106     >>  480 LOAD_FAST                1 (step_id)
+            482 LOAD_GLOBAL             11 (NULL + max)
+            492 LOAD_FAST                0 (self)
+            494 LOAD_ATTR               16 (pct)
+            514 LOAD_FAST                7 (want)
+            516 CALL                     2
+            524 SWAP                     2
+            526 LOAD_FAST                0 (self)
+            528 STORE_ATTR               2 (step)
+            538 LOAD_FAST                0 (self)
+            540 STORE_ATTR               8 (pct)
+
+107         550 LOAD_FAST                1 (step_id)
+            552 LOAD_CONST               5 (('textures', 'engine', 'pack'))
+            554 CONTAINS_OP              0
+            556 POP_JUMP_IF_FALSE        7 (to 572)
+
+108         558 LOAD_FAST                1 (step_id)
+            560 LOAD_FAST                0 (self)
+            562 STORE_ATTR              15 (build)
+
+109     >>  572 LOAD_FAST                0 (self)
+            574 LOAD_ATTR               33 (NULL|self + _send)
+            594 LOAD_FAST                0 (self)
+            596 LOAD_ATTR               35 (NULL|self + _event)
+            616 LOAD_FAST                1 (step_id)
+            618 LOAD_FAST                0 (self)
+            620 LOAD_ATTR               16 (pct)
+            640 CALL                     2
+            648 CALL                     1
+            656 POP_TOP
+            658 RETURN_CONST             2 (None)
+
+Disassembly of <code object line at 0x000001EFB8779C50, file "modmaker\export_progress.py", line 111>:
+111           0 RESUME                   0
+
+113           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+114          26 RETURN_CONST             1 (None)
+
+115     >>   28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                3 (NULL|self + to)
+             50 LOAD_GLOBAL              5 (NULL + advance)
+             60 LOAD_FAST                0 (self)
+             62 LOAD_ATTR                6 (step)
+             82 LOAD_FAST                1 (text)
+             84 CALL                     2
+             92 CALL                     1
+            100 POP_TOP
+
+116         102 LOAD_FAST                0 (self)
+            104 COPY                     1
+            106 LOAD_ATTR                8 (_lines)
+            126 LOAD_CONST               2 (1)
+            128 BINARY_OP               13 (+=)
+            132 SWAP                     2
+            134 STORE_ATTR               4 (_lines)
+
+117         144 LOAD_GLOBAL             10 (_BY_ID)
+            154 LOAD_FAST                0 (self)
+            156 LOAD_ATTR                6 (step)
+            176 BINARY_SUBSCR
+            180 UNPACK_SEQUENCE          4
+            184 STORE_FAST               2 (_id)
+            186 STORE_FAST               3 (_label)
+            188 STORE_FAST               4 (start)
+            190 STORE_FAST               5 (cap)
+
+118         192 LOAD_FAST                0 (self)
+            194 LOAD_ATTR                3 (NULL|self + to)
+            214 LOAD_FAST                0 (self)
+            216 LOAD_ATTR                6 (step)
+            236 LOAD_FAST                4 (start)
+            238 LOAD_FAST                0 (self)
+            240 LOAD_ATTR                8 (_lines)
+            260 LOAD_CONST               3 (2)
+            262 BINARY_OP                5 (*)
+            266 BINARY_OP                0 (+)
+            270 CALL                     2
+            278 POP_TOP
+            280 RETURN_CONST             1 (None)
+
+Disassembly of <code object pack_seconds at 0x000001EFB8BCE0B0, file "modmaker\export_progress.py", line 120>:
+120           0 RESUME                   0
+
+122           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_pack_t0)
+             24 POP_JUMP_IF_NOT_NONE     2 (to 30)
+             26 LOAD_CONST               1 (None)
+             28 RETURN_VALUE
+        >>   30 LOAD_GLOBAL              3 (NULL + max)
+             40 LOAD_CONST               2 (0.0)
+             42 LOAD_GLOBAL              5 (NULL + time)
+             52 LOAD_ATTR                6 (monotonic)
+             72 CALL                     0
+             80 LOAD_FAST                0 (self)
+             82 LOAD_ATTR                0 (_pack_t0)
+            102 BINARY_OP               10 (-)
+            106 CALL                     2
+            114 RETURN_VALUE
+
+Disassembly of <code object tick_pack at 0x000001EFB899F4C0, file "modmaker\export_progress.py", line 124>:
+124           0 RESUME                   0
+
+127           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_TRUE        27 (to 80)
+             26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                2 (step)
+             48 LOAD_CONST               1 ('pack')
+             50 COMPARE_OP              55 (!=)
+             54 POP_JUMP_IF_TRUE        12 (to 80)
+             56 LOAD_FAST                0 (self)
+             58 LOAD_ATTR                4 (_pack_t0)
+             78 POP_JUMP_IF_NOT_NONE     1 (to 82)
+
+128     >>   80 RETURN_CONST             2 (None)
+
+129     >>   82 LOAD_GLOBAL              7 (NULL + time)
+             92 LOAD_ATTR                8 (monotonic)
+            112 CALL                     0
+            120 LOAD_FAST                0 (self)
+            122 LOAD_ATTR                4 (_pack_t0)
+            142 BINARY_OP               10 (-)
+            146 STORE_FAST               1 (secs)
+
+130         148 LOAD_CONST               3 (1)
+            150 LOAD_GLOBAL             11 (NULL + math)
+            160 LOAD_ATTR               12 (exp)
+            180 LOAD_CONST               4 (-2.2)
+            182 LOAD_FAST                1 (secs)
+            184 BINARY_OP                5 (*)
+            188 LOAD_GLOBAL             15 (NULL + max)
+            198 LOAD_CONST               5 (1.0)
+            200 LOAD_GLOBAL             17 (NULL + float)
+            210 LOAD_FAST                0 (self)
+            212 LOAD_ATTR               18 (pack_expected)
+            232 CALL                     1
+            240 CALL                     2
+            248 BINARY_OP               11 (/)
+            252 CALL                     1
+            260 BINARY_OP               10 (-)
+            264 STORE_FAST               2 (frac)
+
+131         266 LOAD_GLOBAL             21 (NULL + min)
+            276 LOAD_CONST               6 (95)
+            278 LOAD_GLOBAL             23 (NULL + int)
+            288 LOAD_CONST               7 (100)
+            290 LOAD_FAST                2 (frac)
+            292 BINARY_OP                5 (*)
+            296 CALL                     1
+            304 CALL                     2
+            312 STORE_FAST               3 (step_pct)
+
+132         314 LOAD_GLOBAL             24 (_BY_ID)
+            324 LOAD_CONST               1 ('pack')
+            326 BINARY_SUBSCR
+            330 UNPACK_SEQUENCE          4
+            334 STORE_FAST               4 (_id)
+            336 STORE_FAST               5 (_label)
+            338 STORE_FAST               6 (start)
+            340 STORE_FAST               7 (cap)
+
+133         342 LOAD_FAST                6 (start)
+            344 LOAD_GLOBAL             23 (NULL + int)
+            354 LOAD_FAST                7 (cap)
+            356 LOAD_FAST                6 (start)
+            358 BINARY_OP               10 (-)
+            362 LOAD_FAST                2 (frac)
+            364 BINARY_OP                5 (*)
+            368 CALL                     1
+            376 BINARY_OP                0 (+)
+            380 STORE_FAST               8 (pct)
+
+134         382 LOAD_FAST                3 (step_pct)
+            384 LOAD_FAST                0 (self)
+            386 LOAD_ATTR               26 (_pack_step_pct)
+            406 COMPARE_OP              26 (<=)
+            410 POP_JUMP_IF_FALSE       25 (to 462)
+            412 LOAD_GLOBAL             23 (NULL + int)
+            422 LOAD_FAST                1 (secs)
+            424 CALL                     1
+            432 LOAD_FAST                0 (self)
+            434 LOAD_ATTR               28 (_pack_shown)
+            454 COMPARE_OP              40 (==)
+            458 POP_JUMP_IF_FALSE        1 (to 462)
+
+135         460 RETURN_CONST             2 (None)
+
+136     >>  462 LOAD_GLOBAL             15 (NULL + max)
+            472 LOAD_FAST                0 (self)
+            474 LOAD_ATTR               26 (_pack_step_pct)
+            494 LOAD_FAST                3 (step_pct)
+            496 CALL                     2
+            504 LOAD_FAST                0 (self)
+            506 STORE_ATTR              13 (_pack_step_pct)
+
+137         516 LOAD_GLOBAL             23 (NULL + int)
+            526 LOAD_FAST                1 (secs)
+            528 CALL                     1
+            536 LOAD_FAST                0 (self)
+            538 STORE_ATTR              14 (_pack_shown)
+
+138         548 LOAD_GLOBAL             15 (NULL + max)
+            558 LOAD_FAST                0 (self)
+            560 LOAD_ATTR               30 (pct)
+            580 LOAD_GLOBAL             21 (NULL + min)
+            590 LOAD_FAST                7 (cap)
+            592 LOAD_FAST                8 (pct)
+            594 CALL                     2
+            602 CALL                     2
+            610 LOAD_FAST                0 (self)
+            612 STORE_ATTR              15 (pct)
+
+139         622 LOAD_FAST                0 (self)
+            624 LOAD_ATTR               33 (NULL|self + _send)
+            644 LOAD_FAST                0 (self)
+            646 LOAD_ATTR               35 (NULL|self + _event)
+            666 LOAD_CONST               1 ('pack')
+            668 LOAD_FAST                0 (self)
+            670 LOAD_ATTR               30 (pct)
+            690 CALL                     2
+            698 CALL                     1
+            706 POP_TOP
+            708 RETURN_CONST             2 (None)
+
+Disassembly of <code object tick at 0x000001EFB85391A0, file "modmaker\export_progress.py", line 141>:
+141           0 RESUME                   0
+
+144           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (step)
+             24 LOAD_CONST               1 ('pack')
+             26 COMPARE_OP              40 (==)
+             30 POP_JUMP_IF_FALSE       17 (to 66)
+
+145          32 LOAD_FAST                0 (self)
+             34 LOAD_ATTR                3 (NULL|self + tick_pack)
+             54 CALL                     0
+             62 POP_TOP
+
+146          64 RETURN_CONST             2 (None)
+
+147     >>   66 LOAD_FAST                0 (self)
+             68 LOAD_ATTR                4 (finished)
+             88 POP_JUMP_IF_TRUE        14 (to 118)
+             90 LOAD_FAST                0 (self)
+             92 LOAD_ATTR                0 (step)
+            112 LOAD_CONST               3 (('textures', 'engine'))
+            114 CONTAINS_OP              1
+            116 POP_JUMP_IF_FALSE        1 (to 120)
+
+148     >>  118 RETURN_CONST             2 (None)
+
+149     >>  120 LOAD_GLOBAL              7 (NULL + max)
+            130 LOAD_CONST               4 (0.0)
+            132 LOAD_GLOBAL              9 (NULL + float)
+            142 LOAD_FAST                1 (elapsed)
+            144 CALL                     1
+            152 CALL                     2
+            160 LOAD_GLOBAL              7 (NULL + max)
+            170 LOAD_CONST               5 (1.0)
+            172 LOAD_GLOBAL              9 (NULL + float)
+            182 LOAD_FAST                2 (expected)
+            184 CALL                     1
+            192 CALL                     2
+            200 BINARY_OP               11 (/)
+            204 STORE_FAST               3 (frac)
+
+150         206 LOAD_FAST                3 (frac)
+            208 LOAD_CONST               6 (0.35)
+            210 COMPARE_OP               2 (<)
+            214 POP_JUMP_IF_FALSE       52 (to 320)
+            216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR                0 (step)
+            238 LOAD_CONST               7 ('textures')
+            240 COMPARE_OP              40 (==)
+            244 POP_JUMP_IF_FALSE       37 (to 320)
+
+151         246 LOAD_FAST                0 (self)
+            248 LOAD_ATTR               11 (NULL|self + to)
+            268 LOAD_CONST               7 ('textures')
+            270 LOAD_CONST               8 (5)
+            272 LOAD_GLOBAL             13 (NULL + int)
+            282 LOAD_FAST                3 (frac)
+            284 LOAD_CONST               6 (0.35)
+            286 BINARY_OP               11 (/)
+            290 LOAD_CONST               9 (30)
+            292 BINARY_OP                5 (*)
+            296 CALL                     1
+            304 BINARY_OP                0 (+)
+            308 CALL                     2
+            316 POP_TOP
+            318 RETURN_CONST             2 (None)
+
+153     >>  320 LOAD_FAST                3 (frac)
+            322 LOAD_CONST               6 (0.35)
+            324 COMPARE_OP              68 (>)
+            328 POP_JUMP_IF_FALSE        8 (to 346)
+            330 LOAD_FAST                3 (frac)
+            332 LOAD_CONST               6 (0.35)
+            334 BINARY_OP               10 (-)
+            338 LOAD_CONST              10 (0.65)
+            340 BINARY_OP               11 (/)
+            344 JUMP_FORWARD             1 (to 348)
+        >>  346 LOAD_CONST               4 (0.0)
+        >>  348 STORE_FAST               4 (over)
+
+154         350 LOAD_FAST                0 (self)
+            352 LOAD_ATTR               11 (NULL|self + to)
+            372 LOAD_CONST              11 ('engine')
+            374 LOAD_CONST              12 (36)
+            376 LOAD_GLOBAL             13 (NULL + int)
+            386 LOAD_CONST              13 (43)
+            388 LOAD_CONST              14 (1)
+            390 LOAD_GLOBAL             15 (NULL + math)
+            400 LOAD_ATTR               16 (exp)
+            420 LOAD_CONST              15 (-2.2)
+            422 LOAD_FAST                4 (over)
+            424 BINARY_OP                5 (*)
+            428 CALL                     1
+            436 BINARY_OP               10 (-)
+            440 BINARY_OP                5 (*)
+            444 CALL                     1
+            452 BINARY_OP                0 (+)
+            456 CALL                     2
+            464 POP_TOP
+            466 RETURN_CONST             2 (None)
+
+Disassembly of <code object fail at 0x000001EFB87B2CC0, file "modmaker\export_progress.py", line 156>:
+156           0 RESUME                   0
+
+157           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+158          26 RETURN_CONST             0 (None)
+
+159     >>   28 LOAD_FAST                1 (step_id)
+             30 LOAD_GLOBAL              2 (_BY_ID)
+             40 CONTAINS_OP              0
+             42 POP_JUMP_IF_FALSE        2 (to 48)
+             44 LOAD_FAST                1 (step_id)
+             46 JUMP_FORWARD            15 (to 78)
+        >>   48 LOAD_FAST                0 (self)
+             50 LOAD_ATTR                4 (step)
+             70 COPY                     1
+             72 POP_JUMP_IF_TRUE         2 (to 78)
+             74 POP_TOP
+             76 LOAD_CONST               1 ('check')
+        >>   78 STORE_FAST               4 (failed)
+
+160          80 LOAD_CONST               2 (True)
+             82 LOAD_FAST                0 (self)
+             84 STORE_ATTR               0 (finished)
+
+161          94 LOAD_FAST                0 (self)
+             96 LOAD_ATTR                7 (NULL|self + _send)
+            116 LOAD_GLOBAL              9 (NULL + dict)
+            126 LOAD_FAST                0 (self)
+            128 LOAD_ATTR               11 (NULL|self + _event)
+            148 LOAD_CONST               3 ('done')
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR               12 (pct)
+            172 CALL                     2
+            180 LOAD_CONST               4 (False)
+
+162         182 LOAD_FAST                4 (failed)
+            184 LOAD_FAST                4 (failed)
+            186 LOAD_CONST               3 ('done')
+            188 COMPARE_OP              40 (==)
+            192 POP_JUMP_IF_FALSE        2 (to 198)
+            194 LOAD_CONST               5 ('Saving the pack')
+            196 JUMP_FORWARD            10 (to 218)
+        >>  198 LOAD_GLOBAL             15 (NULL + label_of)
+            208 LOAD_FAST                4 (failed)
+            210 CALL                     1
+        >>  218 LOAD_GLOBAL             17 (NULL + str)
+            228 LOAD_FAST                2 (code)
+            230 COPY                     1
+            232 POP_JUMP_IF_TRUE         2 (to 238)
+            234 POP_TOP
+            236 LOAD_CONST               6 ('export_failed')
+        >>  238 CALL                     1
+
+163         246 LOAD_GLOBAL             17 (NULL + str)
+            256 LOAD_FAST                3 (message)
+            258 COPY                     1
+            260 POP_JUMP_IF_TRUE         2 (to 266)
+            262 POP_TOP
+            264 LOAD_CONST               7 ('The export stopped.')
+        >>  266 CALL                     1
+
+162         274 LOAD_CONST               8 (('stepId', 'label', 'code', 'message'))
+            276 BUILD_CONST_KEY_MAP      4
+
+161         278 KW_NAMES                 9 (('ok', 'error'))
+            280 CALL                     3
+            288 CALL                     1
+            296 POP_TOP
+            298 RETURN_CONST             0 (None)
+
+Disassembly of <code object ok at 0x000001EFB8732D90, file "modmaker\export_progress.py", line 165>:
+165           0 RESUME                   0
+
+166           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+167          26 RETURN_CONST             0 (None)
+
+168     >>   28 LOAD_CONST               1 (True)
+             30 LOAD_FAST                0 (self)
+             32 STORE_ATTR               0 (finished)
+
+169          42 LOAD_CONST               2 (100)
+             44 LOAD_FAST                0 (self)
+             46 STORE_ATTR               1 (pct)
+
+170          56 LOAD_FAST                0 (self)
+             58 LOAD_ATTR                5 (NULL|self + _send)
+             78 LOAD_GLOBAL              7 (NULL + dict)
+             88 LOAD_FAST                0 (self)
+             90 LOAD_ATTR                9 (NULL|self + _event)
+            110 LOAD_CONST               3 ('done')
+            112 LOAD_CONST               2 (100)
+            114 CALL                     2
+            122 LOAD_CONST               1 (True)
+            124 KW_NAMES                 4 (('ok',))
+            126 CALL                     2
+            134 CALL                     1
+            142 POP_TOP
+            144 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: Tracker.Tracker.__init__
+======================================================================
+ 60           0 RESUME                   0
+
+ 61           2 LOAD_FAST                1 (emit)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (_emit)
+
+ 62          16 LOAD_CONST               1 ('')
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (step)
+
+ 63          30 LOAD_CONST               1 ('')
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (build)
+
+ 64          44 LOAD_CONST               2 (0)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (pct)
+
+ 65          58 LOAD_CONST               3 (False)
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (finished)
+
+ 66          72 BUILD_LIST               0
+             74 LOAD_FAST                0 (self)
+             76 STORE_ATTR               5 (events)
+
+ 67          86 LOAD_CONST               2 (0)
+             88 LOAD_FAST                0 (self)
+             90 STORE_ATTR               6 (_lines)
+
+ 68         100 LOAD_GLOBAL             14 (DEFAULT_PACK_SECS)
+            110 LOAD_FAST                0 (self)
+            112 STORE_ATTR               8 (pack_expected)
+
+ 69         122 LOAD_CONST               0 (None)
+            124 LOAD_FAST                0 (self)
+            126 STORE_ATTR               9 (_pack_t0)
+
+ 70         136 LOAD_CONST               2 (0)
+            138 LOAD_FAST                0 (self)
+            140 STORE_ATTR              10 (_pack_step_pct)
+
+ 71         150 LOAD_CONST               4 (-1)
+            152 LOAD_FAST                0 (self)
+            154 STORE_ATTR              11 (_pack_shown)
+            164 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: Tracker.Tracker._send
+======================================================================
+ 73           0 RESUME                   0
+
+ 74           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (events)
+             24 LOAD_ATTR                3 (NULL|self + append)
+             44 LOAD_FAST                1 (event)
+             46 CALL                     1
+             54 POP_TOP
+
+ 75          56 NOP
+
+ 76          58 LOAD_FAST                0 (self)
+             60 LOAD_ATTR                5 (NULL|self + _emit)
+             80 LOAD_FAST                1 (event)
+             82 CALL                     1
+             90 POP_TOP
+             92 RETURN_CONST             0 (None)
+        >>   94 PUSH_EXC_INFO
+
+ 77          96 LOAD_GLOBAL              6 (Exception)
+            106 CHECK_EXC_MATCH
+            108 POP_JUMP_IF_FALSE        3 (to 116)
+            110 POP_TOP
+
+ 78         112 POP_EXCEPT
+            114 RETURN_CONST             0 (None)
+
+ 77     >>  116 RERAISE                  0
+        >>  118 COPY                     3
+            120 POP_EXCEPT
+            122 RERAISE                  1
+ExceptionTable:
+  58 to 90 -> 94 [0]
+  94 to 110 -> 118 [1] lasti
+  116 to 116 -> 118 [1] lasti
+
+======================================================================
+NESTED: Tracker.Tracker._event
+======================================================================
+ 80           0 RESUME                   0
+
+ 81           2 LOAD_CONST               1 ('export')
+              4 LOAD_FAST                1 (step_id)
+              6 LOAD_GLOBAL              1 (NULL + label_of)
+             16 LOAD_FAST                1 (step_id)
+             18 CALL                     1
+             26 LOAD_GLOBAL              3 (NULL + int)
+             36 LOAD_FAST                2 (pct)
+             38 CALL                     1
+
+ 82          46 LOAD_GLOBAL              4 (IDS)
+             56 LOAD_ATTR                7 (NULL|self + index)
+             76 LOAD_FAST                1 (step_id)
+             78 CALL                     1
+             86 LOAD_CONST               2 (1)
+             88 BINARY_OP                0 (+)
+             92 LOAD_GLOBAL              9 (NULL + len)
+            102 LOAD_GLOBAL              4 (IDS)
+            112 CALL                     1
+
+ 81         120 LOAD_CONST               3 (('task', 'stepId', 'label', 'pct', 'index', 'count'))
+            122 BUILD_CONST_KEY_MAP      6
+            124 STORE_FAST               3 (ev)
+
+ 83         126 LOAD_FAST                1 (step_id)
+            128 LOAD_CONST               4 ('pack')
+            130 COMPARE_OP              40 (==)
+            134 POP_JUMP_IF_FALSE      109 (to 354)
+            136 LOAD_FAST                0 (self)
+            138 LOAD_ATTR               10 (_pack_t0)
+            158 POP_JUMP_IF_NONE        97 (to 354)
+
+ 86         160 LOAD_GLOBAL             13 (NULL + max)
+            170 LOAD_CONST               5 (0)
+            172 LOAD_GLOBAL              3 (NULL + int)
+            182 LOAD_GLOBAL             15 (NULL + time)
+            192 LOAD_ATTR               16 (monotonic)
+            212 CALL                     0
+            220 LOAD_FAST                0 (self)
+            222 LOAD_ATTR               10 (_pack_t0)
+            242 BINARY_OP               10 (-)
+            246 CALL                     1
+            254 CALL                     2
+            262 STORE_FAST               4 (secs)
+
+ 87         264 LOAD_FAST                4 (secs)
+            266 LOAD_FAST                3 (ev)
+            268 LOAD_CONST               6 ('elapsed')
+            270 STORE_SUBSCR
+
+ 88         274 LOAD_FAST                0 (self)
+            276 LOAD_ATTR               18 (_pack_step_pct)
+            296 LOAD_FAST                3 (ev)
+            298 LOAD_CONST               7 ('stepPct')
+            300 STORE_SUBSCR
+
+ 89         304 LOAD_GLOBAL             21 (NULL + pack_live)
+            314 LOAD_FAST                4 (secs)
+            316 LOAD_FAST                0 (self)
+            318 LOAD_ATTR               22 (pack_expected)
+            338 CALL                     2
+            346 LOAD_FAST                3 (ev)
+            348 LOAD_CONST               8 ('live')
+            350 STORE_SUBSCR
+
+ 90     >>  354 LOAD_FAST                3 (ev)
+            356 RETURN_VALUE
+
+======================================================================
+NESTED: Tracker.Tracker.to
+======================================================================
+ 92           0 RESUME                   0
+
+ 94           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_TRUE        13 (to 52)
+             26 LOAD_FAST                1 (step_id)
+             28 LOAD_GLOBAL              2 (_BY_ID)
+             38 CONTAINS_OP              1
+             40 POP_JUMP_IF_TRUE         5 (to 52)
+             42 LOAD_FAST                1 (step_id)
+             44 LOAD_CONST               1 ('done')
+             46 COMPARE_OP              40 (==)
+             50 POP_JUMP_IF_FALSE        1 (to 54)
+
+ 95     >>   52 RETURN_CONST             2 (None)
+
+ 96     >>   54 LOAD_FAST                0 (self)
+             56 LOAD_ATTR                4 (step)
+             76 POP_JUMP_IF_FALSE       54 (to 186)
+             78 LOAD_GLOBAL              6 (IDS)
+             88 LOAD_ATTR                9 (NULL|self + index)
+            108 LOAD_FAST                1 (step_id)
+            110 CALL                     1
+            118 LOAD_GLOBAL              6 (IDS)
+            128 LOAD_ATTR                9 (NULL|self + index)
+            148 LOAD_FAST                0 (self)
+            150 LOAD_ATTR                4 (step)
+            170 CALL                     1
+            178 COMPARE_OP               2 (<)
+            182 POP_JUMP_IF_FALSE        1 (to 186)
+
+ 97         184 RETURN_CONST             2 (None)
+
+ 98     >>  186 LOAD_GLOBAL              2 (_BY_ID)
+            196 LOAD_FAST                1 (step_id)
+            198 BINARY_SUBSCR
+            202 UNPACK_SEQUENCE          4
+            206 STORE_FAST               3 (_id)
+            208 STORE_FAST               4 (_label)
+            210 STORE_FAST               5 (start)
+            212 STORE_FAST               6 (cap)
+
+ 99         214 LOAD_FAST                2 (pct)
+            216 POP_JUMP_IF_NOT_NONE     2 (to 222)
+            218 LOAD_FAST                5 (start)
+            220 JUMP_FORWARD            30 (to 282)
+        >>  222 LOAD_GLOBAL             11 (NULL + max)
+            232 LOAD_FAST                5 (start)
+            234 LOAD_GLOBAL             13 (NULL + min)
+            244 LOAD_FAST                6 (cap)
+            246 LOAD_GLOBAL             15 (NULL + int)
+            256 LOAD_FAST                2 (pct)
+            258 CALL                     1
+            266 CALL                     2
+            274 CALL                     2
+        >>  282 STORE_FAST               7 (want)
+
+100         284 LOAD_FAST                1 (step_id)
+            286 LOAD_FAST                0 (self)
+            288 LOAD_ATTR                4 (step)
+            308 COMPARE_OP              40 (==)
+            312 POP_JUMP_IF_FALSE       16 (to 346)
+            314 LOAD_FAST                7 (want)
+            316 LOAD_FAST                0 (self)
+            318 LOAD_ATTR               16 (pct)
+            338 COMPARE_OP              26 (<=)
+            342 POP_JUMP_IF_FALSE        1 (to 346)
+
+101         344 RETURN_CONST             2 (None)
+
+102     >>  346 LOAD_FAST                1 (step_id)
+            348 LOAD_FAST                0 (self)
+            350 LOAD_ATTR                4 (step)
+            370 COMPARE_OP              55 (!=)
+            374 POP_JUMP_IF_FALSE       52 (to 480)
+
+103         376 LOAD_CONST               3 (0)
+            378 LOAD_FAST                0 (self)
+            380 STORE_ATTR               9 (_lines)
+
+104         390 LOAD_FAST                1 (step_id)
+            392 LOAD_CONST               4 ('pack')
+            394 COMPARE_OP              40 (==)
+            398 POP_JUMP_IF_FALSE       40 (to 480)
+
+105         400 LOAD_GLOBAL             21 (NULL + time)
+            410 LOAD_ATTR               22 (monotonic)
+            430 CALL                     0
+            438 LOAD_CONST               3 (0)
+            440 LOAD_CONST               3 (0)
+            442 SWAP                     3
+            444 LOAD_FAST                0 (self)
+            446 STORE_ATTR              12 (_pack_t0)
+            456 LOAD_FAST                0 (self)
+            458 STORE_ATTR              13 (_pack_step_pct)
+            468 LOAD_FAST                0 (self)
+            470 STORE_ATTR              14 (_pack_shown)
+
+106     >>  480 LOAD_FAST                1 (step_id)
+            482 LOAD_GLOBAL             11 (NULL + max)
+            492 LOAD_FAST                0 (self)
+            494 LOAD_ATTR               16 (pct)
+            514 LOAD_FAST                7 (want)
+            516 CALL                     2
+            524 SWAP                     2
+            526 LOAD_FAST                0 (self)
+            528 STORE_ATTR               2 (step)
+            538 LOAD_FAST                0 (self)
+            540 STORE_ATTR               8 (pct)
+
+107         550 LOAD_FAST                1 (step_id)
+            552 LOAD_CONST               5 (('textures', 'engine', 'pack'))
+            554 CONTAINS_OP              0
+            556 POP_JUMP_IF_FALSE        7 (to 572)
+
+108         558 LOAD_FAST                1 (step_id)
+            560 LOAD_FAST                0 (self)
+            562 STORE_ATTR              15 (build)
+
+109     >>  572 LOAD_FAST                0 (self)
+            574 LOAD_ATTR               33 (NULL|self + _send)
+            594 LOAD_FAST                0 (self)
+            596 LOAD_ATTR               35 (NULL|self + _event)
+            616 LOAD_FAST                1 (step_id)
+            618 LOAD_FAST                0 (self)
+            620 LOAD_ATTR               16 (pct)
+            640 CALL                     2
+            648 CALL                     1
+            656 POP_TOP
+            658 RETURN_CONST             2 (None)
+
+======================================================================
+NESTED: Tracker.Tracker.line
+======================================================================
+111           0 RESUME                   0
+
+113           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+114          26 RETURN_CONST             1 (None)
+
+115     >>   28 LOAD_FAST                0 (self)
+             30 LOAD_ATTR                3 (NULL|self + to)
+             50 LOAD_GLOBAL              5 (NULL + advance)
+             60 LOAD_FAST                0 (self)
+             62 LOAD_ATTR                6 (step)
+             82 LOAD_FAST                1 (text)
+             84 CALL                     2
+             92 CALL                     1
+            100 POP_TOP
+
+116         102 LOAD_FAST                0 (self)
+            104 COPY                     1
+            106 LOAD_ATTR                8 (_lines)
+            126 LOAD_CONST               2 (1)
+            128 BINARY_OP               13 (+=)
+            132 SWAP                     2
+            134 STORE_ATTR               4 (_lines)
+
+117         144 LOAD_GLOBAL             10 (_BY_ID)
+            154 LOAD_FAST                0 (self)
+            156 LOAD_ATTR                6 (step)
+            176 BINARY_SUBSCR
+            180 UNPACK_SEQUENCE          4
+            184 STORE_FAST               2 (_id)
+            186 STORE_FAST               3 (_label)
+            188 STORE_FAST               4 (start)
+            190 STORE_FAST               5 (cap)
+
+118         192 LOAD_FAST                0 (self)
+            194 LOAD_ATTR                3 (NULL|self + to)
+            214 LOAD_FAST                0 (self)
+            216 LOAD_ATTR                6 (step)
+            236 LOAD_FAST                4 (start)
+            238 LOAD_FAST                0 (self)
+            240 LOAD_ATTR                8 (_lines)
+            260 LOAD_CONST               3 (2)
+            262 BINARY_OP                5 (*)
+            266 BINARY_OP                0 (+)
+            270 CALL                     2
+            278 POP_TOP
+            280 RETURN_CONST             1 (None)
+
+======================================================================
+NESTED: Tracker.Tracker.pack_seconds
+======================================================================
+120           0 RESUME                   0
+
+122           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_pack_t0)
+             24 POP_JUMP_IF_NOT_NONE     2 (to 30)
+             26 LOAD_CONST               1 (None)
+             28 RETURN_VALUE
+        >>   30 LOAD_GLOBAL              3 (NULL + max)
+             40 LOAD_CONST               2 (0.0)
+             42 LOAD_GLOBAL              5 (NULL + time)
+             52 LOAD_ATTR                6 (monotonic)
+             72 CALL                     0
+             80 LOAD_FAST                0 (self)
+             82 LOAD_ATTR                0 (_pack_t0)
+            102 BINARY_OP               10 (-)
+            106 CALL                     2
+            114 RETURN_VALUE
+
+======================================================================
+NESTED: Tracker.Tracker.tick_pack
+======================================================================
+124           0 RESUME                   0
+
+127           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_TRUE        27 (to 80)
+             26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                2 (step)
+             48 LOAD_CONST               1 ('pack')
+             50 COMPARE_OP              55 (!=)
+             54 POP_JUMP_IF_TRUE        12 (to 80)
+             56 LOAD_FAST                0 (self)
+             58 LOAD_ATTR                4 (_pack_t0)
+             78 POP_JUMP_IF_NOT_NONE     1 (to 82)
+
+128     >>   80 RETURN_CONST             2 (None)
+
+129     >>   82 LOAD_GLOBAL              7 (NULL + time)
+             92 LOAD_ATTR                8 (monotonic)
+            112 CALL                     0
+            120 LOAD_FAST                0 (self)
+            122 LOAD_ATTR                4 (_pack_t0)
+            142 BINARY_OP               10 (-)
+            146 STORE_FAST               1 (secs)
+
+130         148 LOAD_CONST               3 (1)
+            150 LOAD_GLOBAL             11 (NULL + math)
+            160 LOAD_ATTR               12 (exp)
+            180 LOAD_CONST               4 (-2.2)
+            182 LOAD_FAST                1 (secs)
+            184 BINARY_OP                5 (*)
+            188 LOAD_GLOBAL             15 (NULL + max)
+            198 LOAD_CONST               5 (1.0)
+            200 LOAD_GLOBAL             17 (NULL + float)
+            210 LOAD_FAST                0 (self)
+            212 LOAD_ATTR               18 (pack_expected)
+            232 CALL                     1
+            240 CALL                     2
+            248 BINARY_OP               11 (/)
+            252 CALL                     1
+            260 BINARY_OP               10 (-)
+            264 STORE_FAST               2 (frac)
+
+131         266 LOAD_GLOBAL             21 (NULL + min)
+            276 LOAD_CONST               6 (95)
+            278 LOAD_GLOBAL             23 (NULL + int)
+            288 LOAD_CONST               7 (100)
+            290 LOAD_FAST                2 (frac)
+            292 BINARY_OP                5 (*)
+            296 CALL                     1
+            304 CALL                     2
+            312 STORE_FAST               3 (step_pct)
+
+132         314 LOAD_GLOBAL             24 (_BY_ID)
+            324 LOAD_CONST               1 ('pack')
+            326 BINARY_SUBSCR
+            330 UNPACK_SEQUENCE          4
+            334 STORE_FAST               4 (_id)
+            336 STORE_FAST               5 (_label)
+            338 STORE_FAST               6 (start)
+            340 STORE_FAST               7 (cap)
+
+133         342 LOAD_FAST                6 (start)
+            344 LOAD_GLOBAL             23 (NULL + int)
+            354 LOAD_FAST                7 (cap)
+            356 LOAD_FAST                6 (start)
+            358 BINARY_OP               10 (-)
+            362 LOAD_FAST                2 (frac)
+            364 BINARY_OP                5 (*)
+            368 CALL                     1
+            376 BINARY_OP                0 (+)
+            380 STORE_FAST               8 (pct)
+
+134         382 LOAD_FAST                3 (step_pct)
+            384 LOAD_FAST                0 (self)
+            386 LOAD_ATTR               26 (_pack_step_pct)
+            406 COMPARE_OP              26 (<=)
+            410 POP_JUMP_IF_FALSE       25 (to 462)
+            412 LOAD_GLOBAL             23 (NULL + int)
+            422 LOAD_FAST                1 (secs)
+            424 CALL                     1
+            432 LOAD_FAST                0 (self)
+            434 LOAD_ATTR               28 (_pack_shown)
+            454 COMPARE_OP              40 (==)
+            458 POP_JUMP_IF_FALSE        1 (to 462)
+
+135         460 RETURN_CONST             2 (None)
+
+136     >>  462 LOAD_GLOBAL             15 (NULL + max)
+            472 LOAD_FAST                0 (self)
+            474 LOAD_ATTR               26 (_pack_step_pct)
+            494 LOAD_FAST                3 (step_pct)
+            496 CALL                     2
+            504 LOAD_FAST                0 (self)
+            506 STORE_ATTR              13 (_pack_step_pct)
+
+137         516 LOAD_GLOBAL             23 (NULL + int)
+            526 LOAD_FAST                1 (secs)
+            528 CALL                     1
+            536 LOAD_FAST                0 (self)
+            538 STORE_ATTR              14 (_pack_shown)
+
+138         548 LOAD_GLOBAL             15 (NULL + max)
+            558 LOAD_FAST                0 (self)
+            560 LOAD_ATTR               30 (pct)
+            580 LOAD_GLOBAL             21 (NULL + min)
+            590 LOAD_FAST                7 (cap)
+            592 LOAD_FAST                8 (pct)
+            594 CALL                     2
+            602 CALL                     2
+            610 LOAD_FAST                0 (self)
+            612 STORE_ATTR              15 (pct)
+
+139         622 LOAD_FAST                0 (self)
+            624 LOAD_ATTR               33 (NULL|self + _send)
+            644 LOAD_FAST                0 (self)
+            646 LOAD_ATTR               35 (NULL|self + _event)
+            666 LOAD_CONST               1 ('pack')
+            668 LOAD_FAST                0 (self)
+            670 LOAD_ATTR               30 (pct)
+            690 CALL                     2
+            698 CALL                     1
+            706 POP_TOP
+            708 RETURN_CONST             2 (None)
+
+======================================================================
+NESTED: Tracker.Tracker.tick
+======================================================================
+141           0 RESUME                   0
+
+144           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (step)
+             24 LOAD_CONST               1 ('pack')
+             26 COMPARE_OP              40 (==)
+             30 POP_JUMP_IF_FALSE       17 (to 66)
+
+145          32 LOAD_FAST                0 (self)
+             34 LOAD_ATTR                3 (NULL|self + tick_pack)
+             54 CALL                     0
+             62 POP_TOP
+
+146          64 RETURN_CONST             2 (None)
+
+147     >>   66 LOAD_FAST                0 (self)
+             68 LOAD_ATTR                4 (finished)
+             88 POP_JUMP_IF_TRUE        14 (to 118)
+             90 LOAD_FAST                0 (self)
+             92 LOAD_ATTR                0 (step)
+            112 LOAD_CONST               3 (('textures', 'engine'))
+            114 CONTAINS_OP              1
+            116 POP_JUMP_IF_FALSE        1 (to 120)
+
+148     >>  118 RETURN_CONST             2 (None)
+
+149     >>  120 LOAD_GLOBAL              7 (NULL + max)
+            130 LOAD_CONST               4 (0.0)
+            132 LOAD_GLOBAL              9 (NULL + float)
+            142 LOAD_FAST                1 (elapsed)
+            144 CALL                     1
+            152 CALL                     2
+            160 LOAD_GLOBAL              7 (NULL + max)
+            170 LOAD_CONST               5 (1.0)
+            172 LOAD_GLOBAL              9 (NULL + float)
+            182 LOAD_FAST                2 (expected)
+            184 CALL                     1
+            192 CALL                     2
+            200 BINARY_OP               11 (/)
+            204 STORE_FAST               3 (frac)
+
+150         206 LOAD_FAST                3 (frac)
+            208 LOAD_CONST               6 (0.35)
+            210 COMPARE_OP               2 (<)
+            214 POP_JUMP_IF_FALSE       52 (to 320)
+            216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR                0 (step)
+            238 LOAD_CONST               7 ('textures')
+            240 COMPARE_OP              40 (==)
+            244 POP_JUMP_IF_FALSE       37 (to 320)
+
+151         246 LOAD_FAST                0 (self)
+            248 LOAD_ATTR               11 (NULL|self + to)
+            268 LOAD_CONST               7 ('textures')
+            270 LOAD_CONST               8 (5)
+            272 LOAD_GLOBAL             13 (NULL + int)
+            282 LOAD_FAST                3 (frac)
+            284 LOAD_CONST               6 (0.35)
+            286 BINARY_OP               11 (/)
+            290 LOAD_CONST               9 (30)
+            292 BINARY_OP                5 (*)
+            296 CALL                     1
+            304 BINARY_OP                0 (+)
+            308 CALL                     2
+            316 POP_TOP
+            318 RETURN_CONST             2 (None)
+
+153     >>  320 LOAD_FAST                3 (frac)
+            322 LOAD_CONST               6 (0.35)
+            324 COMPARE_OP              68 (>)
+            328 POP_JUMP_IF_FALSE        8 (to 346)
+            330 LOAD_FAST                3 (frac)
+            332 LOAD_CONST               6 (0.35)
+            334 BINARY_OP               10 (-)
+            338 LOAD_CONST              10 (0.65)
+            340 BINARY_OP               11 (/)
+            344 JUMP_FORWARD             1 (to 348)
+        >>  346 LOAD_CONST               4 (0.0)
+        >>  348 STORE_FAST               4 (over)
+
+154         350 LOAD_FAST                0 (self)
+            352 LOAD_ATTR               11 (NULL|self + to)
+            372 LOAD_CONST              11 ('engine')
+            374 LOAD_CONST              12 (36)
+            376 LOAD_GLOBAL             13 (NULL + int)
+            386 LOAD_CONST              13 (43)
+            388 LOAD_CONST              14 (1)
+            390 LOAD_GLOBAL             15 (NULL + math)
+            400 LOAD_ATTR               16 (exp)
+            420 LOAD_CONST              15 (-2.2)
+            422 LOAD_FAST                4 (over)
+            424 BINARY_OP                5 (*)
+            428 CALL                     1
+            436 BINARY_OP               10 (-)
+            440 BINARY_OP                5 (*)
+            444 CALL                     1
+            452 BINARY_OP                0 (+)
+            456 CALL                     2
+            464 POP_TOP
+            466 RETURN_CONST             2 (None)
+
+======================================================================
+NESTED: Tracker.Tracker.fail
+======================================================================
+156           0 RESUME                   0
+
+157           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+158          26 RETURN_CONST             0 (None)
+
+159     >>   28 LOAD_FAST                1 (step_id)
+             30 LOAD_GLOBAL              2 (_BY_ID)
+             40 CONTAINS_OP              0
+             42 POP_JUMP_IF_FALSE        2 (to 48)
+             44 LOAD_FAST                1 (step_id)
+             46 JUMP_FORWARD            15 (to 78)
+        >>   48 LOAD_FAST                0 (self)
+             50 LOAD_ATTR                4 (step)
+             70 COPY                     1
+             72 POP_JUMP_IF_TRUE         2 (to 78)
+             74 POP_TOP
+             76 LOAD_CONST               1 ('check')
+        >>   78 STORE_FAST               4 (failed)
+
+160          80 LOAD_CONST               2 (True)
+             82 LOAD_FAST                0 (self)
+             84 STORE_ATTR               0 (finished)
+
+161          94 LOAD_FAST                0 (self)
+             96 LOAD_ATTR                7 (NULL|self + _send)
+            116 LOAD_GLOBAL              9 (NULL + dict)
+            126 LOAD_FAST                0 (self)
+            128 LOAD_ATTR               11 (NULL|self + _event)
+            148 LOAD_CONST               3 ('done')
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR               12 (pct)
+            172 CALL                     2
+            180 LOAD_CONST               4 (False)
+
+162         182 LOAD_FAST                4 (failed)
+            184 LOAD_FAST                4 (failed)
+            186 LOAD_CONST               3 ('done')
+            188 COMPARE_OP              40 (==)
+            192 POP_JUMP_IF_FALSE        2 (to 198)
+            194 LOAD_CONST               5 ('Saving the pack')
+            196 JUMP_FORWARD            10 (to 218)
+        >>  198 LOAD_GLOBAL             15 (NULL + label_of)
+            208 LOAD_FAST                4 (failed)
+            210 CALL                     1
+        >>  218 LOAD_GLOBAL             17 (NULL + str)
+            228 LOAD_FAST                2 (code)
+            230 COPY                     1
+            232 POP_JUMP_IF_TRUE         2 (to 238)
+            234 POP_TOP
+            236 LOAD_CONST               6 ('export_failed')
+        >>  238 CALL                     1
+
+163         246 LOAD_GLOBAL             17 (NULL + str)
+            256 LOAD_FAST                3 (message)
+            258 COPY                     1
+            260 POP_JUMP_IF_TRUE         2 (to 266)
+            262 POP_TOP
+            264 LOAD_CONST               7 ('The export stopped.')
+        >>  266 CALL                     1
+
+162         274 LOAD_CONST               8 (('stepId', 'label', 'code', 'message'))
+            276 BUILD_CONST_KEY_MAP      4
+
+161         278 KW_NAMES                 9 (('ok', 'error'))
+            280 CALL                     3
+            288 CALL                     1
+            296 POP_TOP
+            298 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: Tracker.Tracker.ok
+======================================================================
+165           0 RESUME                   0
+
+166           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (finished)
+             24 POP_JUMP_IF_FALSE        1 (to 28)
+
+167          26 RETURN_CONST             0 (None)
+
+168     >>   28 LOAD_CONST               1 (True)
+             30 LOAD_FAST                0 (self)
+             32 STORE_ATTR               0 (finished)
+
+169          42 LOAD_CONST               2 (100)
+             44 LOAD_FAST                0 (self)
+             46 STORE_ATTR               1 (pct)
+
+170          56 LOAD_FAST                0 (self)
+             58 LOAD_ATTR                5 (NULL|self + _send)
+             78 LOAD_GLOBAL              7 (NULL + dict)
+             88 LOAD_FAST                0 (self)
+             90 LOAD_ATTR                9 (NULL|self + _event)
+            110 LOAD_CONST               3 ('done')
+            112 LOAD_CONST               2 (100)
+            114 CALL                     2
+            122 LOAD_CONST               1 (True)
+            124 KW_NAMES                 4 (('ok',))
+            126 CALL                     2
+            134 CALL                     1
+            142 POP_TOP
+            144 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: Ticker
+======================================================================
+173           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Ticker')
+              8 STORE_NAME               2 (__qualname__)
+
+174          10 LOAD_CONST               1 ('Posts tracker.tick(elapsed, expected) every `interval` seconds (0.5 s) on a daemon thread until stop().')
+             12 STORE_NAME               3 (__doc__)
+
+177          14 NOP
+
+176          16 LOAD_CONST               7 ((0.5,))
+
+177          18 NOP
+
+176          20 NOP
+
+177          22 NOP
+
+176          24 LOAD_CONST               8 (('post', 'Callable[[Callable[[], None]], None]', 'tracker', 'Tracker', 'expected', 'float', 'interval', 'float', 'return', 'None'))
+             26 LOAD_CONST               2 (<code object __init__ at 0x000001EFB872FC50, file "modmaker\export_progress.py", line 176>)
+             28 MAKE_FUNCTION            5 (defaults, annotations)
+             30 STORE_NAME               4 (__init__)
+
+183          32 LOAD_CONST               9 (('return', "'Ticker'"))
+             34 LOAD_CONST               3 (<code object start at 0x000001EFB8772D30, file "modmaker\export_progress.py", line 183>)
+             36 MAKE_FUNCTION            4 (annotations)
+             38 STORE_NAME               5 (start)
+
+189          40 LOAD_CONST              10 (('return', 'None'))
+             42 LOAD_CONST               4 (<code object _run at 0x000001EFB87B2AD0, file "modmaker\export_progress.py", line 189>)
+             44 MAKE_FUNCTION            4 (annotations)
+             46 STORE_NAME               6 (_run)
+
+197          48 LOAD_CONST              10 (('return', 'None'))
+             50 LOAD_CONST               5 (<code object stop at 0x000001EFB8C58830, file "modmaker\export_progress.py", line 197>)
+             52 MAKE_FUNCTION            4 (annotations)
+             54 STORE_NAME               7 (stop)
+             56 RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB872FC50, file "modmaker\export_progress.py", line 176>:
+176           0 RESUME                   0
+
+178           2 LOAD_FAST                1 (post)
+              4 LOAD_FAST                2 (tracker)
+              6 LOAD_GLOBAL              1 (NULL + float)
+             16 LOAD_FAST                3 (expected)
+             18 CALL                     1
+             26 LOAD_GLOBAL              1 (NULL + float)
+             36 LOAD_FAST                4 (interval)
+             38 CALL                     1
+             46 BUILD_TUPLE              4
+             48 UNPACK_SEQUENCE          4
+             52 LOAD_FAST                0 (self)
+             54 STORE_ATTR               1 (post)
+             64 LOAD_FAST                0 (self)
+             66 STORE_ATTR               2 (tracker)
+             76 LOAD_FAST                0 (self)
+             78 STORE_ATTR               3 (expected)
+             88 LOAD_FAST                0 (self)
+             90 STORE_ATTR               4 (interval)
+
+179         100 LOAD_GLOBAL             11 (NULL + threading)
+            110 LOAD_ATTR               12 (Event)
+            130 CALL                     0
+            138 LOAD_FAST                0 (self)
+            140 STORE_ATTR               7 (_stop)
+
+180         150 LOAD_GLOBAL             17 (NULL + time)
+            160 LOAD_ATTR               18 (monotonic)
+            180 CALL                     0
+            188 LOAD_FAST                0 (self)
+            190 STORE_ATTR              10 (_t0)
+
+181         200 LOAD_CONST               0 (None)
+            202 LOAD_FAST                0 (self)
+            204 STORE_ATTR              11 (_thread)
+            214 RETURN_CONST             0 (None)
+
+Disassembly of <code object start at 0x000001EFB8772D30, file "modmaker\export_progress.py", line 183>:
+183           0 RESUME                   0
+
+184           2 LOAD_GLOBAL              1 (NULL + time)
+             12 LOAD_ATTR                2 (monotonic)
+             32 CALL                     0
+             40 LOAD_FAST                0 (self)
+             42 STORE_ATTR               2 (_t0)
+
+185          52 LOAD_GLOBAL              7 (NULL + threading)
+             62 LOAD_ATTR                8 (Thread)
+             82 LOAD_FAST                0 (self)
+             84 LOAD_ATTR               10 (_run)
+            104 LOAD_CONST               1 ('export-progress')
+            106 LOAD_CONST               2 (True)
+            108 KW_NAMES                 3 (('target', 'name', 'daemon'))
+            110 CALL                     3
+            118 LOAD_FAST                0 (self)
+            120 STORE_ATTR               6 (_thread)
+
+186         130 LOAD_FAST                0 (self)
+            132 LOAD_ATTR               12 (_thread)
+            152 LOAD_ATTR               15 (NULL|self + start)
+            172 CALL                     0
+            180 POP_TOP
+
+187         182 LOAD_FAST                0 (self)
+            184 RETURN_VALUE
+
+Disassembly of <code object _run at 0x000001EFB87B2AD0, file "modmaker\export_progress.py", line 189>:
+              0 MAKE_CELL                0 (self)
+
+189           2 RESUME                   0
+
+190           4 LOAD_DEREF               0 (self)
+              6 LOAD_ATTR                0 (_stop)
+             26 LOAD_ATTR                3 (NULL|self + wait)
+             46 LOAD_DEREF               0 (self)
+             48 LOAD_ATTR                4 (interval)
+             68 CALL                     1
+             76 POP_JUMP_IF_TRUE        95 (to 268)
+
+191     >>   78 LOAD_GLOBAL              7 (NULL + time)
+             88 LOAD_ATTR                8 (monotonic)
+            108 CALL                     0
+            116 LOAD_DEREF               0 (self)
+            118 LOAD_ATTR               10 (_t0)
+            138 BINARY_OP               10 (-)
+            142 STORE_FAST               1 (elapsed)
+
+192         144 NOP
+
+193         146 LOAD_DEREF               0 (self)
+            148 LOAD_ATTR               13 (NULL|self + post)
+            168 LOAD_FAST                1 (elapsed)
+            170 BUILD_TUPLE              1
+            172 LOAD_CLOSURE             0 (self)
+            174 BUILD_TUPLE              1
+            176 LOAD_CONST               1 (<code object <lambda> at 0x000001EFB8C3DCE0, file "modmaker\export_progress.py", line 193>)
+            178 MAKE_FUNCTION            9 (defaults, closure)
+            180 CALL                     1
+            188 POP_TOP
+
+190         190 LOAD_DEREF               0 (self)
+            192 LOAD_ATTR                0 (_stop)
+            212 LOAD_ATTR                3 (NULL|self + wait)
+            232 LOAD_DEREF               0 (self)
+            234 LOAD_ATTR                4 (interval)
+            254 CALL                     1
+            262 POP_JUMP_IF_TRUE         1 (to 266)
+            264 JUMP_BACKWARD           94 (to 78)
+        >>  266 RETURN_CONST             0 (None)
+        >>  268 RETURN_CONST             0 (None)
+        >>  270 PUSH_EXC_INFO
+
+194         272 LOAD_GLOBAL             14 (Exception)
+            282 CHECK_EXC_MATCH
+            284 POP_JUMP_IF_FALSE        3 (to 292)
+            286 POP_TOP
+
+195         288 POP_EXCEPT
+            290 RETURN_CONST             0 (None)
+
+194     >>  292 RERAISE                  0
+        >>  294 COPY                     3
+            296 POP_EXCEPT
+            298 RERAISE                  1
+ExceptionTable:
+  146 to 188 -> 270 [0]
+  270 to 286 -> 294 [1] lasti
+  292 to 292 -> 294 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8C3DCE0, file "modmaker\export_progress.py", line 193>:
+              0 COPY_FREE_VARS           1
+
+193           2 RESUME                   0
+              4 LOAD_DEREF               1 (self)
+              6 LOAD_ATTR                0 (tracker)
+             26 LOAD_ATTR                3 (NULL|self + tick)
+             46 LOAD_FAST                0 (e)
+             48 LOAD_DEREF               1 (self)
+             50 LOAD_ATTR                4 (expected)
+             70 CALL                     2
+             78 RETURN_VALUE
+
+Disassembly of <code object stop at 0x000001EFB8C58830, file "modmaker\export_progress.py", line 197>:
+197           0 RESUME                   0
+
+198           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_stop)
+             24 LOAD_ATTR                3 (NULL|self + set)
+             44 CALL                     0
+             52 POP_TOP
+             54 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: Ticker.Ticker.__init__
+======================================================================
+176           0 RESUME                   0
+
+178           2 LOAD_FAST                1 (post)
+              4 LOAD_FAST                2 (tracker)
+              6 LOAD_GLOBAL              1 (NULL + float)
+             16 LOAD_FAST                3 (expected)
+             18 CALL                     1
+             26 LOAD_GLOBAL              1 (NULL + float)
+             36 LOAD_FAST                4 (interval)
+             38 CALL                     1
+             46 BUILD_TUPLE              4
+             48 UNPACK_SEQUENCE          4
+             52 LOAD_FAST                0 (self)
+             54 STORE_ATTR               1 (post)
+             64 LOAD_FAST                0 (self)
+             66 STORE_ATTR               2 (tracker)
+             76 LOAD_FAST                0 (self)
+             78 STORE_ATTR               3 (expected)
+             88 LOAD_FAST                0 (self)
+             90 STORE_ATTR               4 (interval)
+
+179         100 LOAD_GLOBAL             11 (NULL + threading)
+            110 LOAD_ATTR               12 (Event)
+            130 CALL                     0
+            138 LOAD_FAST                0 (self)
+            140 STORE_ATTR               7 (_stop)
+
+180         150 LOAD_GLOBAL             17 (NULL + time)
+            160 LOAD_ATTR               18 (monotonic)
+            180 CALL                     0
+            188 LOAD_FAST                0 (self)
+            190 STORE_ATTR              10 (_t0)
+
+181         200 LOAD_CONST               0 (None)
+            202 LOAD_FAST                0 (self)
+            204 STORE_ATTR              11 (_thread)
+            214 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: Ticker.Ticker.start
+======================================================================
+183           0 RESUME                   0
+
+184           2 LOAD_GLOBAL              1 (NULL + time)
+             12 LOAD_ATTR                2 (monotonic)
+             32 CALL                     0
+             40 LOAD_FAST                0 (self)
+             42 STORE_ATTR               2 (_t0)
+
+185          52 LOAD_GLOBAL              7 (NULL + threading)
+             62 LOAD_ATTR                8 (Thread)
+             82 LOAD_FAST                0 (self)
+             84 LOAD_ATTR               10 (_run)
+            104 LOAD_CONST               1 ('export-progress')
+            106 LOAD_CONST               2 (True)
+            108 KW_NAMES                 3 (('target', 'name', 'daemon'))
+            110 CALL                     3
+            118 LOAD_FAST                0 (self)
+            120 STORE_ATTR               6 (_thread)
+
+186         130 LOAD_FAST                0 (self)
+            132 LOAD_ATTR               12 (_thread)
+            152 LOAD_ATTR               15 (NULL|self + start)
+            172 CALL                     0
+            180 POP_TOP
+
+187         182 LOAD_FAST                0 (self)
+            184 RETURN_VALUE
+
+======================================================================
+NESTED: Ticker.Ticker._run
+======================================================================
+              0 MAKE_CELL                0 (self)
+
+189           2 RESUME                   0
+
+190           4 LOAD_DEREF               0 (self)
+              6 LOAD_ATTR                0 (_stop)
+             26 LOAD_ATTR                3 (NULL|self + wait)
+             46 LOAD_DEREF               0 (self)
+             48 LOAD_ATTR                4 (interval)
+             68 CALL                     1
+             76 POP_JUMP_IF_TRUE        95 (to 268)
+
+191     >>   78 LOAD_GLOBAL              7 (NULL + time)
+             88 LOAD_ATTR                8 (monotonic)
+            108 CALL                     0
+            116 LOAD_DEREF               0 (self)
+            118 LOAD_ATTR               10 (_t0)
+            138 BINARY_OP               10 (-)
+            142 STORE_FAST               1 (elapsed)
+
+192         144 NOP
+
+193         146 LOAD_DEREF               0 (self)
+            148 LOAD_ATTR               13 (NULL|self + post)
+            168 LOAD_FAST                1 (elapsed)
+            170 BUILD_TUPLE              1
+            172 LOAD_CLOSURE             0 (self)
+            174 BUILD_TUPLE              1
+            176 LOAD_CONST               1 (<code object <lambda> at 0x000001EFB8C3DCE0, file "modmaker\export_progress.py", line 193>)
+            178 MAKE_FUNCTION            9 (defaults, closure)
+            180 CALL                     1
+            188 POP_TOP
+
+190         190 LOAD_DEREF               0 (self)
+            192 LOAD_ATTR                0 (_stop)
+            212 LOAD_ATTR                3 (NULL|self + wait)
+            232 LOAD_DEREF               0 (self)
+            234 LOAD_ATTR                4 (interval)
+            254 CALL                     1
+            262 POP_JUMP_IF_TRUE         1 (to 266)
+            264 JUMP_BACKWARD           94 (to 78)
+        >>  266 RETURN_CONST             0 (None)
+        >>  268 RETURN_CONST             0 (None)
+        >>  270 PUSH_EXC_INFO
+
+194         272 LOAD_GLOBAL             14 (Exception)
+            282 CHECK_EXC_MATCH
+            284 POP_JUMP_IF_FALSE        3 (to 292)
+            286 POP_TOP
+
+195         288 POP_EXCEPT
+            290 RETURN_CONST             0 (None)
+
+194     >>  292 RERAISE                  0
+        >>  294 COPY                     3
+            296 POP_EXCEPT
+            298 RERAISE                  1
+ExceptionTable:
+  146 to 188 -> 270 [0]
+  270 to 286 -> 294 [1] lasti
+  292 to 292 -> 294 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8C3DCE0, file "modmaker\export_progress.py", line 193>:
+              0 COPY_FREE_VARS           1
+
+193           2 RESUME                   0
+              4 LOAD_DEREF               1 (self)
+              6 LOAD_ATTR                0 (tracker)
+             26 LOAD_ATTR                3 (NULL|self + tick)
+             46 LOAD_FAST                0 (e)
+             48 LOAD_DEREF               1 (self)
+             50 LOAD_ATTR                4 (expected)
+             70 CALL                     2
+             78 RETURN_VALUE
+
+======================================================================
+NESTED: Ticker._run.Ticker._run.<locals>.<lambda>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+193           2 RESUME                   0
+              4 LOAD_DEREF               1 (self)
+              6 LOAD_ATTR                0 (tracker)
+             26 LOAD_ATTR                3 (NULL|self + tick)
+             46 LOAD_FAST                0 (e)
+             48 LOAD_DEREF               1 (self)
+             50 LOAD_ATTR                4 (expected)
+             70 CALL                     2
+             78 RETURN_VALUE
+
+======================================================================
+NESTED: Ticker.Ticker.stop
+======================================================================
+197           0 RESUME                   0
+
+198           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (_stop)
+             24 LOAD_ATTR                3 (NULL|self + set)
+             44 CALL                     0
+             52 POP_TOP
+             54 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: clock
+======================================================================
+209           0 RESUME                   0
+
+210           2 LOAD_GLOBAL              1 (NULL + max)
+             12 LOAD_CONST               1 (0)
+             14 LOAD_GLOBAL              3 (NULL + int)
+             24 LOAD_FAST                0 (secs)
+             26 CALL                     1
+             34 CALL                     2
+             42 STORE_FAST               1 (s)
+
+211          44 LOAD_FAST                1 (s)
+             46 LOAD_CONST               2 (60)
+             48 BINARY_OP                2 (//)
+             52 FORMAT_VALUE             0
+             54 LOAD_CONST               3 (':')
+             56 LOAD_FAST                1 (s)
+             58 LOAD_CONST               2 (60)
+             60 BINARY_OP                6 (%)
+             64 LOAD_CONST               4 ('02d')
+             66 FORMAT_VALUE             4 (with format)
+             68 BUILD_STRING             3
+             70 RETURN_VALUE
+
+======================================================================
+NESTED: pack_live
+======================================================================
+214           0 RESUME                   0
+
+216           2 LOAD_CONST               1 ('Packing the rpf · ')
+              4 LOAD_GLOBAL              1 (NULL + clock)
+             14 LOAD_FAST                0 (secs)
+             16 CALL                     1
+             24 FORMAT_VALUE             0
+             26 BUILD_STRING             2
+             28 STORE_FAST               2 (text)
+
+217          30 LOAD_FAST                1 (expected)
+             32 POP_JUMP_IF_FALSE       30 (to 94)
+             34 LOAD_FAST                1 (expected)
+             36 LOAD_CONST               2 (2)
+             38 COMPARE_OP              92 (>=)
+             42 POP_JUMP_IF_FALSE       25 (to 94)
+             44 LOAD_FAST                0 (secs)
+             46 LOAD_FAST                1 (expected)
+             48 COMPARE_OP               2 (<)
+             52 POP_JUMP_IF_FALSE       20 (to 94)
+
+218          54 LOAD_FAST                2 (text)
+             56 LOAD_CONST               3 (' (last build took about ')
+             58 LOAD_GLOBAL              1 (NULL + clock)
+             68 LOAD_FAST                1 (expected)
+             70 CALL                     1
+             78 FORMAT_VALUE             0
+             80 LOAD_CONST               4 (')')
+             82 BUILD_STRING             3
+             84 BINARY_OP               13 (+=)
+             88 STORE_FAST               2 (text)
+
+221          90 LOAD_FAST                2 (text)
+             92 RETURN_VALUE
+
+219     >>   94 LOAD_FAST                1 (expected)
+             96 POP_JUMP_IF_FALSE       10 (to 118)
+             98 LOAD_FAST                0 (secs)
+            100 LOAD_FAST                1 (expected)
+            102 COMPARE_OP              92 (>=)
+            106 POP_JUMP_IF_FALSE        5 (to 118)
+
+220         108 LOAD_FAST                2 (text)
+            110 LOAD_CONST               5 (" (still packing, ModMaker hasn't frozen)")
+            112 BINARY_OP               13 (+=)
+            116 STORE_FAST               2 (text)
+
+221     >>  118 LOAD_FAST                2 (text)
+            120 RETURN_VALUE
+
+======================================================================
+NESTED: load_timings
+======================================================================
+224           0 RESUME                   0
+
+226           2 BUILD_MAP                0
+              4 STORE_FAST               1 (out)
+
+227           6 LOAD_GLOBAL              1 (NULL + isinstance)
+             16 LOAD_FAST                0 (saved)
+             18 LOAD_GLOBAL              2 (dict)
+             28 CALL                     2
+             36 POP_JUMP_IF_FALSE       86 (to 210)
+
+228          38 LOAD_CONST               1 (('build', 'pack'))
+             40 GET_ITER
+        >>   42 FOR_ITER                81 (to 208)
+             46 STORE_FAST               2 (k)
+
+229          48 NOP
+
+230          50 LOAD_GLOBAL              5 (NULL + float)
+             60 LOAD_FAST                0 (saved)
+             62 LOAD_ATTR                7 (NULL|self + get)
+             82 LOAD_FAST                2 (k)
+             84 CALL                     1
+             92 CALL                     1
+            100 STORE_FAST               3 (v)
+
+233         102 LOAD_GLOBAL             13 (NULL + math)
+            112 LOAD_ATTR               14 (isfinite)
+            132 LOAD_FAST                3 (v)
+            134 CALL                     1
+            142 POP_JUMP_IF_TRUE         1 (to 146)
+            144 JUMP_BACKWARD           52 (to 42)
+        >>  146 LOAD_CONST               2 (1.0)
+            148 LOAD_FAST                3 (v)
+            150 SWAP                     2
+            152 COPY                     2
+            154 COMPARE_OP              26 (<=)
+            158 POP_JUMP_IF_FALSE        6 (to 172)
+            160 LOAD_CONST               3 (900.0)
+            162 COMPARE_OP              26 (<=)
+            166 POP_JUMP_IF_TRUE         1 (to 170)
+            168 JUMP_BACKWARD           64 (to 42)
+        >>  170 JUMP_FORWARD             2 (to 176)
+        >>  172 POP_TOP
+            174 JUMP_BACKWARD           67 (to 42)
+
+234     >>  176 LOAD_GLOBAL             17 (NULL + round)
+            186 LOAD_FAST                3 (v)
+            188 LOAD_CONST               4 (1)
+            190 CALL                     2
+            198 LOAD_FAST                1 (out)
+            200 LOAD_FAST                2 (k)
+            202 STORE_SUBSCR
+            206 JUMP_BACKWARD           83 (to 42)
+
+228     >>  208 END_FOR
+
+235     >>  210 LOAD_FAST                1 (out)
+            212 RETURN_VALUE
+        >>  214 PUSH_EXC_INFO
+
+231         216 LOAD_GLOBAL              8 (TypeError)
+            226 LOAD_GLOBAL             10 (ValueError)
+            236 BUILD_TUPLE              2
+            238 CHECK_EXC_MATCH
+            240 POP_JUMP_IF_FALSE        3 (to 248)
+            242 POP_TOP
+
+232         244 POP_EXCEPT
+            246 JUMP_BACKWARD          103 (to 42)
+
+231     >>  248 RERAISE                  0
+        >>  250 COPY                     3
+            252 POP_EXCEPT
+            254 RERAISE                  1
+ExceptionTable:
+  50 to 100 -> 214 [1]
+  214 to 242 -> 250 [2] lasti
+  248 to 248 -> 250 [2] lasti
+
+======================================================================
+NESTED: advance
+======================================================================
+238           0 RESUME                   0
+
+240           2 LOAD_FAST                0 (step)
+              4 LOAD_CONST               1 (('textures', 'engine', 'pack'))
+              6 CONTAINS_OP              0
+              8 POP_JUMP_IF_FALSE        2 (to 14)
+             10 LOAD_FAST                0 (step)
+             12 JUMP_FORWARD             1 (to 16)
+        >>   14 LOAD_CONST               2 ('textures')
+        >>   16 STORE_FAST               2 (now)
+
+241          18 LOAD_GLOBAL              0 (_PACK)
+             28 LOAD_ATTR                3 (NULL|self + search)
+             48 LOAD_FAST                1 (text)
+             50 COPY                     1
+             52 POP_JUMP_IF_TRUE         2 (to 58)
+             54 POP_TOP
+             56 LOAD_CONST               3 ('')
+        >>   58 CALL                     1
+             66 POP_JUMP_IF_FALSE        3 (to 74)
+
+242          68 LOAD_CONST               4 ('pack')
+             70 STORE_FAST               3 (want)
+             72 JUMP_FORWARD            55 (to 184)
+
+243     >>   74 LOAD_GLOBAL              4 (_ENGINE)
+             84 LOAD_ATTR                3 (NULL|self + search)
+            104 LOAD_FAST                1 (text)
+            106 COPY                     1
+            108 POP_JUMP_IF_TRUE         2 (to 114)
+            110 POP_TOP
+            112 LOAD_CONST               3 ('')
+        >>  114 CALL                     1
+            122 POP_JUMP_IF_FALSE       28 (to 180)
+            124 LOAD_GLOBAL              6 (_TEXTURE)
+            134 LOAD_ATTR                3 (NULL|self + search)
+            154 LOAD_FAST                1 (text)
+            156 COPY                     1
+            158 POP_JUMP_IF_TRUE         2 (to 164)
+            160 POP_TOP
+            162 LOAD_CONST               3 ('')
+        >>  164 CALL                     1
+            172 POP_JUMP_IF_TRUE         3 (to 180)
+
+244         174 LOAD_CONST               5 ('engine')
+            176 STORE_FAST               3 (want)
+            178 JUMP_FORWARD             2 (to 184)
+
+246     >>  180 LOAD_FAST                2 (now)
+            182 STORE_FAST               3 (want)
+
+247     >>  184 LOAD_GLOBAL              8 (IDS)
+            194 LOAD_ATTR               11 (NULL|self + index)
+            214 LOAD_FAST                3 (want)
+            216 CALL                     1
+            224 LOAD_GLOBAL              8 (IDS)
+            234 LOAD_ATTR               11 (NULL|self + index)
+            254 LOAD_FAST                2 (now)
+            256 CALL                     1
+            264 COMPARE_OP              68 (>)
+            268 POP_JUMP_IF_FALSE        2 (to 274)
+            270 LOAD_FAST                3 (want)
+            272 RETURN_VALUE
+        >>  274 LOAD_FAST                2 (now)
+            276 RETURN_VALUE
+
+======================================================================
+NESTED: furthest
+======================================================================
+250           0 RESUME                   0
+
+251           2 LOAD_FAST                0 (steps)
+              4 GET_ITER
+              6 LOAD_FAST_AND_CLEAR      1 (s)
+              8 SWAP                     2
+             10 BUILD_LIST               0
+             12 SWAP                     2
+        >>   14 FOR_ITER                13 (to 44)
+             18 STORE_FAST               1 (s)
+             20 LOAD_FAST                1 (s)
+             22 LOAD_GLOBAL              0 (_BY_ID)
+             32 CONTAINS_OP              0
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+             36 JUMP_BACKWARD           12 (to 14)
+        >>   38 LOAD_FAST                1 (s)
+             40 LIST_APPEND              2
+             42 JUMP_BACKWARD           15 (to 14)
+        >>   44 END_FOR
+             46 STORE_FAST               2 (known)
+             48 STORE_FAST               1 (s)
+
+252          50 LOAD_FAST                2 (known)
+             52 POP_JUMP_IF_FALSE       27 (to 108)
+             54 LOAD_GLOBAL              3 (NULL + max)
+             64 LOAD_FAST                2 (known)
+             66 LOAD_GLOBAL              4 (IDS)
+             76 LOAD_ATTR                6 (index)
+             96 KW_NAMES                 1 (('key',))
+             98 CALL                     2
+            106 RETURN_VALUE
+        >>  108 LOAD_CONST               2 ('')
+            110 RETURN_VALUE
+        >>  112 SWAP                     2
+            114 POP_TOP
+
+251         116 SWAP                     2
+            118 STORE_FAST               1 (s)
+            120 RERAISE                  0
+ExceptionTable:
+  10 to 34 -> 112 [2]
+  38 to 44 -> 112 [2]
+
+======================================================================
+NESTED: failed_step
+======================================================================
+255           0 RESUME                   0
+
+258           2 LOAD_FAST                0 (funnel_stage)
+              4 LOAD_CONST               1 ('build')
+              6 COMPARE_OP              40 (==)
+             10 POP_JUMP_IF_FALSE       32 (to 76)
+
+259          12 LOAD_FAST                2 (error_text)
+             14 POP_JUMP_IF_FALSE       22 (to 60)
+             16 LOAD_GLOBAL              0 (_TEXTURE)
+             26 LOAD_ATTR                3 (NULL|self + search)
+             46 LOAD_FAST                2 (error_text)
+             48 CALL                     1
+             56 POP_JUMP_IF_FALSE        1 (to 60)
+
+260          58 RETURN_CONST             2 ('textures')
+
+261     >>   60 LOAD_FAST                1 (tracker_step)
+             62 LOAD_CONST               3 (('textures', 'engine', 'pack'))
+             64 CONTAINS_OP              0
+             66 POP_JUMP_IF_FALSE        2 (to 72)
+             68 LOAD_FAST                1 (tracker_step)
+             70 RETURN_VALUE
+        >>   72 LOAD_CONST               4 ('engine')
+             74 RETURN_VALUE
+
+262     >>   76 LOAD_FAST                0 (funnel_stage)
+             78 LOAD_CONST               5 ('validate')
+             80 COMPARE_OP              40 (==)
+             84 POP_JUMP_IF_FALSE        1 (to 88)
+
+263          86 RETURN_CONST             6 ('verify')
+
+264     >>   88 LOAD_FAST                0 (funnel_stage)
+             90 LOAD_CONST               7 ('write')
+             92 COMPARE_OP              40 (==)
+             96 POP_JUMP_IF_FALSE        1 (to 100)
+
+265          98 RETURN_CONST             8 ('done')
+
+266     >>  100 LOAD_FAST                1 (tracker_step)
+            102 COPY                     1
+            104 POP_JUMP_IF_TRUE         2 (to 110)
+            106 POP_TOP
+            108 LOAD_CONST               9 ('check')
+        >>  110 RETURN_VALUE

@@ -1,0 +1,1544 @@
+"""One registry for every effect tile.
+
+``status`` is ``live`` or ``soon``. A coming-soon id cannot be selected into a
+build and cannot be exported. The check lives here so the UI is not the only
+gate. Frozen builds read ``modmaker/features.json`` from the bundled data.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('One registry for every effect tile.\n\n``status`` is ``live`` or ``soon``. A coming-soon id cannot be selected into a\nbuild and cannot be exported. The check lives here so the UI is not the only\ngate. Frozen builds read ``modmaker/features.json`` from the bundled data.\n')
+              4 STORE_NAME               0 (__doc__)
+
+  7           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  9          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (json)
+             24 STORE_NAME               3 (json)
+
+ 10          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (os)
+             32 STORE_NAME               4 (os)
+
+ 11          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (sys)
+             40 STORE_NAME               5 (sys)
+
+ 12          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               4 (('Any', 'Dict', 'Iterable', 'List', 'Optional'))
+             46 IMPORT_NAME              6 (typing)
+             48 IMPORT_FROM              7 (Any)
+             50 STORE_NAME               7 (Any)
+             52 IMPORT_FROM              8 (Dict)
+             54 STORE_NAME               8 (Dict)
+             56 IMPORT_FROM              9 (Iterable)
+             58 STORE_NAME               9 (Iterable)
+             60 IMPORT_FROM             10 (List)
+             62 STORE_NAME              10 (List)
+             64 IMPORT_FROM             11 (Optional)
+             66 STORE_NAME              11 (Optional)
+             68 POP_TOP
+
+ 14          70 LOAD_NAME                4 (os)
+             72 LOAD_ATTR               24 (path)
+             92 LOAD_ATTR               27 (NULL|self + dirname)
+            112 LOAD_NAME                4 (os)
+            114 LOAD_ATTR               24 (path)
+            134 LOAD_ATTR               29 (NULL|self + abspath)
+            154 LOAD_NAME               15 (__file__)
+            156 CALL                     1
+            164 CALL                     1
+            172 STORE_NAME              16 (HERE)
+
+ 15         174 LOAD_NAME                4 (os)
+            176 LOAD_ATTR               24 (path)
+            196 LOAD_ATTR               35 (NULL|self + join)
+            216 LOAD_NAME               16 (HERE)
+            218 LOAD_CONST               5 ('features.json')
+            220 CALL                     2
+            228 STORE_NAME              18 (CONFIG_PATH)
+
+ 19         230 LOAD_CONST               6 ('particles.confetti')
+
+ 20         232 LOAD_CONST               7 ('particles.bubbles')
+
+ 21         234 LOAD_CONST               8 ('particles.snowflakes')
+
+ 22         236 LOAD_CONST               9 ('particles.glitter')
+
+ 23         238 LOAD_CONST              10 ('particles.money')
+
+ 18         240 LOAD_CONST              11 (('confetti', 'bubbles', 'snowflakes', 'glitter', 'money'))
+            242 BUILD_CONST_KEY_MAP      5
+            244 STORE_NAME              19 (KIND_FEATURE)
+
+ 27         246 LOAD_CONST              20 (('return', 'str'))
+            248 LOAD_CONST              12 (<code object config_path at 0x000001EFB8731FD0, file "modmaker\features.py", line 27>)
+            250 MAKE_FUNCTION            4 (annotations)
+            252 STORE_NAME              20 (config_path)
+
+ 35         254 LOAD_CONST              21 (('',))
+            256 LOAD_CONST              22 (('path', 'str', 'return', 'List[Dict[str, Any]]'))
+            258 LOAD_CONST              13 (<code object load at 0x000001EFB870E470, file "modmaker\features.py", line 35>)
+            260 MAKE_FUNCTION            5 (defaults, annotations)
+            262 STORE_NAME              21 (load)
+
+ 44         264 LOAD_CONST              21 (('',))
+            266 LOAD_CONST              22 (('path', 'str', 'return', 'List[Dict[str, Any]]'))
+            268 LOAD_CONST              14 (<code object public_list at 0x000001EFB8D1EE90, file "modmaker\features.py", line 44>)
+            270 MAKE_FUNCTION            5 (defaults, annotations)
+            272 STORE_NAME              22 (public_list)
+
+ 61         274 LOAD_CONST              21 (('',))
+            276 LOAD_CONST              23 (('feature_id', 'str', 'path', 'str', 'return', 'Optional[Dict[str, Any]]'))
+            278 LOAD_CONST              15 (<code object get at 0x000001EFB8BB3CF0, file "modmaker\features.py", line 61>)
+            280 MAKE_FUNCTION            5 (defaults, annotations)
+            282 STORE_NAME              23 (get)
+
+ 69         284 LOAD_CONST              24 (('ui', 'Optional[Dict[str, Any]]', 'return', 'List[str]'))
+            286 LOAD_CONST              16 (<code object implied_ids at 0x000001EFB8A5A3E0, file "modmaker\features.py", line 69>)
+            288 MAKE_FUNCTION            4 (annotations)
+            290 STORE_NAME              24 (implied_ids)
+
+104         292 LOAD_CONST              25 (('feature_id', 'str', 'row', 'Optional[Dict[str, Any]]', 'return', 'Dict[str, Any]'))
+            294 LOAD_CONST              17 (<code object _refuse at 0x000001EFB8C557D0, file "modmaker\features.py", line 104>)
+            296 MAKE_FUNCTION            4 (annotations)
+            298 STORE_NAME              25 (_refuse)
+
+114         300 NOP
+
+115         302 NOP
+
+114         304 LOAD_CONST              26 ((None, None, ''))
+
+115         306 NOP
+
+114         308 NOP
+
+115         310 NOP
+
+114         312 LOAD_CONST              27 (('ui', 'Optional[Dict[str, Any]]', 'explicit', 'Optional[Iterable[str]]', 'path', 'str', 'return', 'Optional[Dict[str, Any]]'))
+            314 LOAD_CONST              18 (<code object reject_export at 0x000001EFB87B2310, file "modmaker\features.py", line 114>)
+            316 MAKE_FUNCTION            5 (defaults, annotations)
+            318 STORE_NAME              26 (reject_export)
+
+129         320 LOAD_CONST              21 (('',))
+            322 LOAD_CONST              28 (('feature_id', 'str', 'path', 'str', 'return', 'Dict[str, Any]'))
+            324 LOAD_CONST              19 (<code object select at 0x000001EFB8BFDD10, file "modmaker\features.py", line 129>)
+            326 MAKE_FUNCTION            5 (defaults, annotations)
+            328 STORE_NAME              27 (select)
+            330 RETURN_CONST             3 (None)
+
+Disassembly of <code object config_path at 0x000001EFB8731FD0, file "modmaker\features.py", line 27>:
+ 27           0 RESUME                   0
+
+ 28           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_GLOBAL              2 (sys)
+             22 LOAD_CONST               1 ('frozen')
+             24 LOAD_CONST               2 (False)
+             26 CALL                     3
+             34 POP_JUMP_IF_FALSE       52 (to 140)
+
+ 29          36 LOAD_GLOBAL              1 (NULL + getattr)
+             46 LOAD_GLOBAL              2 (sys)
+             56 LOAD_CONST               3 ('_MEIPASS')
+             58 LOAD_CONST               0 (None)
+             60 CALL                     3
+             68 STORE_FAST               0 (meipass)
+
+ 30          70 LOAD_FAST                0 (meipass)
+             72 POP_JUMP_IF_FALSE       33 (to 140)
+
+ 31          74 LOAD_GLOBAL              4 (os)
+             84 LOAD_ATTR                6 (path)
+            104 LOAD_ATTR                9 (NULL|self + join)
+            124 LOAD_FAST                0 (meipass)
+            126 LOAD_CONST               4 ('modmaker')
+            128 LOAD_CONST               5 ('features.json')
+            130 CALL                     3
+            138 RETURN_VALUE
+
+ 32     >>  140 LOAD_GLOBAL             10 (CONFIG_PATH)
+            150 RETURN_VALUE
+
+Disassembly of <code object load at 0x000001EFB870E470, file "modmaker\features.py", line 35>:
+ 35           0 RESUME                   0
+
+ 36           2 LOAD_GLOBAL              1 (NULL + open)
+             12 LOAD_FAST                0 (path)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE        10 (to 38)
+             18 POP_TOP
+             20 LOAD_GLOBAL              3 (NULL + config_path)
+             30 CALL                     0
+        >>   38 LOAD_CONST               1 ('utf-8')
+             40 KW_NAMES                 2 (('encoding',))
+             42 CALL                     2
+             50 BEFORE_WITH
+             52 STORE_FAST               1 (fh)
+
+ 37          54 LOAD_GLOBAL              5 (NULL + json)
+             64 LOAD_ATTR                6 (load)
+             84 LOAD_FAST                1 (fh)
+             86 CALL                     1
+             94 STORE_FAST               2 (data)
+
+ 36          96 LOAD_CONST               0 (None)
+             98 LOAD_CONST               0 (None)
+            100 LOAD_CONST               0 (None)
+            102 CALL                     2
+            110 POP_TOP
+
+ 38     >>  112 LOAD_GLOBAL              9 (NULL + isinstance)
+            122 LOAD_FAST_CHECK          2 (data)
+            124 LOAD_GLOBAL             10 (dict)
+            134 CALL                     2
+            142 POP_JUMP_IF_FALSE       17 (to 178)
+            144 LOAD_FAST                2 (data)
+            146 LOAD_ATTR               13 (NULL|self + get)
+            166 LOAD_CONST               3 ('features')
+            168 CALL                     1
+            176 JUMP_FORWARD             1 (to 180)
+        >>  178 LOAD_CONST               0 (None)
+        >>  180 STORE_FAST               3 (rows)
+
+ 39         182 LOAD_GLOBAL              9 (NULL + isinstance)
+            192 LOAD_FAST                3 (rows)
+            194 LOAD_GLOBAL             14 (list)
+            204 CALL                     2
+            212 POP_JUMP_IF_TRUE        11 (to 236)
+
+ 40         214 LOAD_GLOBAL             17 (NULL + ValueError)
+            224 LOAD_CONST               4 ('features.json needs a features list')
+            226 CALL                     1
+            234 RAISE_VARARGS            1
+
+ 41     >>  236 LOAD_FAST                3 (rows)
+            238 RETURN_VALUE
+
+ 36     >>  240 PUSH_EXC_INFO
+            242 WITH_EXCEPT_START
+            244 POP_JUMP_IF_TRUE         1 (to 248)
+            246 RERAISE                  2
+        >>  248 POP_TOP
+            250 POP_EXCEPT
+            252 POP_TOP
+            254 POP_TOP
+            256 JUMP_BACKWARD           73 (to 112)
+        >>  258 COPY                     3
+            260 POP_EXCEPT
+            262 RERAISE                  1
+ExceptionTable:
+  52 to 94 -> 240 [1] lasti
+  240 to 248 -> 258 [3] lasti
+
+Disassembly of <code object public_list at 0x000001EFB8D1EE90, file "modmaker\features.py", line 44>:
+ 44           0 RESUME                   0
+
+ 45           2 BUILD_LIST               0
+              4 STORE_FAST               1 (out)
+
+ 46           6 LOAD_GLOBAL              1 (NULL + load)
+             16 LOAD_FAST                0 (path)
+             18 CALL                     1
+             26 GET_ITER
+        >>   28 FOR_ITER               219 (to 470)
+             32 STORE_FAST               2 (row)
+
+ 48          34 LOAD_GLOBAL              3 (NULL + str)
+             44 LOAD_FAST                2 (row)
+             46 LOAD_ATTR                5 (NULL|self + get)
+             66 LOAD_CONST               1 ('id')
+             68 CALL                     1
+             76 COPY                     1
+             78 POP_JUMP_IF_TRUE         2 (to 84)
+             80 POP_TOP
+             82 LOAD_CONST               2 ('')
+        >>   84 CALL                     1
+
+ 49          92 LOAD_GLOBAL              3 (NULL + str)
+            102 LOAD_FAST                2 (row)
+            104 LOAD_ATTR                5 (NULL|self + get)
+            124 LOAD_CONST               3 ('label')
+            126 CALL                     1
+            134 COPY                     1
+            136 POP_JUMP_IF_TRUE        21 (to 180)
+            138 POP_TOP
+            140 LOAD_FAST                2 (row)
+            142 LOAD_ATTR                5 (NULL|self + get)
+            162 LOAD_CONST               1 ('id')
+            164 CALL                     1
+            172 COPY                     1
+            174 POP_JUMP_IF_TRUE         2 (to 180)
+            176 POP_TOP
+            178 LOAD_CONST               2 ('')
+        >>  180 CALL                     1
+
+ 50         188 LOAD_GLOBAL              3 (NULL + str)
+            198 LOAD_FAST                2 (row)
+            200 LOAD_ATTR                5 (NULL|self + get)
+            220 LOAD_CONST               4 ('group')
+            222 CALL                     1
+            230 COPY                     1
+            232 POP_JUMP_IF_TRUE         2 (to 238)
+            234 POP_TOP
+            236 LOAD_CONST               2 ('')
+        >>  238 CALL                     1
+
+ 51         246 LOAD_FAST                2 (row)
+            248 LOAD_ATTR                5 (NULL|self + get)
+            268 LOAD_CONST               5 ('status')
+            270 CALL                     1
+            278 LOAD_CONST               6 ('live')
+            280 COMPARE_OP              40 (==)
+            284 POP_JUMP_IF_FALSE        2 (to 290)
+            286 LOAD_CONST               6 ('live')
+            288 JUMP_FORWARD             1 (to 292)
+        >>  290 LOAD_CONST               7 ('soon')
+
+ 47     >>  292 LOAD_CONST               8 (('id', 'label', 'group', 'status'))
+            294 BUILD_CONST_KEY_MAP      4
+            296 STORE_FAST               3 (item)
+
+ 53         298 LOAD_FAST                2 (row)
+            300 LOAD_ATTR                5 (NULL|self + get)
+            320 LOAD_CONST               9 ('description')
+            322 CALL                     1
+            330 POP_JUMP_IF_FALSE       17 (to 366)
+
+ 54         332 LOAD_GLOBAL              3 (NULL + str)
+            342 LOAD_FAST                2 (row)
+            344 LOAD_CONST               9 ('description')
+            346 BINARY_SUBSCR
+            350 CALL                     1
+            358 LOAD_FAST                3 (item)
+            360 LOAD_CONST               9 ('description')
+            362 STORE_SUBSCR
+
+ 55     >>  366 LOAD_FAST                2 (row)
+            368 LOAD_ATTR                5 (NULL|self + get)
+            388 LOAD_CONST              10 ('preview')
+            390 CALL                     1
+            398 POP_JUMP_IF_FALSE       17 (to 434)
+
+ 56         400 LOAD_GLOBAL              3 (NULL + str)
+            410 LOAD_FAST                2 (row)
+            412 LOAD_CONST              10 ('preview')
+            414 BINARY_SUBSCR
+            418 CALL                     1
+            426 LOAD_FAST                3 (item)
+            428 LOAD_CONST              10 ('preview')
+            430 STORE_SUBSCR
+
+ 57     >>  434 LOAD_FAST                1 (out)
+            436 LOAD_ATTR                7 (NULL|self + append)
+            456 LOAD_FAST                3 (item)
+            458 CALL                     1
+            466 POP_TOP
+            468 JUMP_BACKWARD          221 (to 28)
+
+ 46     >>  470 END_FOR
+
+ 58         472 LOAD_FAST                1 (out)
+            474 RETURN_VALUE
+
+Disassembly of <code object get at 0x000001EFB8BB3CF0, file "modmaker\features.py", line 61>:
+ 61           0 RESUME                   0
+
+ 62           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (feature_id)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 STORE_FAST               2 (want)
+
+ 63          32 LOAD_GLOBAL              3 (NULL + public_list)
+             42 LOAD_FAST                1 (path)
+             44 CALL                     1
+             52 GET_ITER
+        >>   54 FOR_ITER                14 (to 86)
+             58 STORE_FAST               3 (row)
+
+ 64          60 LOAD_FAST                3 (row)
+             62 LOAD_CONST               2 ('id')
+             64 BINARY_SUBSCR
+             68 LOAD_FAST                2 (want)
+             70 COMPARE_OP              40 (==)
+             74 POP_JUMP_IF_TRUE         1 (to 78)
+             76 JUMP_BACKWARD           12 (to 54)
+
+ 65     >>   78 LOAD_FAST                3 (row)
+             80 SWAP                     2
+             82 POP_TOP
+             84 RETURN_VALUE
+
+ 63     >>   86 END_FOR
+
+ 66          88 RETURN_CONST             0 (None)
+
+Disassembly of <code object implied_ids at 0x000001EFB8A5A3E0, file "modmaker\features.py", line 69>:
+              0 MAKE_CELL                5 (add)
+              2 MAKE_CELL                6 (found)
+
+ 69           4 RESUME                   0
+
+ 71           6 LOAD_FAST                0 (ui)
+              8 COPY                     1
+             10 POP_JUMP_IF_TRUE         2 (to 16)
+             12 POP_TOP
+             14 BUILD_MAP                0
+        >>   16 STORE_FAST               0 (ui)
+
+ 72          18 BUILD_LIST               0
+             20 STORE_DEREF              6 (found)
+
+ 73          22 LOAD_CONST              16 (('fid', 'str', 'return', 'None'))
+             24 LOAD_CLOSURE             6 (found)
+             26 BUILD_TUPLE              1
+             28 LOAD_CONST               1 (<code object add at 0x000001EFB8C59930, file "modmaker\features.py", line 73>)
+             30 MAKE_FUNCTION           12 (annotations, closure)
+             32 STORE_DEREF              5 (add)
+
+ 77          34 LOAD_CONST              17 (('cat', 'str', 'return', 'None'))
+             36 LOAD_CLOSURE             5 (add)
+             38 BUILD_TUPLE              1
+             40 LOAD_CONST               3 (<code object add_cat at 0x000001EFB8C4CFA0, file "modmaker\features.py", line 77>)
+             42 MAKE_FUNCTION           12 (annotations, closure)
+             44 STORE_FAST               1 (add_cat)
+
+ 84          46 PUSH_NULL
+             48 LOAD_DEREF               5 (add)
+             50 LOAD_GLOBAL              0 (KIND_FEATURE)
+             60 LOAD_ATTR                3 (NULL|self + get)
+             80 LOAD_GLOBAL              5 (NULL + str)
+             90 LOAD_FAST                0 (ui)
+             92 LOAD_ATTR                3 (NULL|self + get)
+            112 LOAD_CONST               4 ('particle-kind')
+            114 CALL                     1
+            122 COPY                     1
+            124 POP_JUMP_IF_TRUE         2 (to 130)
+            126 POP_TOP
+            128 LOAD_CONST               5 ('')
+        >>  130 CALL                     1
+            138 LOAD_CONST               5 ('')
+            140 CALL                     2
+            148 CALL                     1
+            156 POP_TOP
+
+ 86         158 LOAD_FAST                0 (ui)
+            160 LOAD_ATTR                3 (NULL|self + get)
+            180 LOAD_CONST               6 ('particle-custom-png')
+            182 CALL                     1
+            190 POP_JUMP_IF_TRUE       157 (to 506)
+
+ 87         192 LOAD_FAST                0 (ui)
+            194 LOAD_ATTR                3 (NULL|self + get)
+            214 LOAD_CONST               7 ('particle-picks')
+            216 CALL                     1
+            224 STORE_FAST               2 (picks)
+
+ 88         226 LOAD_GLOBAL              7 (NULL + isinstance)
+            236 LOAD_FAST                2 (picks)
+            238 LOAD_GLOBAL              8 (list)
+            248 CALL                     2
+            256 POP_JUMP_IF_FALSE      124 (to 506)
+            258 LOAD_FAST                2 (picks)
+            260 POP_JUMP_IF_FALSE      122 (to 506)
+
+ 89         262 NOP
+
+ 90         264 LOAD_GLOBAL             11 (NULL + int)
+            274 LOAD_FAST                0 (ui)
+            276 LOAD_ATTR                3 (NULL|self + get)
+            296 LOAD_CONST               8 ('particle-edit')
+            298 CALL                     1
+            306 COPY                     1
+            308 POP_JUMP_IF_TRUE         2 (to 314)
+            310 POP_TOP
+            312 LOAD_CONST               9 (0)
+        >>  314 CALL                     1
+            322 STORE_FAST               3 (edit)
+
+ 93     >>  324 LOAD_GLOBAL             17 (NULL + min)
+            334 LOAD_GLOBAL             19 (NULL + max)
+            344 LOAD_FAST                3 (edit)
+            346 LOAD_CONST               9 (0)
+            348 CALL                     2
+            356 LOAD_GLOBAL             21 (NULL + len)
+            366 LOAD_FAST                2 (picks)
+            368 CALL                     1
+            376 LOAD_CONST              10 (1)
+            378 BINARY_OP               10 (-)
+            382 CALL                     2
+            390 STORE_FAST               3 (edit)
+
+ 94         392 LOAD_FAST                2 (picks)
+            394 LOAD_FAST                3 (edit)
+            396 BINARY_SUBSCR
+            400 STORE_FAST               4 (pick)
+
+ 95         402 LOAD_GLOBAL              7 (NULL + isinstance)
+            412 LOAD_FAST                4 (pick)
+            414 LOAD_GLOBAL             22 (dict)
+            424 CALL                     2
+            432 POP_JUMP_IF_FALSE       36 (to 506)
+
+ 96         434 PUSH_NULL
+            436 LOAD_FAST                1 (add_cat)
+            438 LOAD_GLOBAL              5 (NULL + str)
+            448 LOAD_FAST                4 (pick)
+            450 LOAD_ATTR                3 (NULL|self + get)
+            470 LOAD_CONST               2 ('cat')
+            472 CALL                     1
+            480 COPY                     1
+            482 POP_JUMP_IF_TRUE         2 (to 488)
+            484 POP_TOP
+            486 LOAD_CONST               5 ('')
+        >>  488 CALL                     1
+            496 CALL                     1
+            504 POP_TOP
+
+ 97     >>  506 LOAD_FAST                0 (ui)
+            508 LOAD_ATTR                3 (NULL|self + get)
+            528 LOAD_CONST               6 ('particle-custom-png')
+            530 CALL                     1
+            538 POP_JUMP_IF_FALSE        8 (to 556)
+
+ 98         540 PUSH_NULL
+            542 LOAD_DEREF               5 (add)
+            544 LOAD_CONST              11 ('particles.custom-png')
+            546 CALL                     1
+            554 POP_TOP
+
+ 99     >>  556 LOAD_GLOBAL              5 (NULL + str)
+            566 LOAD_FAST                0 (ui)
+            568 LOAD_ATTR                3 (NULL|self + get)
+            588 LOAD_CONST              12 ('particle-motion')
+            590 CALL                     1
+            598 COPY                     1
+            600 POP_JUMP_IF_TRUE         2 (to 606)
+            602 POP_TOP
+            604 LOAD_CONST               5 ('')
+        >>  606 CALL                     1
+            614 LOAD_CONST              13 ('float')
+            616 COMPARE_OP              40 (==)
+            620 POP_JUMP_IF_TRUE        33 (to 688)
+            622 LOAD_GLOBAL              5 (NULL + str)
+            632 LOAD_FAST                0 (ui)
+            634 LOAD_ATTR                3 (NULL|self + get)
+            654 LOAD_CONST              14 ('extra-sprite-gravity')
+            656 CALL                     1
+            664 COPY                     1
+            666 POP_JUMP_IF_TRUE         2 (to 672)
+            668 POP_TOP
+            670 LOAD_CONST               5 ('')
+        >>  672 CALL                     1
+            680 LOAD_CONST              13 ('float')
+            682 COMPARE_OP              40 (==)
+            686 POP_JUMP_IF_FALSE       17 (to 722)
+
+100     >>  688 LOAD_DEREF               6 (found)
+            690 LOAD_ATTR               25 (NULL|self + append)
+            710 LOAD_CONST              15 ('particles.float')
+            712 CALL                     1
+            720 POP_TOP
+
+101     >>  722 LOAD_DEREF               6 (found)
+            724 RETURN_VALUE
+        >>  726 PUSH_EXC_INFO
+
+ 91         728 LOAD_GLOBAL             12 (TypeError)
+            738 LOAD_GLOBAL             14 (ValueError)
+            748 BUILD_TUPLE              2
+            750 CHECK_EXC_MATCH
+            752 POP_JUMP_IF_FALSE        5 (to 764)
+            754 POP_TOP
+
+ 92         756 LOAD_CONST               9 (0)
+            758 STORE_FAST               3 (edit)
+            760 POP_EXCEPT
+            762 JUMP_BACKWARD          220 (to 324)
+
+ 91     >>  764 RERAISE                  0
+        >>  766 COPY                     3
+            768 POP_EXCEPT
+            770 RERAISE                  1
+ExceptionTable:
+  264 to 322 -> 726 [0]
+  726 to 758 -> 766 [1] lasti
+  764 to 764 -> 766 [1] lasti
+
+Disassembly of <code object add at 0x000001EFB8C59930, file "modmaker\features.py", line 73>:
+              0 COPY_FREE_VARS           1
+
+ 73           2 RESUME                   0
+
+ 74           4 LOAD_FAST                0 (fid)
+              6 POP_JUMP_IF_FALSE       23 (to 54)
+              8 LOAD_FAST                0 (fid)
+             10 LOAD_DEREF               1 (found)
+             12 CONTAINS_OP              1
+             14 POP_JUMP_IF_FALSE       18 (to 52)
+
+ 75          16 LOAD_DEREF               1 (found)
+             18 LOAD_ATTR                1 (NULL|self + append)
+             38 LOAD_FAST                0 (fid)
+             40 CALL                     1
+             48 POP_TOP
+             50 RETURN_CONST             0 (None)
+
+ 74     >>   52 RETURN_CONST             0 (None)
+        >>   54 RETURN_CONST             0 (None)
+
+Disassembly of <code object add_cat at 0x000001EFB8C4CFA0, file "modmaker\features.py", line 77>:
+              0 COPY_FREE_VARS           1
+
+ 77           2 RESUME                   0
+
+ 78           4 LOAD_FAST                0 (cat)
+              6 LOAD_CONST               1 ('custom-png')
+              8 COMPARE_OP              40 (==)
+             12 POP_JUMP_IF_FALSE        9 (to 32)
+
+ 79          14 PUSH_NULL
+             16 LOAD_DEREF               2 (add)
+             18 LOAD_CONST               2 ('particles.custom-png')
+             20 CALL                     1
+             28 POP_TOP
+
+ 80          30 RETURN_CONST             0 (None)
+
+ 81     >>   32 LOAD_FAST                0 (cat)
+             34 LOAD_CONST               3 (('coins', 'money'))
+             36 CONTAINS_OP              0
+             38 POP_JUMP_IF_FALSE        2 (to 44)
+             40 LOAD_CONST               4 ('money')
+             42 JUMP_FORWARD             1 (to 46)
+        >>   44 LOAD_FAST                0 (cat)
+        >>   46 STORE_FAST               1 (kind)
+
+ 82          48 PUSH_NULL
+             50 LOAD_DEREF               2 (add)
+             52 LOAD_GLOBAL              0 (KIND_FEATURE)
+             62 LOAD_ATTR                3 (NULL|self + get)
+             82 LOAD_FAST                1 (kind)
+             84 LOAD_CONST               5 ('')
+             86 CALL                     2
+             94 CALL                     1
+            102 POP_TOP
+            104 RETURN_CONST             0 (None)
+
+Disassembly of <code object _refuse at 0x000001EFB8C557D0, file "modmaker\features.py", line 104>:
+104           0 RESUME                   0
+
+105           2 LOAD_FAST                1 (row)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE         2 (to 12)
+              8 POP_TOP
+             10 BUILD_MAP                0
+        >>   12 LOAD_ATTR                1 (NULL|self + get)
+             32 LOAD_CONST               1 ('label')
+             34 CALL                     1
+             42 COPY                     1
+             44 POP_JUMP_IF_TRUE         6 (to 58)
+             46 POP_TOP
+             48 LOAD_FAST                0 (feature_id)
+             50 COPY                     1
+             52 POP_JUMP_IF_TRUE         2 (to 58)
+             54 POP_TOP
+             56 LOAD_CONST               2 ('That effect')
+        >>   58 STORE_FAST               2 (label)
+
+107          60 LOAD_CONST               3 (False)
+
+108          62 LOAD_CONST               4 ('coming_soon')
+
+109          64 LOAD_CONST               5 ('Coming soon: ')
+             66 LOAD_FAST                2 (label)
+             68 FORMAT_VALUE             0
+             70 LOAD_CONST               6 (" can't be exported.")
+             72 BUILD_STRING             3
+
+110          74 LOAD_FAST                0 (feature_id)
+             76 COPY                     1
+             78 POP_JUMP_IF_TRUE         2 (to 84)
+             80 POP_TOP
+             82 LOAD_CONST               7 ('')
+
+106     >>   84 LOAD_CONST               8 (('ok', 'code', 'error', 'feature'))
+             86 BUILD_CONST_KEY_MAP      4
+             88 RETURN_VALUE
+
+Disassembly of <code object reject_export at 0x000001EFB87B2310, file "modmaker\features.py", line 114>:
+114           0 RESUME                   0
+
+117           2 BUILD_LIST               0
+              4 STORE_FAST               3 (ids)
+
+118           6 LOAD_GLOBAL              1 (NULL + list)
+             16 LOAD_FAST                1 (explicit)
+             18 COPY                     1
+             20 POP_JUMP_IF_TRUE         2 (to 26)
+             22 POP_TOP
+             24 BUILD_LIST               0
+        >>   26 CALL                     1
+             34 LOAD_GLOBAL              3 (NULL + implied_ids)
+             44 LOAD_FAST                0 (ui)
+             46 CALL                     1
+             54 BINARY_OP                0 (+)
+             58 GET_ITER
+        >>   60 FOR_ITER                56 (to 176)
+             64 STORE_FAST               4 (raw)
+
+119          66 LOAD_GLOBAL              5 (NULL + str)
+             76 LOAD_FAST                4 (raw)
+             78 COPY                     1
+             80 POP_JUMP_IF_TRUE         2 (to 86)
+             82 POP_TOP
+             84 LOAD_CONST               1 ('')
+        >>   86 CALL                     1
+             94 LOAD_ATTR                7 (NULL|self + strip)
+            114 CALL                     0
+            122 STORE_FAST               5 (fid)
+
+120         124 LOAD_FAST                5 (fid)
+            126 POP_JUMP_IF_TRUE         1 (to 130)
+            128 JUMP_BACKWARD           35 (to 60)
+        >>  130 LOAD_FAST                5 (fid)
+            132 LOAD_FAST                3 (ids)
+            134 CONTAINS_OP              1
+            136 POP_JUMP_IF_TRUE         1 (to 140)
+            138 JUMP_BACKWARD           40 (to 60)
+
+121     >>  140 LOAD_FAST                3 (ids)
+            142 LOAD_ATTR                9 (NULL|self + append)
+            162 LOAD_FAST                5 (fid)
+            164 CALL                     1
+            172 POP_TOP
+            174 JUMP_BACKWARD           58 (to 60)
+
+118     >>  176 END_FOR
+
+122         178 LOAD_FAST                3 (ids)
+            180 GET_ITER
+        >>  182 FOR_ITER                50 (to 286)
+            186 STORE_FAST               5 (fid)
+
+123         188 LOAD_GLOBAL             11 (NULL + get)
+            198 LOAD_FAST                5 (fid)
+            200 LOAD_FAST                2 (path)
+            202 CALL                     2
+            210 STORE_FAST               6 (row)
+
+124         212 LOAD_FAST                6 (row)
+            214 POP_JUMP_IF_NONE        21 (to 258)
+            216 LOAD_FAST                6 (row)
+            218 LOAD_ATTR               11 (NULL|self + get)
+            238 LOAD_CONST               3 ('status')
+            240 CALL                     1
+            248 LOAD_CONST               4 ('live')
+            250 COMPARE_OP              55 (!=)
+            254 POP_JUMP_IF_TRUE         1 (to 258)
+            256 JUMP_BACKWARD           38 (to 182)
+
+125     >>  258 LOAD_GLOBAL             13 (NULL + _refuse)
+            268 LOAD_FAST                5 (fid)
+            270 LOAD_FAST                6 (row)
+            272 CALL                     2
+            280 SWAP                     2
+            282 POP_TOP
+            284 RETURN_VALUE
+
+122     >>  286 END_FOR
+
+126         288 RETURN_CONST             2 (None)
+
+Disassembly of <code object select at 0x000001EFB8BFDD10, file "modmaker\features.py", line 129>:
+129           0 RESUME                   0
+
+130           2 LOAD_GLOBAL              1 (NULL + get)
+             12 LOAD_FAST                0 (feature_id)
+             14 LOAD_FAST                1 (path)
+             16 CALL                     2
+             24 STORE_FAST               2 (row)
+
+131          26 LOAD_FAST                2 (row)
+             28 POP_JUMP_IF_NONE        20 (to 70)
+             30 LOAD_FAST                2 (row)
+             32 LOAD_ATTR                1 (NULL|self + get)
+             52 LOAD_CONST               1 ('status')
+             54 CALL                     1
+             62 LOAD_CONST               2 ('live')
+             64 COMPARE_OP              55 (!=)
+             68 POP_JUMP_IF_FALSE       25 (to 120)
+
+132     >>   70 LOAD_GLOBAL              3 (NULL + _refuse)
+             80 LOAD_GLOBAL              5 (NULL + str)
+             90 LOAD_FAST                0 (feature_id)
+             92 COPY                     1
+             94 POP_JUMP_IF_TRUE         2 (to 100)
+             96 POP_TOP
+             98 LOAD_CONST               3 ('')
+        >>  100 CALL                     1
+            108 LOAD_FAST                2 (row)
+            110 CALL                     2
+            118 RETURN_VALUE
+
+133     >>  120 LOAD_CONST               4 (True)
+            122 LOAD_FAST                2 (row)
+            124 LOAD_CONST               5 (('ok', 'feature'))
+            126 BUILD_CONST_KEY_MAP      2
+            128 RETURN_VALUE
+
+======================================================================
+NESTED: config_path
+======================================================================
+ 27           0 RESUME                   0
+
+ 28           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_GLOBAL              2 (sys)
+             22 LOAD_CONST               1 ('frozen')
+             24 LOAD_CONST               2 (False)
+             26 CALL                     3
+             34 POP_JUMP_IF_FALSE       52 (to 140)
+
+ 29          36 LOAD_GLOBAL              1 (NULL + getattr)
+             46 LOAD_GLOBAL              2 (sys)
+             56 LOAD_CONST               3 ('_MEIPASS')
+             58 LOAD_CONST               0 (None)
+             60 CALL                     3
+             68 STORE_FAST               0 (meipass)
+
+ 30          70 LOAD_FAST                0 (meipass)
+             72 POP_JUMP_IF_FALSE       33 (to 140)
+
+ 31          74 LOAD_GLOBAL              4 (os)
+             84 LOAD_ATTR                6 (path)
+            104 LOAD_ATTR                9 (NULL|self + join)
+            124 LOAD_FAST                0 (meipass)
+            126 LOAD_CONST               4 ('modmaker')
+            128 LOAD_CONST               5 ('features.json')
+            130 CALL                     3
+            138 RETURN_VALUE
+
+ 32     >>  140 LOAD_GLOBAL             10 (CONFIG_PATH)
+            150 RETURN_VALUE
+
+======================================================================
+NESTED: load
+======================================================================
+ 35           0 RESUME                   0
+
+ 36           2 LOAD_GLOBAL              1 (NULL + open)
+             12 LOAD_FAST                0 (path)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE        10 (to 38)
+             18 POP_TOP
+             20 LOAD_GLOBAL              3 (NULL + config_path)
+             30 CALL                     0
+        >>   38 LOAD_CONST               1 ('utf-8')
+             40 KW_NAMES                 2 (('encoding',))
+             42 CALL                     2
+             50 BEFORE_WITH
+             52 STORE_FAST               1 (fh)
+
+ 37          54 LOAD_GLOBAL              5 (NULL + json)
+             64 LOAD_ATTR                6 (load)
+             84 LOAD_FAST                1 (fh)
+             86 CALL                     1
+             94 STORE_FAST               2 (data)
+
+ 36          96 LOAD_CONST               0 (None)
+             98 LOAD_CONST               0 (None)
+            100 LOAD_CONST               0 (None)
+            102 CALL                     2
+            110 POP_TOP
+
+ 38     >>  112 LOAD_GLOBAL              9 (NULL + isinstance)
+            122 LOAD_FAST_CHECK          2 (data)
+            124 LOAD_GLOBAL             10 (dict)
+            134 CALL                     2
+            142 POP_JUMP_IF_FALSE       17 (to 178)
+            144 LOAD_FAST                2 (data)
+            146 LOAD_ATTR               13 (NULL|self + get)
+            166 LOAD_CONST               3 ('features')
+            168 CALL                     1
+            176 JUMP_FORWARD             1 (to 180)
+        >>  178 LOAD_CONST               0 (None)
+        >>  180 STORE_FAST               3 (rows)
+
+ 39         182 LOAD_GLOBAL              9 (NULL + isinstance)
+            192 LOAD_FAST                3 (rows)
+            194 LOAD_GLOBAL             14 (list)
+            204 CALL                     2
+            212 POP_JUMP_IF_TRUE        11 (to 236)
+
+ 40         214 LOAD_GLOBAL             17 (NULL + ValueError)
+            224 LOAD_CONST               4 ('features.json needs a features list')
+            226 CALL                     1
+            234 RAISE_VARARGS            1
+
+ 41     >>  236 LOAD_FAST                3 (rows)
+            238 RETURN_VALUE
+
+ 36     >>  240 PUSH_EXC_INFO
+            242 WITH_EXCEPT_START
+            244 POP_JUMP_IF_TRUE         1 (to 248)
+            246 RERAISE                  2
+        >>  248 POP_TOP
+            250 POP_EXCEPT
+            252 POP_TOP
+            254 POP_TOP
+            256 JUMP_BACKWARD           73 (to 112)
+        >>  258 COPY                     3
+            260 POP_EXCEPT
+            262 RERAISE                  1
+ExceptionTable:
+  52 to 94 -> 240 [1] lasti
+  240 to 248 -> 258 [3] lasti
+
+======================================================================
+NESTED: public_list
+======================================================================
+ 44           0 RESUME                   0
+
+ 45           2 BUILD_LIST               0
+              4 STORE_FAST               1 (out)
+
+ 46           6 LOAD_GLOBAL              1 (NULL + load)
+             16 LOAD_FAST                0 (path)
+             18 CALL                     1
+             26 GET_ITER
+        >>   28 FOR_ITER               219 (to 470)
+             32 STORE_FAST               2 (row)
+
+ 48          34 LOAD_GLOBAL              3 (NULL + str)
+             44 LOAD_FAST                2 (row)
+             46 LOAD_ATTR                5 (NULL|self + get)
+             66 LOAD_CONST               1 ('id')
+             68 CALL                     1
+             76 COPY                     1
+             78 POP_JUMP_IF_TRUE         2 (to 84)
+             80 POP_TOP
+             82 LOAD_CONST               2 ('')
+        >>   84 CALL                     1
+
+ 49          92 LOAD_GLOBAL              3 (NULL + str)
+            102 LOAD_FAST                2 (row)
+            104 LOAD_ATTR                5 (NULL|self + get)
+            124 LOAD_CONST               3 ('label')
+            126 CALL                     1
+            134 COPY                     1
+            136 POP_JUMP_IF_TRUE        21 (to 180)
+            138 POP_TOP
+            140 LOAD_FAST                2 (row)
+            142 LOAD_ATTR                5 (NULL|self + get)
+            162 LOAD_CONST               1 ('id')
+            164 CALL                     1
+            172 COPY                     1
+            174 POP_JUMP_IF_TRUE         2 (to 180)
+            176 POP_TOP
+            178 LOAD_CONST               2 ('')
+        >>  180 CALL                     1
+
+ 50         188 LOAD_GLOBAL              3 (NULL + str)
+            198 LOAD_FAST                2 (row)
+            200 LOAD_ATTR                5 (NULL|self + get)
+            220 LOAD_CONST               4 ('group')
+            222 CALL                     1
+            230 COPY                     1
+            232 POP_JUMP_IF_TRUE         2 (to 238)
+            234 POP_TOP
+            236 LOAD_CONST               2 ('')
+        >>  238 CALL                     1
+
+ 51         246 LOAD_FAST                2 (row)
+            248 LOAD_ATTR                5 (NULL|self + get)
+            268 LOAD_CONST               5 ('status')
+            270 CALL                     1
+            278 LOAD_CONST               6 ('live')
+            280 COMPARE_OP              40 (==)
+            284 POP_JUMP_IF_FALSE        2 (to 290)
+            286 LOAD_CONST               6 ('live')
+            288 JUMP_FORWARD             1 (to 292)
+        >>  290 LOAD_CONST               7 ('soon')
+
+ 47     >>  292 LOAD_CONST               8 (('id', 'label', 'group', 'status'))
+            294 BUILD_CONST_KEY_MAP      4
+            296 STORE_FAST               3 (item)
+
+ 53         298 LOAD_FAST                2 (row)
+            300 LOAD_ATTR                5 (NULL|self + get)
+            320 LOAD_CONST               9 ('description')
+            322 CALL                     1
+            330 POP_JUMP_IF_FALSE       17 (to 366)
+
+ 54         332 LOAD_GLOBAL              3 (NULL + str)
+            342 LOAD_FAST                2 (row)
+            344 LOAD_CONST               9 ('description')
+            346 BINARY_SUBSCR
+            350 CALL                     1
+            358 LOAD_FAST                3 (item)
+            360 LOAD_CONST               9 ('description')
+            362 STORE_SUBSCR
+
+ 55     >>  366 LOAD_FAST                2 (row)
+            368 LOAD_ATTR                5 (NULL|self + get)
+            388 LOAD_CONST              10 ('preview')
+            390 CALL                     1
+            398 POP_JUMP_IF_FALSE       17 (to 434)
+
+ 56         400 LOAD_GLOBAL              3 (NULL + str)
+            410 LOAD_FAST                2 (row)
+            412 LOAD_CONST              10 ('preview')
+            414 BINARY_SUBSCR
+            418 CALL                     1
+            426 LOAD_FAST                3 (item)
+            428 LOAD_CONST              10 ('preview')
+            430 STORE_SUBSCR
+
+ 57     >>  434 LOAD_FAST                1 (out)
+            436 LOAD_ATTR                7 (NULL|self + append)
+            456 LOAD_FAST                3 (item)
+            458 CALL                     1
+            466 POP_TOP
+            468 JUMP_BACKWARD          221 (to 28)
+
+ 46     >>  470 END_FOR
+
+ 58         472 LOAD_FAST                1 (out)
+            474 RETURN_VALUE
+
+======================================================================
+NESTED: get
+======================================================================
+ 61           0 RESUME                   0
+
+ 62           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (feature_id)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 STORE_FAST               2 (want)
+
+ 63          32 LOAD_GLOBAL              3 (NULL + public_list)
+             42 LOAD_FAST                1 (path)
+             44 CALL                     1
+             52 GET_ITER
+        >>   54 FOR_ITER                14 (to 86)
+             58 STORE_FAST               3 (row)
+
+ 64          60 LOAD_FAST                3 (row)
+             62 LOAD_CONST               2 ('id')
+             64 BINARY_SUBSCR
+             68 LOAD_FAST                2 (want)
+             70 COMPARE_OP              40 (==)
+             74 POP_JUMP_IF_TRUE         1 (to 78)
+             76 JUMP_BACKWARD           12 (to 54)
+
+ 65     >>   78 LOAD_FAST                3 (row)
+             80 SWAP                     2
+             82 POP_TOP
+             84 RETURN_VALUE
+
+ 63     >>   86 END_FOR
+
+ 66          88 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: implied_ids
+======================================================================
+              0 MAKE_CELL                5 (add)
+              2 MAKE_CELL                6 (found)
+
+ 69           4 RESUME                   0
+
+ 71           6 LOAD_FAST                0 (ui)
+              8 COPY                     1
+             10 POP_JUMP_IF_TRUE         2 (to 16)
+             12 POP_TOP
+             14 BUILD_MAP                0
+        >>   16 STORE_FAST               0 (ui)
+
+ 72          18 BUILD_LIST               0
+             20 STORE_DEREF              6 (found)
+
+ 73          22 LOAD_CONST              16 (('fid', 'str', 'return', 'None'))
+             24 LOAD_CLOSURE             6 (found)
+             26 BUILD_TUPLE              1
+             28 LOAD_CONST               1 (<code object add at 0x000001EFB8C59930, file "modmaker\features.py", line 73>)
+             30 MAKE_FUNCTION           12 (annotations, closure)
+             32 STORE_DEREF              5 (add)
+
+ 77          34 LOAD_CONST              17 (('cat', 'str', 'return', 'None'))
+             36 LOAD_CLOSURE             5 (add)
+             38 BUILD_TUPLE              1
+             40 LOAD_CONST               3 (<code object add_cat at 0x000001EFB8C4CFA0, file "modmaker\features.py", line 77>)
+             42 MAKE_FUNCTION           12 (annotations, closure)
+             44 STORE_FAST               1 (add_cat)
+
+ 84          46 PUSH_NULL
+             48 LOAD_DEREF               5 (add)
+             50 LOAD_GLOBAL              0 (KIND_FEATURE)
+             60 LOAD_ATTR                3 (NULL|self + get)
+             80 LOAD_GLOBAL              5 (NULL + str)
+             90 LOAD_FAST                0 (ui)
+             92 LOAD_ATTR                3 (NULL|self + get)
+            112 LOAD_CONST               4 ('particle-kind')
+            114 CALL                     1
+            122 COPY                     1
+            124 POP_JUMP_IF_TRUE         2 (to 130)
+            126 POP_TOP
+            128 LOAD_CONST               5 ('')
+        >>  130 CALL                     1
+            138 LOAD_CONST               5 ('')
+            140 CALL                     2
+            148 CALL                     1
+            156 POP_TOP
+
+ 86         158 LOAD_FAST                0 (ui)
+            160 LOAD_ATTR                3 (NULL|self + get)
+            180 LOAD_CONST               6 ('particle-custom-png')
+            182 CALL                     1
+            190 POP_JUMP_IF_TRUE       157 (to 506)
+
+ 87         192 LOAD_FAST                0 (ui)
+            194 LOAD_ATTR                3 (NULL|self + get)
+            214 LOAD_CONST               7 ('particle-picks')
+            216 CALL                     1
+            224 STORE_FAST               2 (picks)
+
+ 88         226 LOAD_GLOBAL              7 (NULL + isinstance)
+            236 LOAD_FAST                2 (picks)
+            238 LOAD_GLOBAL              8 (list)
+            248 CALL                     2
+            256 POP_JUMP_IF_FALSE      124 (to 506)
+            258 LOAD_FAST                2 (picks)
+            260 POP_JUMP_IF_FALSE      122 (to 506)
+
+ 89         262 NOP
+
+ 90         264 LOAD_GLOBAL             11 (NULL + int)
+            274 LOAD_FAST                0 (ui)
+            276 LOAD_ATTR                3 (NULL|self + get)
+            296 LOAD_CONST               8 ('particle-edit')
+            298 CALL                     1
+            306 COPY                     1
+            308 POP_JUMP_IF_TRUE         2 (to 314)
+            310 POP_TOP
+            312 LOAD_CONST               9 (0)
+        >>  314 CALL                     1
+            322 STORE_FAST               3 (edit)
+
+ 93     >>  324 LOAD_GLOBAL             17 (NULL + min)
+            334 LOAD_GLOBAL             19 (NULL + max)
+            344 LOAD_FAST                3 (edit)
+            346 LOAD_CONST               9 (0)
+            348 CALL                     2
+            356 LOAD_GLOBAL             21 (NULL + len)
+            366 LOAD_FAST                2 (picks)
+            368 CALL                     1
+            376 LOAD_CONST              10 (1)
+            378 BINARY_OP               10 (-)
+            382 CALL                     2
+            390 STORE_FAST               3 (edit)
+
+ 94         392 LOAD_FAST                2 (picks)
+            394 LOAD_FAST                3 (edit)
+            396 BINARY_SUBSCR
+            400 STORE_FAST               4 (pick)
+
+ 95         402 LOAD_GLOBAL              7 (NULL + isinstance)
+            412 LOAD_FAST                4 (pick)
+            414 LOAD_GLOBAL             22 (dict)
+            424 CALL                     2
+            432 POP_JUMP_IF_FALSE       36 (to 506)
+
+ 96         434 PUSH_NULL
+            436 LOAD_FAST                1 (add_cat)
+            438 LOAD_GLOBAL              5 (NULL + str)
+            448 LOAD_FAST                4 (pick)
+            450 LOAD_ATTR                3 (NULL|self + get)
+            470 LOAD_CONST               2 ('cat')
+            472 CALL                     1
+            480 COPY                     1
+            482 POP_JUMP_IF_TRUE         2 (to 488)
+            484 POP_TOP
+            486 LOAD_CONST               5 ('')
+        >>  488 CALL                     1
+            496 CALL                     1
+            504 POP_TOP
+
+ 97     >>  506 LOAD_FAST                0 (ui)
+            508 LOAD_ATTR                3 (NULL|self + get)
+            528 LOAD_CONST               6 ('particle-custom-png')
+            530 CALL                     1
+            538 POP_JUMP_IF_FALSE        8 (to 556)
+
+ 98         540 PUSH_NULL
+            542 LOAD_DEREF               5 (add)
+            544 LOAD_CONST              11 ('particles.custom-png')
+            546 CALL                     1
+            554 POP_TOP
+
+ 99     >>  556 LOAD_GLOBAL              5 (NULL + str)
+            566 LOAD_FAST                0 (ui)
+            568 LOAD_ATTR                3 (NULL|self + get)
+            588 LOAD_CONST              12 ('particle-motion')
+            590 CALL                     1
+            598 COPY                     1
+            600 POP_JUMP_IF_TRUE         2 (to 606)
+            602 POP_TOP
+            604 LOAD_CONST               5 ('')
+        >>  606 CALL                     1
+            614 LOAD_CONST              13 ('float')
+            616 COMPARE_OP              40 (==)
+            620 POP_JUMP_IF_TRUE        33 (to 688)
+            622 LOAD_GLOBAL              5 (NULL + str)
+            632 LOAD_FAST                0 (ui)
+            634 LOAD_ATTR                3 (NULL|self + get)
+            654 LOAD_CONST              14 ('extra-sprite-gravity')
+            656 CALL                     1
+            664 COPY                     1
+            666 POP_JUMP_IF_TRUE         2 (to 672)
+            668 POP_TOP
+            670 LOAD_CONST               5 ('')
+        >>  672 CALL                     1
+            680 LOAD_CONST              13 ('float')
+            682 COMPARE_OP              40 (==)
+            686 POP_JUMP_IF_FALSE       17 (to 722)
+
+100     >>  688 LOAD_DEREF               6 (found)
+            690 LOAD_ATTR               25 (NULL|self + append)
+            710 LOAD_CONST              15 ('particles.float')
+            712 CALL                     1
+            720 POP_TOP
+
+101     >>  722 LOAD_DEREF               6 (found)
+            724 RETURN_VALUE
+        >>  726 PUSH_EXC_INFO
+
+ 91         728 LOAD_GLOBAL             12 (TypeError)
+            738 LOAD_GLOBAL             14 (ValueError)
+            748 BUILD_TUPLE              2
+            750 CHECK_EXC_MATCH
+            752 POP_JUMP_IF_FALSE        5 (to 764)
+            754 POP_TOP
+
+ 92         756 LOAD_CONST               9 (0)
+            758 STORE_FAST               3 (edit)
+            760 POP_EXCEPT
+            762 JUMP_BACKWARD          220 (to 324)
+
+ 91     >>  764 RERAISE                  0
+        >>  766 COPY                     3
+            768 POP_EXCEPT
+            770 RERAISE                  1
+ExceptionTable:
+  264 to 322 -> 726 [0]
+  726 to 758 -> 766 [1] lasti
+  764 to 764 -> 766 [1] lasti
+
+Disassembly of <code object add at 0x000001EFB8C59930, file "modmaker\features.py", line 73>:
+              0 COPY_FREE_VARS           1
+
+ 73           2 RESUME                   0
+
+ 74           4 LOAD_FAST                0 (fid)
+              6 POP_JUMP_IF_FALSE       23 (to 54)
+              8 LOAD_FAST                0 (fid)
+             10 LOAD_DEREF               1 (found)
+             12 CONTAINS_OP              1
+             14 POP_JUMP_IF_FALSE       18 (to 52)
+
+ 75          16 LOAD_DEREF               1 (found)
+             18 LOAD_ATTR                1 (NULL|self + append)
+             38 LOAD_FAST                0 (fid)
+             40 CALL                     1
+             48 POP_TOP
+             50 RETURN_CONST             0 (None)
+
+ 74     >>   52 RETURN_CONST             0 (None)
+        >>   54 RETURN_CONST             0 (None)
+
+Disassembly of <code object add_cat at 0x000001EFB8C4CFA0, file "modmaker\features.py", line 77>:
+              0 COPY_FREE_VARS           1
+
+ 77           2 RESUME                   0
+
+ 78           4 LOAD_FAST                0 (cat)
+              6 LOAD_CONST               1 ('custom-png')
+              8 COMPARE_OP              40 (==)
+             12 POP_JUMP_IF_FALSE        9 (to 32)
+
+ 79          14 PUSH_NULL
+             16 LOAD_DEREF               2 (add)
+             18 LOAD_CONST               2 ('particles.custom-png')
+             20 CALL                     1
+             28 POP_TOP
+
+ 80          30 RETURN_CONST             0 (None)
+
+ 81     >>   32 LOAD_FAST                0 (cat)
+             34 LOAD_CONST               3 (('coins', 'money'))
+             36 CONTAINS_OP              0
+             38 POP_JUMP_IF_FALSE        2 (to 44)
+             40 LOAD_CONST               4 ('money')
+             42 JUMP_FORWARD             1 (to 46)
+        >>   44 LOAD_FAST                0 (cat)
+        >>   46 STORE_FAST               1 (kind)
+
+ 82          48 PUSH_NULL
+             50 LOAD_DEREF               2 (add)
+             52 LOAD_GLOBAL              0 (KIND_FEATURE)
+             62 LOAD_ATTR                3 (NULL|self + get)
+             82 LOAD_FAST                1 (kind)
+             84 LOAD_CONST               5 ('')
+             86 CALL                     2
+             94 CALL                     1
+            102 POP_TOP
+            104 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: implied_ids.implied_ids.<locals>.add
+======================================================================
+              0 COPY_FREE_VARS           1
+
+ 73           2 RESUME                   0
+
+ 74           4 LOAD_FAST                0 (fid)
+              6 POP_JUMP_IF_FALSE       23 (to 54)
+              8 LOAD_FAST                0 (fid)
+             10 LOAD_DEREF               1 (found)
+             12 CONTAINS_OP              1
+             14 POP_JUMP_IF_FALSE       18 (to 52)
+
+ 75          16 LOAD_DEREF               1 (found)
+             18 LOAD_ATTR                1 (NULL|self + append)
+             38 LOAD_FAST                0 (fid)
+             40 CALL                     1
+             48 POP_TOP
+             50 RETURN_CONST             0 (None)
+
+ 74     >>   52 RETURN_CONST             0 (None)
+        >>   54 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: implied_ids.implied_ids.<locals>.add_cat
+======================================================================
+              0 COPY_FREE_VARS           1
+
+ 77           2 RESUME                   0
+
+ 78           4 LOAD_FAST                0 (cat)
+              6 LOAD_CONST               1 ('custom-png')
+              8 COMPARE_OP              40 (==)
+             12 POP_JUMP_IF_FALSE        9 (to 32)
+
+ 79          14 PUSH_NULL
+             16 LOAD_DEREF               2 (add)
+             18 LOAD_CONST               2 ('particles.custom-png')
+             20 CALL                     1
+             28 POP_TOP
+
+ 80          30 RETURN_CONST             0 (None)
+
+ 81     >>   32 LOAD_FAST                0 (cat)
+             34 LOAD_CONST               3 (('coins', 'money'))
+             36 CONTAINS_OP              0
+             38 POP_JUMP_IF_FALSE        2 (to 44)
+             40 LOAD_CONST               4 ('money')
+             42 JUMP_FORWARD             1 (to 46)
+        >>   44 LOAD_FAST                0 (cat)
+        >>   46 STORE_FAST               1 (kind)
+
+ 82          48 PUSH_NULL
+             50 LOAD_DEREF               2 (add)
+             52 LOAD_GLOBAL              0 (KIND_FEATURE)
+             62 LOAD_ATTR                3 (NULL|self + get)
+             82 LOAD_FAST                1 (kind)
+             84 LOAD_CONST               5 ('')
+             86 CALL                     2
+             94 CALL                     1
+            102 POP_TOP
+            104 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: _refuse
+======================================================================
+104           0 RESUME                   0
+
+105           2 LOAD_FAST                1 (row)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE         2 (to 12)
+              8 POP_TOP
+             10 BUILD_MAP                0
+        >>   12 LOAD_ATTR                1 (NULL|self + get)
+             32 LOAD_CONST               1 ('label')
+             34 CALL                     1
+             42 COPY                     1
+             44 POP_JUMP_IF_TRUE         6 (to 58)
+             46 POP_TOP
+             48 LOAD_FAST                0 (feature_id)
+             50 COPY                     1
+             52 POP_JUMP_IF_TRUE         2 (to 58)
+             54 POP_TOP
+             56 LOAD_CONST               2 ('That effect')
+        >>   58 STORE_FAST               2 (label)
+
+107          60 LOAD_CONST               3 (False)
+
+108          62 LOAD_CONST               4 ('coming_soon')
+
+109          64 LOAD_CONST               5 ('Coming soon: ')
+             66 LOAD_FAST                2 (label)
+             68 FORMAT_VALUE             0
+             70 LOAD_CONST               6 (" can't be exported.")
+             72 BUILD_STRING             3
+
+110          74 LOAD_FAST                0 (feature_id)
+             76 COPY                     1
+             78 POP_JUMP_IF_TRUE         2 (to 84)
+             80 POP_TOP
+             82 LOAD_CONST               7 ('')
+
+106     >>   84 LOAD_CONST               8 (('ok', 'code', 'error', 'feature'))
+             86 BUILD_CONST_KEY_MAP      4
+             88 RETURN_VALUE
+
+======================================================================
+NESTED: reject_export
+======================================================================
+114           0 RESUME                   0
+
+117           2 BUILD_LIST               0
+              4 STORE_FAST               3 (ids)
+
+118           6 LOAD_GLOBAL              1 (NULL + list)
+             16 LOAD_FAST                1 (explicit)
+             18 COPY                     1
+             20 POP_JUMP_IF_TRUE         2 (to 26)
+             22 POP_TOP
+             24 BUILD_LIST               0
+        >>   26 CALL                     1
+             34 LOAD_GLOBAL              3 (NULL + implied_ids)
+             44 LOAD_FAST                0 (ui)
+             46 CALL                     1
+             54 BINARY_OP                0 (+)
+             58 GET_ITER
+        >>   60 FOR_ITER                56 (to 176)
+             64 STORE_FAST               4 (raw)
+
+119          66 LOAD_GLOBAL              5 (NULL + str)
+             76 LOAD_FAST                4 (raw)
+             78 COPY                     1
+             80 POP_JUMP_IF_TRUE         2 (to 86)
+             82 POP_TOP
+             84 LOAD_CONST               1 ('')
+        >>   86 CALL                     1
+             94 LOAD_ATTR                7 (NULL|self + strip)
+            114 CALL                     0
+            122 STORE_FAST               5 (fid)
+
+120         124 LOAD_FAST                5 (fid)
+            126 POP_JUMP_IF_TRUE         1 (to 130)
+            128 JUMP_BACKWARD           35 (to 60)
+        >>  130 LOAD_FAST                5 (fid)
+            132 LOAD_FAST                3 (ids)
+            134 CONTAINS_OP              1
+            136 POP_JUMP_IF_TRUE         1 (to 140)
+            138 JUMP_BACKWARD           40 (to 60)
+
+121     >>  140 LOAD_FAST                3 (ids)
+            142 LOAD_ATTR                9 (NULL|self + append)
+            162 LOAD_FAST                5 (fid)
+            164 CALL                     1
+            172 POP_TOP
+            174 JUMP_BACKWARD           58 (to 60)
+
+118     >>  176 END_FOR
+
+122         178 LOAD_FAST                3 (ids)
+            180 GET_ITER
+        >>  182 FOR_ITER                50 (to 286)
+            186 STORE_FAST               5 (fid)
+
+123         188 LOAD_GLOBAL             11 (NULL + get)
+            198 LOAD_FAST                5 (fid)
+            200 LOAD_FAST                2 (path)
+            202 CALL                     2
+            210 STORE_FAST               6 (row)
+
+124         212 LOAD_FAST                6 (row)
+            214 POP_JUMP_IF_NONE        21 (to 258)
+            216 LOAD_FAST                6 (row)
+            218 LOAD_ATTR               11 (NULL|self + get)
+            238 LOAD_CONST               3 ('status')
+            240 CALL                     1
+            248 LOAD_CONST               4 ('live')
+            250 COMPARE_OP              55 (!=)
+            254 POP_JUMP_IF_TRUE         1 (to 258)
+            256 JUMP_BACKWARD           38 (to 182)
+
+125     >>  258 LOAD_GLOBAL             13 (NULL + _refuse)
+            268 LOAD_FAST                5 (fid)
+            270 LOAD_FAST                6 (row)
+            272 CALL                     2
+            280 SWAP                     2
+            282 POP_TOP
+            284 RETURN_VALUE
+
+122     >>  286 END_FOR
+
+126         288 RETURN_CONST             2 (None)
+
+======================================================================
+NESTED: select
+======================================================================
+129           0 RESUME                   0
+
+130           2 LOAD_GLOBAL              1 (NULL + get)
+             12 LOAD_FAST                0 (feature_id)
+             14 LOAD_FAST                1 (path)
+             16 CALL                     2
+             24 STORE_FAST               2 (row)
+
+131          26 LOAD_FAST                2 (row)
+             28 POP_JUMP_IF_NONE        20 (to 70)
+             30 LOAD_FAST                2 (row)
+             32 LOAD_ATTR                1 (NULL|self + get)
+             52 LOAD_CONST               1 ('status')
+             54 CALL                     1
+             62 LOAD_CONST               2 ('live')
+             64 COMPARE_OP              55 (!=)
+             68 POP_JUMP_IF_FALSE       25 (to 120)
+
+132     >>   70 LOAD_GLOBAL              3 (NULL + _refuse)
+             80 LOAD_GLOBAL              5 (NULL + str)
+             90 LOAD_FAST                0 (feature_id)
+             92 COPY                     1
+             94 POP_JUMP_IF_TRUE         2 (to 100)
+             96 POP_TOP
+             98 LOAD_CONST               3 ('')
+        >>  100 CALL                     1
+            108 LOAD_FAST                2 (row)
+            110 CALL                     2
+            118 RETURN_VALUE
+
+133     >>  120 LOAD_CONST               4 (True)
+            122 LOAD_FAST                2 (row)
+            124 LOAD_CONST               5 (('ok', 'feature'))
+            126 BUILD_CONST_KEY_MAP      2
+            128 RETURN_VALUE

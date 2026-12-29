@@ -1,0 +1,543 @@
+{
+  "kind": "modmaker-sky-elements",
+  "version": 1,
+  "_note": "Sky Elements (1.8.2): built-in transparent pictures (lossless WebP since 1.8.7) the buyer drags onto the Sky dome. Made by tools/sky-elements/make_sky_elements.py (our own procedural art). The page (sky-elements.js) and the host (modmaker/sky_elements.py) both read this file. defaults = the sky_pack layer the element starts as (el / size in degrees, mode, blend, opacity, rotation, tint, scale 1 = size).",
+  "categories": [
+    {
+      "id": "stars",
+      "label": "Stars & Starfields",
+      "blurb": "Star clusters, constellations, sparkles and streaks."
+    },
+    {
+      "id": "nebulas",
+      "label": "Nebulas & Galaxies",
+      "blurb": "Spiral galaxies, glowing gas and cosmic dust."
+    },
+    {
+      "id": "moons",
+      "label": "Moons & Planets",
+      "blurb": "Full and crescent moons, a ringed planet, a blood moon."
+    },
+    {
+      "id": "clouds",
+      "label": "Clouds & Mist",
+      "blurb": "High wisps, cloud banks, storm clouds and horizon mist."
+    },
+    {
+      "id": "lightning",
+      "label": "Lightning & Auroras",
+      "blurb": "Bolts, sheet flashes, aurora curtains and plasma arcs."
+    },
+    {
+      "id": "rings",
+      "label": "Glowing Rings & Halos",
+      "blurb": "Halo rings, an eclipse corona, energy and prism rings."
+    }
+  ],
+  "elements": [
+    {
+      "id": "star-cluster",
+      "name": "Star cluster",
+      "category": "stars",
+      "file": "stars/star-cluster.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "A dense knot of stars with a few bright ones.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "add",
+        "el": 55.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 40.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "77ea7165516432da"
+    },
+    {
+      "id": "constellation",
+      "name": "Constellation",
+      "category": "stars",
+      "file": "stars/constellation.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "Bright stars joined by faint lines.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "add",
+        "el": 50.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 45.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "fffb9d28c13d36ba"
+    },
+    {
+      "id": "sparkle-burst",
+      "name": "Sparkle burst",
+      "category": "stars",
+      "file": "stars/sparkle-burst.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "A big four-point twinkle with a warm glow.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "add",
+        "el": 40.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 20.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "0516eab01578d6e7"
+    },
+    {
+      "id": "shooting-star",
+      "name": "Shooting star",
+      "category": "stars",
+      "file": "stars/shooting-star.webp",
+      "width": 2048,
+      "height": 512,
+      "blurb": "A bright streak with a long tail.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "add",
+        "el": 45.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": -18.0,
+        "scale": 1.0,
+        "size": 34.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "e7503fb7c8adc9b8"
+    },
+    {
+      "id": "spiral-galaxy",
+      "name": "Spiral galaxy",
+      "category": "nebulas",
+      "file": "nebulas/spiral-galaxy.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "Two glowing arms round a warm core.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "screen",
+        "el": 55.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 36.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "fdc9db1c8055a537"
+    },
+    {
+      "id": "nebula-cloud",
+      "name": "Glowing nebula",
+      "category": "nebulas",
+      "file": "nebulas/nebula-cloud.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "Pink and blue gas with stars inside.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "screen",
+        "el": 50.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 55.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "7d3edc2731b8197e"
+    },
+    {
+      "id": "cosmic-dust",
+      "name": "Cosmic dust wisps",
+      "category": "nebulas",
+      "file": "nebulas/cosmic-dust.webp",
+      "width": 2048,
+      "height": 1024,
+      "blurb": "Thin coloured dust lanes.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "screen",
+        "el": 40.0,
+        "mode": "sticker",
+        "opacity": 0.85,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 90.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "31ca3f202ec208ca"
+    },
+    {
+      "id": "twin-core-nebula",
+      "name": "Twin-core nebula",
+      "category": "nebulas",
+      "file": "nebulas/twin-core-nebula.webp",
+      "width": 2304,
+      "height": 1536,
+      "blurb": "Two bright hearts, pink and cyan.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "screen",
+        "el": 50.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 60.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "b31f0811bc25ff40"
+    },
+    {
+      "id": "full-moon",
+      "name": "Full moon",
+      "category": "moons",
+      "file": "moons/full-moon.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "A detailed full moon with maria and craters.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "normal",
+        "el": 38.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 12.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "98f7af493cb568e9"
+    },
+    {
+      "id": "crescent-moon",
+      "name": "Crescent moon",
+      "category": "moons",
+      "file": "moons/crescent-moon.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "A thin lit crescent and a faint earthshine face.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "normal",
+        "el": 32.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 12.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "80c8a394c436282a"
+    },
+    {
+      "id": "ringed-planet",
+      "name": "Ringed planet",
+      "category": "moons",
+      "file": "moons/ringed-planet.webp",
+      "width": 2048,
+      "height": 1024,
+      "blurb": "A banded giant with a tilted ring.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "normal",
+        "el": 35.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 30.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "d7a80238ab242eff"
+    },
+    {
+      "id": "blood-moon",
+      "name": "Blood moon",
+      "category": "moons",
+      "file": "moons/blood-moon.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "A deep red eclipsed moon.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "normal",
+        "el": 35.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 13.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "f6837ea303017b91"
+    },
+    {
+      "id": "high-wisps",
+      "name": "High-altitude wisps",
+      "category": "clouds",
+      "file": "clouds/high-wisps.webp",
+      "width": 2048,
+      "height": 512,
+      "blurb": "Thin streaky cirrus.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "normal",
+        "el": 45.0,
+        "mode": "sticker",
+        "opacity": 0.8,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 80.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "f2f6dc4b058842dc"
+    },
+    {
+      "id": "cumulus-bank",
+      "name": "Soft cumulus bank",
+      "category": "clouds",
+      "file": "clouds/cumulus-bank.webp",
+      "width": 2048,
+      "height": 1024,
+      "blurb": "A row of puffy clouds lit from above.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "normal",
+        "el": 14.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 70.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "17958cf69b28b40d"
+    },
+    {
+      "id": "storm-cloud",
+      "name": "Glowing storm cloud",
+      "category": "clouds",
+      "file": "clouds/storm-cloud.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "A dark cloud lit from inside.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "normal",
+        "el": 25.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 40.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "616266395f9a6f89"
+    },
+    {
+      "id": "horizon-mist",
+      "name": "Horizon mist veil",
+      "category": "clouds",
+      "file": "clouds/horizon-mist.webp",
+      "width": 4096,
+      "height": 512,
+      "blurb": "Soft mist all the way round the horizon.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "normal",
+        "el": 7.0,
+        "mode": "band",
+        "opacity": 0.8,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 360.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "292a4bb817e5a88f"
+    },
+    {
+      "id": "forked-lightning",
+      "name": "Forked lightning",
+      "category": "lightning",
+      "file": "lightning/forked-lightning.webp",
+      "width": 1024,
+      "height": 2048,
+      "blurb": "A branching bolt with a blue glow.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "add",
+        "el": 25.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 18.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "ef1188c9bf2ece75"
+    },
+    {
+      "id": "sheet-lightning",
+      "name": "Sheet lightning",
+      "category": "lightning",
+      "file": "lightning/sheet-lightning.webp",
+      "width": 2048,
+      "height": 1024,
+      "blurb": "A wide flash inside the clouds.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "screen",
+        "el": 25.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 60.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "787ac6ce9ed714ca"
+    },
+    {
+      "id": "aurora-curtain",
+      "name": "Aurora curtain",
+      "category": "lightning",
+      "file": "lightning/aurora-curtain.webp",
+      "width": 2048,
+      "height": 1024,
+      "blurb": "Green and violet rays.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "screen",
+        "el": 30.0,
+        "mode": "band",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 110.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "29e3568f094b11a3"
+    },
+    {
+      "id": "plasma-arc",
+      "name": "Plasma arc",
+      "category": "lightning",
+      "file": "lightning/plasma-arc.webp",
+      "width": 2048,
+      "height": 1024,
+      "blurb": "Crackling magenta strands.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "add",
+        "el": 30.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 50.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "6a69fd62f9f6b572"
+    },
+    {
+      "id": "halo-ring",
+      "name": "Celestial halo",
+      "category": "rings",
+      "file": "rings/halo-ring.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "A thin ice-crystal halo round a light.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "add",
+        "el": 45.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 40.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "81c3162f151cf01c"
+    },
+    {
+      "id": "eclipse-corona",
+      "name": "Eclipse corona",
+      "category": "rings",
+      "file": "rings/eclipse-corona.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "A black moon in a ring of white fire.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "normal",
+        "el": 40.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 22.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "1e684f357950f474"
+    },
+    {
+      "id": "energy-rings",
+      "name": "Energy rings",
+      "category": "rings",
+      "file": "rings/energy-rings.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "Concentric cyan and violet rings.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "add",
+        "el": 45.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 34.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "5957e8aa3e5fcd63"
+    },
+    {
+      "id": "prism-ring",
+      "name": "Prism flare ring",
+      "category": "rings",
+      "file": "rings/prism-ring.webp",
+      "width": 2048,
+      "height": 2048,
+      "blurb": "A rainbow ring with a lens flare.",
+      "defaults": {
+        "az": 0.0,
+        "blend": "add",
+        "el": 40.0,
+        "mode": "sticker",
+        "opacity": 1.0,
+        "rotation": 0.0,
+        "scale": 1.0,
+        "size": 36.0,
+        "tint": "#ffffff"
+      },
+      "sha256": "8c5deb74d0eaf1ac"
+    }
+  ]
+}

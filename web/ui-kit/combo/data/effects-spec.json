@@ -1,0 +1,3606 @@
+{
+  "schema": "modmaker.ui-effects/1",
+  "version": "1.3.0-data-final+opus-presets",
+  "date": "2026-11-05",
+  "approval": "DOC + data draft only. UI mock must be approved before build.",
+  "direction": "modest plug-and-play ranges only from measured/studied sources. Not all endpoints have been filmed; builder status is separate from baked preset evidence.",
+  "effects": [
+    {
+      "id": "picture",
+      "label": "PNG / My picture",
+      "builder": "legacy_picture",
+      "in_selector_13": true,
+      "visibility": "ship",
+      "status": "proven",
+      "event_cost": 1,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "supports_reverse_note": "Off in 1.3. RING4 works only as its bundled recipe; Black Hole Bloom failed. Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "knobs": [
+        {
+          "id": "picture",
+          "label": "PNG image",
+          "control": "file",
+          "default": null,
+          "min": null,
+          "max": null,
+          "source": "mm130rc/modmaker/kitparams.py",
+          "formats": [
+            "PNG"
+          ],
+          "export_size_px": 128,
+          "implementation": "Existing kitparams/picture_controls exporter at selected range; exact endpoint film required.",
+          "edit_format": "128px BC7 soft RGBA; max source 1024",
+          "builder": "kitparams.process_png + glsl classic recipe"
+        },
+        {
+          "id": "tint_mode",
+          "label": "Picture colour",
+          "control": "select",
+          "default": "original",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/modmaker/particles.py#stock_particle_mode + pngconfig particles.empty",
+          "values": [
+            "original",
+            "tint"
+          ],
+          "visible_in_13": false,
+          "hidden_reason": "kitparams.sprite_flags currently forces PNG tint to original white; requires a coordinated tint adapter and film, not a separate dead UI field.",
+          "implementation": "Hidden: kitparams currently forces white original tint."
+        },
+        {
+          "id": "tint",
+          "label": "Tint",
+          "control": "color",
+          "default": "#FFFFFF",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/modmaker/picture_controls.py",
+          "visible_in_13": false,
+          "hidden_reason": "kitparams.sprite_flags currently forces PNG tint to original white; requires a coordinated tint adapter and film, not a separate dead UI field.",
+          "implementation": "Hidden: kitparams currently forces white original tint."
+        },
+        {
+          "id": "glitter-amount",
+          "label": "Amount",
+          "control": "slider",
+          "default": 100,
+          "min": 100,
+          "max": 200,
+          "source": "mm130rc/web/ui-kit/controls.json#controls.glitter-amount / kitparams multiplier `%*0.12 default8count`; picture explicit 100→8 where glitter share source",
+          "step": 25,
+          "unit": "%",
+          "implementation": "kitparams.particle-flow-> min24 count image or apply particles glitter100right group use same input field aslegacy only chosen branch instructs builder"
+        },
+        {
+          "id": "particle-size",
+          "label": "Size",
+          "control": "slider",
+          "default": 0.3,
+          "min": 0.2,
+          "max": 0.4,
+          "source": "mm130rc/web/ui-kit/controls.json#controls.particle-size default0.3 [source cap.1-.8]+ mm130rc/modmaker/kitparams.py#_picture_size used actual nominal. Narrow storey uses0.2-0.4 reviewed endpoints todo.",
+          "step": 0.02,
+          "unit": "m",
+          "implementation": "Existing kitparams/picture_controls exporter at selected range; exact endpoint film required."
+        },
+        {
+          "id": "particle-size-var",
+          "label": "Size variety",
+          "control": "slider",
+          "default": 0,
+          "min": 0,
+          "max": 0.45,
+          "source": "mm130rc/web/ui-kit/controls.json#controls.particle-size-var (0..0.9) + kitparams#_picture_size(1-v..1+v) meaning fractional variation",
+          "step": 0.05,
+          "unit": "x",
+          "implementation": "Existing kitparams/picture_controls exporter at selected range; exact endpoint film required.",
+          "note": "0 = +-15% (ref-17 skull, filmed)."
+        },
+        {
+          "id": "picture-spread",
+          "label": "Spread",
+          "control": "slider",
+          "default": 100,
+          "min": 75,
+          "max": 125,
+          "source": "mm130rc/modmaker/picture_controls.py#picture-spread existing narrow25-300 or lifespan0.75-4s",
+          "step": 5,
+          "unit": "%",
+          "implementation": "Existing kitparams/picture_controls exporter at selected range; exact endpoint film required."
+        },
+        {
+          "id": "picture-speed",
+          "label": "Speed",
+          "control": "slider",
+          "default": 100,
+          "min": 80,
+          "max": 120,
+          "source": "mm130rc/modmaker/picture_controls.py",
+          "step": 5,
+          "unit": "%",
+          "implementation": "Existing kitparams/picture_controls exporter at selected range; exact endpoint film required."
+        },
+        {
+          "id": "picture-gravity",
+          "label": "Fall / float",
+          "control": "slider",
+          "default": 0,
+          "min": -50,
+          "max": 50,
+          "source": "mm130rc/modmaker/picture_controls.py",
+          "step": 5,
+          "unit": "%",
+          "implementation": "Existing kitparams/picture_controls exporter at selected range; exact endpoint film required."
+        },
+        {
+          "id": "picture-life",
+          "label": "Lifetime",
+          "control": "slider",
+          "default": 100,
+          "min": 75,
+          "max": 125,
+          "source": "mm130rc/modmaker/picture_controls.py#picture-life existing narrow25-300 or lifespan0.75-4s",
+          "step": 5,
+          "unit": "%",
+          "implementation": "Existing kitparams/picture_controls exporter at selected range; exact endpoint film required."
+        },
+        {
+          "id": "picture-fade",
+          "label": "Fade starts",
+          "control": "slider",
+          "default": 0,
+          "min": 0,
+          "max": 75,
+          "source": "mm130rc/web/ui-kit/controls.json#controls.picture-fade [actual0..90; UI proposed modest 0..75]",
+          "step": 5,
+          "unit": "%",
+          "implementation": "Existing kitparams/picture_controls exporter at selected range; exact endpoint film required.",
+          "note": "Defaults current 0 so all life gradual fade (stable positive alpha1 peak not live opacity). New visible group unchanged slider ID mapping needed."
+        },
+        {
+          "id": "picture-spin-style",
+          "label": "Rotation",
+          "control": "select",
+          "default": "none",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/modmaker/picture_controls.py#exact style enum valid none,turntable,flip,random ; no backfaces simulated",
+          "values": [
+            "none",
+            "turntable",
+            "flip",
+            "random"
+          ],
+          "implementation": "Existing kitparams/picture_controls exporter at selected range; exact endpoint film required."
+        },
+        {
+          "id": "picture-flip",
+          "label": "Spin speed",
+          "control": "slider",
+          "default": 0,
+          "min": 0,
+          "max": 180,
+          "source": "mm130rc/modmaker/picture_controls.py",
+          "step": 15,
+          "unit": "°/s",
+          "note": "Only when Rotation is not none; source uses simulated width/height rotation, no back face.",
+          "implementation": "Existing kitparams/picture_controls exporter at selected range; exact endpoint film required."
+        }
+      ],
+      "presets": [
+        {
+          "id": "classic",
+          "label": "Classic",
+          "values": {
+            "glitter-amount": 100,
+            "particle-size": 0.3,
+            "particle-size-var": 0,
+            "picture-spread": 100,
+            "picture-speed": 100,
+            "picture-gravity": 0,
+            "picture-life": 100,
+            "picture-fade": 0,
+            "picture-spin-style": "none",
+            "picture-flip": 0
+          },
+          "source": "ref-17",
+          "status": "proven"
+        },
+        {
+          "id": "coin-flip",
+          "label": "Coin flip",
+          "values": {
+            "glitter-amount": 100,
+            "particle-size": 0.3,
+            "particle-size-var": 0,
+            "picture-spread": 100,
+            "picture-speed": 100,
+            "picture-gravity": 0,
+            "picture-life": 100,
+            "picture-fade": 60,
+            "picture-spin-style": "flip",
+            "picture-flip": 90
+          },
+          "source": "picture_controls rotation, 12-key budget",
+          "status": "built-not-filmed"
+        },
+        {
+          "id": "gentle-float",
+          "label": "Gentle float",
+          "values": {
+            "glitter-amount": 100,
+            "particle-size": 0.3,
+            "particle-size-var": 0,
+            "picture-spread": 100,
+            "picture-speed": 80,
+            "picture-gravity": 25,
+            "picture-life": 115,
+            "picture-fade": 50,
+            "picture-spin-style": "none",
+            "picture-flip": 0
+          },
+          "source": "float gravity + slow-mo technique",
+          "status": "built-not-filmed"
+        },
+        {
+          "id": "picture-burst",
+          "label": "Picture burst",
+          "values": {
+            "glitter-amount": 150,
+            "particle-size": 0.3,
+            "particle-size-var": 0.15,
+            "picture-spread": 110,
+            "picture-speed": 100,
+            "picture-gravity": 0,
+            "picture-life": 100,
+            "picture-fade": 50,
+            "picture-spin-style": "flip",
+            "picture-flip": 180
+          },
+          "source": "p21 Picture Burst #9 (12 pictures)",
+          "status": "decoded"
+        }
+      ],
+      "presets_note": "Every preset sets the full state for its effect (OPUS-PRESETS-SPEC section 7, spec keys; builder.keys maps them to host keys).",
+      "note": "Original PNG tint forced white in kitparams. Opacity is IMG_FADE, not a customer opacity slider; drag is imported but not written to emitter. KFP spin is simulated. Film ref-17 default; spin float controls source-backed but not film-specific endpoints.",
+      "evidence": "ref-17 picture builder; film-style user packs, existing shipped exporter. Non-default combinations are built-not-filmed.",
+      "morph_knobs": [],
+      "size_note": "0.30m reference diameter source formula 0.3 *0.85..1.15. New size endpoint 0.2..0.4 source default multiplier not reverse-engineered measured diameter; narrower than original 0.1-0.8 but not all endpoints filmed.",
+      "crest_eligible": true,
+      "no_automatic_drop": true,
+      "visibility_rule": "Only selector if supported exact route + union GPU/event budget compatible with already selected effects.",
+      "evidence_note": "Base in game/test seen. Current exact endpoint combination only proven once individually filmed; preset evidence separate.",
+      "event_budget_note": "Indicative event ownership 1. Not 7-cost common denominator; exporter must count union to7 actual events.",
+      "canonical_controls_note": "Current picture_controls.py scale .85..1.15 but filemist reference separate size formula .3 based source. Canonical controls at .3 default accepted; spinner (0.12..1) amount flow stored before scale actual controls 8 default become 200% 24 max.",
+      "route": "legacy_helper_or_stock",
+      "supports_color_morph_note": "Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "selector_note": "Data candidate only. Present when compatible builder and actual budget succeed. Document validating doesnot mean published.",
+      "gpu_caps_apply": true,
+      "builder_source_path": "mm130rc/modmaker/kitparams.py + picture_controls.py + particles.py",
+      "range_basis": "Modest narrowing of source builder envelope and measured reverse-engineered samples.Where beyond a filmed default, status/preset note explicitly distinct before publishing.",
+      "source_status": "ref17 base known source0.3m but endpoints new bounded"
+    },
+    {
+      "id": "glitter",
+      "label": "Glitter",
+      "builder": "legacy_glitter",
+      "in_selector_13": true,
+      "visibility": "ship",
+      "status": "proven",
+      "event_cost": 1,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "supports_reverse_note": "Off in 1.3. RING4 works only as its bundled recipe; Black Hole Bloom failed. Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "knobs": [
+        {
+          "id": "colour-glitter",
+          "label": "Colour",
+          "control": "color",
+          "default": "#E0B03A",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/web/ui-kit/particles-v2.js#glitter-gold,silver,holo + particles.py#tint_spots actual sp_glitter",
+          "implementation": "apply_particles sp_glitter"
+        },
+        {
+          "id": "glitter-amount",
+          "label": "Amount",
+          "control": "slider",
+          "default": 100,
+          "min": 50,
+          "max": 150,
+          "source": "mm130rc/web/ui-kit/controls.json#controls.glitter-amount / kitparams multiplier `%*0.12 default8count`; picture explicit 100→8 where glitter share source",
+          "step": 25,
+          "unit": "%",
+          "implementation": "kitparams.particle-flow-> min24 count image or apply particles glitter100right group use same input field aslegacy only chosen branch instructs builder"
+        },
+        {
+          "id": "glitter-size",
+          "label": "Size",
+          "control": "slider",
+          "default": 60,
+          "min": 50,
+          "max": 100,
+          "source": "controls.json#controls.glitter-size existing20..100%=0.5-.65base; data narrow50..100 anchored default60",
+          "step": 5,
+          "unit": "%",
+          "implementation": "apply_particles sp_glitter"
+        },
+        {
+          "id": "spark-glow",
+          "label": "Glow",
+          "control": "slider",
+          "default": 1,
+          "min": 0.8,
+          "max": 1.2,
+          "source": "controls.spark-glow actual multiplier 0.5..2 to emissive; narrow .8..1.2 same generic shared param, potentially mask sp_glitter andsp_sparks concurrently stateful selector composer must respect it",
+          "step": 0.1,
+          "unit": "x",
+          "implementation": "apply_particles sp_glitter"
+        }
+      ],
+      "presets": [
+        {
+          "id": "gold",
+          "label": "Gold",
+          "values": {
+            "colour-glitter": "#E0B03A",
+            "glitter-amount": 100,
+            "glitter-size": 60,
+            "spark-glow": 1.0
+          },
+          "source": "stock glitter",
+          "status": "proven"
+        },
+        {
+          "id": "silver",
+          "label": "Silver",
+          "values": {
+            "colour-glitter": "#D9D9D9",
+            "glitter-amount": 100,
+            "glitter-size": 60,
+            "spark-glow": 1.0
+          },
+          "source": "stock glitter",
+          "status": "proven"
+        },
+        {
+          "id": "holo",
+          "label": "Holo",
+          "values": {
+            "colour-glitter": "#C9B6FF",
+            "glitter-amount": 100,
+            "glitter-size": 60,
+            "spark-glow": 1.0
+          },
+          "source": "stock glitter",
+          "status": "proven"
+        },
+        {
+          "id": "big-sparkle",
+          "label": "Big sparkle",
+          "values": {
+            "colour-glitter": "#E0B03A",
+            "glitter-amount": 75,
+            "glitter-size": 100,
+            "spark-glow": 1.2
+          },
+          "source": "fewer-bigger film lesson",
+          "status": "built-not-filmed"
+        }
+      ],
+      "presets_note": "Every preset sets the full state for its effect (OPUS-PRESETS-SPEC section 7, spec keys; builder.keys maps them to host keys).",
+      "note": "Second-PNG glitter is folded into PNG / My picture, not a duplicate selector row. Do not apply a separate reverse toggle.",
+      "evidence": "Existing exported sp_glitter builder and shipped controls; preset cards are source-defined, not separate reverse-engineered packs.",
+      "morph_knobs": [],
+      "crest_eligible": true,
+      "no_automatic_drop": true,
+      "visibility_rule": "Only selector if supported exact route + union GPU/event budget compatible with already selected effects.",
+      "evidence_note": "Base in game/test seen. Current exact endpoint combination only proven once individually filmed; preset evidence separate.",
+      "event_budget_note": "Classic helper uses existing one spark etc stock group; current SP legacy whole head kind unique also emit colour layers here combine actual shared emitter event count not duplicate once a support early writer.",
+      "route": "legacy_helper_or_stock",
+      "supports_color_morph_note": "Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "selector_note": "Data candidate only. Present when compatible builder and actual budget succeed. Document validating doesnot mean published.",
+      "gpu_caps_apply": true,
+      "builder_source_path": "mm130rc/modmaker/particles.py + particles-v2.js",
+      "range_basis": "Modest narrowing of source builder envelope and measured reverse-engineered samples.Where beyond a filmed default, status/preset note explicitly distinct before publishing.",
+      "source_status": "base seen old particle .5-.65;new knob amplitude controlled stock .scale direct proof original"
+    },
+    {
+      "id": "sparks",
+      "label": "Sparks",
+      "builder": "legacy_sparks | packbuilder.dir_sparks only if cone preset selected",
+      "in_selector_13": true,
+      "visibility": "ship",
+      "status": "proven",
+      "event_cost": 2,
+      "supports_reverse": false,
+      "supports_color_morph": true,
+      "supports_reverse_note": "Off in 1.3. RING4 works only as its bundled recipe; Black Hole Bloom failed. Y only Cone/Combo type using fx_types fade onto actual spark rules; current classic radial source cannot morph automatically.",
+      "knobs": [
+        {
+          "id": "colour-sparks",
+          "label": "Colour",
+          "control": "color",
+          "default": "#C7E0FF",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/web/ui-kit/controls.json",
+          "visible_when": "motion!=directional cone",
+          "implementation": "apply_particles maps actual rate/life/size/gravity/dampening/emissive when param set.",
+          "note": "#C7E0FF for radial sparks (host default); the Directional cone presets use #8CA6FF (filmed)."
+        },
+        {
+          "id": "spark-amount",
+          "label": "Amount",
+          "control": "slider",
+          "default": 100,
+          "min": 75,
+          "max": 125,
+          "source": "mm130rc/web/ui-kit/controls.json",
+          "step": 25,
+          "unit": "%",
+          "visible_when": "motion!=directional cone",
+          "implementation": "apply_particles maps actual rate/life/size/gravity/dampening/emissive when param set."
+        },
+        {
+          "id": "spark-length",
+          "label": "Length",
+          "control": "slider",
+          "default": 130,
+          "min": 100,
+          "max": 180,
+          "source": "mm130rc/web/ui-kit/controls.json",
+          "step": 10,
+          "unit": "%",
+          "visible_when": "motion!=directional cone",
+          "implementation": "apply_particles maps actual rate/life/size/gravity/dampening/emissive when param set."
+        },
+        {
+          "id": "spark-speed",
+          "label": "Speed",
+          "control": "slider",
+          "default": 100,
+          "min": 80,
+          "max": 120,
+          "source": "mm130rc/web/ui-kit/controls.json",
+          "step": 10,
+          "unit": "%",
+          "visible_when": "motion!=directional cone",
+          "implementation": "apply_particles maps actual rate/life/size/gravity/dampening/emissive when param set."
+        },
+        {
+          "id": "sparkThrowM",
+          "label": "Throw distance",
+          "control": "slider",
+          "default": 2.5,
+          "min": 1.5,
+          "max": 3.5,
+          "source": "mm130rc/web/ui-kit/controls.json",
+          "step": 0.5,
+          "unit": "m",
+          "visible_when": "motion!=directional cone",
+          "implementation": "apply_particles maps actual rate/life/size/gravity/dampening/emissive when param set."
+        },
+        {
+          "id": "spark-fall",
+          "label": "Gravity",
+          "control": "slider",
+          "default": 0.5,
+          "min": 0.3,
+          "max": 3,
+          "source": "mm130rc/web/ui-kit/controls.json; default 0.5 = gta's in-game spreadfix1 candidate (z -0.75 / -0.5), low end 0.3 = studied free packs 0.3-0.8 (Jay's findings, 2026-11-06)",
+          "step": 0.1,
+          "unit": "x",
+          "visible_when": "motion!=directional cone",
+          "implementation": "apply_particles maps actual rate/life/size/gravity/dampening/emissive when param set."
+        },
+        {
+          "id": "spark-drag",
+          "label": "Drag",
+          "control": "slider",
+          "default": 1,
+          "min": 0.8,
+          "max": 1.2,
+          "source": "mm130rc/web/ui-kit/controls.json",
+          "step": 0.1,
+          "unit": "x",
+          "visible_when": "motion!=directional cone",
+          "implementation": "apply_particles maps actual rate/life/size/gravity/dampening/emissive when param set."
+        },
+        {
+          "id": "spark-glow",
+          "label": "Glow",
+          "control": "slider",
+          "default": 1,
+          "min": 0.8,
+          "max": 1.2,
+          "source": "controls.spark-glow actual multiplier 0.5..2 to emissive; narrow .8..1.2 same generic shared param, potentially mask sp_glitter andsp_sparks concurrently stateful selector composer must respect it",
+          "step": 0.1,
+          "unit": "x",
+          "visible_when": "motion!=directional cone",
+          "implementation": "apply_particles maps actual rate/life/size/gravity/dampening/emissive when param set."
+        },
+        {
+          "id": "spark-direction",
+          "label": "Motion",
+          "control": "select",
+          "default": "falling",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/modmaker/particles.py#spirekind pixel attributes & types-v1 explicit dir spark variant map",
+          "values": [
+            "falling",
+            "wide",
+            "directional cone"
+          ],
+          "visibility_rule": "Directional cone reveals only cone_width, speed, life, rate, colour morph; hide radial length, drag, gravity, amount.",
+          "implementation": "apply_particles maps actual rate/life/size/gravity/dampening/emissive when param set."
+        }
+      ],
+      "presets": [
+        {
+          "id": "classic",
+          "label": "Classic",
+          "values": {
+            "spark-amount": 100,
+            "spark-length": 100,
+            "spark-speed": 100,
+            "sparkThrowM": 2.5,
+            "spark-fall": 1,
+            "spark-drag": 1,
+            "spark-glow": 1,
+            "spark-duration": 150
+          },
+          "source": "baselines/proven_levels.json",
+          "status": "proven"
+        },
+        {
+          "id": "confetti-spark",
+          "label": "Confetti spark",
+          "values": {
+            "spark-amount": 125,
+            "spark-length": 100,
+            "spark-speed": 120,
+            "sparkThrowM": 3.0,
+            "spark-fall": 3,
+            "spark-drag": 1,
+            "spark-glow": 1.2,
+            "spark-duration": 125
+          },
+          "source": "packt-confettispark",
+          "status": "decoded"
+        },
+        {
+          "id": "directional-cone",
+          "label": "Directional cone",
+          "builder": "packbuilder",
+          "effect_id": "dir_sparks",
+          "values": {
+            "colour-sparks": "#8CA6FF",
+            "direction": 0,
+            "cone_width": 0.6,
+            "speed": 2.6,
+            "life": 2.2,
+            "rate": 80
+          },
+          "source": "pt32 sp_foundry_sparks (RC3 audit 4)",
+          "status": "proven",
+          "conservative": "RC3 audit: pt32 values from Jay's audit, past the excerpt cut (cone 0.6 x 1.8 x 0.6, speed 2.6 / 1.2, life 0.8 / 2.2, rate 50 / 80); no fitted approximation"
+        },
+        {
+          "id": "cone-colour-shift",
+          "label": "Cone colour shift",
+          "builder": "packbuilder",
+          "effect_id": "dir_sparks",
+          "values": {
+            "colour-sparks": "#8CA6FF",
+            "direction": 0,
+            "cone_width": 0.6,
+            "speed": 2.6,
+            "life": 2.2,
+            "rate": 80
+          },
+          "morph": {
+            "start": "#D933FF",
+            "end": "#26CCFF",
+            "morph_time": 0.38
+          },
+          "source": "pt32 sp_foundry_sparks (RC3 audit 4)",
+          "status": "built-not-filmed",
+          "conservative": "RC3 audit: pt32 values from Jay's audit, past the excerpt cut (cone 0.6 x 1.8 x 0.6, speed 2.6 / 1.2, life 0.8 / 2.2, rate 50 / 80); no fitted approximation"
+        }
+      ],
+      "presets_note": "Every preset sets the full state for its effect (OPUS-PRESETS-SPEC section 7, spec keys; builder.keys maps them to host keys).",
+      "note": "Directional cone is a preset/path of this selector, not a second effect. Direction default 0 only; no non-zero free aim range in 1.3. Attach to head is fixed by local head-hook space, not a switch. Failed Lime Jet preset excluded.",
+      "evidence": "CONE-SPARKS-CREST (forward direction 0) proven in game 03:22 PT; Lime Jet failed on film because chosen -X/readback cone was not bullet exit.",
+      "morph_knobs": [
+        {
+          "id": "start",
+          "label": "Start colour",
+          "control": "color",
+          "default": "#D933FF",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers"
+        },
+        {
+          "id": "end",
+          "label": "End colour",
+          "control": "color",
+          "default": "#26CCFF",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers"
+        },
+        {
+          "id": "morph_time",
+          "label": "Hold start colour",
+          "control": "slider",
+          "default": 0.38,
+          "min": 0.35,
+          "max": 0.4,
+          "source": "handoff/FX-FORMULAS.md",
+          "step": 0.01,
+          "unit": "of life",
+          "note": "Hold value .38 proven Sunset Shift; builder has fade_at=.2 separate end transition semantic. New UI must map hold .38 + transition complete <=.85 rather than changing default field alone.",
+          "implementation_note": "Data holds ratio Sunset Shift. fx_types fade_at .2 is transition finish different semantic; adapter should encode hold .38 + complete<=.85 on same normalized particle timeline. Never rename .2->.38 misunderstood."
+        }
+      ],
+      "morph_scope": "Only via dir_sparks(PackBuilder colour fade) or Combo Base smoke/sparks/glitter, not stock radial arbitrary morph",
+      "crest_eligible": true,
+      "no_automatic_drop": true,
+      "visibility_rule": "Only selector if supported exact route + union GPU/event budget compatible with already selected effects.",
+      "evidence_note": "Base in game/test seen. Current exact endpoint combination only proven once individually filmed; preset evidence separate.",
+      "event_budget_note": "Classic helper uses existing one spark etc stock group; current SP legacy whole head kind unique also emit colour layers here combine actual shared emitter event count not duplicate once a support early writer.",
+      "route": "legacy_hook_or_packbuilder_hook",
+      "stack_constraint": "Variant determines route. Shared particle/core ownership only union coordinator.",
+      "supports_color_morph_note": "Only on selected PackBuilder dir_sparks or actual Combo Base path, not classic radial legacy helper. `supports_color_morph` means at least one supported preset and renderer >ability every selected preset.",
+      "selector_note": "Data candidate only. Present when compatible builder and actual budget succeed. Document validating doesnot mean published.",
+      "gpu_caps_apply": true,
+      "builder_source_path": "mm130rc/modmaker/particles.py + assets/packbuilder/types-v1.json#dir_sparks + combo.py",
+      "range_basis": "Modest narrowing of source builder envelope and measured reverse-engineered samples.Where beyond a filmed default, status/preset note explicitly distinct before publishing.",
+      "per_path_knobs": [
+        {
+          "id": "direction",
+          "label": "Direction (along shot)",
+          "control": "lock",
+          "default": 0,
+          "min": 0,
+          "max": 0,
+          "unit": "°",
+          "visible_when": "motion=directional cone",
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.dir_sparks.sug(direction0 only)"
+        },
+        {
+          "id": "cone_width",
+          "label": "Cone width",
+          "control": "slider",
+          "default": 0.6,
+          "min": 0.4,
+          "max": 0.8,
+          "step": 0.02,
+          "unit": "m",
+          "visible_when": "motion=directional cone",
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers.dir_sparks.knobs proven sug"
+        },
+        {
+          "id": "speed",
+          "label": "Speed",
+          "control": "slider",
+          "default": 2.6,
+          "min": 1.2,
+          "max": 2.6,
+          "step": 0.1,
+          "visible_when": "motion=directional cone",
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers.dir_sparks.knobs proven sug"
+        },
+        {
+          "id": "life",
+          "label": "Life",
+          "control": "slider",
+          "default": 2.2,
+          "min": 1.0,
+          "max": 2.2,
+          "step": 0.1,
+          "unit": "s",
+          "visible_when": "motion=directional cone",
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers.dir_sparks.knobs proven sug"
+        },
+        {
+          "id": "rate",
+          "label": "Rate",
+          "control": "slider",
+          "default": 80,
+          "min": 50,
+          "max": 80,
+          "step": 5,
+          "unit": "/s",
+          "visible_when": "motion=directional cone",
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers.dir_sparks.knobs proven sug",
+          "implementation": "typesv1 exact rate formula no arbitrary framewire unsupported"
+        },
+        {
+          "id": "cone_colour",
+          "label": "Colour A",
+          "control": "color",
+          "default": "#8CA6FF",
+          "min": null,
+          "max": null,
+          "visible_when": "motion=directional cone",
+          "source": "mm130rc/modmaker/assets/packbuilder/types-v1.json#dir_sparks.colour default two/multi",
+          "implementation": "fx_types apply colours; no fake globe"
+        },
+        {
+          "id": "cone_colour_end",
+          "label": "Colour B",
+          "control": "color",
+          "default": "#FFFFFF",
+          "min": null,
+          "max": null,
+          "visible_when": "motion=directional cone",
+          "source": "types-v1.default #FFFFFF multicolour"
+        }
+      ],
+      "default_event_cost": 1,
+      "event_cost_note": "Default radial path one shared spark draw entry; cone exactly flash + spark 2 without sign; coats +=common crest/model. Raw union budget owns not points",
+      "source_status": "radial known baseline,cone forward=0 filmed 3:22;Lime Jet excluded wrong angle"
+    },
+    {
+      "id": "flash",
+      "label": "Flash",
+      "builder": "legacy_flash",
+      "in_selector_13": true,
+      "visibility": "ship",
+      "status": "proven",
+      "event_cost": 1,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "supports_reverse_note": "Off in 1.3. RING4 works only as its bundled recipe; Black Hole Bloom failed. Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "knobs": [
+        {
+          "id": "colour-flash",
+          "label": "Colour",
+          "control": "color",
+          "default": "#FFCC0D",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/web/ui-kit/controls.json",
+          "implementation": "Source existing legacy strength; new size_and_colour explicit fx_types mapping gated, film baseline endpoints before shipping."
+        },
+        {
+          "id": "flash-strength",
+          "label": "Strength",
+          "control": "slider",
+          "default": 100,
+          "min": 50,
+          "max": 100,
+          "source": "mm130rc/web/ui-kit/controls.json",
+          "step": 10,
+          "unit": "%",
+          "implementation": "Source existing legacy strength; new size_and_colour explicit fx_types mapping gated, film baseline endpoints before shipping."
+        },
+        {
+          "id": "flash-size",
+          "label": "Size",
+          "control": "slider",
+          "default": 100,
+          "min": 25,
+          "max": 250,
+          "source": "mm130rc/modmaker/baselines/proven_levels.json#flashwhd1.2-1.4; FXFORMULAS flashmax1.5 pattern=known retune lower.8 new subrange",
+          "step": 5,
+          "unit": "%",
+          "note": "1.8.2 (claude/182-size-opacity): percent of the fitted flash (modmaker.gpu_fit 1.2 m), written by bfx_quickwins flash-size through gpu_fit.scale_flash; never past 1.4 m (the GPU cap is 1.5 m), so 117-250 % all draw the 1.4 m flash.",
+          "implementation": "Source existing legacy strength; new size_and_colour explicit fx_types mapping gated, film baseline endpoints before shipping."
+        },
+        {
+          "id": "flash-life",
+          "label": "Duration",
+          "control": "select",
+          "default": "0.2-0.25",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/modmaker/baselines/proven_levels.json#flash lifetime.2-.25; ops/effects-formulas/formulas-v1.1.json#retune.25-.35",
+          "values": [
+            "0.2-0.25",
+            "0.25-0.35"
+          ],
+          "note": "Both lifetimes are decoded/known-good; choose, not free-slider.",
+          "implementation": "Source existing legacy strength; new size_and_colour explicit fx_types mapping gated, film baseline endpoints before shipping."
+        }
+      ],
+      "presets": [
+        {
+          "id": "classic",
+          "label": "Classic",
+          "values": {
+            "colour-flash": "#FFCC0D",
+            "flash-strength": 75,
+            "flash-life": "0.2-0.25"
+          },
+          "source": "template sp_flash",
+          "status": "proven",
+          "note": "flash-life has no writer (flash-size: 1.8.2 bfx_quickwins, percent of the fit); the template sp_flash measures 2.56 m (5/26/32 m size keys x 8% size scalar, from scr_clown_appears_glow) and modmaker.gpu_fit scales it to 1.2 m on every export and preview",
+          "conservative": "rc3 conservative default (docs/build-book/CONSERVATIVE.md): was flash-strength 100 (top of the 50-100 band)"
+        },
+        {
+          "id": "white-pop",
+          "label": "White pop",
+          "values": {
+            "colour-flash": "#FFFFFF",
+            "flash-strength": 75,
+            "flash-life": "0.2-0.25"
+          },
+          "source": "no-whiteout flash <=1.4 m",
+          "status": "built-not-filmed"
+        },
+        {
+          "id": "soft-tint",
+          "label": "Soft tint",
+          "values": {
+            "colour-flash": "#FFCC0D",
+            "flash-strength": 50,
+            "flash-life": "0.25-0.35"
+          },
+          "source": "formulas-v1.1 retune",
+          "status": "built-not-filmed",
+          "note": "0.25-0.35 needs a life writer"
+        }
+      ],
+      "presets_note": "Every preset sets the full state for its effect (OPUS-PRESETS-SPEC section 7, spec keys; builder.keys maps them to host keys).",
+      "note": "One flash per hit. The brightness slider scales existing RGB/emissive, not light intensity. No separate brightness/emissive knob.",
+      "evidence": "Known-good template and Starfall v4 passing GPU/readable visuals.",
+      "morph_knobs": [],
+      "crest_eligible": true,
+      "no_automatic_drop": true,
+      "visibility_rule": "Only selector if supported exact route + union GPU/event budget compatible with already selected effects.",
+      "evidence_note": "Base in game/test seen. Current exact endpoint combination only proven once individually filmed; preset evidence separate.",
+      "event_budget_note": "Classic helper uses existing one spark etc stock group; current SP legacy whole head kind unique also emit colour layers here combine actual shared emitter event count not duplicate once a support early writer.",
+      "route": "legacy_helper_or_stock",
+      "supports_color_morph_note": "Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "selector_note": "Data candidate only. Present when compatible builder and actual budget succeed. Document validating doesnot mean published.",
+      "gpu_caps_apply": true,
+      "builder_source_path": "mm130rc/modmaker/baselines/proven_levels.json + particles.py + fx_types.py",
+      "range_basis": "Modest narrowing of source builder envelope and measured reverse-engineered samples.Where beyond a filmed default, status/preset note explicitly distinct before publishing.",
+      "source_status": "main payload 1.2-1.4 life.2-.25; other new faded baseline not proof"
+    },
+    {
+      "id": "smoke",
+      "label": "Smoke",
+      "builder": "legacy_smoke",
+      "in_selector_13": true,
+      "visibility": "ship",
+      "status": "proven",
+      "event_cost": 1,
+      "supports_reverse": false,
+      "supports_color_morph": true,
+      "supports_reverse_note": "Off in 1.3. RING4 works only as its bundled recipe; Black Hole Bloom failed. Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "knobs": [
+        {
+          "id": "smoke-colour",
+          "label": "Colour",
+          "control": "color",
+          "default": "#1E6BFF",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/modmaker/particles.py#smoke-strength=source only preset values current controls fallback unknown ",
+          "host_key": "colour-smoke"
+        },
+        {
+          "id": "smoke-size",
+          "label": "Size",
+          "control": "slider",
+          "default": 70,
+          "min": 50,
+          "max": 100,
+          "source": "mm130rc/web/ui-kit/controls.json",
+          "step": 10,
+          "unit": "%"
+        },
+        {
+          "id": "smoke-opacity",
+          "label": "Opacity",
+          "control": "slider",
+          "default": 38,
+          "min": 30,
+          "max": 70,
+          "source": "mm130rc/web/ui-kit/controls.json",
+          "step": 5,
+          "unit": "%"
+        },
+        {
+          "id": "smoke-glow",
+          "label": "Glow",
+          "control": "slider",
+          "default": 0.4,
+          "min": 0.3,
+          "max": 0.4,
+          "source": "mm130rc/web/ui-kit/controls.json#controls.smoke-glow actual0.3..0.4 source late smokeRGB scalar .6..0.3 alternate proof Starburst v4 which uses direct different builder",
+          "step": 0.05,
+          "unit": "x"
+        }
+      ],
+      "presets": [
+        {
+          "id": "light",
+          "label": "Light puff",
+          "values": {
+            "smoke-colour": "#1E6BFF",
+            "smoke-size": 70,
+            "smoke-opacity": 38,
+            "smoke-glow": 0.35
+          },
+          "source": "shipped default",
+          "status": "proven",
+          "conservative": "rc3 conservative default (docs/build-book/CONSERVATIVE.md): was smoke-glow 0.4 (top of the 0.3-0.4 band)"
+        },
+        {
+          "id": "soft",
+          "label": "Soft haze",
+          "values": {
+            "smoke-colour": "#1E6BFF",
+            "smoke-size": 60,
+            "smoke-opacity": 30,
+            "smoke-glow": 0.3
+          },
+          "source": "in-band soft retune",
+          "status": "built-not-filmed"
+        },
+        {
+          "id": "nebula",
+          "label": "Nebula",
+          "values": {
+            "smoke-colour": "#D933FF",
+            "smoke-size": 100,
+            "smoke-opacity": 70,
+            "smoke-glow": 0.4
+          },
+          "morph": {
+            "start": "#D933FF",
+            "end": "#26CCFF",
+            "morph_time": 0.38
+          },
+          "source": "RING4-MORPH",
+          "status": "proven"
+        },
+        {
+          "id": "sunset",
+          "label": "Sunset",
+          "values": {
+            "smoke-colour": "#FFCC0D",
+            "smoke-size": 80,
+            "smoke-opacity": 45,
+            "smoke-glow": 0.4
+          },
+          "morph": {
+            "start": "#FFCC0D",
+            "end": "#FF2BD6",
+            "morph_time": 0.38
+          },
+          "source": "Sunset Shift (gold to magenta)",
+          "status": "built-not-filmed",
+          "note": "technique filmed; exact source hex not recorded"
+        }
+      ],
+      "presets_note": "Every preset sets the full state for its effect (OPUS-PRESETS-SPEC section 7, spec keys; builder.keys maps them to host keys).",
+      "note": "Color Morph is Yes only if builder applies fade mode to both sp_smoke and sp_smoke_big. A generic gradient tag is not acceptable. Reverse is off: the working RING4 path had side-puff problems and Black Hole ring failed.",
+      "evidence": "Shipped in ModMaker with proven ranges; RING4-MORPH visible, Black Hole Bloom ring failed 07:46-07:55.",
+      "morph_knobs": [
+        {
+          "id": "start",
+          "label": "Start colour",
+          "control": "color",
+          "default": "#D933FF",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers"
+        },
+        {
+          "id": "end",
+          "label": "End colour",
+          "control": "color",
+          "default": "#26CCFF",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers"
+        },
+        {
+          "id": "morph_time",
+          "label": "Hold start colour",
+          "control": "slider",
+          "default": 0.38,
+          "min": 0.35,
+          "max": 0.4,
+          "source": "handoff/FX-FORMULAS.md",
+          "step": 0.01,
+          "unit": "of life",
+          "note": "Hold value .38 proven Sunset Shift; builder has fade_at=.2 separate end transition semantic. New UI must map hold .38 + transition complete <=.85 rather than changing default field alone.",
+          "implementation_note": "Data holds ratio Sunset Shift. fx_types fade_at .2 is transition finish different semantic; adapter should encode hold .38 + complete<=.85 on same normalized particle timeline. Never rename .2->.38 misunderstood."
+        }
+      ],
+      "morph_scope": "Y only exact selected recipe selected fade targets BOTH sp_smoke and sp_smoke_big as existing combo writer. Any binding failure hide no false time gradient.",
+      "crest_eligible": true,
+      "no_automatic_drop": true,
+      "visibility_rule": "Only selector if supported exact route + union GPU/event budget compatible with already selected effects.",
+      "evidence_note": "Base in game/test seen. Current exact endpoint combination only proven once individually filmed; preset evidence separate.",
+      "event_budget_note": "Classic helper uses existing one spark etc stock group; current SP legacy whole head kind unique also emit colour layers here combine actual shared emitter event count not duplicate once a support early writer.",
+      "route": "legacy_helper_or_stock",
+      "supports_color_morph_note": "Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "selector_note": "Data candidate only. Present when compatible builder and actual budget succeed. Document validating doesnot mean published.",
+      "gpu_caps_apply": true,
+      "builder_source_path": "mm130rc/modmaker/particles.py + combo.py",
+      "range_basis": "Modest narrowing of source builder envelope and measured reverse-engineered samples.Where beyond a filmed default, status/preset note explicitly distinct before publishing.",
+      "source_status": "base known glow .4 opacity.38;Sunset shift 0.38 hold actual filmed separate end85"
+    },
+    {
+      "id": "marbles",
+      "label": "Marbles",
+      "builder": "packbuilder",
+      "in_selector_13": true,
+      "visibility": "ship",
+      "status": "built-not-filmed",
+      "event_cost": 3,
+      "supports_reverse": false,
+      "supports_color_morph": true,
+      "supports_reverse_note": "Off in 1.3. RING4 works only as its bundled recipe; Black Hole Bloom failed. fx_types fade in source.",
+      "knobs": [
+        {
+          "id": "count",
+          "label": "Quantity",
+          "control": "slider",
+          "default": 60,
+          "min": 20,
+          "max": 60,
+          "source": "mm130rc/modmaker/assets/packbuilder/types-v1.json + formulas-v1.1 marbles",
+          "step": 5,
+          "unit": "pieces",
+          "implementation": "types-v1.knob_ops bounded actual part GROUP renderer and collision value writes if applicable. color modes normal input apply_colour serialized supports modes not all film"
+        },
+        {
+          "id": "stay_time",
+          "label": "Stay time",
+          "control": "slider",
+          "default": 3.0,
+          "min": 2.0,
+          "max": 3.0,
+          "source": "mm130rc/modmaker/assets/packbuilder/types-v1.json",
+          "step": 0.25,
+          "unit": "s",
+          "note": "Decoded original 2..3s physics. Source builder estimate formulas5.84 wider exporter supported, YOUR modest narrow rounded 2--3 valid clamp not \"exact decoded\" proof stillxf3 wired ready.",
+          "implementation": "types-v1.knob_ops bounded actual part GROUP renderer and collision value writes if applicable. color modes normal input apply_colour serialized supports modes not all film"
+        },
+        {
+          "id": "size",
+          "label": "Size",
+          "control": "slider",
+          "default": 1.0,
+          "min": 0.6,
+          "max": 1.4,
+          "source": "mm130rc/modmaker/assets/packbuilder/types-v1.json#marbles.knob_ops.size + formulas-v1.1#values size2.76-3.35 default3; flatten modest2.4 floor not evidence primary pass",
+          "step": 0.05,
+          "unit": "engine units",
+          "note": "Same engine units as types-v1, not metres. Do not relabel as metres.",
+          "implementation": "types-v1.knob_ops bounded actual part GROUP renderer and collision value writes if applicable. color modes normal input apply_colour serialized supports modes not all film"
+        },
+        {
+          "id": "bounce",
+          "label": "Bounce",
+          "control": "slider",
+          "default": 80,
+          "min": 70,
+          "max": 90,
+          "source": "mm130rc/modmaker/assets/packbuilder/types-v1.json + packt-bouncemarbles/DECODE.md",
+          "step": 5,
+          "unit": "%",
+          "implementation": "types-v1.knob_ops bounded actual part GROUP renderer and collision value writes if applicable. color modes normal input apply_colour serialized supports modes not all film"
+        },
+        {
+          "id": "colour_mode",
+          "label": "Palette",
+          "control": "select",
+          "default": "multi",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/modmaker/assets/packbuilder/types-v1.json",
+          "values": [
+            "solid",
+            "multi"
+          ],
+          "implementation": "types-v1.knob_ops bounded actual part GROUP renderer and collision value writes if applicable. color modes normal input apply_colour serialized supports modes not all film"
+        },
+        {
+          "id": "colour",
+          "label": "Colour A / start",
+          "control": "color",
+          "default": "#808080",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/modmaker/assets/packbuilder/types-v1.json",
+          "implementation": "types-v1.knob_ops bounded actual part GROUP renderer and collision value writes if applicable. color modes normal input apply_colour serialized supports modes not all film"
+        },
+        {
+          "id": "colour2",
+          "label": "Colour B / end (multi only)",
+          "control": "color",
+          "default": "#FFFFFF",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/modmaker/assets/packbuilder/types-v1.json",
+          "implementation": "types-v1.knob_ops bounded actual part GROUP renderer and collision value writes if applicable. color modes normal input apply_colour serialized supports modes not all film"
+        }
+      ],
+      "presets": [
+        {
+          "id": "gumball",
+          "label": "Gumball",
+          "values": {
+            "count": 60,
+            "stay_time": 3,
+            "size": 3.5,
+            "bounce": 80,
+            "colour_mode": "multi",
+            "colour": "#808080",
+            "colour2": "#FFFFFF"
+          },
+          "source": "p12 ent_dst_gen_gobstop (RC3 audit 2), every knob identity",
+          "status": "built-not-filmed"
+        },
+        {
+          "id": "red",
+          "label": "Red marbles",
+          "values": {
+            "count": 60,
+            "stay_time": 3.0,
+            "size": 3.5,
+            "bounce": 80,
+            "colour_mode": "solid",
+            "colour": "#E8112D",
+            "colour2": "#FFFFFF"
+          },
+          "source": "t38 bounce pack",
+          "status": "built-not-filmed",
+          "note": "stay above default adds +1 budget"
+        },
+        {
+          "id": "white",
+          "label": "White marbles",
+          "values": {
+            "count": 60,
+            "stay_time": 3.0,
+            "size": 3.5,
+            "bounce": 80,
+            "colour_mode": "solid",
+            "colour": "#FFFFFF",
+            "colour2": "#FFFFFF"
+          },
+          "source": "pt44 White Marbles: min = max RGB (1,1,1) (RC3 audit 2)",
+          "status": "built-not-filmed",
+          "note": "stay above default adds +1 budget"
+        },
+        {
+          "id": "galaxy",
+          "label": "Galaxy marbles",
+          "values": {
+            "count": 45,
+            "stay_time": 2.5,
+            "size": 3.5,
+            "bounce": 80,
+            "colour_mode": "multi",
+            "colour": "#B366FF",
+            "colour2": "#FFFFFF"
+          },
+          "source": "p22 per-particle colour",
+          "status": "built-not-filmed"
+        }
+      ],
+      "presets_note": "Every preset sets the full state for its effect (OPUS-PRESETS-SPEC section 7, spec keys; builder.keys maps them to host keys).",
+      "note": "Retarget types-v1.existingrecipe to ent_dst_gen_gobstop. Preserve collision harmless per stock. count20-60 (default45 retuned); decodedlife2-3. No Reverse because already inward (not reverse option). Fade via realbuilder true needsclip.",
+      "evidence": "Offline pass in results-v1.1, no in-game exports/view checks yet.",
+      "morph_knobs": [
+        {
+          "id": "start",
+          "label": "Start colour",
+          "control": "color",
+          "default": "#D933FF",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers"
+        },
+        {
+          "id": "end",
+          "label": "End colour",
+          "control": "color",
+          "default": "#26CCFF",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers"
+        },
+        {
+          "id": "morph_time",
+          "label": "Morph timing",
+          "control": "slider",
+          "default": 0.38,
+          "min": 0.35,
+          "max": 0.4,
+          "source": "handoff/FX-FORMULAS.md",
+          "step": 0.01,
+          "unit": "of life",
+          "note": "0.38 proven in Sunset Shift so both colours show. Original ref morphs land at 0.2 but producer can choose .35-.40."
+        }
+      ],
+      "morph_scope": "fx_types colour fade gobstop; film still required",
+      "color_morph_status": "Built fade applies to gobstop but exact morph no film. No Reverse: this already has inward source motion.",
+      "crest_eligible": true,
+      "no_automatic_drop": true,
+      "visibility_rule": "Only selector if supported exact route + union GPU/event budget compatible with already selected effects.",
+      "event_budget_note": "Indicative event ownership 3. Not 7-cost common denominator; exporter must count union to7 actual events.",
+      "route": "packbuilder_head_retarget",
+      "stack_constraint": "No arbitrary head-retarget stack. Overall coordinator exclusive or dedup executor only after test.",
+      "supports_color_morph_note": "fx_types fade in source.",
+      "selector_note": "Data candidate only. Present when compatible builder and actual budget succeed. Document validating doesnot mean published.",
+      "gpu_caps_apply": true,
+      "builder_source_path": "mm130rc/modmaker/assets/packbuilder/types-v1.json#marbles + fx_types.py",
+      "range_basis": "Modest narrowing of source builder envelope and measured reverse-engineered samples.Where beyond a filmed default, status/preset note explicitly distinct before publishing.",
+      "source_status": "off-line fps pass new body and collision safe value-only; geom semantically bouncing non guessed fake"
+    },
+    {
+      "id": "confetti",
+      "label": "Confetti",
+      "builder": "packbuilder",
+      "in_selector_13": true,
+      "visibility": "ship",
+      "status": "built-not-filmed",
+      "event_cost": 4,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "supports_reverse_note": "Off in 1.3. RING4 works only as its bundled recipe; Black Hole Bloom failed. types confetti colour:null. Colour palette fixed no morph.",
+      "knobs": [
+        {
+          "id": "speed",
+          "label": "Playback speed",
+          "control": "slider",
+          "default": 0.4,
+          "min": 0.4,
+          "max": 1.0,
+          "source": "mm130rc/modmaker/assets/packbuilder/types-v1.json",
+          "step": 0.05,
+          "unit": "x",
+          "note": "Real p24 .4 /multi-burst .55 /stock .7; full width .3..1 endpoints are recipe-supported, modest set 0.4..1. All cap checked.",
+          "implementation": "types-v1.confetti knob_ops applies actual value zoomsof physics life/events; colours select hides exceed4 palettes by scalar0.005 so budget cap relevance counts checked full runtime"
+        },
+        {
+          "id": "size",
+          "label": "Size",
+          "control": "slider",
+          "default": 1.0,
+          "min": 0.6,
+          "max": 1.0,
+          "source": "mm130rc/modmaker/assets/packbuilder/types-v1.json",
+          "step": 0.05,
+          "unit": "x",
+          "implementation": "types-v1.confetti knob_ops applies actual value zoomsof physics life/events; colours select hides exceed4 palettes by scalar0.005 so budget cap relevance counts checked full runtime"
+        },
+        {
+          "id": "colours",
+          "label": "Colour layers",
+          "control": "slider",
+          "default": 5,
+          "min": 2,
+          "max": 5,
+          "source": "mm130rc/modmaker/assets/packbuilder/types-v1.json",
+          "step": 1,
+          "unit": "layers",
+          "note": "Full recipe 2--5. Default 4 is retune 7-event budget; 5 permitted only if hook event count permits. Never silently use fewer colour layers.",
+          "implementation": "types-v1.confetti knob_ops applies actual value zoomsof physics life/events; colours select hides exceed4 palettes by scalar0.005 so budget cap relevance counts checked full runtime"
+        }
+      ],
+      "presets": [
+        {
+          "id": "party",
+          "label": "Party pop",
+          "values": {
+            "speed": 0.4,
+            "size": 1,
+            "colours": 5
+          },
+          "source": "p24 ent_dst_inflate_ball_clr (RC3 audit 3), every knob identity",
+          "status": "built-not-filmed"
+        },
+        {
+          "id": "colour-confetti",
+          "label": "Colour confetti",
+          "values": {
+            "speed": 0.4,
+            "size": 1,
+            "colours": 5
+          },
+          "source": "p24",
+          "status": "built-not-filmed"
+        },
+        {
+          "id": "classic",
+          "label": "Classic confetti",
+          "values": {
+            "speed": 0.7,
+            "size": 1,
+            "colours": 5
+          },
+          "source": "stock playback and zoom",
+          "status": "built-not-filmed"
+        },
+        {
+          "id": "white-green",
+          "label": "White & green",
+          "values": {
+            "speed": 0.7,
+            "size": 1,
+            "colours": 2
+          },
+          "source": "p31 hide-a-layer",
+          "status": "built-not-filmed"
+        }
+      ],
+      "presets_note": "Every preset sets the full state for its effect (OPUS-PRESETS-SPEC section 7, spec keys; builder.keys maps them to host keys).",
+      "note": "Realstockretarget ent_dst_inflate_ball_clr layer orderW/G/R/Y/B,protected nuance current builder can hide layer by 0.005. This spec does not show custom palettes,colorMorph/Reverse nor move life trail.",
+      "evidence": "Offline validator pass in results-v1.1 (retuned and budgeted). Old seven-event in-game oversize version remains on hold and is not reused.",
+      "morph_knobs": [],
+      "morph_scope": "Static 5 coloured layer emitters; types-v1 colour:null. Per-particle confetti fade deferred once-a-case render no single fade source formula. No Y/N shown.",
+      "crest_eligible": true,
+      "no_automatic_drop": true,
+      "visibility_rule": "Only selector if supported exact route + union GPU/event budget compatible with already selected effects.",
+      "event_budget_note": "Indicative event ownership 2. Not 7-cost common denominator; exporter must count union to7 actual events.",
+      "route": "packbuilder_head_retarget",
+      "stack_constraint": "No arbitrary head-retarget stack. Overall coordinator exclusive or dedup executor only after test.",
+      "supports_color_morph_note": "types confetti colour:null. Colour palette fixed no morph.",
+      "selector_note": "Data candidate only. Present when compatible builder and actual budget succeed. Document validating doesnot mean published.",
+      "gpu_caps_apply": true,
+      "builder_source_path": "mm130rc/modmaker/assets/packbuilder/types-v1.json#confetti + effect_registry",
+      "range_basis": "Modest narrowing of source builder envelope and measured reverse-engineered samples.Where beyond a filmed default, status/preset note explicitly distinct before publishing.",
+      "source_status": "offline pass fixed WGRYB layer; no morph/custompalette",
+      "event_cost_note": "One event per colour layer copied into the hook (2-5, default 4)."
+    },
+    {
+      "id": "stun",
+      "label": "Stun gun",
+      "builder": "stock_effects.blood_stungun",
+      "in_selector_13": true,
+      "visibility": "ship",
+      "status": "proven",
+      "event_cost": 3,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "supports_reverse_note": "Off in 1.3. RING4 works only as its bundled recipe; Black Hole Bloom failed. Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "knobs": [],
+      "presets": [
+        {
+          "id": "stock",
+          "label": "Stock",
+          "values": {},
+          "source": "blood_stungun native",
+          "status": "proven"
+        }
+      ],
+      "presets_note": "Every preset sets the full state for its effect (OPUS-PRESETS-SPEC section 7, spec keys; builder.keys maps them to host keys).",
+      "note": "No flash/glow/life retune in 1.3: current lifetime edits fail GPU caps or require copied rules. Static colour and Reverse/Color Morph off.",
+      "evidence": "EMP approved at 0.15; Stun gun native approved.",
+      "morph_knobs": [],
+      "crest_eligible": true,
+      "no_automatic_drop": true,
+      "visibility_rule": "Only selector if supported exact route + union GPU/event budget compatible with already selected effects.",
+      "evidence_note": "Base in game/test seen. Current exact endpoint combination only proven once individually filmed; preset evidence separate.",
+      "event_budget_note": "Indicative event ownership 3. Not 7-cost common denominator; exporter must count union to7 actual events.",
+      "route": "legacy_helper_or_stock",
+      "supports_color_morph_note": "Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "selector_note": "Data candidate only. Present when compatible builder and actual budget succeed. Document validating doesnot mean published.",
+      "gpu_caps_apply": true,
+      "builder_source_path": "mm130rc/modmaker/stock_effects.py + effects_catalog.json#stun + retune-ops-v1.json",
+      "range_basis": "Modest narrowing of source builder envelope and measured reverse-engineered samples.Where beyond a filmed default, status/preset note explicitly distinct before publishing.",
+      "source_status": "stock 3 events blood stungun approved native; no knobs phase repeat extra red not supported"
+    }
+  ],
+  "hidden_effects": [
+    {
+      "id": "bubbles",
+      "label": "Bubbles",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "status": "not buildable yet",
+      "builder": null,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "hidden_reason": "Current RC picker deliberately drops picture bubbles; no export recipe in Pack Builder. Galaxy is an additive glow look, not a ready floating-bubble builder.",
+      "knobs": [
+        {
+          "id": "rate",
+          "label": "Quantity",
+          "control": "slider",
+          "default": 60,
+          "min": 50,
+          "max": 70,
+          "source": "ref-packs-20261105/FIREWORK.md#Galaxy codec video counted50..70",
+          "step": 5,
+          "unit": "sprites",
+          "note": "Research only;original base rate 250 not customer viable and additive glow blobs do not equal physics bubbles. No present exporter",
+          "research_only": true
+        },
+        {
+          "id": "speed",
+          "label": "Speed",
+          "control": "slider",
+          "default": 2.415,
+          "min": 2.0,
+          "max": 2.8,
+          "source": "ref-packs-20261105/FIREWORK.md",
+          "step": 0.1,
+          "unit": "m/s",
+          "research_only": true
+        },
+        {
+          "id": "life",
+          "label": "Lifetime",
+          "control": "slider",
+          "default": 1.9,
+          "min": 1.86,
+          "max": 1.93,
+          "source": "ref-packs-20261105/FIREWORK.md",
+          "step": 0.01,
+          "unit": "s",
+          "research_only": true
+        },
+        {
+          "id": "drag",
+          "label": "Drag",
+          "control": "slider",
+          "default": 5,
+          "min": 4,
+          "max": 6,
+          "source": "ref-packs-20261105/FIREWORK.md",
+          "step": 1,
+          "unit": "x",
+          "research_only": true
+        },
+        {
+          "id": "colour",
+          "label": "Tint",
+          "control": "color",
+          "default": "#FF70CE",
+          "min": null,
+          "max": null,
+          "source": "ref-packs-20261105/FIREWORK.md",
+          "research_only": true
+        }
+      ],
+      "presets": [
+        {
+          "id": "galaxy",
+          "label": "Galaxy Bubbles (research only)",
+          "values": {
+            "rate": 24,
+            "speed": 2.415,
+            "life": 1.9,
+            "drag": 5
+          },
+          "source": "ref-packs-20261105/FORMULAS.md#bubbles_glow",
+          "evidence": "Decoded values; needs a new bounded recipe, not promised."
+        }
+      ],
+      "evidence": "Decoded-only research; not controls for 1.3.",
+      "selector_13": false,
+      "morph_knobs": []
+    },
+    {
+      "id": "liquid_burst",
+      "label": "Liquid / water burst",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "status": "not buildable yet",
+      "builder": null,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "hidden_reason": "Fails hard GPU caps: fill 2879.7 m2 > 320; sprite 19.981 m > 3.5; even size 6 is 1887.5.",
+      "knobs": [
+        {
+          "id": "linger",
+          "label": "Linger",
+          "control": "slider",
+          "default": 6,
+          "min": 4,
+          "max": 8,
+          "source": "ops/effects-formulas/formulas-v1.1.json",
+          "step": 1,
+          "unit": "s",
+          "research_only": true
+        },
+        {
+          "id": "cloud_size",
+          "label": "Cloud size",
+          "control": "slider",
+          "default": 3.5,
+          "min": 1,
+          "max": 3.5,
+          "source": "ops/effects-formulas/formulas-v1.1.json",
+          "step": 1,
+          "unit": "engine units",
+          "visual_note": "PROPOSED new small recipe not same look. GPU cap ceiling only; still needs fog-layer fill recheck. Old 6..18 range stops.",
+          "research_only": true
+        }
+      ],
+      "presets": [],
+      "evidence": "ops/effects-formulas/results-v1.1.md",
+      "selector_13": false,
+      "morph_knobs": []
+    },
+    {
+      "id": "ink_burst",
+      "label": "Ink burst",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "status": "not buildable yet",
+      "builder": null,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "hidden_reason": "Same failed cloud/GPU recipe as liquid; liquid + ink conflict on one stock splash rule.",
+      "knobs": [
+        {
+          "id": "colour",
+          "label": "Ink colour",
+          "control": "color",
+          "default": "#000000",
+          "min": null,
+          "max": null,
+          "source": "ops/effects-formulas/formulas-v1.1.json",
+          "research_only": true
+        },
+        {
+          "id": "linger",
+          "label": "Linger",
+          "control": "slider",
+          "default": 6,
+          "min": 4,
+          "max": 8,
+          "source": "ops/effects-formulas/formulas-v1.1.json",
+          "step": 1,
+          "unit": "s",
+          "research_only": true
+        },
+        {
+          "id": "cloud_size",
+          "label": "Cloud size",
+          "control": "slider",
+          "default": 3.5,
+          "min": 1,
+          "max": 3.5,
+          "source": "ops/effects-formulas/formulas-v1.1.json",
+          "step": 1,
+          "unit": "engine units",
+          "visual_note": "PROPOSED new small recipe; not same look; original .12.. .3 dark source dangerous unreadable. Requires bright tint movie proof.",
+          "research_only": true
+        }
+      ],
+      "presets": [],
+      "evidence": "ops/effects-formulas/results-v1.1.md",
+      "selector_13": false,
+      "morph_knobs": []
+    },
+    {
+      "id": "marbles_flash",
+      "label": "Marbles + Flash",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "status": "not buildable yet",
+      "builder": null,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "hidden_reason": "Requires new composite emitters; test fill 4295.6 m2 and sprite 142.41 m. Select Marbles + Flash as separate slots only if 7-event budget allows.",
+      "knobs": [],
+      "presets": [],
+      "evidence": "ops/effects-formulas/results-v1.1.md + PHASE-C-BRIEF.md",
+      "selector_13": false,
+      "morph_knobs": []
+    },
+    {
+      "id": "neon_starburst",
+      "label": "Neon Starburst",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "status": "not buildable yet",
+      "builder": null,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "hidden_reason": "Deferred composite fails fill 51324.2 m2 and sprite 120.316 m.",
+      "knobs": [],
+      "presets": [],
+      "evidence": "ops/effects-formulas/results-v1.1.md",
+      "selector_13": false,
+      "morph_knobs": []
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical short",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "status": "not buildable yet",
+      "builder": null,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "hidden_reason": "No effect definition; held after being TOO STRONG in game.",
+      "knobs": [],
+      "presets": [],
+      "evidence": "mm130rc/web/ui-kit/effects_catalog.json",
+      "selector_13": false,
+      "morph_knobs": []
+    },
+    {
+      "id": "cash",
+      "label": "Cash burst",
+      "builder": "stock",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "status": "not buildable yet",
+      "event_cost": 1,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "supports_reverse_note": "No per-effect domain rewrite for this kind. Reverse is not a boolean template flag.",
+      "knobs": [
+        {
+          "id": "effect_size",
+          "label": "Size",
+          "control": "slider",
+          "default": 100,
+          "min": 50,
+          "max": 100,
+          "source": "mm130rc/web/ui-kit/effects_catalog.json",
+          "step": 5,
+          "unit": "%",
+          "research_only": true
+        },
+        {
+          "id": "slow_notes",
+          "label": "Slow floating notes",
+          "control": "toggle",
+          "default": false,
+          "min": null,
+          "max": null,
+          "source": "mm130rc/web/ui-kit/effects_catalog.json",
+          "note": "Only show if packbuilder retune write path lives in final adapter; no separate huge range.",
+          "research_only": true
+        }
+      ],
+      "presets": [
+        {
+          "id": "cash-burst-native",
+          "label": "Cash Burst",
+          "values": {
+            "effect_size": 100,
+            "slow_notes": false
+          },
+          "source": "mm130rc/web/ui-kit/effects_catalog.json",
+          "evidence": "Approved native CashBurst; held from 1.2.5 UI due note aspect. Do not call appearance fixed."
+        },
+        {
+          "id": "rgb-cash",
+          "label": "RGB Cash",
+          "values": {
+            "effect_size": 100,
+            "slow_notes": false,
+            "colour_cycle": "rainbow"
+          },
+          "source": "ref-packs-20261105/FORMULAS.md#rgb_cycle",
+          "evidence": "Decoded rgb-cycle preset; separate write path required before preset shown."
+        },
+        {
+          "id": "floating-cash",
+          "label": "Floating Cash",
+          "values": {
+            "effect_size": 100,
+            "slow_notes": true,
+            "packbuilder_rate": 1,
+            "packbuilder_life": 5
+          },
+          "source": "ops/effects-formulas/formulas-v1.1.json",
+          "evidence": "Offline-passed 4-6 s retune; not filmed."
+        }
+      ],
+      "presets_note": "Each preset only changes the listed knobs; other knobs keep their defaults.",
+      "note": "Ship only native banknote appearance, not custom-PNG/cash art shortcuts. Flags N/N. Aspect remains a known appearance issue; defaults do not claim it is solved.",
+      "evidence": "Approved in game native CashBurst but hidden in 1.2.5 appearance; no new model claim.",
+      "morph_knobs": [],
+      "hidden_reason": "Native Core Cashburst built/video se enbut Jay held long skinny wrong bill aspect. CorrectRGBmodels requires renderer adaptor/appearance checker; current sprites not correct pack look.",
+      "selector_13": false,
+      "research_knobs": [
+        {
+          "id": "life",
+          "label": "Correct model notes life",
+          "control": "research-table",
+          "default": 2.5,
+          "min": 2,
+          "max": 3,
+          "unit": "s",
+          "source": "FORMULAS rgb_cash / reference Von pack",
+          "implementation": "Correct model/adapt test required; not legacy CashBurst."
+        },
+        {
+          "id": "speed",
+          "label": "Correct model notes speed",
+          "control": "research-table",
+          "default": 1.75,
+          "min": 1.5,
+          "max": 2,
+          "unit": "m/s",
+          "source": "FORMULAS rgb_cash",
+          "implementation": "Correct model style not legacy CashBurst."
+        },
+        {
+          "id": "size_scalar",
+          "label": "Model sizeScalar",
+          "control": "research-table",
+          "default": 11,
+          "min": 11,
+          "max": 11,
+          "source": "FORMULAS rgb_cash",
+          "implementation": "Model expected .979 wide x (.42 -- .543) thick; preserve measured aspect."
+        }
+      ],
+      "research_note": "Earlier native CashBurst three particle colours grey/white old sprite look NOT proper models idea. Model dimensions from Decoded proper pack need setter mathematical scalar before 1.3 chance."
+    },
+    {
+      "id": "ray",
+      "label": "Ray blast",
+      "builder": "stock_effects.RayBlast",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "status": "built-not-filmed",
+      "event_cost": 5,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "knobs": [],
+      "presets": [
+        {
+          "id": "stock",
+          "label": "Stock Ray 0.14",
+          "values": {
+            "size": 0.14
+          },
+          "source": "effects_catalog.json ray",
+          "evidence": "Builder source tested at .14; edge unresolved."
+        }
+      ],
+      "hidden_reason": "Repeating square/circle sprite edge persists; hidden pending appearance review.",
+      "evidence": "mm130rc/web/ui-kit/effects_catalog.json + results-v1.1.md",
+      "selector_13": false,
+      "morph_knobs": []
+    },
+    {
+      "id": "firework",
+      "label": "Firework / full pack",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "builder": "fullpreset",
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "hidden_reason": "Explicit full-preset mode requiring named uploaded images/name-tag stack and whole budget; not freely stackable ordinary Effect1..3. Preserve separately after workflow coordinator supports mode; no fake per-particle parameters.",
+      "knobs": [],
+      "presets": [],
+      "selector_13": false,
+      "status_note": "built, exclusive whole-preset system",
+      "status": "not buildable yet",
+      "morph_knobs": [],
+      "implementation_note": "Definitions MUST be kept in exclusive Advanced Preset selector record if its role not ordinary Effects1/2/3 drop; known currentbuilderfullpreset. Excluding != deleting customer cap but no UI build scope."
+    },
+    {
+      "id": "lightning",
+      "label": "Lightning / chain",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "builder": "fullpreset",
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "hidden_reason": "Explicit full-preset mode requiring named uploaded images/name-tag stack and whole budget; not freely stackable ordinary Effect1..3. Preserve separately after workflow coordinator supports mode; no fake per-particle parameters.",
+      "knobs": [],
+      "presets": [],
+      "selector_13": false,
+      "status_note": "built, exclusive whole-preset system",
+      "status": "not buildable yet",
+      "morph_knobs": [],
+      "implementation_note": "Definitions MUST be kept in exclusive Advanced Preset selector record if its role not ordinary Effects1/2/3 drop; known currentbuilderfullpreset. Excluding != deleting customer cap but no UI build scope."
+    },
+    {
+      "id": "emp",
+      "label": "EMP",
+      "builder": "stock_emp",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "status": "proven",
+      "event_cost": 5,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "supports_reverse_note": "Off in 1.3. RING4 works only as its bundled recipe; Black Hole Bloom failed. Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "knobs": [],
+      "presets": [
+        {
+          "id": "stock",
+          "label": "Stock",
+          "values": {
+            "effect_size": 100
+          },
+          "source": "exp_xs_mine_emp x0.15",
+          "status": "proven"
+        }
+      ],
+      "presets_note": "Every preset sets the full state for its effect (OPUS-PRESETS-SPEC section 7, spec keys; builder.keys maps them to host keys).",
+      "note": "Only stock preset size at proven .15 no real full retune; colour and Reverse/morph off. Do not claim same 5 event as arbitrary basic 1vent budget point.",
+      "evidence": "Emp zoom .15 approved in-games prior UI 1.2.6 stock module. Bounds ±2 point modest chosen not free 20% expansion.",
+      "morph_knobs": [],
+      "crest_eligible": true,
+      "no_automatic_drop": true,
+      "visibility_rule": "Only selector if supported exact route + union GPU/event budget compatible with already selected effects.",
+      "evidence_note": "Base in game/test seen. Current exact endpoint combination only proven once individually filmed; preset evidence separate.",
+      "event_budget_note": "Indicative event ownership 5. Not 7-cost common denominator; exporter must count union to7 actual events.",
+      "route": "legacy_helper_or_stock",
+      "supports_color_morph_note": "Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "selector_note": "Data candidate only. Present when compatible builder and actual budget succeed. Document validating doesnot mean published.",
+      "gpu_caps_apply": true,
+      "builder_source_path": "mm130rc/modmaker/stock_effects.py + effects_catalog.json#emp",
+      "range_basis": "Modest narrowing of source builder envelope and measured reverse-engineered samples.Where beyond a filmed default, status/preset note explicitly distinct before publishing.",
+      "source_status": "stock native five zoom.15 approved current assets; arbitrary retuned epochs fails",
+      "knobs_hint": {
+        "id": "size",
+        "label": "Overall scale",
+        "default": 0.15,
+        "proposed_range": [
+          0.13,
+          0.17
+        ],
+        "hidden_reason": "Native already stock proven. Newbound needs actual emit zoom combined test before any public knob. Stock preset-only on 1.3."
+      },
+      "hidden_reason": "Cut (Jay, 2026-11-06): not offered in the Blood FX picker, the Effects dropdown or presets. Code and data kept (catalog flag fx.emp, off); old designs with it load with the Effects step on None and a note."
+    },
+    {
+      "id": "snow",
+      "label": "Snow",
+      "builder": "stock_effects.Snow",
+      "in_selector_13": false,
+      "visibility": "hidden",
+      "status": "built-not-filmed",
+      "event_cost": 3,
+      "supports_reverse": false,
+      "supports_color_morph": false,
+      "supports_reverse_note": "Off in 1.3. RING4 works only as its bundled recipe; Black Hole Bloom failed. Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "knobs": [
+        {
+          "id": "effect_size",
+          "label": "Size",
+          "control": "slider",
+          "default": 100,
+          "min": 50,
+          "max": 100,
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#sizeControl.variation0..1 mode event part in stock apply_effect; narrowed .25-.55 proposed default currently .4",
+          "step": 5,
+          "unit": "%",
+          "implementation": "stock_effects.Snow effect_color &scale_variation existing paths keep range <= original (0..1), .25-.55 is moderate familiar supported bound"
+        },
+        {
+          "id": "effect_colour",
+          "label": "Colour",
+          "control": "color",
+          "default": "#F4F6FA",
+          "min": null,
+          "max": null,
+          "source": "mm130rc/modmaker/stock_effects#snow bound to rgba_minmax source scalar RGB observed published colors perhaps palette unavailable exact until adapter visible current known",
+          "implementation": "stock_effects.Snow effect_color &scale_variation existing paths keep range <= original (0..1), .25-.55 is moderate familiar supported bound"
+        },
+        {
+          "id": "effect_variation",
+          "label": "Size variety",
+          "control": "slider",
+          "default": 0.4,
+          "min": 0.25,
+          "max": 0.55,
+          "source": "mm130rc/web/ui-kit/effects_catalog.json#sizeControl.variation0..1 mode event part in stock apply_effect; narrowed .25-.55 proposed default currently .4",
+          "step": 0.05,
+          "unit": "x",
+          "implementation": "stock_effects.Snow effect_color &scale_variation existing paths keep range <= original (0..1), .25-.55 is moderate familiar supported bound"
+        }
+      ],
+      "presets": [
+        {
+          "id": "snowman",
+          "label": "Snowman smash",
+          "values": {
+            "effect_size": 100,
+            "effect_variation": 0.4,
+            "effect_colour": "#F4F6FA"
+          },
+          "source": "native snow, soft retune",
+          "status": "built-not-filmed"
+        },
+        {
+          "id": "snowflakes",
+          "label": "Snowflakes",
+          "values": {
+            "effect_size": 85,
+            "effect_variation": 0.4,
+            "effect_colour": "#F4F6FA"
+          },
+          "source": "SNOW_flakes reference",
+          "status": "built-not-filmed"
+        },
+        {
+          "id": "frost",
+          "label": "Frost",
+          "values": {
+            "effect_size": 85,
+            "effect_variation": 0.3,
+            "effect_colour": "#BFE3FF"
+          },
+          "source": "tint technique + Ice Shock lesson",
+          "status": "built-not-filmed"
+        }
+      ],
+      "presets_note": "Every preset sets the full state for its effect (OPUS-PRESETS-SPEC section 7, spec keys; builder.keys maps them to host keys).",
+      "note": "Choose packed stock snow (proven native variant) or retuned built-not-filmed soft recipe; builder_id carries choice. Retune is not silently relabelled proven.",
+      "evidence": "Snowman-smash native approved; soft tuning not yet viewed. SNOW_flakes real reference pack in stage.",
+      "morph_knobs": [],
+      "presets_review_required": "Native Snowman smash tested; current 3s/playback .4/rate .6/life3..4 soft recipe must film exactly.",
+      "crest_eligible": true,
+      "no_automatic_drop": true,
+      "visibility_rule": "Only selector if supported exact route + union GPU/event budget compatible with already selected effects.",
+      "event_budget_note": "Indicative event ownership 4. Not 7-cost common denominator; exporter must count union to7 actual events.",
+      "route": "legacy_helper_or_stock",
+      "supports_color_morph_note": "Actual shared morph output only sp_smoke+big or types dir_sparks, not preview gradient.",
+      "selector_note": "Data candidate only. Present when compatible builder and actual budget succeed. Document validating doesnot mean published.",
+      "gpu_caps_apply": true,
+      "builder_source_path": "mm130rc/modmaker/stock_effects.py + effects_catalog.json#snow",
+      "range_basis": "Modest narrowing of source builder envelope and measured reverse-engineered samples.Where beyond a filmed default, status/preset note explicitly distinct before publishing.",
+      "source_status": "off line retune 3s .4 .6; Native snow status not inherited every range",
+      "hidden_reason": "Cut from 1.3 (Jay, 2026-11-05 9:32 PM PT): not offered in the Blood FX picker, the Effects dropdown, presets or any export. Code and data kept (catalog flag fx.snow, off); may come back in 1.3.1 with our own textures. Old designs with it load with the Effects step on None and a note."
+    }
+  ],
+  "name_tag": {
+    "enabled_default": true,
+    "motions": [
+      {
+        "id": "rise",
+        "label": "Rise",
+        "in_selector_13": true,
+        "status": "proven",
+        "knobs": [
+          {
+            "id": "sign-scale",
+            "label": "Size",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.sign-scale narrowed legacy range50-200",
+            "step": 5,
+            "unit": "%",
+            "implementation": "canonical controls host existing sign scale"
+          },
+          {
+            "id": "timing-rise",
+            "label": "Height",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.timing-rise narrower legacy height in context",
+            "step": 5,
+            "unit": "%",
+            "implementation": "Ready label and named source. New keys narrower bound adapters flagged, no preview-only slider."
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "float",
+        "label": "Float up high",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "sign-scale",
+            "label": "Size",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.sign-scale narrowed legacy range50-200",
+            "step": 5,
+            "unit": "%",
+            "implementation": "canonical controls host existing sign scale"
+          },
+          {
+            "id": "timing-rise",
+            "label": "Height",
+            "control": "slider",
+            "default": 150,
+            "min": 125,
+            "max": 175,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.timing-rise narrower legacy height in context",
+            "step": 5,
+            "unit": "%",
+            "implementation": "Ready label and named source. New keys narrower bound adapters flagged, no preview-only slider."
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "zoom-pop",
+        "label": "Zoom pop",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "sign-scale",
+            "label": "Settled size",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.sign-scale narrowed legacy range50-200",
+            "step": 5,
+            "unit": "%",
+            "implementation": "canonical controls host existing sign scale"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "punch",
+        "label": "Punch to camera",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "sign-scale",
+            "label": "Settled size",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.sign-scale narrowed legacy range50-200",
+            "step": 5,
+            "unit": "%",
+            "implementation": "canonical controls host existing sign scale"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "spin",
+        "label": "Spin",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "sign-spin",
+            "label": "Style",
+            "control": "select",
+            "default": "flat",
+            "min": null,
+            "max": null,
+            "values": [
+              "flat",
+              "turntable",
+              "flip"
+            ],
+            "source": "mm130rc/web/ui-kit/logo-motions.js#spin.values,onlyWithMotion,simulatedOnlyWithMotion",
+            "implementation": "Canonical spin styles; simulated types only with Motion spin."
+          },
+          {
+            "id": "sign-spin",
+            "label": "Style",
+            "control": "select",
+            "default": "flat",
+            "min": null,
+            "max": null,
+            "source": "mm130rc/web/ui-kit/logo-motions.js + host_motion.py",
+            "values": [
+              "flat",
+              "turntable",
+              "flip"
+            ],
+            "step": null,
+            "unit": null,
+            "implementation": "Ready label and named source. New keys narrower bound adapters flagged, no preview-only slider."
+          },
+          {
+            "id": "sign-scale",
+            "label": "Size",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.sign-scale narrowed legacy range50-200",
+            "step": 5,
+            "unit": "%",
+            "implementation": "canonical controls host existing sign scale"
+          },
+          {
+            "id": "sign-spin-speed",
+            "label": "Speed",
+            "control": "slider",
+            "default": 180,
+            "min": 90,
+            "max": 270,
+            "source": "mm130rc/web/ui-kit/logo-motions.js#spin.default360 slimmed adjustable90-270 during new UI preview test (source has0-1440limits/s)",
+            "step": 10,
+            "unit": "°/s",
+            "implementation": "Ready label and named source. New keys narrower bound adapters flagged, no preview-only slider.",
+            "note": "Owner decision (OPUS-PRESETS-SPEC): the moderate 90-270 band; 360 was the source default, not filmed."
+          }
+        ],
+        "spin_supported": true,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": true
+      },
+      {
+        "id": "spin-in",
+        "label": "Spin in",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "sign-spin",
+            "label": "Style",
+            "control": "select",
+            "default": "flat",
+            "min": null,
+            "max": null,
+            "values": [
+              "flat"
+            ],
+            "source": "mm130rc/web/ui-kit/logo-motions.js#spin.values,onlyWithMotion,simulatedOnlyWithMotion",
+            "implementation": "Canonical spin styles; simulated types only with Motion spin."
+          },
+          {
+            "id": "sign-spin-speed",
+            "label": "Spin speed",
+            "control": "slider",
+            "default": 180,
+            "min": 90,
+            "max": 270,
+            "source": "mm130rc/web/ui-kit/logo-motions.js#spin speed with spin-in/tumble overriden defaults to360 starter",
+            "step": 10,
+            "unit": "°/s",
+            "implementation": "Ready label and named source. New keys narrower bound adapters flagged, no preview-only slider.",
+            "note": "Owner decision (OPUS-PRESETS-SPEC): the moderate 90-270 band; 360 was the source default, not filmed."
+          },
+          {
+            "id": "sign-scale",
+            "label": "Settled size",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.sign-scale narrowed legacy range50-200",
+            "step": 5,
+            "unit": "%",
+            "implementation": "canonical controls host existing sign scale"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": true
+      },
+      {
+        "id": "wobble",
+        "label": "Wobble",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "sign-scale",
+            "label": "Size",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.sign-scale narrowed legacy range50-200",
+            "step": 5,
+            "unit": "%",
+            "implementation": "canonical controls host existing sign scale"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "shake",
+        "label": "Shake",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "shake-strength",
+            "label": "Shake strength",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/modmaker/host_motion.py#PRESETS.shake.slider shake-strength, narrow about defaults if host actual5..40 etc.",
+            "step": 5,
+            "unit": "%",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          },
+          {
+            "id": "shake-length",
+            "label": "Shake length",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/modmaker/host_motion.py#PRESETS.shake.slider shake-length, narrow about defaults if host actual5..40 etc.",
+            "step": 5,
+            "unit": "%",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "pulse",
+        "label": "Pulse",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "sign-scale",
+            "label": "Size",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.sign-scale narrowed legacy range50-200",
+            "step": 5,
+            "unit": "%",
+            "implementation": "canonical controls host existing sign scale"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "tumble",
+        "label": "Tumble",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "sign-spin",
+            "label": "Style",
+            "control": "select",
+            "default": "flat",
+            "min": null,
+            "max": null,
+            "values": [
+              "flat"
+            ],
+            "source": "logo-motions.js#spin only flat for tumble no sim",
+            "implementation": "enable primary only actual spin set exported true flat; no style meta invent"
+          },
+          {
+            "id": "sign-scale",
+            "label": "Size",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.sign-scale narrowed legacy range50-200",
+            "step": 5,
+            "unit": "%",
+            "implementation": "canonical controls host existing sign scale"
+          },
+          {
+            "id": "sign-spin-speed",
+            "label": "Tumble speed",
+            "control": "slider",
+            "default": 180,
+            "min": 90,
+            "max": 270,
+            "source": "mm130rc/web/ui-kit/logo-motions.js#spin speed with spin-in/tumble overriden defaults to360 starter",
+            "step": 10,
+            "unit": "°/s",
+            "implementation": "Ready label and named source. New keys narrower bound adapters flagged, no preview-only slider.",
+            "note": "Owner decision (OPUS-PRESETS-SPEC): the moderate 90-270 band; 360 was the source default, not filmed."
+          }
+        ],
+        "spin_supported": true,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": true
+      },
+      {
+        "id": "shrink-out",
+        "label": "Shrink out",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "sign-scale",
+            "label": "Start size",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.sign-scale narrowed legacy range50-200",
+            "step": 5,
+            "unit": "%",
+            "implementation": "canonical controls host existing sign scale"
+          },
+          {
+            "id": "timing-rise",
+            "label": "Rise height",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.timing-rise narrower legacy height in context",
+            "step": 5,
+            "unit": "%",
+            "implementation": "Ready label and named source. New keys narrower bound adapters flagged, no preview-only slider."
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "glow-flicker",
+        "label": "Glow flicker",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "sign-scale",
+            "label": "Size",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/web/ui-kit/controls.json#controls.sign-scale narrowed legacy range50-200",
+            "step": 5,
+            "unit": "%",
+            "implementation": "canonical controls host existing sign scale"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "sway",
+        "label": "Sway",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "tag-sway-angle",
+            "label": "Swing angle",
+            "control": "slider",
+            "default": 20,
+            "min": 15,
+            "max": 25,
+            "source": "mm130rc/modmaker/host_motion.py#TAG_MOVES slider tag-sway-angle, narrow about defaults if host actual5..40 etc.",
+            "step": 1,
+            "unit": "°",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          },
+          {
+            "id": "tag-sway-speed",
+            "label": "Swing speed",
+            "control": "slider",
+            "default": 100,
+            "min": 75,
+            "max": 125,
+            "source": "mm130rc/modmaker/host_motion.py#TAG_MOVES slider tag-sway-speed, narrow about defaults if host actual5..40 etc.",
+            "step": 5,
+            "unit": "%",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "heartbeat",
+        "label": "Heartbeat",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "tag-beat-count",
+            "label": "Beats",
+            "control": "slider",
+            "default": 2,
+            "min": 1,
+            "max": 3,
+            "source": "mm130rc/modmaker/host_motion.py#TAG_MOVES slider tag-beat-count, narrow about defaults if host actual5..40 etc.",
+            "step": 1,
+            "unit": "beats",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          },
+          {
+            "id": "tag-beat-size",
+            "label": "Beat size",
+            "control": "slider",
+            "default": 20,
+            "min": 15,
+            "max": 25,
+            "source": "mm130rc/modmaker/host_motion.py#TAG_MOVES slider tag-beat-size, narrow about defaults if host actual5..40 etc.",
+            "step": 1,
+            "unit": "%",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "jelly",
+        "label": "Jelly",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "tag-jelly-squash",
+            "label": "Squash",
+            "control": "slider",
+            "default": 20,
+            "min": 15,
+            "max": 25,
+            "source": "mm130rc/modmaker/host_motion.py#TAG_MOVES slider tag-jelly-squash, narrow about defaults if host actual5..40 etc.",
+            "step": 1,
+            "unit": "%",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          },
+          {
+            "id": "tag-jelly-wobbles",
+            "label": "Wobbles",
+            "control": "slider",
+            "default": 2,
+            "min": 1,
+            "max": 3,
+            "source": "mm130rc/modmaker/host_motion.py#TAG_MOVES slider tag-jelly-wobbles, narrow about defaults if host actual5..40 etc.",
+            "step": 1,
+            "unit": "wobbles",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "grow",
+        "label": "Grow",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "tag-grow-start",
+            "label": "Start size",
+            "control": "slider",
+            "default": 50,
+            "min": 40,
+            "max": 60,
+            "source": "mm130rc/modmaker/host_motion.py#TAG_MOVES slider tag-grow-start, narrow about defaults if host actual5..40 etc.",
+            "step": 5,
+            "unit": "%",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          },
+          {
+            "id": "tag-grow-end",
+            "label": "End size",
+            "control": "slider",
+            "default": 150,
+            "min": 125,
+            "max": 175,
+            "source": "mm130rc/modmaker/host_motion.py#TAG_MOVES slider tag-grow-end, narrow about defaults if host actual5..40 etc.",
+            "step": 5,
+            "unit": "%",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "hang",
+        "label": "Hang",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "tag-hang-time",
+            "label": "Hang time",
+            "control": "slider",
+            "default": 160,
+            "min": 120,
+            "max": 200,
+            "source": "mm130rc/modmaker/host_motion.py#TAG_MOVES slider tag-hang-time, narrow about defaults if host actual5..40 etc.",
+            "step": 10,
+            "unit": "%",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      },
+      {
+        "id": "tilt",
+        "label": "Tilt",
+        "in_selector_13": true,
+        "status": "built-not-filmed",
+        "knobs": [
+          {
+            "id": "tag-tilt-angle",
+            "label": "Tilt",
+            "control": "slider",
+            "default": 15,
+            "min": -30,
+            "max": 30,
+            "source": "mm130rc/modmaker/host_motion.py#TAG_MOVES slider tag-tilt-angle, narrow about defaults if host actual5..40 etc.",
+            "step": 5,
+            "unit": "°",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          },
+          {
+            "id": "tag-tilt-turn",
+            "label": "Turn speed",
+            "control": "slider",
+            "default": 0,
+            "min": 0,
+            "max": 60,
+            "source": "mm130rc/modmaker/host_motion.py#TAG_MOVES slider tag-tilt-turn, narrow about defaults if host actual5..40 etc.",
+            "step": 5,
+            "unit": "°/s",
+            "implementation": "exact host_motion.SLIDERS id supports compute uses normalized; narrower selected bounds new data not actual witnessed"
+          }
+        ],
+        "spin_supported": false,
+        "basis": "Real listlogo-motions.js ready true ;submission explicit new motion optional specific field in host_motion or legacy engine. Built not filmed until actual camera clips available.",
+        "code_beta_label": false
+      }
+    ],
+    "hidden_motions": [
+      {
+        "id": "hover-bob",
+        "reason": "ready=false or needsEngine"
+      },
+      {
+        "id": "drift",
+        "reason": "ready=false or needsEngine"
+      },
+      {
+        "id": "wind-flutter",
+        "reason": "ready=false or needsEngine"
+      },
+      {
+        "id": "echo",
+        "reason": "ready=false or needsEngine"
+      },
+      {
+        "id": "expand",
+        "reason": "ready=false or needsEngine"
+      }
+    ],
+    "lod": {
+      "id": "lod_distance",
+      "label": "View distance (LOD)",
+      "control": "select",
+      "default": 70,
+      "min": 40,
+      "max": 100,
+      "values": [
+        40,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "default_note": "70m current combo recommended; off preserves unmodified stock distance. combo does x0.4 for near distance.",
+      "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers",
+      "budget_cost": 0,
+      "step": 5,
+      "unit": "m",
+      "visible_when": "Name tag step irrespective On/Off, export shows default title on0forOff; user picks at setup before effects",
+      "notes": "Default full combo layer mode handling exact sys, not minm==70 python global that would confuse efffect distance selector default switched off choose guard."
+    },
+    "source": "mm130rc/web/ui-kit/logo-motions.js + mm130rc/modmaker/host_motion.py",
+    "note": "Rise default proven; ready motion labels only. Others code ready but not current-film-proven; Beta stays visibly beta. Name-tag spin direction applies only spin/spin-in/tumble.",
+    "motions_note": "Spin defaults: Spin 180 (deliberate modest custom default), Spin in / Tumble360 (source). These are per-motion recommended ranges, not global UI slider default override. Coinflip/turntable can only choose with spin where canonical allowed and caps below (360 within390 maxsim)."
+  },
+  "color_morph": {
+    "knobs": [
+      {
+        "id": "start",
+        "label": "Start colour",
+        "control": "color",
+        "default": "#D933FF",
+        "min": null,
+        "max": null,
+        "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers"
+      },
+      {
+        "id": "end",
+        "label": "End colour",
+        "control": "color",
+        "default": "#26CCFF",
+        "min": null,
+        "max": null,
+        "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers"
+      },
+      {
+        "id": "morph_time",
+        "label": "Hold start colour",
+        "control": "slider",
+        "default": 0.38,
+        "min": 0.35,
+        "max": 0.4,
+        "source": "handoff/FX-FORMULAS.md",
+        "step": 0.01,
+        "unit": "of life",
+        "note": "Hold value .38 proven Sunset Shift; builder has fade_at=.2 separate end transition semantic. New UI must map hold .38 + transition complete <=.85 rather than changing default field alone.",
+        "implementation_note": "Data holds ratio Sunset Shift. fx_types fade_at .2 is transition finish different semantic; adapter should encode hold .38 + complete<=.85 on same normalized particle timeline. Never rename .2->.38 misunderstood."
+      }
+    ],
+    "budget_cost": 1,
+    "timing_note": "Use hold/change/hold; not just instantaneous replacement. Sunset Shift 0.38 proven film.",
+    "ship_note": "Feature currently no production-app visible by this data phase. The param spec carries exact implementation/validation rules for later adapter.",
+    "notes": "Colour fade field pairs Write exact `start`,`end`,`morph_time` semantics (records 0.38 hold normalized 85% shift sunset study), only selected variant with fade capabilities and common scope e.g Smoke requires both fields actualsp colours."
+  },
+  "reverse": {
+    "enabled": false,
+    "reason": "Not a generic per-effect flag. RING4-MORPH visible but one-sided; Black Hole ring failed after 4 builds. Domain type tied to specific builder family and final shared application still owes real per-effect implementation.",
+    "evidence": "FX-FORMULAS Round 4 + TARGET-PACK",
+    "budget_cost": 2,
+    "research_knobs": [
+      {
+        "id": "spawn_ring",
+        "label": "Spawn ring",
+        "control": "slider",
+        "default": 1.5,
+        "min": 1.0,
+        "max": 1.5,
+        "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers",
+        "step": 0.1,
+        "unit": "m"
+      },
+      {
+        "id": "inward_speed",
+        "label": "Inward speed",
+        "control": "slider",
+        "default": 2.5,
+        "min": 2.0,
+        "max": 3.0,
+        "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers",
+        "step": 0.25,
+        "unit": "x"
+      },
+      {
+        "id": "life",
+        "label": "Life",
+        "control": "slider",
+        "default": 1.5,
+        "min": 1.0,
+        "max": 2.0,
+        "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers",
+        "step": 0.25,
+        "unit": "s"
+      },
+      {
+        "id": "fade_window",
+        "label": "Fade window",
+        "control": "slider",
+        "default": 0.4,
+        "min": 0.3,
+        "max": 0.4,
+        "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers",
+        "step": 0.05,
+        "unit": "of life"
+      }
+    ],
+    "min_visibility": "one successful RING4 smoke-morph test but not plug-and-play across selected effects",
+    "ship_note": "Feature currently no production-app visible by this data phase. The param spec carries exact implementation/validation rules for later adapter."
+  },
+  "crest": {
+    "effect_slot_only": 1,
+    "enabled": true,
+    "builder": "combo.crest",
+    "status": "Centre crest existing combo/film; size/life/light source tested endpoints. Above/Behind hidden until filmed; Colour hidden pending tint adapter.",
+    "event_cost": 1,
+    "knobs": [
+      {
+        "id": "placement",
+        "label": "Placement",
+        "control": "select",
+        "default": "Centre",
+        "min": null,
+        "max": null,
+        "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers",
+        "values": [
+          "Centre"
+        ],
+        "note": "Above/Behind held until filmed."
+      },
+      {
+        "id": "colour",
+        "label": "Colour",
+        "control": "color",
+        "default": "#C5CBDC",
+        "min": null,
+        "max": null,
+        "source": "handoff/FX-FORMULAS.md",
+        "visible_in_13": false,
+        "note": "No mapped customtint inexistingcombo.crest;must add code then film before showingbutton. Crest hard optional white."
+      },
+      {
+        "id": "size",
+        "label": "Size",
+        "control": "slider",
+        "default": 1.15,
+        "min": 1.0,
+        "max": 1.2,
+        "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers",
+        "step": 0.05,
+        "unit": "m",
+        "note": "1.0-1.2; only 1.15 is filmed."
+      },
+      {
+        "id": "life",
+        "label": "Duration",
+        "control": "slider",
+        "default": 2.6,
+        "min": 2.6,
+        "max": 5.2,
+        "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers",
+        "step": 0.2,
+        "unit": "s"
+      },
+      {
+        "id": "light",
+        "label": "Light",
+        "control": "slider",
+        "default": 0.7,
+        "min": 0.6,
+        "max": 0.8,
+        "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers",
+        "step": 0.1,
+        "unit": "x"
+      },
+      {
+        "id": "light_range",
+        "label": "Light range",
+        "control": "slider",
+        "default": 0.9,
+        "min": 0.8,
+        "max": 1.0,
+        "source": "mm130rc/web/ui-kit/effects_catalog.json#combo.layers",
+        "step": 0.1,
+        "unit": "m"
+      }
+    ],
+    "source": "TARGET-PACK RING4 centre and CONE-SPARKS-CREST. Colour tint needs actual implementation before UI allowed; no placeholder swatches.",
+    "note": "Crest on Effect1 only optional. Existing combo exposes size,life,light,range,place; custom colour must remain hidden until targeted apply function. Abovebehind must match actually lined frames before add choices not inferred."
+  },
+  "gpu_caps": {
+    "head_event_cap": 7,
+    "sprite_fill_m2_per_kill": 320,
+    "largest_sprite_m": 3.5,
+    "particles_per_kill": 300,
+    "flash_largest_m": 1.5,
+    "flash_spawn_rate_per_s": 30,
+    "colour_main_end_size_m": 0.8,
+    "colour_recommended_end_size_m": [
+      1.0,
+      1.3
+    ],
+    "colour_draw_scale_min": 1.0,
+    "head_event_cap_max_from_all_owned": 7,
+    "event_cost_semantics": "Event cost is catalog cost or indicative physical event rows copied, not universal credits. Only composer union actual captures rules <=7;cost sum is first reject not max final."
+  },
+  "free_five": [
+    {
+      "name": "Sunset Shift",
+      "status": "pass",
+      "what_proves": "Gold->magenta visible at .38 hold; main particles .8-1.3m and flash<=1.4m. Supports color-morph timing and burst preset.",
+      "not_a_proof": "Not Reverse or cone proof.",
+      "selector_implication": "Pooled evidence on visual burst only. No同类产品 catalogue source here so keep clips math not JSON fake new builder."
+    },
+    {
+      "name": "Starfall Pop",
+      "status": "pass",
+      "what_proves": "Point->1m sphere radial firework burst with gold/cyan. flash<=1.4 and 14/26 star count fit. ",
+      "not_a_proof": "0.25s implode phase not distinguishable, do not promise star implode.",
+      "selector_implication": "Pooled evidence on visual burst only. No同类产品 catalogue source here so keep clips math not JSON fake new builder."
+    },
+    {
+      "name": "Ice Shock",
+      "status": "pass",
+      "what_proves": "Bright ice head burst at .8-1.3m with rate<=30 no whiteout.",
+      "not_a_proof": "Separate Kill FX independent and not filmed in rig.",
+      "selector_implication": "Pooled evidence on visual burst only. No同类产品 catalogue source here so keep clips math not JSON fake new builder."
+    },
+    {
+      "name": "Black Hole Bloom",
+      "status": "fail",
+      "what_proves": "Do not ship reference preset. Large Reverse ring weak/faint even at 1.1m. Requires smaller radius+opaque/correct ring placement.",
+      "selector_implication": "Pooled evidence on visual burst only. No同类产品 catalogue source here so keep clips math not JSON fake new builder."
+    },
+    {
+      "name": "Lime Jet",
+      "status": "fail",
+      "what_proves": "Do not ship. Wrong cone axis and near-invisible tiny particles; previously white mist/high spawn issue solved but cone still failed.",
+      "selector_implication": "Pooled evidence on visual burst only. No同类产品 catalogue source here so keep clips math not JSON fake new builder."
+    }
+  ],
+  "global_rules": [
+    "Only `effects[]` rows with `in_selector_13: true` are candidates. `hidden_effects[]` is never a source forthe customer dropdown.",
+    "Every visible knob requires a genuine write path for the selected builder; preview-only values are excluded. Each range has a source and every exact endpoint combination remains subject to thefull-combination validator and camera gate.",
+    "Reverse is OFF for every 1.3 selector option. RING4isfilmed bundled recipe but not a universal backwards toggle. Black Hole Bloom failed, do not promote as recipe proof.",
+    "Show Color Morph only for actual supported texture rule paths with true start/end cycles. Static palette builder Confettinull means N. Smoke must affect both sp_ smoke paths. PNG forces Originalcolor no adapter.",
+    "Budget across union of actual emitter events <=7 events (set includes protectedsign/tag if exists), sprites per kill<=300, total pixels fill<=320m² andlargest3.5m; repeated modes may be incompatible need preflight reason.",
+    "Primary colour particles endsize>=0.8m,target1.0–1.3, draw zoom>=1. Tiny PNGsi sadifferent recipe dimension,do not inflate basic0.3m ref appearance. Visiblestrongbrightnever#4a0000.",
+    "Flashes max1.5m. Conventional continuous colour emitters≤30/s after latest rules; proven 50-80/s cone is explicit exception only for this recipe not permission toother emitters, still actual count and pulse control critical.",
+    "No automatically dropping substitute of any layer,slopepoint or spin value becauseout of sale range. If unknown/unsafe combination refuse export with preciseUI message."
+  ],
+  "open_items": [
+    {
+      "id": "builder_compatibility",
+      "summary": "Unified per-slot builder + dedup union + routing compatibility. Legacy sp_* helper composition, PackBuilder head_rows retargets andstockcopied5 cannot run as three independent export passes. Some require exclusive/enforcesystem beside name tag images and crest optional. Owner draws contract beforeCode."
+    },
+    {
+      "id": "adapter_mapping",
+      "summary": "Transportmappingsource-control ID exact KPF/proxy change from UI,must write export and clamp. PNG tint/hardwired white, Crest colour,EMPsize etc hiddenuntilwriterworks; multi-emitterrange/30nofalsealphaimplemented even appearance."
+    },
+    {
+      "id": "combination_and_camera_tests",
+      "summary": "Exporter proof per reachable1/2/3 combo,endpoints worstGPUcap and samecam real game. Marbles/Confetti currently offline passing rebuilds but not proven;Snowsoft measure misses film;Cash Ray visibly held no fakefoundCPUshipped sigma"
+    }
+  ],
+  "validation_notes": {
+    "sources": "Every unit numeric source anchored where measured. Modest slope ranges are inputs to validation if source endpoints narrow around known anchors. `source` names producer type; `implementation` says path is built vs need adaptor.",
+    "python_schema": "Every visible effect requires all range <= measured/follow known safe preset/hook clamp and preset values share knobs or explicit builder_payloads.",
+    "gpu": "Generic cap physiological thin sparks e.g dir_sparks 65/s being intentionally backed 50..80 exception to generic continuous colour<=30/s; written measured formula with own 300/320 cap."
+  },
+  "effects_spec_palette_note": "Every color selects source high-luminance range intentionally modal or discrete pick palettes; `color` means user seeded palette but brightness/dark check guard must refuse/replace source no dark rgb allowed, not silent dark colour.",
+  "contract_notes": {
+    "selector_expression": "effects.filter(e.in_selector_13===true).filter(routeCompatible).filter(remainingBudget). status is proof not UI choice.",
+    "builder_flag": "Builder is semantic family. builder_source_path gives exact Claude not relevant source implementation. no code barrage. morph tern direct fx_types selector available on selected combo only.",
+    "hidden": "hidden_effects is always NOT selector. It can be research visual/held native, not inherit good evidence blindly.",
+    "preset": "Partial fields fill current variant default, full composite requires exact write path not copy work parse image; all unknown params reject;0 numeric never considered missing.",
+    "morph": "Scoped flag=true means one or more selected real_recipe hasfx_types.colorfade accepts. Never assume classic arbitrary matched by ID; validate variant key adapter."
+  },
+  "implementation_status": "No app code changed by delegated source-only work. Data final ready engineering integration review. UI/visible implementation should remain off till Jay mocks approval requested.",
+  "sources_primary": [
+    "handoff/FX-FORMULAS.md / Lastnight userclips calibratedvalues",
+    "ref-packs-20261105/FORMULAS.md / formulas.json / FIREWORK.md / packt-*DECODE snippets",
+    "ops/effects-formulas/formulas-v1.1.json /results-v1.1.md",
+    "mm130rc modmaker app truth:types-v1, fx_types,combo,particles,kitparams,host_motion,actor",
+    "mm130rc/web/ui-kit/logo-motions, motion-presets, controls,particles-v2,particle-type,effects_catalog"
+  ],
+  "effects_stats": {
+    "ship_count": 10,
+    "source_bound": "Codebuilder available;exposed value metric huge huge work flags prevented;validation pending exact chosen endpoints",
+    "reverse_enabled": false,
+    "color_morph_eligible": [
+      "sparks",
+      "smoke",
+      "marbles"
+    ],
+    "independent_glitter_morph": false,
+    "product_appearance_hold": [
+      "cash",
+      "ray"
+    ],
+    "prototype_current": [
+      "bubbles"
+    ]
+  },
+  "validation_evidence_required": [
+    "Default & each supported preset export buildercall executes explicit writepath",
+    "Three-effect union traces owned emitter rules+colourlayers+extralayersagainst cap 7, total300 sprites,largest 3.5, pixel fill320",
+    "Alive head 105/505 hooks actual colour and correctorb whilebody/headalpha match expected defaultbasebloodpersist",
+    "Colour fully bright not#4a0000 source keeps end>.8 where ordinarycolourballsnotthinsparksPNG≠magnification",
+    "Camera over-the-shoulder normal aimingactualshot no forced kill prevailing Jay accept take; Observation label proven only specific performance packetbuild"
+  ],
+  "builder": {
+    "note": "OPUS-PRESETS-SPEC (2026-11-06): the Blood FX builder's hard slider limits (safe), which controls each effect shows (controls: B basic, A advanced, YN yes/no follow-up, P hidden until it has a real export path), the spec-key -> host-key map for the presets, the colour-shift pairs and the crest cards. modmaker/headshot.py page_data() turns this into web/ui-kit/headshot-data.js; the hs-* bands are modmaker/headshot.py RANGES (the host clamps to them) and a test keeps both equal.",
+    "keys": {
+      "picture": {
+        "glitter-amount": "wizard-burst"
+      },
+      "glitter": {
+        "glitter-amount": "wizard-burst"
+      },
+      "sparks": {
+        "spark-amount": "wizard-spark",
+        "cone_width": "hs-cone-width",
+        "speed": "hs-cone-speed",
+        "life": "hs-cone-life",
+        "rate": "hs-cone-rate"
+      },
+      "flash": {
+        "flash-strength": "wizard-flash"
+      },
+      "smoke": {
+        "smoke-colour": "colour-smoke"
+      },
+      "marbles": {
+        "count": "hs-marbles-count",
+        "stay_time": "hs-marbles-stay",
+        "size": "hs-marbles-size",
+        "bounce": "hs-marbles-bounce",
+        "hits": "hs-marbles-hits",
+        "colour_mode": "hs-marbles-mode",
+        "colour": "hs-marbles-colour",
+        "colour2": "hs-marbles-colour2",
+        "spread": "hs-marbles-spread"
+      },
+      "confetti": {
+        "colours": "hs-confetti-colours",
+        "size": "hs-confetti-size",
+        "speed": "hs-confetti-speed",
+        "spread": "hs-confetti-spread",
+        "amount": "hs-confetti-amount"
+      },
+      "snow": {
+        "effect_size": "size",
+        "effect_variation": "variation",
+        "effect_colour": "colour"
+      },
+      "emp": {
+        "effect_size": "size"
+      },
+      "stun": {}
+    },
+    "slot_effects": [
+      "snow",
+      "emp",
+      "stun"
+    ],
+    "scale": {
+      "effect_variation": 100
+    },
+    "no_writer": [
+      "flash-life",
+      "direction"
+    ],
+    "morph_key": {
+      "sparks": "hs-sparks-morph",
+      "smoke": "hs-smoke-morph"
+    },
+    "safe": {
+      "particle-size": {
+        "min": 0.2,
+        "max": 0.4,
+        "default": 0.3,
+        "step": 0.02,
+        "basis": "F ref-17 at 0.3",
+        "unit": "m"
+      },
+      "particle-size-var": {
+        "min": 0,
+        "max": 0.45,
+        "default": 0,
+        "step": 0.05,
+        "basis": "F ref-17 at 0 (= +-15%)"
+      },
+      "picture-spread": {
+        "min": 75,
+        "max": 125,
+        "default": 100,
+        "step": 5,
+        "basis": "F at 100",
+        "unit": "%"
+      },
+      "picture-speed": {
+        "min": 80,
+        "max": 120,
+        "default": 100,
+        "step": 5,
+        "basis": "F ref-17 (Normal 100 / Slow 80)",
+        "unit": "%"
+      },
+      "picture-gravity": {
+        "min": -50,
+        "max": 50,
+        "default": 0,
+        "step": 5,
+        "basis": "S",
+        "unit": "%"
+      },
+      "picture-life": {
+        "min": 75,
+        "max": 125,
+        "default": 100,
+        "step": 5,
+        "basis": "F ref-17",
+        "unit": "%"
+      },
+      "picture-fade": {
+        "min": 0,
+        "max": 75,
+        "default": 0,
+        "step": 5,
+        "basis": "F ref-17 at 0",
+        "unit": "%"
+      },
+      "picture-flip": {
+        "min": 0,
+        "max": 180,
+        "default": 0,
+        "step": 15,
+        "basis": "S, 12-key spin budget (90 when a rotation style is picked)",
+        "unit": "deg/s"
+      },
+      "glitter-size": {
+        "min": 50,
+        "max": 100,
+        "default": 60,
+        "step": 5,
+        "basis": "S",
+        "unit": "%"
+      },
+      "spark-glow": {
+        "min": 0.5,
+        "max": 2.0,
+        "default": 1.0,
+        "step": 0.1,
+        "basis": "engine 0.5-2 (also drives Glitter's glow). The old 0.8-1.2 band barely changed the light.",
+        "unit": "x"
+      },
+      "wizard-spark": {
+        "min": 2,
+        "max": 200,
+        "default": 100,
+        "step": 1,
+        "basis": "engine spark amount 10-200%; under 10% bfx_quickwins.few_sparks takes the rest off (2% = one spark).",
+        "unit": "%"
+      },
+      "spark-length": {
+        "min": 100,
+        "max": 180,
+        "default": 130,
+        "step": 10,
+        "basis": "S; template 100 is F",
+        "unit": "%"
+      },
+      "spark-speed": {
+        "min": 80,
+        "max": 120,
+        "default": 100,
+        "step": 10,
+        "basis": "S (Normal 100 / Slow 80)",
+        "unit": "%"
+      },
+      "sparkThrowM": {
+        "min": 0.3,
+        "max": 4.0,
+        "default": 2.5,
+        "step": 0.1,
+        "basis": "engine throw 0.3-4 m. The old 1.5-3.5 band, on a 0.5 m step, barely moved the sparks.",
+        "unit": "m"
+      },
+      "spark-fall": {
+        "min": 0.3,
+        "max": 3,
+        "default": 0.5,
+        "step": 0.1,
+        "basis": "S; default 0.5 = in game (gta's spreadfix1 candidate, z -0.75 / -0.5 on the template's -1.5 / -1.0); 0.3 = studied free packs 0.3-0.8 (Jay's findings); decoded -3..-2 (D)",
+        "unit": "x",
+        "conservative": "rc3 (Jay's standing rule, docs/build-book/CONSERVATIVE.md): default in the lower middle of the moderate band"
+      },
+      "spark-drag": {
+        "min": 0.8,
+        "max": 1.2,
+        "default": 1.0,
+        "step": 0.1,
+        "basis": "S (only when the engine reports support)",
+        "unit": "x"
+      },
+      "spark-duration": {
+        "min": 50,
+        "max": 300,
+        "default": 150,
+        "step": 5,
+        "basis": "host life scale 0.5-3 (50-300%). The old 100-200 band on a 25% step was one step either way.",
+        "unit": "%"
+      },
+      "wizard-flash": {
+        "min": 45,
+        "max": 100,
+        "default": 75,
+        "step": 5,
+        "basis": "S",
+        "unit": "%",
+        "conservative": "rc3 (Jay's standing rule, docs/build-book/CONSERVATIVE.md): 75, Flash Classic's proven strength, below the 100 top of the band"
+      },
+      "smoke-size": {
+        "min": 50,
+        "max": 100,
+        "default": 70,
+        "step": 10,
+        "basis": "S/F",
+        "unit": "%"
+      },
+      "smoke-opacity": {
+        "min": 25,
+        "max": 100,
+        "default": 38,
+        "step": 1,
+        "basis": "S",
+        "unit": "%"
+      },
+      "smoke-glow": {
+        "min": 0.3,
+        "max": 0.4,
+        "default": 0.35,
+        "step": 0.05,
+        "basis": "F ref-17 emissive note",
+        "unit": "x",
+        "conservative": "rc3 (Jay's standing rule, docs/build-book/CONSERVATIVE.md): default in the lower middle of the moderate band"
+      },
+      "fx-size": {
+        "min": 50,
+        "max": 100,
+        "default": 100,
+        "step": 5,
+        "basis": "S",
+        "unit": "%",
+        "conservative": "kept at 100 %: Jay's own call (2026-11-03 8:29 PM, stock_effects.FX_SIZE_DEFAULT); over-size stock sprites are scaled to fit by modmaker.gpu_fit instead"
+      },
+      "fx-snow-var": {
+        "min": 25,
+        "max": 55,
+        "default": 40,
+        "step": 5,
+        "basis": "S",
+        "unit": "%"
+      },
+      "sign-scale": {
+        "min": 50,
+        "max": 200,
+        "default": 100,
+        "step": 5,
+        "basis": "spec band",
+        "unit": "%"
+      },
+      "timing-rise": {
+        "min": 75,
+        "max": 125,
+        "default": 100,
+        "step": 5,
+        "basis": "spec band (Rise, Shrink out)",
+        "unit": "%"
+      },
+      "sign-spin-speed": {
+        "min": 90,
+        "max": 270,
+        "default": 180,
+        "step": 10,
+        "basis": "owner decision: the spec's moderate 90-270 band; 360 (source default) not filmed",
+        "unit": "deg/s"
+      },
+      "shake-strength": {
+        "min": 75,
+        "max": 125,
+        "default": 100,
+        "step": 5,
+        "basis": "effects-spec.json name_tag shake",
+        "unit": "%"
+      },
+      "shake-length": {
+        "min": 75,
+        "max": 125,
+        "default": 100,
+        "step": 5,
+        "basis": "effects-spec.json name_tag shake",
+        "unit": "%"
+      },
+      "tag-sway-angle": {
+        "min": 15,
+        "max": 25,
+        "default": 20,
+        "step": 1,
+        "basis": "effects-spec.json name_tag sway",
+        "unit": "°"
+      },
+      "tag-sway-speed": {
+        "min": 75,
+        "max": 125,
+        "default": 100,
+        "step": 5,
+        "basis": "effects-spec.json name_tag sway",
+        "unit": "%"
+      },
+      "tag-beat-count": {
+        "min": 1,
+        "max": 3,
+        "default": 2,
+        "step": 1,
+        "basis": "effects-spec.json name_tag heartbeat",
+        "unit": "beats"
+      },
+      "tag-beat-size": {
+        "min": 15,
+        "max": 25,
+        "default": 20,
+        "step": 1,
+        "basis": "effects-spec.json name_tag heartbeat",
+        "unit": "%"
+      },
+      "tag-jelly-squash": {
+        "min": 15,
+        "max": 25,
+        "default": 20,
+        "step": 1,
+        "basis": "effects-spec.json name_tag jelly",
+        "unit": "%"
+      },
+      "tag-jelly-wobbles": {
+        "min": 1,
+        "max": 3,
+        "default": 2,
+        "step": 1,
+        "basis": "effects-spec.json name_tag jelly",
+        "unit": "wobbles"
+      },
+      "tag-grow-start": {
+        "min": 40,
+        "max": 60,
+        "default": 50,
+        "step": 5,
+        "basis": "effects-spec.json name_tag grow",
+        "unit": "%"
+      },
+      "tag-grow-end": {
+        "min": 125,
+        "max": 175,
+        "default": 150,
+        "step": 5,
+        "basis": "effects-spec.json name_tag grow",
+        "unit": "%"
+      },
+      "tag-hang-time": {
+        "min": 120,
+        "max": 200,
+        "default": 160,
+        "step": 10,
+        "basis": "effects-spec.json name_tag hang",
+        "unit": "%"
+      },
+      "tag-tilt-angle": {
+        "min": -30,
+        "max": 30,
+        "default": 15,
+        "step": 5,
+        "basis": "effects-spec.json name_tag tilt",
+        "unit": "°"
+      },
+      "tag-tilt-turn": {
+        "min": 0,
+        "max": 60,
+        "default": 0,
+        "step": 5,
+        "basis": "effects-spec.json name_tag tilt",
+        "unit": "°/s"
+      }
+    },
+    "by_effect": {
+      "picture": {
+        "wizard-burst": {
+          "min": 5,
+          "max": 200,
+          "default": 100,
+          "step": 5,
+          "basis": "F ref-17 at 100; p21 #9 used 150 (D)",
+          "unit": "%"
+        }
+      },
+      "glitter": {
+        "wizard-burst": {
+          "min": 3,
+          "max": 150,
+          "default": 100,
+          "step": 1,
+          "basis": "S; 3% is one sparkle",
+          "unit": "%"
+        }
+      }
+    },
+    "by_motion": {
+      "float": {
+        "timing-rise": {
+          "min": 125,
+          "max": 175,
+          "default": 150,
+          "step": 5,
+          "basis": "spec band (Float up high)",
+          "unit": "%"
+        }
+      }
+    },
+    "colour_defaults": {
+      "colour-glitter": "#E0B03A",
+      "colour-sparks": "#C7E0FF",
+      "colour-flash": "#FFCC0D",
+      "colour-smoke": "#1E6BFF",
+      "fx-snow-colour": "#F4F6FA"
+    },
+    "colour_warn_below": 0.35,
+    "controls": {
+      "picture": {
+        "B": [
+          "picture-spin-style",
+          "picture-flip",
+          "particle-size",
+          "picture-speed:normal-slow",
+          "wizard-burst"
+        ],
+        "A": [
+          "picture-speed",
+          "picture-spread",
+          "picture-gravity",
+          "picture-life",
+          "picture-fade",
+          "particle-size-var",
+          "extra-sprite-size"
+        ],
+        "P": [
+          "picture-tint",
+          "picture-drag",
+          "pictureThrowM"
+        ]
+      },
+      "glitter": {
+        "B": [
+          "colour-glitter",
+          "wizard-burst"
+        ],
+        "A": [
+          "glitter-size",
+          "spark-glow",
+          "glitter-opacity"
+        ]
+      },
+      "sparks": {
+        "B": [
+          "colour-sparks",
+          "wizard-spark",
+          "sparkThrowM",
+          "spark-fall",
+          "spark-duration",
+          "spark-glow",
+          "hs-sparks-fade"
+        ],
+        "A": [
+          "spark-length",
+          "spark-speed",
+          "spark-drag",
+          "spark-opacity"
+        ],
+        "P": [
+          "spark-direction"
+        ]
+      },
+      "sparks-cone": {
+        "B": [
+          "colour-sparks",
+          "hs-cone-size",
+          "hs-cone-width",
+          "hs-cone-speed",
+          "hs-cone-life",
+          "hs-cone-rate",
+          "spark-glow",
+          "hs-sparks-fade"
+        ],
+        "A": [],
+        "YN": [
+          "hs-sparks-morph"
+        ]
+      },
+      "flash": {
+        "B": [
+          "colour-flash",
+          "wizard-flash",
+          "flash-size"
+        ],
+        "P": [
+          "flash-life"
+        ]
+      },
+      "smoke": {
+        "B": [
+          "colour-smoke",
+          "smoke-size",
+          "smoke-opacity"
+        ],
+        "A": [
+          "smoke-glow"
+        ],
+        "YN": [
+          "hs-smoke-morph"
+        ],
+        "P": [
+          "timing-drift",
+          "timing-hang"
+        ]
+      },
+      "marbles": {
+        "B": [
+          "hs-marbles-size",
+          "hs-marbles-mode",
+          "hs-marbles-colour",
+          "hs-marbles-colour2",
+          "hs-marbles-count",
+          "hs-marbles-spread"
+        ],
+        "A": [
+          "hs-marbles-stay",
+          "hs-marbles-hits",
+          "hs-marbles-bounce",
+          "fx-opacity"
+        ],
+        "P": [
+          "marbles-colour-shift"
+        ]
+      },
+      "confetti": {
+        "B": [
+          "hs-confetti-colours",
+          "hs-confetti-amount",
+          "hs-confetti-spread",
+          "hs-confetti-size"
+        ],
+        "A": [
+          "hs-confetti-speed",
+          "fx-opacity"
+        ]
+      },
+      "snow": {
+        "B": [
+          "fx-snow-colour",
+          "fx-size"
+        ],
+        "A": [
+          "fx-snow-var"
+        ]
+      },
+      "emp": {},
+      "stun": {},
+      "colour-shift": {
+        "B": [
+          "start",
+          "end",
+          "pairs"
+        ],
+        "A": [
+          "hold"
+        ]
+      },
+      "crest": {
+        "B": [
+          "hs-crest-size",
+          "hs-crest-light",
+          "hs-crest-range"
+        ],
+        "A": [
+          "hs-crest-life"
+        ]
+      }
+    },
+    "pairs": [
+      {
+        "id": "violet-cyan",
+        "label": "Violet to cyan",
+        "a": "#D933FF",
+        "b": "#26CCFF",
+        "status": "proven",
+        "source": "RING4-MORPH"
+      },
+      {
+        "id": "sunset",
+        "label": "Sunset",
+        "a": "#FFCC0D",
+        "b": "#FF2BD6",
+        "status": "technique filmed",
+        "source": "Sunset Shift (exact source hex not recorded)"
+      }
+    ],
+    "pairs_note": "Fire, Ice and Toxic were never filmed, so they are not offered.",
+    "crest_cards": [
+      {
+        "id": "soft",
+        "label": "Soft",
+        "values": {
+          "hs-crest-size": 1.15,
+          "hs-crest-light": 0.6,
+          "hs-crest-range": 0.8,
+          "hs-crest-life": 2.6
+        },
+        "status": "proven",
+        "source": "RING4 crest"
+      },
+      {
+        "id": "bright",
+        "label": "Bright",
+        "values": {
+          "hs-crest-size": 1.15,
+          "hs-crest-light": 0.8,
+          "hs-crest-range": 1.0,
+          "hs-crest-life": 5.2
+        },
+        "status": "proven",
+        "source": "CONE-SPARKS-CREST"
+      }
+    ],
+    "event_costs": {
+      "picture": 1,
+      "glitter": 1,
+      "sparks": 2,
+      "sparks-cone": 2,
+      "flash": 1,
+      "smoke": 1,
+      "marbles": "3, +1 while stay is above 2.5 s",
+      "confetti": "one per colour layer (2-5)",
+      "snow": 3,
+      "emp": 5,
+      "stun": 3,
+      "crest": 1
+    },
+    "event_costs_note": "Count what ships. The builder's Smoke card ships sp_smoke only (sp_smoke_big is always left out), so it costs 1; effects_catalog.json slotCost 2 is the classic Stock FX smoke, which ships both events, and stays 2. Snow ships 3 events. Sparks (radial or cone) ships one sp_sparks event but counts 2 layers, matching effects[].event_cost.",
+    "owner_decisions": [
+      {
+        "item": "Name tag spin speed",
+        "picked": "90-270 deg/s, default 180",
+        "why": "the spec's moderate band; the source default 360 has not been filmed"
+      },
+      {
+        "item": "Name tag height for Float up high",
+        "picked": "125-175 %, default 150; Rise and Shrink out 75-125 %, default 100",
+        "why": "spec bands per motion; switching motion keeps the nearest value inside the new band"
+      },
+      {
+        "item": "View distance 40 / 60 m",
+        "picked": "kept as choices, 70 m stays the default",
+        "why": "only 70-100 is filmed"
+      },
+      {
+        "item": "Colour shift pairs",
+        "picked": "Violet to cyan and Sunset only",
+        "why": "Fire, Ice and Toxic were never filmed"
+      },
+      {
+        "item": "Smoke cost",
+        "picked": "1",
+        "why": "count what ships: the builder's smoke is sp_smoke only"
+      },
+      {
+        "item": "Marbles / Confetti route",
+        "picked": "stock events copied into the hook, formulas on the copies",
+        "why": "stacks with the other cards; the game's own gumball / inflate-ball rules stay untouched"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2708 @@
+"""Turn file-system failures into the export/install error codes (kit export-options, Oct 22 2026).
+
+no_write_access  - ModMaker Pro can't write to that folder (permission / read-only)
+disk_full        - not enough space on that drive
+(backup_failed is decided by the installer: any failure while backing up)
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ("Turn file-system failures into the export/install error codes (kit export-options, Oct 22 2026).\n\nno_write_access  - ModMaker Pro can't write to that folder (permission / read-only)\ndisk_full        - not enough space on that drive\n(backup_failed is decided by the installer: any failure while backing up)\n")
+              4 STORE_NAME               0 (__doc__)
+
+  7           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  9          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (errno)
+             24 STORE_NAME               3 (errno)
+
+ 10          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (os)
+             32 STORE_NAME               4 (os)
+
+ 11          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               3 (None)
+             38 IMPORT_NAME              5 (re)
+             40 STORE_NAME               5 (re)
+
+ 12          42 LOAD_CONST               1 (0)
+             44 LOAD_CONST               3 (None)
+             46 IMPORT_NAME              6 (shutil)
+             48 STORE_NAME               6 (shutil)
+
+ 13          50 LOAD_CONST               1 (0)
+             52 LOAD_CONST               3 (None)
+             54 IMPORT_NAME              7 (stat)
+             56 STORE_NAME               7 (stat)
+
+ 14          58 LOAD_CONST               1 (0)
+             60 LOAD_CONST               3 (None)
+             62 IMPORT_NAME              8 (tempfile)
+             64 STORE_NAME               8 (tempfile)
+
+ 15          66 LOAD_CONST               1 (0)
+             68 LOAD_CONST               3 (None)
+             70 IMPORT_NAME              9 (time)
+             72 STORE_NAME               9 (time)
+
+ 16          74 LOAD_CONST               1 (0)
+             76 LOAD_CONST               3 (None)
+             78 IMPORT_NAME             10 (uuid)
+             80 STORE_NAME              10 (uuid)
+
+ 17          82 LOAD_CONST               1 (0)
+             84 LOAD_CONST               4 (('Optional', 'Tuple'))
+             86 IMPORT_NAME             11 (typing)
+             88 IMPORT_FROM             12 (Optional)
+             90 STORE_NAME              12 (Optional)
+             92 IMPORT_FROM             13 (Tuple)
+             94 STORE_NAME              13 (Tuple)
+             96 POP_TOP
+
+ 20          98 LOAD_CONST               5 ("Couldn't back up your files, so nothing was changed.")
+
+ 21         100 LOAD_CONST               6 ("ModMaker Pro can't write to that folder. Pick another one.")
+
+ 22         102 LOAD_CONST               7 ('Not enough space on that drive.')
+
+ 23         104 LOAD_CONST               8 ('Your old pack is in use. Close FiveM and GTA V, then try again.')
+
+ 19         106 LOAD_CONST               9 (('backup_failed', 'no_write_access', 'disk_full', 'pack_in_use'))
+            108 BUILD_CONST_KEY_MAP      4
+            110 STORE_NAME              14 (COPY)
+
+ 27         112 LOAD_CONST              10 ("ModMaker can't write to Documents\\ModMaker. Check that the folder isn't read-only, then try again.")
+
+ 28         114 LOAD_CONST              11 ('The drive with Documents\\ModMaker is full. Free some space, then try again.')
+
+ 26         116 LOAD_CONST              12 (('no_write_access', 'disk_full'))
+            118 BUILD_CONST_KEY_MAP      2
+            120 STORE_NAME              15 (PACKS_COPY)
+
+ 31         122 LOAD_CONST              13 (209715200)
+            124 STORE_NAME              16 (MIN_FREE_BYTES)
+
+ 32         126 LOAD_CONST              14 ((39, 112))
+            128 STORE_NAME              17 (_DISK_FULL_WIN)
+
+ 33         130 LOAD_CONST              15 ((5, 19, 32, 33))
+            132 STORE_NAME              18 (_ACCESS_WIN)
+
+ 36         134 LOAD_CONST              33 (('exc', 'BaseException', 'return', 'Optional[str]'))
+            136 LOAD_CONST              16 (<code object classify at 0x000001EFB8A572A0, file "modmaker\fserrors.py", line 36>)
+            138 MAKE_FUNCTION            4 (annotations)
+            140 STORE_NAME              19 (classify)
+
+ 48         142 LOAD_CONST              34 (('exc', 'BaseException', 'return', 'bool'))
+            144 LOAD_CONST              17 (<code object pack_in_use at 0x000001EFB8C3E340, file "modmaker\fserrors.py", line 48>)
+            146 MAKE_FUNCTION            4 (annotations)
+            148 STORE_NAME              20 (pack_in_use)
+
+ 54         150 LOAD_CONST              35 (((0.1, 0.2, 0.4, 0.8),))
+            152 LOAD_CONST              36 (('src', 'str', 'dst', 'str', 'waits', 'Tuple[float, ...]', 'return', 'None'))
+            154 LOAD_CONST              18 (<code object rename at 0x000001EFB8733470, file "modmaker\fserrors.py", line 54>)
+            156 MAKE_FUNCTION            5 (defaults, annotations)
+            158 STORE_NAME              21 (rename)
+
+ 66         160 LOAD_CONST              37 (('src', 'str', 'dst', 'str', 'return', 'None'))
+            162 LOAD_CONST              19 (<code object replace at 0x000001EFB8C9A8C0, file "modmaker\fserrors.py", line 66>)
+            164 MAKE_FUNCTION            4 (annotations)
+            166 STORE_NAME              22 (replace)
+
+ 81         168 LOAD_CONST              38 (('path', 'str', 'return', 'bool'))
+            170 LOAD_CONST              20 (<code object held at 0x000001EFB87BB730, file "modmaker\fserrors.py", line 81>)
+            172 MAKE_FUNCTION            4 (annotations)
+            174 STORE_NAME              23 (held)
+
+ 90         176 LOAD_CONST              39 (('new', 'str', 'path', 'str', 'return', 'None'))
+            178 LOAD_CONST              21 (<code object put at 0x000001EFB87EFE00, file "modmaker\fserrors.py", line 90>)
+            180 MAKE_FUNCTION            4 (annotations)
+            182 STORE_NAME              24 (put)
+
+102         184 LOAD_CONST              40 (('path', 'str', 'return', 'None'))
+            186 LOAD_CONST              22 (<code object remove at 0x000001EFB87CEDC0, file "modmaker\fserrors.py", line 102>)
+            188 MAKE_FUNCTION            4 (annotations)
+            190 STORE_NAME              25 (remove)
+
+113         192 LOAD_CONST              37 (('src', 'str', 'dst', 'str', 'return', 'None'))
+            194 LOAD_CONST              23 (<code object move at 0x000001EFB8572F90, file "modmaker\fserrors.py", line 113>)
+            196 MAKE_FUNCTION            4 (annotations)
+            198 STORE_NAME              26 (move)
+
+135         200 PUSH_NULL
+            202 LOAD_NAME                5 (re)
+            204 LOAD_ATTR               54 (compile)
+            224 LOAD_CONST              24 ('(mm-(pack|preview|sky(-[a-z0-9]+)*|tracer-pic|muzzle|blood-dist|look-art|blank)|modmaker-ptfx)-[a-z0-9_]{8}')
+            226 CALL                     1
+            234 STORE_NAME              28 (_OWN_FOLDER)
+
+136         236 PUSH_NULL
+            238 LOAD_NAME                5 (re)
+            240 LOAD_ATTR               54 (compile)
+            260 LOAD_CONST              25 ('ModMakerPro-Setup-(\\d+(\\.\\d+){1,3})\\.exe(\\.part)?')
+            262 CALL                     1
+            270 STORE_NAME              29 (_SETUP)
+
+137         272 PUSH_NULL
+            274 LOAD_NAME                5 (re)
+            276 LOAD_ATTR               54 (compile)
+            296 LOAD_CONST              26 ('[0-9a-f]{24,32}\\.(dds|json|sha256)')
+            298 CALL                     1
+            306 STORE_NAME              30 (_READY_PICTURE)
+
+138         308 LOAD_CONST              27 (86400.0)
+            310 STORE_NAME              31 (_DAY)
+
+141         312 LOAD_CONST              41 (('version', 'str', 'return', 'int'))
+            314 LOAD_CONST              28 (<code object tidy_temp at 0x000001EFB8A59260, file "modmaker\fserrors.py", line 141>)
+            316 MAKE_FUNCTION            4 (annotations)
+            318 STORE_NAME              32 (tidy_temp)
+
+175         320 LOAD_CONST              42 (('path', 'str', 'return', 'str'))
+            322 LOAD_CONST              29 (<code object _existing_parent at 0x000001EFB877B0F0, file "modmaker\fserrors.py", line 175>)
+            324 MAKE_FUNCTION            4 (annotations)
+            326 STORE_NAME              33 (_existing_parent)
+
+185         328 LOAD_NAME               16 (MIN_FREE_BYTES)
+            330 BUILD_TUPLE              1
+            332 LOAD_CONST              43 (('path', 'str', 'need_bytes', 'int', 'return', 'Optional[str]'))
+            334 LOAD_CONST              30 (<code object check_folder at 0x000001EFB8D0A460, file "modmaker\fserrors.py", line 185>)
+            336 MAKE_FUNCTION            5 (defaults, annotations)
+            338 STORE_NAME              34 (check_folder)
+
+210         340 LOAD_CONST              44 (('',))
+            342 LOAD_CONST              45 (('code', 'str', 'extra', 'str', 'return', 'dict'))
+            344 LOAD_CONST              31 (<code object result at 0x000001EFB8C59E30, file "modmaker\fserrors.py", line 210>)
+            346 MAKE_FUNCTION            5 (defaults, annotations)
+            348 STORE_NAME              35 (result)
+
+214         350 LOAD_CONST              44 (('',))
+            352 LOAD_CONST              45 (('code', 'str', 'extra', 'str', 'return', 'dict'))
+            354 LOAD_CONST              32 (<code object packs_result at 0x000001EFB8C4CE70, file "modmaker\fserrors.py", line 214>)
+            356 MAKE_FUNCTION            5 (defaults, annotations)
+            358 STORE_NAME              36 (packs_result)
+            360 RETURN_CONST             3 (None)
+
+Disassembly of <code object classify at 0x000001EFB8A572A0, file "modmaker\fserrors.py", line 36>:
+ 36           0 RESUME                   0
+
+ 38           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (exc)
+             14 LOAD_GLOBAL              2 (OSError)
+             24 CALL                     2
+             32 POP_JUMP_IF_TRUE         1 (to 36)
+
+ 39          34 RETURN_CONST             1 (None)
+
+ 40     >>   36 LOAD_GLOBAL              5 (NULL + getattr)
+             46 LOAD_FAST                0 (exc)
+             48 LOAD_CONST               2 ('winerror')
+             50 LOAD_CONST               1 (None)
+             52 CALL                     3
+             60 STORE_FAST               1 (win)
+
+ 41          62 LOAD_FAST                0 (exc)
+             64 LOAD_ATTR                6 (errno)
+             84 LOAD_GLOBAL              6 (errno)
+             94 LOAD_ATTR                8 (ENOSPC)
+            114 LOAD_GLOBAL              5 (NULL + getattr)
+            124 LOAD_GLOBAL              6 (errno)
+            134 LOAD_CONST               3 ('EDQUOT')
+            136 LOAD_CONST               4 (-1)
+            138 CALL                     3
+            146 BUILD_TUPLE              2
+            148 CONTAINS_OP              0
+            150 POP_JUMP_IF_TRUE         8 (to 168)
+            152 LOAD_FAST                1 (win)
+            154 LOAD_GLOBAL             10 (_DISK_FULL_WIN)
+            164 CONTAINS_OP              0
+            166 POP_JUMP_IF_FALSE        1 (to 170)
+
+ 42     >>  168 RETURN_CONST             5 ('disk_full')
+
+ 43     >>  170 LOAD_GLOBAL              1 (NULL + isinstance)
+            180 LOAD_FAST                0 (exc)
+            182 LOAD_GLOBAL             12 (PermissionError)
+            192 CALL                     2
+            200 POP_JUMP_IF_TRUE        67 (to 336)
+            202 LOAD_FAST                0 (exc)
+            204 LOAD_ATTR                6 (errno)
+            224 LOAD_GLOBAL              6 (errno)
+            234 LOAD_ATTR               14 (EACCES)
+            254 LOAD_GLOBAL              6 (errno)
+            264 LOAD_ATTR               16 (EPERM)
+            284 LOAD_GLOBAL              6 (errno)
+            294 LOAD_ATTR               18 (EROFS)
+            314 BUILD_TUPLE              3
+            316 CONTAINS_OP              0
+            318 POP_JUMP_IF_TRUE         8 (to 336)
+            320 LOAD_FAST                1 (win)
+            322 LOAD_GLOBAL             20 (_ACCESS_WIN)
+            332 CONTAINS_OP              0
+            334 POP_JUMP_IF_FALSE        1 (to 338)
+
+ 44     >>  336 RETURN_CONST             6 ('no_write_access')
+
+ 45     >>  338 RETURN_CONST             1 (None)
+
+Disassembly of <code object pack_in_use at 0x000001EFB8C3E340, file "modmaker\fserrors.py", line 48>:
+ 48           0 RESUME                   0
+
+ 51           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (exc)
+             14 LOAD_GLOBAL              2 (OSError)
+             24 CALL                     2
+             32 COPY                     1
+             34 POP_JUMP_IF_FALSE       15 (to 66)
+             36 POP_TOP
+             38 LOAD_GLOBAL              5 (NULL + getattr)
+             48 LOAD_FAST                0 (exc)
+             50 LOAD_CONST               1 ('winerror')
+             52 LOAD_CONST               2 (None)
+             54 CALL                     3
+             62 LOAD_CONST               3 ((32, 33))
+             64 CONTAINS_OP              0
+        >>   66 RETURN_VALUE
+
+Disassembly of <code object rename at 0x000001EFB8733470, file "modmaker\fserrors.py", line 54>:
+ 54           0 RESUME                   0
+
+ 57           2 LOAD_FAST                2 (waits)
+              4 LOAD_CONST               1 ((0,))
+              6 BINARY_OP                0 (+)
+             10 GET_ITER
+        >>   12 FOR_ITER                26 (to 68)
+             16 STORE_FAST               3 (wait)
+
+ 58          18 NOP
+
+ 59          20 LOAD_GLOBAL              1 (NULL + os)
+             30 LOAD_ATTR                2 (rename)
+             50 LOAD_FAST                0 (src)
+             52 LOAD_FAST                1 (dst)
+             54 CALL                     2
+             62 SWAP                     2
+             64 POP_TOP
+             66 RETURN_VALUE
+
+ 57     >>   68 END_FOR
+             70 RETURN_CONST             2 (None)
+        >>   72 PUSH_EXC_INFO
+
+ 60          74 LOAD_GLOBAL              4 (PermissionError)
+             84 CHECK_EXC_MATCH
+             86 POP_JUMP_IF_FALSE       27 (to 142)
+             88 POP_TOP
+
+ 61          90 LOAD_FAST                3 (wait)
+             92 POP_JUMP_IF_TRUE         1 (to 96)
+
+ 62          94 RAISE_VARARGS            0
+
+ 63     >>   96 LOAD_GLOBAL              7 (NULL + time)
+            106 LOAD_ATTR                8 (sleep)
+            126 LOAD_FAST                3 (wait)
+            128 CALL                     1
+            136 POP_TOP
+            138 POP_EXCEPT
+            140 JUMP_BACKWARD           65 (to 12)
+
+ 60     >>  142 RERAISE                  0
+        >>  144 COPY                     3
+            146 POP_EXCEPT
+            148 RERAISE                  1
+ExceptionTable:
+  20 to 60 -> 72 [1]
+  72 to 136 -> 144 [2] lasti
+  142 to 142 -> 144 [2] lasti
+
+Disassembly of <code object replace at 0x000001EFB8C9A8C0, file "modmaker\fserrors.py", line 66>:
+ 66           0 RESUME                   0
+
+ 69           2 NOP
+
+ 70           4 LOAD_GLOBAL              1 (NULL + os)
+             14 LOAD_ATTR                2 (replace)
+             34 LOAD_FAST                0 (src)
+             36 LOAD_FAST                1 (dst)
+             38 CALL                     2
+             46 RETURN_VALUE
+        >>   48 PUSH_EXC_INFO
+
+ 71          50 LOAD_GLOBAL              4 (PermissionError)
+             60 CHECK_EXC_MATCH
+             62 POP_JUMP_IF_FALSE       35 (to 134)
+             64 POP_TOP
+
+ 72          66 LOAD_GLOBAL              0 (os)
+             76 LOAD_ATTR                6 (path)
+             96 LOAD_ATTR                9 (NULL|self + isfile)
+            116 LOAD_FAST                1 (dst)
+            118 CALL                     1
+            126 POP_JUMP_IF_TRUE         1 (to 130)
+
+ 73         128 RAISE_VARARGS            0
+
+ 72     >>  130 POP_EXCEPT
+            132 JUMP_FORWARD             4 (to 142)
+
+ 71     >>  134 RERAISE                  0
+        >>  136 COPY                     3
+            138 POP_EXCEPT
+            140 RERAISE                  1
+
+ 74     >>  142 LOAD_GLOBAL              1 (NULL + os)
+            152 LOAD_ATTR               10 (chmod)
+            172 LOAD_FAST                1 (dst)
+            174 LOAD_GLOBAL             12 (stat)
+            184 LOAD_ATTR               14 (S_IWRITE)
+            204 CALL                     2
+            212 POP_TOP
+
+ 75         214 NOP
+
+ 76         216 LOAD_GLOBAL              1 (NULL + os)
+            226 LOAD_ATTR                2 (replace)
+            246 LOAD_FAST                0 (src)
+            248 LOAD_FAST                1 (dst)
+            250 CALL                     2
+            258 POP_TOP
+            260 RETURN_CONST             2 (None)
+        >>  262 PUSH_EXC_INFO
+
+ 77         264 LOAD_GLOBAL              4 (PermissionError)
+            274 CHECK_EXC_MATCH
+            276 POP_JUMP_IF_FALSE       40 (to 358)
+            278 STORE_FAST               2 (exc)
+
+ 78         280 LOAD_GLOBAL              5 (NULL + PermissionError)
+            290 LOAD_FAST                2 (exc)
+            292 LOAD_ATTR               16 (errno)
+            312 LOAD_FAST                2 (exc)
+            314 LOAD_ATTR               18 (strerror)
+            334 LOAD_FAST                1 (dst)
+            336 LOAD_CONST               1 (32)
+            338 CALL                     4
+            346 LOAD_FAST                2 (exc)
+            348 RAISE_VARARGS            2
+        >>  350 LOAD_CONST               2 (None)
+            352 STORE_FAST               2 (exc)
+            354 DELETE_FAST              2 (exc)
+            356 RERAISE                  1
+
+ 77     >>  358 RERAISE                  0
+        >>  360 COPY                     3
+            362 POP_EXCEPT
+            364 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 48 [0]
+  48 to 128 -> 136 [1] lasti
+  134 to 134 -> 136 [1] lasti
+  216 to 258 -> 262 [0]
+  262 to 278 -> 360 [1] lasti
+  280 to 348 -> 350 [1] lasti
+  350 to 358 -> 360 [1] lasti
+
+Disassembly of <code object held at 0x000001EFB87BB730, file "modmaker\fserrors.py", line 81>:
+ 81           0 RESUME                   0
+
+ 83           2 NOP
+
+ 84           4 LOAD_GLOBAL              1 (NULL + os)
+             14 LOAD_ATTR                2 (rename)
+             34 LOAD_FAST                0 (path)
+             36 LOAD_FAST                0 (path)
+             38 CALL                     2
+             46 POP_TOP
+
+ 87          48 RETURN_CONST             2 (False)
+        >>   50 PUSH_EXC_INFO
+
+ 85          52 LOAD_GLOBAL              4 (OSError)
+             62 CHECK_EXC_MATCH
+             64 POP_JUMP_IF_FALSE       21 (to 108)
+             66 STORE_FAST               1 (exc)
+
+ 86          68 LOAD_GLOBAL              7 (NULL + pack_in_use)
+             78 LOAD_FAST                1 (exc)
+             80 CALL                     1
+             88 SWAP                     2
+             90 POP_EXCEPT
+             92 LOAD_CONST               1 (None)
+             94 STORE_FAST               1 (exc)
+             96 DELETE_FAST              1 (exc)
+             98 RETURN_VALUE
+        >>  100 LOAD_CONST               1 (None)
+            102 STORE_FAST               1 (exc)
+            104 DELETE_FAST              1 (exc)
+            106 RERAISE                  1
+
+ 85     >>  108 RERAISE                  0
+        >>  110 COPY                     3
+            112 POP_EXCEPT
+            114 RERAISE                  1
+ExceptionTable:
+  4 to 46 -> 50 [0]
+  50 to 66 -> 110 [1] lasti
+  68 to 86 -> 100 [1] lasti
+  88 to 88 -> 110 [1] lasti
+  100 to 108 -> 110 [1] lasti
+
+Disassembly of <code object put at 0x000001EFB87EFE00, file "modmaker\fserrors.py", line 90>:
+ 90           0 RESUME                   0
+
+ 93           2 LOAD_CONST               1 ((0.15, 0.3, 0.6, 1.2, 2.4, 0))
+              4 GET_ITER
+        >>    6 FOR_ITER                16 (to 42)
+             10 STORE_FAST               2 (wait)
+
+ 94          12 NOP
+
+ 95          14 LOAD_GLOBAL              1 (NULL + replace)
+             24 LOAD_FAST                0 (new)
+             26 LOAD_FAST                1 (path)
+             28 CALL                     2
+             36 SWAP                     2
+             38 POP_TOP
+             40 RETURN_VALUE
+
+ 93     >>   42 END_FOR
+             44 RETURN_CONST             2 (None)
+        >>   46 PUSH_EXC_INFO
+
+ 96          48 LOAD_GLOBAL              2 (PermissionError)
+             58 CHECK_EXC_MATCH
+             60 POP_JUMP_IF_FALSE       24 (to 110)
+             62 STORE_FAST               3 (exc)
+
+ 97          64 LOAD_FAST                2 (wait)
+             66 POP_JUMP_IF_FALSE       11 (to 90)
+             68 LOAD_GLOBAL              5 (NULL + pack_in_use)
+             78 LOAD_FAST                3 (exc)
+             80 CALL                     1
+             88 POP_JUMP_IF_TRUE         1 (to 92)
+
+ 98     >>   90 RAISE_VARARGS            0
+
+ 97     >>   92 POP_EXCEPT
+             94 LOAD_CONST               2 (None)
+             96 STORE_FAST               3 (exc)
+             98 DELETE_FAST              3 (exc)
+            100 JUMP_FORWARD             8 (to 118)
+        >>  102 LOAD_CONST               2 (None)
+            104 STORE_FAST               3 (exc)
+            106 DELETE_FAST              3 (exc)
+            108 RERAISE                  1
+
+ 96     >>  110 RERAISE                  0
+        >>  112 COPY                     3
+            114 POP_EXCEPT
+            116 RERAISE                  1
+
+ 99     >>  118 LOAD_GLOBAL              7 (NULL + time)
+            128 LOAD_ATTR                8 (sleep)
+            148 LOAD_FAST                2 (wait)
+            150 CALL                     1
+            158 POP_TOP
+            160 JUMP_BACKWARD           78 (to 6)
+ExceptionTable:
+  14 to 34 -> 46 [1]
+  46 to 62 -> 112 [2] lasti
+  64 to 90 -> 102 [2] lasti
+  102 to 110 -> 112 [2] lasti
+
+Disassembly of <code object remove at 0x000001EFB87CEDC0, file "modmaker\fserrors.py", line 102>:
+102           0 RESUME                   0
+
+104           2 NOP
+
+105           4 LOAD_GLOBAL              1 (NULL + os)
+             14 LOAD_ATTR                2 (remove)
+             34 LOAD_FAST                0 (path)
+             36 CALL                     1
+             44 POP_TOP
+             46 RETURN_CONST             1 (None)
+        >>   48 PUSH_EXC_INFO
+
+106          50 LOAD_GLOBAL              4 (PermissionError)
+             60 CHECK_EXC_MATCH
+             62 POP_JUMP_IF_FALSE       79 (to 222)
+             64 STORE_FAST               1 (exc)
+
+107          66 LOAD_GLOBAL              7 (NULL + pack_in_use)
+             76 LOAD_FAST                1 (exc)
+             78 CALL                     1
+             86 POP_JUMP_IF_FALSE        1 (to 90)
+
+108          88 RAISE_VARARGS            0
+
+109     >>   90 LOAD_GLOBAL              1 (NULL + os)
+            100 LOAD_ATTR                8 (chmod)
+            120 LOAD_FAST                0 (path)
+            122 LOAD_GLOBAL             10 (stat)
+            132 LOAD_ATTR               12 (S_IWRITE)
+            152 CALL                     2
+            160 POP_TOP
+
+110         162 LOAD_GLOBAL              1 (NULL + os)
+            172 LOAD_ATTR                2 (remove)
+            192 LOAD_FAST                0 (path)
+            194 CALL                     1
+            202 POP_TOP
+            204 POP_EXCEPT
+            206 LOAD_CONST               1 (None)
+            208 STORE_FAST               1 (exc)
+            210 DELETE_FAST              1 (exc)
+            212 RETURN_CONST             1 (None)
+        >>  214 LOAD_CONST               1 (None)
+            216 STORE_FAST               1 (exc)
+            218 DELETE_FAST              1 (exc)
+            220 RERAISE                  1
+
+106     >>  222 RERAISE                  0
+        >>  224 COPY                     3
+            226 POP_EXCEPT
+            228 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 48 [0]
+  48 to 64 -> 224 [1] lasti
+  66 to 202 -> 214 [1] lasti
+  214 to 222 -> 224 [1] lasti
+
+Disassembly of <code object move at 0x000001EFB8572F90, file "modmaker\fserrors.py", line 113>:
+113           0 RESUME                   0
+
+116           2 NOP
+
+117           4 LOAD_GLOBAL              1 (NULL + os)
+             14 LOAD_ATTR                2 (replace)
+             34 LOAD_FAST                0 (src)
+             36 LOAD_FAST                1 (dst)
+             38 CALL                     2
+             46 RETURN_VALUE
+        >>   48 PUSH_EXC_INFO
+
+118          50 LOAD_GLOBAL              4 (OSError)
+             60 CHECK_EXC_MATCH
+             62 POP_JUMP_IF_FALSE       40 (to 144)
+             64 STORE_FAST               2 (exc)
+
+119          66 LOAD_FAST                2 (exc)
+             68 LOAD_ATTR                6 (errno)
+             88 LOAD_GLOBAL              6 (errno)
+             98 LOAD_ATTR                8 (EXDEV)
+            118 COMPARE_OP              55 (!=)
+            122 POP_JUMP_IF_FALSE        1 (to 126)
+
+120         124 RAISE_VARARGS            0
+
+119     >>  126 POP_EXCEPT
+            128 LOAD_CONST               1 (None)
+            130 STORE_FAST               2 (exc)
+            132 DELETE_FAST              2 (exc)
+            134 JUMP_FORWARD             8 (to 152)
+        >>  136 LOAD_CONST               1 (None)
+            138 STORE_FAST               2 (exc)
+            140 DELETE_FAST              2 (exc)
+            142 RERAISE                  1
+
+118     >>  144 RERAISE                  0
+        >>  146 COPY                     3
+            148 POP_EXCEPT
+            150 RERAISE                  1
+
+121     >>  152 LOAD_FAST                1 (dst)
+            154 LOAD_CONST               2 ('.part')
+            156 BINARY_OP                0 (+)
+            160 STORE_FAST               3 (half)
+
+122         162 NOP
+
+123         164 LOAD_GLOBAL             11 (NULL + shutil)
+            174 LOAD_ATTR               12 (copy2)
+            194 LOAD_FAST                0 (src)
+            196 LOAD_FAST                3 (half)
+            198 CALL                     2
+            206 POP_TOP
+
+124         208 LOAD_GLOBAL              1 (NULL + os)
+            218 LOAD_ATTR                2 (replace)
+            238 LOAD_FAST                3 (half)
+            240 LOAD_FAST                1 (dst)
+            242 CALL                     2
+            250 POP_TOP
+            252 JUMP_FORWARD            51 (to 356)
+        >>  254 PUSH_EXC_INFO
+
+125         256 LOAD_GLOBAL              4 (OSError)
+            266 CHECK_EXC_MATCH
+            268 POP_JUMP_IF_FALSE       39 (to 348)
+            270 POP_TOP
+
+126         272 NOP
+
+127         274 LOAD_GLOBAL              1 (NULL + os)
+            284 LOAD_ATTR               14 (remove)
+            304 LOAD_FAST                3 (half)
+            306 CALL                     1
+            314 POP_TOP
+
+130         316 RAISE_VARARGS            0
+        >>  318 PUSH_EXC_INFO
+
+128         320 LOAD_GLOBAL              4 (OSError)
+            330 CHECK_EXC_MATCH
+            332 POP_JUMP_IF_FALSE        3 (to 340)
+            334 POP_TOP
+
+129         336 POP_EXCEPT
+
+130         338 RAISE_VARARGS            0
+
+128     >>  340 RERAISE                  0
+        >>  342 COPY                     3
+            344 POP_EXCEPT
+            346 RERAISE                  1
+
+125     >>  348 RERAISE                  0
+        >>  350 COPY                     3
+            352 POP_EXCEPT
+            354 RERAISE                  1
+
+131     >>  356 LOAD_GLOBAL              1 (NULL + os)
+            366 LOAD_ATTR               14 (remove)
+            386 LOAD_FAST                0 (src)
+            388 CALL                     1
+            396 POP_TOP
+            398 RETURN_CONST             1 (None)
+ExceptionTable:
+  4 to 44 -> 48 [0]
+  48 to 64 -> 146 [1] lasti
+  66 to 124 -> 136 [1] lasti
+  136 to 144 -> 146 [1] lasti
+  164 to 250 -> 254 [0]
+  254 to 270 -> 350 [1] lasti
+  274 to 314 -> 318 [1]
+  316 to 316 -> 350 [1] lasti
+  318 to 334 -> 342 [2] lasti
+  336 to 338 -> 350 [1] lasti
+  340 to 340 -> 342 [2] lasti
+  342 to 348 -> 350 [1] lasti
+
+Disassembly of <code object tidy_temp at 0x000001EFB8A59260, file "modmaker\fserrors.py", line 141>:
+              0 MAKE_CELL                9 (now)
+              2 MAKE_CELL               10 (temp)
+
+141           4 RESUME                   0
+
+145           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('compare',))
+             10 IMPORT_NAME              0 (modmaker.updater)
+             12 IMPORT_FROM              1 (compare)
+             14 STORE_FAST               1 (compare)
+             16 POP_TOP
+
+146          18 LOAD_GLOBAL              5 (NULL + tempfile)
+             28 LOAD_ATTR                6 (gettempdir)
+             48 CALL                     0
+             56 LOAD_GLOBAL              9 (NULL + time)
+             66 LOAD_ATTR                8 (time)
+             86 CALL                     0
+             94 LOAD_CONST               1 (0)
+             96 SWAP                     3
+             98 STORE_DEREF             10 (temp)
+            100 STORE_DEREF              9 (now)
+            102 STORE_FAST               2 (gone)
+
+148         104 LOAD_CONST              13 (('entry', "'os.DirEntry[str]'", 'days', 'float', 'return', 'bool'))
+            106 LOAD_CLOSURE             9 (now)
+            108 BUILD_TUPLE              1
+            110 LOAD_CONST               3 (<code object old at 0x000001EFB8BFDA70, file "modmaker\fserrors.py", line 148>)
+            112 MAKE_FUNCTION           12 (annotations, closure)
+            114 STORE_FAST               3 (old)
+
+152         116 LOAD_CONST              14 (('folder', 'str', 'return', 'list'))
+            118 LOAD_CLOSURE            10 (temp)
+            120 BUILD_TUPLE              1
+            122 LOAD_CONST               4 (<code object rows at 0x000001EFB8731FD0, file "modmaker\fserrors.py", line 152>)
+            124 MAKE_FUNCTION           12 (annotations, closure)
+            126 STORE_FAST               4 (rows)
+
+158         128 PUSH_NULL
+            130 LOAD_FAST                4 (rows)
+            132 CALL                     0
+            140 GET_ITER
+            142 LOAD_FAST_AND_CLEAR      5 (e)
+            144 SWAP                     2
+            146 BUILD_LIST               0
+            148 SWAP                     2
+        >>  150 FOR_ITER                65 (to 284)
+            154 STORE_FAST               5 (e)
+            156 LOAD_FAST                5 (e)
+            158 LOAD_ATTR               11 (NULL|self + is_dir)
+            178 LOAD_CONST               5 (False)
+            180 KW_NAMES                 6 (('follow_symlinks',))
+            182 CALL                     1
+            190 POP_JUMP_IF_TRUE         1 (to 194)
+            192 JUMP_BACKWARD           22 (to 150)
+        >>  194 LOAD_GLOBAL             12 (_OWN_FOLDER)
+            204 LOAD_ATTR               15 (NULL|self + fullmatch)
+            224 LOAD_FAST                5 (e)
+            226 LOAD_ATTR               16 (name)
+            246 CALL                     1
+            254 POP_JUMP_IF_TRUE         1 (to 258)
+            256 JUMP_BACKWARD           54 (to 150)
+        >>  258 PUSH_NULL
+            260 LOAD_FAST                3 (old)
+            262 LOAD_FAST                5 (e)
+            264 LOAD_CONST               7 (1)
+            266 CALL                     2
+            274 POP_JUMP_IF_TRUE         1 (to 278)
+            276 JUMP_BACKWARD           64 (to 150)
+        >>  278 LOAD_FAST                5 (e)
+            280 LIST_APPEND              2
+            282 JUMP_BACKWARD           67 (to 150)
+        >>  284 END_FOR
+            286 STORE_FAST               6 (out)
+            288 STORE_FAST               5 (e)
+
+159         290 LOAD_FAST                6 (out)
+            292 PUSH_NULL
+            294 LOAD_FAST                4 (rows)
+            296 LOAD_CONST               8 ('ModMakerPro-preview-effects')
+            298 CALL                     1
+            306 GET_ITER
+            308 LOAD_FAST_AND_CLEAR      5 (e)
+            310 SWAP                     2
+            312 BUILD_LIST               0
+            314 SWAP                     2
+        >>  316 FOR_ITER                84 (to 488)
+            320 STORE_FAST               5 (e)
+            322 LOAD_FAST                5 (e)
+            324 LOAD_ATTR               16 (name)
+            344 LOAD_ATTR               19 (NULL|self + isdigit)
+            364 CALL                     0
+            372 POP_JUMP_IF_TRUE         1 (to 376)
+            374 JUMP_BACKWARD           30 (to 316)
+        >>  376 LOAD_GLOBAL             21 (NULL + int)
+            386 LOAD_FAST                5 (e)
+            388 LOAD_ATTR               16 (name)
+            408 CALL                     1
+            416 LOAD_GLOBAL             23 (NULL + os)
+            426 LOAD_ATTR               24 (getpid)
+            446 CALL                     0
+            454 COMPARE_OP              55 (!=)
+            458 POP_JUMP_IF_TRUE         1 (to 462)
+            460 JUMP_BACKWARD           73 (to 316)
+        >>  462 PUSH_NULL
+            464 LOAD_FAST                3 (old)
+            466 LOAD_FAST                5 (e)
+            468 LOAD_CONST               7 (1)
+            470 CALL                     2
+            478 POP_JUMP_IF_TRUE         1 (to 482)
+            480 JUMP_BACKWARD           83 (to 316)
+        >>  482 LOAD_FAST                5 (e)
+            484 LIST_APPEND              2
+            486 JUMP_BACKWARD           86 (to 316)
+        >>  488 END_FOR
+            490 SWAP                     2
+            492 STORE_FAST               5 (e)
+            494 BINARY_OP               13 (+=)
+            498 STORE_FAST               6 (out)
+
+160         500 PUSH_NULL
+            502 LOAD_FAST                4 (rows)
+            504 LOAD_CONST               9 ('ModMaker-update')
+            506 CALL                     1
+            514 GET_ITER
+        >>  516 FOR_ITER               109 (to 738)
+            520 STORE_FAST               5 (e)
+
+161         522 LOAD_GLOBAL             26 (_SETUP)
+            532 LOAD_ATTR               15 (NULL|self + fullmatch)
+            552 LOAD_FAST                5 (e)
+            554 LOAD_ATTR               16 (name)
+            574 CALL                     1
+            582 STORE_FAST               7 (setup)
+
+162         584 LOAD_FAST                7 (setup)
+            586 POP_JUMP_IF_TRUE         1 (to 590)
+            588 JUMP_BACKWARD           37 (to 516)
+        >>  590 LOAD_FAST                7 (setup)
+            592 LOAD_ATTR               29 (NULL|self + group)
+            612 LOAD_CONST              10 (3)
+            614 CALL                     1
+            622 POP_JUMP_IF_FALSE       11 (to 646)
+            624 PUSH_NULL
+            626 LOAD_FAST                3 (old)
+            628 LOAD_FAST                5 (e)
+            630 LOAD_CONST               7 (1)
+            632 CALL                     2
+            640 POP_JUMP_IF_TRUE         1 (to 644)
+            642 JUMP_BACKWARD           64 (to 516)
+        >>  644 JUMP_FORWARD            28 (to 702)
+        >>  646 PUSH_NULL
+            648 LOAD_FAST                1 (compare)
+            650 LOAD_FAST                7 (setup)
+            652 LOAD_ATTR               29 (NULL|self + group)
+            672 LOAD_CONST               7 (1)
+            674 CALL                     1
+            682 LOAD_FAST                0 (version)
+            684 CALL                     2
+            692 LOAD_CONST               1 (0)
+            694 COMPARE_OP              26 (<=)
+            698 POP_JUMP_IF_TRUE         1 (to 702)
+            700 JUMP_BACKWARD           93 (to 516)
+
+163     >>  702 LOAD_FAST                6 (out)
+            704 LOAD_ATTR               31 (NULL|self + append)
+            724 LOAD_FAST                5 (e)
+            726 CALL                     1
+            734 POP_TOP
+            736 JUMP_BACKWARD          111 (to 516)
+
+160     >>  738 END_FOR
+
+164         740 LOAD_CONST              11 (('modmaker-primary-dds', 'modmaker-flipbook-dds'))
+            742 GET_ITER
+        >>  744 FOR_ITER                69 (to 886)
+            748 STORE_FAST               8 (folder)
+
+165         750 LOAD_FAST                6 (out)
+            752 PUSH_NULL
+            754 LOAD_FAST                4 (rows)
+            756 LOAD_FAST                8 (folder)
+            758 CALL                     1
+            766 GET_ITER
+            768 LOAD_FAST_AND_CLEAR      5 (e)
+            770 SWAP                     2
+            772 BUILD_LIST               0
+            774 SWAP                     2
+        >>  776 FOR_ITER                46 (to 872)
+            780 STORE_FAST               5 (e)
+            782 LOAD_GLOBAL             32 (_READY_PICTURE)
+            792 LOAD_ATTR               15 (NULL|self + fullmatch)
+            812 LOAD_FAST                5 (e)
+            814 LOAD_ATTR               16 (name)
+            834 CALL                     1
+            842 POP_JUMP_IF_TRUE         1 (to 846)
+            844 JUMP_BACKWARD           35 (to 776)
+        >>  846 PUSH_NULL
+            848 LOAD_FAST                3 (old)
+            850 LOAD_FAST                5 (e)
+            852 LOAD_CONST              12 (30)
+            854 CALL                     2
+            862 POP_JUMP_IF_TRUE         1 (to 866)
+            864 JUMP_BACKWARD           45 (to 776)
+        >>  866 LOAD_FAST                5 (e)
+            868 LIST_APPEND              2
+            870 JUMP_BACKWARD           48 (to 776)
+        >>  872 END_FOR
+            874 SWAP                     2
+            876 STORE_FAST               5 (e)
+            878 BINARY_OP               13 (+=)
+            882 STORE_FAST               6 (out)
+            884 JUMP_BACKWARD           71 (to 744)
+
+164     >>  886 END_FOR
+
+166         888 LOAD_FAST                6 (out)
+            890 GET_ITER
+        >>  892 FOR_ITER                88 (to 1072)
+            896 STORE_FAST               5 (e)
+
+167         898 NOP
+
+168         900 LOAD_FAST                5 (e)
+            902 LOAD_ATTR               11 (NULL|self + is_dir)
+            922 LOAD_CONST               5 (False)
+            924 KW_NAMES                 6 (('follow_symlinks',))
+            926 CALL                     1
+            934 POP_JUMP_IF_FALSE       31 (to 998)
+            936 LOAD_GLOBAL             35 (NULL + shutil)
+            946 LOAD_ATTR               36 (rmtree)
+            966 LOAD_FAST                5 (e)
+            968 LOAD_ATTR               38 (path)
+            988 CALL                     1
+            996 JUMP_FORWARD            30 (to 1058)
+        >>  998 LOAD_GLOBAL             23 (NULL + os)
+           1008 LOAD_ATTR               40 (remove)
+           1028 LOAD_FAST                5 (e)
+           1030 LOAD_ATTR               38 (path)
+           1050 CALL                     1
+        >> 1058 POP_TOP
+
+169        1060 LOAD_FAST                2 (gone)
+           1062 LOAD_CONST               7 (1)
+           1064 BINARY_OP               13 (+=)
+           1068 STORE_FAST               2 (gone)
+           1070 JUMP_BACKWARD           90 (to 892)
+
+166     >> 1072 END_FOR
+
+172        1074 LOAD_FAST                2 (gone)
+           1076 RETURN_VALUE
+        >> 1078 SWAP                     2
+           1080 POP_TOP
+
+158        1082 SWAP                     2
+           1084 STORE_FAST               5 (e)
+           1086 RERAISE                  0
+        >> 1088 SWAP                     2
+           1090 POP_TOP
+
+159        1092 SWAP                     2
+           1094 STORE_FAST               5 (e)
+           1096 RERAISE                  0
+        >> 1098 SWAP                     2
+           1100 POP_TOP
+
+165        1102 SWAP                     2
+           1104 STORE_FAST               5 (e)
+           1106 RERAISE                  0
+        >> 1108 PUSH_EXC_INFO
+
+170        1110 LOAD_GLOBAL             42 (OSError)
+           1120 CHECK_EXC_MATCH
+           1122 POP_JUMP_IF_FALSE        3 (to 1130)
+           1124 POP_TOP
+
+171        1126 POP_EXCEPT
+           1128 JUMP_BACKWARD          119 (to 892)
+
+170     >> 1130 RERAISE                  0
+        >> 1132 COPY                     3
+           1134 POP_EXCEPT
+           1136 RERAISE                  1
+ExceptionTable:
+  146 to 190 -> 1078 [2]
+  194 to 254 -> 1078 [2]
+  258 to 274 -> 1078 [2]
+  278 to 284 -> 1078 [2]
+  312 to 372 -> 1088 [3]
+  376 to 458 -> 1088 [3]
+  462 to 478 -> 1088 [3]
+  482 to 488 -> 1088 [3]
+  772 to 842 -> 1098 [4]
+  846 to 862 -> 1098 [4]
+  866 to 872 -> 1098 [4]
+  900 to 1068 -> 1108 [1]
+  1108 to 1124 -> 1132 [2] lasti
+  1130 to 1130 -> 1132 [2] lasti
+
+Disassembly of <code object old at 0x000001EFB8BFDA70, file "modmaker\fserrors.py", line 148>:
+              0 COPY_FREE_VARS           1
+
+148           2 RESUME                   0
+
+149           4 LOAD_FAST                0 (entry)
+              6 LOAD_ATTR                1 (NULL|self + stat)
+             26 LOAD_CONST               1 (False)
+             28 KW_NAMES                 2 (('follow_symlinks',))
+             30 CALL                     1
+             38 STORE_FAST               2 (at)
+
+150          40 LOAD_DEREF               3 (now)
+             42 LOAD_GLOBAL              3 (NULL + max)
+             52 LOAD_FAST                2 (at)
+             54 LOAD_ATTR                4 (st_mtime)
+             74 LOAD_FAST                2 (at)
+             76 LOAD_ATTR                6 (st_ctime)
+             96 CALL                     2
+            104 BINARY_OP               10 (-)
+            108 LOAD_FAST                1 (days)
+            110 LOAD_GLOBAL              8 (_DAY)
+            120 BINARY_OP                5 (*)
+            124 COMPARE_OP              68 (>)
+            128 RETURN_VALUE
+
+Disassembly of <code object rows at 0x000001EFB8731FD0, file "modmaker\fserrors.py", line 152>:
+              0 COPY_FREE_VARS           1
+
+152           2 RESUME                   0
+
+153           4 NOP
+
+154           6 LOAD_GLOBAL              1 (NULL + list)
+             16 LOAD_GLOBAL              3 (NULL + os)
+             26 LOAD_ATTR                4 (scandir)
+             46 LOAD_GLOBAL              3 (NULL + os)
+             56 LOAD_ATTR                6 (path)
+             76 LOAD_ATTR                8 (join)
+             96 LOAD_DEREF               1 (temp)
+             98 BUILD_LIST               1
+            100 LOAD_FAST                0 (folder)
+            102 LIST_EXTEND              1
+            104 CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+            106 CALL_FUNCTION_EX         0
+            108 CALL                     1
+            116 CALL                     1
+            124 RETURN_VALUE
+        >>  126 PUSH_EXC_INFO
+
+155         128 LOAD_GLOBAL             10 (OSError)
+            138 CHECK_EXC_MATCH
+            140 POP_JUMP_IF_FALSE        5 (to 152)
+            142 POP_TOP
+
+156         144 BUILD_LIST               0
+            146 SWAP                     2
+            148 POP_EXCEPT
+            150 RETURN_VALUE
+
+155     >>  152 RERAISE                  0
+        >>  154 COPY                     3
+            156 POP_EXCEPT
+            158 RERAISE                  1
+ExceptionTable:
+  6 to 122 -> 126 [0]
+  126 to 146 -> 154 [1] lasti
+  152 to 152 -> 154 [1] lasti
+
+Disassembly of <code object _existing_parent at 0x000001EFB877B0F0, file "modmaker\fserrors.py", line 175>:
+175           0 RESUME                   0
+
+176           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + abspath)
+             52 LOAD_FAST                0 (path)
+             54 CALL                     1
+             62 STORE_FAST               1 (p)
+
+177          64 LOAD_FAST                1 (p)
+             66 POP_JUMP_IF_FALSE      106 (to 280)
+             68 LOAD_GLOBAL              0 (os)
+             78 LOAD_ATTR                2 (path)
+             98 LOAD_ATTR                7 (NULL|self + isdir)
+            118 LOAD_FAST                1 (p)
+            120 CALL                     1
+            128 POP_JUMP_IF_TRUE        75 (to 280)
+
+178     >>  130 LOAD_GLOBAL              0 (os)
+            140 LOAD_ATTR                2 (path)
+            160 LOAD_ATTR                9 (NULL|self + dirname)
+            180 LOAD_FAST                1 (p)
+            182 CALL                     1
+            190 STORE_FAST               2 (parent)
+
+179         192 LOAD_FAST                2 (parent)
+            194 LOAD_FAST                1 (p)
+            196 COMPARE_OP              40 (==)
+            200 POP_JUMP_IF_FALSE        3 (to 208)
+
+180         202 NOP
+
+182         204 LOAD_FAST                1 (p)
+            206 RETURN_VALUE
+
+181     >>  208 LOAD_FAST                2 (parent)
+            210 STORE_FAST               1 (p)
+
+177         212 LOAD_FAST                1 (p)
+            214 POP_JUMP_IF_FALSE       32 (to 280)
+            216 LOAD_GLOBAL              0 (os)
+            226 LOAD_ATTR                2 (path)
+            246 LOAD_ATTR                7 (NULL|self + isdir)
+            266 LOAD_FAST                1 (p)
+            268 CALL                     1
+            276 POP_JUMP_IF_TRUE         1 (to 280)
+            278 JUMP_BACKWARD           75 (to 130)
+
+182     >>  280 LOAD_FAST                1 (p)
+            282 RETURN_VALUE
+
+Disassembly of <code object check_folder at 0x000001EFB8D0A460, file "modmaker\fserrors.py", line 185>:
+185           0 RESUME                   0
+
+188           2 LOAD_GLOBAL              1 (NULL + _existing_parent)
+             12 LOAD_FAST                0 (path)
+             14 CALL                     1
+             22 STORE_FAST               2 (base)
+
+189          24 LOAD_FAST                2 (base)
+             26 POP_JUMP_IF_FALSE       31 (to 90)
+             28 LOAD_GLOBAL              2 (os)
+             38 LOAD_ATTR                4 (path)
+             58 LOAD_ATTR                7 (NULL|self + isdir)
+             78 LOAD_FAST                2 (base)
+             80 CALL                     1
+             88 POP_JUMP_IF_TRUE         1 (to 92)
+
+190     >>   90 RETURN_CONST             1 ('no_write_access')
+
+191     >>   92 NOP
+
+192          94 LOAD_GLOBAL              9 (NULL + shutil)
+            104 LOAD_ATTR               10 (disk_usage)
+            124 LOAD_FAST                2 (base)
+            126 CALL                     1
+            134 LOAD_ATTR               12 (free)
+            154 LOAD_FAST                1 (need_bytes)
+            156 COMPARE_OP               2 (<)
+            160 POP_JUMP_IF_FALSE        1 (to 164)
+
+193         162 RETURN_CONST             2 ('disk_full')
+
+192     >>  164 NOP
+
+196     >>  166 LOAD_GLOBAL              2 (os)
+            176 LOAD_ATTR                4 (path)
+            196 LOAD_ATTR               17 (NULL|self + join)
+            216 LOAD_FAST                2 (base)
+            218 LOAD_CONST               3 ('.mm-write-test-')
+            220 LOAD_GLOBAL             19 (NULL + uuid)
+            230 LOAD_ATTR               20 (uuid4)
+            250 CALL                     0
+            258 LOAD_ATTR               22 (hex)
+            278 LOAD_CONST               4 (None)
+            280 LOAD_CONST               5 (8)
+            282 BINARY_SLICE
+            284 FORMAT_VALUE             0
+            286 BUILD_STRING             2
+            288 CALL                     2
+            296 STORE_FAST               3 (probe)
+
+197         298 NOP
+
+198         300 LOAD_GLOBAL             25 (NULL + open)
+            310 LOAD_FAST                3 (probe)
+            312 LOAD_CONST               6 ('wb')
+            314 CALL                     2
+            322 BEFORE_WITH
+            324 STORE_FAST               4 (f)
+
+199         326 LOAD_FAST                4 (f)
+            328 LOAD_ATTR               27 (NULL|self + write)
+            348 LOAD_CONST               7 (b'ok')
+            350 CALL                     1
+            358 POP_TOP
+
+198         360 LOAD_CONST               4 (None)
+            362 LOAD_CONST               4 (None)
+            364 LOAD_CONST               4 (None)
+            366 CALL                     2
+            374 POP_TOP
+
+203     >>  376 NOP
+
+204         378 LOAD_GLOBAL              3 (NULL + os)
+            388 LOAD_ATTR               30 (remove)
+            408 LOAD_FAST                3 (probe)
+            410 CALL                     1
+            418 POP_TOP
+
+207         420 RETURN_CONST             4 (None)
+        >>  422 PUSH_EXC_INFO
+
+194         424 LOAD_GLOBAL             14 (OSError)
+            434 CHECK_EXC_MATCH
+            436 POP_JUMP_IF_FALSE        3 (to 444)
+            438 POP_TOP
+
+195         440 POP_EXCEPT
+            442 JUMP_BACKWARD          139 (to 166)
+
+194     >>  444 RERAISE                  0
+        >>  446 COPY                     3
+            448 POP_EXCEPT
+            450 RERAISE                  1
+
+198     >>  452 PUSH_EXC_INFO
+            454 WITH_EXCEPT_START
+            456 POP_JUMP_IF_TRUE         1 (to 460)
+            458 RERAISE                  2
+        >>  460 POP_TOP
+            462 POP_EXCEPT
+            464 POP_TOP
+            466 POP_TOP
+            468 JUMP_BACKWARD           47 (to 376)
+        >>  470 COPY                     3
+            472 POP_EXCEPT
+            474 RERAISE                  1
+        >>  476 PUSH_EXC_INFO
+
+200         478 LOAD_GLOBAL             14 (OSError)
+            488 CHECK_EXC_MATCH
+            490 POP_JUMP_IF_FALSE       62 (to 616)
+            492 STORE_FAST               5 (exc)
+
+201         494 LOAD_GLOBAL             29 (NULL + classify)
+            504 LOAD_FAST                5 (exc)
+            506 CALL                     1
+            514 COPY                     1
+            516 POP_JUMP_IF_TRUE         2 (to 522)
+            518 POP_TOP
+            520 LOAD_CONST               1 ('no_write_access')
+        >>  522 SWAP                     2
+            524 POP_EXCEPT
+            526 LOAD_CONST               4 (None)
+            528 STORE_FAST               5 (exc)
+            530 DELETE_FAST              5 (exc)
+
+203         532 NOP
+
+204         534 LOAD_GLOBAL              3 (NULL + os)
+            544 LOAD_ATTR               30 (remove)
+            564 LOAD_FAST                3 (probe)
+            566 CALL                     1
+            574 POP_TOP
+            576 RETURN_VALUE
+        >>  578 PUSH_EXC_INFO
+
+205         580 LOAD_GLOBAL             14 (OSError)
+            590 CHECK_EXC_MATCH
+            592 POP_JUMP_IF_FALSE        3 (to 600)
+            594 POP_TOP
+
+206         596 POP_EXCEPT
+            598 RETURN_VALUE
+
+205     >>  600 RERAISE                  0
+        >>  602 COPY                     3
+            604 POP_EXCEPT
+            606 RERAISE                  1
+        >>  608 LOAD_CONST               4 (None)
+            610 STORE_FAST               5 (exc)
+            612 DELETE_FAST              5 (exc)
+            614 RERAISE                  1
+
+200     >>  616 RERAISE                  0
+        >>  618 COPY                     3
+            620 POP_EXCEPT
+            622 RERAISE                  1
+        >>  624 PUSH_EXC_INFO
+
+205         626 LOAD_GLOBAL             14 (OSError)
+            636 CHECK_EXC_MATCH
+            638 POP_JUMP_IF_FALSE        3 (to 646)
+            640 POP_TOP
+
+206         642 POP_EXCEPT
+
+207         644 RETURN_CONST             4 (None)
+
+205     >>  646 RERAISE                  0
+        >>  648 COPY                     3
+            650 POP_EXCEPT
+            652 RERAISE                  1
+        >>  654 PUSH_EXC_INFO
+
+203         656 NOP
+
+204         658 LOAD_GLOBAL              3 (NULL + os)
+            668 LOAD_ATTR               30 (remove)
+            688 LOAD_FAST                3 (probe)
+            690 CALL                     1
+            698 POP_TOP
+            700 RERAISE                  0
+        >>  702 PUSH_EXC_INFO
+
+205         704 LOAD_GLOBAL             14 (OSError)
+            714 CHECK_EXC_MATCH
+            716 POP_JUMP_IF_FALSE        3 (to 724)
+            718 POP_TOP
+
+206         720 POP_EXCEPT
+            722 RERAISE                  0
+
+205     >>  724 RERAISE                  0
+        >>  726 COPY                     3
+            728 POP_EXCEPT
+            730 RERAISE                  1
+        >>  732 COPY                     3
+            734 POP_EXCEPT
+            736 RERAISE                  1
+ExceptionTable:
+  94 to 160 -> 422 [0]
+  300 to 322 -> 476 [0]
+  324 to 358 -> 452 [1] lasti
+  360 to 374 -> 476 [0]
+  378 to 418 -> 624 [0]
+  422 to 438 -> 446 [1] lasti
+  444 to 444 -> 446 [1] lasti
+  452 to 460 -> 470 [3] lasti
+  462 to 474 -> 476 [0]
+  476 to 492 -> 618 [1] lasti
+  494 to 520 -> 608 [1] lasti
+  522 to 522 -> 618 [1] lasti
+  524 to 530 -> 654 [0]
+  534 to 574 -> 578 [1]
+  578 to 594 -> 602 [2] lasti
+  600 to 600 -> 602 [2] lasti
+  608 to 616 -> 618 [1] lasti
+  618 to 622 -> 654 [0]
+  624 to 640 -> 648 [1] lasti
+  646 to 646 -> 648 [1] lasti
+  654 to 654 -> 732 [1] lasti
+  658 to 698 -> 702 [2]
+  700 to 700 -> 732 [1] lasti
+  702 to 718 -> 726 [3] lasti
+  720 to 722 -> 732 [1] lasti
+  724 to 724 -> 726 [3] lasti
+  726 to 730 -> 732 [1] lasti
+
+Disassembly of <code object result at 0x000001EFB8C59E30, file "modmaker\fserrors.py", line 210>:
+210           0 RESUME                   0
+
+211           2 LOAD_CONST               1 (False)
+              4 LOAD_FAST                0 (code)
+              6 LOAD_GLOBAL              0 (COPY)
+             16 LOAD_FAST                0 (code)
+             18 BINARY_SUBSCR
+             22 LOAD_GLOBAL              0 (COPY)
+             32 LOAD_FAST                0 (code)
+             34 BINARY_SUBSCR
+             38 LOAD_CONST               2 (('ok', 'code', 'message', 'error'))
+             40 BUILD_CONST_KEY_MAP      4
+             42 LOAD_FAST                1 (extra)
+             44 POP_JUMP_IF_FALSE        5 (to 56)
+             46 LOAD_CONST               3 ('detail')
+             48 LOAD_FAST                1 (extra)
+             50 BUILD_MAP                1
+             52 DICT_UPDATE              1
+             54 RETURN_VALUE
+        >>   56 BUILD_MAP                0
+             58 DICT_UPDATE              1
+             60 RETURN_VALUE
+
+Disassembly of <code object packs_result at 0x000001EFB8C4CE70, file "modmaker\fserrors.py", line 214>:
+214           0 RESUME                   0
+
+216           2 LOAD_GLOBAL              1 (NULL + result)
+             12 LOAD_FAST                0 (code)
+             14 LOAD_FAST                1 (extra)
+             16 CALL                     2
+             24 STORE_FAST               2 (out)
+
+217          26 LOAD_GLOBAL              2 (PACKS_COPY)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_FAST                0 (code)
+             58 CALL                     1
+             66 STORE_FAST               3 (text)
+
+218          68 LOAD_FAST                3 (text)
+             70 POP_JUMP_IF_FALSE       14 (to 100)
+             72 LOAD_GLOBAL              7 (NULL + dict)
+             82 LOAD_FAST                2 (out)
+             84 LOAD_FAST                3 (text)
+             86 LOAD_FAST                3 (text)
+             88 KW_NAMES                 1 (('message', 'error'))
+             90 CALL                     3
+             98 RETURN_VALUE
+        >>  100 LOAD_FAST                2 (out)
+            102 RETURN_VALUE
+
+======================================================================
+NESTED: classify
+======================================================================
+ 36           0 RESUME                   0
+
+ 38           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (exc)
+             14 LOAD_GLOBAL              2 (OSError)
+             24 CALL                     2
+             32 POP_JUMP_IF_TRUE         1 (to 36)
+
+ 39          34 RETURN_CONST             1 (None)
+
+ 40     >>   36 LOAD_GLOBAL              5 (NULL + getattr)
+             46 LOAD_FAST                0 (exc)
+             48 LOAD_CONST               2 ('winerror')
+             50 LOAD_CONST               1 (None)
+             52 CALL                     3
+             60 STORE_FAST               1 (win)
+
+ 41          62 LOAD_FAST                0 (exc)
+             64 LOAD_ATTR                6 (errno)
+             84 LOAD_GLOBAL              6 (errno)
+             94 LOAD_ATTR                8 (ENOSPC)
+            114 LOAD_GLOBAL              5 (NULL + getattr)
+            124 LOAD_GLOBAL              6 (errno)
+            134 LOAD_CONST               3 ('EDQUOT')
+            136 LOAD_CONST               4 (-1)
+            138 CALL                     3
+            146 BUILD_TUPLE              2
+            148 CONTAINS_OP              0
+            150 POP_JUMP_IF_TRUE         8 (to 168)
+            152 LOAD_FAST                1 (win)
+            154 LOAD_GLOBAL             10 (_DISK_FULL_WIN)
+            164 CONTAINS_OP              0
+            166 POP_JUMP_IF_FALSE        1 (to 170)
+
+ 42     >>  168 RETURN_CONST             5 ('disk_full')
+
+ 43     >>  170 LOAD_GLOBAL              1 (NULL + isinstance)
+            180 LOAD_FAST                0 (exc)
+            182 LOAD_GLOBAL             12 (PermissionError)
+            192 CALL                     2
+            200 POP_JUMP_IF_TRUE        67 (to 336)
+            202 LOAD_FAST                0 (exc)
+            204 LOAD_ATTR                6 (errno)
+            224 LOAD_GLOBAL              6 (errno)
+            234 LOAD_ATTR               14 (EACCES)
+            254 LOAD_GLOBAL              6 (errno)
+            264 LOAD_ATTR               16 (EPERM)
+            284 LOAD_GLOBAL              6 (errno)
+            294 LOAD_ATTR               18 (EROFS)
+            314 BUILD_TUPLE              3
+            316 CONTAINS_OP              0
+            318 POP_JUMP_IF_TRUE         8 (to 336)
+            320 LOAD_FAST                1 (win)
+            322 LOAD_GLOBAL             20 (_ACCESS_WIN)
+            332 CONTAINS_OP              0
+            334 POP_JUMP_IF_FALSE        1 (to 338)
+
+ 44     >>  336 RETURN_CONST             6 ('no_write_access')
+
+ 45     >>  338 RETURN_CONST             1 (None)
+
+======================================================================
+NESTED: pack_in_use
+======================================================================
+ 48           0 RESUME                   0
+
+ 51           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (exc)
+             14 LOAD_GLOBAL              2 (OSError)
+             24 CALL                     2
+             32 COPY                     1
+             34 POP_JUMP_IF_FALSE       15 (to 66)
+             36 POP_TOP
+             38 LOAD_GLOBAL              5 (NULL + getattr)
+             48 LOAD_FAST                0 (exc)
+             50 LOAD_CONST               1 ('winerror')
+             52 LOAD_CONST               2 (None)
+             54 CALL                     3
+             62 LOAD_CONST               3 ((32, 33))
+             64 CONTAINS_OP              0
+        >>   66 RETURN_VALUE
+
+======================================================================
+NESTED: rename
+======================================================================
+ 54           0 RESUME                   0
+
+ 57           2 LOAD_FAST                2 (waits)
+              4 LOAD_CONST               1 ((0,))
+              6 BINARY_OP                0 (+)
+             10 GET_ITER
+        >>   12 FOR_ITER                26 (to 68)
+             16 STORE_FAST               3 (wait)
+
+ 58          18 NOP
+
+ 59          20 LOAD_GLOBAL              1 (NULL + os)
+             30 LOAD_ATTR                2 (rename)
+             50 LOAD_FAST                0 (src)
+             52 LOAD_FAST                1 (dst)
+             54 CALL                     2
+             62 SWAP                     2
+             64 POP_TOP
+             66 RETURN_VALUE
+
+ 57     >>   68 END_FOR
+             70 RETURN_CONST             2 (None)
+        >>   72 PUSH_EXC_INFO
+
+ 60          74 LOAD_GLOBAL              4 (PermissionError)
+             84 CHECK_EXC_MATCH
+             86 POP_JUMP_IF_FALSE       27 (to 142)
+             88 POP_TOP
+
+ 61          90 LOAD_FAST                3 (wait)
+             92 POP_JUMP_IF_TRUE         1 (to 96)
+
+ 62          94 RAISE_VARARGS            0
+
+ 63     >>   96 LOAD_GLOBAL              7 (NULL + time)
+            106 LOAD_ATTR                8 (sleep)
+            126 LOAD_FAST                3 (wait)
+            128 CALL                     1
+            136 POP_TOP
+            138 POP_EXCEPT
+            140 JUMP_BACKWARD           65 (to 12)
+
+ 60     >>  142 RERAISE                  0
+        >>  144 COPY                     3
+            146 POP_EXCEPT
+            148 RERAISE                  1
+ExceptionTable:
+  20 to 60 -> 72 [1]
+  72 to 136 -> 144 [2] lasti
+  142 to 142 -> 144 [2] lasti
+
+======================================================================
+NESTED: replace
+======================================================================
+ 66           0 RESUME                   0
+
+ 69           2 NOP
+
+ 70           4 LOAD_GLOBAL              1 (NULL + os)
+             14 LOAD_ATTR                2 (replace)
+             34 LOAD_FAST                0 (src)
+             36 LOAD_FAST                1 (dst)
+             38 CALL                     2
+             46 RETURN_VALUE
+        >>   48 PUSH_EXC_INFO
+
+ 71          50 LOAD_GLOBAL              4 (PermissionError)
+             60 CHECK_EXC_MATCH
+             62 POP_JUMP_IF_FALSE       35 (to 134)
+             64 POP_TOP
+
+ 72          66 LOAD_GLOBAL              0 (os)
+             76 LOAD_ATTR                6 (path)
+             96 LOAD_ATTR                9 (NULL|self + isfile)
+            116 LOAD_FAST                1 (dst)
+            118 CALL                     1
+            126 POP_JUMP_IF_TRUE         1 (to 130)
+
+ 73         128 RAISE_VARARGS            0
+
+ 72     >>  130 POP_EXCEPT
+            132 JUMP_FORWARD             4 (to 142)
+
+ 71     >>  134 RERAISE                  0
+        >>  136 COPY                     3
+            138 POP_EXCEPT
+            140 RERAISE                  1
+
+ 74     >>  142 LOAD_GLOBAL              1 (NULL + os)
+            152 LOAD_ATTR               10 (chmod)
+            172 LOAD_FAST                1 (dst)
+            174 LOAD_GLOBAL             12 (stat)
+            184 LOAD_ATTR               14 (S_IWRITE)
+            204 CALL                     2
+            212 POP_TOP
+
+ 75         214 NOP
+
+ 76         216 LOAD_GLOBAL              1 (NULL + os)
+            226 LOAD_ATTR                2 (replace)
+            246 LOAD_FAST                0 (src)
+            248 LOAD_FAST                1 (dst)
+            250 CALL                     2
+            258 POP_TOP
+            260 RETURN_CONST             2 (None)
+        >>  262 PUSH_EXC_INFO
+
+ 77         264 LOAD_GLOBAL              4 (PermissionError)
+            274 CHECK_EXC_MATCH
+            276 POP_JUMP_IF_FALSE       40 (to 358)
+            278 STORE_FAST               2 (exc)
+
+ 78         280 LOAD_GLOBAL              5 (NULL + PermissionError)
+            290 LOAD_FAST                2 (exc)
+            292 LOAD_ATTR               16 (errno)
+            312 LOAD_FAST                2 (exc)
+            314 LOAD_ATTR               18 (strerror)
+            334 LOAD_FAST                1 (dst)
+            336 LOAD_CONST               1 (32)
+            338 CALL                     4
+            346 LOAD_FAST                2 (exc)
+            348 RAISE_VARARGS            2
+        >>  350 LOAD_CONST               2 (None)
+            352 STORE_FAST               2 (exc)
+            354 DELETE_FAST              2 (exc)
+            356 RERAISE                  1
+
+ 77     >>  358 RERAISE                  0
+        >>  360 COPY                     3
+            362 POP_EXCEPT
+            364 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 48 [0]
+  48 to 128 -> 136 [1] lasti
+  134 to 134 -> 136 [1] lasti
+  216 to 258 -> 262 [0]
+  262 to 278 -> 360 [1] lasti
+  280 to 348 -> 350 [1] lasti
+  350 to 358 -> 360 [1] lasti
+
+======================================================================
+NESTED: held
+======================================================================
+ 81           0 RESUME                   0
+
+ 83           2 NOP
+
+ 84           4 LOAD_GLOBAL              1 (NULL + os)
+             14 LOAD_ATTR                2 (rename)
+             34 LOAD_FAST                0 (path)
+             36 LOAD_FAST                0 (path)
+             38 CALL                     2
+             46 POP_TOP
+
+ 87          48 RETURN_CONST             2 (False)
+        >>   50 PUSH_EXC_INFO
+
+ 85          52 LOAD_GLOBAL              4 (OSError)
+             62 CHECK_EXC_MATCH
+             64 POP_JUMP_IF_FALSE       21 (to 108)
+             66 STORE_FAST               1 (exc)
+
+ 86          68 LOAD_GLOBAL              7 (NULL + pack_in_use)
+             78 LOAD_FAST                1 (exc)
+             80 CALL                     1
+             88 SWAP                     2
+             90 POP_EXCEPT
+             92 LOAD_CONST               1 (None)
+             94 STORE_FAST               1 (exc)
+             96 DELETE_FAST              1 (exc)
+             98 RETURN_VALUE
+        >>  100 LOAD_CONST               1 (None)
+            102 STORE_FAST               1 (exc)
+            104 DELETE_FAST              1 (exc)
+            106 RERAISE                  1
+
+ 85     >>  108 RERAISE                  0
+        >>  110 COPY                     3
+            112 POP_EXCEPT
+            114 RERAISE                  1
+ExceptionTable:
+  4 to 46 -> 50 [0]
+  50 to 66 -> 110 [1] lasti
+  68 to 86 -> 100 [1] lasti
+  88 to 88 -> 110 [1] lasti
+  100 to 108 -> 110 [1] lasti
+
+======================================================================
+NESTED: put
+======================================================================
+ 90           0 RESUME                   0
+
+ 93           2 LOAD_CONST               1 ((0.15, 0.3, 0.6, 1.2, 2.4, 0))
+              4 GET_ITER
+        >>    6 FOR_ITER                16 (to 42)
+             10 STORE_FAST               2 (wait)
+
+ 94          12 NOP
+
+ 95          14 LOAD_GLOBAL              1 (NULL + replace)
+             24 LOAD_FAST                0 (new)
+             26 LOAD_FAST                1 (path)
+             28 CALL                     2
+             36 SWAP                     2
+             38 POP_TOP
+             40 RETURN_VALUE
+
+ 93     >>   42 END_FOR
+             44 RETURN_CONST             2 (None)
+        >>   46 PUSH_EXC_INFO
+
+ 96          48 LOAD_GLOBAL              2 (PermissionError)
+             58 CHECK_EXC_MATCH
+             60 POP_JUMP_IF_FALSE       24 (to 110)
+             62 STORE_FAST               3 (exc)
+
+ 97          64 LOAD_FAST                2 (wait)
+             66 POP_JUMP_IF_FALSE       11 (to 90)
+             68 LOAD_GLOBAL              5 (NULL + pack_in_use)
+             78 LOAD_FAST                3 (exc)
+             80 CALL                     1
+             88 POP_JUMP_IF_TRUE         1 (to 92)
+
+ 98     >>   90 RAISE_VARARGS            0
+
+ 97     >>   92 POP_EXCEPT
+             94 LOAD_CONST               2 (None)
+             96 STORE_FAST               3 (exc)
+             98 DELETE_FAST              3 (exc)
+            100 JUMP_FORWARD             8 (to 118)
+        >>  102 LOAD_CONST               2 (None)
+            104 STORE_FAST               3 (exc)
+            106 DELETE_FAST              3 (exc)
+            108 RERAISE                  1
+
+ 96     >>  110 RERAISE                  0
+        >>  112 COPY                     3
+            114 POP_EXCEPT
+            116 RERAISE                  1
+
+ 99     >>  118 LOAD_GLOBAL              7 (NULL + time)
+            128 LOAD_ATTR                8 (sleep)
+            148 LOAD_FAST                2 (wait)
+            150 CALL                     1
+            158 POP_TOP
+            160 JUMP_BACKWARD           78 (to 6)
+ExceptionTable:
+  14 to 34 -> 46 [1]
+  46 to 62 -> 112 [2] lasti
+  64 to 90 -> 102 [2] lasti
+  102 to 110 -> 112 [2] lasti
+
+======================================================================
+NESTED: remove
+======================================================================
+102           0 RESUME                   0
+
+104           2 NOP
+
+105           4 LOAD_GLOBAL              1 (NULL + os)
+             14 LOAD_ATTR                2 (remove)
+             34 LOAD_FAST                0 (path)
+             36 CALL                     1
+             44 POP_TOP
+             46 RETURN_CONST             1 (None)
+        >>   48 PUSH_EXC_INFO
+
+106          50 LOAD_GLOBAL              4 (PermissionError)
+             60 CHECK_EXC_MATCH
+             62 POP_JUMP_IF_FALSE       79 (to 222)
+             64 STORE_FAST               1 (exc)
+
+107          66 LOAD_GLOBAL              7 (NULL + pack_in_use)
+             76 LOAD_FAST                1 (exc)
+             78 CALL                     1
+             86 POP_JUMP_IF_FALSE        1 (to 90)
+
+108          88 RAISE_VARARGS            0
+
+109     >>   90 LOAD_GLOBAL              1 (NULL + os)
+            100 LOAD_ATTR                8 (chmod)
+            120 LOAD_FAST                0 (path)
+            122 LOAD_GLOBAL             10 (stat)
+            132 LOAD_ATTR               12 (S_IWRITE)
+            152 CALL                     2
+            160 POP_TOP
+
+110         162 LOAD_GLOBAL              1 (NULL + os)
+            172 LOAD_ATTR                2 (remove)
+            192 LOAD_FAST                0 (path)
+            194 CALL                     1
+            202 POP_TOP
+            204 POP_EXCEPT
+            206 LOAD_CONST               1 (None)
+            208 STORE_FAST               1 (exc)
+            210 DELETE_FAST              1 (exc)
+            212 RETURN_CONST             1 (None)
+        >>  214 LOAD_CONST               1 (None)
+            216 STORE_FAST               1 (exc)
+            218 DELETE_FAST              1 (exc)
+            220 RERAISE                  1
+
+106     >>  222 RERAISE                  0
+        >>  224 COPY                     3
+            226 POP_EXCEPT
+            228 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 48 [0]
+  48 to 64 -> 224 [1] lasti
+  66 to 202 -> 214 [1] lasti
+  214 to 222 -> 224 [1] lasti
+
+======================================================================
+NESTED: move
+======================================================================
+113           0 RESUME                   0
+
+116           2 NOP
+
+117           4 LOAD_GLOBAL              1 (NULL + os)
+             14 LOAD_ATTR                2 (replace)
+             34 LOAD_FAST                0 (src)
+             36 LOAD_FAST                1 (dst)
+             38 CALL                     2
+             46 RETURN_VALUE
+        >>   48 PUSH_EXC_INFO
+
+118          50 LOAD_GLOBAL              4 (OSError)
+             60 CHECK_EXC_MATCH
+             62 POP_JUMP_IF_FALSE       40 (to 144)
+             64 STORE_FAST               2 (exc)
+
+119          66 LOAD_FAST                2 (exc)
+             68 LOAD_ATTR                6 (errno)
+             88 LOAD_GLOBAL              6 (errno)
+             98 LOAD_ATTR                8 (EXDEV)
+            118 COMPARE_OP              55 (!=)
+            122 POP_JUMP_IF_FALSE        1 (to 126)
+
+120         124 RAISE_VARARGS            0
+
+119     >>  126 POP_EXCEPT
+            128 LOAD_CONST               1 (None)
+            130 STORE_FAST               2 (exc)
+            132 DELETE_FAST              2 (exc)
+            134 JUMP_FORWARD             8 (to 152)
+        >>  136 LOAD_CONST               1 (None)
+            138 STORE_FAST               2 (exc)
+            140 DELETE_FAST              2 (exc)
+            142 RERAISE                  1
+
+118     >>  144 RERAISE                  0
+        >>  146 COPY                     3
+            148 POP_EXCEPT
+            150 RERAISE                  1
+
+121     >>  152 LOAD_FAST                1 (dst)
+            154 LOAD_CONST               2 ('.part')
+            156 BINARY_OP                0 (+)
+            160 STORE_FAST               3 (half)
+
+122         162 NOP
+
+123         164 LOAD_GLOBAL             11 (NULL + shutil)
+            174 LOAD_ATTR               12 (copy2)
+            194 LOAD_FAST                0 (src)
+            196 LOAD_FAST                3 (half)
+            198 CALL                     2
+            206 POP_TOP
+
+124         208 LOAD_GLOBAL              1 (NULL + os)
+            218 LOAD_ATTR                2 (replace)
+            238 LOAD_FAST                3 (half)
+            240 LOAD_FAST                1 (dst)
+            242 CALL                     2
+            250 POP_TOP
+            252 JUMP_FORWARD            51 (to 356)
+        >>  254 PUSH_EXC_INFO
+
+125         256 LOAD_GLOBAL              4 (OSError)
+            266 CHECK_EXC_MATCH
+            268 POP_JUMP_IF_FALSE       39 (to 348)
+            270 POP_TOP
+
+126         272 NOP
+
+127         274 LOAD_GLOBAL              1 (NULL + os)
+            284 LOAD_ATTR               14 (remove)
+            304 LOAD_FAST                3 (half)
+            306 CALL                     1
+            314 POP_TOP
+
+130         316 RAISE_VARARGS            0
+        >>  318 PUSH_EXC_INFO
+
+128         320 LOAD_GLOBAL              4 (OSError)
+            330 CHECK_EXC_MATCH
+            332 POP_JUMP_IF_FALSE        3 (to 340)
+            334 POP_TOP
+
+129         336 POP_EXCEPT
+
+130         338 RAISE_VARARGS            0
+
+128     >>  340 RERAISE                  0
+        >>  342 COPY                     3
+            344 POP_EXCEPT
+            346 RERAISE                  1
+
+125     >>  348 RERAISE                  0
+        >>  350 COPY                     3
+            352 POP_EXCEPT
+            354 RERAISE                  1
+
+131     >>  356 LOAD_GLOBAL              1 (NULL + os)
+            366 LOAD_ATTR               14 (remove)
+            386 LOAD_FAST                0 (src)
+            388 CALL                     1
+            396 POP_TOP
+            398 RETURN_CONST             1 (None)
+ExceptionTable:
+  4 to 44 -> 48 [0]
+  48 to 64 -> 146 [1] lasti
+  66 to 124 -> 136 [1] lasti
+  136 to 144 -> 146 [1] lasti
+  164 to 250 -> 254 [0]
+  254 to 270 -> 350 [1] lasti
+  274 to 314 -> 318 [1]
+  316 to 316 -> 350 [1] lasti
+  318 to 334 -> 342 [2] lasti
+  336 to 338 -> 350 [1] lasti
+  340 to 340 -> 342 [2] lasti
+  342 to 348 -> 350 [1] lasti
+
+======================================================================
+NESTED: tidy_temp
+======================================================================
+              0 MAKE_CELL                9 (now)
+              2 MAKE_CELL               10 (temp)
+
+141           4 RESUME                   0
+
+145           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('compare',))
+             10 IMPORT_NAME              0 (modmaker.updater)
+             12 IMPORT_FROM              1 (compare)
+             14 STORE_FAST               1 (compare)
+             16 POP_TOP
+
+146          18 LOAD_GLOBAL              5 (NULL + tempfile)
+             28 LOAD_ATTR                6 (gettempdir)
+             48 CALL                     0
+             56 LOAD_GLOBAL              9 (NULL + time)
+             66 LOAD_ATTR                8 (time)
+             86 CALL                     0
+             94 LOAD_CONST               1 (0)
+             96 SWAP                     3
+             98 STORE_DEREF             10 (temp)
+            100 STORE_DEREF              9 (now)
+            102 STORE_FAST               2 (gone)
+
+148         104 LOAD_CONST              13 (('entry', "'os.DirEntry[str]'", 'days', 'float', 'return', 'bool'))
+            106 LOAD_CLOSURE             9 (now)
+            108 BUILD_TUPLE              1
+            110 LOAD_CONST               3 (<code object old at 0x000001EFB8BFDA70, file "modmaker\fserrors.py", line 148>)
+            112 MAKE_FUNCTION           12 (annotations, closure)
+            114 STORE_FAST               3 (old)
+
+152         116 LOAD_CONST              14 (('folder', 'str', 'return', 'list'))
+            118 LOAD_CLOSURE            10 (temp)
+            120 BUILD_TUPLE              1
+            122 LOAD_CONST               4 (<code object rows at 0x000001EFB8731FD0, file "modmaker\fserrors.py", line 152>)
+            124 MAKE_FUNCTION           12 (annotations, closure)
+            126 STORE_FAST               4 (rows)
+
+158         128 PUSH_NULL
+            130 LOAD_FAST                4 (rows)
+            132 CALL                     0
+            140 GET_ITER
+            142 LOAD_FAST_AND_CLEAR      5 (e)
+            144 SWAP                     2
+            146 BUILD_LIST               0
+            148 SWAP                     2
+        >>  150 FOR_ITER                65 (to 284)
+            154 STORE_FAST               5 (e)
+            156 LOAD_FAST                5 (e)
+            158 LOAD_ATTR               11 (NULL|self + is_dir)
+            178 LOAD_CONST               5 (False)
+            180 KW_NAMES                 6 (('follow_symlinks',))
+            182 CALL                     1
+            190 POP_JUMP_IF_TRUE         1 (to 194)
+            192 JUMP_BACKWARD           22 (to 150)
+        >>  194 LOAD_GLOBAL             12 (_OWN_FOLDER)
+            204 LOAD_ATTR               15 (NULL|self + fullmatch)
+            224 LOAD_FAST                5 (e)
+            226 LOAD_ATTR               16 (name)
+            246 CALL                     1
+            254 POP_JUMP_IF_TRUE         1 (to 258)
+            256 JUMP_BACKWARD           54 (to 150)
+        >>  258 PUSH_NULL
+            260 LOAD_FAST                3 (old)
+            262 LOAD_FAST                5 (e)
+            264 LOAD_CONST               7 (1)
+            266 CALL                     2
+            274 POP_JUMP_IF_TRUE         1 (to 278)
+            276 JUMP_BACKWARD           64 (to 150)
+        >>  278 LOAD_FAST                5 (e)
+            280 LIST_APPEND              2
+            282 JUMP_BACKWARD           67 (to 150)
+        >>  284 END_FOR
+            286 STORE_FAST               6 (out)
+            288 STORE_FAST               5 (e)
+
+159         290 LOAD_FAST                6 (out)
+            292 PUSH_NULL
+            294 LOAD_FAST                4 (rows)
+            296 LOAD_CONST               8 ('ModMakerPro-preview-effects')
+            298 CALL                     1
+            306 GET_ITER
+            308 LOAD_FAST_AND_CLEAR      5 (e)
+            310 SWAP                     2
+            312 BUILD_LIST               0
+            314 SWAP                     2
+        >>  316 FOR_ITER                84 (to 488)
+            320 STORE_FAST               5 (e)
+            322 LOAD_FAST                5 (e)
+            324 LOAD_ATTR               16 (name)
+            344 LOAD_ATTR               19 (NULL|self + isdigit)
+            364 CALL                     0
+            372 POP_JUMP_IF_TRUE         1 (to 376)
+            374 JUMP_BACKWARD           30 (to 316)
+        >>  376 LOAD_GLOBAL             21 (NULL + int)
+            386 LOAD_FAST                5 (e)
+            388 LOAD_ATTR               16 (name)
+            408 CALL                     1
+            416 LOAD_GLOBAL             23 (NULL + os)
+            426 LOAD_ATTR               24 (getpid)
+            446 CALL                     0
+            454 COMPARE_OP              55 (!=)
+            458 POP_JUMP_IF_TRUE         1 (to 462)
+            460 JUMP_BACKWARD           73 (to 316)
+        >>  462 PUSH_NULL
+            464 LOAD_FAST                3 (old)
+            466 LOAD_FAST                5 (e)
+            468 LOAD_CONST               7 (1)
+            470 CALL                     2
+            478 POP_JUMP_IF_TRUE         1 (to 482)
+            480 JUMP_BACKWARD           83 (to 316)
+        >>  482 LOAD_FAST                5 (e)
+            484 LIST_APPEND              2
+            486 JUMP_BACKWARD           86 (to 316)
+        >>  488 END_FOR
+            490 SWAP                     2
+            492 STORE_FAST               5 (e)
+            494 BINARY_OP               13 (+=)
+            498 STORE_FAST               6 (out)
+
+160         500 PUSH_NULL
+            502 LOAD_FAST                4 (rows)
+            504 LOAD_CONST               9 ('ModMaker-update')
+            506 CALL                     1
+            514 GET_ITER
+        >>  516 FOR_ITER               109 (to 738)
+            520 STORE_FAST               5 (e)
+
+161         522 LOAD_GLOBAL             26 (_SETUP)
+            532 LOAD_ATTR               15 (NULL|self + fullmatch)
+            552 LOAD_FAST                5 (e)
+            554 LOAD_ATTR               16 (name)
+            574 CALL                     1
+            582 STORE_FAST               7 (setup)
+
+162         584 LOAD_FAST                7 (setup)
+            586 POP_JUMP_IF_TRUE         1 (to 590)
+            588 JUMP_BACKWARD           37 (to 516)
+        >>  590 LOAD_FAST                7 (setup)
+            592 LOAD_ATTR               29 (NULL|self + group)
+            612 LOAD_CONST              10 (3)
+            614 CALL                     1
+            622 POP_JUMP_IF_FALSE       11 (to 646)
+            624 PUSH_NULL
+            626 LOAD_FAST                3 (old)
+            628 LOAD_FAST                5 (e)
+            630 LOAD_CONST               7 (1)
+            632 CALL                     2
+            640 POP_JUMP_IF_TRUE         1 (to 644)
+            642 JUMP_BACKWARD           64 (to 516)
+        >>  644 JUMP_FORWARD            28 (to 702)
+        >>  646 PUSH_NULL
+            648 LOAD_FAST                1 (compare)
+            650 LOAD_FAST                7 (setup)
+            652 LOAD_ATTR               29 (NULL|self + group)
+            672 LOAD_CONST               7 (1)
+            674 CALL                     1
+            682 LOAD_FAST                0 (version)
+            684 CALL                     2
+            692 LOAD_CONST               1 (0)
+            694 COMPARE_OP              26 (<=)
+            698 POP_JUMP_IF_TRUE         1 (to 702)
+            700 JUMP_BACKWARD           93 (to 516)
+
+163     >>  702 LOAD_FAST                6 (out)
+            704 LOAD_ATTR               31 (NULL|self + append)
+            724 LOAD_FAST                5 (e)
+            726 CALL                     1
+            734 POP_TOP
+            736 JUMP_BACKWARD          111 (to 516)
+
+160     >>  738 END_FOR
+
+164         740 LOAD_CONST              11 (('modmaker-primary-dds', 'modmaker-flipbook-dds'))
+            742 GET_ITER
+        >>  744 FOR_ITER                69 (to 886)
+            748 STORE_FAST               8 (folder)
+
+165         750 LOAD_FAST                6 (out)
+            752 PUSH_NULL
+            754 LOAD_FAST                4 (rows)
+            756 LOAD_FAST                8 (folder)
+            758 CALL                     1
+            766 GET_ITER
+            768 LOAD_FAST_AND_CLEAR      5 (e)
+            770 SWAP                     2
+            772 BUILD_LIST               0
+            774 SWAP                     2
+        >>  776 FOR_ITER                46 (to 872)
+            780 STORE_FAST               5 (e)
+            782 LOAD_GLOBAL             32 (_READY_PICTURE)
+            792 LOAD_ATTR               15 (NULL|self + fullmatch)
+            812 LOAD_FAST                5 (e)
+            814 LOAD_ATTR               16 (name)
+            834 CALL                     1
+            842 POP_JUMP_IF_TRUE         1 (to 846)
+            844 JUMP_BACKWARD           35 (to 776)
+        >>  846 PUSH_NULL
+            848 LOAD_FAST                3 (old)
+            850 LOAD_FAST                5 (e)
+            852 LOAD_CONST              12 (30)
+            854 CALL                     2
+            862 POP_JUMP_IF_TRUE         1 (to 866)
+            864 JUMP_BACKWARD           45 (to 776)
+        >>  866 LOAD_FAST                5 (e)
+            868 LIST_APPEND              2
+            870 JUMP_BACKWARD           48 (to 776)
+        >>  872 END_FOR
+            874 SWAP                     2
+            876 STORE_FAST               5 (e)
+            878 BINARY_OP               13 (+=)
+            882 STORE_FAST               6 (out)
+            884 JUMP_BACKWARD           71 (to 744)
+
+164     >>  886 END_FOR
+
+166         888 LOAD_FAST                6 (out)
+            890 GET_ITER
+        >>  892 FOR_ITER                88 (to 1072)
+            896 STORE_FAST               5 (e)
+
+167         898 NOP
+
+168         900 LOAD_FAST                5 (e)
+            902 LOAD_ATTR               11 (NULL|self + is_dir)
+            922 LOAD_CONST               5 (False)
+            924 KW_NAMES                 6 (('follow_symlinks',))
+            926 CALL                     1
+            934 POP_JUMP_IF_FALSE       31 (to 998)
+            936 LOAD_GLOBAL             35 (NULL + shutil)
+            946 LOAD_ATTR               36 (rmtree)
+            966 LOAD_FAST                5 (e)
+            968 LOAD_ATTR               38 (path)
+            988 CALL                     1
+            996 JUMP_FORWARD            30 (to 1058)
+        >>  998 LOAD_GLOBAL             23 (NULL + os)
+           1008 LOAD_ATTR               40 (remove)
+           1028 LOAD_FAST                5 (e)
+           1030 LOAD_ATTR               38 (path)
+           1050 CALL                     1
+        >> 1058 POP_TOP
+
+169        1060 LOAD_FAST                2 (gone)
+           1062 LOAD_CONST               7 (1)
+           1064 BINARY_OP               13 (+=)
+           1068 STORE_FAST               2 (gone)
+           1070 JUMP_BACKWARD           90 (to 892)
+
+166     >> 1072 END_FOR
+
+172        1074 LOAD_FAST                2 (gone)
+           1076 RETURN_VALUE
+        >> 1078 SWAP                     2
+           1080 POP_TOP
+
+158        1082 SWAP                     2
+           1084 STORE_FAST               5 (e)
+           1086 RERAISE                  0
+        >> 1088 SWAP                     2
+           1090 POP_TOP
+
+159        1092 SWAP                     2
+           1094 STORE_FAST               5 (e)
+           1096 RERAISE                  0
+        >> 1098 SWAP                     2
+           1100 POP_TOP
+
+165        1102 SWAP                     2
+           1104 STORE_FAST               5 (e)
+           1106 RERAISE                  0
+        >> 1108 PUSH_EXC_INFO
+
+170        1110 LOAD_GLOBAL             42 (OSError)
+           1120 CHECK_EXC_MATCH
+           1122 POP_JUMP_IF_FALSE        3 (to 1130)
+           1124 POP_TOP
+
+171        1126 POP_EXCEPT
+           1128 JUMP_BACKWARD          119 (to 892)
+
+170     >> 1130 RERAISE                  0
+        >> 1132 COPY                     3
+           1134 POP_EXCEPT
+           1136 RERAISE                  1
+ExceptionTable:
+  146 to 190 -> 1078 [2]
+  194 to 254 -> 1078 [2]
+  258 to 274 -> 1078 [2]
+  278 to 284 -> 1078 [2]
+  312 to 372 -> 1088 [3]
+  376 to 458 -> 1088 [3]
+  462 to 478 -> 1088 [3]
+  482 to 488 -> 1088 [3]
+  772 to 842 -> 1098 [4]
+  846 to 862 -> 1098 [4]
+  866 to 872 -> 1098 [4]
+  900 to 1068 -> 1108 [1]
+  1108 to 1124 -> 1132 [2] lasti
+  1130 to 1130 -> 1132 [2] lasti
+
+Disassembly of <code object old at 0x000001EFB8BFDA70, file "modmaker\fserrors.py", line 148>:
+              0 COPY_FREE_VARS           1
+
+148           2 RESUME                   0
+
+149           4 LOAD_FAST                0 (entry)
+              6 LOAD_ATTR                1 (NULL|self + stat)
+             26 LOAD_CONST               1 (False)
+             28 KW_NAMES                 2 (('follow_symlinks',))
+             30 CALL                     1
+             38 STORE_FAST               2 (at)
+
+150          40 LOAD_DEREF               3 (now)
+             42 LOAD_GLOBAL              3 (NULL + max)
+             52 LOAD_FAST                2 (at)
+             54 LOAD_ATTR                4 (st_mtime)
+             74 LOAD_FAST                2 (at)
+             76 LOAD_ATTR                6 (st_ctime)
+             96 CALL                     2
+            104 BINARY_OP               10 (-)
+            108 LOAD_FAST                1 (days)
+            110 LOAD_GLOBAL              8 (_DAY)
+            120 BINARY_OP                5 (*)
+            124 COMPARE_OP              68 (>)
+            128 RETURN_VALUE
+
+Disassembly of <code object rows at 0x000001EFB8731FD0, file "modmaker\fserrors.py", line 152>:
+              0 COPY_FREE_VARS           1
+
+152           2 RESUME                   0
+
+153           4 NOP
+
+154           6 LOAD_GLOBAL              1 (NULL + list)
+             16 LOAD_GLOBAL              3 (NULL + os)
+             26 LOAD_ATTR                4 (scandir)
+             46 LOAD_GLOBAL              3 (NULL + os)
+             56 LOAD_ATTR                6 (path)
+             76 LOAD_ATTR                8 (join)
+             96 LOAD_DEREF               1 (temp)
+             98 BUILD_LIST               1
+            100 LOAD_FAST                0 (folder)
+            102 LIST_EXTEND              1
+            104 CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+            106 CALL_FUNCTION_EX         0
+            108 CALL                     1
+            116 CALL                     1
+            124 RETURN_VALUE
+        >>  126 PUSH_EXC_INFO
+
+155         128 LOAD_GLOBAL             10 (OSError)
+            138 CHECK_EXC_MATCH
+            140 POP_JUMP_IF_FALSE        5 (to 152)
+            142 POP_TOP
+
+156         144 BUILD_LIST               0
+            146 SWAP                     2
+            148 POP_EXCEPT
+            150 RETURN_VALUE
+
+155     >>  152 RERAISE                  0
+        >>  154 COPY                     3
+            156 POP_EXCEPT
+            158 RERAISE                  1
+ExceptionTable:
+  6 to 122 -> 126 [0]
+  126 to 146 -> 154 [1] lasti
+  152 to 152 -> 154 [1] lasti
+
+======================================================================
+NESTED: tidy_temp.tidy_temp.<locals>.old
+======================================================================
+              0 COPY_FREE_VARS           1
+
+148           2 RESUME                   0
+
+149           4 LOAD_FAST                0 (entry)
+              6 LOAD_ATTR                1 (NULL|self + stat)
+             26 LOAD_CONST               1 (False)
+             28 KW_NAMES                 2 (('follow_symlinks',))
+             30 CALL                     1
+             38 STORE_FAST               2 (at)
+
+150          40 LOAD_DEREF               3 (now)
+             42 LOAD_GLOBAL              3 (NULL + max)
+             52 LOAD_FAST                2 (at)
+             54 LOAD_ATTR                4 (st_mtime)
+             74 LOAD_FAST                2 (at)
+             76 LOAD_ATTR                6 (st_ctime)
+             96 CALL                     2
+            104 BINARY_OP               10 (-)
+            108 LOAD_FAST                1 (days)
+            110 LOAD_GLOBAL              8 (_DAY)
+            120 BINARY_OP                5 (*)
+            124 COMPARE_OP              68 (>)
+            128 RETURN_VALUE
+
+======================================================================
+NESTED: tidy_temp.tidy_temp.<locals>.rows
+======================================================================
+              0 COPY_FREE_VARS           1
+
+152           2 RESUME                   0
+
+153           4 NOP
+
+154           6 LOAD_GLOBAL              1 (NULL + list)
+             16 LOAD_GLOBAL              3 (NULL + os)
+             26 LOAD_ATTR                4 (scandir)
+             46 LOAD_GLOBAL              3 (NULL + os)
+             56 LOAD_ATTR                6 (path)
+             76 LOAD_ATTR                8 (join)
+             96 LOAD_DEREF               1 (temp)
+             98 BUILD_LIST               1
+            100 LOAD_FAST                0 (folder)
+            102 LIST_EXTEND              1
+            104 CALL_INTRINSIC_1         6 (INTRINSIC_LIST_TO_TUPLE)
+            106 CALL_FUNCTION_EX         0
+            108 CALL                     1
+            116 CALL                     1
+            124 RETURN_VALUE
+        >>  126 PUSH_EXC_INFO
+
+155         128 LOAD_GLOBAL             10 (OSError)
+            138 CHECK_EXC_MATCH
+            140 POP_JUMP_IF_FALSE        5 (to 152)
+            142 POP_TOP
+
+156         144 BUILD_LIST               0
+            146 SWAP                     2
+            148 POP_EXCEPT
+            150 RETURN_VALUE
+
+155     >>  152 RERAISE                  0
+        >>  154 COPY                     3
+            156 POP_EXCEPT
+            158 RERAISE                  1
+ExceptionTable:
+  6 to 122 -> 126 [0]
+  126 to 146 -> 154 [1] lasti
+  152 to 152 -> 154 [1] lasti
+
+======================================================================
+NESTED: _existing_parent
+======================================================================
+175           0 RESUME                   0
+
+176           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + abspath)
+             52 LOAD_FAST                0 (path)
+             54 CALL                     1
+             62 STORE_FAST               1 (p)
+
+177          64 LOAD_FAST                1 (p)
+             66 POP_JUMP_IF_FALSE      106 (to 280)
+             68 LOAD_GLOBAL              0 (os)
+             78 LOAD_ATTR                2 (path)
+             98 LOAD_ATTR                7 (NULL|self + isdir)
+            118 LOAD_FAST                1 (p)
+            120 CALL                     1
+            128 POP_JUMP_IF_TRUE        75 (to 280)
+
+178     >>  130 LOAD_GLOBAL              0 (os)
+            140 LOAD_ATTR                2 (path)
+            160 LOAD_ATTR                9 (NULL|self + dirname)
+            180 LOAD_FAST                1 (p)
+            182 CALL                     1
+            190 STORE_FAST               2 (parent)
+
+179         192 LOAD_FAST                2 (parent)
+            194 LOAD_FAST                1 (p)
+            196 COMPARE_OP              40 (==)
+            200 POP_JUMP_IF_FALSE        3 (to 208)
+
+180         202 NOP
+
+182         204 LOAD_FAST                1 (p)
+            206 RETURN_VALUE
+
+181     >>  208 LOAD_FAST                2 (parent)
+            210 STORE_FAST               1 (p)
+
+177         212 LOAD_FAST                1 (p)
+            214 POP_JUMP_IF_FALSE       32 (to 280)
+            216 LOAD_GLOBAL              0 (os)
+            226 LOAD_ATTR                2 (path)
+            246 LOAD_ATTR                7 (NULL|self + isdir)
+            266 LOAD_FAST                1 (p)
+            268 CALL                     1
+            276 POP_JUMP_IF_TRUE         1 (to 280)
+            278 JUMP_BACKWARD           75 (to 130)
+
+182     >>  280 LOAD_FAST                1 (p)
+            282 RETURN_VALUE
+
+======================================================================
+NESTED: check_folder
+======================================================================
+185           0 RESUME                   0
+
+188           2 LOAD_GLOBAL              1 (NULL + _existing_parent)
+             12 LOAD_FAST                0 (path)
+             14 CALL                     1
+             22 STORE_FAST               2 (base)
+
+189          24 LOAD_FAST                2 (base)
+             26 POP_JUMP_IF_FALSE       31 (to 90)
+             28 LOAD_GLOBAL              2 (os)
+             38 LOAD_ATTR                4 (path)
+             58 LOAD_ATTR                7 (NULL|self + isdir)
+             78 LOAD_FAST                2 (base)
+             80 CALL                     1
+             88 POP_JUMP_IF_TRUE         1 (to 92)
+
+190     >>   90 RETURN_CONST             1 ('no_write_access')
+
+191     >>   92 NOP
+
+192          94 LOAD_GLOBAL              9 (NULL + shutil)
+            104 LOAD_ATTR               10 (disk_usage)
+            124 LOAD_FAST                2 (base)
+            126 CALL                     1
+            134 LOAD_ATTR               12 (free)
+            154 LOAD_FAST                1 (need_bytes)
+            156 COMPARE_OP               2 (<)
+            160 POP_JUMP_IF_FALSE        1 (to 164)
+
+193         162 RETURN_CONST             2 ('disk_full')
+
+192     >>  164 NOP
+
+196     >>  166 LOAD_GLOBAL              2 (os)
+            176 LOAD_ATTR                4 (path)
+            196 LOAD_ATTR               17 (NULL|self + join)
+            216 LOAD_FAST                2 (base)
+            218 LOAD_CONST               3 ('.mm-write-test-')
+            220 LOAD_GLOBAL             19 (NULL + uuid)
+            230 LOAD_ATTR               20 (uuid4)
+            250 CALL                     0
+            258 LOAD_ATTR               22 (hex)
+            278 LOAD_CONST               4 (None)
+            280 LOAD_CONST               5 (8)
+            282 BINARY_SLICE
+            284 FORMAT_VALUE             0
+            286 BUILD_STRING             2
+            288 CALL                     2
+            296 STORE_FAST               3 (probe)
+
+197         298 NOP
+
+198         300 LOAD_GLOBAL             25 (NULL + open)
+            310 LOAD_FAST                3 (probe)
+            312 LOAD_CONST               6 ('wb')
+            314 CALL                     2
+            322 BEFORE_WITH
+            324 STORE_FAST               4 (f)
+
+199         326 LOAD_FAST                4 (f)
+            328 LOAD_ATTR               27 (NULL|self + write)
+            348 LOAD_CONST               7 (b'ok')
+            350 CALL                     1
+            358 POP_TOP
+
+198         360 LOAD_CONST               4 (None)
+            362 LOAD_CONST               4 (None)
+            364 LOAD_CONST               4 (None)
+            366 CALL                     2
+            374 POP_TOP
+
+203     >>  376 NOP
+
+204         378 LOAD_GLOBAL              3 (NULL + os)
+            388 LOAD_ATTR               30 (remove)
+            408 LOAD_FAST                3 (probe)
+            410 CALL                     1
+            418 POP_TOP
+
+207         420 RETURN_CONST             4 (None)
+        >>  422 PUSH_EXC_INFO
+
+194         424 LOAD_GLOBAL             14 (OSError)
+            434 CHECK_EXC_MATCH
+            436 POP_JUMP_IF_FALSE        3 (to 444)
+            438 POP_TOP
+
+195         440 POP_EXCEPT
+            442 JUMP_BACKWARD          139 (to 166)
+
+194     >>  444 RERAISE                  0
+        >>  446 COPY                     3
+            448 POP_EXCEPT
+            450 RERAISE                  1
+
+198     >>  452 PUSH_EXC_INFO
+            454 WITH_EXCEPT_START
+            456 POP_JUMP_IF_TRUE         1 (to 460)
+            458 RERAISE                  2
+        >>  460 POP_TOP
+            462 POP_EXCEPT
+            464 POP_TOP
+            466 POP_TOP
+            468 JUMP_BACKWARD           47 (to 376)
+        >>  470 COPY                     3
+            472 POP_EXCEPT
+            474 RERAISE                  1
+        >>  476 PUSH_EXC_INFO
+
+200         478 LOAD_GLOBAL             14 (OSError)
+            488 CHECK_EXC_MATCH
+            490 POP_JUMP_IF_FALSE       62 (to 616)
+            492 STORE_FAST               5 (exc)
+
+201         494 LOAD_GLOBAL             29 (NULL + classify)
+            504 LOAD_FAST                5 (exc)
+            506 CALL                     1
+            514 COPY                     1
+            516 POP_JUMP_IF_TRUE         2 (to 522)
+            518 POP_TOP
+            520 LOAD_CONST               1 ('no_write_access')
+        >>  522 SWAP                     2
+            524 POP_EXCEPT
+            526 LOAD_CONST               4 (None)
+            528 STORE_FAST               5 (exc)
+            530 DELETE_FAST              5 (exc)
+
+203         532 NOP
+
+204         534 LOAD_GLOBAL              3 (NULL + os)
+            544 LOAD_ATTR               30 (remove)
+            564 LOAD_FAST                3 (probe)
+            566 CALL                     1
+            574 POP_TOP
+            576 RETURN_VALUE
+        >>  578 PUSH_EXC_INFO
+
+205         580 LOAD_GLOBAL             14 (OSError)
+            590 CHECK_EXC_MATCH
+            592 POP_JUMP_IF_FALSE        3 (to 600)
+            594 POP_TOP
+
+206         596 POP_EXCEPT
+            598 RETURN_VALUE
+
+205     >>  600 RERAISE                  0
+        >>  602 COPY                     3
+            604 POP_EXCEPT
+            606 RERAISE                  1
+        >>  608 LOAD_CONST               4 (None)
+            610 STORE_FAST               5 (exc)
+            612 DELETE_FAST              5 (exc)
+            614 RERAISE                  1
+
+200     >>  616 RERAISE                  0
+        >>  618 COPY                     3
+            620 POP_EXCEPT
+            622 RERAISE                  1
+        >>  624 PUSH_EXC_INFO
+
+205         626 LOAD_GLOBAL             14 (OSError)
+            636 CHECK_EXC_MATCH
+            638 POP_JUMP_IF_FALSE        3 (to 646)
+            640 POP_TOP
+
+206         642 POP_EXCEPT
+
+207         644 RETURN_CONST             4 (None)
+
+205     >>  646 RERAISE                  0
+        >>  648 COPY                     3
+            650 POP_EXCEPT
+            652 RERAISE                  1
+        >>  654 PUSH_EXC_INFO
+
+203         656 NOP
+
+204         658 LOAD_GLOBAL              3 (NULL + os)
+            668 LOAD_ATTR               30 (remove)
+            688 LOAD_FAST                3 (probe)
+            690 CALL                     1
+            698 POP_TOP
+            700 RERAISE                  0
+        >>  702 PUSH_EXC_INFO
+
+205         704 LOAD_GLOBAL             14 (OSError)
+            714 CHECK_EXC_MATCH
+            716 POP_JUMP_IF_FALSE        3 (to 724)
+            718 POP_TOP
+
+206         720 POP_EXCEPT
+            722 RERAISE                  0
+
+205     >>  724 RERAISE                  0
+        >>  726 COPY                     3
+            728 POP_EXCEPT
+            730 RERAISE                  1
+        >>  732 COPY                     3
+            734 POP_EXCEPT
+            736 RERAISE                  1
+ExceptionTable:
+  94 to 160 -> 422 [0]
+  300 to 322 -> 476 [0]
+  324 to 358 -> 452 [1] lasti
+  360 to 374 -> 476 [0]
+  378 to 418 -> 624 [0]
+  422 to 438 -> 446 [1] lasti
+  444 to 444 -> 446 [1] lasti
+  452 to 460 -> 470 [3] lasti
+  462 to 474 -> 476 [0]
+  476 to 492 -> 618 [1] lasti
+  494 to 520 -> 608 [1] lasti
+  522 to 522 -> 618 [1] lasti
+  524 to 530 -> 654 [0]
+  534 to 574 -> 578 [1]
+  578 to 594 -> 602 [2] lasti
+  600 to 600 -> 602 [2] lasti
+  608 to 616 -> 618 [1] lasti
+  618 to 622 -> 654 [0]
+  624 to 640 -> 648 [1] lasti
+  646 to 646 -> 648 [1] lasti
+  654 to 654 -> 732 [1] lasti
+  658 to 698 -> 702 [2]
+  700 to 700 -> 732 [1] lasti
+  702 to 718 -> 726 [3] lasti
+  720 to 722 -> 732 [1] lasti
+  724 to 724 -> 726 [3] lasti
+  726 to 730 -> 732 [1] lasti
+
+======================================================================
+NESTED: result
+======================================================================
+210           0 RESUME                   0
+
+211           2 LOAD_CONST               1 (False)
+              4 LOAD_FAST                0 (code)
+              6 LOAD_GLOBAL              0 (COPY)
+             16 LOAD_FAST                0 (code)
+             18 BINARY_SUBSCR
+             22 LOAD_GLOBAL              0 (COPY)
+             32 LOAD_FAST                0 (code)
+             34 BINARY_SUBSCR
+             38 LOAD_CONST               2 (('ok', 'code', 'message', 'error'))
+             40 BUILD_CONST_KEY_MAP      4
+             42 LOAD_FAST                1 (extra)
+             44 POP_JUMP_IF_FALSE        5 (to 56)
+             46 LOAD_CONST               3 ('detail')
+             48 LOAD_FAST                1 (extra)
+             50 BUILD_MAP                1
+             52 DICT_UPDATE              1
+             54 RETURN_VALUE
+        >>   56 BUILD_MAP                0
+             58 DICT_UPDATE              1
+             60 RETURN_VALUE
+
+======================================================================
+NESTED: packs_result
+======================================================================
+214           0 RESUME                   0
+
+216           2 LOAD_GLOBAL              1 (NULL + result)
+             12 LOAD_FAST                0 (code)
+             14 LOAD_FAST                1 (extra)
+             16 CALL                     2
+             24 STORE_FAST               2 (out)
+
+217          26 LOAD_GLOBAL              2 (PACKS_COPY)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_FAST                0 (code)
+             58 CALL                     1
+             66 STORE_FAST               3 (text)
+
+218          68 LOAD_FAST                3 (text)
+             70 POP_JUMP_IF_FALSE       14 (to 100)
+             72 LOAD_GLOBAL              7 (NULL + dict)
+             82 LOAD_FAST                2 (out)
+             84 LOAD_FAST                3 (text)
+             86 LOAD_FAST                3 (text)
+             88 KW_NAMES                 1 (('message', 'error'))
+             90 CALL                     3
+             98 RETURN_VALUE
+        >>  100 LOAD_FAST                2 (out)
+            102 RETURN_VALUE

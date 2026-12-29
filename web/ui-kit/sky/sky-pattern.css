@@ -1,0 +1,22 @@
+/* 1.7.6 Sky pattern card (sky-pattern.js). Scoped to #sky-pattern; the Sky tab's own .lcard / .range / .seg / .cbx look.
+   The chosen tile, drop-over, focus ring and links use the brand orange #f97316 (the app's --accent is grey). */
+#sky-pattern{--spat-or:#f97316}
+#sky-pattern .spat-g{margin-top:2px}
+#sky-pattern .spat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+#sky-pattern .spat-t{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0;padding:4px;border:0;border-radius:10px;background:transparent;color:var(--text-2);font:inherit;font-size:11.5px;font-weight:650;cursor:pointer;box-shadow:inset 0 0 0 1px var(--edge)}
+#sky-pattern .spat-t span{text-align:center;line-height:1.2;white-space:normal;overflow-wrap:break-word;text-wrap:balance}
+#sky-pattern .spat-t:hover{background:var(--raise)}
+#sky-pattern .spat-t:focus-visible{outline:2px solid var(--spat-or);outline-offset:1px}
+#sky-pattern .spat-t.on{color:var(--text);box-shadow:inset 0 0 0 2px var(--spat-or);background:rgba(249,115,22,.10)}
+#sky-pattern .spat-th,#sky-pattern .spat-none{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:6px;background:#03050e}
+#sky-pattern .spat-none{background:linear-gradient(180deg,#03050e,#141c34);position:relative}
+#sky-pattern .spat-none::after{content:"";position:absolute;left:18%;right:18%;top:50%;height:1.5px;background:var(--dim);transform:rotate(-24deg)}
+#sky-pattern .spat-drop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px;border-radius:10px;color:var(--text-2);font-size:12px;box-shadow:inset 0 0 0 1.5px var(--edge);background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.02) 6px 12px)}
+#sky-pattern .spat-drop.over{box-shadow:inset 0 0 0 2px var(--spat-or);background-color:rgba(249,115,22,.08)}
+#sky-pattern .spat-drop:focus-visible{outline:2px solid var(--spat-or);outline-offset:1px}
+#sky-pattern .spat-file{flex-basis:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+#sky-pattern .spat-err{display:flex;align-items:flex-start;gap:8px}
+#sky-pattern .spat-err .sub{flex:1;user-select:text;-webkit-user-select:text}
+#sky-pattern .seg{display:flex;flex-wrap:wrap}
+#sky-pattern .seg button{flex:1 1 auto;min-width:56px}
+#sky-pattern .link{background:none;border:0;padding:0;color:var(--spat-or);font:inherit;font-weight:650;cursor:pointer;text-decoration:underline}

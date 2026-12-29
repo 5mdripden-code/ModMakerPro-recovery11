@@ -1,0 +1,734 @@
+"""One export at a time.
+
+The bridge holds this while a pack is building. ``release`` clears it on success,
+on failure, and when the finish callback never runs. A finish from an older
+export does not clear the export that replaced it.
+
+1.7 (M2): the slot also remembers when it was taken and which worker thread builds the
+pack, so a lock whose worker is gone (the finish never ran) can be found and cleared
+instead of answering "busy" to every later click.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('One export at a time.\n\nThe bridge holds this while a pack is building. ``release`` clears it on success,\non failure, and when the finish callback never runs. A finish from an older\nexport does not clear the export that replaced it.\n\n1.7 (M2): the slot also remembers when it was taken and which worker thread builds the\npack, so a lock whose worker is gone (the finish never ran) can be found and cleared\ninstead of answering "busy" to every later click.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 11           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 13          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (threading)
+             24 STORE_NAME               3 (threading)
+
+ 14          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               3 (None)
+             30 IMPORT_NAME              4 (time)
+             32 STORE_NAME               4 (time)
+
+ 15          34 LOAD_CONST               1 (0)
+             36 LOAD_CONST               4 (('Optional',))
+             38 IMPORT_NAME              5 (typing)
+             40 IMPORT_FROM              6 (Optional)
+             42 STORE_NAME               6 (Optional)
+             44 POP_TOP
+
+ 17          46 LOAD_CONST               5 (900)
+             48 STORE_NAME               7 (STALE_AFTER_S)
+
+ 18          50 LOAD_CONST               6 (2.0)
+             52 STORE_NAME               8 (DEAD_WORKER_GRACE_S)
+
+ 21          54 PUSH_NULL
+             56 LOAD_BUILD_CLASS
+             58 LOAD_CONST               7 (<code object ExportSlot at 0x000001EFB8C59830, file "modmaker\export_slot.py", line 21>)
+             60 MAKE_FUNCTION            0
+             62 LOAD_CONST               8 ('ExportSlot')
+             64 CALL                     2
+             72 STORE_NAME               9 (ExportSlot)
+             74 RETURN_CONST             3 (None)
+
+Disassembly of <code object ExportSlot at 0x000001EFB8C59830, file "modmaker\export_slot.py", line 21>:
+ 21           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ExportSlot')
+              8 STORE_NAME               2 (__qualname__)
+
+ 22          10 LOAD_CONST               8 (('return', 'None'))
+             12 LOAD_CONST               1 (<code object __init__ at 0x000001EFB8C03770, file "modmaker\export_slot.py", line 22>)
+             14 MAKE_FUNCTION            4 (annotations)
+             16 STORE_NAME               3 (__init__)
+
+ 29          18 LOAD_CONST               9 (('return', 'int'))
+             20 LOAD_CONST               2 (<code object claim at 0x000001EFB8731FD0, file "modmaker\export_slot.py", line 29>)
+             22 MAKE_FUNCTION            4 (annotations)
+             24 STORE_NAME               4 (claim)
+
+ 37          26 LOAD_CONST              10 (('token', 'int', 'return', 'bool'))
+             28 LOAD_CONST               3 (<code object release at 0x000001EFB8C4C030, file "modmaker\export_slot.py", line 37>)
+             30 MAKE_FUNCTION            4 (annotations)
+             32 STORE_NAME               5 (release)
+
+ 45          34 LOAD_CONST              11 (('token', 'int', 'thread', 'Optional[threading.Thread]', 'return', 'None'))
+             36 LOAD_CONST               4 (<code object attach at 0x000001EFB8BB3CF0, file "modmaker\export_slot.py", line 45>)
+             38 MAKE_FUNCTION            4 (annotations)
+             40 STORE_NAME               6 (attach)
+
+ 50          42 LOAD_CONST              12 (('return', 'bool'))
+             44 LOAD_CONST               5 (<code object building at 0x000001EFB87734B0, file "modmaker\export_slot.py", line 50>)
+             46 MAKE_FUNCTION            4 (annotations)
+             48 STORE_NAME               7 (building)
+
+ 55          50 LOAD_CONST              13 ((None,))
+             52 LOAD_CONST              14 (('now', 'Optional[float]', 'return', 'bool'))
+             54 LOAD_CONST               7 (<code object stale at 0x000001EFB870E470, file "modmaker\export_slot.py", line 55>)
+             56 MAKE_FUNCTION            5 (defaults, annotations)
+             58 STORE_NAME               8 (stale)
+             60 RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8C03770, file "modmaker\export_slot.py", line 22>:
+ 22           0 RESUME                   0
+
+ 23           2 LOAD_CONST               1 (False)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (busy)
+
+ 24          16 LOAD_CONST               2 (0)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (token)
+
+ 25          30 LOAD_CONST               3 (0.0)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (since)
+
+ 26          44 LOAD_CONST               0 (None)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (thread)
+
+ 27          58 LOAD_CONST               3 (0.0)
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (_dead_at)
+             72 RETURN_CONST             0 (None)
+
+Disassembly of <code object claim at 0x000001EFB8731FD0, file "modmaker\export_slot.py", line 29>:
+ 29           0 RESUME                   0
+
+ 30           2 LOAD_FAST                0 (self)
+              4 COPY                     1
+              6 LOAD_ATTR                0 (token)
+             26 LOAD_CONST               1 (1)
+             28 BINARY_OP               13 (+=)
+             32 SWAP                     2
+             34 STORE_ATTR               0 (token)
+
+ 31          44 LOAD_CONST               2 (True)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               1 (busy)
+
+ 32          58 LOAD_GLOBAL              5 (NULL + time)
+             68 LOAD_ATTR                6 (monotonic)
+             88 CALL                     0
+             96 LOAD_FAST                0 (self)
+             98 STORE_ATTR               4 (since)
+
+ 33         108 LOAD_CONST               0 (None)
+            110 LOAD_FAST                0 (self)
+            112 STORE_ATTR               5 (thread)
+
+ 34         122 LOAD_CONST               3 (0.0)
+            124 LOAD_FAST                0 (self)
+            126 STORE_ATTR               6 (_dead_at)
+
+ 35         136 LOAD_FAST                0 (self)
+            138 LOAD_ATTR                0 (token)
+            158 RETURN_VALUE
+
+Disassembly of <code object release at 0x000001EFB8C4C030, file "modmaker\export_slot.py", line 37>:
+ 37           0 RESUME                   0
+
+ 39           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (busy)
+             24 POP_JUMP_IF_FALSE       24 (to 74)
+             26 LOAD_GLOBAL              3 (NULL + int)
+             36 LOAD_FAST                1 (token)
+             38 CALL                     1
+             46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                4 (token)
+             68 COMPARE_OP              55 (!=)
+             72 POP_JUMP_IF_FALSE        1 (to 76)
+
+ 40     >>   74 RETURN_CONST             1 (False)
+
+ 41     >>   76 LOAD_CONST               1 (False)
+             78 LOAD_FAST                0 (self)
+             80 STORE_ATTR               0 (busy)
+
+ 42          90 LOAD_CONST               2 (None)
+             92 LOAD_FAST                0 (self)
+             94 STORE_ATTR               3 (thread)
+
+ 43         104 RETURN_CONST             3 (True)
+
+Disassembly of <code object attach at 0x000001EFB8BB3CF0, file "modmaker\export_slot.py", line 45>:
+ 45           0 RESUME                   0
+
+ 47           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (busy)
+             24 POP_JUMP_IF_FALSE       33 (to 92)
+             26 LOAD_GLOBAL              3 (NULL + int)
+             36 LOAD_FAST                1 (token)
+             38 CALL                     1
+             46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                4 (token)
+             68 COMPARE_OP              40 (==)
+             72 POP_JUMP_IF_FALSE        8 (to 90)
+
+ 48          74 LOAD_FAST                2 (thread)
+             76 LOAD_FAST                0 (self)
+             78 STORE_ATTR               3 (thread)
+             88 RETURN_CONST             1 (None)
+
+ 47     >>   90 RETURN_CONST             1 (None)
+        >>   92 RETURN_CONST             1 (None)
+
+Disassembly of <code object building at 0x000001EFB87734B0, file "modmaker\export_slot.py", line 50>:
+ 50           0 RESUME                   0
+
+ 52           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (thread)
+             24 STORE_FAST               1 (t)
+
+ 53          26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                2 (busy)
+             48 COPY                     1
+             50 POP_JUMP_IF_FALSE       64 (to 180)
+             52 POP_TOP
+             54 LOAD_FAST                1 (t)
+             56 LOAD_CONST               1 (None)
+             58 IS_OP                    0
+             60 COPY                     1
+             62 POP_JUMP_IF_TRUE        16 (to 96)
+             64 POP_TOP
+             66 LOAD_FAST                1 (t)
+             68 LOAD_ATTR                5 (NULL|self + is_alive)
+             88 CALL                     0
+        >>   96 COPY                     1
+             98 POP_JUMP_IF_FALSE       40 (to 180)
+            100 POP_TOP
+            102 LOAD_GLOBAL              7 (NULL + time)
+            112 LOAD_ATTR                8 (monotonic)
+            132 CALL                     0
+            140 LOAD_FAST                0 (self)
+            142 LOAD_ATTR               10 (since)
+            162 BINARY_OP               10 (-)
+            166 LOAD_GLOBAL             12 (STALE_AFTER_S)
+            176 COMPARE_OP               2 (<)
+        >>  180 RETURN_VALUE
+
+Disassembly of <code object stale at 0x000001EFB870E470, file "modmaker\export_slot.py", line 55>:
+ 55           0 RESUME                   0
+
+ 58           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (busy)
+             24 POP_JUMP_IF_TRUE         1 (to 28)
+
+ 59          26 RETURN_CONST             1 (False)
+
+ 60     >>   28 LOAD_FAST                1 (now)
+             30 POP_JUMP_IF_NOT_NONE    20 (to 72)
+             32 LOAD_GLOBAL              3 (NULL + time)
+             42 LOAD_ATTR                4 (monotonic)
+             62 CALL                     0
+             70 JUMP_FORWARD             1 (to 74)
+        >>   72 LOAD_FAST                1 (now)
+        >>   74 STORE_FAST               1 (now)
+
+ 61          76 LOAD_FAST                1 (now)
+             78 LOAD_FAST                0 (self)
+             80 LOAD_ATTR                6 (since)
+            100 BINARY_OP               10 (-)
+            104 LOAD_GLOBAL              8 (STALE_AFTER_S)
+            114 COMPARE_OP              92 (>=)
+            118 POP_JUMP_IF_FALSE        1 (to 122)
+
+ 62         120 RETURN_CONST             2 (True)
+
+ 63     >>  122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR               10 (thread)
+            144 STORE_FAST               2 (t)
+
+ 64         146 LOAD_FAST                2 (t)
+            148 POP_JUMP_IF_NONE        57 (to 264)
+            150 LOAD_FAST                2 (t)
+            152 LOAD_ATTR               13 (NULL|self + is_alive)
+            172 CALL                     0
+            180 POP_JUMP_IF_TRUE        41 (to 264)
+
+ 65         182 LOAD_FAST                0 (self)
+            184 LOAD_ATTR               14 (_dead_at)
+            204 POP_JUMP_IF_TRUE         7 (to 220)
+
+ 66         206 LOAD_FAST                1 (now)
+            208 LOAD_FAST                0 (self)
+            210 STORE_ATTR               7 (_dead_at)
+
+ 67     >>  220 LOAD_FAST                1 (now)
+            222 LOAD_FAST                0 (self)
+            224 LOAD_ATTR               14 (_dead_at)
+            244 BINARY_OP               10 (-)
+            248 LOAD_GLOBAL             16 (DEAD_WORKER_GRACE_S)
+            258 COMPARE_OP              92 (>=)
+            262 RETURN_VALUE
+
+ 68     >>  264 RETURN_CONST             1 (False)
+
+======================================================================
+NESTED: ExportSlot
+======================================================================
+ 21           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ExportSlot')
+              8 STORE_NAME               2 (__qualname__)
+
+ 22          10 LOAD_CONST               8 (('return', 'None'))
+             12 LOAD_CONST               1 (<code object __init__ at 0x000001EFB8C03770, file "modmaker\export_slot.py", line 22>)
+             14 MAKE_FUNCTION            4 (annotations)
+             16 STORE_NAME               3 (__init__)
+
+ 29          18 LOAD_CONST               9 (('return', 'int'))
+             20 LOAD_CONST               2 (<code object claim at 0x000001EFB8731FD0, file "modmaker\export_slot.py", line 29>)
+             22 MAKE_FUNCTION            4 (annotations)
+             24 STORE_NAME               4 (claim)
+
+ 37          26 LOAD_CONST              10 (('token', 'int', 'return', 'bool'))
+             28 LOAD_CONST               3 (<code object release at 0x000001EFB8C4C030, file "modmaker\export_slot.py", line 37>)
+             30 MAKE_FUNCTION            4 (annotations)
+             32 STORE_NAME               5 (release)
+
+ 45          34 LOAD_CONST              11 (('token', 'int', 'thread', 'Optional[threading.Thread]', 'return', 'None'))
+             36 LOAD_CONST               4 (<code object attach at 0x000001EFB8BB3CF0, file "modmaker\export_slot.py", line 45>)
+             38 MAKE_FUNCTION            4 (annotations)
+             40 STORE_NAME               6 (attach)
+
+ 50          42 LOAD_CONST              12 (('return', 'bool'))
+             44 LOAD_CONST               5 (<code object building at 0x000001EFB87734B0, file "modmaker\export_slot.py", line 50>)
+             46 MAKE_FUNCTION            4 (annotations)
+             48 STORE_NAME               7 (building)
+
+ 55          50 LOAD_CONST              13 ((None,))
+             52 LOAD_CONST              14 (('now', 'Optional[float]', 'return', 'bool'))
+             54 LOAD_CONST               7 (<code object stale at 0x000001EFB870E470, file "modmaker\export_slot.py", line 55>)
+             56 MAKE_FUNCTION            5 (defaults, annotations)
+             58 STORE_NAME               8 (stale)
+             60 RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8C03770, file "modmaker\export_slot.py", line 22>:
+ 22           0 RESUME                   0
+
+ 23           2 LOAD_CONST               1 (False)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (busy)
+
+ 24          16 LOAD_CONST               2 (0)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (token)
+
+ 25          30 LOAD_CONST               3 (0.0)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (since)
+
+ 26          44 LOAD_CONST               0 (None)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (thread)
+
+ 27          58 LOAD_CONST               3 (0.0)
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (_dead_at)
+             72 RETURN_CONST             0 (None)
+
+Disassembly of <code object claim at 0x000001EFB8731FD0, file "modmaker\export_slot.py", line 29>:
+ 29           0 RESUME                   0
+
+ 30           2 LOAD_FAST                0 (self)
+              4 COPY                     1
+              6 LOAD_ATTR                0 (token)
+             26 LOAD_CONST               1 (1)
+             28 BINARY_OP               13 (+=)
+             32 SWAP                     2
+             34 STORE_ATTR               0 (token)
+
+ 31          44 LOAD_CONST               2 (True)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               1 (busy)
+
+ 32          58 LOAD_GLOBAL              5 (NULL + time)
+             68 LOAD_ATTR                6 (monotonic)
+             88 CALL                     0
+             96 LOAD_FAST                0 (self)
+             98 STORE_ATTR               4 (since)
+
+ 33         108 LOAD_CONST               0 (None)
+            110 LOAD_FAST                0 (self)
+            112 STORE_ATTR               5 (thread)
+
+ 34         122 LOAD_CONST               3 (0.0)
+            124 LOAD_FAST                0 (self)
+            126 STORE_ATTR               6 (_dead_at)
+
+ 35         136 LOAD_FAST                0 (self)
+            138 LOAD_ATTR                0 (token)
+            158 RETURN_VALUE
+
+Disassembly of <code object release at 0x000001EFB8C4C030, file "modmaker\export_slot.py", line 37>:
+ 37           0 RESUME                   0
+
+ 39           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (busy)
+             24 POP_JUMP_IF_FALSE       24 (to 74)
+             26 LOAD_GLOBAL              3 (NULL + int)
+             36 LOAD_FAST                1 (token)
+             38 CALL                     1
+             46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                4 (token)
+             68 COMPARE_OP              55 (!=)
+             72 POP_JUMP_IF_FALSE        1 (to 76)
+
+ 40     >>   74 RETURN_CONST             1 (False)
+
+ 41     >>   76 LOAD_CONST               1 (False)
+             78 LOAD_FAST                0 (self)
+             80 STORE_ATTR               0 (busy)
+
+ 42          90 LOAD_CONST               2 (None)
+             92 LOAD_FAST                0 (self)
+             94 STORE_ATTR               3 (thread)
+
+ 43         104 RETURN_CONST             3 (True)
+
+Disassembly of <code object attach at 0x000001EFB8BB3CF0, file "modmaker\export_slot.py", line 45>:
+ 45           0 RESUME                   0
+
+ 47           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (busy)
+             24 POP_JUMP_IF_FALSE       33 (to 92)
+             26 LOAD_GLOBAL              3 (NULL + int)
+             36 LOAD_FAST                1 (token)
+             38 CALL                     1
+             46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                4 (token)
+             68 COMPARE_OP              40 (==)
+             72 POP_JUMP_IF_FALSE        8 (to 90)
+
+ 48          74 LOAD_FAST                2 (thread)
+             76 LOAD_FAST                0 (self)
+             78 STORE_ATTR               3 (thread)
+             88 RETURN_CONST             1 (None)
+
+ 47     >>   90 RETURN_CONST             1 (None)
+        >>   92 RETURN_CONST             1 (None)
+
+Disassembly of <code object building at 0x000001EFB87734B0, file "modmaker\export_slot.py", line 50>:
+ 50           0 RESUME                   0
+
+ 52           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (thread)
+             24 STORE_FAST               1 (t)
+
+ 53          26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                2 (busy)
+             48 COPY                     1
+             50 POP_JUMP_IF_FALSE       64 (to 180)
+             52 POP_TOP
+             54 LOAD_FAST                1 (t)
+             56 LOAD_CONST               1 (None)
+             58 IS_OP                    0
+             60 COPY                     1
+             62 POP_JUMP_IF_TRUE        16 (to 96)
+             64 POP_TOP
+             66 LOAD_FAST                1 (t)
+             68 LOAD_ATTR                5 (NULL|self + is_alive)
+             88 CALL                     0
+        >>   96 COPY                     1
+             98 POP_JUMP_IF_FALSE       40 (to 180)
+            100 POP_TOP
+            102 LOAD_GLOBAL              7 (NULL + time)
+            112 LOAD_ATTR                8 (monotonic)
+            132 CALL                     0
+            140 LOAD_FAST                0 (self)
+            142 LOAD_ATTR               10 (since)
+            162 BINARY_OP               10 (-)
+            166 LOAD_GLOBAL             12 (STALE_AFTER_S)
+            176 COMPARE_OP               2 (<)
+        >>  180 RETURN_VALUE
+
+Disassembly of <code object stale at 0x000001EFB870E470, file "modmaker\export_slot.py", line 55>:
+ 55           0 RESUME                   0
+
+ 58           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (busy)
+             24 POP_JUMP_IF_TRUE         1 (to 28)
+
+ 59          26 RETURN_CONST             1 (False)
+
+ 60     >>   28 LOAD_FAST                1 (now)
+             30 POP_JUMP_IF_NOT_NONE    20 (to 72)
+             32 LOAD_GLOBAL              3 (NULL + time)
+             42 LOAD_ATTR                4 (monotonic)
+             62 CALL                     0
+             70 JUMP_FORWARD             1 (to 74)
+        >>   72 LOAD_FAST                1 (now)
+        >>   74 STORE_FAST               1 (now)
+
+ 61          76 LOAD_FAST                1 (now)
+             78 LOAD_FAST                0 (self)
+             80 LOAD_ATTR                6 (since)
+            100 BINARY_OP               10 (-)
+            104 LOAD_GLOBAL              8 (STALE_AFTER_S)
+            114 COMPARE_OP              92 (>=)
+            118 POP_JUMP_IF_FALSE        1 (to 122)
+
+ 62         120 RETURN_CONST             2 (True)
+
+ 63     >>  122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR               10 (thread)
+            144 STORE_FAST               2 (t)
+
+ 64         146 LOAD_FAST                2 (t)
+            148 POP_JUMP_IF_NONE        57 (to 264)
+            150 LOAD_FAST                2 (t)
+            152 LOAD_ATTR               13 (NULL|self + is_alive)
+            172 CALL                     0
+            180 POP_JUMP_IF_TRUE        41 (to 264)
+
+ 65         182 LOAD_FAST                0 (self)
+            184 LOAD_ATTR               14 (_dead_at)
+            204 POP_JUMP_IF_TRUE         7 (to 220)
+
+ 66         206 LOAD_FAST                1 (now)
+            208 LOAD_FAST                0 (self)
+            210 STORE_ATTR               7 (_dead_at)
+
+ 67     >>  220 LOAD_FAST                1 (now)
+            222 LOAD_FAST                0 (self)
+            224 LOAD_ATTR               14 (_dead_at)
+            244 BINARY_OP               10 (-)
+            248 LOAD_GLOBAL             16 (DEAD_WORKER_GRACE_S)
+            258 COMPARE_OP              92 (>=)
+            262 RETURN_VALUE
+
+ 68     >>  264 RETURN_CONST             1 (False)
+
+======================================================================
+NESTED: ExportSlot.ExportSlot.__init__
+======================================================================
+ 22           0 RESUME                   0
+
+ 23           2 LOAD_CONST               1 (False)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (busy)
+
+ 24          16 LOAD_CONST               2 (0)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (token)
+
+ 25          30 LOAD_CONST               3 (0.0)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (since)
+
+ 26          44 LOAD_CONST               0 (None)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (thread)
+
+ 27          58 LOAD_CONST               3 (0.0)
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (_dead_at)
+             72 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ExportSlot.ExportSlot.claim
+======================================================================
+ 29           0 RESUME                   0
+
+ 30           2 LOAD_FAST                0 (self)
+              4 COPY                     1
+              6 LOAD_ATTR                0 (token)
+             26 LOAD_CONST               1 (1)
+             28 BINARY_OP               13 (+=)
+             32 SWAP                     2
+             34 STORE_ATTR               0 (token)
+
+ 31          44 LOAD_CONST               2 (True)
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               1 (busy)
+
+ 32          58 LOAD_GLOBAL              5 (NULL + time)
+             68 LOAD_ATTR                6 (monotonic)
+             88 CALL                     0
+             96 LOAD_FAST                0 (self)
+             98 STORE_ATTR               4 (since)
+
+ 33         108 LOAD_CONST               0 (None)
+            110 LOAD_FAST                0 (self)
+            112 STORE_ATTR               5 (thread)
+
+ 34         122 LOAD_CONST               3 (0.0)
+            124 LOAD_FAST                0 (self)
+            126 STORE_ATTR               6 (_dead_at)
+
+ 35         136 LOAD_FAST                0 (self)
+            138 LOAD_ATTR                0 (token)
+            158 RETURN_VALUE
+
+======================================================================
+NESTED: ExportSlot.ExportSlot.release
+======================================================================
+ 37           0 RESUME                   0
+
+ 39           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (busy)
+             24 POP_JUMP_IF_FALSE       24 (to 74)
+             26 LOAD_GLOBAL              3 (NULL + int)
+             36 LOAD_FAST                1 (token)
+             38 CALL                     1
+             46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                4 (token)
+             68 COMPARE_OP              55 (!=)
+             72 POP_JUMP_IF_FALSE        1 (to 76)
+
+ 40     >>   74 RETURN_CONST             1 (False)
+
+ 41     >>   76 LOAD_CONST               1 (False)
+             78 LOAD_FAST                0 (self)
+             80 STORE_ATTR               0 (busy)
+
+ 42          90 LOAD_CONST               2 (None)
+             92 LOAD_FAST                0 (self)
+             94 STORE_ATTR               3 (thread)
+
+ 43         104 RETURN_CONST             3 (True)
+
+======================================================================
+NESTED: ExportSlot.ExportSlot.attach
+======================================================================
+ 45           0 RESUME                   0
+
+ 47           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (busy)
+             24 POP_JUMP_IF_FALSE       33 (to 92)
+             26 LOAD_GLOBAL              3 (NULL + int)
+             36 LOAD_FAST                1 (token)
+             38 CALL                     1
+             46 LOAD_FAST                0 (self)
+             48 LOAD_ATTR                4 (token)
+             68 COMPARE_OP              40 (==)
+             72 POP_JUMP_IF_FALSE        8 (to 90)
+
+ 48          74 LOAD_FAST                2 (thread)
+             76 LOAD_FAST                0 (self)
+             78 STORE_ATTR               3 (thread)
+             88 RETURN_CONST             1 (None)
+
+ 47     >>   90 RETURN_CONST             1 (None)
+        >>   92 RETURN_CONST             1 (None)
+
+======================================================================
+NESTED: ExportSlot.ExportSlot.building
+======================================================================
+ 50           0 RESUME                   0
+
+ 52           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (thread)
+             24 STORE_FAST               1 (t)
+
+ 53          26 LOAD_FAST                0 (self)
+             28 LOAD_ATTR                2 (busy)
+             48 COPY                     1
+             50 POP_JUMP_IF_FALSE       64 (to 180)
+             52 POP_TOP
+             54 LOAD_FAST                1 (t)
+             56 LOAD_CONST               1 (None)
+             58 IS_OP                    0
+             60 COPY                     1
+             62 POP_JUMP_IF_TRUE        16 (to 96)
+             64 POP_TOP
+             66 LOAD_FAST                1 (t)
+             68 LOAD_ATTR                5 (NULL|self + is_alive)
+             88 CALL                     0
+        >>   96 COPY                     1
+             98 POP_JUMP_IF_FALSE       40 (to 180)
+            100 POP_TOP
+            102 LOAD_GLOBAL              7 (NULL + time)
+            112 LOAD_ATTR                8 (monotonic)
+            132 CALL                     0
+            140 LOAD_FAST                0 (self)
+            142 LOAD_ATTR               10 (since)
+            162 BINARY_OP               10 (-)
+            166 LOAD_GLOBAL             12 (STALE_AFTER_S)
+            176 COMPARE_OP               2 (<)
+        >>  180 RETURN_VALUE
+
+======================================================================
+NESTED: ExportSlot.ExportSlot.stale
+======================================================================
+ 55           0 RESUME                   0
+
+ 58           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (busy)
+             24 POP_JUMP_IF_TRUE         1 (to 28)
+
+ 59          26 RETURN_CONST             1 (False)
+
+ 60     >>   28 LOAD_FAST                1 (now)
+             30 POP_JUMP_IF_NOT_NONE    20 (to 72)
+             32 LOAD_GLOBAL              3 (NULL + time)
+             42 LOAD_ATTR                4 (monotonic)
+             62 CALL                     0
+             70 JUMP_FORWARD             1 (to 74)
+        >>   72 LOAD_FAST                1 (now)
+        >>   74 STORE_FAST               1 (now)
+
+ 61          76 LOAD_FAST                1 (now)
+             78 LOAD_FAST                0 (self)
+             80 LOAD_ATTR                6 (since)
+            100 BINARY_OP               10 (-)
+            104 LOAD_GLOBAL              8 (STALE_AFTER_S)
+            114 COMPARE_OP              92 (>=)
+            118 POP_JUMP_IF_FALSE        1 (to 122)
+
+ 62         120 RETURN_CONST             2 (True)
+
+ 63     >>  122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR               10 (thread)
+            144 STORE_FAST               2 (t)
+
+ 64         146 LOAD_FAST                2 (t)
+            148 POP_JUMP_IF_NONE        57 (to 264)
+            150 LOAD_FAST                2 (t)
+            152 LOAD_ATTR               13 (NULL|self + is_alive)
+            172 CALL                     0
+            180 POP_JUMP_IF_TRUE        41 (to 264)
+
+ 65         182 LOAD_FAST                0 (self)
+            184 LOAD_ATTR               14 (_dead_at)
+            204 POP_JUMP_IF_TRUE         7 (to 220)
+
+ 66         206 LOAD_FAST                1 (now)
+            208 LOAD_FAST                0 (self)
+            210 STORE_ATTR               7 (_dead_at)
+
+ 67     >>  220 LOAD_FAST                1 (now)
+            222 LOAD_FAST                0 (self)
+            224 LOAD_ATTR               14 (_dead_at)
+            244 BINARY_OP               10 (-)
+            248 LOAD_GLOBAL             16 (DEAD_WORKER_GRACE_S)
+            258 COMPARE_OP              92 (>=)
+            262 RETURN_VALUE
+
+ 68     >>  264 RETURN_CONST             1 (False)

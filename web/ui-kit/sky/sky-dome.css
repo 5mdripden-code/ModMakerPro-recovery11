@@ -1,0 +1,36 @@
+/* 1.7.6 Sky dome card (sky-dome.js). Scoped to #sky-dome; the Sky tab's own .lcard / .range / .seg / .pill / .export look.
+   Links and focus rings use the brand orange #f97316, like the Sky pattern card. */
+#sky-dome{--sdome-or:#f97316;margin-top:4px}
+#sky-dome .hd2 b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#sky-dome .sdome-day{padding-top:4px;border-top:1px solid var(--edge)}
+#sky-dome .sdome-thumb{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:8px;background:#03050e;box-shadow:inset 0 0 0 1px var(--edge)}
+#sky-dome .sdome-err{display:flex;align-items:flex-start;gap:8px}
+#sky-dome .sdome-err-t{flex:1;min-width:0}
+#sky-dome .sdome-err-t .sub+.sub{margin-top:4px;overflow-wrap:anywhere}
+#sky-dome .sdome-err .sub{flex:1;user-select:text;-webkit-user-select:text}
+#sky-dome #sky-dome-notes .sub{user-select:text;-webkit-user-select:text}
+#sky-dome .seg{display:flex;flex-wrap:wrap}
+#sky-dome .seg button{flex:1 1 auto;min-width:56px}
+#sky-dome .pill:focus-visible,#sky-dome .seg button:focus-visible{outline:2px solid var(--sdome-or);outline-offset:1px}
+#sky-dome .link{background:none;border:0;padding:0;color:var(--sdome-or);font:inherit;font-weight:650;cursor:pointer;text-decoration:underline}
+#sky-dome .note{margin:0;font-size:12px;color:var(--text-2);overflow-wrap:anywhere}
+/* 1.8.7: the installed pack's file name, smaller, under "Installed to FiveM." */
+#sky-dome .note.sdome-file{font-size:11px;font-weight:400;opacity:.8;margin-top:2px}
+/* 1.8.3: the Explorer drop highlight (sky-pack.js) and the Save pack / Install to game buttons */
+#sky-dome.spk-dropping{outline:2px dashed #f97316;outline-offset:4px;background:rgba(249,115,22,.06)}
+#sky-dome.spk-dropping::after{content:"Drop your PNG files to add them to the sky, one layer each.";display:block;margin-top:8px;color:#f97316;font-weight:600}
+#sky-dome .btns{display:flex;gap:8px;flex-wrap:wrap}
+/* 1.8.9: Save pack / Install to game and their status line stay in view while the card scrolls */
+#sky-dome .sdome-bar{position:sticky;bottom:0;z-index:2;margin:0 -12px;padding:10px 12px;background:#111216;border-top:1px solid var(--edge)}
+#sky-dome .sdome-bar #sky-dome-notes{max-height:96px;overflow:auto}
+/* 1.8.4: Sky colours back in the card, Add PNG (straight onto the canvas), the 360 panorama background with its Remove */
+#sky-dome .sdome-colours{padding:6px 0 8px;border-bottom:1px solid var(--edge)}
+#sky-dome .sdome-add{flex-wrap:wrap}
+#sky-dome .sdome-add .sub{flex:1 1 200px;margin:0}
+#sky-dome .sdome-remove{border-color:#dc2626;color:#fca5a5}
+#sky-dome .sdome-remove:hover{background:#dc2626;color:#fff}
+#sky-dome .sdome-remove:focus-visible{outline:2px solid var(--sdome-or);outline-offset:1px}
+/* 1.8.7 Sky detail: Standard / 8K (Beta), with its one help line */
+#sky-dome .sdome-detail{display:grid;gap:5px;padding-top:6px}
+#sky-dome .sdome-detail .seg{max-width:260px}
+#sky-dome .sdome-detail .sub{margin:0}

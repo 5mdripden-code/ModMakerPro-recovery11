@@ -1,0 +1,339 @@
+"""TLS context for sign-up, licence, and telemetry calls. Verification stays on.
+
+``create_default_context`` already loads the platform defaults: on Windows that is
+the ROOT and CA system stores, then OpenSSL's compiled-in file and directory.
+A frozen app often has no such OpenSSL directory, and Python does not ask Windows
+to download a missing root. When certifi is installed, its CA file is added.
+The Windows stores are still loaded. Nothing here disables certificate checks.
+
+The first OpenSSL ini"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ("TLS context for sign-up, licence, and telemetry calls. Verification stays on.\n\n``create_default_context`` already loads the platform defaults: on Windows that is\nthe ROOT and CA system stores, then OpenSSL's compiled-in file and directory.\nA frozen app often has no such OpenSSL directory, and Python does not ask Windows\nto download a missing root. When certifi is installed, its CA file is added.\nThe Windows stores are still loaded. Nothing here disables certificate checks.\n\nThe first OpenSSL init loads the Windows certificate store. Doing that from the\ntelemetry thread at startup (the mm-events / heartbeat SSL thread) has crashed\nthe process with an access violation. The context is built once on the UI thread\nand every later post reuses it.\n")
+              6 STORE_NAME               0 (__doc__)
+
+ 14           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+ 16          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (ssl)
+             26 STORE_NAME               3 (ssl)
+
+ 17          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (threading)
+             34 STORE_NAME               4 (threading)
+
+ 19          36 LOAD_CONST               3 (None)
+             38 STORE_GLOBAL             5 (_ctx)
+             40 LOAD_CONST               4 ('ssl.SSLContext | None')
+             42 LOAD_NAME                6 (__annotations__)
+             44 LOAD_CONST               5 ('_ctx')
+             46 STORE_SUBSCR
+
+ 20          50 PUSH_NULL
+             52 LOAD_NAME                4 (threading)
+             54 LOAD_ATTR               14 (Lock)
+             74 CALL                     0
+             82 STORE_NAME               8 (_lock)
+
+ 23          84 LOAD_CONST               9 (('return', 'ssl.SSLContext'))
+             86 LOAD_CONST               6 (<code object _build at 0x000001EFB878F830, file "modmaker\ssl_trust.py", line 23>)
+             88 MAKE_FUNCTION            4 (annotations)
+             90 STORE_NAME               9 (_build)
+
+ 35          92 LOAD_CONST              10 (('return', 'ssl.SSLContext | None'))
+             94 LOAD_CONST               7 (<code object prime at 0x000001EFB872FC50, file "modmaker\ssl_trust.py", line 35>)
+             96 MAKE_FUNCTION            4 (annotations)
+             98 STORE_NAME              10 (prime)
+
+ 48         100 LOAD_CONST               9 (('return', 'ssl.SSLContext'))
+            102 LOAD_CONST               8 (<code object verified_context at 0x000001EFB8AC6830, file "modmaker\ssl_trust.py", line 48>)
+            104 MAKE_FUNCTION            4 (annotations)
+            106 STORE_NAME              11 (verified_context)
+            108 RETURN_CONST             3 (None)
+
+Disassembly of <code object _build at 0x000001EFB878F830, file "modmaker\ssl_trust.py", line 23>:
+ 23           0 RESUME                   0
+
+ 24           2 LOAD_GLOBAL              1 (NULL + ssl)
+             12 LOAD_ATTR                2 (create_default_context)
+             32 CALL                     0
+             40 STORE_FAST               0 (ctx)
+
+ 25          42 NOP
+
+ 26          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               0 (None)
+             48 IMPORT_NAME              2 (certifi)
+             50 STORE_FAST               1 (certifi)
+
+ 27          52 LOAD_FAST                0 (ctx)
+             54 LOAD_ATTR                7 (NULL|self + load_verify_locations)
+             74 LOAD_FAST                1 (certifi)
+             76 LOAD_ATTR                9 (NULL|self + where)
+             96 CALL                     0
+            104 KW_NAMES                 2 (('cafile',))
+            106 CALL                     1
+            114 POP_TOP
+
+ 30     >>  116 LOAD_FAST                0 (ctx)
+            118 LOAD_ATTR               12 (verify_mode)
+            138 LOAD_GLOBAL              0 (ssl)
+            148 LOAD_ATTR               14 (CERT_REQUIRED)
+            168 COMPARE_OP              55 (!=)
+            172 POP_JUMP_IF_TRUE        12 (to 198)
+            174 LOAD_FAST                0 (ctx)
+            176 LOAD_ATTR               16 (check_hostname)
+            196 POP_JUMP_IF_TRUE        11 (to 220)
+
+ 31     >>  198 LOAD_GLOBAL             19 (NULL + RuntimeError)
+            208 LOAD_CONST               3 ('TLS verification is not enabled')
+            210 CALL                     1
+            218 RAISE_VARARGS            1
+
+ 32     >>  220 LOAD_FAST                0 (ctx)
+            222 RETURN_VALUE
+        >>  224 PUSH_EXC_INFO
+
+ 28         226 LOAD_GLOBAL             10 (Exception)
+            236 CHECK_EXC_MATCH
+            238 POP_JUMP_IF_FALSE        3 (to 246)
+            240 POP_TOP
+
+ 29         242 POP_EXCEPT
+            244 JUMP_BACKWARD           65 (to 116)
+
+ 28     >>  246 RERAISE                  0
+        >>  248 COPY                     3
+            250 POP_EXCEPT
+            252 RERAISE                  1
+ExceptionTable:
+  44 to 114 -> 224 [0]
+  224 to 240 -> 248 [1] lasti
+  246 to 246 -> 248 [1] lasti
+
+Disassembly of <code object prime at 0x000001EFB872FC50, file "modmaker\ssl_trust.py", line 35>:
+ 35           0 RESUME                   0
+
+ 38           2 LOAD_GLOBAL              0 (_ctx)
+             12 POP_JUMP_IF_NONE         6 (to 26)
+
+ 39          14 LOAD_GLOBAL              0 (_ctx)
+             24 RETURN_VALUE
+
+ 40     >>   26 LOAD_GLOBAL              3 (NULL + threading)
+             36 LOAD_ATTR                4 (current_thread)
+             56 CALL                     0
+             64 LOAD_GLOBAL              3 (NULL + threading)
+             74 LOAD_ATTR                6 (main_thread)
+             94 CALL                     0
+            102 IS_OP                    1
+            104 POP_JUMP_IF_FALSE        1 (to 108)
+
+ 41         106 RETURN_CONST             1 (None)
+
+ 42     >>  108 LOAD_GLOBAL              8 (_lock)
+            118 BEFORE_WITH
+            120 POP_TOP
+
+ 43         122 LOAD_GLOBAL              0 (_ctx)
+            132 POP_JUMP_IF_NOT_NONE    10 (to 154)
+
+ 44         134 LOAD_GLOBAL             11 (NULL + _build)
+            144 CALL                     0
+            152 STORE_GLOBAL             0 (_ctx)
+
+ 42     >>  154 LOAD_CONST               1 (None)
+            156 LOAD_CONST               1 (None)
+            158 LOAD_CONST               1 (None)
+            160 CALL                     2
+            168 POP_TOP
+
+ 45         170 LOAD_GLOBAL              0 (_ctx)
+            180 RETURN_VALUE
+
+ 42     >>  182 PUSH_EXC_INFO
+            184 WITH_EXCEPT_START
+            186 POP_JUMP_IF_TRUE         1 (to 190)
+            188 RERAISE                  2
+        >>  190 POP_TOP
+            192 POP_EXCEPT
+            194 POP_TOP
+            196 POP_TOP
+
+ 45         198 LOAD_GLOBAL              0 (_ctx)
+            208 RETURN_VALUE
+        >>  210 COPY                     3
+            212 POP_EXCEPT
+            214 RERAISE                  1
+ExceptionTable:
+  120 to 152 -> 182 [1] lasti
+  182 to 190 -> 210 [3] lasti
+
+Disassembly of <code object verified_context at 0x000001EFB8AC6830, file "modmaker\ssl_trust.py", line 48>:
+ 48           0 RESUME                   0
+
+ 49           2 LOAD_GLOBAL              1 (NULL + prime)
+             12 CALL                     0
+             20 STORE_FAST               0 (ctx)
+
+ 50          22 LOAD_FAST                0 (ctx)
+             24 POP_JUMP_IF_NOT_NONE    11 (to 48)
+
+ 51          26 LOAD_GLOBAL              3 (NULL + RuntimeError)
+             36 LOAD_CONST               1 ('TLS context is created on the UI thread before any HTTPS post')
+             38 CALL                     1
+             46 RAISE_VARARGS            1
+
+ 52     >>   48 LOAD_FAST                0 (ctx)
+             50 RETURN_VALUE
+
+======================================================================
+NESTED: _build
+======================================================================
+ 23           0 RESUME                   0
+
+ 24           2 LOAD_GLOBAL              1 (NULL + ssl)
+             12 LOAD_ATTR                2 (create_default_context)
+             32 CALL                     0
+             40 STORE_FAST               0 (ctx)
+
+ 25          42 NOP
+
+ 26          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               0 (None)
+             48 IMPORT_NAME              2 (certifi)
+             50 STORE_FAST               1 (certifi)
+
+ 27          52 LOAD_FAST                0 (ctx)
+             54 LOAD_ATTR                7 (NULL|self + load_verify_locations)
+             74 LOAD_FAST                1 (certifi)
+             76 LOAD_ATTR                9 (NULL|self + where)
+             96 CALL                     0
+            104 KW_NAMES                 2 (('cafile',))
+            106 CALL                     1
+            114 POP_TOP
+
+ 30     >>  116 LOAD_FAST                0 (ctx)
+            118 LOAD_ATTR               12 (verify_mode)
+            138 LOAD_GLOBAL              0 (ssl)
+            148 LOAD_ATTR               14 (CERT_REQUIRED)
+            168 COMPARE_OP              55 (!=)
+            172 POP_JUMP_IF_TRUE        12 (to 198)
+            174 LOAD_FAST                0 (ctx)
+            176 LOAD_ATTR               16 (check_hostname)
+            196 POP_JUMP_IF_TRUE        11 (to 220)
+
+ 31     >>  198 LOAD_GLOBAL             19 (NULL + RuntimeError)
+            208 LOAD_CONST               3 ('TLS verification is not enabled')
+            210 CALL                     1
+            218 RAISE_VARARGS            1
+
+ 32     >>  220 LOAD_FAST                0 (ctx)
+            222 RETURN_VALUE
+        >>  224 PUSH_EXC_INFO
+
+ 28         226 LOAD_GLOBAL             10 (Exception)
+            236 CHECK_EXC_MATCH
+            238 POP_JUMP_IF_FALSE        3 (to 246)
+            240 POP_TOP
+
+ 29         242 POP_EXCEPT
+            244 JUMP_BACKWARD           65 (to 116)
+
+ 28     >>  246 RERAISE                  0
+        >>  248 COPY                     3
+            250 POP_EXCEPT
+            252 RERAISE                  1
+ExceptionTable:
+  44 to 114 -> 224 [0]
+  224 to 240 -> 248 [1] lasti
+  246 to 246 -> 248 [1] lasti
+
+======================================================================
+NESTED: prime
+======================================================================
+ 35           0 RESUME                   0
+
+ 38           2 LOAD_GLOBAL              0 (_ctx)
+             12 POP_JUMP_IF_NONE         6 (to 26)
+
+ 39          14 LOAD_GLOBAL              0 (_ctx)
+             24 RETURN_VALUE
+
+ 40     >>   26 LOAD_GLOBAL              3 (NULL + threading)
+             36 LOAD_ATTR                4 (current_thread)
+             56 CALL                     0
+             64 LOAD_GLOBAL              3 (NULL + threading)
+             74 LOAD_ATTR                6 (main_thread)
+             94 CALL                     0
+            102 IS_OP                    1
+            104 POP_JUMP_IF_FALSE        1 (to 108)
+
+ 41         106 RETURN_CONST             1 (None)
+
+ 42     >>  108 LOAD_GLOBAL              8 (_lock)
+            118 BEFORE_WITH
+            120 POP_TOP
+
+ 43         122 LOAD_GLOBAL              0 (_ctx)
+            132 POP_JUMP_IF_NOT_NONE    10 (to 154)
+
+ 44         134 LOAD_GLOBAL             11 (NULL + _build)
+            144 CALL                     0
+            152 STORE_GLOBAL             0 (_ctx)
+
+ 42     >>  154 LOAD_CONST               1 (None)
+            156 LOAD_CONST               1 (None)
+            158 LOAD_CONST               1 (None)
+            160 CALL                     2
+            168 POP_TOP
+
+ 45         170 LOAD_GLOBAL              0 (_ctx)
+            180 RETURN_VALUE
+
+ 42     >>  182 PUSH_EXC_INFO
+            184 WITH_EXCEPT_START
+            186 POP_JUMP_IF_TRUE         1 (to 190)
+            188 RERAISE                  2
+        >>  190 POP_TOP
+            192 POP_EXCEPT
+            194 POP_TOP
+            196 POP_TOP
+
+ 45         198 LOAD_GLOBAL              0 (_ctx)
+            208 RETURN_VALUE
+        >>  210 COPY                     3
+            212 POP_EXCEPT
+            214 RERAISE                  1
+ExceptionTable:
+  120 to 152 -> 182 [1] lasti
+  182 to 190 -> 210 [3] lasti
+
+======================================================================
+NESTED: verified_context
+======================================================================
+ 48           0 RESUME                   0
+
+ 49           2 LOAD_GLOBAL              1 (NULL + prime)
+             12 CALL                     0
+             20 STORE_FAST               0 (ctx)
+
+ 50          22 LOAD_FAST                0 (ctx)
+             24 POP_JUMP_IF_NOT_NONE    11 (to 48)
+
+ 51          26 LOAD_GLOBAL              3 (NULL + RuntimeError)
+             36 LOAD_CONST               1 ('TLS context is created on the UI thread before any HTTPS post')
+             38 CALL                     1
+             46 RAISE_VARARGS            1
+
+ 52     >>   48 LOAD_FAST                0 (ctx)
+             50 RETURN_VALUE

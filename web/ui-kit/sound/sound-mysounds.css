@@ -1,0 +1,55 @@
+/* 1.7.6 Sound pack tool: My sounds library (sound-mysounds.js, decision 7). Scoped under #snd. Look follows the
+   mockup (mmui-sound.pages.dev) and the orange sign-in reference: #f97316 accent, dark cards, dashed orange drop. */
+#snd #mm-my-t b{color:#f97316;margin-left:2px}
+#snd #mm-my-t.on{border-color:#f97316;background:#1d140d}
+#snd #mm-my{flex:0 0 auto;max-height:42vh;overflow:auto;border:1px solid #27272a;border-radius:12px;background:#111113;padding:12px 14px}
+#snd #mm-my[hidden]{display:none!important}
+#snd .mm-h{display:flex;align-items:baseline;gap:12px;font-size:15px}
+#snd .mm-sub{font-size:12px;color:#8b8b94;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#snd .mm-x{background:none;border:0;color:#a1a1aa;font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+#snd .mm-x:hover{color:#fff}
+#snd .mm-lead{margin:4px 0 10px}
+#snd .mm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;align-items:start}
+#snd .mm-li{border:1px solid #27272a;border-radius:8px;padding:8px 10px;background:#18181b;cursor:grab;min-width:0}
+#snd .mm-li:hover{border-color:#3f3f46}
+#snd .mm-li.mm-drag{opacity:.5}
+#snd .mm-li.mm-busy{opacity:.7}
+#snd .mm-ln{display:flex;gap:6px;align-items:center;min-width:0}
+#snd .mm-grip{color:#52525b}
+#snd .mm-ln b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+#snd .mm-src{display:block;color:#8b8b94;font-size:11.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#snd .mm-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+#snd .mm-acts .sn-link{font-size:12px}
+#snd .sn-sb.mm-play{min-width:34px;padding:4px 8px}
+#snd .mm-menu{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed #27272a}
+#snd .mm-menu .mm-off small{font-weight:500;color:#8b8b94;margin-left:2px}
+#snd .mm-confirm{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed #27272a;font-size:12.5px;color:#d4d4d8}
+#snd .mm-confirm span{flex:1 1 100%}
+#snd .sn-sb.mm-danger{border-color:#ef4444;color:#fecaca}
+#snd .mm-empty{color:#a1a1aa;font-size:12.5px;margin:4px 0}
+#snd .mm-hint{margin:12px 0 0;border-top:1px solid #27272a;padding-top:8px}
+#snd .mm-in{height:32px;min-width:0;flex:1 1 160px;border-radius:8px;border:1px solid #34343b;background:#0c0c0e;color:#f4f4f5;padding:0 10px;font:inherit;font-size:13px;font-weight:600;user-select:text}
+#snd .mm-in:focus{outline:none;border-color:#f97316}
+#snd .mm-ren{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#snd .mm-namebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border:1px solid rgba(249,115,22,.45);border-radius:10px;background:#15110e;max-width:640px}
+#snd .mm-namebox[hidden]{display:none!important}
+#snd .mm-namebox label{font-size:13px;font-weight:650}
+#snd .mm-namebox small{flex:1 1 100%;color:#a1a1aa;font-size:12px}
+/* drop targets (Pick tiles, Build checklist rows): only while a saved sound is dragged */
+#snd .mm-drop{display:none}
+#snd.mm-dragging .mm-can{outline:2px dashed rgba(249,115,22,.55);outline-offset:2px}
+#snd.mm-dragging .mm-can.mm-over{outline:2px solid #f97316;background:rgba(249,115,22,.09)}
+#snd.mm-dragging .mm-no{opacity:.55;outline:1px dashed #3f3f46;outline-offset:2px}
+#snd.mm-dragging .mm-can .mm-drop,#snd.mm-dragging .mm-no .mm-drop{display:inline-block;position:absolute;right:32px;top:8px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#2a1a0e;color:#fb923c;pointer-events:none}
+#snd.mm-dragging .mm-no .mm-drop{background:#1f1f23;color:#a1a1aa}
+#snd.mm-dragging .mm-can.mm-over .mm-drop{background:#f97316;color:#111}
+#snd .sn-crow{position:relative}
+#snd.mm-dragging .sn-crow .mm-drop{top:50%;right:64px;transform:translateY(-50%)}
+#snd.mm-dragging .sn-tile .mm-drop{top:-11px;right:14px;box-shadow:0 0 0 3px #0e0e10}
+/* short windows (150-200 % scaling): the tray would squeeze the step card to nothing, so it becomes a drawer on the right */
+@media (max-height:760px){#snd #mm-my{position:fixed;top:0;right:0;bottom:0;width:min(340px,46vw);max-height:none;z-index:55;border-radius:0;border-width:0 0 0 1px;box-shadow:-10px 0 30px #0009}#snd #mm-my .mm-grid{grid-template-columns:minmax(0,1fr)}#snd.mm-open{padding-right:calc(min(340px,46vw) + 16px)}#snd.mm-open #mm-toast{left:calc((100vw - min(340px,46vw)) / 2);max-width:calc(100vw - min(340px,46vw) - 32px)}}
+/* revsound F9: at 200 % the open drawer leaves the title row too narrow for one line (the pack name box sat on top of the 'Sound pack' title), so there the name and the buttons go under the title */
+@media (max-height:760px) and (max-width:1100px){#snd.mm-open .snd-top{flex-wrap:wrap}#snd.mm-open .snd-title{flex:1 1 calc(100% - 54px)}#snd.mm-open .snd-name{flex:1 1 120px;width:auto;min-width:0}}
+/* toast */
+#snd #mm-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;max-width:min(620px,92vw);padding:10px 16px;border-radius:10px;border:1px solid rgba(249,115,22,.5);background:#1a120c;color:#fde7d3;font-size:13px;box-shadow:0 8px 24px #000a}
+#snd #mm-toast[hidden]{display:none}

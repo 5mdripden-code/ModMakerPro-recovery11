@@ -1,0 +1,74 @@
+/* ModMaker Pro: StreamProofed black & silver, v2 "invite splash" look (MOCKUP, 2026-11-01).
+   Load after tokens.css + rebrand-override.css. Colours come only from tokens.css; this file adds texture, silver gradients,
+   the side crests and the full-wordmark header. Assets (all in brand/): tex-graphite.png (opaque 512x256 tile, ~#08080a),
+   tex-grain.png (white-streak alpha overlay, max ~8% white, for panels), crest-sp.png (the real SP crest; 1.7.5: full-opacity crest v2, alpha 0..255, was alpha 22%).
+   Readability: textured surfaces stay within +3 levels of their token colour, so the tokens.css AA table still holds (see NOTES-v2.md). */
+:root{
+  --sp2-tex:url(tex-graphite.png);
+  --sp2-grain:url(tex-grain.png);
+  --sp2-crest:url(crest-sp.png);
+  --sp2-gutter:52px;                       /* side gutters the crests live in (24px in 1.2.3) */
+  --sp2-edge:linear-gradient(180deg,rgba(255,255,255,.30),rgba(212,215,221,.10) 38%,rgba(255,255,255,.05) 70%,rgba(169,173,182,.18)); /* silver gradient border */
+  --sp2-head:linear-gradient(180deg,var(--sp-silver-100) 0%,var(--sp-silver-300) 55%,var(--sp-silver-500) 100%); /* heading fill: darkest stop #a9adb6 = 7.7:1 on raised */
+}
+/* --- background: textured black, splash-style top lift + vignette --- */
+.win{background:
+  radial-gradient(900px 420px at 50% -6%,rgba(150,155,170,.10),transparent 70%),
+  radial-gradient(140% 100% at 50% 40%,transparent 62%,rgba(0,0,0,.55) 100%),
+  var(--sp2-tex),var(--sp-bg)}
+.tb{background:rgba(0,0,0,.55);border-bottom-color:rgba(255,255,255,.06)}
+/* --- side crests: in the gutters only, behind everything, never under a control --- */
+.sp-crests{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sp-crests i{position:absolute;bottom:-60px;width:380px;height:380px;background:var(--sp2-crest) center/contain no-repeat}
+.sp-crests .l{left:calc(var(--sp2-gutter) - 380px + 34px)}
+.sp-crests .r{right:calc(var(--sp2-gutter) - 380px + 34px);transform:scaleX(-1)}
+.tb,.hd,.mt,.main{position:relative;z-index:1}
+@media (min-width:1500px){:root{--sp2-gutter:120px}.sp-crests i{width:520px;height:520px;bottom:-110px}
+  .sp-crests .l{left:calc(var(--sp2-gutter) - 520px + 30px)}.sp-crests .r{right:calc(var(--sp2-gutter) - 520px + 30px)}}
+.main{padding-left:var(--sp2-gutter);padding-right:var(--sp2-gutter)}
+.hd,.mt{padding-left:var(--sp2-gutter);padding-right:var(--sp2-gutter)}
+.foot{left:var(--sp2-gutter)}
+/* --- panels: graphite surface + grain + silver gradient hairline border --- */
+.card{background:var(--sp2-grain),linear-gradient(180deg,#141418,var(--sp-surface) 40%,#0f0f13);border:1px solid transparent;
+  background-clip:padding-box;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:none}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:var(--sp2-edge);pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card .card{background:var(--sp-surface);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)} /* grain only on the outer panels, never stacked */
+/* --- header: full STREAMPROOFED wordmark + clear product name --- */
+.hd{height:68px;gap:14px;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent)}
+.hd::after{opacity:.75}
+.hd .logo{display:none}
+.hd .logo-wm{height:46px;width:auto;flex:none;filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}
+.hd .hd-div{width:1px;height:30px;flex:none;background:linear-gradient(180deg,transparent,rgba(212,215,221,.55),transparent)}
+.hd .name{font-family:var(--sp-font-ui);font-weight:800;font-size:19px;letter-spacing:-.01em;background:var(--sp2-head);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-flex;align-items:center;gap:8px}
+.hd .name .pro{font-size:11px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:6px}
+.hd .by{display:none}
+.hd .proj,.hd .auto,.hd .ib.outline,.hd .lic{background:var(--sp2-grain),rgba(17,17,21,.9);border-color:rgba(212,215,221,.22)}
+/* --- silver gradient on headings and accents --- */
+.stp .sth b,.stp-prog .r1 b,.pv h2,.side h2,.card h2,.card h3,.xo h2,#xo-title,.pop h2,.pop h3{background:var(--sp2-head);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mt{border-bottom:0;background:linear-gradient(90deg,transparent,rgba(212,215,221,.22) 20%,rgba(212,215,221,.22) 80%,transparent) bottom/100% 1px no-repeat}
+.mt button.on::after{background:linear-gradient(90deg,var(--sp-silver-700),var(--sp-silver-100) 50%,var(--sp-silver-700));box-shadow:0 0 10px rgba(230,232,236,.35)}
+.mt .new{background:var(--sp-grad-satin);color:var(--sp-accent-ink)}
+.stp-bar span.on,.stp-bar span.done{background:linear-gradient(90deg,var(--sp-silver-500),var(--sp-silver-100))}
+.sl .track .fill,.sl .fill{background:linear-gradient(90deg,var(--sp-silver-700),var(--sp-silver-100))}
+.chip,.seg{background:var(--sp2-grain),rgba(10,10,12,.82);border-color:rgba(212,215,221,.18)}
+.seg button.on{background:var(--sp-grad-satin);color:var(--sp-accent-ink)}
+.btn:not(.primary){border-color:rgba(212,215,221,.22)}
+/* export screen / dialogs: textured sheet, crests stay visible on the scrim sides */
+.xo,.pop{background:var(--sp2-grain),linear-gradient(180deg,#141418,var(--sp-surface) 30%,#0e0e12)!important;border-color:rgba(212,215,221,.20)!important}
+.scrim{background:rgba(0,0,0,.62)}
+/* --- Day / Night toggles (2026-11-03): Night = black chip, Day = silver chip, unselected = neutral.
+   Applies to the preview's #preview-light (Blood FX + Tracers) and the Sky tab's #sky-half. --- */
+#preview-light button,#sky-half button{background:transparent;color:var(--sp-text-2);box-shadow:none;transition:background .15s,color .15s,box-shadow .15s}
+#preview-light button:not(.on):hover,#sky-half button:not(.on):hover{color:var(--sp-text);background:rgba(255,255,255,.05)}
+#preview-light button[data-value=day].on,#sky-half button[data-half=day].on{
+  background:linear-gradient(180deg,#ffffff 0%,#e3e5ea 40%,#bfc3cb 100%);color:#0a0a0c;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.18),0 0 12px rgba(230,232,236,.22)}
+#preview-light button[data-value=night].on,#sky-half button[data-half=night].on{
+  background:linear-gradient(180deg,#0b0b0d,#020203);color:var(--sp-silver-300);
+  box-shadow:inset 0 0 0 1px rgba(212,215,221,.55),inset 0 1px 0 rgba(255,255,255,.10),0 2px 8px rgba(0,0,0,.6)}
+
+/* ---- Preview caption on a dark pill (Nov 3): stays AA on the silver Day sky and the near-black Night sky.
+   Same treatment Kill FX already uses (killfx-tab.css:9). ---- */
+.ov-bl .exlabel,.ov-bl .src-hint:not([hidden]){display:inline-block;width:fit-content;background:rgba(7,8,10,.80);color:var(--text-2);padding:5px 10px;border-radius:var(--r-pill);border:1px solid var(--edge)}
+.ov-bl .src-hint:not([hidden]){display:block;margin-top:6px}

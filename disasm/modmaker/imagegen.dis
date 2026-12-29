@@ -1,0 +1,3712 @@
+"""Provider-swappable AI sign image generator for ModMaker.
+
+The module exposes a small registry of image providers.  ``MockProvider``
+always succeeds and renders a placeholder PNG.  ``ComfyUIProvider`` talks to
+a local ComfyUI server using only the stdlib ``urllib`` client and downloads
+the generated PNG.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('Provider-swappable AI sign image generator for ModMaker.\n\nThe module exposes a small registry of image providers.  ``MockProvider``\nalways succeeds and renders a placeholder PNG.  ``ComfyUIProvider`` talks to\na local ComfyUI server using only the stdlib ``urllib`` client and downloads\nthe generated PNG.\n')
+              6 STORE_NAME               0 (__doc__)
+
+  9           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+ 11          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (json)
+             26 STORE_NAME               3 (json)
+
+ 12          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (os)
+             34 STORE_NAME               4 (os)
+
+ 13          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               3 (None)
+             40 IMPORT_NAME              5 (random)
+             42 STORE_NAME               5 (random)
+
+ 14          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               3 (None)
+             48 IMPORT_NAME              6 (time)
+             50 STORE_NAME               6 (time)
+
+ 15          52 LOAD_CONST               1 (0)
+             54 LOAD_CONST               3 (None)
+             56 IMPORT_NAME              7 (urllib.error)
+             58 STORE_NAME               8 (urllib)
+
+ 16          60 LOAD_CONST               1 (0)
+             62 LOAD_CONST               3 (None)
+             64 IMPORT_NAME              9 (urllib.parse)
+             66 STORE_NAME               8 (urllib)
+
+ 17          68 LOAD_CONST               1 (0)
+             70 LOAD_CONST               3 (None)
+             72 IMPORT_NAME             10 (urllib.request)
+             74 STORE_NAME               8 (urllib)
+
+ 18          76 LOAD_CONST               1 (0)
+             78 LOAD_CONST               4 (('ABC', 'abstractmethod'))
+             80 IMPORT_NAME             11 (abc)
+             82 IMPORT_FROM             12 (ABC)
+             84 STORE_NAME              12 (ABC)
+             86 IMPORT_FROM             13 (abstractmethod)
+             88 STORE_NAME              13 (abstractmethod)
+             90 POP_TOP
+
+ 19          92 LOAD_CONST               1 (0)
+             94 LOAD_CONST               5 (('Callable', 'Dict', 'Tuple'))
+             96 IMPORT_NAME             14 (typing)
+             98 IMPORT_FROM             15 (Callable)
+            100 STORE_NAME              15 (Callable)
+            102 IMPORT_FROM             16 (Dict)
+            104 STORE_NAME              16 (Dict)
+            106 IMPORT_FROM             17 (Tuple)
+            108 STORE_NAME              17 (Tuple)
+            110 POP_TOP
+
+ 21         112 LOAD_CONST               1 (0)
+            114 LOAD_CONST               6 (('Image', 'ImageDraw', 'ImageFont'))
+            116 IMPORT_NAME             18 (PIL)
+            118 IMPORT_FROM             19 (Image)
+            120 STORE_NAME              19 (Image)
+            122 IMPORT_FROM             20 (ImageDraw)
+            124 STORE_NAME              20 (ImageDraw)
+            126 IMPORT_FROM             21 (ImageFont)
+            128 STORE_NAME              21 (ImageFont)
+            130 POP_TOP
+
+ 23         132 LOAD_CONST               1 (0)
+            134 LOAD_CONST               7 (('verified_context',))
+            136 IMPORT_NAME             22 (modmaker.ssl_trust)
+            138 IMPORT_FROM             23 (verified_context)
+            140 STORE_NAME              23 (verified_context)
+            142 POP_TOP
+
+ 26         144 LOAD_CONST              21 (('return', 'Tuple[int, int, int]'))
+            146 LOAD_CONST               8 (<code object _accent_rgb at 0x000001EFB89A4EE0, file "modmaker\imagegen.py", line 26>)
+            148 MAKE_FUNCTION            4 (annotations)
+            150 STORE_NAME              24 (_accent_rgb)
+
+ 49         152 LOAD_CONST              22 (('size', 'int', 'return', 'ImageFont.FreeTypeFont | ImageFont.ImageFont'))
+            154 LOAD_CONST               9 (<code object _load_font at 0x000001EFB8DA8220, file "modmaker\imagegen.py", line 49>)
+            156 MAKE_FUNCTION            4 (annotations)
+            158 STORE_NAME              25 (_load_font)
+
+ 69         160 PUSH_NULL
+            162 LOAD_BUILD_CLASS
+            164 LOAD_CONST              10 (<code object ImageProvider at 0x000001EFB8C55FB0, file "modmaker\imagegen.py", line 69>)
+            166 MAKE_FUNCTION            0
+            168 LOAD_CONST              11 ('ImageProvider')
+            170 LOAD_NAME               12 (ABC)
+            172 CALL                     3
+            180 STORE_NAME              26 (ImageProvider)
+
+ 90         182 PUSH_NULL
+            184 LOAD_BUILD_CLASS
+            186 LOAD_CONST              12 (<code object MockProvider at 0x000001EFB8C59F30, file "modmaker\imagegen.py", line 90>)
+            188 MAKE_FUNCTION            0
+            190 LOAD_CONST              13 ('MockProvider')
+            192 LOAD_NAME               26 (ImageProvider)
+            194 CALL                     3
+            202 STORE_NAME              27 (MockProvider)
+
+120         204 PUSH_NULL
+            206 LOAD_BUILD_CLASS
+            208 LOAD_CONST              14 (<code object ComfyUIProvider at 0x000001EFB8C4D7F0, file "modmaker\imagegen.py", line 120>)
+            210 MAKE_FUNCTION            0
+            212 LOAD_CONST              15 ('ComfyUIProvider')
+            214 LOAD_NAME               26 (ImageProvider)
+            216 CALL                     3
+            224 STORE_NAME              28 (ComfyUIProvider)
+
+260         226 LOAD_NAME               15 (Callable)
+            228 BUILD_LIST               0
+            230 LOAD_NAME               26 (ImageProvider)
+            232 BUILD_TUPLE              2
+            234 BINARY_SUBSCR
+            238 STORE_NAME              29 (ProviderFactory)
+
+262         240 LOAD_NAME               27 (MockProvider)
+
+263         242 LOAD_NAME               28 (ComfyUIProvider)
+
+261         244 LOAD_CONST              16 (('mock', 'comfyui'))
+            246 BUILD_CONST_KEY_MAP      2
+            248 STORE_NAME              30 (PROVIDERS)
+            250 LOAD_CONST              17 ('Dict[str, ProviderFactory]')
+            252 LOAD_NAME               31 (__annotations__)
+            254 LOAD_CONST              18 ('PROVIDERS')
+            256 STORE_SUBSCR
+
+267         260 LOAD_CONST              23 (('name', 'str', 'factory', 'ProviderFactory', 'return', 'None'))
+            262 LOAD_CONST              19 (<code object register_provider at 0x000001EFB8BAC570, file "modmaker\imagegen.py", line 267>)
+            264 MAKE_FUNCTION            4 (annotations)
+            266 STORE_NAME              32 (register_provider)
+
+272         268 LOAD_CONST              24 (('auto',))
+            270 LOAD_CONST              25 (('name', 'str', 'return', 'ImageProvider'))
+            272 LOAD_CONST              20 (<code object get_provider at 0x000001EFB87CEA60, file "modmaker\imagegen.py", line 272>)
+            274 MAKE_FUNCTION            5 (defaults, annotations)
+            276 STORE_NAME              33 (get_provider)
+            278 RETURN_CONST             3 (None)
+
+Disassembly of <code object _accent_rgb at 0x000001EFB89A4EE0, file "modmaker\imagegen.py", line 26>:
+              0 MAKE_CELL                3 (hex_color)
+
+ 26           2 RESUME                   0
+
+ 31           4 LOAD_CONST               1 ('#B7FF32')
+              6 STORE_DEREF              3 (hex_color)
+
+ 32           8 NOP
+
+ 33          10 LOAD_CONST               2 (0)
+             12 LOAD_CONST               3 (('load_tokens',))
+             14 IMPORT_NAME              0 (modmaker.theme)
+             16 IMPORT_FROM              1 (load_tokens)
+             18 STORE_FAST               0 (load_tokens)
+             20 POP_TOP
+
+ 35          22 PUSH_NULL
+             24 LOAD_FAST                0 (load_tokens)
+             26 CALL                     0
+             34 STORE_FAST               1 (tokens)
+
+ 36          36 LOAD_FAST                1 (tokens)
+             38 LOAD_ATTR                5 (NULL|self + get)
+             58 LOAD_CONST               4 ('color')
+             60 BUILD_MAP                0
+             62 CALL                     2
+             70 LOAD_ATTR                5 (NULL|self + get)
+             90 LOAD_CONST               5 ('accent')
+             92 BUILD_MAP                0
+             94 CALL                     2
+            102 STORE_FAST               2 (node)
+
+ 37         104 LOAD_GLOBAL              7 (NULL + isinstance)
+            114 LOAD_FAST                2 (node)
+            116 LOAD_GLOBAL              8 (str)
+            126 CALL                     2
+            134 POP_JUMP_IF_FALSE        3 (to 142)
+
+ 38         136 LOAD_FAST                2 (node)
+            138 STORE_DEREF              3 (hex_color)
+            140 JUMP_FORWARD            34 (to 210)
+
+ 39     >>  142 LOAD_GLOBAL              7 (NULL + isinstance)
+            152 LOAD_FAST                2 (node)
+            154 LOAD_GLOBAL             10 (dict)
+            164 CALL                     2
+            172 POP_JUMP_IF_FALSE       18 (to 210)
+
+ 40         174 LOAD_FAST                2 (node)
+            176 LOAD_ATTR                5 (NULL|self + get)
+            196 LOAD_CONST               6 ('value')
+            198 LOAD_DEREF               3 (hex_color)
+            200 CALL                     2
+            208 STORE_DEREF              3 (hex_color)
+
+ 43     >>  210 LOAD_DEREF               3 (hex_color)
+            212 LOAD_ATTR               15 (NULL|self + lstrip)
+            232 LOAD_CONST               7 ('#')
+            234 CALL                     1
+            242 STORE_DEREF              3 (hex_color)
+
+ 44         244 LOAD_GLOBAL             17 (NULL + len)
+            254 LOAD_DEREF               3 (hex_color)
+            256 CALL                     1
+            264 LOAD_CONST               8 (3)
+            266 COMPARE_OP              40 (==)
+            270 POP_JUMP_IF_FALSE       24 (to 320)
+
+ 45         272 LOAD_CONST               9 ('')
+            274 LOAD_ATTR               19 (NULL|self + join)
+            294 LOAD_CONST              10 (<code object <genexpr> at 0x000001EFB8ADC8A0, file "modmaker\imagegen.py", line 45>)
+            296 MAKE_FUNCTION            0
+            298 LOAD_DEREF               3 (hex_color)
+            300 GET_ITER
+            302 CALL                     0
+            310 CALL                     1
+            318 STORE_DEREF              3 (hex_color)
+
+ 46     >>  320 LOAD_GLOBAL             21 (NULL + tuple)
+            330 LOAD_CLOSURE             3 (hex_color)
+            332 BUILD_TUPLE              1
+            334 LOAD_CONST              11 (<code object <genexpr> at 0x000001EFB8C3E450, file "modmaker\imagegen.py", line 46>)
+            336 MAKE_FUNCTION            8 (closure)
+            338 LOAD_CONST              12 ((0, 2, 4))
+            340 GET_ITER
+            342 CALL                     0
+            350 CALL                     1
+            358 RETURN_VALUE
+        >>  360 PUSH_EXC_INFO
+
+ 41         362 LOAD_GLOBAL             12 (Exception)
+            372 CHECK_EXC_MATCH
+            374 POP_JUMP_IF_FALSE        3 (to 382)
+            376 POP_TOP
+
+ 42         378 POP_EXCEPT
+            380 JUMP_BACKWARD           86 (to 210)
+
+ 41     >>  382 RERAISE                  0
+        >>  384 COPY                     3
+            386 POP_EXCEPT
+            388 RERAISE                  1
+ExceptionTable:
+  10 to 208 -> 360 [0]
+  360 to 376 -> 384 [1] lasti
+  382 to 382 -> 384 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8ADC8A0, file "modmaker\imagegen.py", line 45>:
+ 45           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                 9 (to 30)
+             12 STORE_FAST               1 (c)
+             14 LOAD_FAST                1 (c)
+             16 LOAD_CONST               0 (2)
+             18 BINARY_OP                5 (*)
+             22 YIELD_VALUE              1
+             24 RESUME                   1
+             26 POP_TOP
+             28 JUMP_BACKWARD           11 (to 8)
+        >>   30 END_FOR
+             32 RETURN_CONST             1 (None)
+        >>   34 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             36 RERAISE                  1
+ExceptionTable:
+  4 to 32 -> 34 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C3E450, file "modmaker\imagegen.py", line 46>:
+              0 COPY_FREE_VARS           1
+
+ 46           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                22 (to 58)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + int)
+             26 LOAD_DEREF               2 (hex_color)
+             28 LOAD_FAST                1 (i)
+             30 LOAD_FAST                1 (i)
+             32 LOAD_CONST               0 (2)
+             34 BINARY_OP                0 (+)
+             38 BINARY_SLICE
+             40 LOAD_CONST               1 (16)
+             42 CALL                     2
+             50 YIELD_VALUE              1
+             52 RESUME                   1
+             54 POP_TOP
+             56 JUMP_BACKWARD           24 (to 10)
+        >>   58 END_FOR
+             60 RETURN_CONST             2 (None)
+        >>   62 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             64 RERAISE                  1
+ExceptionTable:
+  6 to 60 -> 62 [0] lasti
+
+Disassembly of <code object _load_font at 0x000001EFB8DA8220, file "modmaker\imagegen.py", line 49>:
+ 49           0 RESUME                   0
+
+ 52           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_GLOBAL              0 (os)
+             62 LOAD_ATTR                2 (path)
+             82 LOAD_ATTR                7 (NULL|self + dirname)
+            102 LOAD_GLOBAL              8 (__file__)
+            112 CALL                     1
+            120 LOAD_CONST               1 ('assets')
+            122 LOAD_CONST               2 ('Inter-VariableFont_opsz,wght.ttf')
+            124 CALL                     3
+
+ 53         132 LOAD_GLOBAL              0 (os)
+            142 LOAD_ATTR                2 (path)
+            162 LOAD_ATTR                5 (NULL|self + join)
+            182 LOAD_GLOBAL              0 (os)
+            192 LOAD_ATTR                2 (path)
+            212 LOAD_ATTR                7 (NULL|self + dirname)
+            232 LOAD_GLOBAL              8 (__file__)
+            242 CALL                     1
+            250 LOAD_CONST               1 ('assets')
+            252 LOAD_CONST               3 ('Inter.ttf')
+            254 CALL                     3
+
+ 54         262 LOAD_CONST               4 ('C:\\Windows\\Fonts\\arial.ttf')
+
+ 55         264 LOAD_CONST               5 ('C:\\Windows\\Fonts\\segoeui.ttf')
+
+ 56         266 LOAD_CONST               6 ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+
+ 57         268 LOAD_CONST               7 ('/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf')
+
+ 58         270 LOAD_CONST               8 ('/System/Library/Fonts/Helvetica.ttc')
+
+ 51         272 BUILD_LIST               7
+            274 STORE_FAST               1 (candidates)
+
+ 60         276 LOAD_FAST                1 (candidates)
+            278 GET_ITER
+        >>  280 FOR_ITER                61 (to 406)
+            284 STORE_FAST               2 (path)
+
+ 61         286 LOAD_FAST                2 (path)
+            288 POP_JUMP_IF_TRUE         1 (to 292)
+            290 JUMP_BACKWARD            6 (to 280)
+        >>  292 LOAD_GLOBAL              0 (os)
+            302 LOAD_ATTR                2 (path)
+            322 LOAD_ATTR               11 (NULL|self + exists)
+            342 LOAD_FAST                2 (path)
+            344 CALL                     1
+            352 POP_JUMP_IF_TRUE         1 (to 356)
+            354 JUMP_BACKWARD           38 (to 280)
+
+ 62     >>  356 NOP
+
+ 63         358 LOAD_GLOBAL             13 (NULL + ImageFont)
+            368 LOAD_ATTR               14 (truetype)
+            388 LOAD_FAST                2 (path)
+            390 LOAD_FAST                0 (size)
+            392 CALL                     2
+            400 SWAP                     2
+            402 POP_TOP
+            404 RETURN_VALUE
+
+ 60     >>  406 END_FOR
+
+ 66         408 LOAD_GLOBAL             13 (NULL + ImageFont)
+            418 LOAD_ATTR               18 (load_default)
+            438 CALL                     0
+            446 RETURN_VALUE
+        >>  448 PUSH_EXC_INFO
+
+ 64         450 LOAD_GLOBAL             16 (Exception)
+            460 CHECK_EXC_MATCH
+            462 POP_JUMP_IF_FALSE        3 (to 470)
+            464 POP_TOP
+
+ 65         466 POP_EXCEPT
+            468 JUMP_BACKWARD           95 (to 280)
+
+ 64     >>  470 RERAISE                  0
+        >>  472 COPY                     3
+            474 POP_EXCEPT
+            476 RERAISE                  1
+ExceptionTable:
+  358 to 398 -> 448 [1]
+  448 to 464 -> 472 [2] lasti
+  470 to 470 -> 472 [2] lasti
+
+Disassembly of <code object ImageProvider at 0x000001EFB8C55FB0, file "modmaker\imagegen.py", line 69>:
+ 69           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ImageProvider')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+ 70          12 LOAD_CONST               1 ('Abstract base for an image generator backend.')
+             14 STORE_NAME               3 (__doc__)
+
+ 72          16 LOAD_CONST               2 ('')
+             18 STORE_NAME               4 (name)
+             20 LOAD_CONST               3 ('str')
+             22 LOAD_NAME                5 (__annotations__)
+             24 LOAD_CONST               4 ('name')
+             26 STORE_SUBSCR
+
+ 74          30 LOAD_NAME                6 (abstractmethod)
+
+ 75          32 LOAD_CONST               8 (('return', 'bool'))
+             34 LOAD_CONST               5 (<code object available at 0x000001EFB8C2B770, file "modmaker\imagegen.py", line 74>)
+             36 MAKE_FUNCTION            4 (annotations)
+
+ 74          38 CALL                     0
+
+ 75          46 STORE_NAME               7 (available)
+
+ 79          48 LOAD_NAME                6 (abstractmethod)
+
+ 81          50 NOP
+
+ 80          52 LOAD_CONST               9 ((None, (1024, 1024)))
+
+ 81          54 NOP
+
+ 80          56 NOP
+
+ 81          58 NOP
+
+ 80          60 NOP
+
+ 81          62 NOP
+
+ 80          64 NOP
+
+ 81          66 NOP
+
+ 80          68 NOP
+
+ 82          70 NOP
+
+ 80          72 LOAD_CONST              10 (('prompt', 'str', 'out_png', 'str', 'seed', 'int | None', 'size', 'Tuple[int, int]', 'return', 'str'))
+             74 LOAD_CONST               7 (<code object generate at 0x000001EFB8C2B430, file "modmaker\imagegen.py", line 79>)
+             76 MAKE_FUNCTION            5 (defaults, annotations)
+
+ 79          78 CALL                     0
+
+ 80          86 STORE_NAME               8 (generate)
+             88 RETURN_CONST             6 (None)
+
+Disassembly of <code object available at 0x000001EFB8C2B770, file "modmaker\imagegen.py", line 74>:
+ 74           0 RESUME                   0
+
+ 77           2 LOAD_GLOBAL              0 (NotImplementedError)
+             12 RAISE_VARARGS            1
+
+Disassembly of <code object generate at 0x000001EFB8C2B430, file "modmaker\imagegen.py", line 79>:
+ 79           0 RESUME                   0
+
+ 87           2 LOAD_GLOBAL              0 (NotImplementedError)
+             12 RAISE_VARARGS            1
+
+Disassembly of <code object MockProvider at 0x000001EFB8C59F30, file "modmaker\imagegen.py", line 90>:
+ 90           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('MockProvider')
+              8 STORE_NAME               2 (__qualname__)
+
+ 91          10 LOAD_CONST               1 ("Offline placeholder provider that draws the prompt's first word.")
+             12 STORE_NAME               3 (__doc__)
+
+ 93          14 LOAD_CONST               2 ('mock')
+             16 STORE_NAME               4 (name)
+
+ 95          18 LOAD_CONST               6 (('return', 'bool'))
+             20 LOAD_CONST               3 (<code object available at 0x000001EFB8C2BAB0, file "modmaker\imagegen.py", line 95>)
+             22 MAKE_FUNCTION            4 (annotations)
+             24 STORE_NAME               5 (available)
+
+ 99          26 NOP
+
+ 98          28 LOAD_CONST               7 ((None, (1024, 1024)))
+
+ 99          30 NOP
+
+ 98          32 NOP
+
+ 99          34 NOP
+
+ 98          36 NOP
+
+ 99          38 NOP
+
+ 98          40 NOP
+
+ 99          42 NOP
+
+ 98          44 NOP
+
+100          46 NOP
+
+ 98          48 LOAD_CONST               8 (('prompt', 'str', 'out_png', 'str', 'seed', 'int | None', 'size', 'Tuple[int, int]', 'return', 'str'))
+             50 LOAD_CONST               5 (<code object generate at 0x000001EFB89984C0, file "modmaker\imagegen.py", line 98>)
+             52 MAKE_FUNCTION            5 (defaults, annotations)
+             54 STORE_NAME               6 (generate)
+             56 RETURN_CONST             4 (None)
+
+Disassembly of <code object available at 0x000001EFB8C2BAB0, file "modmaker\imagegen.py", line 95>:
+ 95           0 RESUME                   0
+
+ 96           2 RETURN_CONST             1 (True)
+
+Disassembly of <code object generate at 0x000001EFB89984C0, file "modmaker\imagegen.py", line 98>:
+ 98           0 RESUME                   0
+
+101           2 LOAD_GLOBAL              1 (NULL + os)
+             12 LOAD_ATTR                2 (makedirs)
+             32 LOAD_GLOBAL              0 (os)
+             42 LOAD_ATTR                4 (path)
+             62 LOAD_ATTR                7 (NULL|self + dirname)
+             82 LOAD_GLOBAL              0 (os)
+             92 LOAD_ATTR                4 (path)
+            112 LOAD_ATTR                9 (NULL|self + abspath)
+            132 LOAD_FAST                2 (out_png)
+            134 CALL                     1
+            142 CALL                     1
+            150 LOAD_CONST               1 (True)
+            152 KW_NAMES                 2 (('exist_ok',))
+            154 CALL                     2
+            162 POP_TOP
+
+102         164 LOAD_GLOBAL             11 (NULL + Image)
+            174 LOAD_ATTR               12 (new)
+            194 LOAD_CONST               3 ('RGBA')
+            196 LOAD_FAST                4 (size)
+            198 LOAD_CONST               4 ((0, 0, 0, 0))
+            200 CALL                     3
+            208 STORE_FAST               5 (image)
+
+103         210 LOAD_GLOBAL             15 (NULL + ImageDraw)
+            220 LOAD_ATTR               16 (Draw)
+            240 LOAD_FAST                5 (image)
+            242 CALL                     1
+            250 STORE_FAST               6 (draw)
+
+105         252 LOAD_FAST                1 (prompt)
+            254 LOAD_ATTR               19 (NULL|self + strip)
+            274 CALL                     0
+            282 POP_JUMP_IF_FALSE       33 (to 350)
+            284 LOAD_FAST                1 (prompt)
+            286 LOAD_ATTR               19 (NULL|self + strip)
+            306 CALL                     0
+            314 LOAD_ATTR               21 (NULL|self + split)
+            334 CALL                     0
+            342 LOAD_CONST               5 (0)
+            344 BINARY_SUBSCR
+            348 JUMP_FORWARD             1 (to 352)
+        >>  350 LOAD_CONST               6 ('IMAGE')
+        >>  352 STORE_FAST               7 (word)
+
+106         354 LOAD_GLOBAL             23 (NULL + _load_font)
+            364 LOAD_GLOBAL             25 (NULL + max)
+            374 LOAD_CONST               7 (24)
+            376 LOAD_GLOBAL             27 (NULL + min)
+            386 LOAD_FAST                4 (size)
+            388 CALL                     1
+            396 LOAD_CONST               8 (4)
+            398 BINARY_OP                2 (//)
+            402 CALL                     2
+            410 CALL                     1
+            418 STORE_FAST               8 (font)
+
+107         420 LOAD_GLOBAL             29 (NULL + _accent_rgb)
+            430 CALL                     0
+            438 LOAD_CONST               9 ((255,))
+            440 BINARY_OP                0 (+)
+            444 STORE_FAST               9 (fill)
+
+110         446 LOAD_FAST                6 (draw)
+            448 LOAD_ATTR               31 (NULL|self + textbbox)
+            468 LOAD_CONST              10 ((0, 0))
+            470 LOAD_FAST                7 (word)
+            472 LOAD_FAST                8 (font)
+            474 KW_NAMES                11 (('font',))
+            476 CALL                     3
+            484 STORE_FAST              10 (bbox)
+
+111         486 LOAD_FAST               10 (bbox)
+            488 LOAD_CONST              12 (2)
+            490 BINARY_SUBSCR
+            494 LOAD_FAST               10 (bbox)
+            496 LOAD_CONST               5 (0)
+            498 BINARY_SUBSCR
+            502 BINARY_OP               10 (-)
+            506 STORE_FAST              11 (text_w)
+
+112         508 LOAD_FAST               10 (bbox)
+            510 LOAD_CONST              13 (3)
+            512 BINARY_SUBSCR
+            516 LOAD_FAST               10 (bbox)
+            518 LOAD_CONST              14 (1)
+            520 BINARY_SUBSCR
+            524 BINARY_OP               10 (-)
+            528 STORE_FAST              12 (text_h)
+
+113         530 LOAD_FAST                4 (size)
+            532 LOAD_CONST               5 (0)
+            534 BINARY_SUBSCR
+            538 LOAD_FAST               11 (text_w)
+            540 BINARY_OP               10 (-)
+            544 LOAD_CONST              12 (2)
+            546 BINARY_OP                2 (//)
+            550 LOAD_FAST                4 (size)
+            552 LOAD_CONST              14 (1)
+            554 BINARY_SUBSCR
+            558 LOAD_FAST               12 (text_h)
+            560 BINARY_OP               10 (-)
+            564 LOAD_CONST              12 (2)
+            566 BINARY_OP                2 (//)
+            570 LOAD_FAST               10 (bbox)
+            572 LOAD_CONST              14 (1)
+            574 BINARY_SUBSCR
+            578 BINARY_OP               10 (-)
+            582 BUILD_TUPLE              2
+            584 STORE_FAST              13 (pos)
+
+114         586 LOAD_FAST                6 (draw)
+            588 LOAD_ATTR               33 (NULL|self + text)
+            608 LOAD_FAST               13 (pos)
+            610 LOAD_FAST                7 (word)
+            612 LOAD_FAST                9 (fill)
+            614 LOAD_FAST                8 (font)
+            616 KW_NAMES                15 (('fill', 'font'))
+            618 CALL                     4
+            626 POP_TOP
+
+116         628 LOAD_FAST                5 (image)
+            630 LOAD_ATTR               35 (NULL|self + save)
+            650 LOAD_FAST                2 (out_png)
+            652 LOAD_CONST              16 ('PNG')
+            654 CALL                     2
+            662 POP_TOP
+
+117         664 LOAD_FAST                2 (out_png)
+            666 RETURN_VALUE
+
+Disassembly of <code object ComfyUIProvider at 0x000001EFB8C4D7F0, file "modmaker\imagegen.py", line 120>:
+120           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ComfyUIProvider')
+              8 STORE_NAME               2 (__qualname__)
+
+121          10 LOAD_CONST               1 ('ComfyUI SDXL provider using only stdlib ``urllib``.\n\n    Parameters\n    ----------\n    url:\n        Base URL of the ComfyUI server.\n    ckpt:\n        Checkpoint name passed to ``CheckpointLoaderSimple``.\n    timeout:\n        Maximum seconds to wait for a generation job (default 180).\n    ')
+             12 STORE_NAME               3 (__doc__)
+
+133          14 LOAD_CONST               2 ('comfyui')
+             16 STORE_NAME               4 (name)
+
+137          18 NOP
+
+138          20 NOP
+
+139          22 NOP
+
+135          24 LOAD_CONST              10 (('http://127.0.0.1:8188', 'Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors', 180))
+
+137          26 NOP
+
+135          28 NOP
+
+138          30 NOP
+
+135          32 NOP
+
+139          34 NOP
+
+135          36 LOAD_CONST              11 (('url', 'str', 'ckpt', 'str', 'timeout', 'float'))
+             38 LOAD_CONST               3 (<code object __init__ at 0x000001EFB8C3E120, file "modmaker\imagegen.py", line 135>)
+             40 MAKE_FUNCTION            5 (defaults, annotations)
+             42 STORE_NAME               5 (__init__)
+
+145          44 LOAD_CONST              12 (('return', 'bool'))
+             46 LOAD_CONST               4 (<code object available at 0x000001EFB877B0F0, file "modmaker\imagegen.py", line 145>)
+             48 MAKE_FUNCTION            4 (annotations)
+             50 STORE_NAME               6 (available)
+
+153          52 LOAD_CONST              13 (('prompt', 'str', 'seed', 'int', 'size', 'Tuple[int, int]', 'return', 'Dict'))
+             54 LOAD_CONST               5 (<code object _build_workflow at 0x000001EFB8A965B0, file "modmaker\imagegen.py", line 153>)
+             56 MAKE_FUNCTION            4 (annotations)
+             58 STORE_NAME               7 (_build_workflow)
+
+199          60 LOAD_CONST              14 ((None, 10))
+             62 LOAD_CONST              15 (('endpoint', 'str', 'data', 'bytes | None', 'timeout', 'float', 'return', 'Dict'))
+             64 LOAD_CONST               7 (<code object _request_json at 0x000001EFB8A51E40, file "modmaker\imagegen.py", line 199>)
+             66 MAKE_FUNCTION            5 (defaults, annotations)
+             68 STORE_NAME               8 (_request_json)
+
+205          70 LOAD_CONST              16 ((30,))
+             72 LOAD_CONST              17 (('endpoint', 'str', 'timeout', 'float', 'return', 'bytes'))
+             74 LOAD_CONST               8 (<code object _request_bytes at 0x000001EFB878F4B0, file "modmaker\imagegen.py", line 205>)
+             76 MAKE_FUNCTION            5 (defaults, annotations)
+             78 STORE_NAME               9 (_request_bytes)
+
+211          80 NOP
+
+210          82 LOAD_CONST              18 ((None, (1024, 1024)))
+
+211          84 NOP
+
+210          86 NOP
+
+211          88 NOP
+
+210          90 NOP
+
+211          92 NOP
+
+210          94 NOP
+
+211          96 NOP
+
+210          98 NOP
+
+212         100 NOP
+
+210         102 LOAD_CONST              19 (('prompt', 'str', 'out_png', 'str', 'seed', 'int | None', 'size', 'Tuple[int, int]', 'return', 'str'))
+            104 LOAD_CONST               9 (<code object generate at 0x000001EFB8DD62F0, file "modmaker\imagegen.py", line 210>)
+            106 MAKE_FUNCTION            5 (defaults, annotations)
+            108 STORE_NAME              10 (generate)
+            110 RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8C3E120, file "modmaker\imagegen.py", line 135>:
+135           0 RESUME                   0
+
+141           2 LOAD_FAST                1 (url)
+              4 LOAD_ATTR                1 (NULL|self + rstrip)
+             24 LOAD_CONST               1 ('/')
+             26 CALL                     1
+             34 LOAD_FAST                0 (self)
+             36 STORE_ATTR               1 (url)
+
+142          46 LOAD_FAST                2 (ckpt)
+             48 LOAD_FAST                0 (self)
+             50 STORE_ATTR               2 (ckpt)
+
+143          60 LOAD_FAST                3 (timeout)
+             62 LOAD_FAST                0 (self)
+             64 STORE_ATTR               3 (timeout)
+             74 RETURN_CONST             0 (None)
+
+Disassembly of <code object available at 0x000001EFB877B0F0, file "modmaker\imagegen.py", line 145>:
+145           0 RESUME                   0
+
+146           2 LOAD_GLOBAL              0 (urllib)
+             12 LOAD_ATTR                2 (request)
+             32 LOAD_ATTR                5 (NULL|self + Request)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                6 (url)
+             74 FORMAT_VALUE             0
+             76 LOAD_CONST               1 ('/system_stats')
+             78 BUILD_STRING             2
+             80 LOAD_CONST               2 ('GET')
+             82 KW_NAMES                 3 (('method',))
+             84 CALL                     2
+             92 STORE_FAST               1 (req)
+
+147          94 NOP
+
+148          96 LOAD_GLOBAL              0 (urllib)
+            106 LOAD_ATTR                2 (request)
+            126 LOAD_ATTR                9 (NULL|self + urlopen)
+            146 LOAD_FAST                1 (req)
+            148 LOAD_CONST               4 (2)
+            150 LOAD_GLOBAL             11 (NULL + verified_context)
+            160 CALL                     0
+            168 KW_NAMES                 5 (('timeout', 'context'))
+            170 CALL                     3
+            178 BEFORE_WITH
+            180 STORE_FAST               2 (resp)
+
+149         182 LOAD_FAST                2 (resp)
+            184 LOAD_ATTR               12 (status)
+            204 LOAD_CONST               6 (200)
+            206 COMPARE_OP              40 (==)
+
+148         210 SWAP                     2
+            212 LOAD_CONST               0 (None)
+            214 LOAD_CONST               0 (None)
+            216 LOAD_CONST               0 (None)
+            218 CALL                     2
+            226 POP_TOP
+            228 RETURN_VALUE
+        >>  230 PUSH_EXC_INFO
+            232 WITH_EXCEPT_START
+            234 POP_JUMP_IF_TRUE         1 (to 238)
+            236 RERAISE                  2
+        >>  238 POP_TOP
+            240 POP_EXCEPT
+            242 POP_TOP
+            244 POP_TOP
+            246 RETURN_CONST             0 (None)
+        >>  248 COPY                     3
+            250 POP_EXCEPT
+            252 RERAISE                  1
+        >>  254 PUSH_EXC_INFO
+
+150         256 LOAD_GLOBAL             14 (Exception)
+            266 CHECK_EXC_MATCH
+            268 POP_JUMP_IF_FALSE        3 (to 276)
+            270 POP_TOP
+
+151         272 POP_EXCEPT
+            274 RETURN_CONST             7 (False)
+
+150     >>  276 RERAISE                  0
+        >>  278 COPY                     3
+            280 POP_EXCEPT
+            282 RERAISE                  1
+ExceptionTable:
+  96 to 178 -> 254 [0]
+  180 to 208 -> 230 [1] lasti
+  210 to 226 -> 254 [0]
+  230 to 238 -> 248 [3] lasti
+  240 to 244 -> 254 [0]
+  248 to 252 -> 254 [0]
+  254 to 270 -> 278 [1] lasti
+  276 to 276 -> 278 [1] lasti
+
+Disassembly of <code object _build_workflow at 0x000001EFB8A965B0, file "modmaker\imagegen.py", line 153>:
+153           0 RESUME                   0
+
+154           2 LOAD_FAST                1 (prompt)
+              4 LOAD_CONST               1 (', esports logo sticker, flat background')
+              6 BINARY_OP                0 (+)
+             10 STORE_FAST               4 (positive)
+
+155          12 LOAD_CONST               2 ('text, watermark, signature, blurry, low quality, cropped, worst quality')
+             14 STORE_FAST               5 (negative)
+
+159          16 LOAD_CONST               3 ('CheckpointLoaderSimple')
+
+160          18 LOAD_CONST               4 ('ckpt_name')
+             20 LOAD_FAST                0 (self)
+             22 LOAD_ATTR                0 (ckpt)
+             42 BUILD_MAP                1
+
+158          44 LOAD_CONST               5 (('class_type', 'inputs'))
+             46 BUILD_CONST_KEY_MAP      2
+
+163          48 LOAD_CONST               6 ('CLIPTextEncode')
+
+164          50 LOAD_FAST                4 (positive)
+             52 LOAD_CONST               7 ('1')
+             54 LOAD_CONST               8 (1)
+             56 BUILD_LIST               2
+             58 LOAD_CONST               9 (('text', 'clip'))
+             60 BUILD_CONST_KEY_MAP      2
+
+162          62 LOAD_CONST               5 (('class_type', 'inputs'))
+             64 BUILD_CONST_KEY_MAP      2
+
+167          66 LOAD_CONST               6 ('CLIPTextEncode')
+
+168          68 LOAD_FAST                5 (negative)
+             70 LOAD_CONST               7 ('1')
+             72 LOAD_CONST               8 (1)
+             74 BUILD_LIST               2
+             76 LOAD_CONST               9 (('text', 'clip'))
+             78 BUILD_CONST_KEY_MAP      2
+
+166          80 LOAD_CONST               5 (('class_type', 'inputs'))
+             82 BUILD_CONST_KEY_MAP      2
+
+171          84 LOAD_CONST              10 ('EmptyLatentImage')
+
+172          86 LOAD_FAST                3 (size)
+             88 LOAD_CONST              11 (0)
+             90 BINARY_SUBSCR
+             94 LOAD_FAST                3 (size)
+             96 LOAD_CONST               8 (1)
+             98 BINARY_SUBSCR
+            102 LOAD_CONST               8 (1)
+            104 LOAD_CONST              12 (('width', 'height', 'batch_size'))
+            106 BUILD_CONST_KEY_MAP      3
+
+170         108 LOAD_CONST               5 (('class_type', 'inputs'))
+            110 BUILD_CONST_KEY_MAP      2
+
+175         112 LOAD_CONST              13 ('KSampler')
+
+177         114 LOAD_FAST                2 (seed)
+
+178         116 LOAD_CONST              14 (20)
+
+179         118 LOAD_CONST              15 (7.0)
+
+180         120 LOAD_CONST              16 ('euler_ancestral')
+
+181         122 LOAD_CONST              17 ('normal')
+
+182         124 LOAD_CONST               7 ('1')
+            126 LOAD_CONST              11 (0)
+            128 BUILD_LIST               2
+
+183         130 LOAD_CONST              18 ('2')
+            132 LOAD_CONST              11 (0)
+            134 BUILD_LIST               2
+
+184         136 LOAD_CONST              19 ('3')
+            138 LOAD_CONST              11 (0)
+            140 BUILD_LIST               2
+
+185         142 LOAD_CONST              20 ('4')
+            144 LOAD_CONST              11 (0)
+            146 BUILD_LIST               2
+
+186         148 LOAD_CONST              21 (1.0)
+
+176         150 LOAD_CONST              22 (('seed', 'steps', 'cfg', 'sampler_name', 'scheduler', 'model', 'positive', 'negative', 'latent_image', 'denoise'))
+            152 BUILD_CONST_KEY_MAP     10
+
+174         154 LOAD_CONST               5 (('class_type', 'inputs'))
+            156 BUILD_CONST_KEY_MAP      2
+
+190         158 LOAD_CONST              23 ('VAEDecode')
+
+191         160 LOAD_CONST              24 ('5')
+            162 LOAD_CONST              11 (0)
+            164 BUILD_LIST               2
+            166 LOAD_CONST               7 ('1')
+            168 LOAD_CONST              25 (2)
+            170 BUILD_LIST               2
+            172 LOAD_CONST              26 (('samples', 'vae'))
+            174 BUILD_CONST_KEY_MAP      2
+
+189         176 LOAD_CONST               5 (('class_type', 'inputs'))
+            178 BUILD_CONST_KEY_MAP      2
+
+194         180 LOAD_CONST              27 ('SaveImage')
+
+195         182 LOAD_CONST              28 ('modmaker')
+            184 LOAD_CONST              29 ('6')
+            186 LOAD_CONST              11 (0)
+            188 BUILD_LIST               2
+            190 LOAD_CONST              30 (('filename_prefix', 'images'))
+            192 BUILD_CONST_KEY_MAP      2
+
+193         194 LOAD_CONST               5 (('class_type', 'inputs'))
+            196 BUILD_CONST_KEY_MAP      2
+
+157         198 LOAD_CONST              31 (('1', '2', '3', '4', '5', '6', '9'))
+            200 BUILD_CONST_KEY_MAP      7
+            202 RETURN_VALUE
+
+Disassembly of <code object _request_json at 0x000001EFB8A51E40, file "modmaker\imagegen.py", line 199>:
+199           0 RESUME                   0
+
+200           2 LOAD_FAST                2 (data)
+              4 POP_JUMP_IF_NONE         4 (to 14)
+              6 LOAD_CONST               1 ('Content-Type')
+              8 LOAD_CONST               2 ('application/json')
+             10 BUILD_MAP                1
+             12 JUMP_FORWARD             1 (to 16)
+        >>   14 BUILD_MAP                0
+        >>   16 STORE_FAST               4 (headers)
+
+201          18 LOAD_GLOBAL              0 (urllib)
+             28 LOAD_ATTR                2 (request)
+             48 LOAD_ATTR                5 (NULL|self + Request)
+             68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                6 (url)
+             90 FORMAT_VALUE             0
+             92 LOAD_FAST                1 (endpoint)
+             94 FORMAT_VALUE             0
+             96 BUILD_STRING             2
+             98 LOAD_FAST                2 (data)
+            100 LOAD_FAST                4 (headers)
+            102 LOAD_FAST                2 (data)
+            104 POP_JUMP_IF_FALSE        2 (to 110)
+            106 LOAD_CONST               3 ('POST')
+            108 JUMP_FORWARD             1 (to 112)
+        >>  110 LOAD_CONST               4 ('GET')
+        >>  112 KW_NAMES                 5 (('data', 'headers', 'method'))
+            114 CALL                     4
+            122 STORE_FAST               5 (req)
+
+202         124 LOAD_GLOBAL              0 (urllib)
+            134 LOAD_ATTR                2 (request)
+            154 LOAD_ATTR                9 (NULL|self + urlopen)
+            174 LOAD_FAST                5 (req)
+            176 LOAD_FAST                3 (timeout)
+            178 LOAD_GLOBAL             11 (NULL + verified_context)
+            188 CALL                     0
+            196 KW_NAMES                 6 (('timeout', 'context'))
+            198 CALL                     3
+            206 BEFORE_WITH
+            208 STORE_FAST               6 (resp)
+
+203         210 LOAD_GLOBAL             13 (NULL + json)
+            220 LOAD_ATTR               14 (loads)
+            240 LOAD_FAST                6 (resp)
+            242 LOAD_ATTR               17 (NULL|self + read)
+            262 CALL                     0
+            270 LOAD_ATTR               19 (NULL|self + decode)
+            290 LOAD_CONST               7 ('utf-8')
+            292 CALL                     1
+            300 CALL                     1
+
+202         308 SWAP                     2
+            310 LOAD_CONST               0 (None)
+            312 LOAD_CONST               0 (None)
+            314 LOAD_CONST               0 (None)
+            316 CALL                     2
+            324 POP_TOP
+            326 RETURN_VALUE
+        >>  328 PUSH_EXC_INFO
+            330 WITH_EXCEPT_START
+            332 POP_JUMP_IF_TRUE         1 (to 336)
+            334 RERAISE                  2
+        >>  336 POP_TOP
+            338 POP_EXCEPT
+            340 POP_TOP
+            342 POP_TOP
+            344 RETURN_CONST             0 (None)
+        >>  346 COPY                     3
+            348 POP_EXCEPT
+            350 RERAISE                  1
+ExceptionTable:
+  208 to 306 -> 328 [1] lasti
+  328 to 336 -> 346 [3] lasti
+
+Disassembly of <code object _request_bytes at 0x000001EFB878F4B0, file "modmaker\imagegen.py", line 205>:
+205           0 RESUME                   0
+
+206           2 LOAD_GLOBAL              0 (urllib)
+             12 LOAD_ATTR                2 (request)
+             32 LOAD_ATTR                5 (NULL|self + Request)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                6 (url)
+             74 FORMAT_VALUE             0
+             76 LOAD_FAST                1 (endpoint)
+             78 FORMAT_VALUE             0
+             80 BUILD_STRING             2
+             82 LOAD_CONST               1 ('GET')
+             84 KW_NAMES                 2 (('method',))
+             86 CALL                     2
+             94 STORE_FAST               3 (req)
+
+207          96 LOAD_GLOBAL              0 (urllib)
+            106 LOAD_ATTR                2 (request)
+            126 LOAD_ATTR                9 (NULL|self + urlopen)
+            146 LOAD_FAST                3 (req)
+            148 LOAD_FAST                2 (timeout)
+            150 LOAD_GLOBAL             11 (NULL + verified_context)
+            160 CALL                     0
+            168 KW_NAMES                 3 (('timeout', 'context'))
+            170 CALL                     3
+            178 BEFORE_WITH
+            180 STORE_FAST               4 (resp)
+
+208         182 LOAD_FAST                4 (resp)
+            184 LOAD_ATTR               13 (NULL|self + read)
+            204 CALL                     0
+
+207         212 SWAP                     2
+            214 LOAD_CONST               0 (None)
+            216 LOAD_CONST               0 (None)
+            218 LOAD_CONST               0 (None)
+            220 CALL                     2
+            228 POP_TOP
+            230 RETURN_VALUE
+        >>  232 PUSH_EXC_INFO
+            234 WITH_EXCEPT_START
+            236 POP_JUMP_IF_TRUE         1 (to 240)
+            238 RERAISE                  2
+        >>  240 POP_TOP
+            242 POP_EXCEPT
+            244 POP_TOP
+            246 POP_TOP
+            248 RETURN_CONST             0 (None)
+        >>  250 COPY                     3
+            252 POP_EXCEPT
+            254 RERAISE                  1
+ExceptionTable:
+  180 to 210 -> 232 [1] lasti
+  232 to 240 -> 250 [3] lasti
+
+Disassembly of <code object generate at 0x000001EFB8DD62F0, file "modmaker\imagegen.py", line 210>:
+210           0 RESUME                   0
+
+213           2 LOAD_FAST                3 (seed)
+              4 POP_JUMP_IF_NOT_NONE    22 (to 50)
+
+214           6 LOAD_GLOBAL              1 (NULL + random)
+             16 LOAD_ATTR                2 (randint)
+             36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               2 (4294967295)
+             40 CALL                     2
+             48 STORE_FAST               3 (seed)
+
+216     >>   50 LOAD_FAST                0 (self)
+             52 LOAD_ATTR                5 (NULL|self + _build_workflow)
+             72 LOAD_FAST                1 (prompt)
+             74 LOAD_FAST                3 (seed)
+             76 LOAD_FAST                4 (size)
+             78 CALL                     3
+             86 STORE_FAST               5 (workflow)
+
+217          88 LOAD_GLOBAL              7 (NULL + json)
+             98 LOAD_ATTR                8 (dumps)
+            118 LOAD_CONST               3 ('prompt')
+            120 LOAD_FAST                5 (workflow)
+            122 BUILD_MAP                1
+            124 CALL                     1
+            132 LOAD_ATTR               11 (NULL|self + encode)
+            152 LOAD_CONST               4 ('utf-8')
+            154 CALL                     1
+            162 STORE_FAST               6 (payload)
+
+218         164 LOAD_FAST                0 (self)
+            166 LOAD_ATTR               13 (NULL|self + _request_json)
+            186 LOAD_CONST               5 ('/prompt')
+            188 LOAD_FAST                6 (payload)
+            190 LOAD_CONST               6 (10)
+            192 KW_NAMES                 7 (('data', 'timeout'))
+            194 CALL                     3
+            202 STORE_FAST               7 (result)
+
+219         204 LOAD_FAST                7 (result)
+            206 LOAD_ATTR               15 (NULL|self + get)
+            226 LOAD_CONST               8 ('prompt_id')
+            228 CALL                     1
+            236 STORE_FAST               8 (prompt_id)
+
+220         238 LOAD_FAST                8 (prompt_id)
+            240 POP_JUMP_IF_TRUE        11 (to 264)
+
+221         242 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            252 LOAD_CONST               9 ('ComfyUI did not return a prompt_id')
+            254 CALL                     1
+            262 RAISE_VARARGS            1
+
+223     >>  264 BUILD_MAP                0
+            266 STORE_FAST               9 (outputs)
+
+224         268 LOAD_GLOBAL             19 (NULL + time)
+            278 LOAD_ATTR               20 (monotonic)
+            298 CALL                     0
+            306 LOAD_FAST                0 (self)
+            308 LOAD_ATTR               22 (timeout)
+            328 BINARY_OP                0 (+)
+            332 STORE_FAST              10 (deadline)
+
+225         334 LOAD_GLOBAL             19 (NULL + time)
+            344 LOAD_ATTR               20 (monotonic)
+            364 CALL                     0
+            372 LOAD_FAST               10 (deadline)
+            374 COMPARE_OP               2 (<)
+            378 POP_JUMP_IF_FALSE      109 (to 598)
+
+226     >>  380 LOAD_FAST                0 (self)
+            382 LOAD_ATTR               13 (NULL|self + _request_json)
+            402 LOAD_CONST              10 ('/history/')
+            404 LOAD_FAST                8 (prompt_id)
+            406 FORMAT_VALUE             0
+            408 BUILD_STRING             2
+            410 LOAD_CONST               6 (10)
+            412 KW_NAMES                11 (('timeout',))
+            414 CALL                     2
+            422 STORE_FAST              11 (history)
+
+227         424 LOAD_FAST               11 (history)
+            426 LOAD_ATTR               15 (NULL|self + get)
+            446 LOAD_FAST                8 (prompt_id)
+            448 BUILD_MAP                0
+            450 CALL                     2
+            458 STORE_FAST              12 (entry)
+
+228         460 LOAD_FAST               12 (entry)
+            462 LOAD_ATTR               15 (NULL|self + get)
+            482 LOAD_CONST              12 ('outputs')
+            484 CALL                     1
+            492 COPY                     1
+            494 POP_JUMP_IF_TRUE         2 (to 500)
+            496 POP_TOP
+            498 BUILD_MAP                0
+        >>  500 STORE_FAST               9 (outputs)
+
+229         502 LOAD_FAST                9 (outputs)
+            504 POP_JUMP_IF_FALSE        1 (to 508)
+
+230         506 JUMP_FORWARD            73 (to 654)
+
+231     >>  508 LOAD_GLOBAL             19 (NULL + time)
+            518 LOAD_ATTR               24 (sleep)
+            538 LOAD_CONST              13 (0.25)
+            540 CALL                     1
+            548 POP_TOP
+
+225         550 LOAD_GLOBAL             19 (NULL + time)
+            560 LOAD_ATTR               20 (monotonic)
+            580 CALL                     0
+            588 LOAD_FAST               10 (deadline)
+            590 COMPARE_OP               2 (<)
+            594 POP_JUMP_IF_FALSE        1 (to 598)
+            596 JUMP_BACKWARD          109 (to 380)
+
+233     >>  598 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            608 LOAD_CONST              14 ('ComfyUI job ')
+            610 LOAD_FAST                8 (prompt_id)
+            612 FORMAT_VALUE             0
+            614 LOAD_CONST              15 (' timed out after ')
+            616 LOAD_FAST                0 (self)
+            618 LOAD_ATTR               22 (timeout)
+            638 FORMAT_VALUE             0
+            640 LOAD_CONST              16 ('s')
+            642 BUILD_STRING             5
+            644 CALL                     1
+            652 RAISE_VARARGS            1
+
+235     >>  654 BUILD_LIST               0
+            656 STORE_FAST              13 (images)
+
+236         658 LOAD_FAST                9 (outputs)
+            660 LOAD_ATTR               27 (NULL|self + values)
+            680 CALL                     0
+            688 GET_ITER
+        >>  690 FOR_ITER                26 (to 746)
+            694 STORE_FAST              14 (node_output)
+
+237         696 LOAD_FAST               14 (node_output)
+            698 LOAD_ATTR               15 (NULL|self + get)
+            718 LOAD_CONST              17 ('images')
+            720 BUILD_LIST               0
+            722 CALL                     2
+            730 STORE_FAST              15 (imgs)
+
+238         732 LOAD_FAST               15 (imgs)
+            734 POP_JUMP_IF_TRUE         1 (to 738)
+            736 JUMP_BACKWARD           24 (to 690)
+
+239     >>  738 LOAD_FAST               15 (imgs)
+            740 STORE_FAST              13 (images)
+
+240         742 POP_TOP
+            744 JUMP_FORWARD             1 (to 748)
+
+236     >>  746 END_FOR
+
+241     >>  748 LOAD_FAST               13 (images)
+            750 POP_JUMP_IF_TRUE        15 (to 782)
+
+242         752 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            762 LOAD_CONST              14 ('ComfyUI job ')
+            764 LOAD_FAST                8 (prompt_id)
+            766 FORMAT_VALUE             0
+            768 LOAD_CONST              18 (' produced no images')
+            770 BUILD_STRING             3
+            772 CALL                     1
+            780 RAISE_VARARGS            1
+
+244     >>  782 LOAD_FAST               13 (images)
+            784 LOAD_CONST               1 (0)
+            786 BINARY_SUBSCR
+            790 STORE_FAST              16 (image_info)
+
+245         792 LOAD_FAST               16 (image_info)
+            794 LOAD_ATTR               15 (NULL|self + get)
+            814 LOAD_CONST              19 ('filename')
+            816 CALL                     1
+            824 STORE_FAST              17 (filename)
+
+246         826 LOAD_FAST               16 (image_info)
+            828 LOAD_ATTR               15 (NULL|self + get)
+            848 LOAD_CONST              20 ('subfolder')
+            850 LOAD_CONST              21 ('')
+            852 CALL                     2
+            860 STORE_FAST              18 (subfolder)
+
+247         862 LOAD_FAST               16 (image_info)
+            864 LOAD_ATTR               15 (NULL|self + get)
+            884 LOAD_CONST              22 ('type')
+            886 LOAD_CONST              23 ('output')
+            888 CALL                     2
+            896 STORE_FAST              19 (image_type)
+
+248         898 LOAD_FAST               17 (filename)
+            900 POP_JUMP_IF_TRUE        11 (to 924)
+
+249         902 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            912 LOAD_CONST              24 ('ComfyUI output entry is missing the filename')
+            914 CALL                     1
+            922 RAISE_VARARGS            1
+
+251     >>  924 LOAD_CONST              25 ('filename=')
+            926 LOAD_GLOBAL             28 (urllib)
+            936 LOAD_ATTR               30 (parse)
+            956 LOAD_ATTR               33 (NULL|self + quote)
+            976 LOAD_FAST               17 (filename)
+            978 CALL                     1
+            986 FORMAT_VALUE             0
+            988 LOAD_CONST              26 ('&subfolder=')
+            990 LOAD_GLOBAL             28 (urllib)
+           1000 LOAD_ATTR               30 (parse)
+           1020 LOAD_ATTR               33 (NULL|self + quote)
+           1040 LOAD_FAST               18 (subfolder)
+           1042 CALL                     1
+           1050 FORMAT_VALUE             0
+           1052 LOAD_CONST              27 ('&type=')
+           1054 LOAD_GLOBAL             28 (urllib)
+           1064 LOAD_ATTR               30 (parse)
+           1084 LOAD_ATTR               33 (NULL|self + quote)
+           1104 LOAD_FAST               19 (image_type)
+           1106 CALL                     1
+           1114 FORMAT_VALUE             0
+           1116 BUILD_STRING             6
+           1118 STORE_FAST              20 (query)
+
+252        1120 LOAD_FAST                0 (self)
+           1122 LOAD_ATTR               35 (NULL|self + _request_bytes)
+           1142 LOAD_CONST              28 ('/view?')
+           1144 LOAD_FAST               20 (query)
+           1146 FORMAT_VALUE             0
+           1148 BUILD_STRING             2
+           1150 LOAD_CONST              29 (30)
+           1152 KW_NAMES                11 (('timeout',))
+           1154 CALL                     2
+           1162 STORE_FAST              21 (png_bytes)
+
+254        1164 LOAD_GLOBAL             37 (NULL + os)
+           1174 LOAD_ATTR               38 (makedirs)
+           1194 LOAD_GLOBAL             36 (os)
+           1204 LOAD_ATTR               40 (path)
+           1224 LOAD_ATTR               43 (NULL|self + dirname)
+           1244 LOAD_GLOBAL             36 (os)
+           1254 LOAD_ATTR               40 (path)
+           1274 LOAD_ATTR               45 (NULL|self + abspath)
+           1294 LOAD_FAST                2 (out_png)
+           1296 CALL                     1
+           1304 CALL                     1
+           1312 LOAD_CONST              30 (True)
+           1314 KW_NAMES                31 (('exist_ok',))
+           1316 CALL                     2
+           1324 POP_TOP
+
+255        1326 LOAD_GLOBAL             47 (NULL + open)
+           1336 LOAD_FAST                2 (out_png)
+           1338 LOAD_CONST              32 ('wb')
+           1340 CALL                     2
+           1348 BEFORE_WITH
+           1350 STORE_FAST              22 (f)
+
+256        1352 LOAD_FAST               22 (f)
+           1354 LOAD_ATTR               49 (NULL|self + write)
+           1374 LOAD_FAST               21 (png_bytes)
+           1376 CALL                     1
+           1384 POP_TOP
+
+255        1386 LOAD_CONST               0 (None)
+           1388 LOAD_CONST               0 (None)
+           1390 LOAD_CONST               0 (None)
+           1392 CALL                     2
+           1400 POP_TOP
+
+257        1402 LOAD_FAST                2 (out_png)
+           1404 RETURN_VALUE
+
+255     >> 1406 PUSH_EXC_INFO
+           1408 WITH_EXCEPT_START
+           1410 POP_JUMP_IF_TRUE         1 (to 1414)
+           1412 RERAISE                  2
+        >> 1414 POP_TOP
+           1416 POP_EXCEPT
+           1418 POP_TOP
+           1420 POP_TOP
+
+257        1422 LOAD_FAST                2 (out_png)
+           1424 RETURN_VALUE
+        >> 1426 COPY                     3
+           1428 POP_EXCEPT
+           1430 RERAISE                  1
+ExceptionTable:
+  1350 to 1384 -> 1406 [1] lasti
+  1406 to 1414 -> 1426 [3] lasti
+
+Disassembly of <code object register_provider at 0x000001EFB8BAC570, file "modmaker\imagegen.py", line 267>:
+267           0 RESUME                   0
+
+269           2 LOAD_FAST                1 (factory)
+              4 LOAD_GLOBAL              0 (PROVIDERS)
+             14 LOAD_FAST                0 (name)
+             16 STORE_SUBSCR
+             20 RETURN_CONST             1 (None)
+
+Disassembly of <code object get_provider at 0x000001EFB87CEA60, file "modmaker\imagegen.py", line 272>:
+272           0 RESUME                   0
+
+278           2 LOAD_FAST                0 (name)
+              4 LOAD_CONST               1 ('auto')
+              6 COMPARE_OP              40 (==)
+             10 POP_JUMP_IF_FALSE       70 (to 152)
+
+279          12 LOAD_GLOBAL              0 (PROVIDERS)
+             22 LOAD_ATTR                3 (NULL|self + get)
+             42 LOAD_CONST               2 ('comfyui')
+             44 CALL                     1
+             52 STORE_FAST               1 (comfy_factory)
+
+280          54 LOAD_FAST                1 (comfy_factory)
+             56 POP_JUMP_IF_FALSE       37 (to 132)
+
+281          58 NOP
+
+282          60 PUSH_NULL
+             62 LOAD_FAST                1 (comfy_factory)
+             64 CALL                     0
+             72 STORE_FAST               2 (comfy)
+
+283          74 LOAD_FAST                2 (comfy)
+             76 LOAD_ATTR                5 (NULL|self + available)
+             96 CALL                     0
+            104 POP_JUMP_IF_FALSE        2 (to 110)
+
+284         106 LOAD_FAST                2 (comfy)
+            108 RETURN_VALUE
+
+283     >>  110 NOP
+
+287         112 LOAD_GLOBAL              9 (NULL + MockProvider)
+            122 CALL                     0
+            130 RETURN_VALUE
+        >>  132 LOAD_GLOBAL              9 (NULL + MockProvider)
+            142 CALL                     0
+            150 RETURN_VALUE
+
+289     >>  152 LOAD_GLOBAL              0 (PROVIDERS)
+            162 LOAD_FAST                0 (name)
+            164 BINARY_SUBSCR
+            168 STORE_FAST               3 (factory)
+
+290         170 PUSH_NULL
+            172 LOAD_FAST                3 (factory)
+            174 CALL                     0
+            182 RETURN_VALUE
+        >>  184 PUSH_EXC_INFO
+
+285         186 LOAD_GLOBAL              6 (Exception)
+            196 CHECK_EXC_MATCH
+            198 POP_JUMP_IF_FALSE       12 (to 224)
+            200 POP_TOP
+
+286         202 POP_EXCEPT
+
+287         204 LOAD_GLOBAL              9 (NULL + MockProvider)
+            214 CALL                     0
+            222 RETURN_VALUE
+
+285     >>  224 RERAISE                  0
+        >>  226 COPY                     3
+            228 POP_EXCEPT
+            230 RERAISE                  1
+ExceptionTable:
+  60 to 106 -> 184 [0]
+  184 to 200 -> 226 [1] lasti
+  224 to 224 -> 226 [1] lasti
+
+======================================================================
+NESTED: _accent_rgb
+======================================================================
+              0 MAKE_CELL                3 (hex_color)
+
+ 26           2 RESUME                   0
+
+ 31           4 LOAD_CONST               1 ('#B7FF32')
+              6 STORE_DEREF              3 (hex_color)
+
+ 32           8 NOP
+
+ 33          10 LOAD_CONST               2 (0)
+             12 LOAD_CONST               3 (('load_tokens',))
+             14 IMPORT_NAME              0 (modmaker.theme)
+             16 IMPORT_FROM              1 (load_tokens)
+             18 STORE_FAST               0 (load_tokens)
+             20 POP_TOP
+
+ 35          22 PUSH_NULL
+             24 LOAD_FAST                0 (load_tokens)
+             26 CALL                     0
+             34 STORE_FAST               1 (tokens)
+
+ 36          36 LOAD_FAST                1 (tokens)
+             38 LOAD_ATTR                5 (NULL|self + get)
+             58 LOAD_CONST               4 ('color')
+             60 BUILD_MAP                0
+             62 CALL                     2
+             70 LOAD_ATTR                5 (NULL|self + get)
+             90 LOAD_CONST               5 ('accent')
+             92 BUILD_MAP                0
+             94 CALL                     2
+            102 STORE_FAST               2 (node)
+
+ 37         104 LOAD_GLOBAL              7 (NULL + isinstance)
+            114 LOAD_FAST                2 (node)
+            116 LOAD_GLOBAL              8 (str)
+            126 CALL                     2
+            134 POP_JUMP_IF_FALSE        3 (to 142)
+
+ 38         136 LOAD_FAST                2 (node)
+            138 STORE_DEREF              3 (hex_color)
+            140 JUMP_FORWARD            34 (to 210)
+
+ 39     >>  142 LOAD_GLOBAL              7 (NULL + isinstance)
+            152 LOAD_FAST                2 (node)
+            154 LOAD_GLOBAL             10 (dict)
+            164 CALL                     2
+            172 POP_JUMP_IF_FALSE       18 (to 210)
+
+ 40         174 LOAD_FAST                2 (node)
+            176 LOAD_ATTR                5 (NULL|self + get)
+            196 LOAD_CONST               6 ('value')
+            198 LOAD_DEREF               3 (hex_color)
+            200 CALL                     2
+            208 STORE_DEREF              3 (hex_color)
+
+ 43     >>  210 LOAD_DEREF               3 (hex_color)
+            212 LOAD_ATTR               15 (NULL|self + lstrip)
+            232 LOAD_CONST               7 ('#')
+            234 CALL                     1
+            242 STORE_DEREF              3 (hex_color)
+
+ 44         244 LOAD_GLOBAL             17 (NULL + len)
+            254 LOAD_DEREF               3 (hex_color)
+            256 CALL                     1
+            264 LOAD_CONST               8 (3)
+            266 COMPARE_OP              40 (==)
+            270 POP_JUMP_IF_FALSE       24 (to 320)
+
+ 45         272 LOAD_CONST               9 ('')
+            274 LOAD_ATTR               19 (NULL|self + join)
+            294 LOAD_CONST              10 (<code object <genexpr> at 0x000001EFB8ADC8A0, file "modmaker\imagegen.py", line 45>)
+            296 MAKE_FUNCTION            0
+            298 LOAD_DEREF               3 (hex_color)
+            300 GET_ITER
+            302 CALL                     0
+            310 CALL                     1
+            318 STORE_DEREF              3 (hex_color)
+
+ 46     >>  320 LOAD_GLOBAL             21 (NULL + tuple)
+            330 LOAD_CLOSURE             3 (hex_color)
+            332 BUILD_TUPLE              1
+            334 LOAD_CONST              11 (<code object <genexpr> at 0x000001EFB8C3E450, file "modmaker\imagegen.py", line 46>)
+            336 MAKE_FUNCTION            8 (closure)
+            338 LOAD_CONST              12 ((0, 2, 4))
+            340 GET_ITER
+            342 CALL                     0
+            350 CALL                     1
+            358 RETURN_VALUE
+        >>  360 PUSH_EXC_INFO
+
+ 41         362 LOAD_GLOBAL             12 (Exception)
+            372 CHECK_EXC_MATCH
+            374 POP_JUMP_IF_FALSE        3 (to 382)
+            376 POP_TOP
+
+ 42         378 POP_EXCEPT
+            380 JUMP_BACKWARD           86 (to 210)
+
+ 41     >>  382 RERAISE                  0
+        >>  384 COPY                     3
+            386 POP_EXCEPT
+            388 RERAISE                  1
+ExceptionTable:
+  10 to 208 -> 360 [0]
+  360 to 376 -> 384 [1] lasti
+  382 to 382 -> 384 [1] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8ADC8A0, file "modmaker\imagegen.py", line 45>:
+ 45           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                 9 (to 30)
+             12 STORE_FAST               1 (c)
+             14 LOAD_FAST                1 (c)
+             16 LOAD_CONST               0 (2)
+             18 BINARY_OP                5 (*)
+             22 YIELD_VALUE              1
+             24 RESUME                   1
+             26 POP_TOP
+             28 JUMP_BACKWARD           11 (to 8)
+        >>   30 END_FOR
+             32 RETURN_CONST             1 (None)
+        >>   34 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             36 RERAISE                  1
+ExceptionTable:
+  4 to 32 -> 34 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C3E450, file "modmaker\imagegen.py", line 46>:
+              0 COPY_FREE_VARS           1
+
+ 46           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                22 (to 58)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + int)
+             26 LOAD_DEREF               2 (hex_color)
+             28 LOAD_FAST                1 (i)
+             30 LOAD_FAST                1 (i)
+             32 LOAD_CONST               0 (2)
+             34 BINARY_OP                0 (+)
+             38 BINARY_SLICE
+             40 LOAD_CONST               1 (16)
+             42 CALL                     2
+             50 YIELD_VALUE              1
+             52 RESUME                   1
+             54 POP_TOP
+             56 JUMP_BACKWARD           24 (to 10)
+        >>   58 END_FOR
+             60 RETURN_CONST             2 (None)
+        >>   62 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             64 RERAISE                  1
+ExceptionTable:
+  6 to 60 -> 62 [0] lasti
+
+======================================================================
+NESTED: _accent_rgb._accent_rgb.<locals>.<genexpr>
+======================================================================
+ 45           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                 9 (to 30)
+             12 STORE_FAST               1 (c)
+             14 LOAD_FAST                1 (c)
+             16 LOAD_CONST               0 (2)
+             18 BINARY_OP                5 (*)
+             22 YIELD_VALUE              1
+             24 RESUME                   1
+             26 POP_TOP
+             28 JUMP_BACKWARD           11 (to 8)
+        >>   30 END_FOR
+             32 RETURN_CONST             1 (None)
+        >>   34 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             36 RERAISE                  1
+ExceptionTable:
+  4 to 32 -> 34 [0] lasti
+
+======================================================================
+NESTED: _accent_rgb._accent_rgb.<locals>.<genexpr>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+ 46           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                22 (to 58)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + int)
+             26 LOAD_DEREF               2 (hex_color)
+             28 LOAD_FAST                1 (i)
+             30 LOAD_FAST                1 (i)
+             32 LOAD_CONST               0 (2)
+             34 BINARY_OP                0 (+)
+             38 BINARY_SLICE
+             40 LOAD_CONST               1 (16)
+             42 CALL                     2
+             50 YIELD_VALUE              1
+             52 RESUME                   1
+             54 POP_TOP
+             56 JUMP_BACKWARD           24 (to 10)
+        >>   58 END_FOR
+             60 RETURN_CONST             2 (None)
+        >>   62 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             64 RERAISE                  1
+ExceptionTable:
+  6 to 60 -> 62 [0] lasti
+
+======================================================================
+NESTED: _load_font
+======================================================================
+ 49           0 RESUME                   0
+
+ 52           2 LOAD_GLOBAL              0 (os)
+             12 LOAD_ATTR                2 (path)
+             32 LOAD_ATTR                5 (NULL|self + join)
+             52 LOAD_GLOBAL              0 (os)
+             62 LOAD_ATTR                2 (path)
+             82 LOAD_ATTR                7 (NULL|self + dirname)
+            102 LOAD_GLOBAL              8 (__file__)
+            112 CALL                     1
+            120 LOAD_CONST               1 ('assets')
+            122 LOAD_CONST               2 ('Inter-VariableFont_opsz,wght.ttf')
+            124 CALL                     3
+
+ 53         132 LOAD_GLOBAL              0 (os)
+            142 LOAD_ATTR                2 (path)
+            162 LOAD_ATTR                5 (NULL|self + join)
+            182 LOAD_GLOBAL              0 (os)
+            192 LOAD_ATTR                2 (path)
+            212 LOAD_ATTR                7 (NULL|self + dirname)
+            232 LOAD_GLOBAL              8 (__file__)
+            242 CALL                     1
+            250 LOAD_CONST               1 ('assets')
+            252 LOAD_CONST               3 ('Inter.ttf')
+            254 CALL                     3
+
+ 54         262 LOAD_CONST               4 ('C:\\Windows\\Fonts\\arial.ttf')
+
+ 55         264 LOAD_CONST               5 ('C:\\Windows\\Fonts\\segoeui.ttf')
+
+ 56         266 LOAD_CONST               6 ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+
+ 57         268 LOAD_CONST               7 ('/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf')
+
+ 58         270 LOAD_CONST               8 ('/System/Library/Fonts/Helvetica.ttc')
+
+ 51         272 BUILD_LIST               7
+            274 STORE_FAST               1 (candidates)
+
+ 60         276 LOAD_FAST                1 (candidates)
+            278 GET_ITER
+        >>  280 FOR_ITER                61 (to 406)
+            284 STORE_FAST               2 (path)
+
+ 61         286 LOAD_FAST                2 (path)
+            288 POP_JUMP_IF_TRUE         1 (to 292)
+            290 JUMP_BACKWARD            6 (to 280)
+        >>  292 LOAD_GLOBAL              0 (os)
+            302 LOAD_ATTR                2 (path)
+            322 LOAD_ATTR               11 (NULL|self + exists)
+            342 LOAD_FAST                2 (path)
+            344 CALL                     1
+            352 POP_JUMP_IF_TRUE         1 (to 356)
+            354 JUMP_BACKWARD           38 (to 280)
+
+ 62     >>  356 NOP
+
+ 63         358 LOAD_GLOBAL             13 (NULL + ImageFont)
+            368 LOAD_ATTR               14 (truetype)
+            388 LOAD_FAST                2 (path)
+            390 LOAD_FAST                0 (size)
+            392 CALL                     2
+            400 SWAP                     2
+            402 POP_TOP
+            404 RETURN_VALUE
+
+ 60     >>  406 END_FOR
+
+ 66         408 LOAD_GLOBAL             13 (NULL + ImageFont)
+            418 LOAD_ATTR               18 (load_default)
+            438 CALL                     0
+            446 RETURN_VALUE
+        >>  448 PUSH_EXC_INFO
+
+ 64         450 LOAD_GLOBAL             16 (Exception)
+            460 CHECK_EXC_MATCH
+            462 POP_JUMP_IF_FALSE        3 (to 470)
+            464 POP_TOP
+
+ 65         466 POP_EXCEPT
+            468 JUMP_BACKWARD           95 (to 280)
+
+ 64     >>  470 RERAISE                  0
+        >>  472 COPY                     3
+            474 POP_EXCEPT
+            476 RERAISE                  1
+ExceptionTable:
+  358 to 398 -> 448 [1]
+  448 to 464 -> 472 [2] lasti
+  470 to 470 -> 472 [2] lasti
+
+======================================================================
+NESTED: ImageProvider
+======================================================================
+ 69           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ImageProvider')
+              8 STORE_NAME               2 (__qualname__)
+             10 SETUP_ANNOTATIONS
+
+ 70          12 LOAD_CONST               1 ('Abstract base for an image generator backend.')
+             14 STORE_NAME               3 (__doc__)
+
+ 72          16 LOAD_CONST               2 ('')
+             18 STORE_NAME               4 (name)
+             20 LOAD_CONST               3 ('str')
+             22 LOAD_NAME                5 (__annotations__)
+             24 LOAD_CONST               4 ('name')
+             26 STORE_SUBSCR
+
+ 74          30 LOAD_NAME                6 (abstractmethod)
+
+ 75          32 LOAD_CONST               8 (('return', 'bool'))
+             34 LOAD_CONST               5 (<code object available at 0x000001EFB8C2B770, file "modmaker\imagegen.py", line 74>)
+             36 MAKE_FUNCTION            4 (annotations)
+
+ 74          38 CALL                     0
+
+ 75          46 STORE_NAME               7 (available)
+
+ 79          48 LOAD_NAME                6 (abstractmethod)
+
+ 81          50 NOP
+
+ 80          52 LOAD_CONST               9 ((None, (1024, 1024)))
+
+ 81          54 NOP
+
+ 80          56 NOP
+
+ 81          58 NOP
+
+ 80          60 NOP
+
+ 81          62 NOP
+
+ 80          64 NOP
+
+ 81          66 NOP
+
+ 80          68 NOP
+
+ 82          70 NOP
+
+ 80          72 LOAD_CONST              10 (('prompt', 'str', 'out_png', 'str', 'seed', 'int | None', 'size', 'Tuple[int, int]', 'return', 'str'))
+             74 LOAD_CONST               7 (<code object generate at 0x000001EFB8C2B430, file "modmaker\imagegen.py", line 79>)
+             76 MAKE_FUNCTION            5 (defaults, annotations)
+
+ 79          78 CALL                     0
+
+ 80          86 STORE_NAME               8 (generate)
+             88 RETURN_CONST             6 (None)
+
+Disassembly of <code object available at 0x000001EFB8C2B770, file "modmaker\imagegen.py", line 74>:
+ 74           0 RESUME                   0
+
+ 77           2 LOAD_GLOBAL              0 (NotImplementedError)
+             12 RAISE_VARARGS            1
+
+Disassembly of <code object generate at 0x000001EFB8C2B430, file "modmaker\imagegen.py", line 79>:
+ 79           0 RESUME                   0
+
+ 87           2 LOAD_GLOBAL              0 (NotImplementedError)
+             12 RAISE_VARARGS            1
+
+======================================================================
+NESTED: ImageProvider.ImageProvider.available
+======================================================================
+ 74           0 RESUME                   0
+
+ 77           2 LOAD_GLOBAL              0 (NotImplementedError)
+             12 RAISE_VARARGS            1
+
+======================================================================
+NESTED: ImageProvider.ImageProvider.generate
+======================================================================
+ 79           0 RESUME                   0
+
+ 87           2 LOAD_GLOBAL              0 (NotImplementedError)
+             12 RAISE_VARARGS            1
+
+======================================================================
+NESTED: MockProvider
+======================================================================
+ 90           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('MockProvider')
+              8 STORE_NAME               2 (__qualname__)
+
+ 91          10 LOAD_CONST               1 ("Offline placeholder provider that draws the prompt's first word.")
+             12 STORE_NAME               3 (__doc__)
+
+ 93          14 LOAD_CONST               2 ('mock')
+             16 STORE_NAME               4 (name)
+
+ 95          18 LOAD_CONST               6 (('return', 'bool'))
+             20 LOAD_CONST               3 (<code object available at 0x000001EFB8C2BAB0, file "modmaker\imagegen.py", line 95>)
+             22 MAKE_FUNCTION            4 (annotations)
+             24 STORE_NAME               5 (available)
+
+ 99          26 NOP
+
+ 98          28 LOAD_CONST               7 ((None, (1024, 1024)))
+
+ 99          30 NOP
+
+ 98          32 NOP
+
+ 99          34 NOP
+
+ 98          36 NOP
+
+ 99          38 NOP
+
+ 98          40 NOP
+
+ 99          42 NOP
+
+ 98          44 NOP
+
+100          46 NOP
+
+ 98          48 LOAD_CONST               8 (('prompt', 'str', 'out_png', 'str', 'seed', 'int | None', 'size', 'Tuple[int, int]', 'return', 'str'))
+             50 LOAD_CONST               5 (<code object generate at 0x000001EFB89984C0, file "modmaker\imagegen.py", line 98>)
+             52 MAKE_FUNCTION            5 (defaults, annotations)
+             54 STORE_NAME               6 (generate)
+             56 RETURN_CONST             4 (None)
+
+Disassembly of <code object available at 0x000001EFB8C2BAB0, file "modmaker\imagegen.py", line 95>:
+ 95           0 RESUME                   0
+
+ 96           2 RETURN_CONST             1 (True)
+
+Disassembly of <code object generate at 0x000001EFB89984C0, file "modmaker\imagegen.py", line 98>:
+ 98           0 RESUME                   0
+
+101           2 LOAD_GLOBAL              1 (NULL + os)
+             12 LOAD_ATTR                2 (makedirs)
+             32 LOAD_GLOBAL              0 (os)
+             42 LOAD_ATTR                4 (path)
+             62 LOAD_ATTR                7 (NULL|self + dirname)
+             82 LOAD_GLOBAL              0 (os)
+             92 LOAD_ATTR                4 (path)
+            112 LOAD_ATTR                9 (NULL|self + abspath)
+            132 LOAD_FAST                2 (out_png)
+            134 CALL                     1
+            142 CALL                     1
+            150 LOAD_CONST               1 (True)
+            152 KW_NAMES                 2 (('exist_ok',))
+            154 CALL                     2
+            162 POP_TOP
+
+102         164 LOAD_GLOBAL             11 (NULL + Image)
+            174 LOAD_ATTR               12 (new)
+            194 LOAD_CONST               3 ('RGBA')
+            196 LOAD_FAST                4 (size)
+            198 LOAD_CONST               4 ((0, 0, 0, 0))
+            200 CALL                     3
+            208 STORE_FAST               5 (image)
+
+103         210 LOAD_GLOBAL             15 (NULL + ImageDraw)
+            220 LOAD_ATTR               16 (Draw)
+            240 LOAD_FAST                5 (image)
+            242 CALL                     1
+            250 STORE_FAST               6 (draw)
+
+105         252 LOAD_FAST                1 (prompt)
+            254 LOAD_ATTR               19 (NULL|self + strip)
+            274 CALL                     0
+            282 POP_JUMP_IF_FALSE       33 (to 350)
+            284 LOAD_FAST                1 (prompt)
+            286 LOAD_ATTR               19 (NULL|self + strip)
+            306 CALL                     0
+            314 LOAD_ATTR               21 (NULL|self + split)
+            334 CALL                     0
+            342 LOAD_CONST               5 (0)
+            344 BINARY_SUBSCR
+            348 JUMP_FORWARD             1 (to 352)
+        >>  350 LOAD_CONST               6 ('IMAGE')
+        >>  352 STORE_FAST               7 (word)
+
+106         354 LOAD_GLOBAL             23 (NULL + _load_font)
+            364 LOAD_GLOBAL             25 (NULL + max)
+            374 LOAD_CONST               7 (24)
+            376 LOAD_GLOBAL             27 (NULL + min)
+            386 LOAD_FAST                4 (size)
+            388 CALL                     1
+            396 LOAD_CONST               8 (4)
+            398 BINARY_OP                2 (//)
+            402 CALL                     2
+            410 CALL                     1
+            418 STORE_FAST               8 (font)
+
+107         420 LOAD_GLOBAL             29 (NULL + _accent_rgb)
+            430 CALL                     0
+            438 LOAD_CONST               9 ((255,))
+            440 BINARY_OP                0 (+)
+            444 STORE_FAST               9 (fill)
+
+110         446 LOAD_FAST                6 (draw)
+            448 LOAD_ATTR               31 (NULL|self + textbbox)
+            468 LOAD_CONST              10 ((0, 0))
+            470 LOAD_FAST                7 (word)
+            472 LOAD_FAST                8 (font)
+            474 KW_NAMES                11 (('font',))
+            476 CALL                     3
+            484 STORE_FAST              10 (bbox)
+
+111         486 LOAD_FAST               10 (bbox)
+            488 LOAD_CONST              12 (2)
+            490 BINARY_SUBSCR
+            494 LOAD_FAST               10 (bbox)
+            496 LOAD_CONST               5 (0)
+            498 BINARY_SUBSCR
+            502 BINARY_OP               10 (-)
+            506 STORE_FAST              11 (text_w)
+
+112         508 LOAD_FAST               10 (bbox)
+            510 LOAD_CONST              13 (3)
+            512 BINARY_SUBSCR
+            516 LOAD_FAST               10 (bbox)
+            518 LOAD_CONST              14 (1)
+            520 BINARY_SUBSCR
+            524 BINARY_OP               10 (-)
+            528 STORE_FAST              12 (text_h)
+
+113         530 LOAD_FAST                4 (size)
+            532 LOAD_CONST               5 (0)
+            534 BINARY_SUBSCR
+            538 LOAD_FAST               11 (text_w)
+            540 BINARY_OP               10 (-)
+            544 LOAD_CONST              12 (2)
+            546 BINARY_OP                2 (//)
+            550 LOAD_FAST                4 (size)
+            552 LOAD_CONST              14 (1)
+            554 BINARY_SUBSCR
+            558 LOAD_FAST               12 (text_h)
+            560 BINARY_OP               10 (-)
+            564 LOAD_CONST              12 (2)
+            566 BINARY_OP                2 (//)
+            570 LOAD_FAST               10 (bbox)
+            572 LOAD_CONST              14 (1)
+            574 BINARY_SUBSCR
+            578 BINARY_OP               10 (-)
+            582 BUILD_TUPLE              2
+            584 STORE_FAST              13 (pos)
+
+114         586 LOAD_FAST                6 (draw)
+            588 LOAD_ATTR               33 (NULL|self + text)
+            608 LOAD_FAST               13 (pos)
+            610 LOAD_FAST                7 (word)
+            612 LOAD_FAST                9 (fill)
+            614 LOAD_FAST                8 (font)
+            616 KW_NAMES                15 (('fill', 'font'))
+            618 CALL                     4
+            626 POP_TOP
+
+116         628 LOAD_FAST                5 (image)
+            630 LOAD_ATTR               35 (NULL|self + save)
+            650 LOAD_FAST                2 (out_png)
+            652 LOAD_CONST              16 ('PNG')
+            654 CALL                     2
+            662 POP_TOP
+
+117         664 LOAD_FAST                2 (out_png)
+            666 RETURN_VALUE
+
+======================================================================
+NESTED: MockProvider.MockProvider.available
+======================================================================
+ 95           0 RESUME                   0
+
+ 96           2 RETURN_CONST             1 (True)
+
+======================================================================
+NESTED: MockProvider.MockProvider.generate
+======================================================================
+ 98           0 RESUME                   0
+
+101           2 LOAD_GLOBAL              1 (NULL + os)
+             12 LOAD_ATTR                2 (makedirs)
+             32 LOAD_GLOBAL              0 (os)
+             42 LOAD_ATTR                4 (path)
+             62 LOAD_ATTR                7 (NULL|self + dirname)
+             82 LOAD_GLOBAL              0 (os)
+             92 LOAD_ATTR                4 (path)
+            112 LOAD_ATTR                9 (NULL|self + abspath)
+            132 LOAD_FAST                2 (out_png)
+            134 CALL                     1
+            142 CALL                     1
+            150 LOAD_CONST               1 (True)
+            152 KW_NAMES                 2 (('exist_ok',))
+            154 CALL                     2
+            162 POP_TOP
+
+102         164 LOAD_GLOBAL             11 (NULL + Image)
+            174 LOAD_ATTR               12 (new)
+            194 LOAD_CONST               3 ('RGBA')
+            196 LOAD_FAST                4 (size)
+            198 LOAD_CONST               4 ((0, 0, 0, 0))
+            200 CALL                     3
+            208 STORE_FAST               5 (image)
+
+103         210 LOAD_GLOBAL             15 (NULL + ImageDraw)
+            220 LOAD_ATTR               16 (Draw)
+            240 LOAD_FAST                5 (image)
+            242 CALL                     1
+            250 STORE_FAST               6 (draw)
+
+105         252 LOAD_FAST                1 (prompt)
+            254 LOAD_ATTR               19 (NULL|self + strip)
+            274 CALL                     0
+            282 POP_JUMP_IF_FALSE       33 (to 350)
+            284 LOAD_FAST                1 (prompt)
+            286 LOAD_ATTR               19 (NULL|self + strip)
+            306 CALL                     0
+            314 LOAD_ATTR               21 (NULL|self + split)
+            334 CALL                     0
+            342 LOAD_CONST               5 (0)
+            344 BINARY_SUBSCR
+            348 JUMP_FORWARD             1 (to 352)
+        >>  350 LOAD_CONST               6 ('IMAGE')
+        >>  352 STORE_FAST               7 (word)
+
+106         354 LOAD_GLOBAL             23 (NULL + _load_font)
+            364 LOAD_GLOBAL             25 (NULL + max)
+            374 LOAD_CONST               7 (24)
+            376 LOAD_GLOBAL             27 (NULL + min)
+            386 LOAD_FAST                4 (size)
+            388 CALL                     1
+            396 LOAD_CONST               8 (4)
+            398 BINARY_OP                2 (//)
+            402 CALL                     2
+            410 CALL                     1
+            418 STORE_FAST               8 (font)
+
+107         420 LOAD_GLOBAL             29 (NULL + _accent_rgb)
+            430 CALL                     0
+            438 LOAD_CONST               9 ((255,))
+            440 BINARY_OP                0 (+)
+            444 STORE_FAST               9 (fill)
+
+110         446 LOAD_FAST                6 (draw)
+            448 LOAD_ATTR               31 (NULL|self + textbbox)
+            468 LOAD_CONST              10 ((0, 0))
+            470 LOAD_FAST                7 (word)
+            472 LOAD_FAST                8 (font)
+            474 KW_NAMES                11 (('font',))
+            476 CALL                     3
+            484 STORE_FAST              10 (bbox)
+
+111         486 LOAD_FAST               10 (bbox)
+            488 LOAD_CONST              12 (2)
+            490 BINARY_SUBSCR
+            494 LOAD_FAST               10 (bbox)
+            496 LOAD_CONST               5 (0)
+            498 BINARY_SUBSCR
+            502 BINARY_OP               10 (-)
+            506 STORE_FAST              11 (text_w)
+
+112         508 LOAD_FAST               10 (bbox)
+            510 LOAD_CONST              13 (3)
+            512 BINARY_SUBSCR
+            516 LOAD_FAST               10 (bbox)
+            518 LOAD_CONST              14 (1)
+            520 BINARY_SUBSCR
+            524 BINARY_OP               10 (-)
+            528 STORE_FAST              12 (text_h)
+
+113         530 LOAD_FAST                4 (size)
+            532 LOAD_CONST               5 (0)
+            534 BINARY_SUBSCR
+            538 LOAD_FAST               11 (text_w)
+            540 BINARY_OP               10 (-)
+            544 LOAD_CONST              12 (2)
+            546 BINARY_OP                2 (//)
+            550 LOAD_FAST                4 (size)
+            552 LOAD_CONST              14 (1)
+            554 BINARY_SUBSCR
+            558 LOAD_FAST               12 (text_h)
+            560 BINARY_OP               10 (-)
+            564 LOAD_CONST              12 (2)
+            566 BINARY_OP                2 (//)
+            570 LOAD_FAST               10 (bbox)
+            572 LOAD_CONST              14 (1)
+            574 BINARY_SUBSCR
+            578 BINARY_OP               10 (-)
+            582 BUILD_TUPLE              2
+            584 STORE_FAST              13 (pos)
+
+114         586 LOAD_FAST                6 (draw)
+            588 LOAD_ATTR               33 (NULL|self + text)
+            608 LOAD_FAST               13 (pos)
+            610 LOAD_FAST                7 (word)
+            612 LOAD_FAST                9 (fill)
+            614 LOAD_FAST                8 (font)
+            616 KW_NAMES                15 (('fill', 'font'))
+            618 CALL                     4
+            626 POP_TOP
+
+116         628 LOAD_FAST                5 (image)
+            630 LOAD_ATTR               35 (NULL|self + save)
+            650 LOAD_FAST                2 (out_png)
+            652 LOAD_CONST              16 ('PNG')
+            654 CALL                     2
+            662 POP_TOP
+
+117         664 LOAD_FAST                2 (out_png)
+            666 RETURN_VALUE
+
+======================================================================
+NESTED: ComfyUIProvider
+======================================================================
+120           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('ComfyUIProvider')
+              8 STORE_NAME               2 (__qualname__)
+
+121          10 LOAD_CONST               1 ('ComfyUI SDXL provider using only stdlib ``urllib``.\n\n    Parameters\n    ----------\n    url:\n        Base URL of the ComfyUI server.\n    ckpt:\n        Checkpoint name passed to ``CheckpointLoaderSimple``.\n    timeout:\n        Maximum seconds to wait for a generation job (default 180).\n    ')
+             12 STORE_NAME               3 (__doc__)
+
+133          14 LOAD_CONST               2 ('comfyui')
+             16 STORE_NAME               4 (name)
+
+137          18 NOP
+
+138          20 NOP
+
+139          22 NOP
+
+135          24 LOAD_CONST              10 (('http://127.0.0.1:8188', 'Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors', 180))
+
+137          26 NOP
+
+135          28 NOP
+
+138          30 NOP
+
+135          32 NOP
+
+139          34 NOP
+
+135          36 LOAD_CONST              11 (('url', 'str', 'ckpt', 'str', 'timeout', 'float'))
+             38 LOAD_CONST               3 (<code object __init__ at 0x000001EFB8C3E120, file "modmaker\imagegen.py", line 135>)
+             40 MAKE_FUNCTION            5 (defaults, annotations)
+             42 STORE_NAME               5 (__init__)
+
+145          44 LOAD_CONST              12 (('return', 'bool'))
+             46 LOAD_CONST               4 (<code object available at 0x000001EFB877B0F0, file "modmaker\imagegen.py", line 145>)
+             48 MAKE_FUNCTION            4 (annotations)
+             50 STORE_NAME               6 (available)
+
+153          52 LOAD_CONST              13 (('prompt', 'str', 'seed', 'int', 'size', 'Tuple[int, int]', 'return', 'Dict'))
+             54 LOAD_CONST               5 (<code object _build_workflow at 0x000001EFB8A965B0, file "modmaker\imagegen.py", line 153>)
+             56 MAKE_FUNCTION            4 (annotations)
+             58 STORE_NAME               7 (_build_workflow)
+
+199          60 LOAD_CONST              14 ((None, 10))
+             62 LOAD_CONST              15 (('endpoint', 'str', 'data', 'bytes | None', 'timeout', 'float', 'return', 'Dict'))
+             64 LOAD_CONST               7 (<code object _request_json at 0x000001EFB8A51E40, file "modmaker\imagegen.py", line 199>)
+             66 MAKE_FUNCTION            5 (defaults, annotations)
+             68 STORE_NAME               8 (_request_json)
+
+205          70 LOAD_CONST              16 ((30,))
+             72 LOAD_CONST              17 (('endpoint', 'str', 'timeout', 'float', 'return', 'bytes'))
+             74 LOAD_CONST               8 (<code object _request_bytes at 0x000001EFB878F4B0, file "modmaker\imagegen.py", line 205>)
+             76 MAKE_FUNCTION            5 (defaults, annotations)
+             78 STORE_NAME               9 (_request_bytes)
+
+211          80 NOP
+
+210          82 LOAD_CONST              18 ((None, (1024, 1024)))
+
+211          84 NOP
+
+210          86 NOP
+
+211          88 NOP
+
+210          90 NOP
+
+211          92 NOP
+
+210          94 NOP
+
+211          96 NOP
+
+210          98 NOP
+
+212         100 NOP
+
+210         102 LOAD_CONST              19 (('prompt', 'str', 'out_png', 'str', 'seed', 'int | None', 'size', 'Tuple[int, int]', 'return', 'str'))
+            104 LOAD_CONST               9 (<code object generate at 0x000001EFB8DD62F0, file "modmaker\imagegen.py", line 210>)
+            106 MAKE_FUNCTION            5 (defaults, annotations)
+            108 STORE_NAME              10 (generate)
+            110 RETURN_CONST             6 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8C3E120, file "modmaker\imagegen.py", line 135>:
+135           0 RESUME                   0
+
+141           2 LOAD_FAST                1 (url)
+              4 LOAD_ATTR                1 (NULL|self + rstrip)
+             24 LOAD_CONST               1 ('/')
+             26 CALL                     1
+             34 LOAD_FAST                0 (self)
+             36 STORE_ATTR               1 (url)
+
+142          46 LOAD_FAST                2 (ckpt)
+             48 LOAD_FAST                0 (self)
+             50 STORE_ATTR               2 (ckpt)
+
+143          60 LOAD_FAST                3 (timeout)
+             62 LOAD_FAST                0 (self)
+             64 STORE_ATTR               3 (timeout)
+             74 RETURN_CONST             0 (None)
+
+Disassembly of <code object available at 0x000001EFB877B0F0, file "modmaker\imagegen.py", line 145>:
+145           0 RESUME                   0
+
+146           2 LOAD_GLOBAL              0 (urllib)
+             12 LOAD_ATTR                2 (request)
+             32 LOAD_ATTR                5 (NULL|self + Request)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                6 (url)
+             74 FORMAT_VALUE             0
+             76 LOAD_CONST               1 ('/system_stats')
+             78 BUILD_STRING             2
+             80 LOAD_CONST               2 ('GET')
+             82 KW_NAMES                 3 (('method',))
+             84 CALL                     2
+             92 STORE_FAST               1 (req)
+
+147          94 NOP
+
+148          96 LOAD_GLOBAL              0 (urllib)
+            106 LOAD_ATTR                2 (request)
+            126 LOAD_ATTR                9 (NULL|self + urlopen)
+            146 LOAD_FAST                1 (req)
+            148 LOAD_CONST               4 (2)
+            150 LOAD_GLOBAL             11 (NULL + verified_context)
+            160 CALL                     0
+            168 KW_NAMES                 5 (('timeout', 'context'))
+            170 CALL                     3
+            178 BEFORE_WITH
+            180 STORE_FAST               2 (resp)
+
+149         182 LOAD_FAST                2 (resp)
+            184 LOAD_ATTR               12 (status)
+            204 LOAD_CONST               6 (200)
+            206 COMPARE_OP              40 (==)
+
+148         210 SWAP                     2
+            212 LOAD_CONST               0 (None)
+            214 LOAD_CONST               0 (None)
+            216 LOAD_CONST               0 (None)
+            218 CALL                     2
+            226 POP_TOP
+            228 RETURN_VALUE
+        >>  230 PUSH_EXC_INFO
+            232 WITH_EXCEPT_START
+            234 POP_JUMP_IF_TRUE         1 (to 238)
+            236 RERAISE                  2
+        >>  238 POP_TOP
+            240 POP_EXCEPT
+            242 POP_TOP
+            244 POP_TOP
+            246 RETURN_CONST             0 (None)
+        >>  248 COPY                     3
+            250 POP_EXCEPT
+            252 RERAISE                  1
+        >>  254 PUSH_EXC_INFO
+
+150         256 LOAD_GLOBAL             14 (Exception)
+            266 CHECK_EXC_MATCH
+            268 POP_JUMP_IF_FALSE        3 (to 276)
+            270 POP_TOP
+
+151         272 POP_EXCEPT
+            274 RETURN_CONST             7 (False)
+
+150     >>  276 RERAISE                  0
+        >>  278 COPY                     3
+            280 POP_EXCEPT
+            282 RERAISE                  1
+ExceptionTable:
+  96 to 178 -> 254 [0]
+  180 to 208 -> 230 [1] lasti
+  210 to 226 -> 254 [0]
+  230 to 238 -> 248 [3] lasti
+  240 to 244 -> 254 [0]
+  248 to 252 -> 254 [0]
+  254 to 270 -> 278 [1] lasti
+  276 to 276 -> 278 [1] lasti
+
+Disassembly of <code object _build_workflow at 0x000001EFB8A965B0, file "modmaker\imagegen.py", line 153>:
+153           0 RESUME                   0
+
+154           2 LOAD_FAST                1 (prompt)
+              4 LOAD_CONST               1 (', esports logo sticker, flat background')
+              6 BINARY_OP                0 (+)
+             10 STORE_FAST               4 (positive)
+
+155          12 LOAD_CONST               2 ('text, watermark, signature, blurry, low quality, cropped, worst quality')
+             14 STORE_FAST               5 (negative)
+
+159          16 LOAD_CONST               3 ('CheckpointLoaderSimple')
+
+160          18 LOAD_CONST               4 ('ckpt_name')
+             20 LOAD_FAST                0 (self)
+             22 LOAD_ATTR                0 (ckpt)
+             42 BUILD_MAP                1
+
+158          44 LOAD_CONST               5 (('class_type', 'inputs'))
+             46 BUILD_CONST_KEY_MAP      2
+
+163          48 LOAD_CONST               6 ('CLIPTextEncode')
+
+164          50 LOAD_FAST                4 (positive)
+             52 LOAD_CONST               7 ('1')
+             54 LOAD_CONST               8 (1)
+             56 BUILD_LIST               2
+             58 LOAD_CONST               9 (('text', 'clip'))
+             60 BUILD_CONST_KEY_MAP      2
+
+162          62 LOAD_CONST               5 (('class_type', 'inputs'))
+             64 BUILD_CONST_KEY_MAP      2
+
+167          66 LOAD_CONST               6 ('CLIPTextEncode')
+
+168          68 LOAD_FAST                5 (negative)
+             70 LOAD_CONST               7 ('1')
+             72 LOAD_CONST               8 (1)
+             74 BUILD_LIST               2
+             76 LOAD_CONST               9 (('text', 'clip'))
+             78 BUILD_CONST_KEY_MAP      2
+
+166          80 LOAD_CONST               5 (('class_type', 'inputs'))
+             82 BUILD_CONST_KEY_MAP      2
+
+171          84 LOAD_CONST              10 ('EmptyLatentImage')
+
+172          86 LOAD_FAST                3 (size)
+             88 LOAD_CONST              11 (0)
+             90 BINARY_SUBSCR
+             94 LOAD_FAST                3 (size)
+             96 LOAD_CONST               8 (1)
+             98 BINARY_SUBSCR
+            102 LOAD_CONST               8 (1)
+            104 LOAD_CONST              12 (('width', 'height', 'batch_size'))
+            106 BUILD_CONST_KEY_MAP      3
+
+170         108 LOAD_CONST               5 (('class_type', 'inputs'))
+            110 BUILD_CONST_KEY_MAP      2
+
+175         112 LOAD_CONST              13 ('KSampler')
+
+177         114 LOAD_FAST                2 (seed)
+
+178         116 LOAD_CONST              14 (20)
+
+179         118 LOAD_CONST              15 (7.0)
+
+180         120 LOAD_CONST              16 ('euler_ancestral')
+
+181         122 LOAD_CONST              17 ('normal')
+
+182         124 LOAD_CONST               7 ('1')
+            126 LOAD_CONST              11 (0)
+            128 BUILD_LIST               2
+
+183         130 LOAD_CONST              18 ('2')
+            132 LOAD_CONST              11 (0)
+            134 BUILD_LIST               2
+
+184         136 LOAD_CONST              19 ('3')
+            138 LOAD_CONST              11 (0)
+            140 BUILD_LIST               2
+
+185         142 LOAD_CONST              20 ('4')
+            144 LOAD_CONST              11 (0)
+            146 BUILD_LIST               2
+
+186         148 LOAD_CONST              21 (1.0)
+
+176         150 LOAD_CONST              22 (('seed', 'steps', 'cfg', 'sampler_name', 'scheduler', 'model', 'positive', 'negative', 'latent_image', 'denoise'))
+            152 BUILD_CONST_KEY_MAP     10
+
+174         154 LOAD_CONST               5 (('class_type', 'inputs'))
+            156 BUILD_CONST_KEY_MAP      2
+
+190         158 LOAD_CONST              23 ('VAEDecode')
+
+191         160 LOAD_CONST              24 ('5')
+            162 LOAD_CONST              11 (0)
+            164 BUILD_LIST               2
+            166 LOAD_CONST               7 ('1')
+            168 LOAD_CONST              25 (2)
+            170 BUILD_LIST               2
+            172 LOAD_CONST              26 (('samples', 'vae'))
+            174 BUILD_CONST_KEY_MAP      2
+
+189         176 LOAD_CONST               5 (('class_type', 'inputs'))
+            178 BUILD_CONST_KEY_MAP      2
+
+194         180 LOAD_CONST              27 ('SaveImage')
+
+195         182 LOAD_CONST              28 ('modmaker')
+            184 LOAD_CONST              29 ('6')
+            186 LOAD_CONST              11 (0)
+            188 BUILD_LIST               2
+            190 LOAD_CONST              30 (('filename_prefix', 'images'))
+            192 BUILD_CONST_KEY_MAP      2
+
+193         194 LOAD_CONST               5 (('class_type', 'inputs'))
+            196 BUILD_CONST_KEY_MAP      2
+
+157         198 LOAD_CONST              31 (('1', '2', '3', '4', '5', '6', '9'))
+            200 BUILD_CONST_KEY_MAP      7
+            202 RETURN_VALUE
+
+Disassembly of <code object _request_json at 0x000001EFB8A51E40, file "modmaker\imagegen.py", line 199>:
+199           0 RESUME                   0
+
+200           2 LOAD_FAST                2 (data)
+              4 POP_JUMP_IF_NONE         4 (to 14)
+              6 LOAD_CONST               1 ('Content-Type')
+              8 LOAD_CONST               2 ('application/json')
+             10 BUILD_MAP                1
+             12 JUMP_FORWARD             1 (to 16)
+        >>   14 BUILD_MAP                0
+        >>   16 STORE_FAST               4 (headers)
+
+201          18 LOAD_GLOBAL              0 (urllib)
+             28 LOAD_ATTR                2 (request)
+             48 LOAD_ATTR                5 (NULL|self + Request)
+             68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                6 (url)
+             90 FORMAT_VALUE             0
+             92 LOAD_FAST                1 (endpoint)
+             94 FORMAT_VALUE             0
+             96 BUILD_STRING             2
+             98 LOAD_FAST                2 (data)
+            100 LOAD_FAST                4 (headers)
+            102 LOAD_FAST                2 (data)
+            104 POP_JUMP_IF_FALSE        2 (to 110)
+            106 LOAD_CONST               3 ('POST')
+            108 JUMP_FORWARD             1 (to 112)
+        >>  110 LOAD_CONST               4 ('GET')
+        >>  112 KW_NAMES                 5 (('data', 'headers', 'method'))
+            114 CALL                     4
+            122 STORE_FAST               5 (req)
+
+202         124 LOAD_GLOBAL              0 (urllib)
+            134 LOAD_ATTR                2 (request)
+            154 LOAD_ATTR                9 (NULL|self + urlopen)
+            174 LOAD_FAST                5 (req)
+            176 LOAD_FAST                3 (timeout)
+            178 LOAD_GLOBAL             11 (NULL + verified_context)
+            188 CALL                     0
+            196 KW_NAMES                 6 (('timeout', 'context'))
+            198 CALL                     3
+            206 BEFORE_WITH
+            208 STORE_FAST               6 (resp)
+
+203         210 LOAD_GLOBAL             13 (NULL + json)
+            220 LOAD_ATTR               14 (loads)
+            240 LOAD_FAST                6 (resp)
+            242 LOAD_ATTR               17 (NULL|self + read)
+            262 CALL                     0
+            270 LOAD_ATTR               19 (NULL|self + decode)
+            290 LOAD_CONST               7 ('utf-8')
+            292 CALL                     1
+            300 CALL                     1
+
+202         308 SWAP                     2
+            310 LOAD_CONST               0 (None)
+            312 LOAD_CONST               0 (None)
+            314 LOAD_CONST               0 (None)
+            316 CALL                     2
+            324 POP_TOP
+            326 RETURN_VALUE
+        >>  328 PUSH_EXC_INFO
+            330 WITH_EXCEPT_START
+            332 POP_JUMP_IF_TRUE         1 (to 336)
+            334 RERAISE                  2
+        >>  336 POP_TOP
+            338 POP_EXCEPT
+            340 POP_TOP
+            342 POP_TOP
+            344 RETURN_CONST             0 (None)
+        >>  346 COPY                     3
+            348 POP_EXCEPT
+            350 RERAISE                  1
+ExceptionTable:
+  208 to 306 -> 328 [1] lasti
+  328 to 336 -> 346 [3] lasti
+
+Disassembly of <code object _request_bytes at 0x000001EFB878F4B0, file "modmaker\imagegen.py", line 205>:
+205           0 RESUME                   0
+
+206           2 LOAD_GLOBAL              0 (urllib)
+             12 LOAD_ATTR                2 (request)
+             32 LOAD_ATTR                5 (NULL|self + Request)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                6 (url)
+             74 FORMAT_VALUE             0
+             76 LOAD_FAST                1 (endpoint)
+             78 FORMAT_VALUE             0
+             80 BUILD_STRING             2
+             82 LOAD_CONST               1 ('GET')
+             84 KW_NAMES                 2 (('method',))
+             86 CALL                     2
+             94 STORE_FAST               3 (req)
+
+207          96 LOAD_GLOBAL              0 (urllib)
+            106 LOAD_ATTR                2 (request)
+            126 LOAD_ATTR                9 (NULL|self + urlopen)
+            146 LOAD_FAST                3 (req)
+            148 LOAD_FAST                2 (timeout)
+            150 LOAD_GLOBAL             11 (NULL + verified_context)
+            160 CALL                     0
+            168 KW_NAMES                 3 (('timeout', 'context'))
+            170 CALL                     3
+            178 BEFORE_WITH
+            180 STORE_FAST               4 (resp)
+
+208         182 LOAD_FAST                4 (resp)
+            184 LOAD_ATTR               13 (NULL|self + read)
+            204 CALL                     0
+
+207         212 SWAP                     2
+            214 LOAD_CONST               0 (None)
+            216 LOAD_CONST               0 (None)
+            218 LOAD_CONST               0 (None)
+            220 CALL                     2
+            228 POP_TOP
+            230 RETURN_VALUE
+        >>  232 PUSH_EXC_INFO
+            234 WITH_EXCEPT_START
+            236 POP_JUMP_IF_TRUE         1 (to 240)
+            238 RERAISE                  2
+        >>  240 POP_TOP
+            242 POP_EXCEPT
+            244 POP_TOP
+            246 POP_TOP
+            248 RETURN_CONST             0 (None)
+        >>  250 COPY                     3
+            252 POP_EXCEPT
+            254 RERAISE                  1
+ExceptionTable:
+  180 to 210 -> 232 [1] lasti
+  232 to 240 -> 250 [3] lasti
+
+Disassembly of <code object generate at 0x000001EFB8DD62F0, file "modmaker\imagegen.py", line 210>:
+210           0 RESUME                   0
+
+213           2 LOAD_FAST                3 (seed)
+              4 POP_JUMP_IF_NOT_NONE    22 (to 50)
+
+214           6 LOAD_GLOBAL              1 (NULL + random)
+             16 LOAD_ATTR                2 (randint)
+             36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               2 (4294967295)
+             40 CALL                     2
+             48 STORE_FAST               3 (seed)
+
+216     >>   50 LOAD_FAST                0 (self)
+             52 LOAD_ATTR                5 (NULL|self + _build_workflow)
+             72 LOAD_FAST                1 (prompt)
+             74 LOAD_FAST                3 (seed)
+             76 LOAD_FAST                4 (size)
+             78 CALL                     3
+             86 STORE_FAST               5 (workflow)
+
+217          88 LOAD_GLOBAL              7 (NULL + json)
+             98 LOAD_ATTR                8 (dumps)
+            118 LOAD_CONST               3 ('prompt')
+            120 LOAD_FAST                5 (workflow)
+            122 BUILD_MAP                1
+            124 CALL                     1
+            132 LOAD_ATTR               11 (NULL|self + encode)
+            152 LOAD_CONST               4 ('utf-8')
+            154 CALL                     1
+            162 STORE_FAST               6 (payload)
+
+218         164 LOAD_FAST                0 (self)
+            166 LOAD_ATTR               13 (NULL|self + _request_json)
+            186 LOAD_CONST               5 ('/prompt')
+            188 LOAD_FAST                6 (payload)
+            190 LOAD_CONST               6 (10)
+            192 KW_NAMES                 7 (('data', 'timeout'))
+            194 CALL                     3
+            202 STORE_FAST               7 (result)
+
+219         204 LOAD_FAST                7 (result)
+            206 LOAD_ATTR               15 (NULL|self + get)
+            226 LOAD_CONST               8 ('prompt_id')
+            228 CALL                     1
+            236 STORE_FAST               8 (prompt_id)
+
+220         238 LOAD_FAST                8 (prompt_id)
+            240 POP_JUMP_IF_TRUE        11 (to 264)
+
+221         242 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            252 LOAD_CONST               9 ('ComfyUI did not return a prompt_id')
+            254 CALL                     1
+            262 RAISE_VARARGS            1
+
+223     >>  264 BUILD_MAP                0
+            266 STORE_FAST               9 (outputs)
+
+224         268 LOAD_GLOBAL             19 (NULL + time)
+            278 LOAD_ATTR               20 (monotonic)
+            298 CALL                     0
+            306 LOAD_FAST                0 (self)
+            308 LOAD_ATTR               22 (timeout)
+            328 BINARY_OP                0 (+)
+            332 STORE_FAST              10 (deadline)
+
+225         334 LOAD_GLOBAL             19 (NULL + time)
+            344 LOAD_ATTR               20 (monotonic)
+            364 CALL                     0
+            372 LOAD_FAST               10 (deadline)
+            374 COMPARE_OP               2 (<)
+            378 POP_JUMP_IF_FALSE      109 (to 598)
+
+226     >>  380 LOAD_FAST                0 (self)
+            382 LOAD_ATTR               13 (NULL|self + _request_json)
+            402 LOAD_CONST              10 ('/history/')
+            404 LOAD_FAST                8 (prompt_id)
+            406 FORMAT_VALUE             0
+            408 BUILD_STRING             2
+            410 LOAD_CONST               6 (10)
+            412 KW_NAMES                11 (('timeout',))
+            414 CALL                     2
+            422 STORE_FAST              11 (history)
+
+227         424 LOAD_FAST               11 (history)
+            426 LOAD_ATTR               15 (NULL|self + get)
+            446 LOAD_FAST                8 (prompt_id)
+            448 BUILD_MAP                0
+            450 CALL                     2
+            458 STORE_FAST              12 (entry)
+
+228         460 LOAD_FAST               12 (entry)
+            462 LOAD_ATTR               15 (NULL|self + get)
+            482 LOAD_CONST              12 ('outputs')
+            484 CALL                     1
+            492 COPY                     1
+            494 POP_JUMP_IF_TRUE         2 (to 500)
+            496 POP_TOP
+            498 BUILD_MAP                0
+        >>  500 STORE_FAST               9 (outputs)
+
+229         502 LOAD_FAST                9 (outputs)
+            504 POP_JUMP_IF_FALSE        1 (to 508)
+
+230         506 JUMP_FORWARD            73 (to 654)
+
+231     >>  508 LOAD_GLOBAL             19 (NULL + time)
+            518 LOAD_ATTR               24 (sleep)
+            538 LOAD_CONST              13 (0.25)
+            540 CALL                     1
+            548 POP_TOP
+
+225         550 LOAD_GLOBAL             19 (NULL + time)
+            560 LOAD_ATTR               20 (monotonic)
+            580 CALL                     0
+            588 LOAD_FAST               10 (deadline)
+            590 COMPARE_OP               2 (<)
+            594 POP_JUMP_IF_FALSE        1 (to 598)
+            596 JUMP_BACKWARD          109 (to 380)
+
+233     >>  598 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            608 LOAD_CONST              14 ('ComfyUI job ')
+            610 LOAD_FAST                8 (prompt_id)
+            612 FORMAT_VALUE             0
+            614 LOAD_CONST              15 (' timed out after ')
+            616 LOAD_FAST                0 (self)
+            618 LOAD_ATTR               22 (timeout)
+            638 FORMAT_VALUE             0
+            640 LOAD_CONST              16 ('s')
+            642 BUILD_STRING             5
+            644 CALL                     1
+            652 RAISE_VARARGS            1
+
+235     >>  654 BUILD_LIST               0
+            656 STORE_FAST              13 (images)
+
+236         658 LOAD_FAST                9 (outputs)
+            660 LOAD_ATTR               27 (NULL|self + values)
+            680 CALL                     0
+            688 GET_ITER
+        >>  690 FOR_ITER                26 (to 746)
+            694 STORE_FAST              14 (node_output)
+
+237         696 LOAD_FAST               14 (node_output)
+            698 LOAD_ATTR               15 (NULL|self + get)
+            718 LOAD_CONST              17 ('images')
+            720 BUILD_LIST               0
+            722 CALL                     2
+            730 STORE_FAST              15 (imgs)
+
+238         732 LOAD_FAST               15 (imgs)
+            734 POP_JUMP_IF_TRUE         1 (to 738)
+            736 JUMP_BACKWARD           24 (to 690)
+
+239     >>  738 LOAD_FAST               15 (imgs)
+            740 STORE_FAST              13 (images)
+
+240         742 POP_TOP
+            744 JUMP_FORWARD             1 (to 748)
+
+236     >>  746 END_FOR
+
+241     >>  748 LOAD_FAST               13 (images)
+            750 POP_JUMP_IF_TRUE        15 (to 782)
+
+242         752 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            762 LOAD_CONST              14 ('ComfyUI job ')
+            764 LOAD_FAST                8 (prompt_id)
+            766 FORMAT_VALUE             0
+            768 LOAD_CONST              18 (' produced no images')
+            770 BUILD_STRING             3
+            772 CALL                     1
+            780 RAISE_VARARGS            1
+
+244     >>  782 LOAD_FAST               13 (images)
+            784 LOAD_CONST               1 (0)
+            786 BINARY_SUBSCR
+            790 STORE_FAST              16 (image_info)
+
+245         792 LOAD_FAST               16 (image_info)
+            794 LOAD_ATTR               15 (NULL|self + get)
+            814 LOAD_CONST              19 ('filename')
+            816 CALL                     1
+            824 STORE_FAST              17 (filename)
+
+246         826 LOAD_FAST               16 (image_info)
+            828 LOAD_ATTR               15 (NULL|self + get)
+            848 LOAD_CONST              20 ('subfolder')
+            850 LOAD_CONST              21 ('')
+            852 CALL                     2
+            860 STORE_FAST              18 (subfolder)
+
+247         862 LOAD_FAST               16 (image_info)
+            864 LOAD_ATTR               15 (NULL|self + get)
+            884 LOAD_CONST              22 ('type')
+            886 LOAD_CONST              23 ('output')
+            888 CALL                     2
+            896 STORE_FAST              19 (image_type)
+
+248         898 LOAD_FAST               17 (filename)
+            900 POP_JUMP_IF_TRUE        11 (to 924)
+
+249         902 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            912 LOAD_CONST              24 ('ComfyUI output entry is missing the filename')
+            914 CALL                     1
+            922 RAISE_VARARGS            1
+
+251     >>  924 LOAD_CONST              25 ('filename=')
+            926 LOAD_GLOBAL             28 (urllib)
+            936 LOAD_ATTR               30 (parse)
+            956 LOAD_ATTR               33 (NULL|self + quote)
+            976 LOAD_FAST               17 (filename)
+            978 CALL                     1
+            986 FORMAT_VALUE             0
+            988 LOAD_CONST              26 ('&subfolder=')
+            990 LOAD_GLOBAL             28 (urllib)
+           1000 LOAD_ATTR               30 (parse)
+           1020 LOAD_ATTR               33 (NULL|self + quote)
+           1040 LOAD_FAST               18 (subfolder)
+           1042 CALL                     1
+           1050 FORMAT_VALUE             0
+           1052 LOAD_CONST              27 ('&type=')
+           1054 LOAD_GLOBAL             28 (urllib)
+           1064 LOAD_ATTR               30 (parse)
+           1084 LOAD_ATTR               33 (NULL|self + quote)
+           1104 LOAD_FAST               19 (image_type)
+           1106 CALL                     1
+           1114 FORMAT_VALUE             0
+           1116 BUILD_STRING             6
+           1118 STORE_FAST              20 (query)
+
+252        1120 LOAD_FAST                0 (self)
+           1122 LOAD_ATTR               35 (NULL|self + _request_bytes)
+           1142 LOAD_CONST              28 ('/view?')
+           1144 LOAD_FAST               20 (query)
+           1146 FORMAT_VALUE             0
+           1148 BUILD_STRING             2
+           1150 LOAD_CONST              29 (30)
+           1152 KW_NAMES                11 (('timeout',))
+           1154 CALL                     2
+           1162 STORE_FAST              21 (png_bytes)
+
+254        1164 LOAD_GLOBAL             37 (NULL + os)
+           1174 LOAD_ATTR               38 (makedirs)
+           1194 LOAD_GLOBAL             36 (os)
+           1204 LOAD_ATTR               40 (path)
+           1224 LOAD_ATTR               43 (NULL|self + dirname)
+           1244 LOAD_GLOBAL             36 (os)
+           1254 LOAD_ATTR               40 (path)
+           1274 LOAD_ATTR               45 (NULL|self + abspath)
+           1294 LOAD_FAST                2 (out_png)
+           1296 CALL                     1
+           1304 CALL                     1
+           1312 LOAD_CONST              30 (True)
+           1314 KW_NAMES                31 (('exist_ok',))
+           1316 CALL                     2
+           1324 POP_TOP
+
+255        1326 LOAD_GLOBAL             47 (NULL + open)
+           1336 LOAD_FAST                2 (out_png)
+           1338 LOAD_CONST              32 ('wb')
+           1340 CALL                     2
+           1348 BEFORE_WITH
+           1350 STORE_FAST              22 (f)
+
+256        1352 LOAD_FAST               22 (f)
+           1354 LOAD_ATTR               49 (NULL|self + write)
+           1374 LOAD_FAST               21 (png_bytes)
+           1376 CALL                     1
+           1384 POP_TOP
+
+255        1386 LOAD_CONST               0 (None)
+           1388 LOAD_CONST               0 (None)
+           1390 LOAD_CONST               0 (None)
+           1392 CALL                     2
+           1400 POP_TOP
+
+257        1402 LOAD_FAST                2 (out_png)
+           1404 RETURN_VALUE
+
+255     >> 1406 PUSH_EXC_INFO
+           1408 WITH_EXCEPT_START
+           1410 POP_JUMP_IF_TRUE         1 (to 1414)
+           1412 RERAISE                  2
+        >> 1414 POP_TOP
+           1416 POP_EXCEPT
+           1418 POP_TOP
+           1420 POP_TOP
+
+257        1422 LOAD_FAST                2 (out_png)
+           1424 RETURN_VALUE
+        >> 1426 COPY                     3
+           1428 POP_EXCEPT
+           1430 RERAISE                  1
+ExceptionTable:
+  1350 to 1384 -> 1406 [1] lasti
+  1406 to 1414 -> 1426 [3] lasti
+
+======================================================================
+NESTED: ComfyUIProvider.ComfyUIProvider.__init__
+======================================================================
+135           0 RESUME                   0
+
+141           2 LOAD_FAST                1 (url)
+              4 LOAD_ATTR                1 (NULL|self + rstrip)
+             24 LOAD_CONST               1 ('/')
+             26 CALL                     1
+             34 LOAD_FAST                0 (self)
+             36 STORE_ATTR               1 (url)
+
+142          46 LOAD_FAST                2 (ckpt)
+             48 LOAD_FAST                0 (self)
+             50 STORE_ATTR               2 (ckpt)
+
+143          60 LOAD_FAST                3 (timeout)
+             62 LOAD_FAST                0 (self)
+             64 STORE_ATTR               3 (timeout)
+             74 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: ComfyUIProvider.ComfyUIProvider.available
+======================================================================
+145           0 RESUME                   0
+
+146           2 LOAD_GLOBAL              0 (urllib)
+             12 LOAD_ATTR                2 (request)
+             32 LOAD_ATTR                5 (NULL|self + Request)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                6 (url)
+             74 FORMAT_VALUE             0
+             76 LOAD_CONST               1 ('/system_stats')
+             78 BUILD_STRING             2
+             80 LOAD_CONST               2 ('GET')
+             82 KW_NAMES                 3 (('method',))
+             84 CALL                     2
+             92 STORE_FAST               1 (req)
+
+147          94 NOP
+
+148          96 LOAD_GLOBAL              0 (urllib)
+            106 LOAD_ATTR                2 (request)
+            126 LOAD_ATTR                9 (NULL|self + urlopen)
+            146 LOAD_FAST                1 (req)
+            148 LOAD_CONST               4 (2)
+            150 LOAD_GLOBAL             11 (NULL + verified_context)
+            160 CALL                     0
+            168 KW_NAMES                 5 (('timeout', 'context'))
+            170 CALL                     3
+            178 BEFORE_WITH
+            180 STORE_FAST               2 (resp)
+
+149         182 LOAD_FAST                2 (resp)
+            184 LOAD_ATTR               12 (status)
+            204 LOAD_CONST               6 (200)
+            206 COMPARE_OP              40 (==)
+
+148         210 SWAP                     2
+            212 LOAD_CONST               0 (None)
+            214 LOAD_CONST               0 (None)
+            216 LOAD_CONST               0 (None)
+            218 CALL                     2
+            226 POP_TOP
+            228 RETURN_VALUE
+        >>  230 PUSH_EXC_INFO
+            232 WITH_EXCEPT_START
+            234 POP_JUMP_IF_TRUE         1 (to 238)
+            236 RERAISE                  2
+        >>  238 POP_TOP
+            240 POP_EXCEPT
+            242 POP_TOP
+            244 POP_TOP
+            246 RETURN_CONST             0 (None)
+        >>  248 COPY                     3
+            250 POP_EXCEPT
+            252 RERAISE                  1
+        >>  254 PUSH_EXC_INFO
+
+150         256 LOAD_GLOBAL             14 (Exception)
+            266 CHECK_EXC_MATCH
+            268 POP_JUMP_IF_FALSE        3 (to 276)
+            270 POP_TOP
+
+151         272 POP_EXCEPT
+            274 RETURN_CONST             7 (False)
+
+150     >>  276 RERAISE                  0
+        >>  278 COPY                     3
+            280 POP_EXCEPT
+            282 RERAISE                  1
+ExceptionTable:
+  96 to 178 -> 254 [0]
+  180 to 208 -> 230 [1] lasti
+  210 to 226 -> 254 [0]
+  230 to 238 -> 248 [3] lasti
+  240 to 244 -> 254 [0]
+  248 to 252 -> 254 [0]
+  254 to 270 -> 278 [1] lasti
+  276 to 276 -> 278 [1] lasti
+
+======================================================================
+NESTED: ComfyUIProvider.ComfyUIProvider._build_workflow
+======================================================================
+153           0 RESUME                   0
+
+154           2 LOAD_FAST                1 (prompt)
+              4 LOAD_CONST               1 (', esports logo sticker, flat background')
+              6 BINARY_OP                0 (+)
+             10 STORE_FAST               4 (positive)
+
+155          12 LOAD_CONST               2 ('text, watermark, signature, blurry, low quality, cropped, worst quality')
+             14 STORE_FAST               5 (negative)
+
+159          16 LOAD_CONST               3 ('CheckpointLoaderSimple')
+
+160          18 LOAD_CONST               4 ('ckpt_name')
+             20 LOAD_FAST                0 (self)
+             22 LOAD_ATTR                0 (ckpt)
+             42 BUILD_MAP                1
+
+158          44 LOAD_CONST               5 (('class_type', 'inputs'))
+             46 BUILD_CONST_KEY_MAP      2
+
+163          48 LOAD_CONST               6 ('CLIPTextEncode')
+
+164          50 LOAD_FAST                4 (positive)
+             52 LOAD_CONST               7 ('1')
+             54 LOAD_CONST               8 (1)
+             56 BUILD_LIST               2
+             58 LOAD_CONST               9 (('text', 'clip'))
+             60 BUILD_CONST_KEY_MAP      2
+
+162          62 LOAD_CONST               5 (('class_type', 'inputs'))
+             64 BUILD_CONST_KEY_MAP      2
+
+167          66 LOAD_CONST               6 ('CLIPTextEncode')
+
+168          68 LOAD_FAST                5 (negative)
+             70 LOAD_CONST               7 ('1')
+             72 LOAD_CONST               8 (1)
+             74 BUILD_LIST               2
+             76 LOAD_CONST               9 (('text', 'clip'))
+             78 BUILD_CONST_KEY_MAP      2
+
+166          80 LOAD_CONST               5 (('class_type', 'inputs'))
+             82 BUILD_CONST_KEY_MAP      2
+
+171          84 LOAD_CONST              10 ('EmptyLatentImage')
+
+172          86 LOAD_FAST                3 (size)
+             88 LOAD_CONST              11 (0)
+             90 BINARY_SUBSCR
+             94 LOAD_FAST                3 (size)
+             96 LOAD_CONST               8 (1)
+             98 BINARY_SUBSCR
+            102 LOAD_CONST               8 (1)
+            104 LOAD_CONST              12 (('width', 'height', 'batch_size'))
+            106 BUILD_CONST_KEY_MAP      3
+
+170         108 LOAD_CONST               5 (('class_type', 'inputs'))
+            110 BUILD_CONST_KEY_MAP      2
+
+175         112 LOAD_CONST              13 ('KSampler')
+
+177         114 LOAD_FAST                2 (seed)
+
+178         116 LOAD_CONST              14 (20)
+
+179         118 LOAD_CONST              15 (7.0)
+
+180         120 LOAD_CONST              16 ('euler_ancestral')
+
+181         122 LOAD_CONST              17 ('normal')
+
+182         124 LOAD_CONST               7 ('1')
+            126 LOAD_CONST              11 (0)
+            128 BUILD_LIST               2
+
+183         130 LOAD_CONST              18 ('2')
+            132 LOAD_CONST              11 (0)
+            134 BUILD_LIST               2
+
+184         136 LOAD_CONST              19 ('3')
+            138 LOAD_CONST              11 (0)
+            140 BUILD_LIST               2
+
+185         142 LOAD_CONST              20 ('4')
+            144 LOAD_CONST              11 (0)
+            146 BUILD_LIST               2
+
+186         148 LOAD_CONST              21 (1.0)
+
+176         150 LOAD_CONST              22 (('seed', 'steps', 'cfg', 'sampler_name', 'scheduler', 'model', 'positive', 'negative', 'latent_image', 'denoise'))
+            152 BUILD_CONST_KEY_MAP     10
+
+174         154 LOAD_CONST               5 (('class_type', 'inputs'))
+            156 BUILD_CONST_KEY_MAP      2
+
+190         158 LOAD_CONST              23 ('VAEDecode')
+
+191         160 LOAD_CONST              24 ('5')
+            162 LOAD_CONST              11 (0)
+            164 BUILD_LIST               2
+            166 LOAD_CONST               7 ('1')
+            168 LOAD_CONST              25 (2)
+            170 BUILD_LIST               2
+            172 LOAD_CONST              26 (('samples', 'vae'))
+            174 BUILD_CONST_KEY_MAP      2
+
+189         176 LOAD_CONST               5 (('class_type', 'inputs'))
+            178 BUILD_CONST_KEY_MAP      2
+
+194         180 LOAD_CONST              27 ('SaveImage')
+
+195         182 LOAD_CONST              28 ('modmaker')
+            184 LOAD_CONST              29 ('6')
+            186 LOAD_CONST              11 (0)
+            188 BUILD_LIST               2
+            190 LOAD_CONST              30 (('filename_prefix', 'images'))
+            192 BUILD_CONST_KEY_MAP      2
+
+193         194 LOAD_CONST               5 (('class_type', 'inputs'))
+            196 BUILD_CONST_KEY_MAP      2
+
+157         198 LOAD_CONST              31 (('1', '2', '3', '4', '5', '6', '9'))
+            200 BUILD_CONST_KEY_MAP      7
+            202 RETURN_VALUE
+
+======================================================================
+NESTED: ComfyUIProvider.ComfyUIProvider._request_json
+======================================================================
+199           0 RESUME                   0
+
+200           2 LOAD_FAST                2 (data)
+              4 POP_JUMP_IF_NONE         4 (to 14)
+              6 LOAD_CONST               1 ('Content-Type')
+              8 LOAD_CONST               2 ('application/json')
+             10 BUILD_MAP                1
+             12 JUMP_FORWARD             1 (to 16)
+        >>   14 BUILD_MAP                0
+        >>   16 STORE_FAST               4 (headers)
+
+201          18 LOAD_GLOBAL              0 (urllib)
+             28 LOAD_ATTR                2 (request)
+             48 LOAD_ATTR                5 (NULL|self + Request)
+             68 LOAD_FAST                0 (self)
+             70 LOAD_ATTR                6 (url)
+             90 FORMAT_VALUE             0
+             92 LOAD_FAST                1 (endpoint)
+             94 FORMAT_VALUE             0
+             96 BUILD_STRING             2
+             98 LOAD_FAST                2 (data)
+            100 LOAD_FAST                4 (headers)
+            102 LOAD_FAST                2 (data)
+            104 POP_JUMP_IF_FALSE        2 (to 110)
+            106 LOAD_CONST               3 ('POST')
+            108 JUMP_FORWARD             1 (to 112)
+        >>  110 LOAD_CONST               4 ('GET')
+        >>  112 KW_NAMES                 5 (('data', 'headers', 'method'))
+            114 CALL                     4
+            122 STORE_FAST               5 (req)
+
+202         124 LOAD_GLOBAL              0 (urllib)
+            134 LOAD_ATTR                2 (request)
+            154 LOAD_ATTR                9 (NULL|self + urlopen)
+            174 LOAD_FAST                5 (req)
+            176 LOAD_FAST                3 (timeout)
+            178 LOAD_GLOBAL             11 (NULL + verified_context)
+            188 CALL                     0
+            196 KW_NAMES                 6 (('timeout', 'context'))
+            198 CALL                     3
+            206 BEFORE_WITH
+            208 STORE_FAST               6 (resp)
+
+203         210 LOAD_GLOBAL             13 (NULL + json)
+            220 LOAD_ATTR               14 (loads)
+            240 LOAD_FAST                6 (resp)
+            242 LOAD_ATTR               17 (NULL|self + read)
+            262 CALL                     0
+            270 LOAD_ATTR               19 (NULL|self + decode)
+            290 LOAD_CONST               7 ('utf-8')
+            292 CALL                     1
+            300 CALL                     1
+
+202         308 SWAP                     2
+            310 LOAD_CONST               0 (None)
+            312 LOAD_CONST               0 (None)
+            314 LOAD_CONST               0 (None)
+            316 CALL                     2
+            324 POP_TOP
+            326 RETURN_VALUE
+        >>  328 PUSH_EXC_INFO
+            330 WITH_EXCEPT_START
+            332 POP_JUMP_IF_TRUE         1 (to 336)
+            334 RERAISE                  2
+        >>  336 POP_TOP
+            338 POP_EXCEPT
+            340 POP_TOP
+            342 POP_TOP
+            344 RETURN_CONST             0 (None)
+        >>  346 COPY                     3
+            348 POP_EXCEPT
+            350 RERAISE                  1
+ExceptionTable:
+  208 to 306 -> 328 [1] lasti
+  328 to 336 -> 346 [3] lasti
+
+======================================================================
+NESTED: ComfyUIProvider.ComfyUIProvider._request_bytes
+======================================================================
+205           0 RESUME                   0
+
+206           2 LOAD_GLOBAL              0 (urllib)
+             12 LOAD_ATTR                2 (request)
+             32 LOAD_ATTR                5 (NULL|self + Request)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                6 (url)
+             74 FORMAT_VALUE             0
+             76 LOAD_FAST                1 (endpoint)
+             78 FORMAT_VALUE             0
+             80 BUILD_STRING             2
+             82 LOAD_CONST               1 ('GET')
+             84 KW_NAMES                 2 (('method',))
+             86 CALL                     2
+             94 STORE_FAST               3 (req)
+
+207          96 LOAD_GLOBAL              0 (urllib)
+            106 LOAD_ATTR                2 (request)
+            126 LOAD_ATTR                9 (NULL|self + urlopen)
+            146 LOAD_FAST                3 (req)
+            148 LOAD_FAST                2 (timeout)
+            150 LOAD_GLOBAL             11 (NULL + verified_context)
+            160 CALL                     0
+            168 KW_NAMES                 3 (('timeout', 'context'))
+            170 CALL                     3
+            178 BEFORE_WITH
+            180 STORE_FAST               4 (resp)
+
+208         182 LOAD_FAST                4 (resp)
+            184 LOAD_ATTR               13 (NULL|self + read)
+            204 CALL                     0
+
+207         212 SWAP                     2
+            214 LOAD_CONST               0 (None)
+            216 LOAD_CONST               0 (None)
+            218 LOAD_CONST               0 (None)
+            220 CALL                     2
+            228 POP_TOP
+            230 RETURN_VALUE
+        >>  232 PUSH_EXC_INFO
+            234 WITH_EXCEPT_START
+            236 POP_JUMP_IF_TRUE         1 (to 240)
+            238 RERAISE                  2
+        >>  240 POP_TOP
+            242 POP_EXCEPT
+            244 POP_TOP
+            246 POP_TOP
+            248 RETURN_CONST             0 (None)
+        >>  250 COPY                     3
+            252 POP_EXCEPT
+            254 RERAISE                  1
+ExceptionTable:
+  180 to 210 -> 232 [1] lasti
+  232 to 240 -> 250 [3] lasti
+
+======================================================================
+NESTED: ComfyUIProvider.ComfyUIProvider.generate
+======================================================================
+210           0 RESUME                   0
+
+213           2 LOAD_FAST                3 (seed)
+              4 POP_JUMP_IF_NOT_NONE    22 (to 50)
+
+214           6 LOAD_GLOBAL              1 (NULL + random)
+             16 LOAD_ATTR                2 (randint)
+             36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               2 (4294967295)
+             40 CALL                     2
+             48 STORE_FAST               3 (seed)
+
+216     >>   50 LOAD_FAST                0 (self)
+             52 LOAD_ATTR                5 (NULL|self + _build_workflow)
+             72 LOAD_FAST                1 (prompt)
+             74 LOAD_FAST                3 (seed)
+             76 LOAD_FAST                4 (size)
+             78 CALL                     3
+             86 STORE_FAST               5 (workflow)
+
+217          88 LOAD_GLOBAL              7 (NULL + json)
+             98 LOAD_ATTR                8 (dumps)
+            118 LOAD_CONST               3 ('prompt')
+            120 LOAD_FAST                5 (workflow)
+            122 BUILD_MAP                1
+            124 CALL                     1
+            132 LOAD_ATTR               11 (NULL|self + encode)
+            152 LOAD_CONST               4 ('utf-8')
+            154 CALL                     1
+            162 STORE_FAST               6 (payload)
+
+218         164 LOAD_FAST                0 (self)
+            166 LOAD_ATTR               13 (NULL|self + _request_json)
+            186 LOAD_CONST               5 ('/prompt')
+            188 LOAD_FAST                6 (payload)
+            190 LOAD_CONST               6 (10)
+            192 KW_NAMES                 7 (('data', 'timeout'))
+            194 CALL                     3
+            202 STORE_FAST               7 (result)
+
+219         204 LOAD_FAST                7 (result)
+            206 LOAD_ATTR               15 (NULL|self + get)
+            226 LOAD_CONST               8 ('prompt_id')
+            228 CALL                     1
+            236 STORE_FAST               8 (prompt_id)
+
+220         238 LOAD_FAST                8 (prompt_id)
+            240 POP_JUMP_IF_TRUE        11 (to 264)
+
+221         242 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            252 LOAD_CONST               9 ('ComfyUI did not return a prompt_id')
+            254 CALL                     1
+            262 RAISE_VARARGS            1
+
+223     >>  264 BUILD_MAP                0
+            266 STORE_FAST               9 (outputs)
+
+224         268 LOAD_GLOBAL             19 (NULL + time)
+            278 LOAD_ATTR               20 (monotonic)
+            298 CALL                     0
+            306 LOAD_FAST                0 (self)
+            308 LOAD_ATTR               22 (timeout)
+            328 BINARY_OP                0 (+)
+            332 STORE_FAST              10 (deadline)
+
+225         334 LOAD_GLOBAL             19 (NULL + time)
+            344 LOAD_ATTR               20 (monotonic)
+            364 CALL                     0
+            372 LOAD_FAST               10 (deadline)
+            374 COMPARE_OP               2 (<)
+            378 POP_JUMP_IF_FALSE      109 (to 598)
+
+226     >>  380 LOAD_FAST                0 (self)
+            382 LOAD_ATTR               13 (NULL|self + _request_json)
+            402 LOAD_CONST              10 ('/history/')
+            404 LOAD_FAST                8 (prompt_id)
+            406 FORMAT_VALUE             0
+            408 BUILD_STRING             2
+            410 LOAD_CONST               6 (10)
+            412 KW_NAMES                11 (('timeout',))
+            414 CALL                     2
+            422 STORE_FAST              11 (history)
+
+227         424 LOAD_FAST               11 (history)
+            426 LOAD_ATTR               15 (NULL|self + get)
+            446 LOAD_FAST                8 (prompt_id)
+            448 BUILD_MAP                0
+            450 CALL                     2
+            458 STORE_FAST              12 (entry)
+
+228         460 LOAD_FAST               12 (entry)
+            462 LOAD_ATTR               15 (NULL|self + get)
+            482 LOAD_CONST              12 ('outputs')
+            484 CALL                     1
+            492 COPY                     1
+            494 POP_JUMP_IF_TRUE         2 (to 500)
+            496 POP_TOP
+            498 BUILD_MAP                0
+        >>  500 STORE_FAST               9 (outputs)
+
+229         502 LOAD_FAST                9 (outputs)
+            504 POP_JUMP_IF_FALSE        1 (to 508)
+
+230         506 JUMP_FORWARD            73 (to 654)
+
+231     >>  508 LOAD_GLOBAL             19 (NULL + time)
+            518 LOAD_ATTR               24 (sleep)
+            538 LOAD_CONST              13 (0.25)
+            540 CALL                     1
+            548 POP_TOP
+
+225         550 LOAD_GLOBAL             19 (NULL + time)
+            560 LOAD_ATTR               20 (monotonic)
+            580 CALL                     0
+            588 LOAD_FAST               10 (deadline)
+            590 COMPARE_OP               2 (<)
+            594 POP_JUMP_IF_FALSE        1 (to 598)
+            596 JUMP_BACKWARD          109 (to 380)
+
+233     >>  598 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            608 LOAD_CONST              14 ('ComfyUI job ')
+            610 LOAD_FAST                8 (prompt_id)
+            612 FORMAT_VALUE             0
+            614 LOAD_CONST              15 (' timed out after ')
+            616 LOAD_FAST                0 (self)
+            618 LOAD_ATTR               22 (timeout)
+            638 FORMAT_VALUE             0
+            640 LOAD_CONST              16 ('s')
+            642 BUILD_STRING             5
+            644 CALL                     1
+            652 RAISE_VARARGS            1
+
+235     >>  654 BUILD_LIST               0
+            656 STORE_FAST              13 (images)
+
+236         658 LOAD_FAST                9 (outputs)
+            660 LOAD_ATTR               27 (NULL|self + values)
+            680 CALL                     0
+            688 GET_ITER
+        >>  690 FOR_ITER                26 (to 746)
+            694 STORE_FAST              14 (node_output)
+
+237         696 LOAD_FAST               14 (node_output)
+            698 LOAD_ATTR               15 (NULL|self + get)
+            718 LOAD_CONST              17 ('images')
+            720 BUILD_LIST               0
+            722 CALL                     2
+            730 STORE_FAST              15 (imgs)
+
+238         732 LOAD_FAST               15 (imgs)
+            734 POP_JUMP_IF_TRUE         1 (to 738)
+            736 JUMP_BACKWARD           24 (to 690)
+
+239     >>  738 LOAD_FAST               15 (imgs)
+            740 STORE_FAST              13 (images)
+
+240         742 POP_TOP
+            744 JUMP_FORWARD             1 (to 748)
+
+236     >>  746 END_FOR
+
+241     >>  748 LOAD_FAST               13 (images)
+            750 POP_JUMP_IF_TRUE        15 (to 782)
+
+242         752 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            762 LOAD_CONST              14 ('ComfyUI job ')
+            764 LOAD_FAST                8 (prompt_id)
+            766 FORMAT_VALUE             0
+            768 LOAD_CONST              18 (' produced no images')
+            770 BUILD_STRING             3
+            772 CALL                     1
+            780 RAISE_VARARGS            1
+
+244     >>  782 LOAD_FAST               13 (images)
+            784 LOAD_CONST               1 (0)
+            786 BINARY_SUBSCR
+            790 STORE_FAST              16 (image_info)
+
+245         792 LOAD_FAST               16 (image_info)
+            794 LOAD_ATTR               15 (NULL|self + get)
+            814 LOAD_CONST              19 ('filename')
+            816 CALL                     1
+            824 STORE_FAST              17 (filename)
+
+246         826 LOAD_FAST               16 (image_info)
+            828 LOAD_ATTR               15 (NULL|self + get)
+            848 LOAD_CONST              20 ('subfolder')
+            850 LOAD_CONST              21 ('')
+            852 CALL                     2
+            860 STORE_FAST              18 (subfolder)
+
+247         862 LOAD_FAST               16 (image_info)
+            864 LOAD_ATTR               15 (NULL|self + get)
+            884 LOAD_CONST              22 ('type')
+            886 LOAD_CONST              23 ('output')
+            888 CALL                     2
+            896 STORE_FAST              19 (image_type)
+
+248         898 LOAD_FAST               17 (filename)
+            900 POP_JUMP_IF_TRUE        11 (to 924)
+
+249         902 LOAD_GLOBAL             17 (NULL + RuntimeError)
+            912 LOAD_CONST              24 ('ComfyUI output entry is missing the filename')
+            914 CALL                     1
+            922 RAISE_VARARGS            1
+
+251     >>  924 LOAD_CONST              25 ('filename=')
+            926 LOAD_GLOBAL             28 (urllib)
+            936 LOAD_ATTR               30 (parse)
+            956 LOAD_ATTR               33 (NULL|self + quote)
+            976 LOAD_FAST               17 (filename)
+            978 CALL                     1
+            986 FORMAT_VALUE             0
+            988 LOAD_CONST              26 ('&subfolder=')
+            990 LOAD_GLOBAL             28 (urllib)
+           1000 LOAD_ATTR               30 (parse)
+           1020 LOAD_ATTR               33 (NULL|self + quote)
+           1040 LOAD_FAST               18 (subfolder)
+           1042 CALL                     1
+           1050 FORMAT_VALUE             0
+           1052 LOAD_CONST              27 ('&type=')
+           1054 LOAD_GLOBAL             28 (urllib)
+           1064 LOAD_ATTR               30 (parse)
+           1084 LOAD_ATTR               33 (NULL|self + quote)
+           1104 LOAD_FAST               19 (image_type)
+           1106 CALL                     1
+           1114 FORMAT_VALUE             0
+           1116 BUILD_STRING             6
+           1118 STORE_FAST              20 (query)
+
+252        1120 LOAD_FAST                0 (self)
+           1122 LOAD_ATTR               35 (NULL|self + _request_bytes)
+           1142 LOAD_CONST              28 ('/view?')
+           1144 LOAD_FAST               20 (query)
+           1146 FORMAT_VALUE             0
+           1148 BUILD_STRING             2
+           1150 LOAD_CONST              29 (30)
+           1152 KW_NAMES                11 (('timeout',))
+           1154 CALL                     2
+           1162 STORE_FAST              21 (png_bytes)
+
+254        1164 LOAD_GLOBAL             37 (NULL + os)
+           1174 LOAD_ATTR               38 (makedirs)
+           1194 LOAD_GLOBAL             36 (os)
+           1204 LOAD_ATTR               40 (path)
+           1224 LOAD_ATTR               43 (NULL|self + dirname)
+           1244 LOAD_GLOBAL             36 (os)
+           1254 LOAD_ATTR               40 (path)
+           1274 LOAD_ATTR               45 (NULL|self + abspath)
+           1294 LOAD_FAST                2 (out_png)
+           1296 CALL                     1
+           1304 CALL                     1
+           1312 LOAD_CONST              30 (True)
+           1314 KW_NAMES                31 (('exist_ok',))
+           1316 CALL                     2
+           1324 POP_TOP
+
+255        1326 LOAD_GLOBAL             47 (NULL + open)
+           1336 LOAD_FAST                2 (out_png)
+           1338 LOAD_CONST              32 ('wb')
+           1340 CALL                     2
+           1348 BEFORE_WITH
+           1350 STORE_FAST              22 (f)
+
+256        1352 LOAD_FAST               22 (f)
+           1354 LOAD_ATTR               49 (NULL|self + write)
+           1374 LOAD_FAST               21 (png_bytes)
+           1376 CALL                     1
+           1384 POP_TOP
+
+255        1386 LOAD_CONST               0 (None)
+           1388 LOAD_CONST               0 (None)
+           1390 LOAD_CONST               0 (None)
+           1392 CALL                     2
+           1400 POP_TOP
+
+257        1402 LOAD_FAST                2 (out_png)
+           1404 RETURN_VALUE
+
+255     >> 1406 PUSH_EXC_INFO
+           1408 WITH_EXCEPT_START
+           1410 POP_JUMP_IF_TRUE         1 (to 1414)
+           1412 RERAISE                  2
+        >> 1414 POP_TOP
+           1416 POP_EXCEPT
+           1418 POP_TOP
+           1420 POP_TOP
+
+257        1422 LOAD_FAST                2 (out_png)
+           1424 RETURN_VALUE
+        >> 1426 COPY                     3
+           1428 POP_EXCEPT
+           1430 RERAISE                  1
+ExceptionTable:
+  1350 to 1384 -> 1406 [1] lasti
+  1406 to 1414 -> 1426 [3] lasti
+
+======================================================================
+NESTED: register_provider
+======================================================================
+267           0 RESUME                   0
+
+269           2 LOAD_FAST                1 (factory)
+              4 LOAD_GLOBAL              0 (PROVIDERS)
+             14 LOAD_FAST                0 (name)
+             16 STORE_SUBSCR
+             20 RETURN_CONST             1 (None)
+
+======================================================================
+NESTED: get_provider
+======================================================================
+272           0 RESUME                   0
+
+278           2 LOAD_FAST                0 (name)
+              4 LOAD_CONST               1 ('auto')
+              6 COMPARE_OP              40 (==)
+             10 POP_JUMP_IF_FALSE       70 (to 152)
+
+279          12 LOAD_GLOBAL              0 (PROVIDERS)
+             22 LOAD_ATTR                3 (NULL|self + get)
+             42 LOAD_CONST               2 ('comfyui')
+             44 CALL                     1
+             52 STORE_FAST               1 (comfy_factory)
+
+280          54 LOAD_FAST                1 (comfy_factory)
+             56 POP_JUMP_IF_FALSE       37 (to 132)
+
+281          58 NOP
+
+282          60 PUSH_NULL
+             62 LOAD_FAST                1 (comfy_factory)
+             64 CALL                     0
+             72 STORE_FAST               2 (comfy)
+
+283          74 LOAD_FAST                2 (comfy)
+             76 LOAD_ATTR                5 (NULL|self + available)
+             96 CALL                     0
+            104 POP_JUMP_IF_FALSE        2 (to 110)
+
+284         106 LOAD_FAST                2 (comfy)
+            108 RETURN_VALUE
+
+283     >>  110 NOP
+
+287         112 LOAD_GLOBAL              9 (NULL + MockProvider)
+            122 CALL                     0
+            130 RETURN_VALUE
+        >>  132 LOAD_GLOBAL              9 (NULL + MockProvider)
+            142 CALL                     0
+            150 RETURN_VALUE
+
+289     >>  152 LOAD_GLOBAL              0 (PROVIDERS)
+            162 LOAD_FAST                0 (name)
+            164 BINARY_SUBSCR
+            168 STORE_FAST               3 (factory)
+
+290         170 PUSH_NULL
+            172 LOAD_FAST                3 (factory)
+            174 CALL                     0
+            182 RETURN_VALUE
+        >>  184 PUSH_EXC_INFO
+
+285         186 LOAD_GLOBAL              6 (Exception)
+            196 CHECK_EXC_MATCH
+            198 POP_JUMP_IF_FALSE       12 (to 224)
+            200 POP_TOP
+
+286         202 POP_EXCEPT
+
+287         204 LOAD_GLOBAL              9 (NULL + MockProvider)
+            214 CALL                     0
+            222 RETURN_VALUE
+
+285     >>  224 RERAISE                  0
+        >>  226 COPY                     3
+            228 POP_EXCEPT
+            230 RERAISE                  1
+ExceptionTable:
+  60 to 106 -> 184 [0]
+  184 to 200 -> 226 [1] lasti
+  224 to 224 -> 226 [1] lasti

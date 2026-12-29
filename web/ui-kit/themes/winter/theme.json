@@ -1,0 +1,13 @@
+{
+  "id": "winter",
+  "label": "Winter",
+  "version": 1,
+  "light": "night",
+  "plate": { "w": 1152, "h": 864, "horizon": 0.61 },
+  "layers": [
+    { "slot": "plate", "type": "image", "src": "plate.webp", "anchorY": 0.62 },
+    { "slot": "grade", "type": "vignette", "strength": 0.45 },
+    { "slot": "particles", "type": "snow", "count": 160, "speed": 38, "size": [0.8, 2.8] }
+  ],
+  "tracers": { "target": { "x": 0.56, "foot": 0.77 }, "cameraHeightM": 1.5, "muzzle": { "x": 0.1, "y": 0.8 } }
+}

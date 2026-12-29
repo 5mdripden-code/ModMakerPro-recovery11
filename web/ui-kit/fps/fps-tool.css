@@ -1,0 +1,151 @@
+/* The FPS tab (fps-tool.js, fps-page.js), as the owner approved it on Dec 26 2026. Everything is scoped under #fps-tool (and the one tab
+   button). Buttons are the kit's .btn; the greys, the orange, red, amber and green are those of the approved page. */
+#modtab-fps[hidden]{display:none!important}
+/* narrow windows (the 1200 px minimum, 125 % scale laptops, 200 %): with the FPS tab on, the tabs get 4 px less side
+   padding and the FPS tab drops its icon, so the tab row keeps the same number of lines as without it and the Blood FX
+   preview keeps its height (tests/test_175_layout_fit_ui.py, tests/test_192_fps_page.py) */
+@media (max-width:1279px){html.fps-live #modtype-tabs>button{padding-left:10px;padding-right:10px} #modtab-fps{gap:0} #modtab-fps>svg,#modtab-fps>i{display:none}}
+body.fps-on .main{display:none!important}
+body.fps-on #export-bar{display:none!important}
+#fps-tool{--fo-panel:#151517;--fo-panel2:#1b1b1e;--fo-row:#18181b;--fo-line:#2a2a2e;--fo-soft:#222225;--fo-text:#f1f1f2;--fo-sub:#a6a6ad;--fo-dim:#8e8e97;--fo-orange:#f5821f;--fo-hi:#ffa24d;--fo-osoft:rgba(245,130,31,.14);--fo-green:#3ecf8e;--fo-gsoft:rgba(62,207,142,.13);--fo-red:#ff8a7e;--fo-rsoft:rgba(255,107,94,.13);--fo-amber:#f5b83d;--fo-asoft:rgba(245,184,61,.13);
+  flex:1;min-height:0;overflow:auto;scroll-padding:150px 0 24px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent;color:var(--fo-text);font-size:13px;line-height:1.45}
+#fps-tool[hidden],#fps-tool [hidden]{display:none}
+#fps-tool .fo-wrap{max-width:1240px;margin:0 auto;padding:14px 22px 40px}
+#fps-tool code{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.95em;color:var(--fo-text)}
+/* the title, and the strip with the buttons, the counts and the one line of news */
+#fps-tool .fo-title{display:flex;align-items:center;gap:12px}
+#fps-tool .fo-ico{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(245,130,31,.4);border-radius:10px;background:var(--fo-osoft);color:var(--fo-orange);font-size:16px;font-weight:800}
+#fps-tool h2{font-size:22px;font-weight:800;line-height:1.2}
+#fps-tool .fo-title p{margin-top:2px;color:var(--fo-sub);font-size:13px}
+#fps-tool .fo-card{min-width:0;padding:16px;border:1px solid var(--fo-line);border-radius:14px;background:var(--fo-panel)}
+#fps-tool .fo-actions{position:sticky;top:0;z-index:5;margin-top:14px;padding:14px}
+#fps-tool .fo-acts{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#fps-tool .fo-counts{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+#fps-tool .fo-line{display:flex;align-items:center;gap:12px;margin-top:10px}
+#fps-tool .fo-status{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;color:var(--fo-sub);font-size:12.5px;user-select:text;-webkit-user-select:text}
+#fps-tool .fo-status.ok{color:var(--fo-green)}
+#fps-tool .fo-status.warn{color:var(--fo-amber)}
+#fps-tool #fo-say{min-width:0;overflow-wrap:anywhere}
+#fps-tool .fo-dot{flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;transform:translateY(-1px)}
+/* the kit's buttons, a little lower */
+#fps-tool .btn{height:38px;padding:0 16px;border-radius:8px;font-size:13.5px;font-weight:600;transition:border-color .15s,filter .15s,opacity .15s}
+#fps-tool .btn.fo-outline{border-color:rgba(245,130,31,.6)!important;background:var(--fo-osoft)!important;color:var(--fo-hi)}
+#fps-tool .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;filter:none}
+#fps-tool .btn[aria-disabled="true"]:not(.primary):hover{border-color:#34343b!important;color:var(--fo-text)!important}
+#fps-tool .btn.fo-outline[aria-disabled="true"]:hover{border-color:rgba(245,130,31,.6)!important;color:var(--fo-hi)!important}
+#fps-tool .btn.fo-none{visibility:hidden}
+#fps-tool #fo-again{height:30px;padding:0 12px;font-size:12.5px}
+/* small round labels */
+#fps-tool .fo-pill{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 9px;border:1px solid;border-radius:999px;font-size:12px;font-weight:600;line-height:1.35}
+#fps-tool .fo-mut{opacity:.8;font-weight:500}
+#fps-tool .fo-pill.off{border-color:rgba(255,107,94,.33);background:var(--fo-rsoft);color:var(--fo-red)}
+#fps-tool .fo-pill.low,#fps-tool .fo-pill.warn{border-color:rgba(245,184,61,.33);background:var(--fo-asoft);color:var(--fo-amber)}
+#fps-tool .fo-pill.set{border-color:rgba(245,130,31,.33);background:var(--fo-osoft);color:var(--fo-hi)}
+#fps-tool .fo-pill.ok{border-color:rgba(62,207,142,.33);background:var(--fo-gsoft);color:var(--fo-green)}
+#fps-tool .fo-pill.neutral{border-color:rgba(166,166,173,.33);background:rgba(255,255,255,.04);color:var(--fo-sub)}
+#fps-tool .fo-pill.dim{border-color:rgba(142,142,151,.33);background:rgba(255,255,255,.04);color:var(--fo-dim)}
+#fps-tool .fo-badge::before{content:"\2713"}
+/* the sub-tabs: only those with something in them */
+#fps-tool .fo-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+#fps-tool .fo-tab{display:flex;flex-direction:column;align-items:stretch;padding:12px 14px;border:1px solid var(--fo-line);border-radius:10px;background:var(--fo-panel);color:var(--fo-text);text-align:left}
+#fps-tool .fo-tab:hover{border-color:#4a4a52}
+#fps-tool .fo-tab[aria-selected="true"]{border-color:var(--fo-orange);background:var(--fo-panel2);box-shadow:inset 0 -2px 0 var(--fo-orange)}
+#fps-tool .fo-hd{flex:1;display:flex;align-items:center;gap:8px}
+#fps-tool .fo-n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:var(--fo-line);color:var(--fo-sub);font-size:12px;font-weight:800}
+#fps-tool .fo-tab[aria-selected="true"] .fo-n{background:var(--fo-orange);color:#1a0d02}
+#fps-tool .fo-t{min-width:0;font-size:13.5px;font-weight:700;line-height:1.3}
+#fps-tool .fo-meta{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:6px;color:var(--fo-sub);font-size:12px}
+#fps-tool .fo-ms{color:var(--fo-hi)}
+#fps-tool .fo-ma{color:var(--fo-green)}
+/* one sub-tab: headings, groups, two columns */
+#fps-tool .fo-view{margin-top:14px}
+#fps-tool .fo-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+#fps-tool h3{font-size:18px;font-weight:700;line-height:1.3}
+#fps-tool .fo-lead{margin-top:6px;color:var(--fo-sub);font-size:13px}
+#fps-tool .fo-group{margin-top:14px}
+#fps-tool .fo-ghd{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-bottom:8px}
+#fps-tool h4{color:var(--fo-hi);font-size:12px;font-weight:700;letter-spacing:.8px;line-height:1.4;text-transform:uppercase}
+#fps-tool h4.green{color:var(--fo-green)}
+#fps-tool .fo-ghint{color:var(--fo-dim);font-size:12px}
+#fps-tool .fo-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#fps-tool .fo-rows.one{grid-template-columns:minmax(0,1fr)}
+#fps-tool .fo-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+#fps-tool .fo-cards{gap:16px}
+#fps-tool .fo-note{margin-top:10px;color:var(--fo-sub);font-size:12px}
+/* one row: the tick, what it does, and on the right what is true now. The pill goes under the text where there is no room beside it */
+#fps-tool .fo-row{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:10px;min-width:0;padding:8px 10px;border:1px solid var(--fo-soft);border-radius:9px;background:var(--fo-row);cursor:pointer;transition:border-color .15s,background .15s}
+#fps-tool .fo-row:hover{border-color:#3a3a41}
+#fps-tool .fo-row.sel{border-color:rgba(245,130,31,.47);background:#1f1a15}
+#fps-tool .fo-row.applied{border-color:var(--fo-soft);background:rgba(62,207,142,.05);cursor:default}
+#fps-tool .fo-chk{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:2px solid #5a5a63;border-radius:6px;color:#1a0d02;font-size:14px;font-weight:900;line-height:1}
+#fps-tool .fo-chk[aria-checked="true"]{border-color:var(--fo-orange);background:var(--fo-orange)}
+#fps-tool .fo-chk[aria-disabled="true"]{opacity:.4;cursor:default}
+#fps-tool .fo-chk.done{border-color:transparent;color:var(--fo-green);font-size:16px}
+#fps-tool .fo-body{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0}
+#fps-tool .fo-txt{flex:1 1 170px;min-width:0}
+#fps-tool .fo-nl{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}
+#fps-tool .fo-nm{font-size:14.5px;font-weight:600;line-height:1.35}
+#fps-tool .fo-tag{padding:1px 5px;border:1px solid;border-radius:4px;font-size:10.5px;font-weight:700;letter-spacing:.4px;line-height:1.35;white-space:nowrap}
+#fps-tool .fo-tag.good{border-color:rgba(245,130,31,.4);color:var(--fo-hi)}
+#fps-tool .fo-tag.warn{border-color:rgba(245,184,61,.45);color:var(--fo-amber)}
+#fps-tool .fo-desc{margin-top:3px;color:var(--fo-sub);font-size:12.5px}
+#fps-tool .fo-skip{color:var(--fo-amber)}
+/* the pill. Its widest state (.fo-room) keeps the place */
+#fps-tool .fo-pl{flex:none;max-width:100%;display:grid;grid-template-columns:minmax(0,auto);justify-items:end;align-items:center;margin-left:auto;perspective:400px}
+#fps-tool .fo-pl>*{grid-area:1/1}
+#fps-tool .fo-sp{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 10px;border:1px solid rgba(166,166,173,.28);border-radius:999px;background:rgba(255,255,255,.035);color:var(--fo-sub);font-size:12px;font-weight:600;line-height:1.35;white-space:nowrap;transform-style:preserve-3d;transition:background .25s,border-color .25s,color .25s,box-shadow .25s}
+#fps-tool .fo-room{visibility:hidden}
+#fps-tool .fo-from{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#fps-tool .fo-lbl{opacity:.8;font-weight:500}
+#fps-tool .fo-arr{display:inline-block;transition:color .25s}
+#fps-tool .fo-to{transition:color .25s}
+#fps-tool .fo-sp.on{border-color:rgba(245,130,31,.6);background:var(--fo-osoft);color:var(--fo-text);box-shadow:0 0 0 1px rgba(245,130,31,.18),0 0 14px rgba(245,130,31,.22)}
+#fps-tool .fo-sp.on .fo-from{color:var(--fo-sub);font-weight:500}
+#fps-tool .fo-sp.on .fo-arr,#fps-tool .fo-sp.on .fo-to{color:var(--fo-hi)}
+#fps-tool .fo-sp.on.t-off .fo-arr,#fps-tool .fo-sp.on.t-off .fo-to{color:var(--fo-red)}
+#fps-tool .fo-sp.applied{border-color:rgba(62,207,142,.45);background:var(--fo-gsoft);color:var(--fo-green)}
+#fps-tool .fo-sp.flip-on{animation:fo-flip-on .42s cubic-bezier(.2,.8,.2,1)}
+#fps-tool .fo-sp.flip-off{animation:fo-flip-off .42s cubic-bezier(.2,.8,.2,1)}
+#fps-tool .fo-sp.flip-on .fo-arr{animation:fo-arrow-on .42s cubic-bezier(.2,.8,.2,1)}
+#fps-tool .fo-sp.flip-off .fo-arr{animation:fo-arrow-off .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes fo-flip-on{0%{transform:rotateX(-90deg);opacity:.2}60%{box-shadow:0 0 18px rgba(245,130,31,.55)}100%{transform:rotateX(0);opacity:1}}
+@keyframes fo-flip-off{0%{transform:rotateX(90deg);opacity:.2}100%{transform:rotateX(0);opacity:1}}
+@keyframes fo-arrow-on{0%{transform:rotate(180deg) translateX(4px)}100%{transform:rotate(0) translateX(0)}}
+@keyframes fo-arrow-off{0%{transform:rotate(-180deg) translateX(-4px)}100%{transform:rotate(0) translateX(0)}}
+/* benchmark */
+#fps-tool .fo-bh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#fps-tool .fo-bbtn{display:flex;flex-wrap:wrap;gap:8px}
+#fps-tool .fo-heads{margin-top:10px;padding:12px 14px;border:1px solid rgba(245,184,61,.53);border-radius:10px;background:var(--fo-asoft);color:#f8dca0;font-size:12.5px;line-height:1.5}
+#fps-tool .fo-heads b{color:var(--fo-amber)}
+#fps-tool .fo-prog{margin-top:14px}
+#fps-tool .fo-track{height:8px;margin:8px 0 4px;overflow:hidden;border-radius:4px;background:#0d0d0f}
+#fps-tool .fo-track i{display:block;height:100%;border-radius:4px;background:var(--fo-orange);transition:width .2s}
+#fps-tool .fo-track.wait i{width:30%;animation:fo-wait 1.6s ease-in-out infinite alternate}
+@keyframes fo-wait{from{transform:translateX(0)}to{transform:translateX(233%)}}
+#fps-tool .fo-bcols{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+#fps-tool .fo-bcol{flex:1 1 190px;min-width:0;padding:14px;border:1px solid var(--fo-soft);border-radius:10px;background:var(--fo-row)}
+#fps-tool .fo-bcol.empty{padding:18px;border:1px dashed var(--fo-line);background:transparent;color:var(--fo-dim);font-size:13px}
+#fps-tool .fo-bt{color:var(--fo-sub);font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+#fps-tool .fo-nums{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+#fps-tool .fo-v{font-size:28px;font-weight:800;line-height:1.25}
+#fps-tool .fo-l{color:var(--fo-sub);font-size:11.5px}
+#fps-tool .fo-ft{margin-top:8px;color:var(--fo-sub);font-size:12.5px}
+#fps-tool .fo-bcol.before .fo-track i{background:var(--fo-sub)}
+#fps-tool .fo-bcol.after .fo-bt,#fps-tool .fo-diff .fo-bt,#fps-tool .fo-v.better{color:var(--fo-green)}
+#fps-tool .fo-bcol.after .fo-track i{background:var(--fo-green)}
+#fps-tool .fo-diff{flex:1 1 150px;min-width:0;padding:14px;border:1px solid rgba(62,207,142,.4);border-radius:10px;background:var(--fo-gsoft)}
+#fps-tool .fo-diff .fo-v{margin-top:6px;font-size:26px}
+#fps-tool .fo-v.worse{color:var(--fo-amber)}
+#fps-tool .fo-diff.down{border-color:rgba(245,184,61,.45);background:var(--fo-asoft)}
+#fps-tool .fo-diff.down .fo-bt{color:var(--fo-amber)}
+#fps-tool .fo-legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:16px;color:var(--fo-dim);font-size:12px}
+/* where the line of news needs a second or a third line, its place is kept: nothing below it jumps */
+@media (max-width:1199px){#fps-tool .fo-line{box-sizing:content-box;min-height:37px}}
+@media (max-width:719px){#fps-tool .fo-line{min-height:55px}}
+/* narrow windows: one column. The sub-tabs go two by two a little earlier */
+@media (max-width:1040px){#fps-tool .fo-tabs{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){#fps-tool .fo-rows,#fps-tool .fo-two{grid-template-columns:minmax(0,1fr)}}
+/* low windows: the buttons scroll away, only the line of news stays */
+@media (max-height:620px){#fps-tool{scroll-padding-top:90px} #fps-tool .fo-actions{display:contents} #fps-tool .fo-acts{margin-top:12px;padding:12px;border:1px solid var(--fo-line);border-radius:14px;background:var(--fo-panel)}
+  #fps-tool .fo-line{position:sticky;top:0;z-index:5;margin-top:8px;padding:7px 12px;border:1px solid var(--fo-line);border-radius:10px;background:var(--fo-panel)} #fps-tool .fo-tabs{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){#fps-tool *,#fps-tool *::before{transition:none!important;animation:none!important}}

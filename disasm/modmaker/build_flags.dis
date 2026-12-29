@@ -1,0 +1,1644 @@
+"""TEST build stamp and the test-only licence for the Diagnose tools.
+
+``build_win.ps1 -TestBuild`` sets MODMAKER_TEST_BUILD=1 for PyInstaller, and ``packaging/modmaker.spec`` writes
+``modmaker_build_stamp.py`` (TEST_BUILD = True or False) into the frozen archive. Every release build carries
+TEST_BUILD = False. The stamp lives only inside the exe's archive: no file in the app folder, no env var and no
+settings key can turn it on.
+
+``--test-licence`` (``--export-matrix`` and ``--engine-build`` only)"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ("TEST build stamp and the test-only licence for the Diagnose tools.\n\n``build_win.ps1 -TestBuild`` sets MODMAKER_TEST_BUILD=1 for PyInstaller, and ``packaging/modmaker.spec`` writes\n``modmaker_build_stamp.py`` (TEST_BUILD = True or False) into the frozen archive. Every release build carries\nTEST_BUILD = False. The stamp lives only inside the exe's archive: no file in the app folder, no env var and no\nsettings key can turn it on.\n\n``--test-licence`` (``--export-matrix`` and ``--engine-build`` only) activates the test-mode key TEST-WEEKLY on an\nin-memory FakeLemon, saved in the tool's own report folder. It never reads or writes the PC's licence, never calls\nLemon or the accounts Worker, and does not touch the app's own licence check: ``licensing.test_mode_enabled()``\nstays False in every frozen build, TEST builds included. It is allowed from source, or in a frozen TEST build.\n")
+              6 STORE_NAME               0 (__doc__)
+
+ 13           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+ 15          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (os)
+             26 STORE_NAME               3 (os)
+
+ 16          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (sys)
+             34 STORE_NAME               4 (sys)
+
+ 17          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               4 (('Any', 'Dict', 'List', 'Optional', 'Tuple'))
+             40 IMPORT_NAME              5 (typing)
+             42 IMPORT_FROM              6 (Any)
+             44 STORE_NAME               6 (Any)
+             46 IMPORT_FROM              7 (Dict)
+             48 STORE_NAME               7 (Dict)
+             50 IMPORT_FROM              8 (List)
+             52 STORE_NAME               8 (List)
+             54 IMPORT_FROM              9 (Optional)
+             56 STORE_NAME               9 (Optional)
+             58 IMPORT_FROM             10 (Tuple)
+             60 STORE_NAME              10 (Tuple)
+             62 POP_TOP
+
+ 19          64 LOAD_CONST               5 ('TEST-WEEKLY')
+             66 STORE_NAME              11 (TEST_KEY)
+
+ 22          68 LOAD_CONST               6 (('MODMAKER_SELFTEST', 'MODMAKER_DETECT_ROOTS', 'MODMAKER_DETECT_NO_SYSTEM', 'MODMAKER_STARTUP_SLOW_MS', 'MODMAKER_RENDER_SIMULATE_CRASH', 'MODMAKER_PACKBUILDER_MOCK', 'MODMAKER_FAKE_PROCS', 'MODMAKER_LICENSE_TEST', 'MODMAKER_LICENSE_TEST_SERVER', 'MODMAKER_PARITY_STUDY', 'MODMAKER_FX_FLAGS', 'MODMAKER_REQUIRE_V3', 'MODMAKER_TRIAL', 'MODMAKER_ENTITLEMENT_PUBS', 'MODMAKER_REQUIRE_EXPORT_TOKEN', 'MODMAKER_TRACER_TEXTURES_URL', 'MODMAKER_LICENSE_FILE', 'MODMAKER_HOME'))
+             70 STORE_NAME              12 (TEST_ENV)
+
+ 35          72 LOAD_CONST               7 ('KILLFX_')
+             74 STORE_NAME              13 (ENGINE_PREFIX)
+
+ 36          76 LOAD_CONST               8 (('MODMAKER_YPTOOL', 'MODMAKER_CODEWALKER', 'MODMAKER_MOTION_MAP', 'MODMAKER_SILENT_RETUNES', 'MODMAKER_PREVIEW_EXE', 'MODMAKER_EFFECTS_WORKER', 'MODMAKER_MEDIA_TOOLS', 'MODMAKER_FORMULAS', 'MODMAKER_PACKBUILDER_TYPES', 'MODMAKER_EFFECTS_CATALOG', 'MM_SKY_RING_KEYS', 'YPTOOL_TEST_NO_FALL', 'YPTOOL_TEST_MUZZLE_FALLBACK'))
+             78 STORE_NAME              14 (ENGINE_ENV)
+
+ 40          80 LOAD_CONST               9 ('--test-licence works only in a TEST build (packaging\\build_win.ps1 -TestBuild) or from source. This is a release build: activate ModMaker on this PC instead.')
+             82 STORE_NAME              15 (REFUSED)
+
+ 42          84 LOAD_CONST              10 ("--local was removed (exportfix round 2): every pack needs a server-signed export piece, in every build. Run the matrix with a licence against the Worker, or use the unit tests' fake server.")
+             86 STORE_NAME              16 (LOCAL_REFUSED)
+
+ 46          88 LOAD_CONST              28 (('return', 'Optional[Any]'))
+             90 LOAD_CONST              11 (<code object _stamp at 0x000001EFB8ADFF00, file "modmaker\build_flags.py", line 46>)
+             92 MAKE_FUNCTION            4 (annotations)
+             94 STORE_NAME              17 (_stamp)
+
+ 54          96 LOAD_CONST              29 (('return', 'bool'))
+             98 LOAD_CONST              12 (<code object test_build at 0x000001EFB87EFB20, file "modmaker\build_flags.py", line 54>)
+            100 MAKE_FUNCTION            4 (annotations)
+            102 STORE_NAME              18 (test_build)
+
+ 65         104 LOAD_CONST              29 (('return', 'bool'))
+            106 LOAD_CONST              13 (<code object test_tools_allowed at 0x000001EFB8C03770, file "modmaker\build_flags.py", line 65>)
+            108 MAKE_FUNCTION            4 (annotations)
+            110 STORE_NAME              19 (test_tools_allowed)
+
+ 71         112 LOAD_CONST              29 (('return', 'bool'))
+            114 LOAD_CONST              14 (<code object test_licence_allowed at 0x000001EFB8A82BF0, file "modmaker\build_flags.py", line 71>)
+            116 MAKE_FUNCTION            4 (annotations)
+            118 STORE_NAME              20 (test_licence_allowed)
+
+ 75         120 LOAD_CONST              30 (('return', 'str'))
+            122 LOAD_CONST              15 (<code object source_commit at 0x000001EFB878EDB0, file "modmaker\build_flags.py", line 75>)
+            124 MAKE_FUNCTION            4 (annotations)
+            126 STORE_NAME              21 (source_commit)
+
+ 91         128 LOAD_CONST              29 (('return', 'bool'))
+            130 LOAD_CONST              16 (<code object release_build at 0x000001EFB8C3D8A0, file "modmaker\build_flags.py", line 91>)
+            132 MAKE_FUNCTION            4 (annotations)
+            134 STORE_NAME              22 (release_build)
+
+ 96         136 LOAD_CONST              31 ((None,))
+            138 LOAD_CONST              32 (('environ', 'Optional[Dict[str, str]]', 'return', 'List[str]'))
+            140 LOAD_CONST              17 (<code object strip_test_env at 0x000001EFB85391A0, file "modmaker\build_flags.py", line 96>)
+            142 MAKE_FUNCTION            5 (defaults, annotations)
+            144 STORE_NAME              23 (strip_test_env)
+
+111         146 LOAD_CONST              33 (('return', 'Dict[str, Any]'))
+            148 LOAD_CONST              18 (<code object release_defaults at 0x000001EFB89C6740, file "modmaker\build_flags.py", line 111>)
+            150 MAKE_FUNCTION            4 (annotations)
+            152 STORE_NAME              24 (release_defaults)
+
+129         154 LOAD_CONST              19 (('off', 'on'))
+            156 LOAD_CONST              20 ((False, True))
+
+130         158 LOAD_CONST              20 ((False, True))
+            160 LOAD_CONST              20 ((False, True))
+
+129         162 LOAD_CONST              21 (('marblesLibrary', 'parity', 'fxReverse', 'fxStrobe'))
+            164 BUILD_CONST_KEY_MAP      4
+            166 STORE_NAME              25 (RELEASE_ALLOWED)
+            168 LOAD_CONST              22 ('Dict[str, Tuple[Any, ...]]')
+            170 LOAD_NAME               26 (__annotations__)
+            172 LOAD_CONST              23 ('RELEASE_ALLOWED')
+            174 STORE_SUBSCR
+
+133         178 LOAD_CONST              34 (('return', 'List[str]'))
+            180 LOAD_CONST              24 (<code object test_only_on at 0x000001EFB8733B50, file "modmaker\build_flags.py", line 133>)
+            182 MAKE_FUNCTION            4 (annotations)
+            184 STORE_NAME              27 (test_only_on)
+
+137         186 LOAD_CONST              35 (('return', 'Dict[str, str]'))
+            188 LOAD_CONST              25 (<code object qt_versions at 0x000001EFB8D3D6C0, file "modmaker\build_flags.py", line 137>)
+            190 MAKE_FUNCTION            4 (annotations)
+            192 STORE_NAME              28 (qt_versions)
+
+155         194 LOAD_CONST              33 (('return', 'Dict[str, Any]'))
+            196 LOAD_CONST              26 (<code object info at 0x000001EFB8772EB0, file "modmaker\build_flags.py", line 155>)
+            198 MAKE_FUNCTION            4 (annotations)
+            200 STORE_NAME              29 (info)
+
+163         202 LOAD_CONST              36 (('home', 'str', 'test', 'bool', 'tool', 'str', 'return', 'Tuple[Optional[Any], str]'))
+            204 LOAD_CONST              27 (<code object tool_licence at 0x000001EFB8D1BA10, file "modmaker\build_flags.py", line 163>)
+            206 MAKE_FUNCTION            4 (annotations)
+            208 STORE_NAME              30 (tool_licence)
+            210 RETURN_CONST             3 (None)
+
+Disassembly of <code object _stamp at 0x000001EFB8ADFF00, file "modmaker\build_flags.py", line 46>:
+ 46           0 RESUME                   0
+
+ 47           2 NOP
+
+ 48           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               0 (None)
+              8 IMPORT_NAME              0 (modmaker_build_stamp)
+             10 STORE_FAST               0 (stamp)
+
+ 51          12 LOAD_FAST                0 (stamp)
+             14 RETURN_VALUE
+        >>   16 PUSH_EXC_INFO
+
+ 49          18 LOAD_GLOBAL              2 (ImportError)
+             28 CHECK_EXC_MATCH
+             30 POP_JUMP_IF_FALSE        3 (to 38)
+             32 POP_TOP
+
+ 50          34 POP_EXCEPT
+             36 RETURN_CONST             0 (None)
+
+ 49     >>   38 RERAISE                  0
+        >>   40 COPY                     3
+             42 POP_EXCEPT
+             44 RERAISE                  1
+ExceptionTable:
+  4 to 10 -> 16 [0]
+  16 to 32 -> 40 [1] lasti
+  38 to 38 -> 40 [1] lasti
+
+Disassembly of <code object test_build at 0x000001EFB87EFB20, file "modmaker\build_flags.py", line 54>:
+ 54           0 RESUME                   0
+
+ 56           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_GLOBAL              2 (sys)
+             22 LOAD_CONST               1 ('frozen')
+             24 LOAD_CONST               2 (False)
+             26 CALL                     3
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+
+ 57          36 RETURN_CONST             2 (False)
+
+ 58     >>   38 LOAD_GLOBAL              5 (NULL + _stamp)
+             48 CALL                     0
+             56 STORE_FAST               0 (stamp)
+
+ 59          58 LOAD_FAST                0 (stamp)
+             60 POP_JUMP_IF_NONE        15 (to 92)
+             62 LOAD_GLOBAL              1 (NULL + getattr)
+             72 LOAD_FAST                0 (stamp)
+             74 LOAD_CONST               4 ('TEST_BUILD')
+             76 LOAD_CONST               2 (False)
+             78 CALL                     3
+             86 LOAD_CONST               5 (True)
+             88 IS_OP                    1
+             90 POP_JUMP_IF_FALSE        1 (to 94)
+
+ 60     >>   92 RETURN_CONST             2 (False)
+
+ 62     >>   94 LOAD_CONST               6 ('Frozen')
+             96 LOAD_GLOBAL              7 (NULL + type)
+            106 LOAD_GLOBAL              1 (NULL + getattr)
+            116 LOAD_FAST                0 (stamp)
+            118 LOAD_CONST               7 ('__loader__')
+            120 LOAD_CONST               3 (None)
+            122 CALL                     3
+            130 CALL                     1
+            138 LOAD_ATTR                8 (__name__)
+            158 CONTAINS_OP              0
+            160 RETURN_VALUE
+
+Disassembly of <code object test_tools_allowed at 0x000001EFB8C03770, file "modmaker\build_flags.py", line 65>:
+ 65           0 RESUME                   0
+
+ 67           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('licensing',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (licensing)
+             10 STORE_FAST               0 (licensing)
+             12 POP_TOP
+
+ 68          14 LOAD_FAST                0 (licensing)
+             16 LOAD_ATTR                5 (NULL|self + is_packaged)
+             36 CALL                     0
+             44 UNARY_NOT
+             46 COPY                     1
+             48 POP_JUMP_IF_TRUE        10 (to 70)
+             50 POP_TOP
+             52 LOAD_GLOBAL              7 (NULL + test_build)
+             62 CALL                     0
+        >>   70 RETURN_VALUE
+
+Disassembly of <code object test_licence_allowed at 0x000001EFB8A82BF0, file "modmaker\build_flags.py", line 71>:
+ 71           0 RESUME                   0
+
+ 72           2 LOAD_GLOBAL              1 (NULL + test_tools_allowed)
+             12 CALL                     0
+             20 RETURN_VALUE
+
+Disassembly of <code object source_commit at 0x000001EFB878EDB0, file "modmaker\build_flags.py", line 75>:
+ 75           0 RESUME                   0
+
+ 84           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_GLOBAL              2 (sys)
+             22 LOAD_CONST               1 ('frozen')
+             24 LOAD_CONST               2 (False)
+             26 CALL                     3
+             34 POP_JUMP_IF_FALSE       61 (to 158)
+
+ 85          36 LOAD_GLOBAL              5 (NULL + _stamp)
+             46 CALL                     0
+             54 STORE_FAST               0 (stamp)
+
+ 86          56 LOAD_FAST                0 (stamp)
+             58 POP_JUMP_IF_NONE        13 (to 86)
+             60 LOAD_GLOBAL              1 (NULL + getattr)
+             70 LOAD_FAST                0 (stamp)
+             72 LOAD_CONST               3 ('SOURCE_COMMIT')
+             74 LOAD_CONST               4 ('')
+             76 CALL                     3
+             84 JUMP_FORWARD             1 (to 88)
+        >>   86 LOAD_CONST               4 ('')
+        >>   88 STORE_FAST               1 (got)
+
+ 87          90 LOAD_GLOBAL              7 (NULL + isinstance)
+            100 LOAD_FAST                1 (got)
+            102 LOAD_GLOBAL              8 (str)
+            112 CALL                     2
+            120 POP_JUMP_IF_FALSE       16 (to 154)
+            122 LOAD_FAST                1 (got)
+            124 LOAD_ATTR               11 (NULL|self + strip)
+            144 CALL                     0
+            152 RETURN_VALUE
+        >>  154 LOAD_CONST               4 ('')
+            156 RETURN_VALUE
+
+ 88     >>  158 LOAD_GLOBAL             12 (os)
+            168 LOAD_ATTR               14 (environ)
+            188 LOAD_ATTR               17 (NULL|self + get)
+            208 LOAD_CONST               5 ('MODMAKER_SOURCE_COMMIT')
+            210 LOAD_CONST               4 ('')
+            212 CALL                     2
+            220 LOAD_ATTR               11 (NULL|self + strip)
+            240 CALL                     0
+            248 RETURN_VALUE
+
+Disassembly of <code object release_build at 0x000001EFB8C3D8A0, file "modmaker\build_flags.py", line 91>:
+ 91           0 RESUME                   0
+
+ 93           2 LOAD_GLOBAL              1 (NULL + bool)
+             12 LOAD_GLOBAL              3 (NULL + getattr)
+             22 LOAD_GLOBAL              4 (sys)
+             32 LOAD_CONST               1 ('frozen')
+             34 LOAD_CONST               2 (False)
+             36 CALL                     3
+             44 CALL                     1
+             52 COPY                     1
+             54 POP_JUMP_IF_FALSE       11 (to 78)
+             56 POP_TOP
+             58 LOAD_GLOBAL              7 (NULL + test_build)
+             68 CALL                     0
+             76 UNARY_NOT
+        >>   78 RETURN_VALUE
+
+Disassembly of <code object strip_test_env at 0x000001EFB85391A0, file "modmaker\build_flags.py", line 96>:
+ 96           0 RESUME                   0
+
+102           2 LOAD_FAST                0 (environ)
+              4 POP_JUMP_IF_NOT_NONE    16 (to 38)
+              6 LOAD_GLOBAL              0 (os)
+             16 LOAD_ATTR                2 (environ)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 LOAD_FAST                0 (environ)
+        >>   40 STORE_FAST               1 (env)
+
+103          42 LOAD_GLOBAL              5 (NULL + release_build)
+             52 CALL                     0
+             60 POP_JUMP_IF_TRUE         2 (to 66)
+
+104          62 BUILD_LIST               0
+             64 RETURN_VALUE
+
+105     >>   66 LOAD_GLOBAL              6 (TEST_ENV)
+             76 GET_ITER
+             78 LOAD_FAST_AND_CLEAR      2 (k)
+             80 SWAP                     2
+             82 BUILD_LIST               0
+             84 SWAP                     2
+        >>   86 FOR_ITER                23 (to 136)
+             90 STORE_FAST               2 (k)
+             92 LOAD_FAST                1 (env)
+             94 LOAD_ATTR                9 (NULL|self + pop)
+            114 LOAD_FAST                2 (k)
+            116 LOAD_CONST               1 (None)
+            118 CALL                     2
+            126 POP_JUMP_IF_NOT_NONE     1 (to 130)
+            128 JUMP_BACKWARD           22 (to 86)
+        >>  130 LOAD_FAST                2 (k)
+            132 LIST_APPEND              2
+            134 JUMP_BACKWARD           25 (to 86)
+        >>  136 END_FOR
+            138 STORE_FAST               3 (gone)
+            140 STORE_FAST               2 (k)
+
+106         142 LOAD_GLOBAL             10 (ENGINE_ENV)
+            152 GET_ITER
+            154 LOAD_FAST_AND_CLEAR      2 (k)
+            156 SWAP                     2
+            158 BUILD_LIST               0
+            160 SWAP                     2
+        >>  162 FOR_ITER                23 (to 212)
+            166 STORE_FAST               2 (k)
+            168 LOAD_FAST                1 (env)
+            170 LOAD_ATTR                9 (NULL|self + pop)
+            190 LOAD_FAST                2 (k)
+            192 LOAD_CONST               1 (None)
+            194 CALL                     2
+            202 POP_JUMP_IF_NOT_NONE     1 (to 206)
+            204 JUMP_BACKWARD           22 (to 162)
+        >>  206 LOAD_FAST                2 (k)
+            208 LIST_APPEND              2
+            210 JUMP_BACKWARD           25 (to 162)
+        >>  212 END_FOR
+            214 STORE_FAST               4 (engine)
+            216 STORE_FAST               2 (k)
+
+107         218 LOAD_FAST                4 (engine)
+            220 LOAD_GLOBAL             13 (NULL + sorted)
+            230 LOAD_FAST                1 (env)
+            232 CALL                     1
+            240 GET_ITER
+            242 LOAD_FAST_AND_CLEAR      2 (k)
+            244 SWAP                     2
+            246 BUILD_LIST               0
+            248 SWAP                     2
+        >>  250 FOR_ITER                59 (to 372)
+            254 STORE_FAST               2 (k)
+            256 LOAD_FAST                2 (k)
+            258 LOAD_ATTR               15 (NULL|self + upper)
+            278 CALL                     0
+            286 LOAD_ATTR               17 (NULL|self + startswith)
+            306 LOAD_GLOBAL             18 (ENGINE_PREFIX)
+            316 CALL                     1
+            324 POP_JUMP_IF_TRUE         1 (to 328)
+            326 JUMP_BACKWARD           39 (to 250)
+        >>  328 LOAD_FAST                1 (env)
+            330 LOAD_ATTR                9 (NULL|self + pop)
+            350 LOAD_FAST                2 (k)
+            352 LOAD_CONST               1 (None)
+            354 CALL                     2
+            362 POP_JUMP_IF_NOT_NONE     1 (to 366)
+            364 JUMP_BACKWARD           58 (to 250)
+        >>  366 LOAD_FAST                2 (k)
+            368 LIST_APPEND              2
+            370 JUMP_BACKWARD           61 (to 250)
+        >>  372 END_FOR
+            374 SWAP                     2
+            376 STORE_FAST               2 (k)
+            378 BINARY_OP               13 (+=)
+            382 STORE_FAST               4 (engine)
+
+108         384 LOAD_FAST                1 (env)
+            386 LOAD_ATTR               21 (NULL|self + get)
+            406 LOAD_CONST               2 ('MODMAKER_RENDER_CHILD')
+            408 CALL                     1
+            416 POP_JUMP_IF_FALSE        2 (to 422)
+            418 LOAD_FAST                3 (gone)
+            420 RETURN_VALUE
+        >>  422 LOAD_FAST                3 (gone)
+            424 LOAD_FAST                4 (engine)
+            426 BINARY_OP                0 (+)
+            430 RETURN_VALUE
+        >>  432 SWAP                     2
+            434 POP_TOP
+
+105         436 SWAP                     2
+            438 STORE_FAST               2 (k)
+            440 RERAISE                  0
+        >>  442 SWAP                     2
+            444 POP_TOP
+
+106         446 SWAP                     2
+            448 STORE_FAST               2 (k)
+            450 RERAISE                  0
+        >>  452 SWAP                     2
+            454 POP_TOP
+
+107         456 SWAP                     2
+            458 STORE_FAST               2 (k)
+            460 RERAISE                  0
+ExceptionTable:
+  82 to 126 -> 432 [2]
+  130 to 136 -> 432 [2]
+  158 to 202 -> 442 [2]
+  206 to 212 -> 442 [2]
+  246 to 324 -> 452 [3]
+  328 to 362 -> 452 [3]
+  366 to 372 -> 452 [3]
+
+Disassembly of <code object release_defaults at 0x000001EFB89C6740, file "modmaker\build_flags.py", line 111>:
+111           0 RESUME                   0
+
+114           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('headshot_fx', 'headshot_parity', 'licensing', 'marble_looks', 'productconfig', 'shape_art'))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (headshot_fx)
+             10 STORE_FAST               0 (headshot_fx)
+             12 IMPORT_FROM              2 (headshot_parity)
+             14 STORE_FAST               1 (headshot_parity)
+             16 IMPORT_FROM              3 (licensing)
+             18 STORE_FAST               2 (licensing)
+             20 IMPORT_FROM              4 (marble_looks)
+             22 STORE_FAST               3 (marble_looks)
+             24 IMPORT_FROM              5 (productconfig)
+             26 STORE_FAST               4 (productconfig)
+             28 IMPORT_FROM              6 (shape_art)
+             30 STORE_FAST               5 (shape_art)
+             32 POP_TOP
+
+115          34 NOP
+
+116          36 LOAD_GLOBAL             15 (NULL + bool)
+             46 LOAD_FAST                4 (productconfig)
+             48 LOAD_ATTR               17 (NULL|self + load)
+             68 CALL                     0
+             76 LOAD_ATTR               19 (NULL|self + get)
+             96 LOAD_CONST               3 ('licenseTestMode')
+             98 CALL                     1
+            106 CALL                     1
+            114 STORE_FAST               6 (cfg_test)
+
+119     >>  116 LOAD_FAST                3 (marble_looks)
+            118 LOAD_ATTR               22 (RC_DEFAULT)
+            138 LOAD_GLOBAL             15 (NULL + bool)
+            148 LOAD_FAST                1 (headshot_parity)
+            150 LOAD_ATTR               22 (RC_DEFAULT)
+            170 CALL                     1
+
+120         178 LOAD_GLOBAL             15 (NULL + bool)
+            188 LOAD_FAST                0 (headshot_fx)
+            190 LOAD_ATTR               22 (RC_DEFAULT)
+            210 LOAD_ATTR               19 (NULL|self + get)
+            230 LOAD_CONST               5 ('reverse')
+            232 CALL                     1
+            240 CALL                     1
+
+121         248 LOAD_GLOBAL             15 (NULL + bool)
+            258 LOAD_FAST                0 (headshot_fx)
+            260 LOAD_ATTR               22 (RC_DEFAULT)
+            280 LOAD_ATTR               19 (NULL|self + get)
+            300 LOAD_CONST               6 ('strobe')
+            302 CALL                     1
+            310 CALL                     1
+
+122         318 LOAD_GLOBAL             15 (NULL + bool)
+            328 LOAD_FAST                5 (shape_art)
+            330 LOAD_ATTR               22 (RC_DEFAULT)
+            350 CALL                     1
+
+123         358 LOAD_FAST                6 (cfg_test)
+            360 LOAD_FAST                2 (licensing)
+            362 LOAD_ATTR               25 (NULL|self + is_packaged)
+            382 CALL                     0
+            390 COPY                     1
+            392 POP_JUMP_IF_FALSE       16 (to 426)
+            394 POP_TOP
+            396 LOAD_FAST                2 (licensing)
+            398 LOAD_ATTR               27 (NULL|self + test_mode_enabled)
+            418 CALL                     0
+
+124     >>  426 LOAD_GLOBAL             29 (NULL + test_tools_allowed)
+            436 CALL                     0
+
+119         444 LOAD_CONST               7 (('marblesLibrary', 'parity', 'fxReverse', 'fxStrobe', 'shapeArt', 'licenseTestModeConfig', 'licenseTestModeActive', 'testTools'))
+            446 BUILD_CONST_KEY_MAP      8
+            448 RETURN_VALUE
+        >>  450 PUSH_EXC_INFO
+
+117         452 LOAD_GLOBAL             20 (Exception)
+            462 CHECK_EXC_MATCH
+            464 POP_JUMP_IF_FALSE        5 (to 476)
+            466 POP_TOP
+
+118         468 LOAD_CONST               4 (True)
+            470 STORE_FAST               6 (cfg_test)
+            472 POP_EXCEPT
+            474 JUMP_BACKWARD          180 (to 116)
+
+117     >>  476 RERAISE                  0
+        >>  478 COPY                     3
+            480 POP_EXCEPT
+            482 RERAISE                  1
+ExceptionTable:
+  36 to 114 -> 450 [0]
+  450 to 470 -> 478 [1] lasti
+  476 to 476 -> 478 [1] lasti
+
+Disassembly of <code object test_only_on at 0x000001EFB8733B50, file "modmaker\build_flags.py", line 133>:
+133           0 RESUME                   0
+
+134           2 LOAD_GLOBAL              1 (NULL + release_defaults)
+             12 CALL                     0
+             20 LOAD_ATTR                3 (NULL|self + items)
+             40 CALL                     0
+             48 GET_ITER
+             50 LOAD_FAST_AND_CLEAR      0 (k)
+             52 LOAD_FAST_AND_CLEAR      1 (v)
+             54 SWAP                     3
+             56 BUILD_LIST               0
+             58 SWAP                     2
+        >>   60 FOR_ITER                32 (to 128)
+             64 UNPACK_SEQUENCE          2
+             68 STORE_FAST               0 (k)
+             70 STORE_FAST               1 (v)
+             72 LOAD_FAST                1 (v)
+             74 LOAD_GLOBAL              4 (RELEASE_ALLOWED)
+             84 LOAD_ATTR                7 (NULL|self + get)
+            104 LOAD_FAST                0 (k)
+            106 LOAD_CONST               1 ((False, 'off'))
+            108 CALL                     2
+            116 CONTAINS_OP              1
+            118 POP_JUMP_IF_TRUE         1 (to 122)
+            120 JUMP_BACKWARD           31 (to 60)
+        >>  122 LOAD_FAST                0 (k)
+            124 LIST_APPEND              2
+            126 JUMP_BACKWARD           34 (to 60)
+        >>  128 END_FOR
+            130 SWAP                     3
+            132 STORE_FAST               1 (v)
+            134 STORE_FAST               0 (k)
+            136 RETURN_VALUE
+        >>  138 SWAP                     2
+            140 POP_TOP
+            142 SWAP                     3
+            144 STORE_FAST               1 (v)
+            146 STORE_FAST               0 (k)
+            148 RERAISE                  0
+ExceptionTable:
+  56 to 118 -> 138 [3]
+  122 to 128 -> 138 [3]
+
+Disassembly of <code object qt_versions at 0x000001EFB8D3D6C0, file "modmaker\build_flags.py", line 137>:
+137           0 RESUME                   0
+
+139           2 NOP
+
+140           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (None)
+              8 IMPORT_NAME              0 (PySide6)
+             10 STORE_FAST               0 (PySide6)
+
+141          12 LOAD_CONST               1 (0)
+             14 LOAD_CONST               2 (None)
+             16 IMPORT_NAME              1 (shiboken6)
+             18 STORE_FAST               1 (shiboken6)
+
+142          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (('QtCore',))
+             24 IMPORT_NAME              0 (PySide6)
+             26 IMPORT_FROM              2 (QtCore)
+             28 STORE_FAST               2 (QtCore)
+             30 POP_TOP
+
+143          32 LOAD_FAST                0 (PySide6)
+             34 LOAD_ATTR                6 (__version__)
+             54 LOAD_FAST                1 (shiboken6)
+             56 LOAD_ATTR                6 (__version__)
+             76 LOAD_FAST                2 (QtCore)
+             78 LOAD_ATTR                9 (NULL|self + qVersion)
+             98 CALL                     0
+            106 LOAD_CONST               4 (('pyside6', 'shiboken6', 'qt'))
+            108 BUILD_CONST_KEY_MAP      3
+            110 STORE_FAST               3 (out)
+
+146         112 NOP
+
+147         114 LOAD_CONST               1 (0)
+            116 LOAD_CONST               8 (('QtWebEngineCore',))
+            118 IMPORT_NAME              0 (PySide6)
+            120 IMPORT_FROM              7 (QtWebEngineCore)
+            122 STORE_FAST               5 (QtWebEngineCore)
+            124 POP_TOP
+
+148         126 LOAD_FAST                5 (QtWebEngineCore)
+            128 LOAD_ATTR               17 (NULL|self + qWebEngineVersion)
+            148 CALL                     0
+            156 LOAD_FAST                3 (out)
+            158 LOAD_CONST               9 ('qtWebEngine')
+            160 STORE_SUBSCR
+
+152         164 LOAD_FAST                3 (out)
+            166 RETURN_VALUE
+        >>  168 PUSH_EXC_INFO
+
+144         170 LOAD_GLOBAL             10 (Exception)
+            180 CHECK_EXC_MATCH
+            182 POP_JUMP_IF_FALSE       29 (to 242)
+            184 STORE_FAST               4 (exc)
+
+145         186 LOAD_CONST               5 ('')
+            188 LOAD_CONST               5 ('')
+            190 LOAD_CONST               5 ('')
+            192 LOAD_GLOBAL             13 (NULL + str)
+            202 LOAD_FAST                4 (exc)
+            204 CALL                     1
+            212 LOAD_CONST               2 (None)
+            214 LOAD_CONST               6 (200)
+            216 BINARY_SLICE
+            218 LOAD_CONST               7 (('pyside6', 'shiboken6', 'qt', 'qtError'))
+            220 BUILD_CONST_KEY_MAP      4
+            222 SWAP                     2
+            224 POP_EXCEPT
+            226 LOAD_CONST               2 (None)
+            228 STORE_FAST               4 (exc)
+            230 DELETE_FAST              4 (exc)
+            232 RETURN_VALUE
+        >>  234 LOAD_CONST               2 (None)
+            236 STORE_FAST               4 (exc)
+            238 DELETE_FAST              4 (exc)
+            240 RERAISE                  1
+
+144     >>  242 RERAISE                  0
+        >>  244 COPY                     3
+            246 POP_EXCEPT
+            248 RERAISE                  1
+        >>  250 PUSH_EXC_INFO
+
+149         252 LOAD_GLOBAL             10 (Exception)
+            262 CHECK_EXC_MATCH
+            264 POP_JUMP_IF_FALSE       33 (to 332)
+            266 STORE_FAST               4 (exc)
+
+150         268 LOAD_CONST               5 ('')
+            270 LOAD_FAST                3 (out)
+            272 LOAD_CONST               9 ('qtWebEngine')
+            274 STORE_SUBSCR
+
+151         278 LOAD_GLOBAL             13 (NULL + str)
+            288 LOAD_FAST                4 (exc)
+            290 CALL                     1
+            298 LOAD_CONST               2 (None)
+            300 LOAD_CONST               6 (200)
+            302 BINARY_SLICE
+            304 LOAD_FAST                3 (out)
+            306 LOAD_CONST              10 ('qtError')
+            308 STORE_SUBSCR
+            312 POP_EXCEPT
+            314 LOAD_CONST               2 (None)
+            316 STORE_FAST               4 (exc)
+            318 DELETE_FAST              4 (exc)
+
+152         320 LOAD_FAST                3 (out)
+            322 RETURN_VALUE
+        >>  324 LOAD_CONST               2 (None)
+            326 STORE_FAST               4 (exc)
+            328 DELETE_FAST              4 (exc)
+            330 RERAISE                  1
+
+149     >>  332 RERAISE                  0
+        >>  334 COPY                     3
+            336 POP_EXCEPT
+            338 RERAISE                  1
+ExceptionTable:
+  4 to 110 -> 168 [0]
+  114 to 162 -> 250 [0]
+  168 to 184 -> 244 [1] lasti
+  186 to 220 -> 234 [1] lasti
+  222 to 222 -> 244 [1] lasti
+  234 to 242 -> 244 [1] lasti
+  250 to 266 -> 334 [1] lasti
+  268 to 310 -> 324 [1] lasti
+  324 to 332 -> 334 [1] lasti
+
+Disassembly of <code object info at 0x000001EFB8772EB0, file "modmaker\build_flags.py", line 155>:
+155           0 RESUME                   0
+
+156           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('APP_VERSION',))
+              6 IMPORT_NAME              0 (modmaker.version)
+              8 IMPORT_FROM              1 (APP_VERSION)
+             10 STORE_FAST               0 (APP_VERSION)
+             12 POP_TOP
+
+157          14 LOAD_GLOBAL              5 (NULL + _stamp)
+             24 CALL                     0
+             32 STORE_FAST               1 (stamp)
+
+158          34 LOAD_FAST                0 (APP_VERSION)
+             36 LOAD_GLOBAL              7 (NULL + bool)
+             46 LOAD_GLOBAL              9 (NULL + getattr)
+             56 LOAD_GLOBAL             10 (sys)
+             66 LOAD_CONST               3 ('frozen')
+             68 LOAD_CONST               4 (False)
+             70 CALL                     3
+             78 CALL                     1
+
+159          86 LOAD_FAST                1 (stamp)
+             88 LOAD_CONST               0 (None)
+             90 IS_OP                    1
+             92 LOAD_GLOBAL             13 (NULL + test_build)
+            102 CALL                     0
+            110 LOAD_GLOBAL             15 (NULL + test_licence_allowed)
+            120 CALL                     0
+
+160         128 LOAD_GLOBAL             17 (NULL + release_defaults)
+            138 CALL                     0
+            146 LOAD_GLOBAL             19 (NULL + test_only_on)
+            156 CALL                     0
+
+158         164 LOAD_CONST               5 (('version', 'frozen', 'stamped', 'testBuild', 'testLicenceAllowed', 'releaseDefaults', 'testOnlyOn'))
+            166 BUILD_CONST_KEY_MAP      7
+
+160         168 LOAD_GLOBAL             21 (NULL + qt_versions)
+            178 CALL                     0
+
+158         186 DICT_UPDATE              1
+            188 RETURN_VALUE
+
+Disassembly of <code object tool_licence at 0x000001EFB8D1BA10, file "modmaker\build_flags.py", line 163>:
+163           0 RESUME                   0
+
+167           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('licensing',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (licensing)
+             10 STORE_FAST               3 (licensing)
+             12 POP_TOP
+
+168          14 LOAD_FAST                1 (test)
+             16 POP_JUMP_IF_TRUE        58 (to 134)
+
+169          18 LOAD_FAST                3 (licensing)
+             20 LOAD_ATTR                5 (NULL|self + LicenseManager)
+             40 CALL                     0
+             48 STORE_FAST               4 (lic)
+
+170          50 LOAD_FAST                4 (lic)
+             52 LOAD_ATTR                7 (NULL|self + status)
+             72 CALL                     0
+             80 LOAD_ATTR                9 (NULL|self + get)
+            100 LOAD_CONST               3 ('licensed')
+            102 CALL                     1
+            110 POP_JUMP_IF_TRUE         7 (to 126)
+
+171         112 LOAD_CONST               4 (None)
+            114 LOAD_FAST                2 (tool)
+            116 FORMAT_VALUE             0
+            118 LOAD_CONST               5 (' refused: activate ModMaker on this PC first (it exports real packs). A TEST build can run it with --test-licence instead.')
+            120 BUILD_STRING             2
+            122 BUILD_TUPLE              2
+            124 RETURN_VALUE
+
+173     >>  126 LOAD_FAST                4 (lic)
+            128 LOAD_CONST               6 ("licence: this PC's")
+            130 BUILD_TUPLE              2
+            132 RETURN_VALUE
+
+174     >>  134 LOAD_GLOBAL             11 (NULL + test_licence_allowed)
+            144 CALL                     0
+            152 POP_JUMP_IF_TRUE        13 (to 180)
+
+175         154 LOAD_CONST               4 (None)
+            156 LOAD_FAST                2 (tool)
+            158 FORMAT_VALUE             0
+            160 LOAD_CONST               7 (' refused: ')
+            162 LOAD_GLOBAL             12 (REFUSED)
+            172 FORMAT_VALUE             0
+            174 BUILD_STRING             3
+            176 BUILD_TUPLE              2
+            178 RETURN_VALUE
+
+176     >>  180 LOAD_GLOBAL             15 (NULL + os)
+            190 LOAD_ATTR               16 (makedirs)
+            210 LOAD_FAST                0 (home)
+            212 LOAD_CONST               8 (True)
+            214 KW_NAMES                 9 (('exist_ok',))
+            216 CALL                     2
+            224 POP_TOP
+
+177         226 LOAD_GLOBAL             14 (os)
+            236 LOAD_ATTR               18 (path)
+            256 LOAD_ATTR               21 (NULL|self + join)
+            276 LOAD_FAST                0 (home)
+            278 LOAD_CONST              10 ('test-licence.json')
+            280 CALL                     2
+            288 STORE_FAST               5 (path)
+
+178         290 LOAD_FAST                3 (licensing)
+            292 LOAD_ATTR                5 (NULL|self + LicenseManager)
+            312 LOAD_CONST               8 (True)
+            314 LOAD_FAST                5 (path)
+            316 KW_NAMES                11 (('test_mode', 'path'))
+            318 CALL                     2
+            326 STORE_FAST               4 (lic)
+
+179         328 LOAD_FAST                4 (lic)
+            330 LOAD_ATTR               23 (NULL|self + activate)
+            350 LOAD_GLOBAL             24 (TEST_KEY)
+            360 CALL                     1
+            368 STORE_FAST               6 (got)
+
+180         370 LOAD_FAST                6 (got)
+            372 LOAD_ATTR                9 (NULL|self + get)
+            392 LOAD_CONST              12 ('ok')
+            394 CALL                     1
+            402 POP_JUMP_IF_TRUE        25 (to 454)
+
+181         404 LOAD_CONST               4 (None)
+            406 LOAD_FAST                2 (tool)
+            408 FORMAT_VALUE             0
+            410 LOAD_CONST              13 (' refused: the test licence did not activate (')
+            412 LOAD_FAST                6 (got)
+            414 LOAD_ATTR                9 (NULL|self + get)
+            434 LOAD_CONST              14 ('error')
+            436 CALL                     1
+            444 FORMAT_VALUE             0
+            446 LOAD_CONST              15 (')')
+            448 BUILD_STRING             4
+            450 BUILD_TUPLE              2
+            452 RETURN_VALUE
+
+182     >>  454 LOAD_FAST                5 (path)
+            456 LOAD_GLOBAL             14 (os)
+            466 LOAD_ATTR               26 (environ)
+            486 LOAD_CONST              16 ('MODMAKER_LICENSE_FILE')
+            488 STORE_SUBSCR
+
+183         492 LOAD_FAST                4 (lic)
+            494 LOAD_CONST              17 ('licence: test key ')
+            496 LOAD_GLOBAL             24 (TEST_KEY)
+            506 FORMAT_VALUE             0
+            508 LOAD_CONST              18 (' (in memory, no Lemon or account, saved only in ')
+            510 LOAD_FAST                5 (path)
+            512 FORMAT_VALUE             0
+            514 LOAD_CONST              15 (')')
+            516 BUILD_STRING             5
+            518 BUILD_TUPLE              2
+            520 RETURN_VALUE
+
+======================================================================
+NESTED: _stamp
+======================================================================
+ 46           0 RESUME                   0
+
+ 47           2 NOP
+
+ 48           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               0 (None)
+              8 IMPORT_NAME              0 (modmaker_build_stamp)
+             10 STORE_FAST               0 (stamp)
+
+ 51          12 LOAD_FAST                0 (stamp)
+             14 RETURN_VALUE
+        >>   16 PUSH_EXC_INFO
+
+ 49          18 LOAD_GLOBAL              2 (ImportError)
+             28 CHECK_EXC_MATCH
+             30 POP_JUMP_IF_FALSE        3 (to 38)
+             32 POP_TOP
+
+ 50          34 POP_EXCEPT
+             36 RETURN_CONST             0 (None)
+
+ 49     >>   38 RERAISE                  0
+        >>   40 COPY                     3
+             42 POP_EXCEPT
+             44 RERAISE                  1
+ExceptionTable:
+  4 to 10 -> 16 [0]
+  16 to 32 -> 40 [1] lasti
+  38 to 38 -> 40 [1] lasti
+
+======================================================================
+NESTED: test_build
+======================================================================
+ 54           0 RESUME                   0
+
+ 56           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_GLOBAL              2 (sys)
+             22 LOAD_CONST               1 ('frozen')
+             24 LOAD_CONST               2 (False)
+             26 CALL                     3
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+
+ 57          36 RETURN_CONST             2 (False)
+
+ 58     >>   38 LOAD_GLOBAL              5 (NULL + _stamp)
+             48 CALL                     0
+             56 STORE_FAST               0 (stamp)
+
+ 59          58 LOAD_FAST                0 (stamp)
+             60 POP_JUMP_IF_NONE        15 (to 92)
+             62 LOAD_GLOBAL              1 (NULL + getattr)
+             72 LOAD_FAST                0 (stamp)
+             74 LOAD_CONST               4 ('TEST_BUILD')
+             76 LOAD_CONST               2 (False)
+             78 CALL                     3
+             86 LOAD_CONST               5 (True)
+             88 IS_OP                    1
+             90 POP_JUMP_IF_FALSE        1 (to 94)
+
+ 60     >>   92 RETURN_CONST             2 (False)
+
+ 62     >>   94 LOAD_CONST               6 ('Frozen')
+             96 LOAD_GLOBAL              7 (NULL + type)
+            106 LOAD_GLOBAL              1 (NULL + getattr)
+            116 LOAD_FAST                0 (stamp)
+            118 LOAD_CONST               7 ('__loader__')
+            120 LOAD_CONST               3 (None)
+            122 CALL                     3
+            130 CALL                     1
+            138 LOAD_ATTR                8 (__name__)
+            158 CONTAINS_OP              0
+            160 RETURN_VALUE
+
+======================================================================
+NESTED: test_tools_allowed
+======================================================================
+ 65           0 RESUME                   0
+
+ 67           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('licensing',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (licensing)
+             10 STORE_FAST               0 (licensing)
+             12 POP_TOP
+
+ 68          14 LOAD_FAST                0 (licensing)
+             16 LOAD_ATTR                5 (NULL|self + is_packaged)
+             36 CALL                     0
+             44 UNARY_NOT
+             46 COPY                     1
+             48 POP_JUMP_IF_TRUE        10 (to 70)
+             50 POP_TOP
+             52 LOAD_GLOBAL              7 (NULL + test_build)
+             62 CALL                     0
+        >>   70 RETURN_VALUE
+
+======================================================================
+NESTED: test_licence_allowed
+======================================================================
+ 71           0 RESUME                   0
+
+ 72           2 LOAD_GLOBAL              1 (NULL + test_tools_allowed)
+             12 CALL                     0
+             20 RETURN_VALUE
+
+======================================================================
+NESTED: source_commit
+======================================================================
+ 75           0 RESUME                   0
+
+ 84           2 LOAD_GLOBAL              1 (NULL + getattr)
+             12 LOAD_GLOBAL              2 (sys)
+             22 LOAD_CONST               1 ('frozen')
+             24 LOAD_CONST               2 (False)
+             26 CALL                     3
+             34 POP_JUMP_IF_FALSE       61 (to 158)
+
+ 85          36 LOAD_GLOBAL              5 (NULL + _stamp)
+             46 CALL                     0
+             54 STORE_FAST               0 (stamp)
+
+ 86          56 LOAD_FAST                0 (stamp)
+             58 POP_JUMP_IF_NONE        13 (to 86)
+             60 LOAD_GLOBAL              1 (NULL + getattr)
+             70 LOAD_FAST                0 (stamp)
+             72 LOAD_CONST               3 ('SOURCE_COMMIT')
+             74 LOAD_CONST               4 ('')
+             76 CALL                     3
+             84 JUMP_FORWARD             1 (to 88)
+        >>   86 LOAD_CONST               4 ('')
+        >>   88 STORE_FAST               1 (got)
+
+ 87          90 LOAD_GLOBAL              7 (NULL + isinstance)
+            100 LOAD_FAST                1 (got)
+            102 LOAD_GLOBAL              8 (str)
+            112 CALL                     2
+            120 POP_JUMP_IF_FALSE       16 (to 154)
+            122 LOAD_FAST                1 (got)
+            124 LOAD_ATTR               11 (NULL|self + strip)
+            144 CALL                     0
+            152 RETURN_VALUE
+        >>  154 LOAD_CONST               4 ('')
+            156 RETURN_VALUE
+
+ 88     >>  158 LOAD_GLOBAL             12 (os)
+            168 LOAD_ATTR               14 (environ)
+            188 LOAD_ATTR               17 (NULL|self + get)
+            208 LOAD_CONST               5 ('MODMAKER_SOURCE_COMMIT')
+            210 LOAD_CONST               4 ('')
+            212 CALL                     2
+            220 LOAD_ATTR               11 (NULL|self + strip)
+            240 CALL                     0
+            248 RETURN_VALUE
+
+======================================================================
+NESTED: release_build
+======================================================================
+ 91           0 RESUME                   0
+
+ 93           2 LOAD_GLOBAL              1 (NULL + bool)
+             12 LOAD_GLOBAL              3 (NULL + getattr)
+             22 LOAD_GLOBAL              4 (sys)
+             32 LOAD_CONST               1 ('frozen')
+             34 LOAD_CONST               2 (False)
+             36 CALL                     3
+             44 CALL                     1
+             52 COPY                     1
+             54 POP_JUMP_IF_FALSE       11 (to 78)
+             56 POP_TOP
+             58 LOAD_GLOBAL              7 (NULL + test_build)
+             68 CALL                     0
+             76 UNARY_NOT
+        >>   78 RETURN_VALUE
+
+======================================================================
+NESTED: strip_test_env
+======================================================================
+ 96           0 RESUME                   0
+
+102           2 LOAD_FAST                0 (environ)
+              4 POP_JUMP_IF_NOT_NONE    16 (to 38)
+              6 LOAD_GLOBAL              0 (os)
+             16 LOAD_ATTR                2 (environ)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 LOAD_FAST                0 (environ)
+        >>   40 STORE_FAST               1 (env)
+
+103          42 LOAD_GLOBAL              5 (NULL + release_build)
+             52 CALL                     0
+             60 POP_JUMP_IF_TRUE         2 (to 66)
+
+104          62 BUILD_LIST               0
+             64 RETURN_VALUE
+
+105     >>   66 LOAD_GLOBAL              6 (TEST_ENV)
+             76 GET_ITER
+             78 LOAD_FAST_AND_CLEAR      2 (k)
+             80 SWAP                     2
+             82 BUILD_LIST               0
+             84 SWAP                     2
+        >>   86 FOR_ITER                23 (to 136)
+             90 STORE_FAST               2 (k)
+             92 LOAD_FAST                1 (env)
+             94 LOAD_ATTR                9 (NULL|self + pop)
+            114 LOAD_FAST                2 (k)
+            116 LOAD_CONST               1 (None)
+            118 CALL                     2
+            126 POP_JUMP_IF_NOT_NONE     1 (to 130)
+            128 JUMP_BACKWARD           22 (to 86)
+        >>  130 LOAD_FAST                2 (k)
+            132 LIST_APPEND              2
+            134 JUMP_BACKWARD           25 (to 86)
+        >>  136 END_FOR
+            138 STORE_FAST               3 (gone)
+            140 STORE_FAST               2 (k)
+
+106         142 LOAD_GLOBAL             10 (ENGINE_ENV)
+            152 GET_ITER
+            154 LOAD_FAST_AND_CLEAR      2 (k)
+            156 SWAP                     2
+            158 BUILD_LIST               0
+            160 SWAP                     2
+        >>  162 FOR_ITER                23 (to 212)
+            166 STORE_FAST               2 (k)
+            168 LOAD_FAST                1 (env)
+            170 LOAD_ATTR                9 (NULL|self + pop)
+            190 LOAD_FAST                2 (k)
+            192 LOAD_CONST               1 (None)
+            194 CALL                     2
+            202 POP_JUMP_IF_NOT_NONE     1 (to 206)
+            204 JUMP_BACKWARD           22 (to 162)
+        >>  206 LOAD_FAST                2 (k)
+            208 LIST_APPEND              2
+            210 JUMP_BACKWARD           25 (to 162)
+        >>  212 END_FOR
+            214 STORE_FAST               4 (engine)
+            216 STORE_FAST               2 (k)
+
+107         218 LOAD_FAST                4 (engine)
+            220 LOAD_GLOBAL             13 (NULL + sorted)
+            230 LOAD_FAST                1 (env)
+            232 CALL                     1
+            240 GET_ITER
+            242 LOAD_FAST_AND_CLEAR      2 (k)
+            244 SWAP                     2
+            246 BUILD_LIST               0
+            248 SWAP                     2
+        >>  250 FOR_ITER                59 (to 372)
+            254 STORE_FAST               2 (k)
+            256 LOAD_FAST                2 (k)
+            258 LOAD_ATTR               15 (NULL|self + upper)
+            278 CALL                     0
+            286 LOAD_ATTR               17 (NULL|self + startswith)
+            306 LOAD_GLOBAL             18 (ENGINE_PREFIX)
+            316 CALL                     1
+            324 POP_JUMP_IF_TRUE         1 (to 328)
+            326 JUMP_BACKWARD           39 (to 250)
+        >>  328 LOAD_FAST                1 (env)
+            330 LOAD_ATTR                9 (NULL|self + pop)
+            350 LOAD_FAST                2 (k)
+            352 LOAD_CONST               1 (None)
+            354 CALL                     2
+            362 POP_JUMP_IF_NOT_NONE     1 (to 366)
+            364 JUMP_BACKWARD           58 (to 250)
+        >>  366 LOAD_FAST                2 (k)
+            368 LIST_APPEND              2
+            370 JUMP_BACKWARD           61 (to 250)
+        >>  372 END_FOR
+            374 SWAP                     2
+            376 STORE_FAST               2 (k)
+            378 BINARY_OP               13 (+=)
+            382 STORE_FAST               4 (engine)
+
+108         384 LOAD_FAST                1 (env)
+            386 LOAD_ATTR               21 (NULL|self + get)
+            406 LOAD_CONST               2 ('MODMAKER_RENDER_CHILD')
+            408 CALL                     1
+            416 POP_JUMP_IF_FALSE        2 (to 422)
+            418 LOAD_FAST                3 (gone)
+            420 RETURN_VALUE
+        >>  422 LOAD_FAST                3 (gone)
+            424 LOAD_FAST                4 (engine)
+            426 BINARY_OP                0 (+)
+            430 RETURN_VALUE
+        >>  432 SWAP                     2
+            434 POP_TOP
+
+105         436 SWAP                     2
+            438 STORE_FAST               2 (k)
+            440 RERAISE                  0
+        >>  442 SWAP                     2
+            444 POP_TOP
+
+106         446 SWAP                     2
+            448 STORE_FAST               2 (k)
+            450 RERAISE                  0
+        >>  452 SWAP                     2
+            454 POP_TOP
+
+107         456 SWAP                     2
+            458 STORE_FAST               2 (k)
+            460 RERAISE                  0
+ExceptionTable:
+  82 to 126 -> 432 [2]
+  130 to 136 -> 432 [2]
+  158 to 202 -> 442 [2]
+  206 to 212 -> 442 [2]
+  246 to 324 -> 452 [3]
+  328 to 362 -> 452 [3]
+  366 to 372 -> 452 [3]
+
+======================================================================
+NESTED: release_defaults
+======================================================================
+111           0 RESUME                   0
+
+114           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('headshot_fx', 'headshot_parity', 'licensing', 'marble_looks', 'productconfig', 'shape_art'))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (headshot_fx)
+             10 STORE_FAST               0 (headshot_fx)
+             12 IMPORT_FROM              2 (headshot_parity)
+             14 STORE_FAST               1 (headshot_parity)
+             16 IMPORT_FROM              3 (licensing)
+             18 STORE_FAST               2 (licensing)
+             20 IMPORT_FROM              4 (marble_looks)
+             22 STORE_FAST               3 (marble_looks)
+             24 IMPORT_FROM              5 (productconfig)
+             26 STORE_FAST               4 (productconfig)
+             28 IMPORT_FROM              6 (shape_art)
+             30 STORE_FAST               5 (shape_art)
+             32 POP_TOP
+
+115          34 NOP
+
+116          36 LOAD_GLOBAL             15 (NULL + bool)
+             46 LOAD_FAST                4 (productconfig)
+             48 LOAD_ATTR               17 (NULL|self + load)
+             68 CALL                     0
+             76 LOAD_ATTR               19 (NULL|self + get)
+             96 LOAD_CONST               3 ('licenseTestMode')
+             98 CALL                     1
+            106 CALL                     1
+            114 STORE_FAST               6 (cfg_test)
+
+119     >>  116 LOAD_FAST                3 (marble_looks)
+            118 LOAD_ATTR               22 (RC_DEFAULT)
+            138 LOAD_GLOBAL             15 (NULL + bool)
+            148 LOAD_FAST                1 (headshot_parity)
+            150 LOAD_ATTR               22 (RC_DEFAULT)
+            170 CALL                     1
+
+120         178 LOAD_GLOBAL             15 (NULL + bool)
+            188 LOAD_FAST                0 (headshot_fx)
+            190 LOAD_ATTR               22 (RC_DEFAULT)
+            210 LOAD_ATTR               19 (NULL|self + get)
+            230 LOAD_CONST               5 ('reverse')
+            232 CALL                     1
+            240 CALL                     1
+
+121         248 LOAD_GLOBAL             15 (NULL + bool)
+            258 LOAD_FAST                0 (headshot_fx)
+            260 LOAD_ATTR               22 (RC_DEFAULT)
+            280 LOAD_ATTR               19 (NULL|self + get)
+            300 LOAD_CONST               6 ('strobe')
+            302 CALL                     1
+            310 CALL                     1
+
+122         318 LOAD_GLOBAL             15 (NULL + bool)
+            328 LOAD_FAST                5 (shape_art)
+            330 LOAD_ATTR               22 (RC_DEFAULT)
+            350 CALL                     1
+
+123         358 LOAD_FAST                6 (cfg_test)
+            360 LOAD_FAST                2 (licensing)
+            362 LOAD_ATTR               25 (NULL|self + is_packaged)
+            382 CALL                     0
+            390 COPY                     1
+            392 POP_JUMP_IF_FALSE       16 (to 426)
+            394 POP_TOP
+            396 LOAD_FAST                2 (licensing)
+            398 LOAD_ATTR               27 (NULL|self + test_mode_enabled)
+            418 CALL                     0
+
+124     >>  426 LOAD_GLOBAL             29 (NULL + test_tools_allowed)
+            436 CALL                     0
+
+119         444 LOAD_CONST               7 (('marblesLibrary', 'parity', 'fxReverse', 'fxStrobe', 'shapeArt', 'licenseTestModeConfig', 'licenseTestModeActive', 'testTools'))
+            446 BUILD_CONST_KEY_MAP      8
+            448 RETURN_VALUE
+        >>  450 PUSH_EXC_INFO
+
+117         452 LOAD_GLOBAL             20 (Exception)
+            462 CHECK_EXC_MATCH
+            464 POP_JUMP_IF_FALSE        5 (to 476)
+            466 POP_TOP
+
+118         468 LOAD_CONST               4 (True)
+            470 STORE_FAST               6 (cfg_test)
+            472 POP_EXCEPT
+            474 JUMP_BACKWARD          180 (to 116)
+
+117     >>  476 RERAISE                  0
+        >>  478 COPY                     3
+            480 POP_EXCEPT
+            482 RERAISE                  1
+ExceptionTable:
+  36 to 114 -> 450 [0]
+  450 to 470 -> 478 [1] lasti
+  476 to 476 -> 478 [1] lasti
+
+======================================================================
+NESTED: test_only_on
+======================================================================
+133           0 RESUME                   0
+
+134           2 LOAD_GLOBAL              1 (NULL + release_defaults)
+             12 CALL                     0
+             20 LOAD_ATTR                3 (NULL|self + items)
+             40 CALL                     0
+             48 GET_ITER
+             50 LOAD_FAST_AND_CLEAR      0 (k)
+             52 LOAD_FAST_AND_CLEAR      1 (v)
+             54 SWAP                     3
+             56 BUILD_LIST               0
+             58 SWAP                     2
+        >>   60 FOR_ITER                32 (to 128)
+             64 UNPACK_SEQUENCE          2
+             68 STORE_FAST               0 (k)
+             70 STORE_FAST               1 (v)
+             72 LOAD_FAST                1 (v)
+             74 LOAD_GLOBAL              4 (RELEASE_ALLOWED)
+             84 LOAD_ATTR                7 (NULL|self + get)
+            104 LOAD_FAST                0 (k)
+            106 LOAD_CONST               1 ((False, 'off'))
+            108 CALL                     2
+            116 CONTAINS_OP              1
+            118 POP_JUMP_IF_TRUE         1 (to 122)
+            120 JUMP_BACKWARD           31 (to 60)
+        >>  122 LOAD_FAST                0 (k)
+            124 LIST_APPEND              2
+            126 JUMP_BACKWARD           34 (to 60)
+        >>  128 END_FOR
+            130 SWAP                     3
+            132 STORE_FAST               1 (v)
+            134 STORE_FAST               0 (k)
+            136 RETURN_VALUE
+        >>  138 SWAP                     2
+            140 POP_TOP
+            142 SWAP                     3
+            144 STORE_FAST               1 (v)
+            146 STORE_FAST               0 (k)
+            148 RERAISE                  0
+ExceptionTable:
+  56 to 118 -> 138 [3]
+  122 to 128 -> 138 [3]
+
+======================================================================
+NESTED: qt_versions
+======================================================================
+137           0 RESUME                   0
+
+139           2 NOP
+
+140           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (None)
+              8 IMPORT_NAME              0 (PySide6)
+             10 STORE_FAST               0 (PySide6)
+
+141          12 LOAD_CONST               1 (0)
+             14 LOAD_CONST               2 (None)
+             16 IMPORT_NAME              1 (shiboken6)
+             18 STORE_FAST               1 (shiboken6)
+
+142          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (('QtCore',))
+             24 IMPORT_NAME              0 (PySide6)
+             26 IMPORT_FROM              2 (QtCore)
+             28 STORE_FAST               2 (QtCore)
+             30 POP_TOP
+
+143          32 LOAD_FAST                0 (PySide6)
+             34 LOAD_ATTR                6 (__version__)
+             54 LOAD_FAST                1 (shiboken6)
+             56 LOAD_ATTR                6 (__version__)
+             76 LOAD_FAST                2 (QtCore)
+             78 LOAD_ATTR                9 (NULL|self + qVersion)
+             98 CALL                     0
+            106 LOAD_CONST               4 (('pyside6', 'shiboken6', 'qt'))
+            108 BUILD_CONST_KEY_MAP      3
+            110 STORE_FAST               3 (out)
+
+146         112 NOP
+
+147         114 LOAD_CONST               1 (0)
+            116 LOAD_CONST               8 (('QtWebEngineCore',))
+            118 IMPORT_NAME              0 (PySide6)
+            120 IMPORT_FROM              7 (QtWebEngineCore)
+            122 STORE_FAST               5 (QtWebEngineCore)
+            124 POP_TOP
+
+148         126 LOAD_FAST                5 (QtWebEngineCore)
+            128 LOAD_ATTR               17 (NULL|self + qWebEngineVersion)
+            148 CALL                     0
+            156 LOAD_FAST                3 (out)
+            158 LOAD_CONST               9 ('qtWebEngine')
+            160 STORE_SUBSCR
+
+152         164 LOAD_FAST                3 (out)
+            166 RETURN_VALUE
+        >>  168 PUSH_EXC_INFO
+
+144         170 LOAD_GLOBAL             10 (Exception)
+            180 CHECK_EXC_MATCH
+            182 POP_JUMP_IF_FALSE       29 (to 242)
+            184 STORE_FAST               4 (exc)
+
+145         186 LOAD_CONST               5 ('')
+            188 LOAD_CONST               5 ('')
+            190 LOAD_CONST               5 ('')
+            192 LOAD_GLOBAL             13 (NULL + str)
+            202 LOAD_FAST                4 (exc)
+            204 CALL                     1
+            212 LOAD_CONST               2 (None)
+            214 LOAD_CONST               6 (200)
+            216 BINARY_SLICE
+            218 LOAD_CONST               7 (('pyside6', 'shiboken6', 'qt', 'qtError'))
+            220 BUILD_CONST_KEY_MAP      4
+            222 SWAP                     2
+            224 POP_EXCEPT
+            226 LOAD_CONST               2 (None)
+            228 STORE_FAST               4 (exc)
+            230 DELETE_FAST              4 (exc)
+            232 RETURN_VALUE
+        >>  234 LOAD_CONST               2 (None)
+            236 STORE_FAST               4 (exc)
+            238 DELETE_FAST              4 (exc)
+            240 RERAISE                  1
+
+144     >>  242 RERAISE                  0
+        >>  244 COPY                     3
+            246 POP_EXCEPT
+            248 RERAISE                  1
+        >>  250 PUSH_EXC_INFO
+
+149         252 LOAD_GLOBAL             10 (Exception)
+            262 CHECK_EXC_MATCH
+            264 POP_JUMP_IF_FALSE       33 (to 332)
+            266 STORE_FAST               4 (exc)
+
+150         268 LOAD_CONST               5 ('')
+            270 LOAD_FAST                3 (out)
+            272 LOAD_CONST               9 ('qtWebEngine')
+            274 STORE_SUBSCR
+
+151         278 LOAD_GLOBAL             13 (NULL + str)
+            288 LOAD_FAST                4 (exc)
+            290 CALL                     1
+            298 LOAD_CONST               2 (None)
+            300 LOAD_CONST               6 (200)
+            302 BINARY_SLICE
+            304 LOAD_FAST                3 (out)
+            306 LOAD_CONST              10 ('qtError')
+            308 STORE_SUBSCR
+            312 POP_EXCEPT
+            314 LOAD_CONST               2 (None)
+            316 STORE_FAST               4 (exc)
+            318 DELETE_FAST              4 (exc)
+
+152         320 LOAD_FAST                3 (out)
+            322 RETURN_VALUE
+        >>  324 LOAD_CONST               2 (None)
+            326 STORE_FAST               4 (exc)
+            328 DELETE_FAST              4 (exc)
+            330 RERAISE                  1
+
+149     >>  332 RERAISE                  0
+        >>  334 COPY                     3
+            336 POP_EXCEPT
+            338 RERAISE                  1
+ExceptionTable:
+  4 to 110 -> 168 [0]
+  114 to 162 -> 250 [0]
+  168 to 184 -> 244 [1] lasti
+  186 to 220 -> 234 [1] lasti
+  222 to 222 -> 244 [1] lasti
+  234 to 242 -> 244 [1] lasti
+  250 to 266 -> 334 [1] lasti
+  268 to 310 -> 324 [1] lasti
+  324 to 332 -> 334 [1] lasti
+
+======================================================================
+NESTED: info
+======================================================================
+155           0 RESUME                   0
+
+156           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('APP_VERSION',))
+              6 IMPORT_NAME              0 (modmaker.version)
+              8 IMPORT_FROM              1 (APP_VERSION)
+             10 STORE_FAST               0 (APP_VERSION)
+             12 POP_TOP
+
+157          14 LOAD_GLOBAL              5 (NULL + _stamp)
+             24 CALL                     0
+             32 STORE_FAST               1 (stamp)
+
+158          34 LOAD_FAST                0 (APP_VERSION)
+             36 LOAD_GLOBAL              7 (NULL + bool)
+             46 LOAD_GLOBAL              9 (NULL + getattr)
+             56 LOAD_GLOBAL             10 (sys)
+             66 LOAD_CONST               3 ('frozen')
+             68 LOAD_CONST               4 (False)
+             70 CALL                     3
+             78 CALL                     1
+
+159          86 LOAD_FAST                1 (stamp)
+             88 LOAD_CONST               0 (None)
+             90 IS_OP                    1
+             92 LOAD_GLOBAL             13 (NULL + test_build)
+            102 CALL                     0
+            110 LOAD_GLOBAL             15 (NULL + test_licence_allowed)
+            120 CALL                     0
+
+160         128 LOAD_GLOBAL             17 (NULL + release_defaults)
+            138 CALL                     0
+            146 LOAD_GLOBAL             19 (NULL + test_only_on)
+            156 CALL                     0
+
+158         164 LOAD_CONST               5 (('version', 'frozen', 'stamped', 'testBuild', 'testLicenceAllowed', 'releaseDefaults', 'testOnlyOn'))
+            166 BUILD_CONST_KEY_MAP      7
+
+160         168 LOAD_GLOBAL             21 (NULL + qt_versions)
+            178 CALL                     0
+
+158         186 DICT_UPDATE              1
+            188 RETURN_VALUE
+
+======================================================================
+NESTED: tool_licence
+======================================================================
+163           0 RESUME                   0
+
+167           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('licensing',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (licensing)
+             10 STORE_FAST               3 (licensing)
+             12 POP_TOP
+
+168          14 LOAD_FAST                1 (test)
+             16 POP_JUMP_IF_TRUE        58 (to 134)
+
+169          18 LOAD_FAST                3 (licensing)
+             20 LOAD_ATTR                5 (NULL|self + LicenseManager)
+             40 CALL                     0
+             48 STORE_FAST               4 (lic)
+
+170          50 LOAD_FAST                4 (lic)
+             52 LOAD_ATTR                7 (NULL|self + status)
+             72 CALL                     0
+             80 LOAD_ATTR                9 (NULL|self + get)
+            100 LOAD_CONST               3 ('licensed')
+            102 CALL                     1
+            110 POP_JUMP_IF_TRUE         7 (to 126)
+
+171         112 LOAD_CONST               4 (None)
+            114 LOAD_FAST                2 (tool)
+            116 FORMAT_VALUE             0
+            118 LOAD_CONST               5 (' refused: activate ModMaker on this PC first (it exports real packs). A TEST build can run it with --test-licence instead.')
+            120 BUILD_STRING             2
+            122 BUILD_TUPLE              2
+            124 RETURN_VALUE
+
+173     >>  126 LOAD_FAST                4 (lic)
+            128 LOAD_CONST               6 ("licence: this PC's")
+            130 BUILD_TUPLE              2
+            132 RETURN_VALUE
+
+174     >>  134 LOAD_GLOBAL             11 (NULL + test_licence_allowed)
+            144 CALL                     0
+            152 POP_JUMP_IF_TRUE        13 (to 180)
+
+175         154 LOAD_CONST               4 (None)
+            156 LOAD_FAST                2 (tool)
+            158 FORMAT_VALUE             0
+            160 LOAD_CONST               7 (' refused: ')
+            162 LOAD_GLOBAL             12 (REFUSED)
+            172 FORMAT_VALUE             0
+            174 BUILD_STRING             3
+            176 BUILD_TUPLE              2
+            178 RETURN_VALUE
+
+176     >>  180 LOAD_GLOBAL             15 (NULL + os)
+            190 LOAD_ATTR               16 (makedirs)
+            210 LOAD_FAST                0 (home)
+            212 LOAD_CONST               8 (True)
+            214 KW_NAMES                 9 (('exist_ok',))
+            216 CALL                     2
+            224 POP_TOP
+
+177         226 LOAD_GLOBAL             14 (os)
+            236 LOAD_ATTR               18 (path)
+            256 LOAD_ATTR               21 (NULL|self + join)
+            276 LOAD_FAST                0 (home)
+            278 LOAD_CONST              10 ('test-licence.json')
+            280 CALL                     2
+            288 STORE_FAST               5 (path)
+
+178         290 LOAD_FAST                3 (licensing)
+            292 LOAD_ATTR                5 (NULL|self + LicenseManager)
+            312 LOAD_CONST               8 (True)
+            314 LOAD_FAST                5 (path)
+            316 KW_NAMES                11 (('test_mode', 'path'))
+            318 CALL                     2
+            326 STORE_FAST               4 (lic)
+
+179         328 LOAD_FAST                4 (lic)
+            330 LOAD_ATTR               23 (NULL|self + activate)
+            350 LOAD_GLOBAL             24 (TEST_KEY)
+            360 CALL                     1
+            368 STORE_FAST               6 (got)
+
+180         370 LOAD_FAST                6 (got)
+            372 LOAD_ATTR                9 (NULL|self + get)
+            392 LOAD_CONST              12 ('ok')
+            394 CALL                     1
+            402 POP_JUMP_IF_TRUE        25 (to 454)
+
+181         404 LOAD_CONST               4 (None)
+            406 LOAD_FAST                2 (tool)
+            408 FORMAT_VALUE             0
+            410 LOAD_CONST              13 (' refused: the test licence did not activate (')
+            412 LOAD_FAST                6 (got)
+            414 LOAD_ATTR                9 (NULL|self + get)
+            434 LOAD_CONST              14 ('error')
+            436 CALL                     1
+            444 FORMAT_VALUE             0
+            446 LOAD_CONST              15 (')')
+            448 BUILD_STRING             4
+            450 BUILD_TUPLE              2
+            452 RETURN_VALUE
+
+182     >>  454 LOAD_FAST                5 (path)
+            456 LOAD_GLOBAL             14 (os)
+            466 LOAD_ATTR               26 (environ)
+            486 LOAD_CONST              16 ('MODMAKER_LICENSE_FILE')
+            488 STORE_SUBSCR
+
+183         492 LOAD_FAST                4 (lic)
+            494 LOAD_CONST              17 ('licence: test key ')
+            496 LOAD_GLOBAL             24 (TEST_KEY)
+            506 FORMAT_VALUE             0
+            508 LOAD_CONST              18 (' (in memory, no Lemon or account, saved only in ')
+            510 LOAD_FAST                5 (path)
+            512 FORMAT_VALUE             0
+            514 LOAD_CONST              15 (')')
+            516 BUILD_STRING             5
+            518 BUILD_TUPLE              2
+            520 RETURN_VALUE

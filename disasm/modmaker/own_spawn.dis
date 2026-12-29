@@ -1,0 +1,440 @@
+"""Spawn counts ModMaker writes itself instead of inheriting them from the template.
+
+sp_flash's emitter is derived from the stock clown glow, whose spawn-rate keyframes
+are empty in the game files first-run setup imports. Empty leaves the count to the
+game's default, which no check can see. The count written is the proven baseline in
+baselines/proven_levels.json: one particle per kill, which is also what the preview
+draws for a one-shot emitter without keys.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ("Spawn counts ModMaker writes itself instead of inheriting them from the template.\n\nsp_flash's emitter is derived from the stock clown glow, whose spawn-rate keyframes\nare empty in the game files first-run setup imports. Empty leaves the count to the\ngame's default, which no check can see. The count written is the proven baseline in\nbaselines/proven_levels.json: one particle per kill, which is also what the preview\ndraws for a one-shot emitter without keys.\n")
+              4 STORE_NAME               0 (__doc__)
+
+  9           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 11          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('Dict', 'List', 'Tuple'))
+             22 IMPORT_NAME              3 (typing)
+             24 IMPORT_FROM              4 (Dict)
+             26 STORE_NAME               4 (Dict)
+             28 IMPORT_FROM              5 (List)
+             30 STORE_NAME               5 (List)
+             32 IMPORT_FROM              6 (Tuple)
+             34 STORE_NAME               6 (Tuple)
+             36 POP_TOP
+
+ 13          38 LOAD_CONST               1 (0)
+             40 LOAD_CONST               4 (('baselines', 'host_motion'))
+             42 IMPORT_NAME              7 (modmaker)
+             44 IMPORT_FROM              8 (baselines)
+             46 STORE_NAME               8 (baselines)
+             48 IMPORT_FROM              9 (host_motion)
+             50 STORE_NAME               9 (host_motion)
+             52 POP_TOP
+
+ 15          54 LOAD_CONST               5 ('ptxEmitterRule:m_spawnRateOverTimeKFP')
+             56 STORE_NAME              10 (PROP)
+
+ 16          58 LOAD_CONST               6 (('sp_flash',))
+             60 STORE_NAME              11 (RULES)
+
+ 19          62 LOAD_CONST              10 (('return', 'Dict[str, List[Tuple[float, Tuple[float, float, float, float]]]]'))
+             64 LOAD_CONST               7 (<code object counts at 0x000001EFB8572F90, file "modmaker\own_spawn.py", line 19>)
+             66 MAKE_FUNCTION            4 (annotations)
+             68 STORE_NAME              12 (counts)
+
+ 30          70 LOAD_CONST              11 (('xml', 'str', 'return', 'str'))
+             72 LOAD_CONST               8 (<code object write at 0x000001EFB87BB730, file "modmaker\own_spawn.py", line 30>)
+             74 MAKE_FUNCTION            4 (annotations)
+             76 STORE_NAME              13 (write)
+             78 RETURN_CONST             9 (None)
+
+Disassembly of <code object counts at 0x000001EFB8572F90, file "modmaker\own_spawn.py", line 19>:
+ 19           0 RESUME                   0
+
+ 20           2 LOAD_GLOBAL              1 (NULL + baselines)
+             12 LOAD_ATTR                2 (load)
+             32 CALL                     0
+             40 LOAD_ATTR                5 (NULL|self + get)
+             60 LOAD_CONST               1 ('rules')
+             62 CALL                     1
+             70 COPY                     1
+             72 POP_JUMP_IF_TRUE         2 (to 78)
+             74 POP_TOP
+             76 BUILD_MAP                0
+        >>   78 STORE_FAST               0 (rules)
+
+ 21          80 BUILD_MAP                0
+             82 STORE_FAST               1 (out)
+
+ 22          84 LOAD_GLOBAL              6 (RULES)
+             94 GET_ITER
+        >>   96 FOR_ITER               140 (to 380)
+            100 STORE_FAST               2 (name)
+
+ 23         102 LOAD_FAST                0 (rules)
+            104 LOAD_ATTR                5 (NULL|self + get)
+            124 LOAD_FAST                2 (name)
+            126 CALL                     1
+            134 COPY                     1
+            136 POP_JUMP_IF_TRUE         2 (to 142)
+            138 POP_TOP
+            140 BUILD_MAP                0
+        >>  142 LOAD_ATTR                5 (NULL|self + get)
+            162 LOAD_CONST               2 ('emitter')
+            164 CALL                     1
+            172 COPY                     1
+            174 POP_JUMP_IF_TRUE         2 (to 180)
+            176 POP_TOP
+            178 BUILD_MAP                0
+        >>  180 LOAD_ATTR                5 (NULL|self + get)
+            200 LOAD_GLOBAL              8 (PROP)
+            210 CALL                     1
+            218 COPY                     1
+            220 POP_JUMP_IF_TRUE         2 (to 226)
+            222 POP_TOP
+            224 BUILD_LIST               0
+        >>  226 STORE_FAST               3 (keys)
+
+ 24         228 LOAD_FAST                3 (keys)
+            230 POP_JUMP_IF_TRUE        21 (to 274)
+
+ 25         232 LOAD_GLOBAL             11 (NULL + ValueError)
+            242 LOAD_CONST               3 ('proven_levels.json has no ')
+            244 LOAD_GLOBAL              8 (PROP)
+            254 FORMAT_VALUE             0
+            256 LOAD_CONST               4 (' for ')
+            258 LOAD_FAST                2 (name)
+            260 FORMAT_VALUE             0
+            262 BUILD_STRING             4
+            264 CALL                     1
+            272 RAISE_VARARGS            1
+
+ 26     >>  274 LOAD_FAST                3 (keys)
+            276 GET_ITER
+            278 LOAD_FAST_AND_CLEAR      4 (k)
+            280 SWAP                     2
+            282 BUILD_LIST               0
+            284 SWAP                     2
+        >>  286 FOR_ITER                37 (to 364)
+            290 STORE_FAST               4 (k)
+            292 LOAD_GLOBAL             13 (NULL + float)
+            302 LOAD_FAST                4 (k)
+            304 LOAD_CONST               5 (0)
+            306 BINARY_SUBSCR
+            310 CALL                     1
+            318 LOAD_GLOBAL             15 (NULL + tuple)
+            328 LOAD_CONST               6 (<code object <genexpr> at 0x000001EFB8C5A030, file "modmaker\own_spawn.py", line 26>)
+            330 MAKE_FUNCTION            0
+            332 LOAD_FAST                4 (k)
+            334 LOAD_CONST               7 (1)
+            336 LOAD_CONST               8 (5)
+            338 BINARY_SLICE
+            340 GET_ITER
+            342 CALL                     0
+            350 CALL                     1
+            358 BUILD_TUPLE              2
+            360 LIST_APPEND              2
+            362 JUMP_BACKWARD           39 (to 286)
+        >>  364 END_FOR
+            366 SWAP                     2
+            368 STORE_FAST               4 (k)
+            370 LOAD_FAST                1 (out)
+            372 LOAD_FAST                2 (name)
+            374 STORE_SUBSCR
+            378 JUMP_BACKWARD          142 (to 96)
+
+ 22     >>  380 END_FOR
+
+ 27         382 LOAD_FAST                1 (out)
+            384 RETURN_VALUE
+        >>  386 SWAP                     2
+            388 POP_TOP
+
+ 26         390 SWAP                     2
+            392 STORE_FAST               4 (k)
+            394 RERAISE                  0
+ExceptionTable:
+  282 to 364 -> 386 [3]
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C5A030, file "modmaker\own_spawn.py", line 26>:
+ 26           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (v)
+             14 LOAD_GLOBAL              1 (NULL + float)
+             24 LOAD_FAST                1 (v)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+Disassembly of <code object write at 0x000001EFB87BB730, file "modmaker\own_spawn.py", line 30>:
+ 30           0 RESUME                   0
+
+ 32           2 LOAD_GLOBAL              1 (NULL + counts)
+             12 CALL                     0
+             20 LOAD_ATTR                3 (NULL|self + items)
+             40 CALL                     0
+             48 GET_ITER
+        >>   50 FOR_ITER                32 (to 118)
+             54 UNPACK_SEQUENCE          2
+             58 STORE_FAST               1 (name)
+             60 STORE_FAST               2 (keys)
+
+ 33          62 LOAD_GLOBAL              5 (NULL + host_motion)
+             72 LOAD_ATTR                6 (_edit)
+             92 LOAD_FAST                0 (xml)
+             94 LOAD_CONST               1 ('EmitterRuleDictionary')
+             96 LOAD_FAST                1 (name)
+
+ 34          98 LOAD_FAST                2 (keys)
+            100 BUILD_TUPLE              1
+            102 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59F30, file "modmaker\own_spawn.py", line 34>)
+            104 MAKE_FUNCTION            1 (defaults)
+
+ 33         106 CALL                     4
+            114 STORE_FAST               0 (xml)
+            116 JUMP_BACKWARD           34 (to 50)
+
+ 32     >>  118 END_FOR
+
+ 35         120 LOAD_FAST                0 (xml)
+            122 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59F30, file "modmaker\own_spawn.py", line 34>:
+ 34           0 RESUME                   0
+              2 LOAD_GLOBAL              1 (NULL + host_motion)
+             12 LOAD_ATTR                2 (_write)
+             32 LOAD_FAST                0 (seg)
+             34 LOAD_GLOBAL              4 (PROP)
+             44 LOAD_FAST                1 (keys)
+             46 CALL                     3
+             54 RETURN_VALUE
+
+======================================================================
+NESTED: counts
+======================================================================
+ 19           0 RESUME                   0
+
+ 20           2 LOAD_GLOBAL              1 (NULL + baselines)
+             12 LOAD_ATTR                2 (load)
+             32 CALL                     0
+             40 LOAD_ATTR                5 (NULL|self + get)
+             60 LOAD_CONST               1 ('rules')
+             62 CALL                     1
+             70 COPY                     1
+             72 POP_JUMP_IF_TRUE         2 (to 78)
+             74 POP_TOP
+             76 BUILD_MAP                0
+        >>   78 STORE_FAST               0 (rules)
+
+ 21          80 BUILD_MAP                0
+             82 STORE_FAST               1 (out)
+
+ 22          84 LOAD_GLOBAL              6 (RULES)
+             94 GET_ITER
+        >>   96 FOR_ITER               140 (to 380)
+            100 STORE_FAST               2 (name)
+
+ 23         102 LOAD_FAST                0 (rules)
+            104 LOAD_ATTR                5 (NULL|self + get)
+            124 LOAD_FAST                2 (name)
+            126 CALL                     1
+            134 COPY                     1
+            136 POP_JUMP_IF_TRUE         2 (to 142)
+            138 POP_TOP
+            140 BUILD_MAP                0
+        >>  142 LOAD_ATTR                5 (NULL|self + get)
+            162 LOAD_CONST               2 ('emitter')
+            164 CALL                     1
+            172 COPY                     1
+            174 POP_JUMP_IF_TRUE         2 (to 180)
+            176 POP_TOP
+            178 BUILD_MAP                0
+        >>  180 LOAD_ATTR                5 (NULL|self + get)
+            200 LOAD_GLOBAL              8 (PROP)
+            210 CALL                     1
+            218 COPY                     1
+            220 POP_JUMP_IF_TRUE         2 (to 226)
+            222 POP_TOP
+            224 BUILD_LIST               0
+        >>  226 STORE_FAST               3 (keys)
+
+ 24         228 LOAD_FAST                3 (keys)
+            230 POP_JUMP_IF_TRUE        21 (to 274)
+
+ 25         232 LOAD_GLOBAL             11 (NULL + ValueError)
+            242 LOAD_CONST               3 ('proven_levels.json has no ')
+            244 LOAD_GLOBAL              8 (PROP)
+            254 FORMAT_VALUE             0
+            256 LOAD_CONST               4 (' for ')
+            258 LOAD_FAST                2 (name)
+            260 FORMAT_VALUE             0
+            262 BUILD_STRING             4
+            264 CALL                     1
+            272 RAISE_VARARGS            1
+
+ 26     >>  274 LOAD_FAST                3 (keys)
+            276 GET_ITER
+            278 LOAD_FAST_AND_CLEAR      4 (k)
+            280 SWAP                     2
+            282 BUILD_LIST               0
+            284 SWAP                     2
+        >>  286 FOR_ITER                37 (to 364)
+            290 STORE_FAST               4 (k)
+            292 LOAD_GLOBAL             13 (NULL + float)
+            302 LOAD_FAST                4 (k)
+            304 LOAD_CONST               5 (0)
+            306 BINARY_SUBSCR
+            310 CALL                     1
+            318 LOAD_GLOBAL             15 (NULL + tuple)
+            328 LOAD_CONST               6 (<code object <genexpr> at 0x000001EFB8C5A030, file "modmaker\own_spawn.py", line 26>)
+            330 MAKE_FUNCTION            0
+            332 LOAD_FAST                4 (k)
+            334 LOAD_CONST               7 (1)
+            336 LOAD_CONST               8 (5)
+            338 BINARY_SLICE
+            340 GET_ITER
+            342 CALL                     0
+            350 CALL                     1
+            358 BUILD_TUPLE              2
+            360 LIST_APPEND              2
+            362 JUMP_BACKWARD           39 (to 286)
+        >>  364 END_FOR
+            366 SWAP                     2
+            368 STORE_FAST               4 (k)
+            370 LOAD_FAST                1 (out)
+            372 LOAD_FAST                2 (name)
+            374 STORE_SUBSCR
+            378 JUMP_BACKWARD          142 (to 96)
+
+ 22     >>  380 END_FOR
+
+ 27         382 LOAD_FAST                1 (out)
+            384 RETURN_VALUE
+        >>  386 SWAP                     2
+            388 POP_TOP
+
+ 26         390 SWAP                     2
+            392 STORE_FAST               4 (k)
+            394 RERAISE                  0
+ExceptionTable:
+  282 to 364 -> 386 [3]
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C5A030, file "modmaker\own_spawn.py", line 26>:
+ 26           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (v)
+             14 LOAD_GLOBAL              1 (NULL + float)
+             24 LOAD_FAST                1 (v)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+======================================================================
+NESTED: counts.counts.<locals>.<genexpr>
+======================================================================
+ 26           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               1 (v)
+             14 LOAD_GLOBAL              1 (NULL + float)
+             24 LOAD_FAST                1 (v)
+             26 CALL                     1
+             34 YIELD_VALUE              1
+             36 RESUME                   1
+             38 POP_TOP
+             40 JUMP_BACKWARD           17 (to 8)
+        >>   42 END_FOR
+             44 RETURN_CONST             0 (None)
+        >>   46 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             48 RERAISE                  1
+ExceptionTable:
+  4 to 44 -> 46 [0] lasti
+
+======================================================================
+NESTED: write
+======================================================================
+ 30           0 RESUME                   0
+
+ 32           2 LOAD_GLOBAL              1 (NULL + counts)
+             12 CALL                     0
+             20 LOAD_ATTR                3 (NULL|self + items)
+             40 CALL                     0
+             48 GET_ITER
+        >>   50 FOR_ITER                32 (to 118)
+             54 UNPACK_SEQUENCE          2
+             58 STORE_FAST               1 (name)
+             60 STORE_FAST               2 (keys)
+
+ 33          62 LOAD_GLOBAL              5 (NULL + host_motion)
+             72 LOAD_ATTR                6 (_edit)
+             92 LOAD_FAST                0 (xml)
+             94 LOAD_CONST               1 ('EmitterRuleDictionary')
+             96 LOAD_FAST                1 (name)
+
+ 34          98 LOAD_FAST                2 (keys)
+            100 BUILD_TUPLE              1
+            102 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59F30, file "modmaker\own_spawn.py", line 34>)
+            104 MAKE_FUNCTION            1 (defaults)
+
+ 33         106 CALL                     4
+            114 STORE_FAST               0 (xml)
+            116 JUMP_BACKWARD           34 (to 50)
+
+ 32     >>  118 END_FOR
+
+ 35         120 LOAD_FAST                0 (xml)
+            122 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59F30, file "modmaker\own_spawn.py", line 34>:
+ 34           0 RESUME                   0
+              2 LOAD_GLOBAL              1 (NULL + host_motion)
+             12 LOAD_ATTR                2 (_write)
+             32 LOAD_FAST                0 (seg)
+             34 LOAD_GLOBAL              4 (PROP)
+             44 LOAD_FAST                1 (keys)
+             46 CALL                     3
+             54 RETURN_VALUE
+
+======================================================================
+NESTED: write.write.<locals>.<lambda>
+======================================================================
+ 34           0 RESUME                   0
+              2 LOAD_GLOBAL              1 (NULL + host_motion)
+             12 LOAD_ATTR                2 (_write)
+             32 LOAD_FAST                0 (seg)
+             34 LOAD_GLOBAL              4 (PROP)
+             44 LOAD_FAST                1 (keys)
+             46 CALL                     3
+             54 RETURN_VALUE

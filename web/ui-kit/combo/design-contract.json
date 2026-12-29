@@ -1,0 +1,15 @@
+{"status":"MOCK ONLY — NO BUILD GO","bridge":"kit/js/mock-bridge.js (window.bridge); Qt host would expose same slots",
+"slots":{
+ "loadRecipe(json)":"recipe.json -> fills stack; returns {ok, refused:[{id,reason}]} for layers that bust 7 pts",
+ "applyPreset(id)":"OPTIONAL shortcut = loadRecipe(built-in recipe)",
+ "getLayerStack()":"{layerId:{on,k:{knobId:value}}}",
+ "updateLayer(id,{on?,k?})":"manual control path (primary). Refuses enable over budget with reason; clamps knobs; Reverse attach locked to Head",
+ "checkPackBudget()":"{used,max:7,ok,refused}. Muzzle/tracer colour outside budget (0)",
+ "exportPack(name,saveAsPreset)":"mock: returns build sheet; real export disabled"},
+"costs_placeholder":{"dir_sparks":2,"color_morph":1,"reverse":"2 (PROVISIONAL until formulas-v1.1)","crest":1,"kill_fx":3,"lod":0},
+"gaps":["Control ids are guesses — need effects_catalog.json ids for every knob",
+ "No catalog control seen yet for: dir_sparks.direction, color_morph.morph_time, reverse.fade_window, crest.placement, kill_fx.timecycle, kill_fx.size",
+ "Real costs for color_morph, crest, lod, and Reverse (provisional)",
+ "Does Kill FX count inside the 7-pt head budget, or only stack beside it? Mock counts it as 3 inside",
+ "recipe.json schema unknown — mock expects {id,name,layers:{layerId:{knobId:value}}}",
+ "Layer reorder (drag handle shown) — does order mean anything to the engine?"]}

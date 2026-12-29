@@ -1,0 +1,2628 @@
+"""Tracer colour modes (the "+" modes beside Black / White / RGB / Custom): Transition, Strobe and Fade.
+
+A mode paints colour along the tracer picture, the same way the standard RGB preset paints its rainbow
+(tools/tracer_word.py render_rainbow): the picture is stretched over the streak once, so a row of the picture is a place
+along the line. Row y = the last row is the gun end (pos 0), row 0 the far end (pos 1) (tracer_word.row_pos). Nothing new
+runs in the engine: the picture is made on this PC """
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Tracer colour modes (the "+" modes beside Black / White / RGB / Custom): Transition, Strobe and Fade.\n\nA mode paints colour along the tracer picture, the same way the standard RGB preset paints its rainbow\n(tools/tracer_word.py render_rainbow): the picture is stretched over the streak once, so a row of the picture is a place\nalong the line. Row y = the last row is the gun end (pos 0), row 0 the far end (pos 1) (tracer_word.row_pos). Nothing new\nruns in the engine: the picture is made on this PC before the build (tracer_ui.stage_picture), like Wave and Your word.\n\n  transition  colour A at the gun blends into colour B at the far end            (tracer-color -> tracer-color-2)\n  strobe      bands of colour A and colour B along the line; no colour B = A and clear gaps (a dashed line)\n  fade        colour A, fading out from the gun to nothing at the far end\n\nParams (all null = not set, and a design with none of them exports exactly as before):\n  tracer-color-mode    transition | strobe | fade\n  tracer-color-2       #RRGGBB, the second colour of Transition and Strobe (Transition with none: white; Strobe: gaps)\n  tracer-strobe-count  2-12 bands of colour A along the line (null = STROBE_DEFAULT)\n\nA mode needs a picked colour: the RGB preset (tracer-rgb with no colour) has its own picture and ignores the mode, and so\ndoes Master Off. Every style takes a mode: Line (ModMaker\'s soft line), Wave, Your word and a texture style (server,\nlibrary, or Your PNG tracer). The colour of Transition and Strobe is in the picture, so the engine is sent white\n(tracer-color #FFFFFF) and the colour keys leave it as painted; Fade keeps colour A on the engine (it only changes alpha).\n\nThe picture request is ("mode", "<mode>;<A>;<B or ->;<count>;<base kind>;<base field>"): the base request is the one the\nstyle would ask for without a mode (tracer_ui.picture_request), so the base picture is made exactly as before and only\npainted here. No field holds ";" (a word is A-Z 0-9 space and "|", a texture id a-z 0-9 "-", a wave field a number).\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 26           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 28          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (re)
+             24 STORE_NAME               3 (re)
+
+ 29          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               4 (('Any', 'Callable', 'Dict', 'Optional', 'Tuple'))
+             30 IMPORT_NAME              4 (typing)
+             32 IMPORT_FROM              5 (Any)
+             34 STORE_NAME               5 (Any)
+             36 IMPORT_FROM              6 (Callable)
+             38 STORE_NAME               6 (Callable)
+             40 IMPORT_FROM              7 (Dict)
+             42 STORE_NAME               7 (Dict)
+             44 IMPORT_FROM              8 (Optional)
+             46 STORE_NAME               8 (Optional)
+             48 IMPORT_FROM              9 (Tuple)
+             50 STORE_NAME               9 (Tuple)
+             52 POP_TOP
+
+ 31          54 LOAD_CONST               5 ('tracer-color-mode')
+             56 STORE_NAME              10 (MODE)
+
+ 32          58 LOAD_CONST               6 ('tracer-color-2')
+             60 STORE_NAME              11 (COLOUR2)
+
+ 33          62 LOAD_CONST               7 ('tracer-strobe-count')
+             64 STORE_NAME              12 (STROBE)
+
+ 34          66 LOAD_NAME               10 (MODE)
+             68 LOAD_NAME               11 (COLOUR2)
+             70 LOAD_NAME               12 (STROBE)
+             72 BUILD_TUPLE              3
+             74 STORE_NAME              13 (KEYS)
+
+ 35          76 LOAD_CONST               8 (('transition', 'strobe', 'fade'))
+             78 STORE_NAME              14 (MODES)
+
+ 36          80 LOAD_CONST               9 ((2, 12))
+             82 STORE_NAME              15 (STROBE_RANGE)
+
+ 37          84 LOAD_CONST              10 (6)
+             86 STORE_NAME              16 (STROBE_DEFAULT)
+
+ 38          88 LOAD_CONST              11 ('#FFFFFF')
+             90 STORE_NAME              17 (TRANSITION_END_DEFAULT)
+
+ 39          92 LOAD_CONST              12 (0.25)
+             94 STORE_NAME              18 (STROBE_EDGE)
+
+ 40          96 LOAD_CONST              13 (2.0)
+             98 STORE_NAME              19 (FADE_POWER)
+
+ 42         100 LOAD_CONST              14 ('mode')
+            102 STORE_NAME              20 (KIND)
+
+ 44         104 LOAD_CONST              15 ('tracer-color-mode-flag')
+            106 STORE_NAME              21 (MODE_FLAG)
+
+ 45         108 LOAD_CONST              16 ('tracer-color-a-flag')
+            110 STORE_NAME              22 (COLOUR_A_FLAG)
+
+ 46         112 LOAD_CONST              17 ('tracer-color-b-flag')
+            114 STORE_NAME              23 (COLOUR_B_FLAG)
+
+ 47         116 LOAD_CONST              18 ('tracer-strobe-count-flag')
+            118 STORE_NAME              24 (STROBE_FLAG)
+
+ 48         120 LOAD_NAME               21 (MODE_FLAG)
+            122 LOAD_NAME               22 (COLOUR_A_FLAG)
+            124 LOAD_NAME               23 (COLOUR_B_FLAG)
+            126 LOAD_NAME               24 (STROBE_FLAG)
+            128 BUILD_TUPLE              4
+            130 STORE_NAME              25 (FLAGS)
+
+ 49         132 LOAD_CONST              19 ('_tracer-color-a-saved')
+            134 STORE_NAME              26 (SAVED_A)
+
+ 50         136 LOAD_CONST              11 ('#FFFFFF')
+            138 STORE_NAME              27 (WHITE)
+
+ 51         140 PUSH_NULL
+            142 LOAD_NAME                3 (re)
+            144 LOAD_ATTR               56 (compile)
+            164 LOAD_CONST              20 ('^#[0-9A-Fa-f]{6}$')
+            166 CALL                     1
+            174 STORE_NAME              29 (_HEX)
+
+ 52         176 LOAD_CONST              21 (';')
+            178 STORE_NAME              30 (_SEP)
+
+ 55         180 LOAD_CONST              39 (('value', 'Any', 'return', 'Optional[str]'))
+            182 LOAD_CONST              22 (<code object _hex at 0x000001EFB87BFDF0, file "modmaker\tracer_modes.py", line 55>)
+            184 MAKE_FUNCTION            4 (annotations)
+            186 STORE_NAME              31 (_hex)
+
+ 59         188 LOAD_CONST              39 (('value', 'Any', 'return', 'Optional[str]'))
+            190 LOAD_CONST              23 (<code object clean_mode at 0x000001EFB8A83E50, file "modmaker\tracer_modes.py", line 59>)
+            192 MAKE_FUNCTION            4 (annotations)
+            194 STORE_NAME              32 (clean_mode)
+
+ 63         196 LOAD_CONST              40 (('value', 'Any', 'return', 'int'))
+            198 LOAD_CONST              24 (<code object clean_count at 0x000001EFB878F4B0, file "modmaker\tracer_modes.py", line 63>)
+            200 MAKE_FUNCTION            4 (annotations)
+            202 STORE_NAME              33 (clean_count)
+
+ 76         204 LOAD_CONST              41 (('ui', 'Optional[Dict[str, Any]]', 'mode', 'str', 'return', 'Optional[str]'))
+            206 LOAD_CONST              25 (<code object second_colour at 0x000001EFB87B8CB0, file "modmaker\tracer_modes.py", line 76>)
+            208 MAKE_FUNCTION            4 (annotations)
+            210 STORE_NAME              34 (second_colour)
+
+ 86         212 LOAD_CONST              42 (('out', 'Dict[str, Any]', 'colour_a', 'Optional[str]', 'return', 'None'))
+            214 LOAD_CONST              26 (<code object resolve at 0x000001EFB8C9A8C0, file "modmaker\tracer_modes.py", line 86>)
+            216 MAKE_FUNCTION            4 (annotations)
+            218 STORE_NAME              35 (resolve)
+
+106         220 LOAD_CONST              43 (('out', 'Dict[str, Any]', 'return', 'Optional[str]'))
+            222 LOAD_CONST              27 (<code object saved_colour at 0x000001EFB8BCE970, file "modmaker\tracer_modes.py", line 106>)
+            224 MAKE_FUNCTION            4 (annotations)
+            226 STORE_NAME              36 (saved_colour)
+
+111         228 LOAD_CONST              44 (('out', 'Dict[str, Any]', 'return', 'None'))
+            230 LOAD_CONST              28 (<code object drop at 0x000001EFB8AC6830, file "modmaker\tracer_modes.py", line 111>)
+            232 MAKE_FUNCTION            4 (annotations)
+            234 STORE_NAME              37 (drop)
+
+118         236 LOAD_CONST              45 (('v', 'Dict[str, Any]', 'base', 'Tuple[str, str]', 'return', 'Tuple[str, str]'))
+            238 LOAD_CONST              29 (<code object encode at 0x000001EFB870E470, file "modmaker\tracer_modes.py", line 118>)
+            240 MAKE_FUNCTION            4 (annotations)
+            242 STORE_NAME              38 (encode)
+
+125         244 LOAD_CONST              46 (('field', 'str', 'return', 'Dict[str, Any]'))
+            246 LOAD_CONST              30 (<code object decode at 0x000001EFB89A4EE0, file "modmaker\tracer_modes.py", line 125>)
+            248 MAKE_FUNCTION            4 (annotations)
+            250 STORE_NAME              39 (decode)
+
+140         252 LOAD_CONST              47 (('h', 'str', 'return', 'Tuple[int, int, int]'))
+            254 LOAD_CONST              31 (<code object _rgb at 0x000001EFB8C560D0, file "modmaker\tracer_modes.py", line 140>)
+            256 MAKE_FUNCTION            4 (annotations)
+            258 STORE_NAME              40 (_rgb)
+
+144         260 LOAD_CONST              48 (('c0', 'Tuple[int, int, int]', 'c1', 'Tuple[int, int, int]', 't', 'float', 'return', 'Tuple[int, int, int]'))
+            262 LOAD_CONST              32 (<code object _mix at 0x000001EFB8C3DDF0, file "modmaker\tracer_modes.py", line 144>)
+            264 MAKE_FUNCTION            4 (annotations)
+            266 STORE_NAME              41 (_mix)
+
+148         268 LOAD_CONST              49 (('pos', 'float', 'count', 'int', 'return', 'float'))
+            270 LOAD_CONST              33 (<code object strobe_weight at 0x000001EFB8D20550, file "modmaker\tracer_modes.py", line 148>)
+            272 MAKE_FUNCTION            4 (annotations)
+            274 STORE_NAME              42 (strobe_weight)
+
+166         276 LOAD_NAME               16 (STROBE_DEFAULT)
+            278 BUILD_TUPLE              1
+
+167         280 NOP
+
+166         282 LOAD_CONST              50 (('pos', 'float', 'mode', 'str', 'a', 'str', 'b', 'Optional[str]', 'count', 'int', 'return', 'Tuple[Tuple[int, int, int], float]'))
+            284 LOAD_CONST              34 (<code object row_paint at 0x000001EFB8D8D030, file "modmaker\tracer_modes.py", line 166>)
+            286 MAKE_FUNCTION            5 (defaults, annotations)
+            288 STORE_NAME              43 (row_paint)
+
+183         290 LOAD_CONST              51 (('mode', 'str', 'a', 'str', 'b', 'Optional[str]', 'count', 'int', 'cell', 'Tuple[int, int]', 'row_pos', 'Callable[[int, int], float]'))
+            292 LOAD_CONST              35 (<code object paint at 0x000001EFB8D8B980, file "modmaker\tracer_modes.py", line 183>)
+            294 MAKE_FUNCTION            4 (annotations)
+            296 STORE_NAME              44 (paint)
+
+197         298 LOAD_CONST              52 (('kind', 'str', 'field', 'str', 'root_base', 'Optional[bytes]'))
+            300 LOAD_CONST              36 (<code object _base_picture at 0x000001EFB8D92070, file "modmaker\tracer_modes.py", line 197>)
+            302 MAKE_FUNCTION            4 (annotations)
+            304 STORE_NAME              45 (_base_picture)
+
+224         306 LOAD_CONST              53 ((None,))
+            308 LOAD_CONST              54 (('field', 'str', 'base', 'Optional[bytes]', 'return', 'bytes'))
+            310 LOAD_CONST              37 (<code object picture_dds at 0x000001EFB89CD750, file "modmaker\tracer_modes.py", line 224>)
+            312 MAKE_FUNCTION            5 (defaults, annotations)
+            314 STORE_NAME              46 (picture_dds)
+
+241         316 LOAD_CONST              55 (('field', 'str', 'return', 'str'))
+            318 LOAD_CONST              38 (<code object describe at 0x000001EFB8A965B0, file "modmaker\tracer_modes.py", line 241>)
+            320 MAKE_FUNCTION            4 (annotations)
+            322 STORE_NAME              47 (describe)
+            324 RETURN_CONST             3 (None)
+
+Disassembly of <code object _hex at 0x000001EFB87BFDF0, file "modmaker\tracer_modes.py", line 55>:
+ 55           0 RESUME                   0
+
+ 56           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (value)
+             14 LOAD_GLOBAL              2 (str)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE       37 (to 108)
+             34 LOAD_GLOBAL              4 (_HEX)
+             44 LOAD_ATTR                7 (NULL|self + match)
+             64 LOAD_FAST                0 (value)
+             66 CALL                     1
+             74 POP_JUMP_IF_FALSE       16 (to 108)
+             76 LOAD_FAST                0 (value)
+             78 LOAD_ATTR                9 (NULL|self + upper)
+             98 CALL                     0
+            106 RETURN_VALUE
+        >>  108 LOAD_CONST               0 (None)
+            110 RETURN_VALUE
+
+Disassembly of <code object clean_mode at 0x000001EFB8A83E50, file "modmaker\tracer_modes.py", line 59>:
+ 59           0 RESUME                   0
+
+ 60           2 LOAD_FAST                0 (value)
+              4 LOAD_GLOBAL              0 (MODES)
+             14 CONTAINS_OP              0
+             16 POP_JUMP_IF_FALSE        2 (to 22)
+             18 LOAD_FAST                0 (value)
+             20 RETURN_VALUE
+        >>   22 LOAD_CONST               0 (None)
+             24 RETURN_VALUE
+
+Disassembly of <code object clean_count at 0x000001EFB878F4B0, file "modmaker\tracer_modes.py", line 63>:
+ 63           0 RESUME                   0
+
+ 65           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (value)
+             14 LOAD_GLOBAL              2 (bool)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        6 (to 46)
+
+ 66          34 LOAD_GLOBAL              4 (STROBE_DEFAULT)
+             44 RETURN_VALUE
+
+ 67     >>   46 NOP
+
+ 68          48 LOAD_GLOBAL              7 (NULL + float)
+             58 LOAD_FAST                0 (value)
+             60 CALL                     1
+             68 STORE_FAST               1 (v)
+
+ 71          70 LOAD_FAST                1 (v)
+             72 LOAD_FAST                1 (v)
+             74 COMPARE_OP              55 (!=)
+             78 POP_JUMP_IF_FALSE        6 (to 92)
+
+ 72          80 LOAD_GLOBAL              4 (STROBE_DEFAULT)
+             90 RETURN_VALUE
+
+ 73     >>   92 LOAD_GLOBAL             13 (NULL + int)
+            102 LOAD_GLOBAL             15 (NULL + round)
+            112 LOAD_GLOBAL             17 (NULL + min)
+            122 LOAD_GLOBAL             19 (NULL + max)
+            132 LOAD_FAST                1 (v)
+            134 LOAD_GLOBAL             20 (STROBE_RANGE)
+            144 LOAD_CONST               1 (0)
+            146 BINARY_SUBSCR
+            150 CALL                     2
+            158 LOAD_GLOBAL             20 (STROBE_RANGE)
+            168 LOAD_CONST               2 (1)
+            170 BINARY_SUBSCR
+            174 CALL                     2
+            182 CALL                     1
+            190 CALL                     1
+            198 RETURN_VALUE
+        >>  200 PUSH_EXC_INFO
+
+ 69         202 LOAD_GLOBAL              8 (TypeError)
+            212 LOAD_GLOBAL             10 (ValueError)
+            222 BUILD_TUPLE              2
+            224 CHECK_EXC_MATCH
+            226 POP_JUMP_IF_FALSE        9 (to 246)
+            228 POP_TOP
+
+ 70         230 LOAD_GLOBAL              4 (STROBE_DEFAULT)
+            240 SWAP                     2
+            242 POP_EXCEPT
+            244 RETURN_VALUE
+
+ 69     >>  246 RERAISE                  0
+        >>  248 COPY                     3
+            250 POP_EXCEPT
+            252 RERAISE                  1
+ExceptionTable:
+  48 to 68 -> 200 [0]
+  200 to 240 -> 248 [1] lasti
+  246 to 246 -> 248 [1] lasti
+
+Disassembly of <code object second_colour at 0x000001EFB87B8CB0, file "modmaker\tracer_modes.py", line 76>:
+ 76           0 RESUME                   0
+
+ 78           2 LOAD_FAST                1 (mode)
+              4 LOAD_CONST               1 ('fade')
+              6 COMPARE_OP              40 (==)
+             10 POP_JUMP_IF_FALSE        1 (to 14)
+
+ 79          12 RETURN_CONST             2 (None)
+
+ 80     >>   14 LOAD_GLOBAL              1 (NULL + _hex)
+             24 LOAD_FAST                0 (ui)
+             26 COPY                     1
+             28 POP_JUMP_IF_TRUE         2 (to 34)
+             30 POP_TOP
+             32 BUILD_MAP                0
+        >>   34 LOAD_ATTR                3 (NULL|self + get)
+             54 LOAD_GLOBAL              4 (COLOUR2)
+             64 CALL                     1
+             72 CALL                     1
+             80 STORE_FAST               2 (got)
+
+ 81          82 LOAD_FAST                2 (got)
+             84 POP_JUMP_IF_FALSE        2 (to 90)
+
+ 82          86 LOAD_FAST                2 (got)
+             88 RETURN_VALUE
+
+ 83     >>   90 LOAD_FAST                1 (mode)
+             92 LOAD_CONST               3 ('transition')
+             94 COMPARE_OP              40 (==)
+             98 POP_JUMP_IF_FALSE        6 (to 112)
+            100 LOAD_GLOBAL              6 (TRANSITION_END_DEFAULT)
+            110 RETURN_VALUE
+        >>  112 LOAD_CONST               2 (None)
+            114 RETURN_VALUE
+
+Disassembly of <code object resolve at 0x000001EFB8C9A8C0, file "modmaker\tracer_modes.py", line 86>:
+ 86           0 RESUME                   0
+
+ 89           2 LOAD_GLOBAL              0 (FLAGS)
+             12 GET_ITER
+        >>   14 FOR_ITER                 7 (to 32)
+             18 STORE_FAST               2 (k)
+
+ 90          20 LOAD_CONST               1 (None)
+             22 LOAD_FAST                0 (out)
+             24 LOAD_FAST                2 (k)
+             26 STORE_SUBSCR
+             30 JUMP_BACKWARD            9 (to 14)
+
+ 89     >>   32 END_FOR
+
+ 91          34 LOAD_GLOBAL              3 (NULL + clean_mode)
+             44 LOAD_FAST                0 (out)
+             46 LOAD_ATTR                5 (NULL|self + get)
+             66 LOAD_GLOBAL              6 (MODE)
+             76 CALL                     1
+             84 CALL                     1
+             92 STORE_FAST               3 (mode)
+
+ 92          94 LOAD_GLOBAL              9 (NULL + _hex)
+            104 LOAD_FAST                1 (colour_a)
+            106 CALL                     1
+            114 STORE_FAST               4 (a)
+
+ 93         116 LOAD_FAST                3 (mode)
+            118 POP_JUMP_IF_NONE         2 (to 124)
+            120 LOAD_FAST                4 (a)
+            122 POP_JUMP_IF_NOT_NONE    17 (to 158)
+
+ 94     >>  124 LOAD_GLOBAL             10 (KEYS)
+            134 GET_ITER
+        >>  136 FOR_ITER                 7 (to 154)
+            140 STORE_FAST               2 (k)
+
+ 95         142 LOAD_CONST               1 (None)
+            144 LOAD_FAST                0 (out)
+            146 LOAD_FAST                2 (k)
+            148 STORE_SUBSCR
+            152 JUMP_BACKWARD            9 (to 136)
+
+ 94     >>  154 END_FOR
+
+ 96         156 RETURN_CONST             1 (None)
+
+ 97     >>  158 LOAD_FAST                3 (mode)
+            160 LOAD_FAST                0 (out)
+            162 LOAD_GLOBAL             12 (MODE_FLAG)
+            172 STORE_SUBSCR
+
+ 98         176 LOAD_FAST                4 (a)
+            178 LOAD_FAST                0 (out)
+            180 LOAD_GLOBAL             14 (COLOUR_A_FLAG)
+            190 STORE_SUBSCR
+
+ 99         194 LOAD_FAST                4 (a)
+            196 LOAD_FAST                0 (out)
+            198 LOAD_GLOBAL             16 (SAVED_A)
+            208 STORE_SUBSCR
+
+100         212 LOAD_GLOBAL             19 (NULL + second_colour)
+            222 LOAD_FAST                0 (out)
+            224 LOAD_FAST                3 (mode)
+            226 CALL                     2
+            234 LOAD_FAST                0 (out)
+            236 LOAD_GLOBAL             20 (COLOUR_B_FLAG)
+            246 STORE_SUBSCR
+
+101         250 LOAD_FAST                3 (mode)
+            252 LOAD_CONST               2 ('strobe')
+            254 COMPARE_OP              40 (==)
+            258 POP_JUMP_IF_FALSE       30 (to 320)
+            260 LOAD_GLOBAL             23 (NULL + clean_count)
+            270 LOAD_FAST                0 (out)
+            272 LOAD_ATTR                5 (NULL|self + get)
+            292 LOAD_GLOBAL             24 (STROBE)
+            302 CALL                     1
+            310 CALL                     1
+            318 JUMP_FORWARD             1 (to 322)
+        >>  320 LOAD_CONST               1 (None)
+        >>  322 LOAD_FAST                0 (out)
+            324 LOAD_GLOBAL             26 (STROBE_FLAG)
+            334 STORE_SUBSCR
+
+102         338 LOAD_FAST                3 (mode)
+            340 LOAD_CONST               3 ('fade')
+            342 COMPARE_OP              55 (!=)
+            346 POP_JUMP_IF_FALSE       10 (to 368)
+
+103         348 LOAD_GLOBAL             28 (WHITE)
+            358 LOAD_FAST                0 (out)
+            360 LOAD_CONST               4 ('tracer-color')
+            362 STORE_SUBSCR
+            366 RETURN_CONST             1 (None)
+
+102     >>  368 RETURN_CONST             1 (None)
+
+Disassembly of <code object saved_colour at 0x000001EFB8BCE970, file "modmaker\tracer_modes.py", line 106>:
+106           0 RESUME                   0
+
+108           2 LOAD_GLOBAL              1 (NULL + clean_mode)
+             12 LOAD_FAST                0 (out)
+             14 LOAD_ATTR                3 (NULL|self + get)
+             34 LOAD_GLOBAL              4 (MODE)
+             44 CALL                     1
+             52 CALL                     1
+             60 POP_JUMP_IF_FALSE       30 (to 122)
+             62 LOAD_GLOBAL              7 (NULL + _hex)
+             72 LOAD_FAST                0 (out)
+             74 LOAD_ATTR                3 (NULL|self + get)
+             94 LOAD_GLOBAL              8 (SAVED_A)
+            104 CALL                     1
+            112 CALL                     1
+            120 RETURN_VALUE
+        >>  122 LOAD_CONST               1 (None)
+            124 RETURN_VALUE
+
+Disassembly of <code object drop at 0x000001EFB8AC6830, file "modmaker\tracer_modes.py", line 111>:
+111           0 RESUME                   0
+
+113           2 LOAD_GLOBAL              0 (KEYS)
+             12 LOAD_GLOBAL              2 (FLAGS)
+             22 BINARY_OP                0 (+)
+             26 GET_ITER
+        >>   28 FOR_ITER                 7 (to 46)
+             32 STORE_FAST               1 (k)
+
+114          34 LOAD_CONST               1 (None)
+             36 LOAD_FAST                0 (out)
+             38 LOAD_FAST                1 (k)
+             40 STORE_SUBSCR
+             44 JUMP_BACKWARD            9 (to 28)
+
+113     >>   46 END_FOR
+             48 RETURN_CONST             1 (None)
+
+Disassembly of <code object encode at 0x000001EFB870E470, file "modmaker\tracer_modes.py", line 118>:
+118           0 RESUME                   0
+
+120           2 LOAD_FAST                0 (v)
+              4 LOAD_GLOBAL              0 (MODE_FLAG)
+             14 BINARY_SUBSCR
+             18 LOAD_FAST                0 (v)
+             20 LOAD_GLOBAL              2 (COLOUR_A_FLAG)
+             30 BINARY_SUBSCR
+             34 LOAD_FAST                0 (v)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_GLOBAL              6 (COLOUR_B_FLAG)
+             66 CALL                     1
+             74 COPY                     1
+             76 POP_JUMP_IF_TRUE         2 (to 82)
+             78 POP_TOP
+             80 LOAD_CONST               1 ('-')
+        >>   82 LOAD_GLOBAL              9 (NULL + str)
+             92 LOAD_FAST                0 (v)
+             94 LOAD_ATTR                5 (NULL|self + get)
+            114 LOAD_GLOBAL             10 (STROBE_FLAG)
+            124 CALL                     1
+            132 COPY                     1
+            134 POP_JUMP_IF_TRUE         6 (to 148)
+            136 POP_TOP
+            138 LOAD_GLOBAL             12 (STROBE_DEFAULT)
+        >>  148 CALL                     1
+
+121         156 LOAD_GLOBAL              9 (NULL + str)
+            166 LOAD_FAST                1 (base)
+            168 LOAD_CONST               2 (0)
+            170 BINARY_SUBSCR
+            174 CALL                     1
+            182 LOAD_GLOBAL              9 (NULL + str)
+            192 LOAD_FAST                1 (base)
+            194 LOAD_CONST               3 (1)
+            196 BINARY_SUBSCR
+            200 CALL                     1
+
+120         208 BUILD_LIST               6
+            210 STORE_FAST               2 (fields)
+
+122         212 LOAD_GLOBAL             14 (KIND)
+            222 LOAD_GLOBAL             16 (_SEP)
+            232 LOAD_ATTR               19 (NULL|self + join)
+            252 LOAD_FAST                2 (fields)
+            254 CALL                     1
+            262 BUILD_TUPLE              2
+            264 RETURN_VALUE
+
+Disassembly of <code object decode at 0x000001EFB89A4EE0, file "modmaker\tracer_modes.py", line 125>:
+125           0 RESUME                   0
+
+127           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (field)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + split)
+             50 LOAD_GLOBAL              4 (_SEP)
+             60 CALL                     1
+             68 STORE_FAST               1 (parts)
+
+128          70 LOAD_GLOBAL              7 (NULL + len)
+             80 LOAD_FAST                1 (parts)
+             82 CALL                     1
+             90 LOAD_CONST               2 (6)
+             92 COMPARE_OP              55 (!=)
+             96 POP_JUMP_IF_FALSE       11 (to 120)
+
+129          98 LOAD_GLOBAL              9 (NULL + ValueError)
+            108 LOAD_CONST               3 ('not a colour-mode picture request')
+            110 CALL                     1
+            118 RAISE_VARARGS            1
+
+130     >>  120 LOAD_FAST                1 (parts)
+            122 UNPACK_SEQUENCE          6
+            126 STORE_FAST               2 (mode)
+            128 STORE_FAST               3 (a)
+            130 STORE_FAST               4 (b)
+            132 STORE_FAST               5 (count)
+            134 STORE_FAST               6 (kind)
+            136 STORE_FAST               7 (base)
+
+131         138 LOAD_GLOBAL             11 (NULL + clean_mode)
+            148 LOAD_FAST                2 (mode)
+            150 CALL                     1
+            158 POP_JUMP_IF_NONE        27 (to 214)
+            160 LOAD_GLOBAL             13 (NULL + _hex)
+            170 LOAD_FAST                3 (a)
+            172 CALL                     1
+            180 POP_JUMP_IF_NONE        16 (to 214)
+            182 LOAD_FAST                4 (b)
+            184 LOAD_CONST               5 ('-')
+            186 COMPARE_OP              55 (!=)
+            190 POP_JUMP_IF_FALSE       22 (to 236)
+            192 LOAD_GLOBAL             13 (NULL + _hex)
+            202 LOAD_FAST                4 (b)
+            204 CALL                     1
+            212 POP_JUMP_IF_NOT_NONE    11 (to 236)
+
+132     >>  214 LOAD_GLOBAL              9 (NULL + ValueError)
+            224 LOAD_CONST               3 ('not a colour-mode picture request')
+            226 CALL                     1
+            234 RAISE_VARARGS            1
+
+133     >>  236 LOAD_FAST                6 (kind)
+            238 LOAD_CONST               6 (('line', 'wave', 'word', 'wordplain', 'tex'))
+            240 CONTAINS_OP              1
+            242 POP_JUMP_IF_FALSE       15 (to 274)
+
+134         244 LOAD_GLOBAL              9 (NULL + ValueError)
+            254 LOAD_CONST               7 ('a colour mode cannot paint the ')
+            256 LOAD_FAST                6 (kind)
+            258 FORMAT_VALUE             0
+            260 LOAD_CONST               8 (' picture')
+            262 BUILD_STRING             3
+            264 CALL                     1
+            272 RAISE_VARARGS            1
+
+135     >>  274 LOAD_FAST                2 (mode)
+            276 LOAD_FAST                3 (a)
+            278 LOAD_ATTR               15 (NULL|self + upper)
+            298 CALL                     0
+            306 LOAD_FAST                4 (b)
+            308 LOAD_CONST               5 ('-')
+            310 COMPARE_OP              40 (==)
+            314 POP_JUMP_IF_FALSE        2 (to 320)
+            316 LOAD_CONST               4 (None)
+            318 JUMP_FORWARD            15 (to 350)
+        >>  320 LOAD_FAST                4 (b)
+            322 LOAD_ATTR               15 (NULL|self + upper)
+            342 CALL                     0
+        >>  350 LOAD_GLOBAL             17 (NULL + clean_count)
+            360 LOAD_FAST                5 (count)
+            362 CALL                     1
+
+136         370 LOAD_FAST                6 (kind)
+            372 LOAD_FAST                7 (base)
+            374 BUILD_TUPLE              2
+
+135         376 LOAD_CONST               9 (('mode', 'a', 'b', 'count', 'base'))
+            378 BUILD_CONST_KEY_MAP      5
+            380 RETURN_VALUE
+
+Disassembly of <code object _rgb at 0x000001EFB8C560D0, file "modmaker\tracer_modes.py", line 140>:
+140           0 RESUME                   0
+
+141           2 LOAD_GLOBAL              1 (NULL + int)
+             12 LOAD_FAST                0 (h)
+             14 LOAD_CONST               1 (1)
+             16 LOAD_CONST               2 (3)
+             18 BINARY_SLICE
+             20 LOAD_CONST               3 (16)
+             22 CALL                     2
+             30 LOAD_GLOBAL              1 (NULL + int)
+             40 LOAD_FAST                0 (h)
+             42 LOAD_CONST               2 (3)
+             44 LOAD_CONST               4 (5)
+             46 BINARY_SLICE
+             48 LOAD_CONST               3 (16)
+             50 CALL                     2
+             58 LOAD_GLOBAL              1 (NULL + int)
+             68 LOAD_FAST                0 (h)
+             70 LOAD_CONST               4 (5)
+             72 LOAD_CONST               5 (7)
+             74 BINARY_SLICE
+             76 LOAD_CONST               3 (16)
+             78 CALL                     2
+             86 BUILD_TUPLE              3
+             88 RETURN_VALUE
+
+Disassembly of <code object _mix at 0x000001EFB8C3DDF0, file "modmaker\tracer_modes.py", line 144>:
+              0 MAKE_CELL                0 (c0)
+              2 MAKE_CELL                1 (c1)
+              4 MAKE_CELL                2 (t)
+
+144           6 RESUME                   0
+
+145           8 LOAD_GLOBAL              1 (NULL + tuple)
+             18 LOAD_CLOSURE             0 (c0)
+             20 LOAD_CLOSURE             1 (c1)
+             22 LOAD_CLOSURE             2 (t)
+             24 BUILD_TUPLE              3
+             26 LOAD_CONST               1 (<code object <genexpr> at 0x000001EFB8C4C030, file "modmaker\tracer_modes.py", line 145>)
+             28 MAKE_FUNCTION            8 (closure)
+             30 LOAD_GLOBAL              3 (NULL + range)
+             40 LOAD_CONST               2 (3)
+             42 CALL                     1
+             50 GET_ITER
+             52 CALL                     0
+             60 CALL                     1
+             68 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C4C030, file "modmaker\tracer_modes.py", line 145>:
+              0 COPY_FREE_VARS           3
+
+145           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                42 (to 98)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + int)
+             26 LOAD_GLOBAL              3 (NULL + round)
+             36 LOAD_DEREF               2 (c0)
+             38 LOAD_FAST                1 (i)
+             40 BINARY_SUBSCR
+             44 LOAD_DEREF               3 (c1)
+             46 LOAD_FAST                1 (i)
+             48 BINARY_SUBSCR
+             52 LOAD_DEREF               2 (c0)
+             54 LOAD_FAST                1 (i)
+             56 BINARY_SUBSCR
+             60 BINARY_OP               10 (-)
+             64 LOAD_DEREF               4 (t)
+             66 BINARY_OP                5 (*)
+             70 BINARY_OP                0 (+)
+             74 CALL                     1
+             82 CALL                     1
+             90 YIELD_VALUE              1
+             92 RESUME                   1
+             94 POP_TOP
+             96 JUMP_BACKWARD           44 (to 10)
+        >>   98 END_FOR
+            100 RETURN_CONST             0 (None)
+        >>  102 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            104 RERAISE                  1
+ExceptionTable:
+  6 to 100 -> 102 [0] lasti
+
+Disassembly of <code object strobe_weight at 0x000001EFB8D20550, file "modmaker\tracer_modes.py", line 148>:
+148           0 RESUME                   0
+
+151           2 LOAD_CONST               1 (2)
+              4 LOAD_GLOBAL              1 (NULL + clean_count)
+             14 LOAD_FAST                1 (count)
+             16 CALL                     1
+             24 BINARY_OP                5 (*)
+             28 STORE_FAST               2 (n)
+
+152          30 LOAD_GLOBAL              3 (NULL + min)
+             40 LOAD_GLOBAL              5 (NULL + max)
+             50 LOAD_FAST                0 (pos)
+             52 LOAD_CONST               2 (0.0)
+             54 CALL                     2
+             62 LOAD_CONST               3 (1.0)
+             64 CALL                     2
+             72 LOAD_FAST                2 (n)
+             74 BINARY_OP                5 (*)
+             78 STORE_FAST               3 (u)
+
+153          80 LOAD_GLOBAL              3 (NULL + min)
+             90 LOAD_GLOBAL              7 (NULL + int)
+            100 LOAD_FAST                3 (u)
+            102 CALL                     1
+            110 LOAD_FAST                2 (n)
+            112 LOAD_CONST               4 (1)
+            114 BINARY_OP               10 (-)
+            118 CALL                     2
+            126 STORE_FAST               4 (i)
+
+154         128 LOAD_FAST                3 (u)
+            130 LOAD_FAST                4 (i)
+            132 BINARY_OP               10 (-)
+            136 STORE_FAST               5 (f)
+
+155         138 LOAD_FAST                4 (i)
+            140 LOAD_CONST               1 (2)
+            142 BINARY_OP                6 (%)
+            146 LOAD_CONST               5 (0)
+            148 COMPARE_OP              40 (==)
+            152 POP_JUMP_IF_FALSE        2 (to 158)
+            154 LOAD_CONST               2 (0.0)
+            156 JUMP_FORWARD             1 (to 160)
+        >>  158 LOAD_CONST               3 (1.0)
+        >>  160 STORE_FAST               6 (own)
+
+156         162 LOAD_GLOBAL              8 (STROBE_EDGE)
+            172 LOAD_CONST               6 (2.0)
+            174 BINARY_OP               11 (/)
+            178 STORE_FAST               7 (half)
+
+157         180 LOAD_FAST                5 (f)
+            182 LOAD_CONST               3 (1.0)
+            184 LOAD_FAST                7 (half)
+            186 BINARY_OP               10 (-)
+            190 COMPARE_OP              68 (>)
+            194 POP_JUMP_IF_FALSE       37 (to 270)
+            196 LOAD_FAST                4 (i)
+            198 LOAD_FAST                2 (n)
+            200 LOAD_CONST               4 (1)
+            202 BINARY_OP               10 (-)
+            206 COMPARE_OP               2 (<)
+            210 POP_JUMP_IF_FALSE       29 (to 270)
+
+158         212 LOAD_FAST                5 (f)
+            214 LOAD_CONST               3 (1.0)
+            216 LOAD_FAST                7 (half)
+            218 BINARY_OP               10 (-)
+            222 BINARY_OP               10 (-)
+            226 LOAD_GLOBAL              8 (STROBE_EDGE)
+            236 BINARY_OP               11 (/)
+            240 STORE_FAST               8 (t)
+
+159         242 LOAD_FAST                6 (own)
+            244 LOAD_CONST               3 (1.0)
+            246 LOAD_FAST                6 (own)
+            248 BINARY_OP               10 (-)
+            252 LOAD_FAST                6 (own)
+            254 BINARY_OP               10 (-)
+            258 LOAD_FAST                8 (t)
+            260 BINARY_OP                5 (*)
+            264 BINARY_OP                0 (+)
+            268 RETURN_VALUE
+
+160     >>  270 LOAD_FAST                5 (f)
+            272 LOAD_FAST                7 (half)
+            274 COMPARE_OP               2 (<)
+            278 POP_JUMP_IF_FALSE       31 (to 342)
+            280 LOAD_FAST                4 (i)
+            282 LOAD_CONST               5 (0)
+            284 COMPARE_OP              68 (>)
+            288 POP_JUMP_IF_FALSE       26 (to 342)
+
+161         290 LOAD_FAST                7 (half)
+            292 LOAD_FAST                5 (f)
+            294 BINARY_OP               10 (-)
+            298 LOAD_GLOBAL              8 (STROBE_EDGE)
+            308 BINARY_OP               11 (/)
+            312 STORE_FAST               8 (t)
+
+162         314 LOAD_FAST                6 (own)
+            316 LOAD_CONST               3 (1.0)
+            318 LOAD_FAST                6 (own)
+            320 BINARY_OP               10 (-)
+            324 LOAD_FAST                6 (own)
+            326 BINARY_OP               10 (-)
+            330 LOAD_FAST                8 (t)
+            332 BINARY_OP                5 (*)
+            336 BINARY_OP                0 (+)
+            340 RETURN_VALUE
+
+163     >>  342 LOAD_FAST                6 (own)
+            344 RETURN_VALUE
+
+Disassembly of <code object row_paint at 0x000001EFB8D8D030, file "modmaker\tracer_modes.py", line 166>:
+166           0 RESUME                   0
+
+169           2 LOAD_GLOBAL              1 (NULL + min)
+             12 LOAD_GLOBAL              3 (NULL + max)
+             22 LOAD_GLOBAL              5 (NULL + float)
+             32 LOAD_FAST                0 (pos)
+             34 CALL                     1
+             42 LOAD_CONST               1 (0.0)
+             44 CALL                     2
+             52 LOAD_CONST               2 (1.0)
+             54 CALL                     2
+             62 STORE_FAST               0 (pos)
+
+170          64 LOAD_GLOBAL              7 (NULL + _rgb)
+             74 LOAD_FAST                2 (a)
+             76 CALL                     1
+             84 STORE_FAST               5 (ca)
+
+171          86 LOAD_FAST                1 (mode)
+             88 LOAD_CONST               3 ('transition')
+             90 COMPARE_OP              40 (==)
+             94 POP_JUMP_IF_FALSE       32 (to 160)
+
+172          96 LOAD_GLOBAL              9 (NULL + _mix)
+            106 LOAD_FAST                5 (ca)
+            108 LOAD_GLOBAL              7 (NULL + _rgb)
+            118 LOAD_FAST                3 (b)
+            120 COPY                     1
+            122 POP_JUMP_IF_TRUE         6 (to 136)
+            124 POP_TOP
+            126 LOAD_GLOBAL             10 (TRANSITION_END_DEFAULT)
+        >>  136 CALL                     1
+            144 LOAD_FAST                0 (pos)
+            146 CALL                     3
+            154 LOAD_CONST               2 (1.0)
+            156 BUILD_TUPLE              2
+            158 RETURN_VALUE
+
+173     >>  160 LOAD_FAST                1 (mode)
+            162 LOAD_CONST               4 ('strobe')
+            164 COMPARE_OP              40 (==)
+            168 POP_JUMP_IF_FALSE       45 (to 260)
+
+174         170 LOAD_GLOBAL             13 (NULL + strobe_weight)
+            180 LOAD_FAST                0 (pos)
+            182 LOAD_FAST                4 (count)
+            184 CALL                     2
+            192 STORE_FAST               6 (w)
+
+175         194 LOAD_FAST                3 (b)
+            196 POP_JUMP_IF_NOT_NONE     7 (to 212)
+
+176         198 LOAD_FAST                5 (ca)
+            200 LOAD_CONST               2 (1.0)
+            202 LOAD_FAST                6 (w)
+            204 BINARY_OP               10 (-)
+            208 BUILD_TUPLE              2
+            210 RETURN_VALUE
+
+177     >>  212 LOAD_GLOBAL              9 (NULL + _mix)
+            222 LOAD_FAST                5 (ca)
+            224 LOAD_GLOBAL              7 (NULL + _rgb)
+            234 LOAD_FAST                3 (b)
+            236 CALL                     1
+            244 LOAD_FAST                6 (w)
+            246 CALL                     3
+            254 LOAD_CONST               2 (1.0)
+            256 BUILD_TUPLE              2
+            258 RETURN_VALUE
+
+178     >>  260 LOAD_FAST                1 (mode)
+            262 LOAD_CONST               5 ('fade')
+            264 COMPARE_OP              40 (==)
+            268 POP_JUMP_IF_FALSE       14 (to 298)
+
+179         270 LOAD_CONST               6 ((255, 255, 255))
+            272 LOAD_CONST               2 (1.0)
+            274 LOAD_FAST                0 (pos)
+            276 BINARY_OP               10 (-)
+            280 LOAD_GLOBAL             14 (FADE_POWER)
+            290 BINARY_OP                8 (**)
+            294 BUILD_TUPLE              2
+            296 RETURN_VALUE
+
+180     >>  298 LOAD_GLOBAL             17 (NULL + ValueError)
+            308 LOAD_CONST               7 ('unknown colour mode ')
+            310 LOAD_FAST                1 (mode)
+            312 FORMAT_VALUE             0
+            314 BUILD_STRING             2
+            316 CALL                     1
+            324 RAISE_VARARGS            1
+
+Disassembly of <code object paint at 0x000001EFB8D8B980, file "modmaker\tracer_modes.py", line 183>:
+183           0 RESUME                   0
+
+187           2 LOAD_FAST                0 (im)
+              4 LOAD_ATTR                1 (NULL|self + load)
+             24 CALL                     0
+             32 STORE_FAST               7 (px)
+
+188          34 LOAD_FAST                0 (im)
+             36 LOAD_ATTR                2 (height)
+             56 STORE_FAST               8 (h)
+
+189          58 LOAD_GLOBAL              5 (NULL + range)
+             68 LOAD_FAST                8 (h)
+             70 CALL                     1
+             78 GET_ITER
+        >>   80 FOR_ITER               116 (to 316)
+             84 STORE_FAST               9 (y)
+
+190          86 LOAD_GLOBAL              7 (NULL + row_paint)
+             96 PUSH_NULL
+             98 LOAD_FAST                6 (row_pos)
+            100 LOAD_FAST                9 (y)
+            102 LOAD_FAST                8 (h)
+            104 CALL                     2
+            112 LOAD_FAST                1 (mode)
+            114 LOAD_FAST                2 (a)
+            116 LOAD_FAST                3 (b)
+            118 LOAD_FAST                4 (count)
+            120 CALL                     5
+            128 UNPACK_SEQUENCE          2
+            132 UNPACK_SEQUENCE          3
+            136 STORE_FAST              10 (r)
+            138 STORE_FAST              11 (g)
+            140 STORE_FAST              12 (bb)
+            142 STORE_FAST              13 (k)
+
+191         144 LOAD_GLOBAL              5 (NULL + range)
+            154 LOAD_FAST                5 (cell)
+            156 LOAD_CONST               1 (0)
+            158 BINARY_SUBSCR
+            162 LOAD_FAST                5 (cell)
+            164 LOAD_CONST               2 (1)
+            166 BINARY_SUBSCR
+            170 CALL                     2
+            178 GET_ITER
+        >>  180 FOR_ITER                64 (to 312)
+            184 STORE_FAST              14 (x)
+
+192         186 LOAD_FAST                7 (px)
+            188 LOAD_FAST               14 (x)
+            190 LOAD_FAST                9 (y)
+            192 BUILD_TUPLE              2
+            194 BINARY_SUBSCR
+            198 UNPACK_SEQUENCE          4
+            202 STORE_FAST              15 (pr)
+            204 STORE_FAST              16 (pg)
+            206 STORE_FAST              17 (pb)
+            208 STORE_FAST              18 (pa)
+
+193         210 LOAD_FAST               15 (pr)
+            212 LOAD_FAST               10 (r)
+            214 BINARY_OP                5 (*)
+            218 LOAD_CONST               3 (255)
+            220 BINARY_OP                2 (//)
+            224 LOAD_FAST               16 (pg)
+            226 LOAD_FAST               11 (g)
+            228 BINARY_OP                5 (*)
+            232 LOAD_CONST               3 (255)
+            234 BINARY_OP                2 (//)
+            238 LOAD_FAST               17 (pb)
+            240 LOAD_FAST               12 (bb)
+            242 BINARY_OP                5 (*)
+            246 LOAD_CONST               3 (255)
+            248 BINARY_OP                2 (//)
+            252 LOAD_GLOBAL              9 (NULL + int)
+            262 LOAD_GLOBAL             11 (NULL + round)
+            272 LOAD_FAST               18 (pa)
+            274 LOAD_FAST               13 (k)
+            276 BINARY_OP                5 (*)
+            280 CALL                     1
+            288 CALL                     1
+            296 BUILD_TUPLE              4
+            298 LOAD_FAST                7 (px)
+            300 LOAD_FAST               14 (x)
+            302 LOAD_FAST                9 (y)
+            304 BUILD_TUPLE              2
+            306 STORE_SUBSCR
+            310 JUMP_BACKWARD           66 (to 180)
+
+191     >>  312 END_FOR
+            314 JUMP_BACKWARD          118 (to 80)
+
+189     >>  316 END_FOR
+
+194         318 LOAD_FAST                0 (im)
+            320 RETURN_VALUE
+
+Disassembly of <code object _base_picture at 0x000001EFB8D92070, file "modmaker\tracer_modes.py", line 197>:
+197           0 RESUME                   0
+
+199           2 LOAD_FAST                1 (kind)
+              4 LOAD_CONST               1 ('line')
+              6 COMPARE_OP              40 (==)
+             10 POP_JUMP_IF_FALSE       43 (to 98)
+
+200          12 LOAD_GLOBAL              1 (NULL + hasattr)
+             22 LOAD_FAST                0 (tw)
+             24 LOAD_CONST               2 ('render_soft_line')
+             26 CALL                     2
+             34 POP_JUMP_IF_TRUE        11 (to 58)
+
+201          36 LOAD_GLOBAL              3 (NULL + FileNotFoundError)
+             46 LOAD_CONST               3 ('this tracer picture tool has no soft line (update the engine)')
+             48 CALL                     1
+             56 RAISE_VARARGS            1
+
+202     >>   58 LOAD_FAST                0 (tw)
+             60 LOAD_ATTR                5 (NULL|self + render_soft_line)
+             80 LOAD_FAST                3 (root_base)
+             82 CALL                     1
+             90 LOAD_CONST               4 (0)
+             92 BINARY_SUBSCR
+             96 RETURN_VALUE
+
+203     >>   98 LOAD_FAST                1 (kind)
+            100 LOAD_CONST               5 ('wave')
+            102 COMPARE_OP              40 (==)
+            106 POP_JUMP_IF_FALSE       68 (to 244)
+
+204         108 NOP
+
+205         110 LOAD_FAST                2 (field)
+            112 POP_JUMP_IF_FALSE       11 (to 136)
+            114 LOAD_GLOBAL              7 (NULL + float)
+            124 LOAD_FAST                2 (field)
+            126 CALL                     1
+            134 JUMP_FORWARD             1 (to 138)
+        >>  136 LOAD_CONST               6 (None)
+        >>  138 STORE_FAST               4 (t)
+
+208     >>  140 LOAD_FAST                4 (t)
+            142 POP_JUMP_IF_FALSE       17 (to 178)
+            144 LOAD_FAST                0 (tw)
+            146 LOAD_ATTR               11 (NULL|self + render_wave)
+            166 LOAD_FAST                4 (t)
+            168 CALL                     1
+            176 JUMP_FORWARD            15 (to 208)
+        >>  178 LOAD_FAST                0 (tw)
+            180 LOAD_ATTR               11 (NULL|self + render_wave)
+            200 CALL                     0
+        >>  208 STORE_FAST               5 (im)
+
+209         210 LOAD_FAST                0 (tw)
+            212 LOAD_ATTR               13 (NULL|self + taper)
+            232 LOAD_FAST                5 (im)
+            234 CALL                     1
+            242 RETURN_VALUE
+
+210     >>  244 LOAD_FAST                1 (kind)
+            246 LOAD_CONST               7 (('word', 'wordplain'))
+            248 CONTAINS_OP              0
+            250 POP_JUMP_IF_FALSE       81 (to 414)
+
+211         252 LOAD_CONST               4 (0)
+            254 LOAD_CONST               8 (('tracer_ui',))
+            256 IMPORT_NAME              7 (modmaker)
+            258 IMPORT_FROM              8 (tracer_ui)
+            260 STORE_FAST               6 (tracer_ui)
+            262 POP_TOP
+
+212         264 LOAD_FAST                6 (tracer_ui)
+            266 LOAD_ATTR               19 (NULL|self + split_word_field)
+            286 LOAD_FAST                2 (field)
+            288 CALL                     1
+            296 UNPACK_SEQUENCE          3
+            300 STORE_FAST               7 (word)
+            302 STORE_FAST               8 (style)
+            304 STORE_FAST               9 (spacing)
+
+213         306 LOAD_FAST                1 (kind)
+            308 LOAD_CONST               9 ('wordplain')
+            310 COMPARE_OP              40 (==)
+            314 POP_JUMP_IF_FALSE        2 (to 320)
+            316 LOAD_CONST              10 ((0, 0, 0, 0))
+            318 JUMP_FORWARD            11 (to 342)
+        >>  320 LOAD_FAST                0 (tw)
+            322 LOAD_ATTR               20 (BAND)
+        >>  342 STORE_FAST              10 (band)
+
+214         344 LOAD_FAST                0 (tw)
+            346 LOAD_ATTR               13 (NULL|self + taper)
+            366 LOAD_FAST                0 (tw)
+            368 LOAD_ATTR               23 (NULL|self + render_word)
+            388 LOAD_FAST                7 (word)
+            390 LOAD_FAST               10 (band)
+            392 LOAD_FAST                8 (style)
+            394 LOAD_FAST                9 (spacing)
+            396 CALL                     4
+            404 CALL                     1
+            412 RETURN_VALUE
+
+215     >>  414 LOAD_FAST                1 (kind)
+            416 LOAD_CONST              11 ('tex')
+            418 COMPARE_OP              40 (==)
+            422 POP_JUMP_IF_FALSE       67 (to 558)
+
+216         424 LOAD_CONST               4 (0)
+            426 LOAD_CONST              12 (('tracer_textures',))
+            428 IMPORT_NAME              7 (modmaker)
+            430 IMPORT_FROM             12 (tracer_textures)
+            432 STORE_FAST              11 (tracer_textures)
+            434 POP_TOP
+
+217         436 LOAD_FAST               11 (tracer_textures)
+            438 LOAD_ATTR               27 (NULL|self + get)
+            458 LOAD_FAST                2 (field)
+            460 CALL                     1
+            468 STORE_FAST              12 (tex)
+
+218         470 LOAD_FAST               12 (tex)
+            472 POP_JUMP_IF_NOT_NONE    11 (to 496)
+
+219         474 LOAD_GLOBAL             29 (NULL + KeyError)
+            484 LOAD_FAST                2 (field)
+            486 CALL                     1
+            494 RAISE_VARARGS            1
+
+220     >>  496 LOAD_FAST               11 (tracer_textures)
+            498 LOAD_ATTR               31 (NULL|self + _picture)
+            518 LOAD_FAST               12 (tex)
+            520 CALL                     1
+            528 LOAD_ATTR               33 (NULL|self + copy)
+            548 CALL                     0
+            556 RETURN_VALUE
+
+221     >>  558 LOAD_GLOBAL              9 (NULL + ValueError)
+            568 LOAD_CONST              13 ('a colour mode cannot paint the ')
+            570 LOAD_FAST                1 (kind)
+            572 FORMAT_VALUE             0
+            574 LOAD_CONST              14 (' picture')
+            576 BUILD_STRING             3
+            578 CALL                     1
+            586 RAISE_VARARGS            1
+        >>  588 PUSH_EXC_INFO
+
+206         590 LOAD_GLOBAL              8 (ValueError)
+            600 CHECK_EXC_MATCH
+            602 POP_JUMP_IF_FALSE        5 (to 614)
+            604 POP_TOP
+
+207         606 LOAD_CONST               6 (None)
+            608 STORE_FAST               4 (t)
+            610 POP_EXCEPT
+            612 JUMP_BACKWARD          237 (to 140)
+
+206     >>  614 RERAISE                  0
+        >>  616 COPY                     3
+            618 POP_EXCEPT
+            620 RERAISE                  1
+ExceptionTable:
+  110 to 138 -> 588 [0]
+  588 to 608 -> 616 [1] lasti
+  614 to 614 -> 616 [1] lasti
+
+Disassembly of <code object picture_dds at 0x000001EFB89CD750, file "modmaker\tracer_modes.py", line 224>:
+224           0 RESUME                   0
+
+227           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('tracer_ui',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (tracer_ui)
+             10 STORE_FAST               2 (tracer_ui)
+             12 POP_TOP
+
+228          14 LOAD_FAST                2 (tracer_ui)
+             16 LOAD_ATTR                5 (NULL|self + _word_module)
+             36 CALL                     0
+             44 STORE_FAST               3 (tw)
+
+229          46 LOAD_FAST                3 (tw)
+             48 POP_JUMP_IF_NOT_NONE    11 (to 72)
+
+230          50 LOAD_GLOBAL              7 (NULL + FileNotFoundError)
+             60 LOAD_CONST               3 ('tracer picture tool')
+             62 CALL                     1
+             70 RAISE_VARARGS            1
+
+231     >>   72 LOAD_GLOBAL              9 (NULL + decode)
+             82 LOAD_FAST                0 (field)
+             84 CALL                     1
+             92 STORE_FAST               4 (req)
+
+232          94 LOAD_FAST                4 (req)
+             96 LOAD_CONST               4 ('base')
+             98 BINARY_SUBSCR
+            102 UNPACK_SEQUENCE          2
+            106 STORE_FAST               5 (kind)
+            108 STORE_FAST               6 (bfield)
+
+233         110 LOAD_GLOBAL             11 (NULL + _base_picture)
+            120 LOAD_FAST                3 (tw)
+            122 LOAD_FAST                5 (kind)
+            124 LOAD_FAST                6 (bfield)
+            126 LOAD_FAST                1 (base)
+            128 CALL                     4
+            136 STORE_FAST               7 (im)
+
+234         138 LOAD_FAST                5 (kind)
+            140 LOAD_CONST               5 ('line')
+            142 COMPARE_OP              55 (!=)
+            146 POP_JUMP_IF_FALSE       23 (to 194)
+            148 LOAD_FAST                1 (base)
+            150 POP_JUMP_IF_FALSE       21 (to 194)
+
+235         152 LOAD_FAST                3 (tw)
+            154 LOAD_ATTR               13 (NULL|self + _keep_smoke_frames)
+            174 LOAD_FAST                7 (im)
+            176 LOAD_FAST                1 (base)
+            178 CALL                     2
+            186 UNPACK_SEQUENCE          2
+            190 STORE_FAST               7 (im)
+            192 STORE_FAST               8 (_kept)
+
+236     >>  194 LOAD_GLOBAL             15 (NULL + max)
+            204 LOAD_CONST               6 (1)
+            206 LOAD_FAST                7 (im)
+            208 LOAD_ATTR               16 (width)
+            228 LOAD_FAST                3 (tw)
+            230 LOAD_ATTR               18 (W)
+            250 BINARY_OP                2 (//)
+            254 CALL                     2
+            262 STORE_FAST               9 (scale)
+
+237         264 LOAD_GLOBAL             21 (NULL + paint)
+            274 LOAD_FAST                7 (im)
+            276 LOAD_FAST                4 (req)
+            278 LOAD_CONST               7 ('mode')
+            280 BINARY_SUBSCR
+            284 LOAD_FAST                4 (req)
+            286 LOAD_CONST               8 ('a')
+            288 BINARY_SUBSCR
+            292 LOAD_FAST                4 (req)
+            294 LOAD_CONST               9 ('b')
+            296 BINARY_SUBSCR
+            300 LOAD_FAST                4 (req)
+            302 LOAD_CONST              10 ('count')
+            304 BINARY_SUBSCR
+            308 LOAD_FAST                3 (tw)
+            310 LOAD_ATTR               22 (CELL)
+            330 LOAD_CONST               1 (0)
+            332 BINARY_SUBSCR
+            336 LOAD_FAST                9 (scale)
+            338 BINARY_OP                5 (*)
+            342 LOAD_FAST                3 (tw)
+            344 LOAD_ATTR               22 (CELL)
+            364 LOAD_CONST               6 (1)
+            366 BINARY_SUBSCR
+            370 LOAD_FAST                9 (scale)
+            372 BINARY_OP                5 (*)
+            376 BUILD_TUPLE              2
+            378 LOAD_FAST                3 (tw)
+            380 LOAD_ATTR               24 (row_pos)
+            400 CALL                     7
+            408 POP_TOP
+
+238         410 LOAD_FAST                3 (tw)
+            412 LOAD_ATTR               27 (NULL|self + dds_bytes)
+            432 LOAD_FAST                7 (im)
+            434 CALL                     1
+            442 RETURN_VALUE
+
+Disassembly of <code object describe at 0x000001EFB8A965B0, file "modmaker\tracer_modes.py", line 241>:
+241           0 RESUME                   0
+
+243           2 NOP
+
+244           4 LOAD_GLOBAL              1 (NULL + decode)
+             14 LOAD_FAST                0 (field)
+             16 CALL                     1
+             24 STORE_FAST               1 (req)
+
+247          26 LOAD_FAST                1 (req)
+             28 LOAD_CONST               2 ('mode')
+             30 BINARY_SUBSCR
+             34 LOAD_CONST               3 ('transition')
+             36 COMPARE_OP              40 (==)
+             40 POP_JUMP_IF_FALSE       22 (to 86)
+
+248          42 LOAD_CONST               4 ('transition ')
+             44 LOAD_FAST                1 (req)
+             46 LOAD_CONST               5 ('a')
+             48 BINARY_SUBSCR
+             52 FORMAT_VALUE             0
+             54 LOAD_CONST               6 (' -> ')
+             56 LOAD_FAST                1 (req)
+             58 LOAD_CONST               7 ('b')
+             60 BINARY_SUBSCR
+             64 COPY                     1
+             66 POP_JUMP_IF_TRUE         6 (to 80)
+             68 POP_TOP
+             70 LOAD_GLOBAL              4 (TRANSITION_END_DEFAULT)
+        >>   80 FORMAT_VALUE             0
+             82 BUILD_STRING             4
+             84 RETURN_VALUE
+
+249     >>   86 LOAD_FAST                1 (req)
+             88 LOAD_CONST               2 ('mode')
+             90 BINARY_SUBSCR
+             94 LOAD_CONST               8 ('strobe')
+             96 COMPARE_OP              40 (==)
+            100 POP_JUMP_IF_FALSE       24 (to 150)
+
+250         102 LOAD_CONST               9 ('strobe ')
+            104 LOAD_FAST                1 (req)
+            106 LOAD_CONST               5 ('a')
+            108 BINARY_SUBSCR
+            112 FORMAT_VALUE             0
+            114 LOAD_CONST              10 (' / ')
+            116 LOAD_FAST                1 (req)
+            118 LOAD_CONST               7 ('b')
+            120 BINARY_SUBSCR
+            124 COPY                     1
+            126 POP_JUMP_IF_TRUE         2 (to 132)
+            128 POP_TOP
+            130 LOAD_CONST              11 ('gap')
+        >>  132 FORMAT_VALUE             0
+            134 LOAD_CONST              12 (' x')
+            136 LOAD_FAST                1 (req)
+            138 LOAD_CONST              13 ('count')
+            140 BINARY_SUBSCR
+            144 FORMAT_VALUE             0
+            146 BUILD_STRING             6
+            148 RETURN_VALUE
+
+251     >>  150 LOAD_CONST              14 ('fade ')
+            152 LOAD_FAST                1 (req)
+            154 LOAD_CONST               5 ('a')
+            156 BINARY_SUBSCR
+            160 FORMAT_VALUE             0
+            162 BUILD_STRING             2
+            164 RETURN_VALUE
+        >>  166 PUSH_EXC_INFO
+
+245         168 LOAD_GLOBAL              2 (ValueError)
+            178 CHECK_EXC_MATCH
+            180 POP_JUMP_IF_FALSE        3 (to 188)
+            182 POP_TOP
+
+246         184 POP_EXCEPT
+            186 RETURN_CONST             1 ('colour mode')
+
+245     >>  188 RERAISE                  0
+        >>  190 COPY                     3
+            192 POP_EXCEPT
+            194 RERAISE                  1
+ExceptionTable:
+  4 to 24 -> 166 [0]
+  166 to 182 -> 190 [1] lasti
+  188 to 188 -> 190 [1] lasti
+
+======================================================================
+NESTED: _hex
+======================================================================
+ 55           0 RESUME                   0
+
+ 56           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (value)
+             14 LOAD_GLOBAL              2 (str)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE       37 (to 108)
+             34 LOAD_GLOBAL              4 (_HEX)
+             44 LOAD_ATTR                7 (NULL|self + match)
+             64 LOAD_FAST                0 (value)
+             66 CALL                     1
+             74 POP_JUMP_IF_FALSE       16 (to 108)
+             76 LOAD_FAST                0 (value)
+             78 LOAD_ATTR                9 (NULL|self + upper)
+             98 CALL                     0
+            106 RETURN_VALUE
+        >>  108 LOAD_CONST               0 (None)
+            110 RETURN_VALUE
+
+======================================================================
+NESTED: clean_mode
+======================================================================
+ 59           0 RESUME                   0
+
+ 60           2 LOAD_FAST                0 (value)
+              4 LOAD_GLOBAL              0 (MODES)
+             14 CONTAINS_OP              0
+             16 POP_JUMP_IF_FALSE        2 (to 22)
+             18 LOAD_FAST                0 (value)
+             20 RETURN_VALUE
+        >>   22 LOAD_CONST               0 (None)
+             24 RETURN_VALUE
+
+======================================================================
+NESTED: clean_count
+======================================================================
+ 63           0 RESUME                   0
+
+ 65           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (value)
+             14 LOAD_GLOBAL              2 (bool)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        6 (to 46)
+
+ 66          34 LOAD_GLOBAL              4 (STROBE_DEFAULT)
+             44 RETURN_VALUE
+
+ 67     >>   46 NOP
+
+ 68          48 LOAD_GLOBAL              7 (NULL + float)
+             58 LOAD_FAST                0 (value)
+             60 CALL                     1
+             68 STORE_FAST               1 (v)
+
+ 71          70 LOAD_FAST                1 (v)
+             72 LOAD_FAST                1 (v)
+             74 COMPARE_OP              55 (!=)
+             78 POP_JUMP_IF_FALSE        6 (to 92)
+
+ 72          80 LOAD_GLOBAL              4 (STROBE_DEFAULT)
+             90 RETURN_VALUE
+
+ 73     >>   92 LOAD_GLOBAL             13 (NULL + int)
+            102 LOAD_GLOBAL             15 (NULL + round)
+            112 LOAD_GLOBAL             17 (NULL + min)
+            122 LOAD_GLOBAL             19 (NULL + max)
+            132 LOAD_FAST                1 (v)
+            134 LOAD_GLOBAL             20 (STROBE_RANGE)
+            144 LOAD_CONST               1 (0)
+            146 BINARY_SUBSCR
+            150 CALL                     2
+            158 LOAD_GLOBAL             20 (STROBE_RANGE)
+            168 LOAD_CONST               2 (1)
+            170 BINARY_SUBSCR
+            174 CALL                     2
+            182 CALL                     1
+            190 CALL                     1
+            198 RETURN_VALUE
+        >>  200 PUSH_EXC_INFO
+
+ 69         202 LOAD_GLOBAL              8 (TypeError)
+            212 LOAD_GLOBAL             10 (ValueError)
+            222 BUILD_TUPLE              2
+            224 CHECK_EXC_MATCH
+            226 POP_JUMP_IF_FALSE        9 (to 246)
+            228 POP_TOP
+
+ 70         230 LOAD_GLOBAL              4 (STROBE_DEFAULT)
+            240 SWAP                     2
+            242 POP_EXCEPT
+            244 RETURN_VALUE
+
+ 69     >>  246 RERAISE                  0
+        >>  248 COPY                     3
+            250 POP_EXCEPT
+            252 RERAISE                  1
+ExceptionTable:
+  48 to 68 -> 200 [0]
+  200 to 240 -> 248 [1] lasti
+  246 to 246 -> 248 [1] lasti
+
+======================================================================
+NESTED: second_colour
+======================================================================
+ 76           0 RESUME                   0
+
+ 78           2 LOAD_FAST                1 (mode)
+              4 LOAD_CONST               1 ('fade')
+              6 COMPARE_OP              40 (==)
+             10 POP_JUMP_IF_FALSE        1 (to 14)
+
+ 79          12 RETURN_CONST             2 (None)
+
+ 80     >>   14 LOAD_GLOBAL              1 (NULL + _hex)
+             24 LOAD_FAST                0 (ui)
+             26 COPY                     1
+             28 POP_JUMP_IF_TRUE         2 (to 34)
+             30 POP_TOP
+             32 BUILD_MAP                0
+        >>   34 LOAD_ATTR                3 (NULL|self + get)
+             54 LOAD_GLOBAL              4 (COLOUR2)
+             64 CALL                     1
+             72 CALL                     1
+             80 STORE_FAST               2 (got)
+
+ 81          82 LOAD_FAST                2 (got)
+             84 POP_JUMP_IF_FALSE        2 (to 90)
+
+ 82          86 LOAD_FAST                2 (got)
+             88 RETURN_VALUE
+
+ 83     >>   90 LOAD_FAST                1 (mode)
+             92 LOAD_CONST               3 ('transition')
+             94 COMPARE_OP              40 (==)
+             98 POP_JUMP_IF_FALSE        6 (to 112)
+            100 LOAD_GLOBAL              6 (TRANSITION_END_DEFAULT)
+            110 RETURN_VALUE
+        >>  112 LOAD_CONST               2 (None)
+            114 RETURN_VALUE
+
+======================================================================
+NESTED: resolve
+======================================================================
+ 86           0 RESUME                   0
+
+ 89           2 LOAD_GLOBAL              0 (FLAGS)
+             12 GET_ITER
+        >>   14 FOR_ITER                 7 (to 32)
+             18 STORE_FAST               2 (k)
+
+ 90          20 LOAD_CONST               1 (None)
+             22 LOAD_FAST                0 (out)
+             24 LOAD_FAST                2 (k)
+             26 STORE_SUBSCR
+             30 JUMP_BACKWARD            9 (to 14)
+
+ 89     >>   32 END_FOR
+
+ 91          34 LOAD_GLOBAL              3 (NULL + clean_mode)
+             44 LOAD_FAST                0 (out)
+             46 LOAD_ATTR                5 (NULL|self + get)
+             66 LOAD_GLOBAL              6 (MODE)
+             76 CALL                     1
+             84 CALL                     1
+             92 STORE_FAST               3 (mode)
+
+ 92          94 LOAD_GLOBAL              9 (NULL + _hex)
+            104 LOAD_FAST                1 (colour_a)
+            106 CALL                     1
+            114 STORE_FAST               4 (a)
+
+ 93         116 LOAD_FAST                3 (mode)
+            118 POP_JUMP_IF_NONE         2 (to 124)
+            120 LOAD_FAST                4 (a)
+            122 POP_JUMP_IF_NOT_NONE    17 (to 158)
+
+ 94     >>  124 LOAD_GLOBAL             10 (KEYS)
+            134 GET_ITER
+        >>  136 FOR_ITER                 7 (to 154)
+            140 STORE_FAST               2 (k)
+
+ 95         142 LOAD_CONST               1 (None)
+            144 LOAD_FAST                0 (out)
+            146 LOAD_FAST                2 (k)
+            148 STORE_SUBSCR
+            152 JUMP_BACKWARD            9 (to 136)
+
+ 94     >>  154 END_FOR
+
+ 96         156 RETURN_CONST             1 (None)
+
+ 97     >>  158 LOAD_FAST                3 (mode)
+            160 LOAD_FAST                0 (out)
+            162 LOAD_GLOBAL             12 (MODE_FLAG)
+            172 STORE_SUBSCR
+
+ 98         176 LOAD_FAST                4 (a)
+            178 LOAD_FAST                0 (out)
+            180 LOAD_GLOBAL             14 (COLOUR_A_FLAG)
+            190 STORE_SUBSCR
+
+ 99         194 LOAD_FAST                4 (a)
+            196 LOAD_FAST                0 (out)
+            198 LOAD_GLOBAL             16 (SAVED_A)
+            208 STORE_SUBSCR
+
+100         212 LOAD_GLOBAL             19 (NULL + second_colour)
+            222 LOAD_FAST                0 (out)
+            224 LOAD_FAST                3 (mode)
+            226 CALL                     2
+            234 LOAD_FAST                0 (out)
+            236 LOAD_GLOBAL             20 (COLOUR_B_FLAG)
+            246 STORE_SUBSCR
+
+101         250 LOAD_FAST                3 (mode)
+            252 LOAD_CONST               2 ('strobe')
+            254 COMPARE_OP              40 (==)
+            258 POP_JUMP_IF_FALSE       30 (to 320)
+            260 LOAD_GLOBAL             23 (NULL + clean_count)
+            270 LOAD_FAST                0 (out)
+            272 LOAD_ATTR                5 (NULL|self + get)
+            292 LOAD_GLOBAL             24 (STROBE)
+            302 CALL                     1
+            310 CALL                     1
+            318 JUMP_FORWARD             1 (to 322)
+        >>  320 LOAD_CONST               1 (None)
+        >>  322 LOAD_FAST                0 (out)
+            324 LOAD_GLOBAL             26 (STROBE_FLAG)
+            334 STORE_SUBSCR
+
+102         338 LOAD_FAST                3 (mode)
+            340 LOAD_CONST               3 ('fade')
+            342 COMPARE_OP              55 (!=)
+            346 POP_JUMP_IF_FALSE       10 (to 368)
+
+103         348 LOAD_GLOBAL             28 (WHITE)
+            358 LOAD_FAST                0 (out)
+            360 LOAD_CONST               4 ('tracer-color')
+            362 STORE_SUBSCR
+            366 RETURN_CONST             1 (None)
+
+102     >>  368 RETURN_CONST             1 (None)
+
+======================================================================
+NESTED: saved_colour
+======================================================================
+106           0 RESUME                   0
+
+108           2 LOAD_GLOBAL              1 (NULL + clean_mode)
+             12 LOAD_FAST                0 (out)
+             14 LOAD_ATTR                3 (NULL|self + get)
+             34 LOAD_GLOBAL              4 (MODE)
+             44 CALL                     1
+             52 CALL                     1
+             60 POP_JUMP_IF_FALSE       30 (to 122)
+             62 LOAD_GLOBAL              7 (NULL + _hex)
+             72 LOAD_FAST                0 (out)
+             74 LOAD_ATTR                3 (NULL|self + get)
+             94 LOAD_GLOBAL              8 (SAVED_A)
+            104 CALL                     1
+            112 CALL                     1
+            120 RETURN_VALUE
+        >>  122 LOAD_CONST               1 (None)
+            124 RETURN_VALUE
+
+======================================================================
+NESTED: drop
+======================================================================
+111           0 RESUME                   0
+
+113           2 LOAD_GLOBAL              0 (KEYS)
+             12 LOAD_GLOBAL              2 (FLAGS)
+             22 BINARY_OP                0 (+)
+             26 GET_ITER
+        >>   28 FOR_ITER                 7 (to 46)
+             32 STORE_FAST               1 (k)
+
+114          34 LOAD_CONST               1 (None)
+             36 LOAD_FAST                0 (out)
+             38 LOAD_FAST                1 (k)
+             40 STORE_SUBSCR
+             44 JUMP_BACKWARD            9 (to 28)
+
+113     >>   46 END_FOR
+             48 RETURN_CONST             1 (None)
+
+======================================================================
+NESTED: encode
+======================================================================
+118           0 RESUME                   0
+
+120           2 LOAD_FAST                0 (v)
+              4 LOAD_GLOBAL              0 (MODE_FLAG)
+             14 BINARY_SUBSCR
+             18 LOAD_FAST                0 (v)
+             20 LOAD_GLOBAL              2 (COLOUR_A_FLAG)
+             30 BINARY_SUBSCR
+             34 LOAD_FAST                0 (v)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_GLOBAL              6 (COLOUR_B_FLAG)
+             66 CALL                     1
+             74 COPY                     1
+             76 POP_JUMP_IF_TRUE         2 (to 82)
+             78 POP_TOP
+             80 LOAD_CONST               1 ('-')
+        >>   82 LOAD_GLOBAL              9 (NULL + str)
+             92 LOAD_FAST                0 (v)
+             94 LOAD_ATTR                5 (NULL|self + get)
+            114 LOAD_GLOBAL             10 (STROBE_FLAG)
+            124 CALL                     1
+            132 COPY                     1
+            134 POP_JUMP_IF_TRUE         6 (to 148)
+            136 POP_TOP
+            138 LOAD_GLOBAL             12 (STROBE_DEFAULT)
+        >>  148 CALL                     1
+
+121         156 LOAD_GLOBAL              9 (NULL + str)
+            166 LOAD_FAST                1 (base)
+            168 LOAD_CONST               2 (0)
+            170 BINARY_SUBSCR
+            174 CALL                     1
+            182 LOAD_GLOBAL              9 (NULL + str)
+            192 LOAD_FAST                1 (base)
+            194 LOAD_CONST               3 (1)
+            196 BINARY_SUBSCR
+            200 CALL                     1
+
+120         208 BUILD_LIST               6
+            210 STORE_FAST               2 (fields)
+
+122         212 LOAD_GLOBAL             14 (KIND)
+            222 LOAD_GLOBAL             16 (_SEP)
+            232 LOAD_ATTR               19 (NULL|self + join)
+            252 LOAD_FAST                2 (fields)
+            254 CALL                     1
+            262 BUILD_TUPLE              2
+            264 RETURN_VALUE
+
+======================================================================
+NESTED: decode
+======================================================================
+125           0 RESUME                   0
+
+127           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (field)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + split)
+             50 LOAD_GLOBAL              4 (_SEP)
+             60 CALL                     1
+             68 STORE_FAST               1 (parts)
+
+128          70 LOAD_GLOBAL              7 (NULL + len)
+             80 LOAD_FAST                1 (parts)
+             82 CALL                     1
+             90 LOAD_CONST               2 (6)
+             92 COMPARE_OP              55 (!=)
+             96 POP_JUMP_IF_FALSE       11 (to 120)
+
+129          98 LOAD_GLOBAL              9 (NULL + ValueError)
+            108 LOAD_CONST               3 ('not a colour-mode picture request')
+            110 CALL                     1
+            118 RAISE_VARARGS            1
+
+130     >>  120 LOAD_FAST                1 (parts)
+            122 UNPACK_SEQUENCE          6
+            126 STORE_FAST               2 (mode)
+            128 STORE_FAST               3 (a)
+            130 STORE_FAST               4 (b)
+            132 STORE_FAST               5 (count)
+            134 STORE_FAST               6 (kind)
+            136 STORE_FAST               7 (base)
+
+131         138 LOAD_GLOBAL             11 (NULL + clean_mode)
+            148 LOAD_FAST                2 (mode)
+            150 CALL                     1
+            158 POP_JUMP_IF_NONE        27 (to 214)
+            160 LOAD_GLOBAL             13 (NULL + _hex)
+            170 LOAD_FAST                3 (a)
+            172 CALL                     1
+            180 POP_JUMP_IF_NONE        16 (to 214)
+            182 LOAD_FAST                4 (b)
+            184 LOAD_CONST               5 ('-')
+            186 COMPARE_OP              55 (!=)
+            190 POP_JUMP_IF_FALSE       22 (to 236)
+            192 LOAD_GLOBAL             13 (NULL + _hex)
+            202 LOAD_FAST                4 (b)
+            204 CALL                     1
+            212 POP_JUMP_IF_NOT_NONE    11 (to 236)
+
+132     >>  214 LOAD_GLOBAL              9 (NULL + ValueError)
+            224 LOAD_CONST               3 ('not a colour-mode picture request')
+            226 CALL                     1
+            234 RAISE_VARARGS            1
+
+133     >>  236 LOAD_FAST                6 (kind)
+            238 LOAD_CONST               6 (('line', 'wave', 'word', 'wordplain', 'tex'))
+            240 CONTAINS_OP              1
+            242 POP_JUMP_IF_FALSE       15 (to 274)
+
+134         244 LOAD_GLOBAL              9 (NULL + ValueError)
+            254 LOAD_CONST               7 ('a colour mode cannot paint the ')
+            256 LOAD_FAST                6 (kind)
+            258 FORMAT_VALUE             0
+            260 LOAD_CONST               8 (' picture')
+            262 BUILD_STRING             3
+            264 CALL                     1
+            272 RAISE_VARARGS            1
+
+135     >>  274 LOAD_FAST                2 (mode)
+            276 LOAD_FAST                3 (a)
+            278 LOAD_ATTR               15 (NULL|self + upper)
+            298 CALL                     0
+            306 LOAD_FAST                4 (b)
+            308 LOAD_CONST               5 ('-')
+            310 COMPARE_OP              40 (==)
+            314 POP_JUMP_IF_FALSE        2 (to 320)
+            316 LOAD_CONST               4 (None)
+            318 JUMP_FORWARD            15 (to 350)
+        >>  320 LOAD_FAST                4 (b)
+            322 LOAD_ATTR               15 (NULL|self + upper)
+            342 CALL                     0
+        >>  350 LOAD_GLOBAL             17 (NULL + clean_count)
+            360 LOAD_FAST                5 (count)
+            362 CALL                     1
+
+136         370 LOAD_FAST                6 (kind)
+            372 LOAD_FAST                7 (base)
+            374 BUILD_TUPLE              2
+
+135         376 LOAD_CONST               9 (('mode', 'a', 'b', 'count', 'base'))
+            378 BUILD_CONST_KEY_MAP      5
+            380 RETURN_VALUE
+
+======================================================================
+NESTED: _rgb
+======================================================================
+140           0 RESUME                   0
+
+141           2 LOAD_GLOBAL              1 (NULL + int)
+             12 LOAD_FAST                0 (h)
+             14 LOAD_CONST               1 (1)
+             16 LOAD_CONST               2 (3)
+             18 BINARY_SLICE
+             20 LOAD_CONST               3 (16)
+             22 CALL                     2
+             30 LOAD_GLOBAL              1 (NULL + int)
+             40 LOAD_FAST                0 (h)
+             42 LOAD_CONST               2 (3)
+             44 LOAD_CONST               4 (5)
+             46 BINARY_SLICE
+             48 LOAD_CONST               3 (16)
+             50 CALL                     2
+             58 LOAD_GLOBAL              1 (NULL + int)
+             68 LOAD_FAST                0 (h)
+             70 LOAD_CONST               4 (5)
+             72 LOAD_CONST               5 (7)
+             74 BINARY_SLICE
+             76 LOAD_CONST               3 (16)
+             78 CALL                     2
+             86 BUILD_TUPLE              3
+             88 RETURN_VALUE
+
+======================================================================
+NESTED: _mix
+======================================================================
+              0 MAKE_CELL                0 (c0)
+              2 MAKE_CELL                1 (c1)
+              4 MAKE_CELL                2 (t)
+
+144           6 RESUME                   0
+
+145           8 LOAD_GLOBAL              1 (NULL + tuple)
+             18 LOAD_CLOSURE             0 (c0)
+             20 LOAD_CLOSURE             1 (c1)
+             22 LOAD_CLOSURE             2 (t)
+             24 BUILD_TUPLE              3
+             26 LOAD_CONST               1 (<code object <genexpr> at 0x000001EFB8C4C030, file "modmaker\tracer_modes.py", line 145>)
+             28 MAKE_FUNCTION            8 (closure)
+             30 LOAD_GLOBAL              3 (NULL + range)
+             40 LOAD_CONST               2 (3)
+             42 CALL                     1
+             50 GET_ITER
+             52 CALL                     0
+             60 CALL                     1
+             68 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C4C030, file "modmaker\tracer_modes.py", line 145>:
+              0 COPY_FREE_VARS           3
+
+145           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                42 (to 98)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + int)
+             26 LOAD_GLOBAL              3 (NULL + round)
+             36 LOAD_DEREF               2 (c0)
+             38 LOAD_FAST                1 (i)
+             40 BINARY_SUBSCR
+             44 LOAD_DEREF               3 (c1)
+             46 LOAD_FAST                1 (i)
+             48 BINARY_SUBSCR
+             52 LOAD_DEREF               2 (c0)
+             54 LOAD_FAST                1 (i)
+             56 BINARY_SUBSCR
+             60 BINARY_OP               10 (-)
+             64 LOAD_DEREF               4 (t)
+             66 BINARY_OP                5 (*)
+             70 BINARY_OP                0 (+)
+             74 CALL                     1
+             82 CALL                     1
+             90 YIELD_VALUE              1
+             92 RESUME                   1
+             94 POP_TOP
+             96 JUMP_BACKWARD           44 (to 10)
+        >>   98 END_FOR
+            100 RETURN_CONST             0 (None)
+        >>  102 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            104 RERAISE                  1
+ExceptionTable:
+  6 to 100 -> 102 [0] lasti
+
+======================================================================
+NESTED: _mix._mix.<locals>.<genexpr>
+======================================================================
+              0 COPY_FREE_VARS           3
+
+145           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                42 (to 98)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + int)
+             26 LOAD_GLOBAL              3 (NULL + round)
+             36 LOAD_DEREF               2 (c0)
+             38 LOAD_FAST                1 (i)
+             40 BINARY_SUBSCR
+             44 LOAD_DEREF               3 (c1)
+             46 LOAD_FAST                1 (i)
+             48 BINARY_SUBSCR
+             52 LOAD_DEREF               2 (c0)
+             54 LOAD_FAST                1 (i)
+             56 BINARY_SUBSCR
+             60 BINARY_OP               10 (-)
+             64 LOAD_DEREF               4 (t)
+             66 BINARY_OP                5 (*)
+             70 BINARY_OP                0 (+)
+             74 CALL                     1
+             82 CALL                     1
+             90 YIELD_VALUE              1
+             92 RESUME                   1
+             94 POP_TOP
+             96 JUMP_BACKWARD           44 (to 10)
+        >>   98 END_FOR
+            100 RETURN_CONST             0 (None)
+        >>  102 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            104 RERAISE                  1
+ExceptionTable:
+  6 to 100 -> 102 [0] lasti
+
+======================================================================
+NESTED: strobe_weight
+======================================================================
+148           0 RESUME                   0
+
+151           2 LOAD_CONST               1 (2)
+              4 LOAD_GLOBAL              1 (NULL + clean_count)
+             14 LOAD_FAST                1 (count)
+             16 CALL                     1
+             24 BINARY_OP                5 (*)
+             28 STORE_FAST               2 (n)
+
+152          30 LOAD_GLOBAL              3 (NULL + min)
+             40 LOAD_GLOBAL              5 (NULL + max)
+             50 LOAD_FAST                0 (pos)
+             52 LOAD_CONST               2 (0.0)
+             54 CALL                     2
+             62 LOAD_CONST               3 (1.0)
+             64 CALL                     2
+             72 LOAD_FAST                2 (n)
+             74 BINARY_OP                5 (*)
+             78 STORE_FAST               3 (u)
+
+153          80 LOAD_GLOBAL              3 (NULL + min)
+             90 LOAD_GLOBAL              7 (NULL + int)
+            100 LOAD_FAST                3 (u)
+            102 CALL                     1
+            110 LOAD_FAST                2 (n)
+            112 LOAD_CONST               4 (1)
+            114 BINARY_OP               10 (-)
+            118 CALL                     2
+            126 STORE_FAST               4 (i)
+
+154         128 LOAD_FAST                3 (u)
+            130 LOAD_FAST                4 (i)
+            132 BINARY_OP               10 (-)
+            136 STORE_FAST               5 (f)
+
+155         138 LOAD_FAST                4 (i)
+            140 LOAD_CONST               1 (2)
+            142 BINARY_OP                6 (%)
+            146 LOAD_CONST               5 (0)
+            148 COMPARE_OP              40 (==)
+            152 POP_JUMP_IF_FALSE        2 (to 158)
+            154 LOAD_CONST               2 (0.0)
+            156 JUMP_FORWARD             1 (to 160)
+        >>  158 LOAD_CONST               3 (1.0)
+        >>  160 STORE_FAST               6 (own)
+
+156         162 LOAD_GLOBAL              8 (STROBE_EDGE)
+            172 LOAD_CONST               6 (2.0)
+            174 BINARY_OP               11 (/)
+            178 STORE_FAST               7 (half)
+
+157         180 LOAD_FAST                5 (f)
+            182 LOAD_CONST               3 (1.0)
+            184 LOAD_FAST                7 (half)
+            186 BINARY_OP               10 (-)
+            190 COMPARE_OP              68 (>)
+            194 POP_JUMP_IF_FALSE       37 (to 270)
+            196 LOAD_FAST                4 (i)
+            198 LOAD_FAST                2 (n)
+            200 LOAD_CONST               4 (1)
+            202 BINARY_OP               10 (-)
+            206 COMPARE_OP               2 (<)
+            210 POP_JUMP_IF_FALSE       29 (to 270)
+
+158         212 LOAD_FAST                5 (f)
+            214 LOAD_CONST               3 (1.0)
+            216 LOAD_FAST                7 (half)
+            218 BINARY_OP               10 (-)
+            222 BINARY_OP               10 (-)
+            226 LOAD_GLOBAL              8 (STROBE_EDGE)
+            236 BINARY_OP               11 (/)
+            240 STORE_FAST               8 (t)
+
+159         242 LOAD_FAST                6 (own)
+            244 LOAD_CONST               3 (1.0)
+            246 LOAD_FAST                6 (own)
+            248 BINARY_OP               10 (-)
+            252 LOAD_FAST                6 (own)
+            254 BINARY_OP               10 (-)
+            258 LOAD_FAST                8 (t)
+            260 BINARY_OP                5 (*)
+            264 BINARY_OP                0 (+)
+            268 RETURN_VALUE
+
+160     >>  270 LOAD_FAST                5 (f)
+            272 LOAD_FAST                7 (half)
+            274 COMPARE_OP               2 (<)
+            278 POP_JUMP_IF_FALSE       31 (to 342)
+            280 LOAD_FAST                4 (i)
+            282 LOAD_CONST               5 (0)
+            284 COMPARE_OP              68 (>)
+            288 POP_JUMP_IF_FALSE       26 (to 342)
+
+161         290 LOAD_FAST                7 (half)
+            292 LOAD_FAST                5 (f)
+            294 BINARY_OP               10 (-)
+            298 LOAD_GLOBAL              8 (STROBE_EDGE)
+            308 BINARY_OP               11 (/)
+            312 STORE_FAST               8 (t)
+
+162         314 LOAD_FAST                6 (own)
+            316 LOAD_CONST               3 (1.0)
+            318 LOAD_FAST                6 (own)
+            320 BINARY_OP               10 (-)
+            324 LOAD_FAST                6 (own)
+            326 BINARY_OP               10 (-)
+            330 LOAD_FAST                8 (t)
+            332 BINARY_OP                5 (*)
+            336 BINARY_OP                0 (+)
+            340 RETURN_VALUE
+
+163     >>  342 LOAD_FAST                6 (own)
+            344 RETURN_VALUE
+
+======================================================================
+NESTED: row_paint
+======================================================================
+166           0 RESUME                   0
+
+169           2 LOAD_GLOBAL              1 (NULL + min)
+             12 LOAD_GLOBAL              3 (NULL + max)
+             22 LOAD_GLOBAL              5 (NULL + float)
+             32 LOAD_FAST                0 (pos)
+             34 CALL                     1
+             42 LOAD_CONST               1 (0.0)
+             44 CALL                     2
+             52 LOAD_CONST               2 (1.0)
+             54 CALL                     2
+             62 STORE_FAST               0 (pos)
+
+170          64 LOAD_GLOBAL              7 (NULL + _rgb)
+             74 LOAD_FAST                2 (a)
+             76 CALL                     1
+             84 STORE_FAST               5 (ca)
+
+171          86 LOAD_FAST                1 (mode)
+             88 LOAD_CONST               3 ('transition')
+             90 COMPARE_OP              40 (==)
+             94 POP_JUMP_IF_FALSE       32 (to 160)
+
+172          96 LOAD_GLOBAL              9 (NULL + _mix)
+            106 LOAD_FAST                5 (ca)
+            108 LOAD_GLOBAL              7 (NULL + _rgb)
+            118 LOAD_FAST                3 (b)
+            120 COPY                     1
+            122 POP_JUMP_IF_TRUE         6 (to 136)
+            124 POP_TOP
+            126 LOAD_GLOBAL             10 (TRANSITION_END_DEFAULT)
+        >>  136 CALL                     1
+            144 LOAD_FAST                0 (pos)
+            146 CALL                     3
+            154 LOAD_CONST               2 (1.0)
+            156 BUILD_TUPLE              2
+            158 RETURN_VALUE
+
+173     >>  160 LOAD_FAST                1 (mode)
+            162 LOAD_CONST               4 ('strobe')
+            164 COMPARE_OP              40 (==)
+            168 POP_JUMP_IF_FALSE       45 (to 260)
+
+174         170 LOAD_GLOBAL             13 (NULL + strobe_weight)
+            180 LOAD_FAST                0 (pos)
+            182 LOAD_FAST                4 (count)
+            184 CALL                     2
+            192 STORE_FAST               6 (w)
+
+175         194 LOAD_FAST                3 (b)
+            196 POP_JUMP_IF_NOT_NONE     7 (to 212)
+
+176         198 LOAD_FAST                5 (ca)
+            200 LOAD_CONST               2 (1.0)
+            202 LOAD_FAST                6 (w)
+            204 BINARY_OP               10 (-)
+            208 BUILD_TUPLE              2
+            210 RETURN_VALUE
+
+177     >>  212 LOAD_GLOBAL              9 (NULL + _mix)
+            222 LOAD_FAST                5 (ca)
+            224 LOAD_GLOBAL              7 (NULL + _rgb)
+            234 LOAD_FAST                3 (b)
+            236 CALL                     1
+            244 LOAD_FAST                6 (w)
+            246 CALL                     3
+            254 LOAD_CONST               2 (1.0)
+            256 BUILD_TUPLE              2
+            258 RETURN_VALUE
+
+178     >>  260 LOAD_FAST                1 (mode)
+            262 LOAD_CONST               5 ('fade')
+            264 COMPARE_OP              40 (==)
+            268 POP_JUMP_IF_FALSE       14 (to 298)
+
+179         270 LOAD_CONST               6 ((255, 255, 255))
+            272 LOAD_CONST               2 (1.0)
+            274 LOAD_FAST                0 (pos)
+            276 BINARY_OP               10 (-)
+            280 LOAD_GLOBAL             14 (FADE_POWER)
+            290 BINARY_OP                8 (**)
+            294 BUILD_TUPLE              2
+            296 RETURN_VALUE
+
+180     >>  298 LOAD_GLOBAL             17 (NULL + ValueError)
+            308 LOAD_CONST               7 ('unknown colour mode ')
+            310 LOAD_FAST                1 (mode)
+            312 FORMAT_VALUE             0
+            314 BUILD_STRING             2
+            316 CALL                     1
+            324 RAISE_VARARGS            1
+
+======================================================================
+NESTED: paint
+======================================================================
+183           0 RESUME                   0
+
+187           2 LOAD_FAST                0 (im)
+              4 LOAD_ATTR                1 (NULL|self + load)
+             24 CALL                     0
+             32 STORE_FAST               7 (px)
+
+188          34 LOAD_FAST                0 (im)
+             36 LOAD_ATTR                2 (height)
+             56 STORE_FAST               8 (h)
+
+189          58 LOAD_GLOBAL              5 (NULL + range)
+             68 LOAD_FAST                8 (h)
+             70 CALL                     1
+             78 GET_ITER
+        >>   80 FOR_ITER               116 (to 316)
+             84 STORE_FAST               9 (y)
+
+190          86 LOAD_GLOBAL              7 (NULL + row_paint)
+             96 PUSH_NULL
+             98 LOAD_FAST                6 (row_pos)
+            100 LOAD_FAST                9 (y)
+            102 LOAD_FAST                8 (h)
+            104 CALL                     2
+            112 LOAD_FAST                1 (mode)
+            114 LOAD_FAST                2 (a)
+            116 LOAD_FAST                3 (b)
+            118 LOAD_FAST                4 (count)
+            120 CALL                     5
+            128 UNPACK_SEQUENCE          2
+            132 UNPACK_SEQUENCE          3
+            136 STORE_FAST              10 (r)
+            138 STORE_FAST              11 (g)
+            140 STORE_FAST              12 (bb)
+            142 STORE_FAST              13 (k)
+
+191         144 LOAD_GLOBAL              5 (NULL + range)
+            154 LOAD_FAST                5 (cell)
+            156 LOAD_CONST               1 (0)
+            158 BINARY_SUBSCR
+            162 LOAD_FAST                5 (cell)
+            164 LOAD_CONST               2 (1)
+            166 BINARY_SUBSCR
+            170 CALL                     2
+            178 GET_ITER
+        >>  180 FOR_ITER                64 (to 312)
+            184 STORE_FAST              14 (x)
+
+192         186 LOAD_FAST                7 (px)
+            188 LOAD_FAST               14 (x)
+            190 LOAD_FAST                9 (y)
+            192 BUILD_TUPLE              2
+            194 BINARY_SUBSCR
+            198 UNPACK_SEQUENCE          4
+            202 STORE_FAST              15 (pr)
+            204 STORE_FAST              16 (pg)
+            206 STORE_FAST              17 (pb)
+            208 STORE_FAST              18 (pa)
+
+193         210 LOAD_FAST               15 (pr)
+            212 LOAD_FAST               10 (r)
+            214 BINARY_OP                5 (*)
+            218 LOAD_CONST               3 (255)
+            220 BINARY_OP                2 (//)
+            224 LOAD_FAST               16 (pg)
+            226 LOAD_FAST               11 (g)
+            228 BINARY_OP                5 (*)
+            232 LOAD_CONST               3 (255)
+            234 BINARY_OP                2 (//)
+            238 LOAD_FAST               17 (pb)
+            240 LOAD_FAST               12 (bb)
+            242 BINARY_OP                5 (*)
+            246 LOAD_CONST               3 (255)
+            248 BINARY_OP                2 (//)
+            252 LOAD_GLOBAL              9 (NULL + int)
+            262 LOAD_GLOBAL             11 (NULL + round)
+            272 LOAD_FAST               18 (pa)
+            274 LOAD_FAST               13 (k)
+            276 BINARY_OP                5 (*)
+            280 CALL                     1
+            288 CALL                     1
+            296 BUILD_TUPLE              4
+            298 LOAD_FAST                7 (px)
+            300 LOAD_FAST               14 (x)
+            302 LOAD_FAST                9 (y)
+            304 BUILD_TUPLE              2
+            306 STORE_SUBSCR
+            310 JUMP_BACKWARD           66 (to 180)
+
+191     >>  312 END_FOR
+            314 JUMP_BACKWARD          118 (to 80)
+
+189     >>  316 END_FOR
+
+194         318 LOAD_FAST                0 (im)
+            320 RETURN_VALUE
+
+======================================================================
+NESTED: _base_picture
+======================================================================
+197           0 RESUME                   0
+
+199           2 LOAD_FAST                1 (kind)
+              4 LOAD_CONST               1 ('line')
+              6 COMPARE_OP              40 (==)
+             10 POP_JUMP_IF_FALSE       43 (to 98)
+
+200          12 LOAD_GLOBAL              1 (NULL + hasattr)
+             22 LOAD_FAST                0 (tw)
+             24 LOAD_CONST               2 ('render_soft_line')
+             26 CALL                     2
+             34 POP_JUMP_IF_TRUE        11 (to 58)
+
+201          36 LOAD_GLOBAL              3 (NULL + FileNotFoundError)
+             46 LOAD_CONST               3 ('this tracer picture tool has no soft line (update the engine)')
+             48 CALL                     1
+             56 RAISE_VARARGS            1
+
+202     >>   58 LOAD_FAST                0 (tw)
+             60 LOAD_ATTR                5 (NULL|self + render_soft_line)
+             80 LOAD_FAST                3 (root_base)
+             82 CALL                     1
+             90 LOAD_CONST               4 (0)
+             92 BINARY_SUBSCR
+             96 RETURN_VALUE
+
+203     >>   98 LOAD_FAST                1 (kind)
+            100 LOAD_CONST               5 ('wave')
+            102 COMPARE_OP              40 (==)
+            106 POP_JUMP_IF_FALSE       68 (to 244)
+
+204         108 NOP
+
+205         110 LOAD_FAST                2 (field)
+            112 POP_JUMP_IF_FALSE       11 (to 136)
+            114 LOAD_GLOBAL              7 (NULL + float)
+            124 LOAD_FAST                2 (field)
+            126 CALL                     1
+            134 JUMP_FORWARD             1 (to 138)
+        >>  136 LOAD_CONST               6 (None)
+        >>  138 STORE_FAST               4 (t)
+
+208     >>  140 LOAD_FAST                4 (t)
+            142 POP_JUMP_IF_FALSE       17 (to 178)
+            144 LOAD_FAST                0 (tw)
+            146 LOAD_ATTR               11 (NULL|self + render_wave)
+            166 LOAD_FAST                4 (t)
+            168 CALL                     1
+            176 JUMP_FORWARD            15 (to 208)
+        >>  178 LOAD_FAST                0 (tw)
+            180 LOAD_ATTR               11 (NULL|self + render_wave)
+            200 CALL                     0
+        >>  208 STORE_FAST               5 (im)
+
+209         210 LOAD_FAST                0 (tw)
+            212 LOAD_ATTR               13 (NULL|self + taper)
+            232 LOAD_FAST                5 (im)
+            234 CALL                     1
+            242 RETURN_VALUE
+
+210     >>  244 LOAD_FAST                1 (kind)
+            246 LOAD_CONST               7 (('word', 'wordplain'))
+            248 CONTAINS_OP              0
+            250 POP_JUMP_IF_FALSE       81 (to 414)
+
+211         252 LOAD_CONST               4 (0)
+            254 LOAD_CONST               8 (('tracer_ui',))
+            256 IMPORT_NAME              7 (modmaker)
+            258 IMPORT_FROM              8 (tracer_ui)
+            260 STORE_FAST               6 (tracer_ui)
+            262 POP_TOP
+
+212         264 LOAD_FAST                6 (tracer_ui)
+            266 LOAD_ATTR               19 (NULL|self + split_word_field)
+            286 LOAD_FAST                2 (field)
+            288 CALL                     1
+            296 UNPACK_SEQUENCE          3
+            300 STORE_FAST               7 (word)
+            302 STORE_FAST               8 (style)
+            304 STORE_FAST               9 (spacing)
+
+213         306 LOAD_FAST                1 (kind)
+            308 LOAD_CONST               9 ('wordplain')
+            310 COMPARE_OP              40 (==)
+            314 POP_JUMP_IF_FALSE        2 (to 320)
+            316 LOAD_CONST              10 ((0, 0, 0, 0))
+            318 JUMP_FORWARD            11 (to 342)
+        >>  320 LOAD_FAST                0 (tw)
+            322 LOAD_ATTR               20 (BAND)
+        >>  342 STORE_FAST              10 (band)
+
+214         344 LOAD_FAST                0 (tw)
+            346 LOAD_ATTR               13 (NULL|self + taper)
+            366 LOAD_FAST                0 (tw)
+            368 LOAD_ATTR               23 (NULL|self + render_word)
+            388 LOAD_FAST                7 (word)
+            390 LOAD_FAST               10 (band)
+            392 LOAD_FAST                8 (style)
+            394 LOAD_FAST                9 (spacing)
+            396 CALL                     4
+            404 CALL                     1
+            412 RETURN_VALUE
+
+215     >>  414 LOAD_FAST                1 (kind)
+            416 LOAD_CONST              11 ('tex')
+            418 COMPARE_OP              40 (==)
+            422 POP_JUMP_IF_FALSE       67 (to 558)
+
+216         424 LOAD_CONST               4 (0)
+            426 LOAD_CONST              12 (('tracer_textures',))
+            428 IMPORT_NAME              7 (modmaker)
+            430 IMPORT_FROM             12 (tracer_textures)
+            432 STORE_FAST              11 (tracer_textures)
+            434 POP_TOP
+
+217         436 LOAD_FAST               11 (tracer_textures)
+            438 LOAD_ATTR               27 (NULL|self + get)
+            458 LOAD_FAST                2 (field)
+            460 CALL                     1
+            468 STORE_FAST              12 (tex)
+
+218         470 LOAD_FAST               12 (tex)
+            472 POP_JUMP_IF_NOT_NONE    11 (to 496)
+
+219         474 LOAD_GLOBAL             29 (NULL + KeyError)
+            484 LOAD_FAST                2 (field)
+            486 CALL                     1
+            494 RAISE_VARARGS            1
+
+220     >>  496 LOAD_FAST               11 (tracer_textures)
+            498 LOAD_ATTR               31 (NULL|self + _picture)
+            518 LOAD_FAST               12 (tex)
+            520 CALL                     1
+            528 LOAD_ATTR               33 (NULL|self + copy)
+            548 CALL                     0
+            556 RETURN_VALUE
+
+221     >>  558 LOAD_GLOBAL              9 (NULL + ValueError)
+            568 LOAD_CONST              13 ('a colour mode cannot paint the ')
+            570 LOAD_FAST                1 (kind)
+            572 FORMAT_VALUE             0
+            574 LOAD_CONST              14 (' picture')
+            576 BUILD_STRING             3
+            578 CALL                     1
+            586 RAISE_VARARGS            1
+        >>  588 PUSH_EXC_INFO
+
+206         590 LOAD_GLOBAL              8 (ValueError)
+            600 CHECK_EXC_MATCH
+            602 POP_JUMP_IF_FALSE        5 (to 614)
+            604 POP_TOP
+
+207         606 LOAD_CONST               6 (None)
+            608 STORE_FAST               4 (t)
+            610 POP_EXCEPT
+            612 JUMP_BACKWARD          237 (to 140)
+
+206     >>  614 RERAISE                  0
+        >>  616 COPY                     3
+            618 POP_EXCEPT
+            620 RERAISE                  1
+ExceptionTable:
+  110 to 138 -> 588 [0]
+  588 to 608 -> 616 [1] lasti
+  614 to 614 -> 616 [1] lasti
+
+======================================================================
+NESTED: picture_dds
+======================================================================
+224           0 RESUME                   0
+
+227           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('tracer_ui',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (tracer_ui)
+             10 STORE_FAST               2 (tracer_ui)
+             12 POP_TOP
+
+228          14 LOAD_FAST                2 (tracer_ui)
+             16 LOAD_ATTR                5 (NULL|self + _word_module)
+             36 CALL                     0
+             44 STORE_FAST               3 (tw)
+
+229          46 LOAD_FAST                3 (tw)
+             48 POP_JUMP_IF_NOT_NONE    11 (to 72)
+
+230          50 LOAD_GLOBAL              7 (NULL + FileNotFoundError)
+             60 LOAD_CONST               3 ('tracer picture tool')
+             62 CALL                     1
+             70 RAISE_VARARGS            1
+
+231     >>   72 LOAD_GLOBAL              9 (NULL + decode)
+             82 LOAD_FAST                0 (field)
+             84 CALL                     1
+             92 STORE_FAST               4 (req)
+
+232          94 LOAD_FAST                4 (req)
+             96 LOAD_CONST               4 ('base')
+             98 BINARY_SUBSCR
+            102 UNPACK_SEQUENCE          2
+            106 STORE_FAST               5 (kind)
+            108 STORE_FAST               6 (bfield)
+
+233         110 LOAD_GLOBAL             11 (NULL + _base_picture)
+            120 LOAD_FAST                3 (tw)
+            122 LOAD_FAST                5 (kind)
+            124 LOAD_FAST                6 (bfield)
+            126 LOAD_FAST                1 (base)
+            128 CALL                     4
+            136 STORE_FAST               7 (im)
+
+234         138 LOAD_FAST                5 (kind)
+            140 LOAD_CONST               5 ('line')
+            142 COMPARE_OP              55 (!=)
+            146 POP_JUMP_IF_FALSE       23 (to 194)
+            148 LOAD_FAST                1 (base)
+            150 POP_JUMP_IF_FALSE       21 (to 194)
+
+235         152 LOAD_FAST                3 (tw)
+            154 LOAD_ATTR               13 (NULL|self + _keep_smoke_frames)
+            174 LOAD_FAST                7 (im)
+            176 LOAD_FAST                1 (base)
+            178 CALL                     2
+            186 UNPACK_SEQUENCE          2
+            190 STORE_FAST               7 (im)
+            192 STORE_FAST               8 (_kept)
+
+236     >>  194 LOAD_GLOBAL             15 (NULL + max)
+            204 LOAD_CONST               6 (1)
+            206 LOAD_FAST                7 (im)
+            208 LOAD_ATTR               16 (width)
+            228 LOAD_FAST                3 (tw)
+            230 LOAD_ATTR               18 (W)
+            250 BINARY_OP                2 (//)
+            254 CALL                     2
+            262 STORE_FAST               9 (scale)
+
+237         264 LOAD_GLOBAL             21 (NULL + paint)
+            274 LOAD_FAST                7 (im)
+            276 LOAD_FAST                4 (req)
+            278 LOAD_CONST               7 ('mode')
+            280 BINARY_SUBSCR
+            284 LOAD_FAST                4 (req)
+            286 LOAD_CONST               8 ('a')
+            288 BINARY_SUBSCR
+            292 LOAD_FAST                4 (req)
+            294 LOAD_CONST               9 ('b')
+            296 BINARY_SUBSCR
+            300 LOAD_FAST                4 (req)
+            302 LOAD_CONST              10 ('count')
+            304 BINARY_SUBSCR
+            308 LOAD_FAST                3 (tw)
+            310 LOAD_ATTR               22 (CELL)
+            330 LOAD_CONST               1 (0)
+            332 BINARY_SUBSCR
+            336 LOAD_FAST                9 (scale)
+            338 BINARY_OP                5 (*)
+            342 LOAD_FAST                3 (tw)
+            344 LOAD_ATTR               22 (CELL)
+            364 LOAD_CONST               6 (1)
+            366 BINARY_SUBSCR
+            370 LOAD_FAST                9 (scale)
+            372 BINARY_OP                5 (*)
+            376 BUILD_TUPLE              2
+            378 LOAD_FAST                3 (tw)
+            380 LOAD_ATTR               24 (row_pos)
+            400 CALL                     7
+            408 POP_TOP
+
+238         410 LOAD_FAST                3 (tw)
+            412 LOAD_ATTR               27 (NULL|self + dds_bytes)
+            432 LOAD_FAST                7 (im)
+            434 CALL                     1
+            442 RETURN_VALUE
+
+======================================================================
+NESTED: describe
+======================================================================
+241           0 RESUME                   0
+
+243           2 NOP
+
+244           4 LOAD_GLOBAL              1 (NULL + decode)
+             14 LOAD_FAST                0 (field)
+             16 CALL                     1
+             24 STORE_FAST               1 (req)
+
+247          26 LOAD_FAST                1 (req)
+             28 LOAD_CONST               2 ('mode')
+             30 BINARY_SUBSCR
+             34 LOAD_CONST               3 ('transition')
+             36 COMPARE_OP              40 (==)
+             40 POP_JUMP_IF_FALSE       22 (to 86)
+
+248          42 LOAD_CONST               4 ('transition ')
+             44 LOAD_FAST                1 (req)
+             46 LOAD_CONST               5 ('a')
+             48 BINARY_SUBSCR
+             52 FORMAT_VALUE             0
+             54 LOAD_CONST               6 (' -> ')
+             56 LOAD_FAST                1 (req)
+             58 LOAD_CONST               7 ('b')
+             60 BINARY_SUBSCR
+             64 COPY                     1
+             66 POP_JUMP_IF_TRUE         6 (to 80)
+             68 POP_TOP
+             70 LOAD_GLOBAL              4 (TRANSITION_END_DEFAULT)
+        >>   80 FORMAT_VALUE             0
+             82 BUILD_STRING             4
+             84 RETURN_VALUE
+
+249     >>   86 LOAD_FAST                1 (req)
+             88 LOAD_CONST               2 ('mode')
+             90 BINARY_SUBSCR
+             94 LOAD_CONST               8 ('strobe')
+             96 COMPARE_OP              40 (==)
+            100 POP_JUMP_IF_FALSE       24 (to 150)
+
+250         102 LOAD_CONST               9 ('strobe ')
+            104 LOAD_FAST                1 (req)
+            106 LOAD_CONST               5 ('a')
+            108 BINARY_SUBSCR
+            112 FORMAT_VALUE             0
+            114 LOAD_CONST              10 (' / ')
+            116 LOAD_FAST                1 (req)
+            118 LOAD_CONST               7 ('b')
+            120 BINARY_SUBSCR
+            124 COPY                     1
+            126 POP_JUMP_IF_TRUE         2 (to 132)
+            128 POP_TOP
+            130 LOAD_CONST              11 ('gap')
+        >>  132 FORMAT_VALUE             0
+            134 LOAD_CONST              12 (' x')
+            136 LOAD_FAST                1 (req)
+            138 LOAD_CONST              13 ('count')
+            140 BINARY_SUBSCR
+            144 FORMAT_VALUE             0
+            146 BUILD_STRING             6
+            148 RETURN_VALUE
+
+251     >>  150 LOAD_CONST              14 ('fade ')
+            152 LOAD_FAST                1 (req)
+            154 LOAD_CONST               5 ('a')
+            156 BINARY_SUBSCR
+            160 FORMAT_VALUE             0
+            162 BUILD_STRING             2
+            164 RETURN_VALUE
+        >>  166 PUSH_EXC_INFO
+
+245         168 LOAD_GLOBAL              2 (ValueError)
+            178 CHECK_EXC_MATCH
+            180 POP_JUMP_IF_FALSE        3 (to 188)
+            182 POP_TOP
+
+246         184 POP_EXCEPT
+            186 RETURN_CONST             1 ('colour mode')
+
+245     >>  188 RERAISE                  0
+        >>  190 COPY                     3
+            192 POP_EXCEPT
+            194 RERAISE                  1
+ExceptionTable:
+  4 to 24 -> 166 [0]
+  166 to 182 -> 190 [1] lasti
+  188 to 188 -> 190 [1] lasti

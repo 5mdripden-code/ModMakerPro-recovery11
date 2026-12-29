@@ -1,0 +1,66 @@
+{
+  "id": "chrome-skulls",
+  "name": "Chrome Skulls",
+  "version": "1.0.0",
+  "date": "2026-10-22",
+  "kind": "addon-pack (paid, sold on the existing StreamProofed Lemon store)",
+  "status": "MOCKUP / concept only. Not published, no price set.",
+  "blurb": "Rainbow chrome, pink and violet skulls.",
+  "art": "Original procedural art (ModMaker holo-chrome style, own work). No emoji sets, logos or third-party assets.",
+  "colours": {
+    "chrome": "untinted rainbow chrome",
+    "pink": "#FF21D4 baked in",
+    "violet": "#8000FF baked in"
+  },
+  "files": {
+    "atlas": {
+      "path": "packs/chrome-skulls/atlas-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG -> BC7 full mips (~350 KB)",
+      "flipbook": {
+        "columns": 2,
+        "rows": 2,
+        "frames": [
+          "chrome",
+          "pink",
+          "violet",
+          "chrome"
+        ],
+        "mix": "~50% chrome / 25% pink / 25% violet"
+      },
+      "cellBorderPx": 4
+    },
+    "fallback": [
+      {
+        "path": "packs/chrome-skulls/tex256-chrome.png",
+        "share": 0.5
+      },
+      {
+        "path": "packs/chrome-skulls/tex256-pink.png",
+        "share": 0.25
+      },
+      {
+        "path": "packs/chrome-skulls/tex256-violet.png",
+        "share": 0.25
+      }
+    ],
+    "fallbackFormat": "256x256 RGBA PNG each -> BC7 full mips (~87 KB each, ~260 KB for all 3)",
+    "thumb": "packs/chrome-skulls/thumb.png",
+    "previewSprites": "packs/chrome-skulls/preview-sprites.js (page preview only, not shipped in the mod)"
+  },
+  "rule": {
+    "preferred": "ONE camera-facing clone of sp_glitter (NOT sp_sparks: it is velocity-stretched, shards/embers only). Normal alpha blend (not additive). Texture = atlas, flipbook 2x2, RANDOM start frame per particle, frame rate 0 (no frame animation). Tint WHITE (#FFFFFF): colour is baked in.",
+    "fallback": "Three clones of that rule, one pre-coloured 256 texture each, white tint, spawn count split ~50/25/25.",
+    "textureName": "ptfx_sp_chrome_skulls (unique, never a stock name)",
+    "doesNotTouch": [
+      "the sign",
+      "colour-* params",
+      "the current preset",
+      "look-*/shape-* (it is an extra rule, on top)"
+    ]
+  },
+  "budget": "~350 KB (atlas) of gta's ~2 MB added-texture budget"
+}

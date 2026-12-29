@@ -1,0 +1,83 @@
+/* StreamProofed — black & silver brand tokens (rebrand kit, 2026-10-30).
+   Name unchanged: StreamProofed. Dark only. Drop-in: load this file, then the mapping in apply-notes.md.
+   Fonts (both SIL Open Font License 1.1, files in ./fonts with licence text):
+     Display  : Pirata One  — headings / hero only, never body or buttons.  https://fonts.google.com/specimen/Pirata+One
+     UI / body: Inter (variable 100–900)                                      https://fonts.google.com/specimen/Inter
+   WCAG AA contrast (ratio, normal text needs 4.5, large 3.0, UI parts 3.0):
+     | text \ bg | bg #08080a | surface #111115 | raised #1a1a1f | raised-2 #24242a |
+     |---|---|---|---|---|
+     | --sp-text #f4f4f6 | 18.2 | 17.1 | 15.8 | 14.0 |
+     | --sp-text-2 #c4c7ce | 11.8 | 11.1 | 10.2 | 9.1 |
+     | --sp-muted #9a9ea8 | 7.5 | 7.0 | 6.5 | 5.8 |
+     | --sp-dim #868a94 | 5.8 | 5.5 | 5.0 | 4.5 |
+     | --sp-silver-300 #d4d7dd | 13.9 | 13.1 | 12.0 | 10.7 |
+     | --sp-silver-500 #a9adb6 | 8.9 | 8.4 | 7.7 | 6.9 |
+     | --sp-green #3ddc84 | 11.2 | 10.6 | 9.7 | 8.6 |
+     | --sp-danger #ff6b6b | 7.2 | 6.8 | 6.2 | 5.6 |
+     | --sp-warn #ffc861 | 13.0 | 12.3 | 11.3 | 10.1 |
+     green button ink #04120a on #3ddc84: 10.7  on hover #5fe69c: 12.1  on press #27c06d: 8.1
+     silver button ink #0a0a0c on #d4d7dd: 13.7
+     disabled #55585f on bg: 2.8
+     border-hi #4a4c55 vs bg (non-text 3:1): 3.0  focus #e6e8ec vs bg 16.3  focus vs green 1.5
+   Every text token passes AA (4.5:1) on every background token. --sp-disabled is intentionally below (disabled state, exempt).
+   Focus ring is a 2-ring (dark gap + silver), so it stays visible on black AND on the green button. */
+@font-face{font-family:"SP Display";src:url(fonts/PirataOne-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* backgrounds & surfaces */
+  --sp-bg:#08080a;            /* app / page background (logo art sits on pure #000; #08080a hides the seam) */
+  --sp-bg-pure:#000000;       /* behind full-bleed logo art, banners, splash */
+  --sp-surface:#111115;       /* panels, cards */
+  --sp-raised:#1a1a1f;        /* rows, inputs, raised cards */
+  --sp-raised-2:#24242a;      /* hover / selected row */
+  --sp-field:#0d0d10;         /* text inputs, sliders track */
+  --sp-glass:rgba(20,20,24,.62);
+  /* borders */
+  --sp-border:rgba(255,255,255,.09);
+  --sp-border-hi:rgba(255,255,255,.16);
+  --sp-border-solid:#5a5d66;  /* 3.0:1 on bg — use where the edge must be seen (inputs) */
+  /* text */
+  --sp-text:#f4f4f6;          /* primary */
+  --sp-text-2:#c4c7ce;        /* secondary */
+  --sp-muted:#9a9ea8;         /* muted labels, hints */
+  --sp-dim:#868a94;           /* lowest readable text */
+  --sp-disabled:#55585f;
+  /* chrome / silver accents */
+  --sp-silver-100:#f5f6f8;
+  --sp-silver-300:#d4d7dd;    /* main accent: active tab, links, slider thumb */
+  --sp-silver-500:#a9adb6;
+  --sp-silver-700:#6c707a;
+  --sp-silver-900:#3a3c42;
+  --sp-accent:var(--sp-silver-300);
+  --sp-accent-hover:var(--sp-silver-100);
+  --sp-accent-press:var(--sp-silver-500);
+  --sp-accent-ink:#0a0a0c;    /* text on silver fills (13.7:1) */
+  --sp-accent-soft:rgba(212,215,221,.10);
+  --sp-accent-edge:rgba(212,215,221,.42);
+  /* metallic gradients */
+  --sp-grad-chrome:linear-gradient(180deg,#ffffff 0%,#d9dce2 22%,#8d919a 48%,#f1f2f5 54%,#b4b8c0 78%,#6c707a 100%); /* polished chrome: hero text fill, primary silver button */
+  --sp-grad-brushed:linear-gradient(135deg,#2a2b30 0%,#43454c 35%,#24252a 55%,#3a3c42 80%,#1c1d21 100%);           /* brushed steel: header bar, chips */
+  --sp-grad-satin:linear-gradient(180deg,#f7f8fa 0%,#dfe2e7 45%,#c3c7ce 100%);                                          /* satin silver: buttons, pills, highlighted heading words (readable) */
+  --sp-grad-edge:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 50%,transparent);                            /* 1px hairline sheen under headers */
+  --sp-grad-vignette:radial-gradient(1100px 620px at 50% 0%,rgba(140,145,160,.14),transparent 62%);                  /* page backdrop glow */
+  /* success green — ModMaker guided buttons (Next / Create pack) and "ON" states */
+  --sp-green:#3ddc84;
+  --sp-green-hover:#5fe69c;
+  --sp-green-press:#27c06d;
+  --sp-green-ink:#04120a;     /* 10.7:1 on --sp-green */
+  --sp-green-soft:rgba(61,220,132,.12);
+  --sp-green-edge:rgba(61,220,132,.45);
+  /* status */
+  --sp-danger:#ff6b6b; --sp-danger-soft:rgba(255,107,107,.12); --sp-warn:#ffc861;
+  /* focus */
+  --sp-focus:#e6e8ec;
+  --sp-focus-ring:0 0 0 2px var(--sp-bg),0 0 0 4px var(--sp-focus);
+  /* type */
+  --sp-font-display:"SP Display","Pirata One",serif;
+  --sp-font-ui:Inter,system-ui,"Segoe UI",sans-serif;
+  --sp-font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sp-shadow:0 24px 60px rgba(0,0,0,.7);
+}
+.sp-display{font-family:var(--sp-font-display);font-weight:400;letter-spacing:.01em;line-height:1.05}
+.sp-chrome-text{background:var(--sp-grad-chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+:focus-visible{outline:none;box-shadow:var(--sp-focus-ring)}

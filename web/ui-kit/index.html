@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' qrc: file:; img-src 'self' qrc: file: data: blob:; media-src 'self' qrc: file: data: blob:; style-src 'self' qrc: file: 'unsafe-inline'; script-src 'self' qrc: file:; font-src 'self' qrc: file:; connect-src 'self' qrc: file:">
+<title>ModMaker Pro by StreamProofed</title>
+<!-- The loading screen (1.9.2: the chrome emblem in the orange ring). Its front picture + critical CSS first so it paints before anything else.
+     The inline CSS is a build copy of startup/startup-loader.css (the one source; tests/test_startup_loader_1_2_4.py keeps them equal). Do not edit it here. -->
+<link rel="preload" as="image" href="startup/assets/emblem-front.webp" fetchpriority="high">
+<style id="sl-critical">
+/* ModMaker Pro: startup loading screen. 1.9.2 (Jay approved, Dec 27 2026): the chrome SP emblem turns inside the orange ring,
+   light sweeps over it, a warm glow lies behind it. The ring still closes with the progress (1.7.5 direction E).
+   Self-contained so it can be inlined in <head> before any other CSS loads.
+   Root: #sl (first child of <body>). No network fonts, no external requests. Paths are relative to this file (assets/).
+   1.7.6 smooth: the ring + crest progress runs on the COMPOSITOR. Every moving layer is drawn once and then only moved
+   (transform) or faded (opacity) by Web Animations that startup-loader.js starts at first paint, so it keeps playing while
+   the app's scripts, image work and preview start-up hold the main thread (the 1.7.5 100 ms main-thread steps froze for
+   1.5 s on a cold start). Rules: nothing here re-rasters per frame (no animated clip-path, mask, filter, shadow, gradient or
+   stroke); the static values below are progress 0, before the script runs. */
+#sl{
+  --sl-bg:#08080a; --sl-text:#fafafa; --sl-text-2:#c4c4cc; --sl-muted:#a1a1aa; --sl-dim:#71717a;
+  --sl-orange:#f97316; --sl-orange-2:#fb923c; --sl-orange-3:#fdba74;
+  --sl-top:40px;              /* below the frameless title bar (same as the build screen); body.native-frame sets 0 */
+  --sl-fade:.7s;
+  position:fixed;left:0;right:0;bottom:0;top:var(--sl-top);z-index:2147483000;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--sl-text);
+  font:400 14px/1.45 Inter,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(ellipse at 50% 30%,rgba(249,115,22,.10),rgba(5,5,5,0) 55%),var(--sl-bg);
+  user-select:none;-webkit-user-select:none;cursor:default;
+  contain:strict;will-change:opacity   /* own layer, isolated: the app's startup DOM work never repaints the loader and the loader's steps never repaint the app */
+}
+body.native-frame #sl{--sl-top:0px}
+#sl[hidden]{display:none}
+html.sl-lock,html.sl-lock body{overflow:hidden}
+
+/* the wheel: dark track, orange arc that closes with the progress, a breathing outer ring and a warm glow behind the emblem */
+#sl .sl-ring{position:relative;width:min(320px,46vh);aspect-ratio:1;margin-bottom:80px;display:grid;place-items:center;flex:none}
+#sl .sl-wheel{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+#sl .sl-track{fill:none;stroke:#232327;stroke-width:3}
+/* The arc: two static half rings, each turned into view behind a fixed half-window (right half: 0-180 deg, left half: 180-360 deg),
+   plus a round cap at the start and a round head that turns with the progress. Only transform/opacity move. The stage is the ring
+   box plus 8 % so the arc glow is not cut (svg viewBox -16..216 = the ring's 0..200).
+   Crisp stroke (sl-ha/sl-hb): hard windows; the left half overlaps the right one by a sliver at the bottom so their edges never
+   meet on the stroke. Glow (sl-ga/sl-gb, the 1.7.5 6 px drop-shadow as its own blurred ring): soft-edged windows and halves, so
+   the glow is never cut by a straight line (start, bottom seam, head). Masks and blur are static: drawn once. */
+#sl .sl-arcs{position:absolute;inset:-8%;pointer-events:none}
+#sl .sl-ha,#sl .sl-hb,#sl .sl-ga,#sl .sl-gb{position:absolute;inset:0}
+#sl .sl-ha{clip-path:inset(0 0 0 50%)}                       /* window: right half */
+#sl .sl-hb{clip-path:inset(0 49% 0 0)}                       /* window: left half + a sliver over the seam at the bottom */
+#sl .sl-ga{-webkit-mask:linear-gradient(90deg,transparent 48%,#000 52%);mask:linear-gradient(90deg,transparent 48%,#000 52%)}
+#sl .sl-gb{-webkit-mask:linear-gradient(90deg,#000 48%,transparent 52%);mask:linear-gradient(90deg,#000 48%,transparent 52%)}
+#sl .sl-ra,#sl .sl-rb,#sl .sl-gra,#sl .sl-grb,#sl .sl-head{position:absolute;inset:0;will-change:transform,opacity;opacity:0}
+#sl .sl-arcs svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sl .sl-ra svg{clip-path:inset(0 50% 0 0)}                   /* the left half ring: turning it by 0-180 deg fills the right window */
+#sl .sl-rb svg{clip-path:polygon(48% 0,100% 0,100% 100%,50% 100%,50% 50%,48% 50%)}   /* the right half ring (+ a sliver at its start end) */
+#sl .sl-gra svg{filter:blur(3px);-webkit-mask:linear-gradient(90deg,#000 48%,transparent 52%);mask:linear-gradient(90deg,#000 48%,transparent 52%)}
+#sl .sl-grb svg{filter:blur(3px);-webkit-mask:linear-gradient(90deg,transparent 48%,#000 52%);mask:linear-gradient(90deg,transparent 48%,#000 52%)}
+#sl .sl-arc{fill:none;stroke:#fa8229;stroke-width:3.5}   /* one colour (the middle of the 1.7.5 #f97316 -> #fb923c gradient): a gradient would turn with each half and step at the seams */
+#sl .sl-glo{fill:none;stroke:rgba(249,115,22,.75);stroke-width:3.5}
+#sl .sl-cap,#sl .sl-head i{position:absolute;left:50%;top:9.483%;width:1.509%;aspect-ratio:1;border-radius:50%;background:#fa8229;
+  transform:translate(-50%,-50%)}   /* round line ends on the ring (r 94, width 3.5) */
+#sl .sl-cap{will-change:opacity;opacity:0}
+#sl .sl-pulse{position:absolute;inset:-6%;border-radius:50%;border:1px solid rgba(249,115,22,.35);
+  box-shadow:0 0 40px rgba(249,115,22,.16),inset 0 0 50px rgba(249,115,22,.08);animation:sl-pulse 2.8s ease-in-out infinite}
+@keyframes sl-pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.035);opacity:1}}
+/* one soft round light, brightest behind the emblem: it runs out by itself far past the outer ring (no edge anywhere) */
+#sl .sl-glow{position:absolute;inset:-45%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(249,115,22,.4) 0%,rgba(249,115,22,.31) 15%,rgba(249,115,22,.19) 30%,rgba(249,115,22,.1) 45%,rgba(249,115,22,.055) 60%,rgba(249,115,22,.02) 80%,rgba(249,115,22,0) 100%)}
+
+/* the emblem: always chrome. The front picture is there with the first paint; startup-loader.js lays the turn (60 pictures on two
+   sheets) over it once both sheets are read. A sl-pic is a window as big as the emblem, the sheet behind it jumps from picture to
+   picture (transform), and the window fades into the next one while it follows the turn (opacity, scaleX). plus-lighter: the two
+   pictures of a fade add up to a full one, never see-through. */
+#sl .sl-crest{position:relative;width:66.25%;aspect-ratio:1;isolation:isolate}   /* 212 px in the 320 px ring */
+#sl .sl-crest>*,#sl .sl-hold,#sl .sl-pic{position:absolute;inset:0;width:100%;height:100%}
+#sl .sl-turn{isolation:isolate}
+#sl .sl-pic{overflow:hidden;mix-blend-mode:plus-lighter;will-change:transform,opacity}
+#sl .sl-sheet{position:absolute;left:0;top:0;width:600%;height:500%;max-width:none;will-change:transform}
+#sl.sl-spin .sl-front{visibility:hidden}
+/* the light: the same turn in plain white, seen only through a slanted soft window that slides over it; what is behind the window
+   slides back by the same amount, so the light stays on the emblem and never falls on the glow */
+#sl .sl-lit{opacity:.42;filter:brightness(0) invert(1);will-change:transform;transform:translate(-95%,0%);
+  -webkit-mask:linear-gradient(125deg,transparent 38%,#000 50%,transparent 62%);mask:linear-gradient(125deg,transparent 38%,#000 50%,transparent 62%)}
+#sl .sl-hold{will-change:transform;isolation:isolate}
+
+/* the name at the bottom; how far it is, in words for screen readers only */
+#sl .sl-foot{position:absolute;left:0;right:0;bottom:18px;text-align:center}
+#sl .sl-name{font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.01em;color:var(--sl-text)}
+#sl .sl-name .sl-pro{color:var(--sl-orange-2)}
+#sl .sl-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#sl .sl-ver{font-size:12px;color:var(--sl-dim);letter-spacing:.04em}
+
+/* "Taking longer than usual": the orange sign-in card. Its text can be selected and copied. */
+#sl .sl-stall{display:none;flex-direction:column;align-items:center;text-align:center;margin-top:6px;width:min(440px,calc(100vw - 32px));box-sizing:border-box;
+  padding:18px 22px;border-radius:18px;background:linear-gradient(180deg,#17181c,#111214);border:1px solid #2a2b31;
+  box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(249,115,22,.08);position:relative;overflow:hidden}
+#sl .sl-stall::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#f97316,#fb923c 60%,rgba(249,115,22,0))}
+#sl .sl-stall strong{font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--sl-text);margin-bottom:4px}
+#sl .sl-stall p{margin:0;font-size:13px;color:var(--sl-text-2);max-width:360px}
+#sl .sl-stall strong,#sl .sl-stall p{user-select:text;-webkit-user-select:text;cursor:text}
+#sl[data-phase=stalled] .sl-stall{display:flex}
+#sl[data-phase=stalled] .sl-load{display:none}
+#sl[data-phase=stalled] .sl-ring{margin-bottom:24px}
+#sl[data-phase=stalled] .sl-pulse{animation-duration:4.2s}
+#sl .sl-btns{display:flex;gap:10px;margin-top:14px}
+#sl .sl-btns button{font:600 13px/1 Inter,system-ui,"Segoe UI",sans-serif;height:38px;padding:0 20px;border-radius:11px;cursor:pointer;transition:filter .12s,border-color .12s}
+#sl .sl-retry{color:#f4f4f5;background:#18181b;border:1px solid #34343b}
+#sl .sl-retry:hover{border-color:var(--sl-orange);color:#fff}
+#sl .sl-cont{color:#111;background:var(--sl-orange);border:1px solid var(--sl-orange)}
+#sl .sl-cont:hover{filter:brightness(1.08)}
+#sl .sl-btns button:focus-visible{outline:2px solid var(--sl-orange-2);outline-offset:2px}
+
+/* short windows (150 / 200 % scale on a laptop) */
+@media (max-height:560px){
+  #sl .sl-ring{width:min(220px,40vh);margin-bottom:56px}
+  #sl .sl-stall{margin-top:2px;padding:12px 18px 14px}
+  #sl .sl-btns{margin-top:10px}
+  #sl .sl-btns button{height:34px}
+  #sl .sl-foot{bottom:10px}
+  #sl[data-phase=stalled] .sl-foot{display:none}
+  #sl[data-phase=stalled] .sl-ring{width:min(220px,34vh);margin-bottom:12px}  /* room for the stall card at 200 % without touching the title bar */
+}
+
+#sl.is-out{animation:sl-out var(--sl-fade) cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
+@keyframes sl-out{to{opacity:0}}
+
+/* failsafe: if startup-loader.js never runs, the screen hides itself (the app is never hidden forever) */
+#sl:not(.sl-js){animation:sl-out .5s ease 8s forwards}
+
+@media (prefers-reduced-motion:reduce){
+  #sl{--sl-fade:.2s}
+  #sl .sl-pulse{animation:none;opacity:.8}
+}
+html[data-sl-reduced] #sl{--sl-fade:.2s}
+html[data-sl-reduced] #sl .sl-pulse{animation:none;opacity:.8}
+</style>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="export-options.css">
+<link rel="stylesheet" href="export-split.css"><!-- split export: hub, pills, Replaces row -->
+<link rel="stylesheet" href="effect-catalog.css">
+<link rel="stylesheet" href="effects-ui.css"><!-- 1.2.4 (H2) Effects dropdown + presets -->
+<link rel="stylesheet" href="build-progress.css"><!-- 1.30.0 (J) build loading screen -->
+<link rel="stylesheet" href="sky/sky.css"><!-- 1.26.0 Sky tab (Quick sky) -->
+<link rel="stylesheet" href="sky/sky-beta.css"><!-- Sky beta layer tab -->
+<link rel="stylesheet" href="sky/sky-dome.css"><!-- 1.7.6 Sky dome card -->
+<link rel="stylesheet" href="sky/sky-pack.css"><!-- 1.8.1 Sky Graphics Pack (layers in the Sky dome card) -->
+<link rel="stylesheet" href="sky/sky-pattern.css"><!-- 1.7.6 Sky pattern card -->
+<!-- In Qt, app.js loads qrc:///qtwebchannel/qwebchannel.js itself when window.qt exists; in a browser the mock bridge is used. -->
+<link rel="stylesheet" href="config-share.css"><!-- config Share / Import (.mmconfig) -->
+<link rel="stylesheet" href="trial-note.css"><!-- 2-hour trial note -->
+<link rel="stylesheet" href="trial-offer.css"><!-- 1.9.1: the 20% code after the free 2 hours -->
+<link rel="stylesheet" href="export-guide.css"><!-- 1.8.9 the step from the preview to Build -->
+<link rel="stylesheet" href="app-192.css"><!-- 1.9.2 switches, page half -->
+<link rel="stylesheet" href="account-screens.css">
+<link rel="stylesheet" href="discord-manage.css"><!-- claude/181-account-discord -->
+<link rel="stylesheet" href="discord-gate.css"><!-- 1.7.4 required Discord + "2 hours started" screens -->
+<link rel="stylesheet" href="celebrations.css"><!-- 1.9.1 the congratulations card: a new key, the free 2 hours -->
+<link rel="stylesheet" href="discord-avatar.css"><!-- 1.7.6 Discord avatar as the profile picture (size/shape only) -->
+<link rel="stylesheet" href="sprite-fx/sprite-fx.css"><!-- 1.7.6 Sprite animation panel (plug-in, flag spriteFx) -->
+<link rel="stylesheet" href="signin-flow.css"><!-- 1.7.6 Discord sign-in screens (only drawn while license.signInFlow.discordOnly; switch off by default) -->
+<link rel="stylesheet" href="particle-type.css"><!-- Blood FX Particles picker -->
+<link rel="stylesheet" href="particles-v2.css"><!-- particles-save-defaults-20261024: type dropdown, effects grid, export result -->
+<link rel="stylesheet" href="killfx-tab.css">
+<link rel="stylesheet" href="scene-themes.css"><!-- 1.7.4 preview scene themes (themes/) and the 360 sky view -->
+<link rel="stylesheet" href="sky/sky-gameview.css"><!-- 1.7.6 skysim: Sky tab game view HUD -->
+<link rel="stylesheet" href="tracer-look.css"><!-- 1.7 Tracer look: Style, Thickness, Stay, Colour, Smoke, Tracers On/Off -->
+<link rel="stylesheet" href="tracers/muzzle-texswap.css"><!-- 1.8.2 Muzzle flash texture on the Tracers tab (tracers/muzzle-texswap.js) -->
+<link rel="stylesheet" href="brand/tokens.css"><link rel="stylesheet" href="brand/rebrand-override.css"><!-- 1.2.4 black & silver: tokens -->
+<link rel="stylesheet" href="brand/rebrand-v2.css"><!-- 1.2.4 black & silver v2: textured black, silver gradient, side crests, full wordmark -->
+<link rel="stylesheet" href="step-toggle.css"><link rel="stylesheet" href="effect-slot.css"><!-- 1.2.5 test1: step On/Off switches + the single Effects slot (caps.stepToggles) -->
+<link rel="stylesheet" href="bloodfx-builder.css">
+<link rel="stylesheet" href="anim-nametag.css"><link rel="stylesheet" href="tag-flipbook.css"><link rel="stylesheet" href="library-picker.css"><link rel="stylesheet" href="ui-preview.css"><link rel="stylesheet" href="card-layout.css"><link rel="stylesheet" href="lightning-ui.css"><link rel="stylesheet" href="builder-v2.css"><link rel="stylesheet" href="texture-library.css"><link rel="stylesheet" href="bfx-quickwins.css"><link rel="stylesheet" href="colour-modes.css"><!-- 1.3.0 rc3 Blood FX builder (one column); 1.5.2 cards; Lightning and Firework primaries; ?layout=v2 column; 1.5.0 shape picker -->
+<link rel="stylesheet" href="sound/sound-tool.css"><!-- 1.7.6 Sound pack tool (sound/sound-tool.js), scoped to #snd; before l-fixes so l-fixes / reskin / reskin-orange stay the last three -->
+<link rel="stylesheet" href="sound/sound-mysounds.css"><!-- 1.7.6 Sound pack tool: My sounds library (decision 7) -->
+<link rel="stylesheet" href="beta-badge.css"><!-- 1.7.6 shared Beta badge + one-line Beta note (beta-badge.js); one look for every new tool -->
+<link rel="stylesheet" href="trees/trees-tool.css"><!-- 1.7.6 Trees & bushes tool (trees/trees-tool.js), scoped to #trees-tool; before l-fixes so l-fixes / reskin / reskin-orange stay the last three -->
+<link rel="stylesheet" href="texlib/texlib-picker.css"><!-- 1.7.6 texture libraries picker (texlib/texlib-picker.js, scoped to .txl-*); before l-fixes so l-fixes / reskin / reskin-orange stay the last three (1.7.6 integ) -->
+<link rel="stylesheet" href="fps/fps-tool.css"><!-- FPS Optimization tool (fps/fps-tool.js), scoped to #fps-tool; before l-fixes so l-fixes / reskin / reskin-orange stay the last three -->
+<link rel="stylesheet" href="motion-browser.css"><!-- 1.8.7 motion browser: the Movement / Name Tag motion picker (the theme's own colour words; before the reskins, which stay the last colour sheets) -->
+<link rel="stylesheet" href="brand/l-fixes.css"><!-- 1.2.4 (L): silver Next button -->
+<link rel="stylesheet" href="reskin.css"><!-- 1.6.8 graphite / silver reskin -->
+<link rel="stylesheet" href="reskin-orange.css"><!-- 1.7.5 orange reskin (Jay Dec 14): colours, cards and glow only, no layout; last stylesheet -->
+<link rel="stylesheet" href="header-fit.css"><!-- 1.7.5 responsive header: fold steps, applied by header-fit.js only while the header row overflows (no colours) -->
+<link rel="stylesheet" href="clean-look.css"><!-- 1.8.8 clean look (Jay Dec 23): centred labels, flat slimmer buttons; last stylesheet -->
+<!-- WebGL particle sim (opt-in: caps.previewSim). Falls back to the drawn preview above when WebGL or the sim is unavailable. -->
+<!-- 1.23.0 ped preview (INTEGRATE.md order) + optional shooter; mock host + synthetic TEST DATA fixtures for the browser preview only -->
+<script src="preview-retry.js" defer></script>
+<script src="sign-upload.js" defer></script><!-- 1.8.1: a new Name Tag picture shows at once (default motion, replay) -->
+<script src="app.js" defer></script>
+<script src="name-prompt.js" defer></script>
+<script src="recent-ui.js" defer></script>
+<script src="particle-type.js" defer></script><!-- Particles picker (before stepper.js: the stepper moves its box) -->
+<script src="particles-v2.js" defer></script><!-- particles-save-defaults-20261024 (before stepper.js) -->
+<script src="wizard-steps.js" defer></script><!-- the only Blood FX step order -->
+<script src="stepper.js" defer></script>
+<script src="effects-ui.js" defer></script><!-- 1.2.4 (H2) Effects dropdown + presets (after stepper.js: mounts in the Smoke step) -->
+<script src="effect-slot.js" defer></script><script src="step-toggle.js" defer></script><!-- 1.2.5 test1: step On/Off switches + the single Effects slot (caps.stepToggles; contract-delta-steps.json) -->
+<script src="ui-preview.js" defer></script><script src="ui-preview-tag.js" defer></script><script src="motion-descriptions.js" defer></script><script src="motion-browser.js" defer></script><!-- 1.8.7: one motion browser for the Movement menus and the Name Tag; before bloodfx-builder.js and plain-stack.js, which hand it their tables -->
+<script src="bloodfx-builder.js" defer></script><!-- 1.3.0 rc3: Name tag -> Effect 1 -> Effect 2 -> Tracers (On / Off) -> Build pack (off with ?builder=0) -->
+<script src="headshot-fx-data.js" defer></script><script src="bloodfx-fx.js" defer></script><script src="headshot-parity-data.js" defer></script><script src="bloodfx-parity.js" defer></script><!-- rc3 Reverse / Strobe, flagged (modmaker/headshot_fx.py) -->
+<script src="shape-art.js" defer></script><!-- brief flash, palette, curves; starburst and shaded sphere when art is on -->
+<script src="texture-library-data.js" defer></script><!-- texture library v2: the 122 registered textures -->
+<script src="texture-library.js" defer></script><!-- 1.5.0: shape picker on Marbles and Confetti -->
+<script src="bfx-quickwins.js" defer></script><!-- Blood FX quick wins: spark style chips, up to 3 Your PNG per pack (modmaker/bfx_quickwins.py) -->
+<script src="colour-modes-ui.js" defer></script><!-- 1.8.2 Colour Mode row on each Blood FX card (modmaker/color_modes.py) -->
+<script src="shards.js" defer></script><!-- 1.9.3 Shards card (modmaker/shards.py) -->
+<script src="hitmarker.js" defer></script><!-- 1.8.2 Hit Marker card + Flash Punch / Smoke Ring rows (modmaker/hitmarker.py) -->
+<script src="nametag-anchor.js" defer></script><!-- name tag Height / Opacity / Stick to head (modmaker/tag_anchor.py) -->
+<script src="anim-library.js" defer></script><!-- the animated particles that come with the app: their list, and how a tile plays (modmaker/bfx_flipbook_library.py) -->
+<script src="library-picker.js" defer></script><!-- Library: one picker for flat textures, 3D shapes and animations (modmaker/library_picker.py); does nothing unless the host has it on -->
+<script src="marble-3d.js" defer></script><!-- 3D marbles (modmaker/marble_3d.py); draws nothing unless the host has it on -->
+<script src="confetti-3d.js" defer></script><!-- a 3D shape as Confetti's pieces (modmaker/confetti_3d.py); draws nothing unless the host has it on -->
+<script src="nametag-3d.js" defer></script><!-- 3D name tag (modmaker/nametag_3d.py); draws nothing unless the host has it on -->
+<script src="anim-tag-clip.js" defer></script><!-- the customer's own clip as the animated name tag (modmaker/anim_tag_clip.py), off by default -->
+<script src="anim-nametag.js" defer></script><!-- animated name tag: the tile in Confetti's Animation part (modmaker/anim_nametag.py) -->
+<script src="bfx-flipbook.js" defer></script><!-- animated cutouts on Confetti (modmaker/bfx_flipbook.py); draws nothing unless the host has it on -->
+<script src="tag-flipbook.js" defer></script><!-- animated name tag (modmaker/tag_flipbook.py); draws nothing unless the host has it on -->
+<script src="texlib/texlib-catalog.js" defer></script><script src="texlib/texlib-picker.js" defer></script><!-- 1.7.6 texture libraries: one picker per effect (modmaker/texlib) -->
+<script src="plain-stack.js" defer></script><!-- 1.5.0: plain labels in the locked order -->
+<script src="card-layout.js" defer></script><!-- 1.5.2: one card order, add-ons under it (?layout=classic keeps the previous builder) -->
+<script src="lightning-ui.js" defer></script><!-- Primary Lightning and Firework panels (PNG drop, 3 colours, texture picker) -->
+<script src="firework-tag.js" defer></script><!-- 1.8.6: Firework is a Name Tag motion -->
+<script src="builder-v2.js" defer></script><!-- Builder v2 column, only with ?layout=v2 -->
+<script src="failure-next.js" defer></script><!-- 1.7: failures route to their fix (docs/FAILURE-NEXT-STEP.md) -->
+<script src="app-191.js" defer></script><!-- 1.9.1 switches, page half; off unless the host sends caps.app191 -->
+<script src="build-progress.js" defer></script><!-- 1.30.0 (J) build loading screen (caps.buildProgress; contract.json buildProgress) -->
+<script src="motion-presets.js" defer></script><!-- motion presets layered on the look, each with its own sliders -->
+<script src="effects-grid.js" defer></script>
+<script src="export-v2.js" defer></script>
+<script src="config-share.js" defer></script><!-- config Share / Import: header buttons, Share dialog, .mmconfig drop, toasts (caps.configShare) -->
+<script src="license-ui.js" defer></script>
+<script src="trial-note.js" defer></script><!-- 2-hour trial note under Export (no key) -->
+<script src="trial-offer.js" defer></script><!-- 1.9.1: the 20% code after the free 2 hours (after license-ui.js and trial-note.js); draws nothing without one -->
+<script src="export-guide.js" defer></script><!-- 1.8.9 the step from the preview to Build, and what comes after the first pack -->
+<script src="app-192.js" defer></script><!-- 1.9.2 switches, page half; draws nothing unless the host sends caps.app192 -->
+<script src="account-screens.js" defer></script>
+<script src="discord-manage.js" defer></script><!-- claude/181-account-discord: Account tab Switch / Unlink Discord, behind accounts.discordManage (default off) -->
+<script src="signin-flow.js" defer></script><!-- 1.7.6: Discord sign-in screens, behind accounts.discordOnlySignIn (default off). Before discord-gate.js: its first draw asks MMSignInFlow -->
+<script src="discord-gate.js" defer></script><!-- 1.7.4: Discord is required (license.discordGate) + the in-app free 2 hours -->
+<script src="discord-avatar.js" defer></script><!-- 1.7.6 Discord avatar as the profile picture (account.avatar from the host) -->
+<script src="sprite-fx/sprite-anim-data.js" defer></script><script src="sprite-fx/sprite-anim.js" defer></script><script src="sprite-fx/sprite-fx.js" defer></script><script src="sprite-fx/victim-flash.js" defer></script><!-- 1.7.6 Sprite animation: rules (= modmaker/sprite_anim.py), panel; Victim flash panel; each shown only when getPluginInfo() says its flag is on -->
+<script src="install-ui.js" defer></script>
+<script src="blood-conflicts-ui.js" defer></script>
+<script src="export-options-ui.js" defer></script><!-- 1.25.0 Export options (after install-ui.js: wraps its install events while open) -->
+<script src="export-split.js" defer></script><!-- split export (mockups/export-two/): hub inside Export options, Blood FX off switch, pills -->
+<script src="effect-catalog.js" defer></script>
+<script src="setup-ui.js" defer></script>
+<script src="about-ui.js" defer></script>
+<script src="tracers-ui.js" defer></script>
+<script src="tracer-look.js" defer></script><!-- 1.7 Tracer look (builds into the Tracers tab after tracers-ui.js) -->
+<script src="tracers/muzzle-texswap.js" defer></script><!-- 1.8.2 Muzzle flash texture (Stock / presets / Texture Library / Your PNG) in the Muzzle flash section; after texlib-picker.js -->
+<script src="layout-fit.js" defer></script><!-- 1.7.5 Q4 fit at 150 / 200 % scale: slider tick labels thin out, compact preview overlays on a small stage, middle-ellipsis paths -->
+<script src="header-fit.js" defer></script><!-- 1.7.5 responsive header: while the header row overflows, fold it step by step (Help and the account stay in the window) -->
+<script src="preview-sim/real-tracers/realtracers-preview.js" defer></script><!-- real tracers (HANDOFF-TRACERS.md) -->
+<script src="sky/sky-ui.js" defer></script><!-- 1.26.0 Sky tab -->
+<script src="sky/sky-pattern.js" defer></script><!-- 1.7.6 Sky pattern: catalog sky/patterns/, picker, preview + 360 drawing -->
+<script src="sky/sky-elements.js" defer></script><!-- 1.8.2 Sky Elements library: strip of built-in PNGs (sky/elements/catalog.json) above the Graphics Pack diagram; click or drag onto the sky -->
+<script src="sky/sky-distance.js" defer></script><!-- 1.8.8: clouds and Sky colours that look far away (before sky-pack.js and sky-dome.js, which draw with it) -->
+<script src="sky/sky-pack.js" defer></script><!-- 1.8.1 Sky Graphics Pack: layers on the Sky dome, placement diagram (before sky-dome.js, which mounts it) -->
+<script src="sky/sky-dome.js" defer></script><!-- 1.7.6 Sky dome (Beta): one 360 picture over the sky + Always daytime light (ON by default); card under the Cloud Tag save, only when features.json "sky.dome" is live -->
+<script src="sky/sky-real.js" defer></script><!-- real GTA sky textures behind the city -->
+<script src="sky/sky-gradient.js" defer></script><!-- the Sky colours: Top / Middle / Horizon (1.8.6: no presets, no Day / Night) -->
+<script src="sky/sky-beta.js" defer></script>
+<script src="scene-themes.js" defer></script><!-- 1.7.4 preview scene themes (themes/catalog.json + themes/<id>/theme.json) and the 360 sky view --><!-- Sky beta: Bright/Dark base and layer cards -->
+<script src="sky/sky-gameview.js" defer></script><!-- 1.7.6 skysim: the Sky tab shows the 79 deg game view by default (auto-rotate, Hold, drag, 4/8 around, Game view / All around) -->
+<script src="killfx-tab.js" defer></script>
+<script src="beta-badge.js" defer></script><!-- 1.7.6 shared Beta badge + note (MMBeta): Trees, Sound, Hit / Headshot, Tracers -->
+<script src="sound/sound-tool.js" defer></script><!-- 1.7.6 Sound pack tool: the Sound tab, QWebChannel "sound", only when features.json "sound" is live -->
+<script src="sound/sound-mysounds.js" defer></script><!-- 1.7.6 Sound pack tool: My sounds library add-on (decision 7) -->
+<script src="trees/trees-data.js" defer></script><script src="trees/trees-tool.js" defer></script><!-- 1.7.6 Trees & bushes tool: the Trees tab, QWebChannel "trees", only when features.json "trees" is live (kit mock trees/trees-mock.js is loaded on demand) -->
+<script src="fps/fps-tool.js" defer></script><!-- FPS Optimization tool: the FPS tab, QWebChannel "fps"; the tab stays hidden until the host says the tool is on (kit mock fps/fps-mock.js is loaded on demand) -->
+<script src="combo-tab.js" defer></script><!-- 1.3.0 Headshot layers (was Combo Controls tab): design kit v2 inside Blood FX; QWebChannel "combo" -->
+<script src="celebrations.js" defer></script><!-- 1.9.1: confetti on a successful export, fireworks on a new key or trial -->
+<script src="reskin.js" defer></script><!-- 1.6.8 reskin wiring (last deferred script: runs after every kit script) -->
+</head>
+<body>
+<!-- 1.9.2: the chrome emblem turns inside the orange ring. First child of <body> (fades into the editor; not the export build screen #bp) -->
+<div id="sl" role="status" aria-live="polite" aria-label="ModMaker Pro is loading">
+  <div class="sl-ring sl-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100">
+    <div class="sl-pulse"></div><div class="sl-glow"></div>
+    <svg class="sl-wheel" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <circle class="sl-track" cx="100" cy="100" r="94" pathLength="100"/>
+    </svg>
+    <div class="sl-arcs" aria-hidden="true"><div class="sl-ga"><div class="sl-gra"><svg viewBox="-16 -16 232 232" focusable="false"><circle class="sl-glo" cx="100" cy="100" r="94"/></svg></div></div><div class="sl-gb"><div class="sl-grb"><svg viewBox="-16 -16 232 232" focusable="false"><circle class="sl-glo" cx="100" cy="100" r="94"/></svg></div></div><div class="sl-ha"><div class="sl-ra"><svg viewBox="-16 -16 232 232" focusable="false"><circle class="sl-arc" cx="100" cy="100" r="94"/></svg></div></div><div class="sl-hb"><div class="sl-rb"><svg viewBox="-16 -16 232 232" focusable="false"><circle class="sl-arc" cx="100" cy="100" r="94"/></svg></div></div><div class="sl-cap"></div><div class="sl-head"><i></i></div></div>
+    <div class="sl-crest" aria-hidden="true"><img class="sl-front" src="startup/assets/emblem-front.webp" alt="" width="384" height="384" decoding="async"><div class="sl-turn"></div><div class="sl-lit"><div class="sl-hold"></div></div></div>
+  </div>
+  <div class="sl-load sl-said"><div class="sl-status">Loading…</div><div class="sl-pct"></div></div>
+  <div class="sl-stall">
+    <strong>Taking longer than usual</strong>
+    <p>The preview is still loading. You can wait, try again, or open the editor now.</p>
+    <div class="sl-btns"><button type="button" class="sl-retry">Retry</button><button type="button" class="sl-cont">Continue</button></div>
+  </div>
+  <div class="sl-foot">
+    <div class="sl-name">ModMaker <span class="sl-pro">Pro</span></div>
+    <div class="sl-ver">by StreamProofed</div>
+  </div>
+</div>
+<script src="startup/startup-loader.js"></script><!-- not defer: starts the 1.2 s minimum clock at first paint -->
+<!-- the synchronous scripts that used to sit in <head> (same order), moved below the loader so it paints first -->
+<script src="features.js"></script><!-- kit feature flags (presets:false, killfx:false, more:false, sky:true on the PR 51 TEST tip) -->
+<script src="shards-data.js"></script><!-- Shards numbers (generated: python3 -m modmaker.shards) -->
+<script src="headshot-data.js"></script><!-- headshot numbers (generated: python3 -m modmaker.headshot) -->
+<script src="controls.js"></script><!-- every slider's range, step and default (generated from controls.json) -->
+<script src="shapes/shapes-data.js"></script>
+<script src="shapes/particles/designs-data.js"></script><!-- Coins / Cash design textures as data URLs for the preview -->
+<script src="packs/chrome-skulls/preview-sprites.js"></script>
+<script src="engine-limits.js"></script>
+<script src="sprite-fields.js"></script>
+<script src="event-budget.js"></script>
+<script src="sprite-spin-budget.js"></script><!-- turntable / coin-flip max from killfx's 12 size-key budget -->
+<script src="logo-motions.js"></script>
+<script src="motion-map.js"></script><!-- the numbers of motion-map.json, there before motion.js asks -->
+<script src="motion.js"></script><!-- throw distance: numbers live in motion-map.json -->
+<script src="picture-rules.js"></script><!-- My picture count, size and size variety (same numbers as the export) -->
+<script src="visibility.js"></script><!-- glow layers: black adds no light, lifted like the export -->
+<script src="brand/scene-sky.js"></script><!-- 1.2.4 black & silver preview sky (read by preview-scene.js, tracers-ui.js, realtracers-view.js) -->
+<script src="tag-ease.js"></script>
+<script src="brand/bfx3d-crest.js"></script><script src="preview-camera3d.js"></script><!-- Blood FX 3D scene: camera maths + sky/ground backdrop (read by preview-scene.js) -->
+<script src="preview-scene.js"></script>
+<script src="preview-sim/base-rules.js"></script>
+<script src="preview-sim/resolve.js"></script>
+<script src="control-map-data.js"></script><!-- modmaker/control_map.py: the sim's live patch and velocity model -->
+<script src="preview-sim/sim.js"></script>
+<script src="preview-sim/colour-shift.js"></script><!-- Blood FX colour shift (Pulse dark / Theme ramp): the export's colour keys -->
+<script src="preview-sim/sign-sprite.js"></script>
+<script src="preview-sim/textures.js"></script>
+<script src="preview-sim/render-gl.js"></script>
+<script src="preview-sim/preview-sim.js"></script>
+<script src="preview-sim/quickwins-sim.js"></script><!-- Blood FX quick wins in the page's sim (mirror of modmaker/bfx_quickwins.py) -->
+<script src="preview-sim/colour-modes.js"></script><!-- 1.8.2 Colour Mode (Pulse / Cycle / Shift / Strobe) in the page's sim (mirror of modmaker/color_modes.py) -->
+<script src="preview-sim/shards-sim.js"></script><!-- 1.9.3 Shards in the page's sim (mirror of modmaker/shards.py) -->
+<script src="preview-sim/hitmarker-sim.js"></script><!-- 1.8.2 Hit Marker in the page's sim (mirror of modmaker/hitmarker.py) -->
+<script src="preview-sim/nametag-sim.js"></script><!-- name tag Height / Opacity / Stick in the page's sim (mirror of modmaker/tag_anchor.py) -->
+<script src="preview-sim/marble3d-sim.js"></script><!-- 3D marbles in the page's sim (mirror of modmaker/marble_3d.py) -->
+<script src="preview-sim/confetti3d-sim.js"></script><!-- a 3D shape as Confetti's pieces in the page's sim (mirror of modmaker/confetti_3d.py), asked by the next one -->
+<script src="preview-sim/fx-flipbook-sim.js"></script><!-- animated Smoke and Flash in the page's sim (mirror of modmaker/fx_flipbook.py) -->
+<script src="preview-sim/bfx-flipbook-sim.js"></script><!-- animated cutouts in the page's sim (mirror of modmaker/bfx_flipbook.py) -->
+<script src="preview-sim/tag-flipbook-sim.js"></script><!-- animated name tag in the page's sim (mirror of modmaker/tag_flipbook.py) -->
+<script src="preview-sim/nametag3d-sim.js"></script><!-- 3D name tag in the page's sim (mirror of modmaker/nametag_3d.py) -->
+<script src="preview-sim/ped/glb.js"></script>
+<script src="preview-sim/ped/ped-model.js"></script>
+<script src="preview-sim/ped/ped-view.js"></script>
+<script src="preview-sim/ped/ped-gl.js"></script>
+<script src="preview-sim/word-tracer-sim.js"></script><!-- 1.7.6 word tracer: the export's own word picture for the previews -->
+<script src="preview-sim/tracer-look-sim.js"></script>
+<script src="preview-sim/ped/ped-shoot.js"></script>
+<script src="preview-sim/ped/ped-preview.js"></script>
+<script src="preview-sim/real-fx/realfx-model.js"></script>
+<script src="preview-sim/real-fx/realfx-preview.js"></script>
+<script src="preview-sim/real-tracers/realtracers-model.js"></script>
+<script src="preview-sim/real-tracers/realtracers-view.js"></script>
+<script src="preview-rig-aim.js"></script><!-- 1.7.6: the shooter rig camera looks at the victim (read by preview-shooter.js and preview-sim.js) -->
+<script src="preview-shooter.js"></script>
+<script src="mock-assets.js"></script>
+<script src="mock-themed-presets.js"></script><!-- 1.25.0 themed built-ins (mock data; the host ships its own list) -->
+<script src="mock-bridge.js"></script>
+<script src="tracer-fields.js"></script>
+<script src="feature-registry.js"></script><!-- mock copy of modmaker/features.json -->
+<script src="mock-bridge-ext.js"></script>
+<script src="texlib/texlib-mock.js"></script>
+<script src="preview-sim/ped/ped-mock-bridge.js"></script>
+<script src="preview-sim/ped/fixtures/test-ped.glb.js"></script>
+<script src="preview-sim/ped/fixtures/test-pistol.glb.js"></script>
+<script src="mock-ped.js"></script>
+<script src="preview-sim/real-fx/fixtures/test-effects.js"></script>
+<script src="preview-sim/real-fx/realfx-mock-bridge.js"></script>
+<script src="mock-realfx.js"></script>
+<script src="preview-sim/real-tracers/fixtures/test-tracers.js"></script>
+<script src="preview-sim/real-tracers/realtracers-mock-bridge.js"></script>
+<script src="mock-recent.js"></script>
+<script src="sky/sky-render.js"></script><!-- 1.26.0 Sky: drawn sky preview (procedural, our own art) -->
+<script src="sky/mock-sky.js"></script><!-- 1.26.0 Sky: SkyBridge mock (example data only) -->
+<script src="mock-config.js"></script><!-- config Share / Import: mock host (?config=1; example data only) -->
+<script src="mock-trial.js"></script><!-- 2-hour trial: mock host (?trial=running|ended; example data only) -->
+<script src="mock-discord-gate.js"></script><!-- 1.7.4 required Discord: mock host (?dgate=link|signin|checking|offline, ?dtrial=...; example data only) -->
+<script src="mock-signin-flow.js"></script><!-- 1.7.6 Discord sign-in screens: mock host (?sflow=...; example data only, does nothing without it) -->
+<script src="mock-discord-avatar.js"></script><!-- 1.7.6 Discord picture: mock host (?davatar=pic|none|broken|unlinked; example data only) -->
+<script src="sprite-fx/art/catalog.js"></script><script src="sprite-fx/mock-sprite-fx.js"></script><!-- 1.7.6 Sprite animation: mock host (?sprite=1, ?spriteart=<id>, ?spriteon=1; example data only) -->
+<script src="mock-tag-flipbook.js"></script><!-- 1.8.7 animated name tag: mock host (?tagfb=1; example data only) -->
+<script src="mock-marble-3d.js"></script><!-- 3D marbles: mock host (?m3d=1; example data only) -->
+<script src="mock-nametag-3d.js"></script><!-- 3D name tag: mock host (?n3d=1; example data only) -->
+<script src="mock-bfx-flipbook.js"></script><!-- 1.8.9 animated cutouts: mock host (?bfxfb=1; example data only) -->
+<script src="mock-anim-nametag.js"></script><!-- 1.8.9 animated name tag: mock host (?animtag=1 with bfxfb=1; example data only) -->
+<script src="mock-library-picker.js"></script><!-- Library: mock host (?libpick=1; example data only) -->
+<script src="mock-particles.js"></script><!-- Particles picker mock (?shapes=0 turns textures off) -->
+<script src="mock-v2.js"></script><!-- particles-save-defaults-20261024 mock host (example data) -->
+<script src="mock-export-progress.js"></script><!-- 1.2.4 (G) mock onExportProgress (no UI listens yet) -->
+<script src="mock-effects.js"></script><!-- 1.2.4 (H2) mock Effects dropdown host (example data) -->
+<script src="mock-build.js"></script><!-- 1.30.0 (J) mock build host (example data; ?buildfail=pack, ?buildhold=particles, ?build=0) -->
+<script src="mock-startup.js"></script><!-- 1.2.4 test4 mock startup host (?startup=0|slow|hold; example data only) -->
+<script src="drop-zones.js"></script>
+<script src="export-kind.js"></script>
+<script src="export-press.js"></script><!-- 1.8.9 export.press: every press of Build, before any check (modmaker/export_press.py) -->
+<div class="win" id="app"><div class="sp-crests" aria-hidden="true"><i class="l"></i><i class="r"></i></div>
+
+<!-- ===== Title bar (frameless window). Add class "native-frame" to <body> to hide it. ===== -->
+<div class="tb" id="titlebar">
+  <img src="brand/sp-icon-32.png" alt=""><span id="win-title">ModMaker Pro by StreamProofed</span>
+  <span class="drag" id="titlebar-drag"></span>
+  <span class="ctl"><button id="btn-win-min" aria-label="Minimise">&#8212;</button><button id="btn-win-max" aria-label="Maximise">&#9633;</button><button id="btn-win-close" class="close" aria-label="Close">&#10005;</button></span>
+</div>
+
+<!-- ===== Header ===== -->
+<div class="hd">
+  <img class="logo-wm" src="brand/logos/streamproofed-wordmark-header-h126.png" alt="StreamProofed" width="137" height="44"><span class="hd-div" aria-hidden="true"></span><span class="name" id="app-name">ModMaker<span class="pro" aria-label=" Pro">Pro</span></span><span class="by">by StreamProofed</span>
+  <button class="proj" id="pack-name" aria-haspopup="dialog"><span id="pack-name-text">STREAMPROOFED</span><span class="ex" id="pack-name-tag">example</span><i data-ic="chevd" data-s="15"></i></button>
+  <button class="ib icon" id="btn-undo" aria-label="Undo" data-tip="Undo" disabled><i data-ic="undo" data-s="16"></i></button>
+  <span class="sp"></span>
+  <!-- Batch 1 A7: always-visible one-click update on the home screen while an update is available (the banner below can be dismissed with Later; this button stays). -->
+  <button class="btn sm primary hd-upd" id="btn-hd-update" hidden><i data-ic="download" data-s="14"></i><span id="btn-hd-update-text">Update now</span></button>
+  <button class="lic" id="lic-chip" aria-haspopup="dialog" hidden><i data-ic="key" data-s="14"></i><span id="lic-chip-text">Free preview</span></button>
+  <button class="ib outline" id="btn-presets" aria-haspopup="menu" aria-label="Presets" data-tip="Presets"><i data-ic="open" data-s="16"></i>Presets</button>
+  <button class="ib outline" id="btn-save" aria-haspopup="dialog" aria-label="Save" data-tip="Save"><i data-ic="save" data-s="16"></i>Save</button>
+  <button class="ib" id="btn-help" aria-label="Help" data-tip="Help"><i data-ic="help" data-s="16"></i>Help</button>
+  <button class="lic acct" id="acct-chip" aria-haspopup="dialog" hidden><i data-ic="user" data-s="14"></i><span id="acct-chip-text"></span></button>
+</div>
+
+<!-- ===== Top tabs. Sky and Kill FX stay Coming soon until their flags are on. Trees is on in 1.7.6 (features.json "trees" live): trees/trees-tool.js shows the tool and puts the shared Beta badge on the tab in place of Soon. Sound is on in 1.7.6 the same way (features.json "sound" live, Beta): sound/sound-tool.js. ===== -->
+<div class="mt" id="modtype-tabs" role="tablist" aria-label="Mod type">
+  <button role="tab" class="on" id="modtab-bloodfx" data-mod="bloodfx" aria-selected="true" aria-controls="panel"><i data-ic="drop" data-s="15"></i>Blood FX</button>
+  <button role="tab" id="modtab-tracers" data-mod="tracers" aria-selected="false" aria-controls="panel"><i data-ic="tracer" data-s="15"></i>Tracers<span class="new" id="modtab-tracers-new">New</span></button>
+  <button role="tab" id="modtab-sky" data-mod="sky" aria-selected="false" aria-controls="panel"><i data-ic="sky" data-s="15"></i>Sky<span class="soon" id="modtab-sky-soon">Soon</span><span class="beta" id="modtab-sky-beta" hidden>Beta</span></button>
+  <button role="tab" id="modtab-killfx" data-mod="killfx" aria-selected="false" aria-controls="panel"><i data-ic="target" data-s="15"></i>Kill FX<span class="new" id="modtab-killfx-new" hidden>New</span><span class="soon" id="modtab-killfx-soon">Soon</span></button>
+  <button role="tab" id="modtab-sound" data-mod="sound" aria-selected="false" aria-controls="panel"><i data-ic="sound" data-s="15"></i>Sound<span class="soon">Soon</span></button>
+  <button role="tab" id="modtab-trees" data-mod="trees" aria-selected="false" aria-controls="panel"><i data-ic="tree" data-s="15"></i>Trees<span class="soon" id="modtab-trees-soon">Soon</span></button>
+  <button role="tab" id="modtab-fps" data-mod="fps" aria-selected="false" aria-controls="panel" hidden><i data-ic="game" data-s="15"></i>FPS</button>
+  <button id="btn-all-effects" class="eg-open" aria-haspopup="dialog" aria-controls="dlg-effects"><i data-ic="shapes" data-s="15"></i>All effects</button>
+  <span class="mt-sub" id="modtype-desc">Kill effect packs for FiveM: smoke, sparks, sign and blood colour</span>
+  <div class="xg" id="export-guide" role="status" hidden></div><!-- 1.8.9 the step from the preview to Build (export-guide.js) -->
+</div>
+
+<div class="main">
+  <!-- ===== Preview ===== -->
+  <div class="card pv">
+    <div class="stage" id="preview-stage">
+      <img id="preview-frame" alt="Effect preview">
+      <div class="ov-top"><!-- one wrapping row: the chips and the controls can never sit on each other --><div class="ov-tl"><span class="chip" id="preview-live"><span class="dot"></span><span id="preview-live-text">Live preview</span></span><span class="chip" id="preview-hit">Hit 1 · looping</span></div>
+      <div class="ov-tr"><span class="ov-tr-row"><span class="seg ped-seg" id="preview-figure" role="radiogroup" aria-label="Figure" hidden><span class="seg-l">Figure</span><button data-value="on" class="on">On</button><button data-value="off">Off</button></span><span class="seg" id="preview-light" role="radiogroup" aria-label="Preview lighting"><button data-value="day" data-scene="day" class="on">Day</button><button data-value="sunset" data-scene="sunset">Sunset</button><button data-value="night" data-scene="night">Night</button></span><span class="seg" id="preview-distance" role="radiogroup" aria-label="Viewing distance"><button data-value="near">Near</button><button data-value="mid" class="on">Mid</button><button data-value="far">Far</button><button data-value="vfar">Very far</button></span></span><span class="seg ped-seg pv-shd" id="preview-shooter-dist" hidden data-no-shoot><label class="seg-l" for="preview-shooter-dist-input">Ped distance</label><input type="range" id="preview-shooter-dist-input" min="5" max="60" step="0.5" value="10" aria-describedby="preview-shooter-dist-value"><output id="preview-shooter-dist-value" for="preview-shooter-dist-input">10 m</output></span><span class="seg ped-seg pv-shd pv-trd" id="preview-tracer-dist" hidden data-no-shoot><label class="seg-l" for="preview-tracer-dist-input">Target</label><input type="range" id="preview-tracer-dist-input" min="5" max="60" step="0.5" value="25" aria-label="Target distance" aria-describedby="preview-tracer-dist-value"><output id="preview-tracer-dist-value" for="preview-tracer-dist-input">25 m</output></span></div></div>
+      <svg id="tracer-stage" class="tr-stage" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-label="Tracer preview" hidden></svg>
+      <div class="kfx-stage" id="kfx-stage" hidden><canvas id="kfx-canvas" aria-label="Kill FX preview"></canvas></div>
+      <div id="killfx-veil" hidden aria-hidden="true"></div>
+      <div class="pv-wm" id="preview-watermark" aria-hidden="true" data-text="streamproofed.com"><div class="pv-wm-sky"></div><div class="pv-wm-floor"><div class="pv-wm-plane"></div></div></div><div class="ped-hint" id="ped-hint" hidden>Click to shoot</div>
+      <div class="ov-bot"><!-- one column: Scene + Sky pickers (Blood FX 3D scene) above the label, in the band the feet rule keeps clear --><div class="ov-br" id="preview-scene-row"><span class="seg ped-seg" id="preview-scene" role="radiogroup" aria-label="Preview scene"><span class="seg-l">Scene</span><button data-value="3d" class="on">Sunset 3D</button><button data-value="classic">Classic</button></span><span class="seg ped-seg" id="preview-sky" role="radiogroup" aria-label="Sky"><span class="seg-l">Sky</span><button data-value="sunset" class="on">Sunset</button><button data-value="day">Day</button><button data-value="dusk">Dusk</button><button data-value="night">Night</button></span><span class="seg ped-seg" id="preview-cam-height" role="radiogroup" aria-label="Camera height"><span class="seg-l">Camera</span><button data-value="0.6">0.6 m</button><button data-value="1.1" class="on">1.1 m</button><button data-value="1.7">1.7 m</button></span><span class="seg ped-seg" id="preview-fov" role="radiogroup" aria-label="Field of view"><span class="seg-l">FOV</span><button data-value="40">40°</button><button data-value="42" class="on">42°</button><button data-value="50">50°</button></span></div><div class="ov-bl"><span class="exlabel" id="preview-label">Drawn preview. In-game look can differ.</span><span class="src-hint" id="preview-src-hint" hidden></span></div></div>
+    </div>
+    <div class="tp">
+      <button class="rb" id="btn-replay" aria-label="Replay" data-tip="Replay hit"><i data-ic="replay"></i></button>
+      <button class="rb play" id="btn-play" aria-label="Pause"><i data-ic="pause" data-w="2.4"></i></button>
+      <button class="rb on" id="btn-loop" aria-label="Loop" aria-pressed="true" data-tip="Loop"><i data-ic="loop"></i></button>
+      <div class="tl" id="preview-timeline" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="2">
+        <div class="bar"><span class="fill" id="preview-timeline-fill"></span><span class="ev" style="left:9%"></span><span class="ev" style="left:19%"></span><span class="ev" style="left:33%"></span><span class="ev" style="left:52%"></span><span class="cut" id="preview-loop-cut" hidden></span><span class="knob" id="preview-timeline-knob"></span><span class="lend" id="preview-loop-end" role="slider" tabindex="0" aria-label="Loop end" data-tip="Drag to loop a shorter part"></span></div>
+        <div class="labels"><span style="left:0;transform:none">Flash</span><span style="left:20%">Sparks</span><span style="left:36%">Effects</span><span style="left:52%">Logo</span><span style="left:97%" id="preview-duration">2.0 s</span><div class="long-note" id="preview-long-note" role="status" hidden></div></div>
+      </div>
+      <div class="stepper" id="preview-gap"><button id="btn-gap-minus" aria-label="Shorter gap">−</button><b id="preview-gap-label" title="Click for no gap"><span id="preview-gap-value">No</span> <i>gap</i></b><button id="btn-gap-plus" aria-label="Longer gap">+</button></div>
+      <span class="seg loopseg" id="preview-looplen" style="background:var(--field)" role="radiogroup" aria-label="Loop length"><i class="seg-lab">Loop</i><button data-value="full" class="on">Full</button><button data-value="0.5" aria-label="0.5 seconds">0.5s</button><button data-value="1" aria-label="1 second">1s</button><button data-value="1.5" aria-label="1.5 seconds">1.5s</button><button data-value="custom" id="preview-looplen-custom" hidden></button></span>
+      <span class="seg" id="preview-speed" hidden style="background:var(--field)" role="radiogroup" aria-label="Playback speed" title="Preview only"><button data-value="0.5">0.5×</button><button data-value="1" class="on">1×</button></span>
+    </div>
+    <div class="tp kfx-tp" id="kfx-tp" hidden>
+      <button class="rb" id="kfx-replay" aria-label="Replay kill" data-tip="Replay"><i data-ic="replay"></i></button>
+      <button class="rb play" id="kfx-play" aria-label="Pause"><i data-ic="pause" data-w="2.4"></i></button>
+      <div class="kfx-tl" aria-hidden="true"><div class="kfx-bar"><span class="kfx-seg" id="kfx-seg"></span><span class="kfx-knob" id="kfx-knob"></span></div>
+        <div class="kfx-tl-lab"><span class="kfx-tl-kill" id="kfx-tl-kill">Kill</span><span class="kfx-tl-len" id="kfx-tl-len">Lasts 0.75 s</span></div></div>
+      <span class="kfx-tp-note">Replays every 1.6 s</span>
+    </div>
+  </div>
+
+  <!-- ===== Control panel ===== -->
+  <div class="card pn" id="panel">
+    <div class="scroll" id="panel-scroll">
+      <!-- calm one-line messages (2026-10-22 launch polish): offline + engine errors. Never popups. -->
+      <div class="msg" id="net-msg" role="status" hidden></div>
+      <div class="msg" id="app-msg" role="status" hidden><span id="app-msg-text"></span><button class="ib icon" id="btn-app-msg-x" aria-label="Dismiss"><i data-ic="x" data-s="12"></i></button></div>
+      <!-- update banner (licensing contract: onUpdate). Dismissible, never on top of the preview. -->
+      <div class="upd" id="update-banner" role="status" hidden>
+        <span class="upd-i"><i data-ic="download" data-s="15"></i></span>
+        <span class="upd-t"><b id="update-title">ModMaker 0.9.1 is available</b><small id="update-notes"></small><span class="hair upd-bar" id="update-progress" hidden></span></span>
+        <button class="btn sm primary" id="btn-update-now">Update now</button><button class="btn sm ghost" id="btn-update-later">Later</button>
+      </div>
+      <!-- 1.8.8: ModMaker's own files differ from the release (failure-next.js fileCheck). Quiet, dismissible, opens the same dialog as a failed export. -->
+      <div class="msg" id="files-msg" role="status" hidden><span id="files-msg-text"></span><button class="btn sm" id="btn-files-open">What to do</button><button class="ib icon" id="btn-files-x" aria-label="Dismiss"><i data-ic="x" data-s="12"></i></button></div>
+      <!-- First-run setup reminder (setup-ui.js): shown when export answers setup_required, or setup was closed before it finished -->
+      <div class="msg" id="setup-msg" role="status" hidden><span id="setup-msg-text"></span><button class="btn sm" id="btn-setup-open"><i data-ic="game" data-s="14"></i>Finish setup</button></div>
+
+      <!-- Tracers v1 (tracers-ui.js builds it from tracer-fields.js). Shown instead of the Blood FX sections on the Tracers tab. -->
+      <div id="tracers-body" hidden></div>
+      <!-- Kill FX screen flash. Not a direct section.sec, so the tracers tab does not fight it. Shown only when the killfx flag is on. -->
+      <div id="killfx-body" class="kfx" hidden></div>
+      <div id="soon-panel" hidden>
+        <div class="soon-card"><b id="soon-title">Coming soon</b><p id="soon-text">This isn't in the public build yet, and it can't be exported.</p></div>
+      </div>
+
+      <!-- Shapes & looks (gallery popover: pop-shapes) -->
+      <section class="sec" id="sec-shapes" data-sec="shapes">
+        <div class="sh" role="button" tabindex="0" aria-expanded="false"><span class="si"><i data-ic="shapes"></i></span><span class="st">Shapes &amp; looks</span>
+          <span class="ss"><span id="shapes-summary">Original</span><i data-ic="chev" data-c="ic chev"></i></span></div>
+        <div class="sb">
+          <div class="shp-row" id="shape-smoke-row" hidden><span class="shp-th" id="shape-smoke-th"><img id="shape-smoke-thumb" alt="" hidden><i data-ic="smoke" data-s="18"></i></span>
+            <span class="cl">Smoke<small id="shape-smoke-name">Original smoke</small></span><button class="link" id="btn-shape-smoke-reset" hidden>Reset</button><button class="btn sm" id="btn-shape-smoke" hidden aria-haspopup="dialog">Browse</button></div>
+          <div class="shp-row" id="shape-sparks-row"><span class="shp-th" id="shape-sparks-th"><img id="shape-sparks-thumb" alt="" hidden><i data-ic="sparks" data-s="18"></i></span>
+            <span class="cl">Sparks<small id="shape-sparks-name">Original sparks</small></span><button class="link" id="btn-shape-sparks-reset" hidden>Reset</button><button class="btn sm" id="btn-shape-sparks" aria-haspopup="dialog">Browse</button></div>
+          <div class="note"><i data-ic="info" data-s="13"></i>Ready ones work today. The rest say “Coming soon”.</div>
+          <!-- Add-on packs (paid, concept 2026-10-22). Host list: getAppState().addonPacks; hidden when empty. -->
+          <div class="addons" id="addon-packs" hidden>
+            <div class="addons-h">Add-on packs</div>
+            <div id="addon-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sign: Upload image (PNG recommended, JPEG converted) | Type a name. JPEG has no transparency. -->
+      <section class="sec" id="sec-sign" data-sec="sign">
+        <div class="sh" role="button" tabindex="0" aria-expanded="false"><span class="si"><i data-ic="sign"></i></span><span class="st">Logo above head</span>
+          <span class="ss"><img class="thumb checker" id="sign-thumb" alt="" hidden><span id="sign-name">No logo yet</span><i data-ic="chev" data-c="ic chev"></i></span></div>
+        <div class="sb sgn" id="sign-body">
+          <div class="kfx-head on" id="sign-on-head">
+            <div class="kfx-ht"><p class="kfx-h">Name tag</p><p class="kfx-sub" id="sign-on-sub">StreamProofed</p></div>
+            <button type="button" class="kfx-onoff" id="sign-on-btn" role="switch" aria-checked="true" aria-label="Name tag on or off"><span class="tog on" id="sign-on-tog" aria-hidden="true"></span><b id="sign-on-label">ON</b></button>
+          </div>
+          <div class="seg full" id="sign-mode" role="radiogroup" aria-label="Logo source"><button data-value="upload" class="on">Upload image</button><button data-value="text">Type a name</button></div>
+          <div class="msg" id="sign-msg" role="status" hidden></div>
+          <div class="sgn-main">
+            <div class="sgn-in">
+              <div class="drop dz sgn-drop" id="sign-src-upload" data-src="upload" role="button" tabindex="0" aria-label="Drop a PNG or JPG, or browse">
+                <span class="si"><i data-ic="upload"></i></span><b>Drop a PNG or JPG</b> <span class="sgn-or">or <button class="link" id="btn-sign-pick">Browse</button></span>
+                <small class="sgn-hint" id="sign-type-hint">PNG is recommended. JPEG has no transparency.</small>
+              </div>
+              <div class="sgn-text" id="sign-src-text" data-src="text" hidden>
+                <input class="field sgn-field" id="sign-text" placeholder="StreamProofed" maxlength="16" spellcheck="false" aria-label="Logo text">
+              </div>
+            </div>
+            <div class="box checker sgn-pv" id="sign-preview"><img id="sign-cur-img" alt="Current sign" hidden><canvas id="sign-text-canvas" width="1024" height="1024" aria-label="Text logo preview" hidden></canvas><span class="sgn-empty" id="sign-pv-empty">No logo</span><span class="sgn-res" id="sign-res" title="Sign texture size in the pack" hidden>1024 px</span></div>
+          </div>
+          <div class="sl" id="sign-scale" data-label="Size" data-min="50" data-max="200" data-step="5" data-default="100" data-unit="%" data-needs="signScale"></div>
+          <div class="sl" id="sign-opacity" data-label="Opacity" data-hint="lower = see-through tag" data-min="10" data-max="100" data-step="5" data-default="100" data-unit="%"></div>
+          <!-- Logo motion (2026-10-22): param sign-motion (alias sign.motion), ids in logo-motions.js; gated by caps.logoMotion -->
+          <div class="lm" id="logo-motion">
+            <button class="lm-cur" id="btn-logo-motion" aria-expanded="false" aria-controls="logo-motion-grid"><span class="lab2">Motion</span><span class="lm-chip"><i class="lm-th" id="logo-motion-th" data-m="rise"></i><b id="logo-motion-name">Rise</b></span><i data-ic="chevd" data-s="14"></i></button>
+            <div class="lm-grid" id="logo-motion-grid" role="radiogroup" aria-label="Logo motion" hidden></div>
+          </div>
+          <!-- 1.2.0 name tag movements (param tag-move, host_motion.TAG_MOVES): the chosen movement's own sliders -->
+          <div class="lm-sliders" id="tag-move-sliders" hidden></div>
+          <div class="lm" id="bolt-height" hidden>
+            <span class="lab2">Lightning bolt</span>
+            <div class="seg" id="bolt-height-seg" role="radiogroup" aria-label="Lightning bolt height">
+              <button type="button" data-bolt="0" class="on">Off</button>
+              <button type="button" data-bolt="3">3 m</button>
+              <button type="button" data-bolt="6">6 m</button>
+              <button type="button" data-bolt="12">12 m</button>
+            </div>
+          </div>
+          <!-- Logo spin (engine FINAL 2026-10-22): sign-spin + sign-spin-speed, values/limits in logo-motions.js "spin"; enabled only for sign-motion spin / spin-in / tumble -->
+          <div class="lspin" id="sign-spin-wrap"></div>
+          <div class="sgn-foot"><span class="sgn-bg" id="sign-bg-row" hidden>Background removed · <button class="link" id="btn-sign-undo-bg">Undo</button></span><span style="flex:1"></span><button class="link danger" id="btn-sign-remove" aria-label="Remove logo" hidden>Remove</button></div>
+          <button class="sgn-more-h" id="btn-sign-more" aria-expanded="false" aria-controls="sign-more"><span>More options</span><i data-ic="chev" data-c="ic chev"></i></button>
+          <div class="sgn-more" id="sign-more" hidden>
+            <div class="group" id="sign-text-opts" hidden>
+              <div class="lab2">Font</div>
+              <div class="fonts" id="sign-font" role="radiogroup" aria-label="Font"></div>
+              <div class="sgn-cols">
+                <div class="crow"><button class="sw" id="sign-text-colour" data-cw aria-label="Text colour"></button><span class="cl">Colour</span></div>
+                <div class="crow"><button class="sw" id="sign-text-outline-colour" data-cw aria-label="Outline colour"></button><span class="cl">Outline</span><button class="tog on" id="sign-text-outline" role="switch" aria-checked="true" aria-label="Outline"></button></div>
+              </div>
+            </div>
+            <div class="group" id="sign-cutout-group">
+              <div class="lab2">Background</div>
+              <div class="row2" id="sign-bg-action" hidden><button class="btn sm" id="btn-remove-bg"><i data-ic="wand" data-s="16"></i>Remove background</button></div>
+            </div>
+            <div class="group">
+              <div class="lab2">Far kills</div>
+              <div class="seg full" id="sign-size" role="radiogroup" aria-label="Logo size with distance"><button data-value="grow" class="on">Grows with distance</button><button data-value="same">Same size (1.3×)</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blood (ui-kit-spark-type.patch): the blood splat colour (bloodfx.dat). The stepper shows it as its own "Blood" step. -->
+      <section class="sec open" id="sec-blood" data-sec="blood">
+        <div class="sh" role="button" tabindex="0" aria-expanded="true"><span class="si"><i data-ic="drop"></i></span><span class="st">Blood<small class="st-hint" id="sec-blood-hint">The splash on a hit</small></span>
+          <span class="ss"><i data-ic="chev" data-c="ic chev"></i></span></div>
+        <div class="sb" id="blood-body">
+          <div class="bd-dist" id="blood-distance">
+            <div class="lab2">Blood visible distance <em class="hint">gunshot blood, in metres</em></div>
+            <div class="bd-row">
+              <button type="button" class="btn sm on" id="blood-distance-stock" aria-pressed="true">Stock</button>
+              <input type="range" id="blood-distance-range" min="50" max="150" step="10" value="120" aria-label="Blood visible distance" aria-valuemin="50" aria-valuemax="150" aria-valuenow="120">
+              <output id="blood-distance-out" for="blood-distance-range">Stock</output>
+            </div>
+            <div class="note">Stock keeps each effect's own distance. 50–150 m raises shorter gunshot blood and never shortens one that already reaches farther. 120 m suits city fights.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Smoke (never changed by the Particles picker) -->
+      <section class="sec open" id="sec-smoke" data-sec="smoke">
+        <div class="sh" role="button" tabindex="0" aria-expanded="true"><span class="si"><i data-ic="smoke"></i></span><span class="st">Smoke<small class="st-hint" id="sec-smoke-hint">The puff that comes off a hit</small></span>
+          <span class="ss"><button class="tog on" id="smoke-on" role="switch" aria-checked="true" aria-label="Smoke on"></button><i data-ic="chev" data-c="ic chev"></i></span></div>
+        <div class="sb">
+          <div class="sl" id="smoke-size" data-label="Size" data-hint="100% = original pack" data-min="5" data-max="250" data-step="1" data-default="100" data-unit="%"></div>
+          <div class="sl" id="smoke-opacity" data-label="Opacity" data-hint="lower = see-through (25% is the lowest that still shows in game)" data-min="25" data-max="100" data-step="1" data-default="100" data-unit="%"></div>
+          <div class="sl" id="smoke-glow" data-label="Glow" data-min="0.3" data-max="0.4" data-step="0.05" data-default="0.4" data-unit="×"></div>
+          <div class="sl" id="flash-strength" data-label="Flash strength" data-hint="how strong the burst is · 0 = off" data-min="0" data-max="100" data-step="5" data-default="100" data-unit="%" data-zero-label="Off"></div>
+          <div class="sl" id="flash-size" data-label="Flash size" data-hint="of the game flash · the export stops at 1.4 m" data-min="25" data-max="250" data-step="5" data-default="100" data-unit="%"></div>
+          <div class="group" id="smoke-colour" style="gap:8px">
+            <div class="row2"><span class="lab2">Colour</span><span class="seg" id="smoke-colour-mode" role="radiogroup" aria-label="Smoke colour mode" style="background:var(--field)"><button data-value="single" class="on">Single</button><button data-value="gradient" data-needs="smokeGradient" data-gap>Gradient</button></span></div>
+            <div class="crow" id="smoke-single"><button class="sw" id="smoke-colour-swatch" data-cw aria-label="Smoke colour"></button><span class="cl">Smoke colour<small>Also tints the flash</small></span><button class="hex" id="smoke-colour-hex" data-cw></button></div>
+            <div class="group" id="smoke-gradient-box" style="gap:8px" hidden>
+              <div class="gbar" id="smoke-gradient-bar" aria-hidden="true"><span class="gk" style="left:0%"></span><span class="gk" style="left:50%"></span><span class="gk" style="left:100%"></span></div>
+              <div class="stops">
+                <button class="stop" id="smoke-stop-1" data-cw data-i="0" aria-label="Start colour"><span class="sw" id="smoke-stop-1-swatch"></span><span><b>Start</b><code id="smoke-stop-1-hex"></code></span></button>
+                <button class="stop" id="smoke-stop-2" data-cw data-i="1" aria-label="Middle colour"><span class="sw" id="smoke-stop-2-swatch"></span><span><b>Middle</b><code id="smoke-stop-2-hex"></code></span></button>
+                <button class="stop" id="smoke-stop-3" data-cw data-i="2" aria-label="End colour"><span class="sw" id="smoke-stop-3-swatch"></span><span><b>End</b><code id="smoke-stop-3-hex"></code></span></button>
+              </div>
+              <div class="note"><i data-ic="info" data-s="13"></i>Puffs start, turn and fade through these 3 colours. This gradient is written into the pack. Change colours over time is a separate two-colour morph.</div>
+            </div>
+            <div class="row2"><span>Random shades <em class="hint">each puff a bit different</em></span><button class="tog" id="smoke-random-shades" role="switch" aria-checked="false" aria-label="Random shades" data-needs="smokeRandomShades" data-gap></button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Particles (was "Sparks"; ui-kit-spark-type.patch). One picker: Sparks | Confetti | Bubbles | Coins | Cash (param particle-type, particle-type.js).
+           Non-Sparks types are the engine's ONE added kill emitter (extra-sprite slot); they are enabled only when the host reports caps.shapeTextures === true
+           AND the type's listShapePresets item is available:true. Bubbles stays Coming soon (no negative gravity). Ids below stay "sparks" (params unchanged). -->
+      <section class="sec open" id="sec-sparks" data-sec="sparks">
+        <div class="sh" role="button" tabindex="0" aria-expanded="true"><span class="si"><i data-ic="sparks"></i></span><span class="st">Particles<small class="st-hint" id="sec-sparks-hint">What flies off when someone gets hit or killed.</small></span>
+          <span class="ss"><button class="tog on" id="particles-on" role="switch" aria-checked="true" aria-label="Particles on"></button><i data-ic="chev" data-c="ic chev"></i></span></div>
+        <div class="sb">
+          <div class="group pt-box" id="particle-type-box"><div class="lab2" id="particle-type-label" hidden>Type</div>
+            <div class="seg full pt-seg" id="particle-type" role="radiogroup" aria-labelledby="particle-type-label" style="background:var(--field)" hidden>
+              <button data-value="sparks" role="radio" class="on" aria-checked="true" id="particle-type-sparks">Sparks</button>
+              <button data-value="confetti" role="radio" aria-checked="false" id="particle-type-confetti">Confetti</button>
+              <button data-value="bubbles" role="radio" aria-checked="false" id="particle-type-bubbles">Bubbles</button>
+              <button data-value="coins" role="radio" aria-checked="false" id="particle-type-coins">Coins</button>
+              <button data-value="cash" role="radio" aria-checked="false" id="particle-type-cash">Cash</button>
+            </div>
+            <!-- Design row: Coins and Cash each have several built-in designs, one active at a time (one texture per pack).
+                 Shown only while Coins or Cash is the picked type; particle-type.js fills it from shapes.json designs[]. -->
+            <div class="pt-design-box" id="particle-design-box" hidden><div class="lab2" id="particle-design-label">Design</div>
+              <div class="pt-designs" id="particle-design" role="radiogroup" aria-labelledby="particle-design-label"></div></div>
+            <!-- particles-save-defaults-20261024: type dropdown, motion sliders, per-type options, Use Custom PNG. particles-v2.js. -->
+            <div class="pv2" id="pv2">
+              <div class="pv2-lab"><div class="lab2" id="pv2-type-label">Category</div><b id="pv2-layers" class="pv2-layers">Layers 0/6</b></div>
+              <div class="pv2-dd" id="pv2-dd">
+                <button class="pv2-dd-btn" id="pv2-type-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="pv2-menu" aria-labelledby="pv2-type-label pv2-type-name"><img id="pv2-type-img" alt="" width="28" height="28"><span class="pv2-dd-t"><b id="pv2-type-name">Confetti</b><small id="pv2-type-sub">Classic</small></span><i data-ic="chevd" data-s="16"></i></button>
+                <div class="pv2-menu" id="pv2-menu" role="listbox" aria-labelledby="pv2-type-label" tabindex="-1" hidden></div>
+              </div>
+              <div class="pv2-phys" id="pv2-size-physics">
+                <div class="pv2-tabs" id="pv2-edit-tabs" role="tablist" aria-label="Which particle" hidden></div>
+                <div class="pv2-hint" id="pv2-drops" role="status"></div>
+                <div class="pt-sub">Size</div>
+                <div class="sl sl-big" id="particle-size" data-label="Size" data-hint="how big each one is" data-min="0.1" data-max="0.8" data-step="0.02" data-default="0.3" data-unit="m"></div>
+                <div class="sl" id="particle-size-var" data-label="Size variety" data-hint="Low = about the same size. High mixes small and big copies in the same burst. Amount never changes size." data-min="0" data-max="0.9" data-step="0.05" data-default="0.3" data-unit=""></div>
+                <div class="pt-sub">Physics</div>
+                <div class="sl" id="particle-speed" data-label="Speed" data-hint="how fast they pop out" data-min="0.1" data-max="3" data-step="0.1" data-default="1" data-unit="×"></div>
+                <div class="sl" id="particle-spread" data-label="Cone" data-hint="Narrow to wide, out of the wound" data-min="20" data-max="360" data-step="10" data-default="140" data-unit="°"></div>
+                <div class="sl" id="particle-gravity" data-label="Gravity" data-hint="0 = hangs in the air" data-min="0" data-max="2" data-step="0.1" data-default="1" data-unit="×"></div>
+                <div class="row2"><span class="lab2">Motion</span><span class="seg" id="particle-motion" role="radiogroup" aria-label="Motion" style="background:var(--field)"><button data-value="fall" role="radio" aria-checked="true" class="on">Fall</button><button data-value="float" role="radio" aria-checked="false">Float</button></span></div>
+                <div class="sl" id="particle-spin" data-label="Spin speed" data-hint="how fast each one turns" data-min="0" data-max="540" data-step="10" data-default="360" data-unit="°/s"></div>
+                <div class="seg full" id="particle-spin-style" role="radiogroup" aria-label="Spin style"><button type="button" data-value="none">None</button><button type="button" data-value="flat" class="on">Spin flat</button><button type="button" data-value="turntable">Turntable</button><button type="button" data-value="flip">Coin flip</button></div>
+                <div class="note" id="burst-picture-idle" hidden><i data-ic="info" data-s="13"></i><span>Cone, speed, spin and gravity do not change My picture. Use the My picture sliders below.</span></div>
+                <!-- 1.2.0 My picture controls (modmaker/picture_controls.py): shown for My picture only; defaults write nothing -->
+                <div class="pc-block" id="picture-controls" hidden>
+                  <div class="pt-sub">My picture</div>
+                  <div class="sl" id="picture-spread" data-label="Spread" data-hint="How far apart the pictures fly. 100% is the proven burst." data-min="25" data-max="300" data-step="5" data-default="100" data-unit="%"></div>
+                  <div class="sl" id="picture-speed" data-label="Speed" data-hint="How fast they fly out. 120% is the fastest the engine plays safely." data-min="20" data-max="120" data-step="5" data-default="100" data-unit="%"></div>
+                  <div class="sl" id="picture-gravity" data-label="Fall / float" data-hint="Below 0 they fall, above 0 they float up. 0 keeps today's flight." data-min="-100" data-max="100" data-step="5" data-default="0" data-unit="%"></div>
+                  <div class="sl" id="picture-drag" hidden data-hide-unless="pictureDrag" data-label="Air drag" data-hint="Preview only. The game ignores air drag, so this is not written into the pack." data-min="25" data-max="300" data-step="5" data-default="100" data-unit="%"></div>
+                  <div class="note" id="picture-drag-note"><i data-ic="info" data-s="13"></i><span>Air drag is hidden. The game ignores it, so it is not written into the pack.</span></div>
+                  <div class="sl" id="picture-life" data-label="Lifetime" data-hint="How long each picture stays. 100% is 1.5-2 seconds." data-min="50" data-max="200" data-step="5" data-default="100" data-unit="%"></div>
+                  <div class="sl" id="picture-fade" data-label="Fade starts" data-hint="0 fades over the whole life. Higher stays solid longer, then fades at the end." data-min="0" data-max="90" data-step="5" data-default="0" data-unit="%"></div>
+                  <div class="seg full" id="picture-spin-style" role="radiogroup" aria-label="Picture spin"><button type="button" data-value="none" class="on">None</button><button type="button" data-value="turntable">Turntable</button><button type="button" data-value="flip">Coin flip</button><button type="button" data-value="random">Random</button></div>
+                  <div class="sl" id="picture-flip" data-label="Spin speed" data-hint="Turntable squashes the height. Coin flip squashes the width. Random mixes both. The fastest that fits is used." data-min="0" data-max="360" data-step="15" data-default="0" data-unit="°/s"></div>
+                </div>
+                <div class="sl" id="particle-opacity" data-label="Opacity" data-hint="100% is solid. My picture always draws solid." data-min="40" data-max="100" data-step="1" data-default="100" data-unit="%"></div>
+                <div class="sl" id="extra-sprite-size" data-label="Size" data-hint="of the picture size above" data-min="25" data-max="250" data-step="5" data-default="100" data-unit="%"></div>
+                <div class="sl" id="particle-flow" data-label="Amount" data-hint="how many fly out" data-min="10" data-max="200" data-step="1" data-default="100" data-unit="%"></div>
+                <div class="row2" id="pv2-spray-row"><span class="lab2">Wound spray</span><span class="seg" id="particle-spray" role="radiogroup" aria-label="Wound spray" style="background:var(--field)"><button data-value="exit" role="radio" aria-checked="true" class="on">Exit</button><button data-value="back" role="radio" aria-checked="false">Back</button><button data-value="burst" role="radio" aria-checked="false">Burst</button></span></div>
+                <div class="note" id="pv2-spray-note"><i data-ic="info" data-s="13"></i><span>Cone width is in the pack. Burst sprays every way, in the pack too. Exit and Back follow the shot in this preview. In game the cone stays vertical — up for Exit, down for Back — because the effect file cannot see the bullet.</span></div>
+              </div>
+              <div class="pv2-presets" id="pv2-presets" role="listbox" aria-label="Presets"></div>
+              <div class="pv2-hint" id="pv2-hint" role="status" aria-live="polite">Colourful paper pieces pop out, then fall and spin.</div>
+              <div class="pt-sub" id="pv2-look-sub">Confetti options</div>
+              <div class="pv2-opts" data-for="confetti" id="pv2-opts-confetti">
+                <button class="btn sm" id="pv2-confetti-preset"><i data-ic="wand" data-s="15"></i>Clean Confetti (one click)</button>
+              </div>
+              <div class="pv2-opts" data-for="bubbles" id="pv2-opts-bubbles" hidden>
+                <div class="note"><i data-ic="info" data-s="13"></i><span>Float: slow rise, gentle side wobble, slow fade. Motion is in Size and physics, for every category.</span></div>
+              </div>
+              <div class="pv2-opts" data-for="snowflakes" id="pv2-opts-snowflakes" hidden>
+                <div class="note"><i data-ic="info" data-s="13"></i><span>Clear flakes, normal blend. Original colors stay silver. Tint is optional and keeps the highlights.</span></div>
+              </div>
+              <div class="pv2-opts" data-for="glitter" id="pv2-opts-glitter" hidden>
+                <div id="pv2-glitter-keep"><!-- the kit's existing Glitter controls are moved here unchanged (same nodes, ids and params) --></div>
+                <div class="row2" id="pv2-shimmer-row" hidden><span class="lab2">Shimmer packs</span><span class="soon-pill">Coming soon</span></div>
+                <div class="pv2-chips" id="pv2-shimmer" hidden role="group" aria-label="Shimmer packs"></div>
+              </div>
+              <div class="pv2-opts" data-for="money" id="pv2-opts-money" hidden>
+                <div class="lab2" id="pv2-money-label">Design</div>
+                <div class="pt-designs" id="pv2-money" role="radiogroup" aria-labelledby="pv2-money-label"></div>
+              </div>
+              <div class="pv2-spr" id="pv2-spr-box"><div class="lab2" id="pv2-spr-label">Sprite</div><div class="pt-designs" id="pv2-sprites" role="radiogroup" aria-labelledby="pv2-spr-label"></div></div>
+              <div class="row2 pv2-png-row" id="pv2-png-row"><span>Use Custom PNG <em class="hint">your own picture</em></span><button class="tog" id="particle-custom-png" role="switch" aria-checked="false" aria-label="Use Custom PNG"></button></div>
+              <div class="pv2-png" id="pv2-png" hidden>
+                <button class="btn sm" id="pv2-png-pick"><i data-ic="upload" data-s="15"></i>Choose PNG</button>
+                <span class="pv2-png-name" id="pv2-png-name">No PNG yet</span>
+                <img id="pv2-png-img" alt="" width="32" height="32" hidden>
+                <div class="note" style="flex-basis:100%"><i data-ic="info" data-s="13"></i><span>Your PNG replaces the built-in picture. It is converted to 128×128, keeping its shape. Original colors unless you turn tint on.</span></div>
+              </div>
+              <label class="pv2-png-tint" id="pv2-png-tint" hidden>
+                <input type="checkbox" id="pv2-tint-on" aria-label="Colour tint">
+                <span id="pv2-tint-label">Original colors</span>
+                <input type="color" id="pv2-png-tint-input" value="#FFFFFF" aria-label="Colour tint" hidden>
+              </label>
+              <div class="pv2-lib" id="pv2-library" hidden></div>
+            </div>
+            <div class="pt-hint" id="particle-type-hint" role="status" aria-live="polite" hidden>Sparks fly off every hit.</div>
+            <div class="pt-soon-note" id="particle-type-soon" hidden></div>
+            <!-- Throw distance for the picture particles (confetti / coins / cash, and your own Particle PNGs). Metres, NOT size. Bridge field pictureThrowM
+                 (SPEC-spark-spread-and-sim-calibration.md §2b). particle-type.js moves this one control to the Particle PNGs settings when Sparks is picked. -->
+            <div class="sl" id="pictureThrowM" data-hide-unless="pictureThrowLegacy" data-label="Throw distance" data-hint="How far they fly" data-min="0.2" data-max="4" data-step="0.1" data-default="1" data-unit="m"></div>
+          </div>
+          <button class="tog on" id="sparks-on" role="switch" aria-checked="true" aria-label="Sparks on"></button>
+          <div class="pt-sub" id="particle-sparks-sub">Hit sparks</div>
+          <div class="group"><div class="lab2">Motion</div>
+            <div class="seg full dir" id="spark-direction" role="radiogroup" aria-label="Spark direction">
+              <button data-value="straight" data-needs="sparkSpread" data-hide-unless="sparkSpread"><i data-ic="dout" data-s="14"></i>Straight</button>
+              <button data-value="falling" class="on"><i data-ic="dfall" data-s="14"></i>Falling</button>
+              <button data-value="wide"><i data-ic="dwide" data-s="14"></i>Wide</button>
+              <button data-value="narrow" data-needs="sparkSpread" data-hide-unless="sparkSpread"><i data-ic="dnarrow" data-s="14"></i>Narrow</button>
+            </div></div>
+          <div class="sl" id="spark-spread" data-hide-unless="sparkSpread" hidden data-label="Spread" data-hint="preview only · the pack stays a full sphere" data-min="20" data-max="360" data-step="5" data-default="360" data-unit="°"></div>
+          <!-- Throw distance for the hit sparks: metres, NOT size. Param stays sparkThrowM. Shown as Speed. -->
+          <div class="sl" id="sparkThrowM" data-label="Speed" data-hint="how fast they leave the hit" data-min="0.3" data-max="4" data-step="0.1" data-default="2.5" data-unit="m"></div>
+          <div class="sl" id="spark-fall" data-label="Gravity" data-hint="0 = flies straight" data-min="0" data-max="3" data-step="0.1" data-default="1" data-unit="×"></div>
+          <div class="sl" id="spark-length" data-label="Size" data-hint="streak length" data-min="30" data-max="250" data-step="1" data-default="100" data-unit="%"></div>
+          <div class="sl" id="spark-opacity" data-label="Opacity" data-hint="lower = fainter sparks" data-min="10" data-max="100" data-step="5" data-default="100" data-unit="%"></div>
+          <div class="row2 more-row"><span id="sparks-more-label">Amount, glitter, spark glow</span><button class="link" id="btn-sparks-more" aria-expanded="false" aria-controls="sparks-more">More</button></div>
+          <div id="sparks-more" class="group" style="gap:10px" hidden>
+            <div class="sl" id="spark-amount" data-needs="sparkAmount" data-gap data-label="Amount" data-min="10" data-max="200" data-step="1" data-default="100" data-unit="%"></div>
+            <div class="sl" id="spark-speed" data-label="Speed" data-min="50" data-max="200" data-step="1" data-default="100" data-unit="%"></div>
+            <div class="sl" id="spark-drag" data-needs="sparkDrag" data-gap data-label="Drag" data-hint="lower = flies further" data-min="0.2" data-max="2" data-step="0.05" data-default="1" data-unit="×"></div>
+            <div class="sl" id="spark-glow" data-label="Spark glow" data-hint="also glitter" data-min="0.5" data-max="2" data-step="0.1" data-default="1" data-unit="×"></div>
+            <div class="sl" id="glitter-amount" data-needs="glitterAmount" data-gap data-zero-label="Off" data-label="Glitter amount" data-min="0" data-max="200" data-step="1" data-default="100" data-unit="%"></div>
+            <div class="sl" id="glitter-size" data-needs="glitterSize" data-gap data-label="Glitter size" data-min="20" data-max="100" data-step="1" data-default="100" data-unit="%"></div>
+            <div class="sl" id="glitter-opacity" data-label="Glitter opacity" data-min="10" data-max="100" data-step="5" data-default="100" data-unit="%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Particle PNGs (2026-10-22): PNGs (skulls, snowflakes...) that burst out with the effect. NOT the logo (that is "Logo above head"). Param extra-sprites (alias extraSprites), fields from sprite-fields.js.
+           ONE picture per pack (hardened engine; caps.maxExtraSprites = 1, can grow later). Gated by caps.extraSprites. -->
+      <section class="sec" id="sec-sprites" data-sec="sprites">
+        <div class="sh" role="button" tabindex="0" aria-expanded="false"><span class="si"><i data-ic="upload"></i></span><span class="st">Particle PNGs</span>
+          <span class="ss"><span id="xs-summary">Off</span><i data-ic="chev" data-c="ic chev"></i></span></div>
+        <div class="sb">
+          <!-- picture cards (max 3): file + count + size only; built by app.js (xs-card-<i>) -->
+          <div id="xs-cards"></div>
+          <div class="msg" id="xs-msg" role="status" hidden></div>
+          <!-- shared by all pictures (extra-sprite-*) -->
+          <div id="xs-shared" hidden>
+            <div class="xs-sub">All pictures</div>
+            <div id="xs-main"></div>
+            <button class="link xs-more-btn" id="btn-xs-more" aria-expanded="false" aria-controls="xs-more">More</button>
+            <div id="xs-more" hidden></div>
+          </div>
+          <div class="note" id="xs-soon" hidden><i data-ic="info" data-s="13"></i>Coming soon: needs engine support.</div>
+        </div>
+      </section>
+
+      <!-- Colours -->
+      <section class="sec" id="sec-colours" data-sec="colours">
+        <div class="sh" role="button" tabindex="0" aria-expanded="false"><span class="si"><i data-ic="colours"></i></span><span class="st">Colours</span>
+          <span class="ss"><span id="colours-summary" style="display:flex;gap:4px"></span><span id="colours-count" hidden>5 colours</span><i data-ic="chev" data-c="ic chev"></i></span></div>
+        <div class="sb" id="colours-rows">
+          <!-- rows built by app.js from COLOUR_ROWS: ids colour-<key>, colour-<key>-swatch, colour-<key>-hex, colour-<key>-link -->
+        </div>
+      </section>
+
+      <!-- 1.3.0 Headshot layers (Jay 2026-11-05: lives in Blood FX, not a separate tab). Preview size unchanged; this section scrolls. -->
+      <section class="sec open" id="sec-headshot-layers" data-sec="headshot-layers">
+        <div class="sh" role="button" tabindex="0" aria-expanded="true"><span class="si"><i data-ic="shapes"></i></span><span class="st">Headshot layers<small class="st-hint" id="sec-headshot-hint">Stack cone sparks, colour morph, reverse, crest, Kill FX and LOD · 7 points</small></span>
+          <span class="ss"><span class="new" id="headshot-layers-new">New</span><i data-ic="chev" data-c="ic chev"></i></span></div>
+        <div class="sb" id="headshot-layers-body">
+          <!-- combo-tab.js mounts the design-kit controls iframe here -->
+        </div>
+      </section>
+
+      <!-- Timing -->
+      <section class="sec" id="sec-timing" data-sec="timing">
+        <div class="sh" role="button" tabindex="0" aria-expanded="false"><span class="si"><i data-ic="timing"></i></span><span class="st">Timing</span>
+          <span class="ss"><span id="timing-summary">Flash 100% · 1.0× hang time</span><i data-ic="chev" data-c="ic chev"></i></span></div>
+        <div class="sb">
+          <div class="sl" id="timing-hang" data-needs="timingHang" data-gap data-label="Hang time" data-hint="how long smoke stays" data-min="50" data-max="200" data-step="1" data-default="100" data-unit="%"></div>
+          <div class="sl" id="timing-drift" data-needs="timingDrift" data-gap data-label="Smoke drift" data-min="30" data-max="150" data-step="1" data-default="100" data-unit="%"></div>
+          <div class="row2" id="timing-pulse-row"><span>Logo glow pulse</span><button class="tog on" id="timing-pulse" role="switch" aria-checked="true" aria-label="Logo glow pulse" data-needs="timingPulse" data-gap></button></div>
+          <div class="note pulse-why" id="timing-pulse-why" hidden><i data-ic="info" data-s="13"></i><span id="timing-pulse-why-text"></span></div>
+          <div class="sl" id="timing-rise" data-label="Float height" data-hint="How high the name tag floats. 0 keeps it at the head, 200% floats twice as high." data-min="0" data-max="200" data-step="5" data-default="100" data-unit="%" data-hide-unless="signRise"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Export bar -->
+    <div class="xb" id="export-bar">
+      <div class="xb-slim" id="export-slim">
+        <div class="hair" id="export-progress" hidden></div>
+        <div class="xb-status">
+          <i data-ic="folder" data-s="15" id="out-path-icon"></i>
+          <span class="path"><span class="p" id="out-path" title="">Documents\ModMaker\packs</span></span>
+          <span class="xb-dot" aria-hidden="true">·</span>
+          <div class="note" id="export-note"><i data-ic="file" data-s="13"></i><span id="export-note-text">Makes streamproofed_blood.rpf + bloodfx.dat</span></div>
+        </div>
+        <button type="button" class="xb-tog" id="btn-export-details" aria-expanded="false" aria-controls="export-details">Details</button>
+        <div class="xrow" id="export-row">
+          <button class="btn" id="btn-export-again" hidden><i data-ic="export"></i>Export again</button>
+          <button class="btn primary" id="btn-export"><i data-ic="export"></i><span id="btn-export-text">Export blood FX</span></button>
+          <button type="button" class="btn" id="btn-build-now" hidden title="Builds your Blood FX pack now, with the game's tracers">Skip tracers, build now</button><!-- 1.8.9: Blood FX tab only; presses #btn-export (app.js) -->
+          <button type="button" class="btn primary next" id="btn-next-tracers" hidden aria-controls="panel" title="Tracers is the last step: the one Build there makes your Blood FX + Tracers pack">Next: Tracers →</button><!-- 1.8.4 B2: Blood FX tab only (app.js paintFlow); the Build is on the Tracers tab -->
+        </div>
+      </div>
+      <div class="xb-more" id="export-details" hidden>
+        <div class="xb-actions">
+          <button class="btn" id="btn-open-folder" disabled><i data-ic="folder"></i>Open folder</button>
+        </div>
+        <div class="row2" id="bloodfx-off-row"><span>Blood FX off</span><button class="tog" id="bloodfx-off" role="switch" aria-checked="false" aria-label="Blood FX off"></button></div>
+        <div class="ex2-status" id="ex2-status" hidden></div>
+        <div class="note install-status" id="install-status" role="status" hidden></div>
+      </div>
+    </div>
+  </div>
+
+<div class="rsz" id="win-resize" aria-hidden="true">
+  <b class="rsz-e n" data-edge="top"></b>
+  <b class="rsz-e e" data-edge="right"></b>
+  <b class="rsz-e s" data-edge="bottom"></b>
+  <b class="rsz-e w" data-edge="left"></b>
+  <b class="rsz-c nw" data-edge="top-left"></b>
+  <b class="rsz-c ne" data-edge="top-right"></b>
+  <b class="rsz-c sw" data-edge="bottom-left"></b>
+  <b class="rsz-c se" data-edge="bottom-right"></b>
+</div>
+</div>
+
+<div class="foot" id="mock-foot" hidden><b>Mock bridge</b> · ModMaker UI kit · not connected to the engine · all values are example data</div>
+</div>
+
+<!-- ===== Popovers / dialogs (positioned by app.js) ===== -->
+<div class="pop" id="pop-colour" role="dialog" aria-label="Colour picker" style="width:372px;padding:18px 20px 18px" hidden>
+  <div style="display:flex;align-items:center;justify-content:space-between"><div><div class="eyebrow">Colours</div><div style="font-size:17px;font-weight:700;margin-top:3px" id="cw-title">Smoke colour</div></div><button class="rb" id="cw-close" style="width:32px;height:32px;border:0" aria-label="Close"><i data-ic="x" data-w="2" data-s="16"></i></button></div>
+  <div style="display:flex;gap:18px;margin-top:16px;align-items:center">
+    <div class="cw-wheel" id="cw-wheel"><canvas id="cw-canvas" width="480" height="480" tabindex="0" aria-label="Hue and saturation"></canvas><span class="cw-sel" id="cw-sel"></span></div>
+    <div class="cw-val"><div class="cw-bar" id="cw-value" tabindex="0" role="slider" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100"><span id="cw-value-knob"></span></div><small style="font-size:11px;color:var(--dim);font-weight:600">Bright</small></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:14px;align-items:center">
+    <span class="sw" id="cw-swatch" style="width:40px;height:40px;cursor:default"></span>
+    <input class="cw-in hexin" id="cw-hex" maxlength="7" spellcheck="false" aria-label="Hex">
+    <input class="cw-in rgb" id="cw-r" inputmode="numeric" maxlength="3" aria-label="Red"><input class="cw-in rgb" id="cw-g" inputmode="numeric" maxlength="3" aria-label="Green"><input class="cw-in rgb" id="cw-b" inputmode="numeric" maxlength="3" aria-label="Blue">
+    <button class="rb" id="cw-dropper" style="width:40px;height:40px" aria-label="Pick from screen" data-tip="Pick from screen"><i data-ic="dropper" data-s="16"></i></button>
+  </div>
+  <div class="cw-h" style="margin:16px 0 8px">Recent colours</div><div style="display:flex;gap:8px;min-height:32px" id="cw-recent"></div>
+  <div class="cw-h" style="margin:14px 0 8px">From your sign</div><div style="display:flex;gap:8px;align-items:center;min-height:32px"><span style="display:flex;gap:8px" id="cw-sign"></span><span class="note" style="margin-left:6px"><i data-ic="info" data-s="13"></i>Bright colours read best in game.</span></div>
+  <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px"><button class="btn sm" id="cw-cancel">Cancel</button><button class="btn sm primary" id="cw-done" style="padding:0 26px;box-shadow:none">Done</button></div>
+  <span class="arrow" id="cw-arrow"></span>
+</div>
+
+<div class="pop" id="pop-shapes" role="dialog" aria-label="Shapes and looks" style="width:676px;padding:18px 20px 14px" hidden>
+  <div style="display:flex;align-items:center;justify-content:space-between"><div><div class="eyebrow">Shapes &amp; looks</div><div style="font-size:17px;font-weight:700;margin-top:3px" id="shapes-title">Gallery</div></div><button class="rb" id="shapes-close" style="width:32px;height:32px;border:0" aria-label="Close"><i data-ic="x" data-w="2" data-s="16"></i></button></div>
+  <div class="seg full" id="shapes-group" role="tablist" aria-label="Gallery group" style="margin-top:14px"><button data-value="smoke-presets">Smoke presets</button><button data-value="smoke-subs" data-hide-unless="smokeShapes">Smoke substitutions</button><button data-value="spark-presets">Spark presets</button><button data-value="spark-subs">Spark substitutions</button></div>
+  <div class="shp-bar"><span class="note" id="shapes-group-desc"></span><span style="flex:1"></span><span class="note">Ready only</span><button class="tog" id="shapes-ready-only" role="switch" aria-checked="false" aria-label="Show ready only"></button></div>
+  <div class="chips" id="shapes-cat" role="radiogroup" aria-label="Category"></div>
+  <div class="shp-grid" id="shapes-grid"></div>
+  <div class="note" id="shapes-foot" style="margin-top:10px"><i data-ic="info" data-s="13"></i><span id="shapes-foot-text">Ratings from the feasibility note. All art is ModMaker’s own original work.</span></div>
+  <span class="arrow" id="shapes-arrow"></span>
+</div>
+<div class="pop menu" id="pop-presets" role="menu" hidden></div>
+<div class="pop menu" id="pop-save" role="dialog" aria-label="Save preset" hidden>
+  <div class="mh">Save preset</div>
+  <div class="form"><input class="cw-in" id="save-name" style="height:34px;flex:1" placeholder="Preset name" maxlength="40"><button class="btn sm primary" id="btn-save-confirm" style="box-shadow:none">Save</button></div>
+</div>
+<div class="pop menu" id="pop-pack" role="dialog" aria-label="Pack name" hidden>
+  <div class="mh">Pack name</div>
+  <div class="form"><input class="cw-in mono" id="pack-name-input" style="height:34px;flex:1;text-transform:uppercase" maxlength="24" spellcheck="false"><button class="btn sm primary" id="btn-pack-name-ok" style="box-shadow:none">OK</button></div>
+  <div class="note" style="padding:0 10px 8px" id="pack-name-note">Letters, numbers, _ and -. Used for the file names.</div>
+  <div class="pk-inst" id="pack-installed" hidden><div class="mh">In FiveM</div><div class="pk-row"><span id="pack-installed-text"></span><button class="link dim" id="btn-pack-undo">Undo</button><button class="link dim" id="btn-pack-restore">Restore original</button></div></div>
+</div>
+
+<section class="xo" id="dlg-xo" role="dialog" aria-modal="true" aria-labelledby="xo-title" hidden></section><!-- 1.25.0 Export options (export-options-ui.js) -->
+<div class="scrim" id="dlg-scrim" hidden></div>
+<div class="pop" id="dlg-export" role="dialog" aria-modal="true" aria-labelledby="dlg-export-title" style="left:50%;top:50%;transform:translate(-50%,-50%);width:540px;padding:26px 28px 24px" hidden>
+  <div style="display:flex;align-items:center;gap:14px"><span class="cheer-badge" style="width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;box-shadow:0 0 28px rgba(212,215,221,.35)"><i data-ic="check" data-w="2.6" data-s="22"></i></span><div><div style="font-size:21px;font-weight:750;letter-spacing:-.02em" id="dlg-export-title">Pack exported</div><div style="font-size:13px;color:var(--muted);margin-top:2px" id="dlg-export-sub">Checked: the pack reopens and the sign is in it.</div></div></div>
+  <div class="path" style="margin-top:18px"><i data-ic="folder" data-s="15"></i><span class="p" id="dlg-export-path"></span><button class="b" id="btn-copy-path" aria-label="Copy path" data-tip="Copy path"><i data-ic="copy" data-s="13"></i></button></div>
+  <div class="dlg-scroll" id="dlg-export-scroll">
+  <div style="margin-top:10px" id="dlg-export-files"></div>
+  <div style="margin-top:6px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:9px">
+    <div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:12.5px;font-weight:700;color:var(--text)">Install in 3 steps</div><button class="link" id="btn-install" data-needs="installToFiveM">Do it for me</button><button class="btn sm primary" id="btn-install-fivem" hidden><i data-ic="game" data-s="15"></i>Install to FiveM</button></div>
+    <div id="dlg-export-steps" style="display:flex;flex-direction:column;gap:9px"></div>
+    <div class="note" style="margin-top:2px"><i data-ic="info" data-s="13"></i>Only you see it. Servers with pure mode on block mod packs.</div>
+  </div>
+  </div>
+  <div class="dlg-foot" style="display:flex;gap:10px;margin-top:18px"><button class="btn sm" id="btn-copy-steps"><i data-ic="copy" data-s="15"></i>Copy steps</button><span style="flex:1"></span><button class="btn sm" id="btn-dlg-done">Done</button><button class="btn sm primary" id="btn-dlg-open" style="padding:0 22px"><i data-ic="folder" data-s="15"></i>Open folder</button></div>
+</div>
+
+<!-- ===== Install to FiveM (contract 1.15; coding-contracts/install-contract.md). Opens from the export dialog. Gated on caps.fivemInstall. ===== -->
+<div class="pop dlg" id="dlg-install" role="dialog" aria-modal="true" aria-labelledby="inst-title" hidden>
+  <button class="ib icon dlg-x" id="btn-inst-close" aria-label="Close"><i data-ic="x" data-s="14"></i></button>
+  <div class="act-h"><span class="act-i" id="inst-icon"><i data-ic="game" data-s="20"></i></span><div><div class="act-t" id="inst-title">Install to FiveM</div><div class="act-s" id="inst-sub">Your current files are backed up first. You can undo it any time.</div></div></div>
+  <div class="path inst-path" id="inst-path-row"><i data-ic="folder" data-s="15"></i><span class="p" id="inst-path"></span><button class="b" id="btn-inst-change">Change</button></div>
+  <div class="msg" id="inst-msg" role="status" hidden><span id="inst-msg-text"></span><button class="btn sm" id="btn-inst-retry" hidden><i data-ic="refresh" data-s="14"></i>Retry</button><button class="btn sm" id="btn-inst-pick" hidden><i data-ic="folder" data-s="14"></i>Pick FiveM folder</button></div>
+  <div class="note" id="inst-combine" hidden></div>
+  <div class="inst-prog" id="inst-prog" hidden><span class="upd-bar" id="inst-bar"></span><span class="note" id="inst-stage">Backing up…</span></div>
+  <div class="inst-done" id="inst-done" hidden><span class="ok-dot"><i data-ic="check" data-w="2.6" data-s="18"></i></span><div><b id="inst-done-title">Installed. Launch FiveM to test.</b><small id="inst-done-sub"></small></div></div>
+  <div class="inst-scroll" id="inst-scroll">
+    <div class="inst-list" id="inst-list"></div>
+    <div class="inst-list" id="inst-backs" hidden></div>
+  </div>
+  <div class="inst-btns"><button class="link dim" id="btn-inst-undo" hidden>Undo</button><button class="link dim" id="btn-inst-restore" hidden>Restore original</button><span class="sp"></span><button class="btn sm" id="btn-inst-cancel">Cancel</button><button class="btn sm primary" id="btn-inst-go"><i data-ic="download" data-s="15"></i>Install</button></div>
+</div>
+
+<!-- ===== Licence: Activate to export (opens only when Export is pressed without a valid licence, or from the licence chip) ===== -->
+<!-- ===== First-run setup (contract 1.17; coding-contracts/setup-contract.md). Opens once on launch while getAppState().setup.ready is false. ===== -->
+<div class="pop dlg" id="dlg-setup" role="dialog" aria-modal="true" aria-labelledby="setup-title" hidden>
+  <button class="ib icon dlg-x" id="btn-setup-close" aria-label="Close"><i data-ic="x" data-s="14"></i></button>
+  <div class="act-h"><span class="act-i"><i data-ic="game" data-s="20"></i></span><div><div class="act-t" id="setup-title">One-time setup</div><div class="act-s" id="setup-sub">ModMaker copies a few effect templates from your own GTA V. This happens once.</div></div></div>
+  <div class="path inst-path" id="setup-path-row"><i data-ic="folder" data-s="15"></i><span class="p" id="setup-path"></span><button class="b" id="btn-setup-change">Change</button></div>
+  <div class="note setup-borrow" id="setup-borrow" hidden><i data-ic="info" data-s="13"></i><span id="setup-borrow-text">ModMaker borrows effects from your own licensed copy of the game so the preview looks like it will in game.</span></div>
+  <div class="msg" id="setup-line" role="status" hidden><span id="setup-line-text"></span></div>
+  <div class="inst-prog" id="setup-prog" hidden><span class="upd-bar" id="setup-bar"></span><span class="note" id="setup-stage">Starting…</span></div>
+  <div class="inst-done" id="setup-done" hidden><span class="ok-dot"><i data-ic="check" data-w="2.6" data-s="18"></i></span><div><b id="setup-done-title">Setup done. You can export now.</b><small id="setup-done-sub"></small></div></div>
+  <div class="inst-btns"><span class="sp"></span><button class="btn sm" id="btn-setup-later">Later</button><button class="btn sm primary" id="btn-setup-go"><i data-ic="download" data-s="15"></i>Start setup</button></div>
+</div>
+<div class="scrim" id="lic-scrim" hidden></div>
+<div class="pop dlg" id="dlg-claim" role="dialog" aria-modal="true" aria-labelledby="claim-title" hidden>
+  <button type="button" class="ib icon dlg-x" id="btn-claim-x" aria-label="Close"><i data-ic="x" data-s="14"></i></button>
+  <p class="claim-line" id="claim-title">Claim free or buy</p>
+  <button type="button" class="btn claim-discord" id="btn-claim-here"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.1.1 0 0 0-.1.05c-.18.33-.39.76-.53 1.09a16.1 16.1 0 0 0-4.74 0c-.14-.34-.35-.76-.54-1.09c-.03-.05-.07-.06-.11-.05c-1.5.26-2.93.71-4.27 1.33c-.02 0-.04.01-.05.03C2.05 9.05 1.35 12.67 1.7 16.25c0 .02.01.04.03.05c1.8 1.32 3.53 2.12 5.24 2.65c.04.01.08 0 .1-.03c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.17.33.26c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.04.07.04.1.03c1.72-.53 3.45-1.33 5.25-2.65c.02-.01.03-.03.03-.05c.44-4.16-.73-7.75-3.1-10.94c-.01-.02-.03-.03-.05-.03zM8.52 14.1c-1.02 0-1.87-.94-1.87-2.1s.82-2.1 1.87-2.1s1.88.94 1.87 2.1c0 1.16-.82 2.1-1.87 2.1zm6.96 0c-1.02 0-1.87-.94-1.87-2.1s.82-2.1 1.87-2.1s1.87.94 1.87 2.1c.01 1.16-.82 2.1-1.87 2.1z"/></svg>Claim free</button>
+  <button type="button" class="btn primary claim-buy" id="btn-claim-buy">Buy now</button>
+  <button type="button" class="link dim" id="btn-claim-key">I have a key</button>
+</div>
+<div class="pop dlg" id="dlg-activate" role="dialog" aria-modal="true" aria-labelledby="act-title" hidden>
+  <button class="ib icon dlg-x" id="btn-act-close" aria-label="Close"><i data-ic="x" data-s="14"></i></button>
+  <div class="act-h"><span class="act-i"><i data-ic="key" data-s="20"></i></span><div><div class="act-t" id="act-title">Activate ModMaker Pro to export</div><div class="act-s" id="act-sub">Preview and editing stay free. Exporting a pack needs a key.</div></div></div>
+  <div class="msg" id="act-msg" role="status" hidden><span id="act-msg-text"></span><button class="btn sm" id="btn-act-recheck" hidden><i data-ic="refresh" data-s="14"></i>Re-check</button></div>
+  <div class="act-buy" id="act-buy" role="status" hidden><!-- license.checkout: a purchase made in the app is on its way (license-ui.js) -->
+    <span class="spin" id="act-buy-spin" hidden></span>
+    <div class="act-buy-x"><div class="act-buy-t" id="act-buy-t"></div><div class="act-s" id="act-buy-s"></div></div>
+    <button type="button" class="btn sm primary" id="btn-act-use" hidden>Use the new key</button>
+  </div>
+  <div class="act-gate" id="act-gate" hidden><!-- Batch 1 A2: the first blocked export, one plain screen with a way forward -->
+    <div class="act-s" id="act-gate-line">Exporting needs a free account or a pass. Preview and editing stay free.</div>
+    <div class="inst-btns"><button type="button" class="btn sm" id="btn-gate-signup">Sign up free</button><span class="sp"></span><button type="button" class="btn sm primary" id="btn-gate-pass">Get a pass</button></div>
+  </div>
+  <div class="act-account" id="act-account" hidden><!-- active key + signup_required: the key is fine; ask for the account, never for the key again -->
+    <div class="act-s" id="act-account-line"></div>
+    <div class="inst-btns" id="act-account-btns"><button type="button" class="btn sm" id="btn-acct-signin">Sign in</button><span class="sp"></span><button type="button" class="btn sm primary" id="btn-acct-signup">Sign up</button></div>
+    <div id="act-signin" hidden>
+      <label>Email<input class="cw-in" id="act-signin-email" maxlength="120" autocomplete="email" inputmode="email" spellcheck="false"></label>
+      <label>Password<input class="cw-in" id="act-signin-pw" type="password" maxlength="128" autocomplete="current-password"></label>
+      <div class="msg" id="act-signin-msg" role="status" hidden><span id="act-signin-msg-text"></span></div>
+      <div class="inst-btns"><button type="button" class="btn sm" id="btn-acct-signin-back">Back</button><span class="sp"></span><button type="button" class="btn sm primary" id="btn-acct-signin-go">Sign in</button></div>
+    </div>
+  </div>
+  <div class="act-pass-ended" id="act-pass-ended" hidden>
+    <div class="act-t" id="act-pass-ended-title">This day pass has ended</div>
+    <div class="act-s" id="act-pass-ended-body">The 24 hours started when this key was activated.</div>
+    <a class="btn sm primary" id="act-pass-ended-link" href="https://streamproofed.com/modmaker">streamproofed.com/modmaker</a>
+  </div>
+  <div class="act-key" id="act-key-row">
+    <input class="cw-in mono" id="act-key" placeholder="Paste your key" spellcheck="false" autocomplete="off" maxlength="2000" aria-label="Licence key">
+    <button class="btn sm primary" id="btn-act-activate">Activate</button>
+  </div>
+  <div class="note" id="act-key-note"><i data-ic="info" data-s="13"></i><span>Paste the key from your receipt email. One key works on one PC.</span></div>
+  <div class="act-refund" id="act-refund"></div><!-- license.refundLine (host lemon.refundLine); filled by license-ui.js -->
+  <div class="act-plans" id="act-plans"></div>
+  <div class="act-foot"><button class="link" id="btn-act-trial" hidden></button><span class="act-dot" id="act-dot-trial" hidden>·</span><button class="link dim" id="btn-act-support">Support</button><span class="sp"></span><span class="act-pend" id="act-price-note" hidden></span></div>
+</div>
+<div class="pop menu" id="pop-license" role="dialog" aria-label="Licence" hidden>
+  <div class="lp-h"><b id="lp-plan">Weekly</b><span id="lp-state" class="lp-state"></span></div>
+  <div class="lp-rows" id="lp-rows"></div>
+  <div class="msg" id="lp-msg" hidden><span id="lp-msg-text"></span></div>
+  <div class="lp-act" id="lp-auth" hidden>
+    <button type="button" class="btn sm primary" id="btn-lp-signin">Sign in</button>
+    <button type="button" class="btn sm" id="btn-lp-create">Create account</button>
+  </div>
+  <div class="lp-discord" id="lp-discord" hidden>
+    <div class="act-s" id="lp-discord-line">Link Discord in your browser.</div>
+    <div class="msg" id="lp-discord-msg" role="status" hidden><span id="lp-discord-msg-text"></span></div>
+    <button type="button" class="btn sm" id="btn-lp-discord">Link Discord</button>
+  </div>
+  <div class="lp-act" id="lp-acct" hidden>
+    <button type="button" class="link dim" id="btn-lp-account">Open account</button><span class="sp"></span>
+    <button type="button" class="link dim" id="btn-lp-oldkey">Have an old key?</button><span class="sp"></span>
+    <button type="button" class="link dim" id="btn-lp-verify" hidden>Resend verify email</button>
+    <button type="button" class="link dim" id="btn-lp-addemail" hidden>Add your email</button>
+  </div>
+  <div class="lp-act"><button class="btn sm" id="btn-lp-recheck"><i data-ic="refresh" data-s="14"></i>Re-check</button><button class="btn sm" id="btn-lp-activate" hidden>Activate…</button><span class="sp"></span><button type="button" class="link dim" id="btn-lp-signout" hidden>Sign out</button><button class="link dim" id="btn-lp-remove">Remove from this PC</button></div>
+</div>
+
+<!-- Help menu + About (credits are text only) -->
+<div class="pop menu" id="pop-help" role="menu" aria-label="Help" hidden>
+  <button class="mi" id="btn-help-open" role="menuitem"><i data-ic="help" data-s="15"></i>Open help</button>
+  <button class="mi" id="btn-help-about" role="menuitem"><i data-ic="info" data-s="15"></i>About ModMaker Pro</button>
+  <button class="mi" id="btn-help-diag" role="menuitem"><i data-ic="copy" data-s="15"></i>Copy log / diagnostics</button><!-- 1.7.5 Q8 -->
+  <button class="mi" id="btn-help-logs" role="menuitem"><i data-ic="folder" data-s="15"></i>Open log folder</button>
+</div>
+<div class="pop dlg" id="dlg-about" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+  <button class="ib icon dlg-x" id="btn-about-close" aria-label="Close"><i data-ic="x" data-s="14"></i></button>
+  <div class="act-t" id="about-title">ModMaker <span class="pro">Pro</span> <span class="about-by">by StreamProofed</span></div>
+  <div class="act-s" id="about-version"></div>
+  <div class="about-diag" id="about-diag"><!-- 1.7.5 Q8: one click for a support ticket; keys, tokens and e-mails are masked, nothing is uploaded -->
+    <div class="about-diag-b"><button class="btn sm" id="btn-about-diag"><i data-ic="copy" data-s="14"></i><span>Copy log / diagnostics</span></button><button class="btn sm" id="btn-about-logs"><i data-ic="folder" data-s="14"></i>Open log folder</button></div>
+    <div class="about-diag-s" id="about-diag-s" role="status" aria-live="polite">Version, Windows version, last error and the end of the log. Keys and e-mails are hidden. Paste it into your support ticket.</div>
+  </div>
+  <div class="about-h" id="about-credits-h" hidden>Credits</div>
+  <ul class="about-credits" id="about-credits" hidden></ul><!-- 1.24.1: no kit credits; third-party notices ship in THIRD-PARTY-NOTICES.txt (host) -->
+</div>
+
+<div id="job-overlay" hidden role="status" aria-live="polite"><div class="job-card"><b id="job-title">Working…</b><div id="job-step"></div><div class="hair" id="job-bar"></div></div></div>
+<div class="toast hide" id="toast" role="status" aria-live="polite"><i id="toast-icon"></i><span id="toast-text"></span></div>
+<div id="mm-account" hidden></div>
+</body>
+</html>

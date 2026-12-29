@@ -1,0 +1,29 @@
+/* ModMaker UI kit: Blood FX section headers (Blood / Smoke / Particles) + the Particles picker (ui-kit-spark-type.patch).
+   Matches the existing .seg (tracer Gun/Fire style="background:var(--field)"). Colours are kit tokens; contrast is checked in qa/qa-spark-type.js (AA). */
+.sec .st small.st-hint{display:block;font-size:12px;font-weight:550;color:var(--text-2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec .st{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+#sec-blood .sb{display:flex;flex-direction:column;gap:8px}
+.pt-box{gap:6px}
+.pt-seg button{flex:1;min-width:0;padding:0 4px;height:30px;font-size:12.5px;color:var(--text-2);position:relative}
+.pt-seg button.on{color:var(--accent)}
+.pt-seg button[aria-disabled="true"]{color:var(--muted);cursor:not-allowed;flex-direction:column;gap:0;line-height:1.05}
+.pt-seg button[aria-disabled="true"]:hover{background:transparent;color:var(--muted)}
+.pt-seg button .pt-tag{display:block;font-size:9.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#c9b6ff}
+.pt-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pt-hint{font-size:12.5px;font-weight:600;color:var(--text-2);line-height:1.35}
+.pt-hint b{color:var(--text);font-weight:700}
+.pt-soon-note{font-size:12px;color:var(--text-2);line-height:1.35;display:flex;gap:6px;align-items:flex-start}
+.pt-soon-note .pt-tag{flex:none;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:#c9b6ff;border:1px solid rgba(201,182,255,.45);border-radius:999px;padding:1px 6px}
+.pt-sub{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);margin-top:2px}
+.xs-lock{font-size:12px;color:var(--text-2);line-height:1.4;padding:8px 10px;border-radius:8px;background:var(--field);border:1px solid var(--edge)}
+.xs-lock b{color:var(--text)}
+.sec.off .pt-box{opacity:.55;pointer-events:none}
+.sec.pt-locked #xs-cards,.sec.pt-locked #xs-shared,.sec.pt-locked #xs-soon{display:none!important}
+/* Design row (Coins / Cash designs): thumbnails of the built-in 128 textures, one active at a time */
+.pt-design-box{display:flex;flex-direction:column;gap:4px}
+.pt-designs{display:flex;gap:6px;flex-wrap:wrap}
+.pt-designs button{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px 0 4px;border-radius:8px;background:var(--field);border:1px solid var(--edge);color:var(--text-2);font-size:12.5px;font-weight:600;cursor:pointer}
+.pt-designs button img{width:32px;height:32px;object-fit:contain;flex:none}
+.pt-designs button:hover{color:var(--text)}
+.pt-designs button.on{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pt-designs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}

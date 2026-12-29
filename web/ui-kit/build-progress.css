@@ -1,0 +1,111 @@
+/* ModMaker Pro: build loading screen (MOCKUP, 2026-11-03). Black & silver v2 look. Colours only from brand/tokens.css.
+   Loads after brand/rebrand-v2.css. Root: #bp (inside #app, below the title bar). */
+#bp{position:absolute;left:0;right:0;bottom:0;top:40px;z-index:28;display:grid;place-items:center;padding:18px var(--sp2-gutter,52px);
+  background:radial-gradient(800px 380px at 50% 0%,rgba(150,155,170,.10),transparent 70%),rgba(4,4,6,.78);backdrop-filter:blur(7px) saturate(.6)}
+#bp[hidden]{display:none}
+body.bp-open #job-overlay{display:none!important}
+.bp-card{position:relative;width:min(720px,100%);max-height:100%;overflow:auto;border-radius:18px;padding:22px 24px 18px;color:var(--sp-text);
+  background:var(--sp2-grain),linear-gradient(180deg,#16161a,var(--sp-surface) 38%,#0e0e12);box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07)}
+.bp-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--sp2-edge);pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* 1.7.5 Q4: the card is a column: .bp-body scrolls, the footer (Cancel build / Retry / Install) is pinned at the bottom. Before, the whole
+   card scrolled and at 150 / 200 % scale Cancel build sat below the fold. Same look; only what scrolls changed. */
+.bp-card{display:flex;flex-direction:column;overflow:hidden}
+.bp-body{flex:1 1 auto;min-height:0;overflow:auto;margin:0 -6px;padding:0 6px}
+.bp-card>.bp-foot{flex:none}
+/* header */
+.bp-h{display:flex;align-items:center;gap:16px}
+.bp-badge{position:relative;flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--sp-raised);box-shadow:inset 0 0 0 1px rgba(212,215,221,.18)}
+/* 1.9.3: the chrome StreamProofed emblem (Blender) turns once in 4 s, like on the loading screen. brand/sp-emblem-turn.webp has its 96 pictures,
+   12 by 8, each twice as big as this 48 px window: x goes along a row, y from row to row. Only transforms, nothing is painted again. */
+.bp-logo{width:48px;height:48px;overflow:hidden}
+.bp-logo i,.bp-logo img{display:block;width:576px;height:384px;max-width:none}
+.bp-logo i{animation:bp-turn-y 4s steps(8) infinite}
+.bp-logo img{animation:bp-turn-x .5s steps(12) infinite}
+#bp[data-away] .bp-logo i,#bp[data-away] .bp-logo img{animation-play-state:paused}
+.bp-badge::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 55%,rgba(212,215,221,.15) 70%,var(--sp-silver-100) 96%,transparent 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:bp-spin 1.1s linear infinite}
+#bp[data-state=done] .bp-badge{background:var(--sp-accent-soft);box-shadow:inset 0 0 0 1px var(--sp-accent-edge);color:var(--sp-accent)}
+#bp[data-state=failed] .bp-badge{background:var(--sp-danger-soft);box-shadow:inset 0 0 0 1px rgba(255,107,107,.45);color:var(--sp-danger)}
+#bp[data-state=done] .bp-badge::after,#bp[data-state=failed] .bp-badge::after{display:none}
+.bp-ht{flex:1;min-width:0}
+.bp-kicker{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sp-muted)}
+#bp[data-state=failed] .bp-kicker{color:var(--sp-danger)}
+#bp[data-state=done] .bp-kicker{color:var(--sp-accent)}
+#bp-title{margin:2px 0 1px;font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.15;background:var(--sp2-head);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-sub{font-size:13px;color:var(--sp-text-2)}
+.bp-time{flex:none;text-align:right}
+.bp-time span{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sp-muted)}
+.bp-time b{font:700 22px/1.2 var(--sp-font-mono);color:var(--sp-text);font-variant-numeric:tabular-nums}
+/* overall bar */
+.bp-overall{margin:18px 0 14px}
+.bp-ol{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:13px;color:var(--sp-text-2)}
+.bp-ol b{font:700 15px var(--sp-font-mono);color:var(--sp-text)}
+.bp-bar{position:relative;height:10px;border-radius:999px;background:#0b0b0e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 2px 4px rgba(0,0,0,.6);overflow:hidden}
+.bp-bar>i{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);border-radius:inherit;background:linear-gradient(90deg,var(--sp-silver-700),var(--sp-silver-300) 70%,var(--sp-silver-100));box-shadow:0 0 14px rgba(230,232,236,.35);transition:width .45s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.bp-bar>i::after{content:"";position:absolute;top:0;bottom:0;width:90px;left:-90px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:bp-sheen 1.6s ease-in-out infinite}
+#bp[data-state=done] .bp-bar>i{background:linear-gradient(90deg,var(--sp-accent-press),var(--sp-accent-hover))}
+#bp[data-state=failed] .bp-bar>i{background:linear-gradient(90deg,#6c3a3e,var(--sp-danger))}
+#bp[data-state=done] .bp-bar>i::after,#bp[data-state=failed] .bp-bar>i::after{display:none}
+/* steps */
+.bp-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bp-s{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:12px;min-height:42px;padding:7px 12px;border-radius:12px;border:1px solid transparent}
+.bp-si{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--sp-font-mono);color:var(--sp-dim);box-shadow:inset 0 0 0 1.5px var(--sp-silver-900)}
+.bp-sb{min-width:0}
+.bp-sb b{display:block;font-size:14px;font-weight:650;color:var(--sp-text-2)}
+.bp-sd{display:block;font-size:12.5px;color:var(--sp-text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.bp-sd:empty{display:none}
+.bp-sm{display:none;height:3px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}
+.bp-sm i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--sp-silver-500),var(--sp-silver-100));transition:width .4s}
+.bp-ss{font-size:12.5px;font-weight:650;color:var(--sp-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bp-s[data-state=waiting] .bp-sb b{color:var(--sp-muted)}
+.bp-s[data-state=active]{background:var(--sp2-grain),var(--sp-raised);border-color:rgba(212,215,221,.28);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.bp-s[data-state=active] .bp-sb b{color:var(--sp-text)}
+.bp-s[data-state=active] .bp-sm{display:block}
+.bp-s[data-state=active] .bp-ss{font:700 15px var(--sp-font-mono);color:var(--sp-text)}
+.bp-s[data-state=active] .bp-si{box-shadow:none;position:relative}
+.bp-s[data-state=active] .bp-si::before{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid rgba(212,215,221,.18);border-top-color:var(--sp-silver-100);animation:bp-spin .8s linear infinite}
+.bp-s[data-state=active] .bp-si span{display:none}
+.bp-s[data-state=done] .bp-si{background:var(--sp-accent-soft);box-shadow:inset 0 0 0 1.5px var(--sp-accent-edge);color:var(--sp-accent)}
+.bp-s[data-state=failed]{background:var(--sp-danger-soft);border-color:rgba(255,107,107,.5)}
+.bp-s[data-state=failed] .bp-si{background:rgba(255,107,107,.16);box-shadow:inset 0 0 0 1.5px rgba(255,107,107,.6);color:var(--sp-danger)}
+.bp-s[data-state=failed] .bp-sb b{color:var(--sp-text)}
+.bp-s[data-state=failed] .bp-ss{color:var(--sp-danger);font-weight:750}
+.bp-s[data-state=skipped] .bp-sb b,.bp-s[data-state=skipped] .bp-ss{color:var(--sp-dim)}
+/* still working hint */
+.bp-stall{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,200,97,.08);border:1px solid rgba(255,200,97,.32);font-size:13px;color:var(--sp-text-2)}
+.bp-stall b{color:var(--sp-warn)}
+.bp-stall[hidden]{display:none}
+.bp-dots{display:inline-flex;gap:3px;margin-top:6px}.bp-dots i{width:5px;height:5px;border-radius:50%;background:var(--sp-warn);animation:bp-dot 1.2s infinite}.bp-dots i:nth-child(2){animation-delay:.2s}.bp-dots i:nth-child(3){animation-delay:.4s}
+/* error box */
+.bp-err{margin-top:12px;padding:12px 14px;border-radius:12px;background:#17171b;border:1px solid rgba(255,107,107,.38)}
+.bp-err[hidden]{display:none}
+.bp-err-r{margin:0;font-size:14px;line-height:1.45;color:var(--sp-text)}
+.bp-err-c{margin-top:6px;font:600 12px var(--sp-font-mono);color:var(--sp-muted)}
+.bp-err details{margin-top:8px}.bp-err summary{cursor:pointer;font-size:12.5px;font-weight:650;color:var(--sp-text-2)}
+.bp-err pre{margin:6px 0 0;padding:8px 10px;border-radius:8px;background:#0b0b0e;font:12px/1.45 var(--sp-font-mono);color:var(--sp-text-2);white-space:pre-wrap;word-break:break-all;max-height:110px;overflow:auto}
+/* done box */
+.bp-done{margin-top:12px;display:grid;gap:8px;min-width:0;grid-template-columns:minmax(0,1fr)}.bp-done[hidden]{display:none}
+.bp-path{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 12px;border-radius:10px;background:#0d0d10;border:1px solid rgba(255,255,255,.09);font:12.5px var(--sp-font-mono);color:var(--sp-text-2)}
+.bp-path span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-files{display:flex;flex-wrap:wrap;gap:6px}
+.bp-files span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--sp-raised);border:1px solid rgba(212,215,221,.16);font:12px var(--sp-font-mono);color:var(--sp-text-2)}
+.bp-files span svg{color:var(--sp-accent)}
+/* footer */
+.bp-foot{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+.bp-foot .sp{flex:1}
+.bp-note{font-size:12.5px;color:var(--sp-muted)}
+.bp-ex{font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:var(--sp-warn);color:#1a1205}
+@keyframes bp-spin{to{transform:rotate(360deg)}}
+@keyframes bp-turn-x{to{transform:translateX(-100%)}}
+@keyframes bp-turn-y{to{transform:translateY(-100%)}}
+@keyframes bp-sheen{0%{left:-90px}100%{left:100%}}
+@keyframes bp-dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bp-badge::after,.bp-s[data-state=active] .bp-si::before{animation-duration:2.4s}.bp-bar>i::after{animation:none}.bp-logo i,.bp-logo img{animation:none}}
+/* 1.9.1 a stopped install: why, Retry and Pick FiveM folder (app-191.js) */
+.fix191{margin-top:12px;padding:12px 14px;border-radius:12px;background:#17171b;border:1px solid rgba(255,107,107,.38)}
+.fix191 p{margin:0;font-size:14px;line-height:1.45;color:var(--sp-text)}
+.fix191-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+/* 1.9.1 app191.keyBox: buttons under the key box (app-191.js) */
+.key191{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0}
+.key191 .note{flex-basis:100%;margin:0}

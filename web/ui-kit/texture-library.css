@@ -1,0 +1,47 @@
+/* Shape picker. Cells have a width floor: a 7-column minmax(0,1fr) grid
+   shrunk every thumb and its 9px label with the panel, so hits overlapped. */
+.bfx-shape-closed{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.bfx-shape-closed b{flex:1;font-size:13px;font-weight:650}
+.bfx-shape-closed img,.bfx-shape-closed .bfx-ph,.bfx-shape-closed .bfx-mask{width:36px;height:36px;flex:0 0 36px}
+.bfx-shape-pop{margin-top:6px}
+/* The shared grid (behind the texture picker flag; design mockup 2026-12-03): a floating pop-out over the card. */
+.bfx-lib-v2sec .bfx-lib-anchor{position:relative}
+.bfx-lib-v2sec .bfx-shape-closed i.chev{opacity:.55;font-style:normal;font-size:11px;flex:none}
+.bfx-lib-v2sec .bfx-shape-pop{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;box-sizing:border-box;
+  max-height:min(36vh,320px);overflow-x:hidden;overflow-y:auto;margin:0;padding:0 8px 10px;background:#16181e;
+  border:1px solid rgba(170,182,200,.28);border-radius:12px;
+  box-shadow:0 18px 44px rgba(0,0,0,.58),0 0 0 1px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.06);
+  min-width:0;width:100%}
+.bfx-lib-v2sec .bfx-shape-pop[hidden]{display:none}
+.bfx-pop-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:flex-end;margin:0 -8px 8px;
+  padding:6px 8px 4px;background:#16181e;border-bottom:1px solid rgba(255,255,255,.06);border-radius:12px 12px 0 0}
+.bfx-pop-close{width:24px;height:24px;border-radius:6px;color:#c9cfd9;font-size:18px;line-height:1;display:grid;place-items:center}
+.bfx-pop-close:hover{background:rgba(255,255,255,.08);color:#fff}
+body.is-pop-open .panel,body.is-pop-open #bfx,body.is-pop-open .bfx-scroll,body.is-pop-open .bfx-step.open,
+body.is-pop-open .bfx-step.open .bfx-sb{overflow:visible}
+.bfx-lib-group{margin:0 0 12px}
+.bfx-lib-gh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 2px 6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.72}
+.bfx-lib-gh span{font-weight:650;letter-spacing:0;text-transform:none;opacity:.85}
+.bfx-lib-group .bfx-shapes{grid-template-columns:repeat(auto-fill,minmax(var(--bfx-lib-cell, 76px),1fr));gap:6px}
+.bfx-lib-group .bfx-shapes .bfx-card{min-height:64px;padding:6px 4px}
+.bfx-lib-group .bfx-shapes b{font-size:11px;font-weight:650;line-height:1.2}
+.bfx-shapes{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.bfx-shapes .bfx-card{padding:8px 6px 8px;text-align:center;min-height:72px}
+.bfx-shapes .bfx-card>span{display:flex;flex-direction:column;align-items:center;width:100%;min-height:28px}
+.bfx-shapes img,.bfx-shapes .bfx-ph,.bfx-shapes .bfx-mask{width:40px;height:40px;max-width:100%;object-fit:contain;display:block;margin:0 auto 4px}
+.bfx-mask{display:block;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.bfx-shapes b{font-size:13px;font-weight:650;line-height:1.25}
+.bfx-shapes .bfx-ph,.bfx-shape-closed .bfx-ph{border-radius:6px;background:
+  radial-gradient(circle at 50% 45%, #fff 0 28%, transparent 30%)}
+.bfx-lib-png{display:flex;align-items:center;gap:8px;margin-top:8px}
+.bfx-lib-png img{width:36px;height:36px;object-fit:contain;border-radius:6px;background:#111}
+.bfx-moves{display:flex;flex-wrap:wrap;gap:8px}
+.bfx-moves button{font:inherit;font-size:13px;line-height:1.2;min-height:28px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;cursor:pointer}
+.bfx-moves button.on{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.12)}
+.bfx-fold{margin-top:8px}
+.bfx-fold summary{cursor:pointer;font-size:12.5px;font-weight:650}
+.bfx-plain-stub .bfx-cap{margin:0}
+/* 1.7.6 squaretex: why a Your PNG was refused. Selectable, with Copy (.msg from app.css). */
+.bfx-lib-err{margin:8px 0 0;color:var(--danger);align-items:flex-start}
+.bfx-lib-err>span{overflow-wrap:anywhere}

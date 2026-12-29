@@ -1,0 +1,99 @@
+/* 1.8.8 clean look (Jay, Dec 23 2026: "I like cleaner too should we slim buttons"). LAST stylesheet, after header-fit.css.
+   1. labels centred, one set of small text sizes and corners  2. flat buttons, one "selected" look  3. slimmer controls.
+   Widths stay as they were; only control heights shrink. :is(#_ #_ #_, x) only raises the weight of x over the id rules of the older sheets
+   (no element has the id "_"). */
+/* movement tiles: name in the middle, star in the corner */
+.mb-pick{padding:0 10px !important;align-items:center;text-align:center !important}
+.mb-pick b{font-size:12px !important;font-weight:600 !important;line-height:1.2 !important;text-align:center}
+.mb-badge{align-self:center !important}
+.mb-tile .mb-fav{top:0 !important;margin-top:0 !important;right:0 !important;width:22px;height:17px;line-height:17px !important;font-size:9px !important;opacity:0}
+.mb-tile:hover .mb-fav,.mb-fav:focus-visible,.mb-fav[aria-pressed="true"]{opacity:1}
+.mb-tile,.mb-pick{border-radius:9px !important}
+.mb-cur b{font-size:13px !important;font-weight:600 !important}
+.mb-go{font-size:12px !important;font-weight:600 !important}.txl-row-btn em,.bfx-ed{font-weight:600 !important}
+/* module tabs: icon + name + badge centred over the line (the button keeps its width) */
+.mt button[role=tab]{padding-left:17.5px !important;padding-right:10.5px !important}
+.mt button:not(:has(.mm-beta,.new,.soon))[role=tab]{padding-left:14px !important;padding-right:14px !important}
+/* effect buttons: one thin border instead of two, one text weight */
+.bfx-card{box-shadow:none !important}
+#bfx .bfx-card b{font-size:13.5px !important;font-weight:600 !important;letter-spacing:0}
+#bfx .bfx-card[aria-checked=true]{box-shadow:0 0 0 1px rgba(251,146,60,.35) !important}
+/* small headings: sentence case, readable grey */
+.bfx-st{font-size:12.5px !important;line-height:14.2px !important;font-weight:600 !important;letter-spacing:0 !important;text-transform:none !important;color:#b4b8c2 !important}
+/* text: two greys and four sizes (12, 12.5, 13.5, 15) */
+.bfx-sh b{font-size:14.5px !important;line-height:17px;font-weight:600 !important}
+.bfx-strip button{font-size:13px !important;line-height:15px !important}
+.bfx-chip,.bfx-sh .bfx-chip{color:#b4b8c2 !important}
+/* corners: 10 px for anything you press in the panels */
+.btn,.rb,.ib.icon,#export-bar .xb-tog,.txl-row-btn,.num,.bfx-dd,.bfx-card{border-radius:10px !important}
+.seg,.s360-grp{border-radius:10px !important}.seg button,.s360-grp button{border-radius:7px !important}
+/* number boxes at stock: only the word, centred (the unit ran into it) */
+.sl.tr-isstock .num{justify-content:center !important}
+.sl.tr-isstock .num input{text-align:center !important}.sl.tr-isstock .num i{display:none !important}
+/* the preview's little note: same font and shape as the chips over it */
+.mm-rfx-note,.mm-rfx-note *{font-family:Inter,sans-serif !important}
+.mm-rfx-note{border-radius:999px !important}
+/* calmer glow under the orange buttons */
+.btn.primary,#rs-shop.rs-shop{box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 3px 10px rgba(249,115,22,.16) !important}
+
+/* ---- flat buttons ---- */
+:is(#_ #_ #_,.btn.primary,.rs-shop,.rb.play){background:#fb8b2c !important;border-color:#fb8b2c !important;box-shadow:none !important;color:#17100a !important}
+:is(#_ #_ #_,.btn.primary:hover:not(:disabled),.rs-shop:hover){background:#fd9b49 !important;filter:none !important}
+:is(#_ #_ #_,.btn.primary:disabled){background:#2b221c !important;border-color:#2b221c !important;color:#8a7568 !important}
+#btn-export.btn.primary::after,#btn-next-tracers.btn.primary::after{display:none !important}
+.btn:not(.primary),.rb:not(.play):not(.on),.ib.outline,#export-bar .xb-tog,.txl-row-btn,#lic-chip.lic,.bfx-dd{background:#202127 !important;border-color:#33343c !important}
+.btn:not(.primary):hover:not(:disabled),.rb:not(.play):not(.on):hover,#export-bar .xb-tog:hover,.txl-row-btn:hover{background:#2a2b32 !important;border-color:#4a4b55 !important}
+#bfx .bfx-card{background:#24252b !important;border-color:#2f3037 !important}.mb-tile{background:#24252b !important;box-shadow:inset 0 0 0 1px #2f3037 !important}
+#bfx .bfx-card:hover,.mb-tile:hover{background:#2d2e35 !important}
+/* selected = the same soft orange with one orange line, on every control */
+#bfx .bfx-card[aria-checked=true],.mb-tile.on,.seg button.on,:is(#_ #_ #_,.bfx-seg button.on),.s360-grp button[aria-checked=true],.s360-grp button.on,.bfx-strip button[aria-selected=true]{
+  background:rgba(249,115,22,.17) !important;color:#ffd9b8 !important;border-color:transparent !important;box-shadow:inset 0 0 0 1px rgba(251,146,60,.75) !important}
+.mb-tile.on .mb-pick b,#bfx .bfx-card[aria-checked=true] b{color:#ffd9b8 !important}
+.mb-panel{background:transparent !important}
+/* step numbers follow the same rule */
+.bfx-nb{background:#2a2b32 !important;border-color:transparent !important}
+.bfx-step.open .bfx-nb{background:#fb8b2c !important;color:#17100a !important}
+.bfx-chip{background:transparent !important;border-color:transparent !important}
+.seg{border-color:transparent !important}
+/* Kill FX header: soft orange card instead of a solid block */
+.kfx-head.on,#sign-on-head.kfx-head.on{background:rgba(249,115,22,.13) !important;border-color:transparent !important;box-shadow:inset 0 0 0 1px rgba(251,146,60,.45) !important}
+.kfx-head.on .kfx-h{color:#fff !important}.kfx-head.on .kfx-sub{color:#d6c6b8 !important}.kfx-head.on .kfx-onoff,.kfx-head.on .kfx-onoff b{color:#fff !important}
+.kfx-head.on .kfx-onoff{border-color:rgba(251,146,60,.4) !important}
+
+/* ---- slimmer controls ---- */
+.btn{height:36px !important}
+.btn.sm{height:30px !important}
+:is(#_ #_ #_,#export-bar .xrow .btn){height:30px !important}
+:is(#_ #_ #_,#kfx-install.btn){height:38px !important;font-size:14.5px !important}
+:is(#_ #_ #_,#dlg-xo .acts .btn){height:38px !important;font-size:14px !important}
+:is(#_ #_ #_,#dlg-xo .ex2-one .btn,.act-key .btn,#mm-account .btn){height:34px !important}
+:is(#_ #_ #_,#dlg-activate .plan .btn){height:34px !important}
+.ib.icon,.ib.outline,#btn-help.ib{height:32px !important}
+#bfx .bfx-card{min-height:30px !important;padding-top:5px !important;padding-bottom:5px !important}
+.bfx-strip button,body.bfx-v2 .bfx-strip button{height:28px !important;padding-top:0 !important;padding-bottom:0 !important}
+.bfx-sh{padding-top:9px !important;padding-bottom:9px !important}.bfx-sh .bfx-chip{padding-top:2px !important;padding-bottom:2px !important;height:22px !important;min-height:0 !important;line-height:16px !important}
+.seg button{height:24px !important;min-height:24px !important}
+.txl-row-btn{min-height:32px !important;padding-top:2px !important;padding-bottom:2px !important}
+.txl-row-btn .txl-face{width:26px !important;height:26px !important}
+.txl-row-btn.sm{min-height:28px !important}
+.mb-tile{height:auto !important;min-height:34px}.mb-pick{padding-top:3px !important;padding-bottom:3px !important}
+.mb-tile .mb-fav{height:14px !important;line-height:11px !important;padding:0 1px 0 0 !important;text-align:right !important}   /* the last 10 px of the tile: a name never reaches it */
+.mb-grid{max-height:min(252px,42vh) !important}
+:is(#_ #_ #_,input.mb-q){height:32px !important;min-height:0 !important;padding-top:0 !important;padding-bottom:0 !important}
+/* effect sliders closer together (Jay, Dec 23): 73 -> 60 px each, same bar and handle */
+.bfx-range{gap:0 !important}.bfx-range .bfx-row{min-height:0 !important}.bfx-range .bfx-num{height:24px !important;min-height:0 !important}
+.bfx-range .bfx-rt{height:24px !important}.bfx-range .bfx-rt input[type=range]{vertical-align:top;height:24px !important}
+/* the same 12 px between two sliders in every card */
+:is(#_ #_ #_,.bfx-range+.bfx-range,.bfx-range+.bfx-row){margin-top:12px !important}
+.bfx-sec>div:has(>.bfx-range)+div{margin-top:10px !important}   /* on top of that list's own 2 px */
+.kfx-onoff{height:34px !important}.kfx-head{padding-top:9px !important;padding-bottom:9px !important}
+.kfx-fl,.kfx-bw{height:28px !important}
+.txl-go,.txl-alt,.txl-bi,.txl-stock,.txl-add,.txl-q{min-height:34px !important;padding-top:3px !important;padding-bottom:3px !important}
+/* texture library: the x in the middle of its button, a dark thin scrollbar like the panels */
+.txl-x,.txl-mix-x{padding:0 !important;text-align:center !important}
+.txl-grid{scrollbar-width:thin;scrollbar-color:#3a3b43 transparent}
+/* the name tag switch sits on its title line */
+#bfx-s-tag .bfx-sb>.bfx-row:first-child{top:6px !important}
+
+/* the keyboard ring stays on top of every rule above */
+:is(#_ #_ #_ #_,:focus-visible){box-shadow:0 0 0 2px var(--ro-bg),0 0 0 4px #fb923c !important}

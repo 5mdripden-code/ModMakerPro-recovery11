@@ -1,0 +1,8 @@
+/* 1.8.2 Colour Mode row (colour-modes-ui.js): one compact line under the card's Shape / Color row, reskin look. */
+.cm-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:4px 0 2px;padding:0 2px}
+.cm-row>.bfx-lab{position:static !important;transform:none !important;margin:0 2px 0 0 !important;white-space:nowrap}
+.cm-row select.cm-mode{width:138px;min-width:0}
+.cm-row .cm-dot{width:24px;height:24px}
+.cm-row .cm-speed{display:inline-flex;margin:0}
+.cm-row .cm-speed button{padding:3px 9px;font-size:12px}
+.cm-row .cm-cap{flex:1 0 100%;margin:0;opacity:.75}

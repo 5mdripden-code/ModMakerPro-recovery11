@@ -1,0 +1,13 @@
+{
+  "id": "la-night",
+  "label": "LS Night",
+  "version": 1,
+  "light": "night",
+  "plate": { "w": 1152, "h": 864, "horizon": 0.575 },
+  "layers": [
+    { "slot": "plate", "type": "image", "src": "plate.webp", "anchorY": 0.62 },
+    { "slot": "grade", "type": "vignette", "strength": 0.55 },
+    { "slot": "lights", "type": "flicker", "points": [[0.155, 0.4, 0.07, "#f97316"], [0.335, 0.43, 0.06, "#ffb36b"]] }
+  ],
+  "tracers": { "target": { "x": 0.6, "foot": 0.745 }, "cameraHeightM": 1.5, "muzzle": { "x": 0.1, "y": 0.8 } }
+}

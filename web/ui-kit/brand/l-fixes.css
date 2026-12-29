@@ -1,0 +1,6 @@
+/* 1.2.4 (L): the stepper's Next button follows the approved black & silver kit (satin silver, black ink), not the
+   success green from rebrand-override.css. Loaded last. Other green fills (.btn.primary "Create pack", the build
+   screen's Retry / Install to FiveM, the export dialog's done tick) are listed for design, not changed here. */
+.stp-nav .next,.stp-nav .next.go-on{background:var(--sp-grad-satin);color:var(--sp-accent-ink);border-color:var(--sp-silver-300);box-shadow:0 0 22px rgba(212,215,221,.18)}
+.stp-nav .next:hover:not(:disabled),.stp-nav .next.go-on:hover:not(:disabled){background:var(--sp-silver-100);border-color:var(--sp-silver-100)}
+.stp-nav .next:active:not(:disabled),.stp-nav .next.go-on:active:not(:disabled){background:var(--sp-silver-500);border-color:var(--sp-silver-500);box-shadow:none}

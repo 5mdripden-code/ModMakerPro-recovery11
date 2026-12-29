@@ -1,0 +1,110 @@
+ModMaker Pro - third-party notices
+
+ModMaker Pro includes CodeWalker by dexyfex, https://github.com/dexyfex/CodeWalker
+(the CodeWalker30_dev48 release, unchanged, in engine\codewalker\).
+
+CodeWalker's own notice file, engine\codewalker\Notice.txt, is copied verbatim below.
+
+==================== engine\codewalker\Notice.txt (verbatim) ====================
+﻿
+ Copyright(c) 2017-2019 dexyfex
+
+
+
+
+/*
+    Copyright(c) 2015 Neodymium
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+    THE SOFTWARE.
+*/
+
+
+
+
+/*
+
+Copyright (c) 2017 Cameron Berry
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+
+
+
+
+/*
+
+Copyright (c) 2015 Hamish Milne
+
+"An FBX library for .NET"
+Contains source code for FBX file format reading and writing from:
+https://github.com/hamish-milne/FbxWriter
+Published under GPL license, for full terms and conditions see the above link.
+
+*/
+
+
+
+
+
+
+
+==================== FbxWriter notice in CodeWalker's source (verbatim) ====================
+From CodeWalker.Core/Utils/Fbx.cs (CodeWalker source; code compiled into CodeWalker.Core.dll):
+
+/*
+ Shamelessly stolen and mangled from:
+ https://github.com/hamish-milne/FbxWriter
+ Under GPL license, for full terms see the above link.
+
+ Copyright (c) 2015 Hamish Milne
+
+ "An FBX library for .NET"
+*/
+
+Full GPL terms: https://github.com/hamish-milne/FbxWriter
+
+==================== Other libraries shipped unchanged in engine\codewalker\ ====================
+These came inside the CodeWalker30_dev48 release; no separate notice files were included with them.
+SharpDX (SharpDX*.dll) - https://github.com/sharpdx/SharpDX
+DockPanel Suite (WeifenLuo.WinFormsUI.Docking*.dll) - https://github.com/dockpanelsuite/dockpanelsuite
+FastColoredTextBox (FastColoredTextBox.dll) - https://github.com/PavelTorgashov/FastColoredTextBox
+
+
+The Sound tool downloads two unchanged third-party programs the first time they are needed (not part of this installer),
+from their publishers' GitHub releases, SHA-256 checked, into %LOCALAPPDATA%\ModMaker Pro\media\:
+  FFmpeg 9.1 essentials build by gyan.dev (https://www.gyan.dev/ffmpeg/builds/, source https://ffmpeg.org), GPL v3: its LICENSE is saved next to it as ffmpeg.exe.LICENSE.txt.
+  yt-dlp 2026.12.12 (https://github.com/yt-dlp/yt-dlp), Unlicense; its exe bundles Python and other open-source parts (THIRD_PARTY_LICENSES.txt on its release page).
+

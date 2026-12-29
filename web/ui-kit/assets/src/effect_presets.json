@@ -1,0 +1,762 @@
+[
+ {
+  "id": "streamproofed",
+  "name": "StreamProofed",
+  "concept": "Violet chrome",
+  "default": true,
+  "blurb": "Pink strike, violet sparks, chrome glints in a dark violet haze; the logo pops",
+  "story": "0.0 s hot-pink strike · 0.05-0.4 s logo zoom-pops past full size and settles · 0.1-0.8 s violet sparks fan out and arc down · 0.2-1.6 s chrome-white glints in a pink-to-violet cloud that sinks into a dark violet haze · the logo glow pulses while it hangs",
+  "swatch": [
+   "#FF21D4",
+   "#8000FF",
+   "#F3EEFF"
+  ],
+  "params": {
+   "colour-smoke": "#8000FF",
+   "colour-flash": "#FF21D4",
+   "colour-sparks": "#B04DFF",
+   "colour-glitter": "#F3EEFF",
+   "colour-splat": "#8000FF",
+   "smoke-colour-mode": "gradient",
+   "smoke-gradient": [
+    "#FF21D4",
+    "#8000FF",
+    "#1A0633"
+   ],
+   "smoke-random-shades": false,
+   "smoke-glow": 0.4,
+   "smoke-size": 110,
+   "smoke-opacity": 32,
+   "flash-strength": 85,
+   "spark-direction": "custom",
+   "spark-spread": 360,
+   "spark-fall": 0.5,
+   "spark-speed": 130,
+   "spark-length": 170,
+   
+   "spark-amount": 90,
+   "spark-drag": 0.9,
+   "spark-glow": 1.5,
+   "glitter-amount": 150,
+   "glitter-size": 54,
+   "timing-hang": 140,
+   "timing-drift": 80,
+   "timing-pulse": true,
+   "sign-motion": "zoom-pop"
+  },
+  "layers": [
+   {
+    "name": "Pink strike",
+    "when": "0-0.1 s",
+    "ready": true,
+    "what": "hot-pink flash in its own colour (#FF21D4), strong",
+    "params": [
+     "colour-flash",
+     "flash-strength"
+    ]
+   },
+   {
+    "name": "Logo pop",
+    "when": "0.05-0.4 s, then hangs",
+    "ready": true,
+    "what": "the sign zoom-pops past full size and settles; its glow pulses while it hangs (violet chrome logo)",
+    "params": [
+     "sign-motion",
+     "timing-pulse"
+    ]
+   },
+   {
+    "name": "Violet fan",
+    "when": "0.1-0.8 s",
+    "ready": true,
+    "what": "plenty of long violet sparks that fan out, curl a little and arc down",
+    "params": [
+     "colour-sparks",
+     "spark-direction",
+     "spark-speed",
+     "spark-length",
+     
+     "spark-drag",
+     "spark-fall",
+     "spark-amount",
+     "spark-glow"
+    ]
+   },
+   {
+    "name": "Chrome glints",
+    "when": "0.2 s on",
+    "ready": true,
+    "what": "lots of chrome-white glitter, slightly small, like light catching the logo's chrome",
+    "params": [
+     "colour-glitter",
+     "glitter-amount",
+     "glitter-size"
+    ]
+   },
+   {
+    "name": "Dark violet haze",
+    "when": "0.2-1.6 s",
+    "ready": true,
+    "what": "glowing cloud that turns pink, violet, then dark violet as it fades; medium hang, slow drift; violet splat",
+    "params": [
+     "colour-smoke",
+     "smoke-colour-mode",
+     "smoke-gradient",
+     "smoke-glow",
+     "smoke-size",
+     "smoke-opacity",
+     "timing-hang",
+     "timing-drift",
+     "colour-splat"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "whiteout",
+  "name": "Whiteout",
+  "concept": "Studio clean",
+  "blurb": "Camera-flash pop, white needles drop like pins, grey wisp clears fast",
+  "story": "0.0 s hard white pop · 0.1-0.9 s thin white needles fall straight down · 0.2-0.8 s a grey wisp clears fast, nothing lingers",
+  "swatch": [
+   "#FFFFFF",
+   "#C9CED6",
+   "#5A6070"
+  ],
+  "params": {
+   "colour-smoke": "#8A9099",
+   "colour-flash": "#FFFFFF",
+   "colour-sparks": "#FFFFFF",
+   "colour-glitter": "#C9CED6",
+   "colour-splat": "#D9DEE6",
+   "smoke-glow": 0.3,
+   "smoke-size": 70,
+   "smoke-opacity": 22,
+   "flash-strength": 90,
+   "spark-direction": "custom",
+   "spark-spread": 360,
+   "spark-fall": 2.2,
+   "spark-speed": 130,
+   "spark-length": 150,
+   
+   "spark-amount": 60,
+   "spark-drag": 1.0,
+   "spark-glow": 1.0,
+   "glitter-amount": 40,
+   "glitter-size": 36,
+   "timing-hang": 70,
+   "timing-drift": 120
+  },
+  "layers": [
+   {
+    "name": "Pop",
+    "when": "0-0.1 s",
+    "ready": true,
+    "what": "pure white flash, very strong, no tint",
+    "params": [
+     "colour-flash",
+     "flash-strength"
+    ]
+   },
+   {
+    "name": "Needles",
+    "when": "0.1-0.9 s",
+    "ready": true,
+    "what": "thin straight white sparks, heavy gravity, no curl",
+    "params": [
+     "colour-sparks",
+     "spark-length",
+     "spark-fall",
+     
+     "spark-speed",
+     "spark-amount"
+    ]
+   },
+   {
+    "name": "Grey wisp",
+    "when": "0.2-0.8 s",
+    "ready": true,
+    "what": "small neutral-grey smoke, short hang, drifts off quickly",
+    "params": [
+     "colour-smoke",
+     "smoke-size",
+     "smoke-opacity",
+     "smoke-glow",
+     "timing-hang",
+     "timing-drift"
+    ]
+   },
+   {
+    "name": "Silver specks",
+    "when": "0.1-0.6 s",
+    "ready": true,
+    "what": "a few small grey glints, quiet",
+    "params": [
+     "colour-glitter",
+     "glitter-amount",
+     "glitter-size"
+    ]
+   },
+   {
+    "name": "White to slate smoke",
+    "when": "over smoke life",
+    "ready": false,
+    "needs": "caps.smokeGradient",
+    "what": "wisp starts white, fades to slate",
+    "pending": {
+     "smoke-colour-mode": "gradient",
+     "smoke-gradient": [
+      "#FFFFFF",
+      "#B8BEC8",
+      "#5A6070"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "toxic-bloom",
+  "name": "Toxic Bloom",
+  "concept": "Acid spill",
+  "blurb": "Acid pop, heavy green drips, a fat glowing cloud with violet glints",
+  "story": "0.0 s yellow-green pop · 0.1-0.8 s heavy lime drops rain down · 0.3-2 s a thick glowing cloud swells and rolls away, violet glints inside",
+  "swatch": [
+   "#E6FF3A",
+   "#39FF14",
+   "#B04DFF"
+  ],
+  "params": {
+   "colour-smoke": "#39FF14",
+   "colour-flash": "#E6FF3A",
+   "colour-sparks": "#B6FF00",
+   "colour-glitter": "#B04DFF",
+   "colour-splat": "#2BD900",
+   "smoke-glow": 1.6,
+   "smoke-size": 140,
+   "smoke-opacity": 55,
+   "flash-strength": 60,
+   "spark-direction": "custom",
+   "spark-spread": 360,
+   "spark-fall": 2.6,
+   "spark-speed": 95,
+   "spark-length": 120,
+   
+   "spark-amount": 55,
+   "spark-drag": 0.9,
+   "spark-glow": 1.4,
+   "glitter-amount": 110,
+   "glitter-size": 72,
+   "timing-hang": 185,
+   "timing-drift": 140
+  },
+  "layers": [
+   {
+    "name": "Acid pop",
+    "when": "0-0.1 s",
+    "ready": true,
+    "what": "yellow-green flash",
+    "params": [
+     "colour-flash",
+     "flash-strength"
+    ]
+   },
+   {
+    "name": "Drips",
+    "when": "0.1-0.8 s",
+    "ready": true,
+    "what": "medium lime sparks, heaviest gravity of the set, slight curl",
+    "params": [
+     "colour-sparks",
+     "spark-fall",
+     "spark-speed",
+     "spark-length",
+     
+     "spark-drag",
+     "spark-amount",
+     "spark-glow"
+    ]
+   },
+   {
+    "name": "Bloom cloud",
+    "when": "0.3-2 s",
+    "ready": true,
+    "what": "biggest, densest, brightest smoke of the set; long hang, rolls far",
+    "params": [
+     "colour-smoke",
+     "smoke-glow",
+     "smoke-size",
+     "smoke-opacity",
+     "timing-hang",
+     "timing-drift"
+    ]
+   },
+   {
+    "name": "Violet glints",
+    "when": "0.2 s on",
+    "ready": true,
+    "what": "contrast accent: large violet glitter inside the green",
+    "params": [
+     "colour-glitter",
+     "glitter-amount",
+     "glitter-size"
+    ]
+   },
+   {
+    "name": "Cloud sours to dark green",
+    "when": "over smoke life",
+    "ready": false,
+    "needs": "caps.smokeGradient",
+    "pending": {
+     "smoke-colour-mode": "gradient",
+     "smoke-gradient": [
+      "#E6FF3A",
+      "#39FF14",
+      "#1B5E20"
+     ]
+    },
+    "what": "cloud starts acid yellow, ends murky green"
+   },
+   {
+    "name": "Two-tone drips",
+    "when": "0.1-0.8 s",
+    "ready": false,
+    "needs": "engine: sparks Min != Max colour (--sparks-max)",
+    "pending": {
+     "colour-sparks-max": "#E6FF3A"
+    },
+    "what": "each drop picks lime to yellow"
+   }
+  ]
+ },
+ {
+  "id": "molten-gold",
+  "name": "Molten Gold",
+  "concept": "Forge strike",
+  "blurb": "White-hot strike, long gold streaks pour down, orange embers linger",
+  "story": "0.0 s white-hot strike · 0.1-0.9 s long heavy gold streaks arc out and drop like poured metal · 0.4-1.6 s orange embers glow in a dark smoky haze",
+  "swatch": [
+   "#FFF4D6",
+   "#FFC23D",
+   "#FF5A1F"
+  ],
+  "params": {
+   "colour-smoke": "#8A3A0F",
+   "colour-flash": "#FFF4D6",
+   "colour-sparks": "#FFC23D",
+   "colour-glitter": "#FF5A1F",
+   "colour-splat": "#FF6A00",
+   "smoke-glow": 0.6,
+   "smoke-size": 110,
+   "smoke-opacity": 45,
+   "flash-strength": 85,
+   "spark-direction": "custom",
+   "spark-spread": 360,
+   "spark-fall": 1.8,
+   "spark-speed": 150,
+   "spark-length": 220,
+   
+   "spark-amount": 90,
+   "spark-drag": 0.75,
+   "spark-glow": 1.7,
+   "glitter-amount": 140,
+   "glitter-size": 54,
+   "timing-hang": 150,
+   "timing-drift": 90
+  },
+  "layers": [
+   {
+    "name": "Strike",
+    "when": "0-0.1 s",
+    "ready": true,
+    "what": "white-hot flash, warm",
+    "params": [
+     "colour-flash",
+     "flash-strength"
+    ]
+   },
+   {
+    "name": "Pour",
+    "when": "0.1-0.9 s",
+    "ready": true,
+    "what": "long, fast, heavy gold streaks, low drag so they carry and arc",
+    "params": [
+     "colour-sparks",
+     "spark-length",
+     "spark-speed",
+     "spark-fall",
+     
+     "spark-drag",
+     "spark-amount",
+     "spark-glow"
+    ]
+   },
+   {
+    "name": "Embers",
+    "when": "0.3 s on",
+    "ready": true,
+    "what": "orange glitter, the accent that stays after the gold",
+    "params": [
+     "colour-glitter",
+     "glitter-amount",
+     "glitter-size"
+    ]
+   },
+   {
+    "name": "Soot haze",
+    "when": "0.3-1.6 s",
+    "ready": true,
+    "what": "dark burnt-orange smoke, low glow, so the gold pops against it",
+    "params": [
+     "colour-smoke",
+     "smoke-glow",
+     "smoke-size",
+     "smoke-opacity",
+     "timing-hang",
+     "timing-drift"
+    ]
+   },
+   {
+    "name": "Smoke cools from hot to soot",
+    "when": "over smoke life",
+    "ready": false,
+    "needs": "caps.smokeGradient",
+    "pending": {
+     "smoke-colour-mode": "gradient",
+     "smoke-gradient": [
+      "#FFD24D",
+      "#FF6A00",
+      "#3A1A0A"
+     ]
+    },
+    "what": "starts hot yellow, cools to soot"
+   },
+   {
+    "name": "Two-tone metal",
+    "when": "0.1-0.9 s",
+    "ready": false,
+    "needs": "engine: sparks Min != Max colour (--sparks-max)",
+    "pending": {
+     "colour-sparks-max": "#FFF1B8"
+    },
+    "what": "each streak picks gold to pale gold"
+   }
+  ]
+ },
+ {
+  "id": "sunset-drift",
+  "name": "Sunset Drift",
+  "concept": "Golden hour",
+  "blurb": "Amber glow, pink ribbons curl sideways, gold dust drifts in coral haze",
+  "story": "0.0 s soft amber glow · 0.1-1.2 s slow pink ribbons curl sideways · 0.3-2 s gold dust floats in a coral haze that drifts far",
+  "swatch": [
+   "#FFB347",
+   "#FF2E88",
+   "#FFD166"
+  ],
+  "params": {
+   "colour-smoke": "#FF5E3A",
+   "colour-flash": "#FFB347",
+   "colour-sparks": "#FF2E88",
+   "colour-glitter": "#FFD166",
+   "colour-splat": "#7A2BFF",
+   "smoke-glow": 1.0,
+   "smoke-size": 115,
+   "smoke-opacity": 35,
+   "flash-strength": 45,
+   "spark-direction": "custom",
+   "spark-spread": 360,
+   "spark-fall": 0.6,
+   "spark-speed": 70,
+   "spark-length": 170,
+   
+   "spark-amount": 45,
+   "spark-drag": 1.4,
+   "spark-glow": 1.2,
+   "glitter-amount": 140,
+   "glitter-size": 78,
+   "timing-hang": 180,
+   "timing-drift": 150
+  },
+  "layers": [
+   {
+    "name": "Glow",
+    "when": "0-0.1 s",
+    "ready": true,
+    "what": "soft amber flash, medium",
+    "params": [
+     "colour-flash",
+     "flash-strength"
+    ]
+   },
+   {
+    "name": "Ribbons",
+    "when": "0.1-1.2 s",
+    "ready": true,
+    "what": "slow pink sparks with strong sideways curl",
+    "params": [
+     "colour-sparks",
+     "spark-speed",
+     
+     "spark-length",
+     "spark-drag",
+     "spark-fall",
+     "spark-amount",
+     "spark-glow"
+    ]
+   },
+   {
+    "name": "Gold dust",
+    "when": "0.2 s on",
+    "ready": true,
+    "what": "big warm-gold glitter, the lingering layer",
+    "params": [
+     "colour-glitter",
+     "glitter-amount",
+     "glitter-size"
+    ]
+   },
+   {
+    "name": "Coral haze",
+    "when": "0.3-2 s",
+    "ready": true,
+    "what": "coral smoke, long hang, widest drift of the set",
+    "params": [
+     "colour-smoke",
+     "smoke-glow",
+     "smoke-size",
+     "smoke-opacity",
+     "timing-hang",
+     "timing-drift"
+    ]
+   },
+   {
+    "name": "Sky turns to dusk",
+    "when": "over smoke life",
+    "ready": false,
+    "needs": "caps.smokeGradient",
+    "pending": {
+     "smoke-colour-mode": "gradient",
+     "smoke-gradient": [
+      "#FFB347",
+      "#FF5E3A",
+      "#6A2BFF"
+     ]
+    },
+    "what": "haze goes amber, coral, then dusk violet"
+   }
+  ]
+ },
+ {
+  "id": "silk-streamers",
+  "name": "Silk Streamers",
+  "concept": "Ribbon dance",
+  "blurb": "No flash, a few very long cyan ribbons swirl out, faint blue mist",
+  "story": "0.0 s almost no flash (easy on stream viewers) · 0.1-1.4 s a few very long cyan ribbons swirl out slowly · 0.3-1.6 s faint blue mist and soft indigo glints",
+  "swatch": [
+   "#9AF7FF",
+   "#2EC5FF",
+   "#5B7CFF"
+  ],
+  "params": {
+   "colour-smoke": "#2EC5FF",
+   "colour-flash": null,
+   "colour-sparks": "#9AF7FF",
+   "colour-glitter": "#5B7CFF",
+   "colour-splat": "#1E7BFF",
+   "smoke-glow": 0.3,
+   "smoke-size": 60,
+   "smoke-opacity": 15,
+   "flash-strength": 10,
+   "spark-direction": "custom",
+   "spark-spread": 360,
+   "spark-fall": 0.5,
+   "spark-speed": 75,
+   "spark-length": 250,
+   
+   "spark-amount": 28,
+   "spark-drag": 0.6,
+   "spark-glow": 0.9,
+   "glitter-amount": 50,
+   "glitter-size": 36,
+   "timing-hang": 160,
+   "timing-drift": 130
+  },
+  "layers": [
+   {
+    "name": "Low flash",
+    "when": "0-0.1 s",
+    "ready": true,
+    "what": "flash at 10%: low-flash look for streams",
+    "params": [
+     "flash-strength"
+    ]
+   },
+   {
+    "name": "Ribbons",
+    "when": "0.1-1.4 s",
+    "ready": true,
+    "what": "fewest, longest sparks of the set, strong swirl, low drag",
+    "params": [
+     "colour-sparks",
+     "spark-amount",
+     "spark-length",
+     
+     "spark-speed",
+     "spark-drag",
+     "spark-fall",
+     "spark-glow"
+    ]
+   },
+   {
+    "name": "Indigo glints",
+    "when": "0.2 s on",
+    "ready": true,
+    "what": "a few small indigo glitter points",
+    "params": [
+     "colour-glitter",
+     "glitter-amount",
+     "glitter-size"
+    ]
+   },
+   {
+    "name": "Mist",
+    "when": "0.3-1.6 s",
+    "ready": true,
+    "what": "small, very see-through blue smoke",
+    "params": [
+     "colour-smoke",
+     "smoke-size",
+     "smoke-opacity",
+     "smoke-glow",
+     "timing-hang",
+     "timing-drift"
+    ]
+   },
+   {
+    "name": "Two-tone ribbons",
+    "when": "0.1-1.4 s",
+    "ready": false,
+    "needs": "engine: sparks Min != Max colour (--sparks-max)",
+    "pending": {
+     "colour-sparks-max": "#B98CFF"
+    },
+    "what": "each ribbon picks cyan to lilac"
+   }
+  ]
+ },
+ {
+  "id": "prism-rush",
+  "name": "Prism Rush",
+  "concept": "Light split",
+  "blurb": "RGB: a white strike splits into red smoke, cyan sparks, green glints",
+  "story": "0.0 s yellow-white strike · 0.1-0.7 s fast cyan sparks fan out wide · 0.2-1.5 s green glints and violet splat under a red glow cloud",
+  "swatch": [
+   "#FF1E3C",
+   "#00E5FF",
+   "#7CFF2E"
+  ],
+  "params": {
+   "colour-smoke": "#FF1E3C",
+   "colour-flash": "#FFD000",
+   "colour-sparks": "#00E5FF",
+   "colour-glitter": "#7CFF2E",
+   "colour-splat": "#8A3FFF",
+   "smoke-glow": 1.2,
+   "smoke-size": 100,
+   "smoke-opacity": 35,
+   "flash-strength": 70,
+   "spark-direction": "custom",
+   "spark-spread": 360,
+   "spark-fall": 0.9,
+   "spark-speed": 140,
+   "spark-length": 190,
+   
+   "spark-amount": 85,
+   "spark-drag": 0.85,
+   "spark-glow": 1.6,
+   "glitter-amount": 160,
+   "glitter-size": 66,
+   "timing-hang": 130,
+   "timing-drift": 110
+  },
+  "layers": [
+   {
+    "name": "Strike",
+    "when": "0-0.1 s",
+    "ready": true,
+    "what": "yellow flash (its own colour, not the smoke)",
+    "params": [
+     "colour-flash",
+     "flash-strength"
+    ]
+   },
+   {
+    "name": "Cyan fan",
+    "when": "0.1-0.7 s",
+    "ready": true,
+    "what": "fast, long cyan sparks with a little curl",
+    "params": [
+     "colour-sparks",
+     "spark-speed",
+     "spark-length",
+     
+     "spark-drag",
+     "spark-fall",
+     "spark-amount",
+     "spark-glow"
+    ]
+   },
+   {
+    "name": "Green glints",
+    "when": "0.2 s on",
+    "ready": true,
+    "what": "lots of green glitter",
+    "params": [
+     "colour-glitter",
+     "glitter-amount",
+     "glitter-size"
+    ]
+   },
+   {
+    "name": "Red glow cloud + violet splat",
+    "when": "0.2-1.5 s",
+    "ready": true,
+    "what": "red smoke with glow; violet blood splat on the ground. 5 rules, 5 hues round the wheel",
+    "params": [
+     "colour-smoke",
+     "smoke-glow",
+     "smoke-size",
+     "smoke-opacity",
+     "timing-hang",
+     "timing-drift",
+     "colour-splat"
+    ]
+   },
+   {
+    "name": "Full rainbow",
+    "when": "whole hit",
+    "ready": false,
+    "needs": "caps.fullRainbow",
+    "pending": {
+     "colour-full-rainbow": true
+    },
+    "what": "every hue per particle / colour cycling over life (see contract params.colour-full-rainbow)"
+   },
+   {
+    "name": "Smoke red to blue",
+    "when": "over smoke life",
+    "ready": false,
+    "needs": "caps.smokeGradient",
+    "pending": {
+     "smoke-colour-mode": "gradient",
+     "smoke-gradient": [
+      "#FF1E3C",
+      "#FF2EC8",
+      "#2E6BFF"
+     ]
+    },
+    "what": "cloud shifts red, magenta, blue"
+   }
+  ]
+ }
+]

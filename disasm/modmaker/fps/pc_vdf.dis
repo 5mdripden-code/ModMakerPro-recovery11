@@ -1,0 +1,3021 @@
+"""Read and edit Steam's text VDF (KeyValues) files byte-safely: only the bytes of the one value that changes (or the
+one line that is added / taken out) change. Everything else - tabs, line endings, comments, key order, other users'
+blocks - stays exactly as Steam wrote it. A file that doesn't parse is refused; it is never "fixed".
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Read and edit Steam\'s text VDF (KeyValues) files byte-safely: only the bytes of the one value that changes (or the\none line that is added / taken out) change. Everything else - tabs, line endings, comments, key order, other users\'\nblocks - stays exactly as Steam wrote it. A file that doesn\'t parse is refused; it is never "fixed".\n')
+              4 STORE_NAME               0 (__doc__)
+
+  5           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+  7          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('List', 'Optional', 'Tuple'))
+             22 IMPORT_NAME              3 (typing)
+             24 IMPORT_FROM              4 (List)
+             26 STORE_NAME               4 (List)
+             28 IMPORT_FROM              5 (Optional)
+             30 STORE_NAME               5 (Optional)
+             32 IMPORT_FROM              6 (Tuple)
+             34 STORE_NAME               6 (Tuple)
+             36 POP_TOP
+
+  9          38 LOAD_CONST               4 (33554432)
+             40 STORE_NAME               7 (MAX_BYTES)
+
+ 12          42 PUSH_NULL
+             44 LOAD_BUILD_CLASS
+             46 LOAD_CONST               5 (<code object VdfError at 0x000001EFB8C2B430, file "modmaker\fps\pc_vdf.py", line 12>)
+             48 MAKE_FUNCTION            0
+             50 LOAD_CONST               6 ('VdfError')
+             52 LOAD_NAME                8 (ValueError)
+             54 CALL                     3
+             62 STORE_NAME               9 (VdfError)
+
+ 16          64 PUSH_NULL
+             66 LOAD_BUILD_CLASS
+             68 LOAD_CONST               7 (<code object Node at 0x000001EFB8BAFBB0, file "modmaker\fps\pc_vdf.py", line 16>)
+             70 MAKE_FUNCTION            0
+             72 LOAD_CONST               8 ('Node')
+             74 CALL                     2
+             82 STORE_NAME              10 (Node)
+
+ 35          84 LOAD_CONST              13 (('text', 'str'))
+             86 LOAD_CONST               9 (<code object _tokens at 0x000001EFB89BB830, file "modmaker\fps\pc_vdf.py", line 35>)
+             88 MAKE_FUNCTION            4 (annotations)
+             90 STORE_NAME              11 (_tokens)
+
+ 75          92 PUSH_NULL
+             94 LOAD_BUILD_CLASS
+             96 LOAD_CONST              10 (<code object VdfDoc at 0x000001EFB8C4C030, file "modmaker\fps\pc_vdf.py", line 75>)
+             98 MAKE_FUNCTION            0
+            100 LOAD_CONST              11 ('VdfDoc')
+            102 CALL                     2
+            110 STORE_NAME              12 (VdfDoc)
+            112 RETURN_CONST            12 (None)
+
+Disassembly of <code object VdfError at 0x000001EFB8C2B430, file "modmaker\fps\pc_vdf.py", line 12>:
+ 12           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('VdfError')
+              8 STORE_NAME               2 (__qualname__)
+
+ 13          10 RETURN_CONST             1 (None)
+
+Disassembly of <code object Node at 0x000001EFB8BAFBB0, file "modmaker\fps\pc_vdf.py", line 16>:
+ 16           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Node')
+              8 STORE_NAME               2 (__qualname__)
+
+ 17          10 LOAD_CONST               1 (('key', 'value', 'children', 'key_span', 'value_span', 'open_at', 'close_at'))
+             12 STORE_NAME               3 (__slots__)
+
+ 19          14 LOAD_CONST               5 (('key', 'str', 'key_span', 'Tuple[int, int]', 'return', 'None'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB8C4CE70, file "modmaker\fps\pc_vdf.py", line 19>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+ 27          22 LOAD_CONST               6 (('key', 'str', 'return', "Optional['Node']"))
+             24 LOAD_CONST               3 (<code object child at 0x000001EFB8BFDA70, file "modmaker\fps\pc_vdf.py", line 27>)
+             26 MAKE_FUNCTION            4 (annotations)
+             28 STORE_NAME               5 (child)
+             30 RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8C4CE70, file "modmaker\fps\pc_vdf.py", line 19>:
+ 19           0 RESUME                   0
+
+ 20           2 LOAD_FAST                1 (key)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (key)
+
+ 21          16 LOAD_FAST                2 (key_span)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (key_span)
+
+ 22          30 LOAD_CONST               0 (None)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (value)
+
+ 23          44 LOAD_CONST               1 ((0, 0))
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (value_span)
+
+ 24          58 BUILD_LIST               0
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (children)
+
+ 25          72 LOAD_CONST               2 (-1)
+             74 COPY                     1
+             76 LOAD_FAST                0 (self)
+             78 STORE_ATTR               5 (open_at)
+             88 LOAD_FAST                0 (self)
+             90 STORE_ATTR               6 (close_at)
+            100 RETURN_CONST             0 (None)
+
+Disassembly of <code object child at 0x000001EFB8BFDA70, file "modmaker\fps\pc_vdf.py", line 27>:
+ 27           0 RESUME                   0
+
+ 28           2 LOAD_FAST                1 (key)
+              4 LOAD_ATTR                1 (NULL|self + lower)
+             24 CALL                     0
+             32 STORE_FAST               2 (k)
+
+ 29          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                2 (children)
+             56 GET_ITER
+        >>   58 FOR_ITER                35 (to 132)
+             62 STORE_FAST               3 (c)
+
+ 30          64 LOAD_FAST                3 (c)
+             66 LOAD_ATTR                4 (key)
+             86 LOAD_ATTR                1 (NULL|self + lower)
+            106 CALL                     0
+            114 LOAD_FAST                2 (k)
+            116 COMPARE_OP              40 (==)
+            120 POP_JUMP_IF_TRUE         1 (to 124)
+            122 JUMP_BACKWARD           33 (to 58)
+
+ 31     >>  124 LOAD_FAST                3 (c)
+            126 SWAP                     2
+            128 POP_TOP
+            130 RETURN_VALUE
+
+ 29     >>  132 END_FOR
+
+ 32         134 RETURN_CONST             0 (None)
+
+Disassembly of <code object _tokens at 0x000001EFB89BB830, file "modmaker\fps\pc_vdf.py", line 35>:
+ 35           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+ 36           6 LOAD_CONST               1 (0)
+              8 LOAD_GLOBAL              1 (NULL + len)
+             18 LOAD_FAST                0 (text)
+             20 CALL                     1
+             28 STORE_FAST               2 (n)
+             30 STORE_FAST               1 (i)
+
+ 37          32 LOAD_FAST                1 (i)
+             34 LOAD_FAST                2 (n)
+             36 COMPARE_OP               2 (<)
+             40 EXTENDED_ARG             1
+             42 POP_JUMP_IF_FALSE      354 (to 752)
+
+ 38     >>   44 LOAD_FAST                0 (text)
+             46 LOAD_FAST                1 (i)
+             48 BINARY_SUBSCR
+             52 STORE_FAST               3 (c)
+
+ 39          54 LOAD_FAST                3 (c)
+             56 LOAD_CONST               2 (' \t\r\n\ufeff')
+             58 CONTAINS_OP              0
+             60 POP_JUMP_IF_FALSE        7 (to 76)
+
+ 40          62 LOAD_FAST                1 (i)
+             64 LOAD_CONST               3 (1)
+             66 BINARY_OP               13 (+=)
+             70 STORE_FAST               1 (i)
+             72 EXTENDED_ARG             1
+             74 JUMP_FORWARD           330 (to 736)
+
+ 41     >>   76 LOAD_FAST                0 (text)
+             78 LOAD_ATTR                3 (NULL|self + startswith)
+             98 LOAD_CONST               4 ('//')
+            100 LOAD_FAST                1 (i)
+            102 CALL                     2
+            110 POP_JUMP_IF_FALSE       29 (to 170)
+
+ 42         112 LOAD_FAST                0 (text)
+            114 LOAD_ATTR                5 (NULL|self + find)
+            134 LOAD_CONST               5 ('\n')
+            136 LOAD_FAST                1 (i)
+            138 CALL                     2
+            146 STORE_FAST               4 (j)
+
+ 43         148 LOAD_FAST                4 (j)
+            150 LOAD_CONST               1 (0)
+            152 COMPARE_OP               2 (<)
+            156 POP_JUMP_IF_FALSE        2 (to 162)
+            158 LOAD_FAST                2 (n)
+            160 JUMP_FORWARD             1 (to 164)
+        >>  162 LOAD_FAST                4 (j)
+        >>  164 STORE_FAST               1 (i)
+            166 EXTENDED_ARG             1
+            168 JUMP_FORWARD           283 (to 736)
+
+ 44     >>  170 LOAD_FAST                3 (c)
+            172 LOAD_CONST               6 ('{}')
+            174 CONTAINS_OP              0
+            176 POP_JUMP_IF_FALSE       18 (to 214)
+
+ 45         178 LOAD_FAST                3 (c)
+            180 LOAD_FAST                3 (c)
+            182 LOAD_FAST                1 (i)
+            184 LOAD_FAST                1 (i)
+            186 LOAD_CONST               3 (1)
+            188 BINARY_OP                0 (+)
+            192 BUILD_TUPLE              4
+            194 YIELD_VALUE              1
+            196 RESUME                   1
+            198 POP_TOP
+
+ 46         200 LOAD_FAST                1 (i)
+            202 LOAD_CONST               3 (1)
+            204 BINARY_OP               13 (+=)
+            208 STORE_FAST               1 (i)
+            210 EXTENDED_ARG             1
+            212 JUMP_FORWARD           261 (to 736)
+
+ 47     >>  214 LOAD_FAST                3 (c)
+            216 LOAD_CONST               7 ('"')
+            218 COMPARE_OP              40 (==)
+            222 POP_JUMP_IF_FALSE      165 (to 554)
+
+ 48         224 LOAD_FAST                1 (i)
+            226 LOAD_CONST               3 (1)
+            228 BINARY_OP                0 (+)
+            232 BUILD_LIST               0
+            234 STORE_FAST               5 (buf)
+            236 STORE_FAST               4 (j)
+
+ 49     >>  238 NOP
+
+ 50     >>  240 LOAD_FAST                4 (j)
+            242 LOAD_FAST                2 (n)
+            244 COMPARE_OP              92 (>=)
+            248 POP_JUMP_IF_FALSE       14 (to 278)
+
+ 51         250 LOAD_GLOBAL              7 (NULL + VdfError)
+            260 LOAD_CONST               8 ('a quoted string never ends (from character %d)')
+            262 LOAD_FAST                1 (i)
+            264 BINARY_OP                6 (%)
+            268 CALL                     1
+            276 RAISE_VARARGS            1
+
+ 52     >>  278 LOAD_FAST                0 (text)
+            280 LOAD_FAST                4 (j)
+            282 BINARY_SUBSCR
+            286 STORE_FAST               6 (ch)
+
+ 53         288 LOAD_FAST                6 (ch)
+            290 LOAD_CONST               9 ('\\')
+            292 COMPARE_OP              40 (==)
+            296 POP_JUMP_IF_FALSE       67 (to 432)
+            298 LOAD_FAST                4 (j)
+            300 LOAD_CONST               3 (1)
+            302 BINARY_OP                0 (+)
+            306 LOAD_FAST                2 (n)
+            308 COMPARE_OP               2 (<)
+            312 POP_JUMP_IF_FALSE       59 (to 432)
+
+ 54         314 LOAD_FAST                5 (buf)
+            316 LOAD_ATTR                9 (NULL|self + append)
+            336 LOAD_CONST               5 ('\n')
+            338 LOAD_CONST              10 ('\t')
+            340 LOAD_CONST               9 ('\\')
+            342 LOAD_CONST               7 ('"')
+            344 LOAD_CONST              11 (('n', 't', '\\', '"'))
+            346 BUILD_CONST_KEY_MAP      4
+            348 LOAD_ATTR               11 (NULL|self + get)
+            368 LOAD_FAST                0 (text)
+            370 LOAD_FAST                4 (j)
+            372 LOAD_CONST               3 (1)
+            374 BINARY_OP                0 (+)
+            378 BINARY_SUBSCR
+            382 LOAD_CONST               9 ('\\')
+            384 LOAD_FAST                0 (text)
+            386 LOAD_FAST                4 (j)
+            388 LOAD_CONST               3 (1)
+            390 BINARY_OP                0 (+)
+            394 BINARY_SUBSCR
+            398 BINARY_OP                0 (+)
+            402 CALL                     2
+            410 CALL                     1
+            418 POP_TOP
+
+ 55         420 LOAD_FAST                4 (j)
+            422 LOAD_CONST              12 (2)
+            424 BINARY_OP               13 (+=)
+            428 STORE_FAST               4 (j)
+
+ 56         430 JUMP_BACKWARD           97 (to 238)
+
+ 57     >>  432 LOAD_FAST                6 (ch)
+            434 LOAD_CONST               7 ('"')
+            436 COMPARE_OP              40 (==)
+            440 POP_JUMP_IF_FALSE        1 (to 444)
+
+ 58         442 JUMP_FORWARD            23 (to 490)
+
+ 59     >>  444 LOAD_FAST                5 (buf)
+            446 LOAD_ATTR                9 (NULL|self + append)
+            466 LOAD_FAST                6 (ch)
+            468 CALL                     1
+            476 POP_TOP
+
+ 60         478 LOAD_FAST                4 (j)
+            480 LOAD_CONST               3 (1)
+            482 BINARY_OP               13 (+=)
+            486 STORE_FAST               4 (j)
+
+ 49         488 JUMP_BACKWARD          125 (to 240)
+
+ 61     >>  490 LOAD_CONST              13 ('s')
+            492 LOAD_CONST              14 ('')
+            494 LOAD_ATTR               13 (NULL|self + join)
+            514 LOAD_FAST                5 (buf)
+            516 CALL                     1
+            524 LOAD_FAST                1 (i)
+            526 LOAD_FAST                4 (j)
+            528 LOAD_CONST               3 (1)
+            530 BINARY_OP                0 (+)
+            534 BUILD_TUPLE              4
+            536 YIELD_VALUE              1
+            538 RESUME                   1
+            540 POP_TOP
+
+ 62         542 LOAD_FAST                4 (j)
+            544 LOAD_CONST               3 (1)
+            546 BINARY_OP                0 (+)
+            550 STORE_FAST               1 (i)
+            552 JUMP_FORWARD            91 (to 736)
+
+ 63     >>  554 LOAD_FAST                3 (c)
+            556 LOAD_CONST              15 ('[')
+            558 COMPARE_OP              40 (==)
+            562 POP_JUMP_IF_FALSE       43 (to 650)
+
+ 64         564 LOAD_FAST                0 (text)
+            566 LOAD_ATTR                5 (NULL|self + find)
+            586 LOAD_CONST              16 (']')
+            588 LOAD_FAST                1 (i)
+            590 CALL                     2
+            598 STORE_FAST               4 (j)
+
+ 65         600 LOAD_FAST                4 (j)
+            602 LOAD_CONST               1 (0)
+            604 COMPARE_OP               2 (<)
+            608 POP_JUMP_IF_FALSE       14 (to 638)
+
+ 66         610 LOAD_GLOBAL              7 (NULL + VdfError)
+            620 LOAD_CONST              17 ('an unclosed [ at character %d')
+            622 LOAD_FAST                1 (i)
+            624 BINARY_OP                6 (%)
+            628 CALL                     1
+            636 RAISE_VARARGS            1
+
+ 67     >>  638 LOAD_FAST                4 (j)
+            640 LOAD_CONST               3 (1)
+            642 BINARY_OP                0 (+)
+            646 STORE_FAST               1 (i)
+            648 JUMP_FORWARD            43 (to 736)
+
+ 69     >>  650 LOAD_FAST                1 (i)
+            652 STORE_FAST               4 (j)
+
+ 70         654 LOAD_FAST                4 (j)
+            656 LOAD_FAST                2 (n)
+            658 COMPARE_OP               2 (<)
+            662 POP_JUMP_IF_FALSE       25 (to 714)
+            664 LOAD_FAST                0 (text)
+            666 LOAD_FAST                4 (j)
+            668 BINARY_SUBSCR
+            672 LOAD_CONST              18 (' \t\r\n{}"')
+            674 CONTAINS_OP              1
+            676 POP_JUMP_IF_FALSE       18 (to 714)
+
+ 71     >>  678 LOAD_FAST                4 (j)
+            680 LOAD_CONST               3 (1)
+            682 BINARY_OP               13 (+=)
+            686 STORE_FAST               4 (j)
+
+ 70         688 LOAD_FAST                4 (j)
+            690 LOAD_FAST                2 (n)
+            692 COMPARE_OP               2 (<)
+            696 POP_JUMP_IF_FALSE        8 (to 714)
+            698 LOAD_FAST                0 (text)
+            700 LOAD_FAST                4 (j)
+            702 BINARY_SUBSCR
+            706 LOAD_CONST              18 (' \t\r\n{}"')
+            708 CONTAINS_OP              1
+            710 POP_JUMP_IF_FALSE        1 (to 714)
+            712 JUMP_BACKWARD           18 (to 678)
+
+ 72     >>  714 LOAD_CONST              13 ('s')
+            716 LOAD_FAST                0 (text)
+            718 LOAD_FAST                1 (i)
+            720 LOAD_FAST                4 (j)
+            722 BINARY_SLICE
+            724 LOAD_FAST                1 (i)
+            726 LOAD_FAST                4 (j)
+            728 BUILD_TUPLE              4
+            730 YIELD_VALUE              1
+            732 RESUME                   1
+            734 POP_TOP
+
+ 37     >>  736 LOAD_FAST                1 (i)
+            738 LOAD_FAST                2 (n)
+            740 COMPARE_OP               2 (<)
+            744 POP_JUMP_IF_FALSE        2 (to 750)
+            746 EXTENDED_ARG             1
+            748 JUMP_BACKWARD          353 (to 44)
+        >>  750 RETURN_CONST             0 (None)
+        >>  752 RETURN_CONST             0 (None)
+        >>  754 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            756 RERAISE                  1
+ExceptionTable:
+  4 to 710 -> 754 [0] lasti
+  714 to 744 -> 754 [0] lasti
+  750 to 752 -> 754 [0] lasti
+
+Disassembly of <code object VdfDoc at 0x000001EFB8C4C030, file "modmaker\fps\pc_vdf.py", line 75>:
+ 75           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('VdfDoc')
+              8 STORE_NAME               2 (__qualname__)
+
+ 76          10 LOAD_CONST              12 (('raw', 'bytes', 'return', 'None'))
+             12 LOAD_CONST               1 (<code object __init__ at 0x000001EFB8C9A440, file "modmaker\fps\pc_vdf.py", line 76>)
+             14 MAKE_FUNCTION            4 (annotations)
+             16 STORE_NAME               3 (__init__)
+
+ 89          18 LOAD_CONST              13 (('return', 'None'))
+             20 LOAD_CONST               2 (<code object _parse at 0x000001EFB89A7D30, file "modmaker\fps\pc_vdf.py", line 89>)
+             22 MAKE_FUNCTION            4 (annotations)
+             24 STORE_NAME               4 (_parse)
+
+117          26 LOAD_CONST              14 (('path', 'str', 'return', 'Optional[Node]'))
+             28 LOAD_CONST               3 (<code object find at 0x000001EFB87BB730, file "modmaker\fps\pc_vdf.py", line 117>)
+             30 MAKE_FUNCTION            4 (annotations)
+             32 STORE_NAME               5 (find)
+
+126          34 LOAD_CONST              15 (('at', 'int', 'return', 'int'))
+             36 LOAD_CONST               4 (<code object _line_start at 0x000001EFB8C3DCE0, file "modmaker\fps\pc_vdf.py", line 126>)
+             38 MAKE_FUNCTION            4 (annotations)
+             40 STORE_NAME               6 (_line_start)
+
+129          42 LOAD_CONST              16 (('at', 'int', 'return', 'str'))
+             44 LOAD_CONST               5 (<code object _indent_of at 0x000001EFB878F4B0, file "modmaker\fps\pc_vdf.py", line 129>)
+             46 MAKE_FUNCTION            4 (annotations)
+             48 STORE_NAME               7 (_indent_of)
+
+136          50 LOAD_CONST              17 (('block', 'Node', 'line', 'str', 'return', 'bytes'))
+             52 LOAD_CONST               6 (<code object _insert_line at 0x000001EFB89A91B0, file "modmaker\fps\pc_vdf.py", line 136>)
+             54 MAKE_FUNCTION            4 (annotations)
+             56 STORE_NAME               8 (_insert_line)
+
+146          58 LOAD_NAME                9 (staticmethod)
+
+147          60 LOAD_CONST              18 (('s', 'str', 'return', 'str'))
+             62 LOAD_CONST               7 (<code object _q at 0x000001EFB8C55FB0, file "modmaker\fps\pc_vdf.py", line 146>)
+             64 MAKE_FUNCTION            4 (annotations)
+
+146          66 CALL                     0
+
+147          74 STORE_NAME              10 (_q)
+
+150          76 LOAD_CONST              19 (('block', 'Node', 'key', 'str', 'value', 'str', 'return', 'bytes'))
+             78 LOAD_CONST               8 (<code object set_value at 0x000001EFB8D3E1F0, file "modmaker\fps\pc_vdf.py", line 150>)
+             80 MAKE_FUNCTION            4 (annotations)
+             82 STORE_NAME              11 (set_value)
+
+159          84 LOAD_CONST              20 (('parent', 'Node', 'key', 'str', 'return', 'bytes'))
+             86 LOAD_CONST               9 (<code object add_block at 0x000001EFB8BEF230, file "modmaker\fps\pc_vdf.py", line 159>)
+             88 MAKE_FUNCTION            4 (annotations)
+             90 STORE_NAME              12 (add_block)
+
+163          92 LOAD_CONST              21 (('block', 'Node', 'key', 'str', 'return', 'bytes'))
+             94 LOAD_CONST              10 (<code object remove at 0x000001EFB89A8060, file "modmaker\fps\pc_vdf.py", line 163>)
+             96 MAKE_FUNCTION            4 (annotations)
+             98 STORE_NAME              13 (remove)
+            100 RETURN_CONST            11 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8C9A440, file "modmaker\fps\pc_vdf.py", line 76>:
+ 76           0 RESUME                   0
+
+ 77           2 LOAD_GLOBAL              1 (NULL + len)
+             12 LOAD_FAST                1 (raw)
+             14 CALL                     1
+             22 LOAD_GLOBAL              2 (MAX_BYTES)
+             32 COMPARE_OP              68 (>)
+             36 POP_JUMP_IF_FALSE       11 (to 60)
+
+ 78          38 LOAD_GLOBAL              5 (NULL + VdfError)
+             48 LOAD_CONST               1 ('the file is too big to be a Steam config file')
+             50 CALL                     1
+             58 RAISE_VARARGS            1
+
+ 79     >>   60 NOP
+
+ 80          62 LOAD_FAST                1 (raw)
+             64 LOAD_ATTR                7 (NULL|self + decode)
+             84 LOAD_CONST               2 ('utf-8')
+             86 CALL                     1
+             94 LOAD_FAST                0 (self)
+             96 STORE_ATTR               4 (text)
+
+ 83         106 LOAD_FAST                1 (raw)
+            108 LOAD_FAST                0 (self)
+            110 STORE_ATTR               6 (raw)
+
+ 84         120 LOAD_CONST               4 ('\r\n')
+            122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR                8 (text)
+            144 CONTAINS_OP              0
+            146 POP_JUMP_IF_FALSE        2 (to 152)
+            148 LOAD_CONST               4 ('\r\n')
+            150 JUMP_FORWARD             1 (to 154)
+        >>  152 LOAD_CONST               5 ('\n')
+        >>  154 LOAD_FAST                0 (self)
+            156 STORE_ATTR               7 (nl)
+
+ 85         166 LOAD_GLOBAL             17 (NULL + Node)
+            176 LOAD_CONST               6 ('')
+            178 LOAD_CONST               7 ((0, 0))
+            180 CALL                     2
+            188 LOAD_FAST                0 (self)
+            190 STORE_ATTR               9 (root)
+
+ 86         200 LOAD_GLOBAL              1 (NULL + len)
+            210 LOAD_FAST                0 (self)
+            212 LOAD_ATTR                8 (text)
+            232 CALL                     1
+            240 LOAD_FAST                0 (self)
+            242 LOAD_ATTR               18 (root)
+            262 STORE_ATTR              10 (close_at)
+
+ 87         272 LOAD_FAST                0 (self)
+            274 LOAD_ATTR               23 (NULL|self + _parse)
+            294 CALL                     0
+            302 POP_TOP
+            304 RETURN_CONST             0 (None)
+        >>  306 PUSH_EXC_INFO
+
+ 81         308 LOAD_GLOBAL             10 (UnicodeDecodeError)
+            318 CHECK_EXC_MATCH
+            320 POP_JUMP_IF_FALSE       19 (to 360)
+            322 STORE_FAST               2 (exc)
+
+ 82         324 LOAD_GLOBAL              5 (NULL + VdfError)
+            334 LOAD_CONST               3 ("the file isn't UTF-8 text: %s")
+            336 LOAD_FAST                2 (exc)
+            338 BINARY_OP                6 (%)
+            342 CALL                     1
+            350 RAISE_VARARGS            1
+        >>  352 LOAD_CONST               0 (None)
+            354 STORE_FAST               2 (exc)
+            356 DELETE_FAST              2 (exc)
+            358 RERAISE                  1
+
+ 81     >>  360 RERAISE                  0
+        >>  362 COPY                     3
+            364 POP_EXCEPT
+            366 RERAISE                  1
+ExceptionTable:
+  62 to 104 -> 306 [0]
+  306 to 322 -> 362 [1] lasti
+  324 to 350 -> 352 [1] lasti
+  352 to 360 -> 362 [1] lasti
+
+Disassembly of <code object _parse at 0x000001EFB89A7D30, file "modmaker\fps\pc_vdf.py", line 89>:
+ 89           0 RESUME                   0
+
+ 90           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (root)
+             24 BUILD_LIST               1
+             26 STORE_FAST               1 (stack)
+
+ 91          28 LOAD_CONST               0 (None)
+             30 STORE_FAST               2 (pending)
+
+ 92          32 LOAD_GLOBAL              3 (NULL + _tokens)
+             42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                4 (text)
+             64 CALL                     1
+             72 GET_ITER
+        >>   74 FOR_ITER               207 (to 492)
+             78 UNPACK_SEQUENCE          4
+             82 STORE_FAST               3 (kind)
+             84 STORE_FAST               4 (val)
+             86 STORE_FAST               5 (s)
+             88 STORE_FAST               6 (e)
+
+ 93          90 LOAD_FAST                1 (stack)
+             92 LOAD_CONST               1 (-1)
+             94 BINARY_SUBSCR
+             98 STORE_FAST               7 (top)
+
+ 94         100 LOAD_FAST                3 (kind)
+            102 LOAD_CONST               2 ('s')
+            104 COMPARE_OP              40 (==)
+            108 POP_JUMP_IF_FALSE       64 (to 238)
+
+ 95         110 LOAD_FAST                2 (pending)
+            112 POP_JUMP_IF_NOT_NONE    15 (to 144)
+
+ 96         114 LOAD_GLOBAL              7 (NULL + Node)
+            124 LOAD_FAST                4 (val)
+            126 LOAD_FAST                5 (s)
+            128 LOAD_FAST                6 (e)
+            130 BUILD_TUPLE              2
+            132 CALL                     2
+            140 STORE_FAST               2 (pending)
+            142 JUMP_BACKWARD           35 (to 74)
+
+ 98     >>  144 LOAD_FAST                4 (val)
+            146 LOAD_FAST                5 (s)
+            148 LOAD_FAST                6 (e)
+            150 BUILD_TUPLE              2
+            152 SWAP                     2
+            154 LOAD_FAST                2 (pending)
+            156 STORE_ATTR               4 (value)
+            166 LOAD_FAST                2 (pending)
+            168 STORE_ATTR               5 (value_span)
+
+ 99         178 LOAD_FAST                7 (top)
+            180 LOAD_ATTR               12 (children)
+            200 LOAD_ATTR               15 (NULL|self + append)
+            220 LOAD_FAST                2 (pending)
+            222 CALL                     1
+            230 POP_TOP
+
+100         232 LOAD_CONST               0 (None)
+            234 STORE_FAST               2 (pending)
+            236 JUMP_BACKWARD           82 (to 74)
+
+101     >>  238 LOAD_FAST                3 (kind)
+            240 LOAD_CONST               3 ('{')
+            242 COMPARE_OP              40 (==)
+            246 POP_JUMP_IF_FALSE       70 (to 388)
+
+102         248 LOAD_FAST                2 (pending)
+            250 POP_JUMP_IF_NOT_NONE    14 (to 280)
+
+103         252 LOAD_GLOBAL             17 (NULL + VdfError)
+            262 LOAD_CONST               4 ('a { without a name at character %d')
+            264 LOAD_FAST                5 (s)
+            266 BINARY_OP                6 (%)
+            270 CALL                     1
+            278 RAISE_VARARGS            1
+
+104     >>  280 LOAD_FAST                5 (s)
+            282 LOAD_FAST                2 (pending)
+            284 STORE_ATTR               9 (open_at)
+
+105         294 LOAD_FAST                7 (top)
+            296 LOAD_ATTR               12 (children)
+            316 LOAD_ATTR               15 (NULL|self + append)
+            336 LOAD_FAST                2 (pending)
+            338 CALL                     1
+            346 POP_TOP
+
+106         348 LOAD_FAST                1 (stack)
+            350 LOAD_ATTR               15 (NULL|self + append)
+            370 LOAD_FAST                2 (pending)
+            372 CALL                     1
+            380 POP_TOP
+
+107         382 LOAD_CONST               0 (None)
+            384 STORE_FAST               2 (pending)
+            386 JUMP_BACKWARD          157 (to 74)
+
+109     >>  388 LOAD_FAST                2 (pending)
+            390 POP_JUMP_IF_NOT_NONE    14 (to 420)
+            392 LOAD_GLOBAL             21 (NULL + len)
+            402 LOAD_FAST                1 (stack)
+            404 CALL                     1
+            412 LOAD_CONST               5 (1)
+            414 COMPARE_OP              40 (==)
+            418 POP_JUMP_IF_FALSE       14 (to 448)
+
+110     >>  420 LOAD_GLOBAL             17 (NULL + VdfError)
+            430 LOAD_CONST               6 ('an unexpected } at character %d')
+            432 LOAD_FAST                5 (s)
+            434 BINARY_OP                6 (%)
+            438 CALL                     1
+            446 RAISE_VARARGS            1
+
+111     >>  448 LOAD_FAST                5 (s)
+            450 LOAD_FAST                1 (stack)
+            452 LOAD_ATTR               23 (NULL|self + pop)
+            472 CALL                     0
+            480 STORE_ATTR              12 (close_at)
+            490 JUMP_BACKWARD          209 (to 74)
+
+ 92     >>  492 END_FOR
+
+112         494 LOAD_FAST                2 (pending)
+            496 POP_JUMP_IF_NOT_NONE    14 (to 526)
+            498 LOAD_GLOBAL             21 (NULL + len)
+            508 LOAD_FAST                1 (stack)
+            510 CALL                     1
+            518 LOAD_CONST               5 (1)
+            520 COMPARE_OP              55 (!=)
+            524 POP_JUMP_IF_FALSE       11 (to 548)
+
+113     >>  526 LOAD_GLOBAL             17 (NULL + VdfError)
+            536 LOAD_CONST               7 ('the file ends inside a block')
+            538 CALL                     1
+            546 RAISE_VARARGS            1
+
+114     >>  548 LOAD_FAST                0 (self)
+            550 LOAD_ATTR                0 (root)
+            570 LOAD_ATTR               12 (children)
+            590 POP_JUMP_IF_TRUE        11 (to 614)
+
+115         592 LOAD_GLOBAL             17 (NULL + VdfError)
+            602 LOAD_CONST               8 ('the file is empty')
+            604 CALL                     1
+            612 RAISE_VARARGS            1
+
+114     >>  614 RETURN_CONST             0 (None)
+
+Disassembly of <code object find at 0x000001EFB87BB730, file "modmaker\fps\pc_vdf.py", line 117>:
+117           0 RESUME                   0
+
+118           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (root)
+             24 STORE_FAST               2 (node)
+
+119          26 LOAD_FAST                1 (path)
+             28 GET_ITER
+        >>   30 FOR_ITER                39 (to 112)
+             34 STORE_FAST               3 (key)
+
+120          36 LOAD_FAST                2 (node)
+             38 POP_JUMP_IF_NONE        29 (to 98)
+             40 LOAD_FAST                2 (node)
+             42 LOAD_ATTR                2 (value)
+             62 POP_JUMP_IF_NOT_NONE    17 (to 98)
+             64 LOAD_FAST                2 (node)
+             66 LOAD_ATTR                5 (NULL|self + child)
+             86 LOAD_FAST                3 (key)
+             88 CALL                     1
+             96 JUMP_FORWARD             1 (to 100)
+        >>   98 LOAD_CONST               0 (None)
+        >>  100 STORE_FAST               2 (node)
+
+121         102 LOAD_FAST                2 (node)
+            104 POP_JUMP_IF_NONE         1 (to 108)
+            106 JUMP_BACKWARD           39 (to 30)
+
+122     >>  108 POP_TOP
+            110 RETURN_CONST             0 (None)
+
+119     >>  112 END_FOR
+
+123         114 LOAD_FAST                2 (node)
+            116 RETURN_VALUE
+
+Disassembly of <code object _line_start at 0x000001EFB8C3DCE0, file "modmaker\fps\pc_vdf.py", line 126>:
+126           0 RESUME                   0
+
+127           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (text)
+             24 LOAD_ATTR                3 (NULL|self + rfind)
+             44 LOAD_CONST               1 ('\n')
+             46 LOAD_CONST               2 (0)
+             48 LOAD_FAST                1 (at)
+             50 CALL                     3
+             58 LOAD_CONST               3 (1)
+             60 BINARY_OP                0 (+)
+             64 RETURN_VALUE
+
+Disassembly of <code object _indent_of at 0x000001EFB878F4B0, file "modmaker\fps\pc_vdf.py", line 129>:
+129           0 RESUME                   0
+
+130           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _line_start)
+             24 LOAD_FAST                1 (at)
+             26 CALL                     1
+             34 STORE_FAST               2 (ls)
+
+131          36 LOAD_FAST                2 (ls)
+             38 STORE_FAST               3 (j)
+
+132          40 LOAD_FAST                3 (j)
+             42 LOAD_GLOBAL              3 (NULL + len)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                4 (text)
+             74 CALL                     1
+             82 COMPARE_OP               2 (<)
+             86 POP_JUMP_IF_FALSE       64 (to 216)
+             88 LOAD_FAST                0 (self)
+             90 LOAD_ATTR                4 (text)
+            110 LOAD_FAST                3 (j)
+            112 BINARY_SUBSCR
+            116 LOAD_CONST               1 (' \t')
+            118 CONTAINS_OP              0
+            120 POP_JUMP_IF_FALSE       47 (to 216)
+
+133     >>  122 LOAD_FAST                3 (j)
+            124 LOAD_CONST               2 (1)
+            126 BINARY_OP               13 (+=)
+            130 STORE_FAST               3 (j)
+
+132         132 LOAD_FAST                3 (j)
+            134 LOAD_GLOBAL              3 (NULL + len)
+            144 LOAD_FAST                0 (self)
+            146 LOAD_ATTR                4 (text)
+            166 CALL                     1
+            174 COMPARE_OP               2 (<)
+            178 POP_JUMP_IF_FALSE       18 (to 216)
+            180 LOAD_FAST                0 (self)
+            182 LOAD_ATTR                4 (text)
+            202 LOAD_FAST                3 (j)
+            204 BINARY_SUBSCR
+            208 LOAD_CONST               1 (' \t')
+            210 CONTAINS_OP              0
+            212 POP_JUMP_IF_FALSE        1 (to 216)
+            214 JUMP_BACKWARD           47 (to 122)
+
+134     >>  216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR                4 (text)
+            238 LOAD_FAST                2 (ls)
+            240 LOAD_FAST                3 (j)
+            242 BINARY_SLICE
+            244 RETURN_VALUE
+
+Disassembly of <code object _insert_line at 0x000001EFB89A91B0, file "modmaker\fps\pc_vdf.py", line 136>:
+136           0 RESUME                   0
+
+138           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _indent_of)
+             24 LOAD_FAST                1 (block)
+             26 LOAD_ATTR                2 (close_at)
+             46 CALL                     1
+             54 LOAD_CONST               1 ('\t')
+             56 BINARY_OP                0 (+)
+             60 STORE_FAST               3 (indent)
+
+139          62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                5 (NULL|self + _line_start)
+             84 LOAD_FAST                1 (block)
+             86 LOAD_ATTR                2 (close_at)
+            106 CALL                     1
+            114 STORE_FAST               4 (ls)
+
+140         116 LOAD_FAST                0 (self)
+            118 LOAD_ATTR                6 (text)
+            138 LOAD_FAST                4 (ls)
+            140 LOAD_FAST                1 (block)
+            142 LOAD_ATTR                2 (close_at)
+            162 BINARY_SLICE
+            164 LOAD_ATTR                9 (NULL|self + strip)
+            184 CALL                     0
+            192 POP_JUMP_IF_FALSE       84 (to 362)
+
+141         194 LOAD_FAST                0 (self)
+            196 LOAD_ATTR                6 (text)
+            216 LOAD_CONST               2 (None)
+            218 LOAD_FAST                1 (block)
+            220 LOAD_ATTR                2 (close_at)
+            240 BINARY_SLICE
+            242 LOAD_FAST                0 (self)
+            244 LOAD_ATTR               10 (nl)
+            264 BINARY_OP                0 (+)
+            268 LOAD_FAST                3 (indent)
+            270 BINARY_OP                0 (+)
+            274 LOAD_FAST                2 (line)
+            276 BINARY_OP                0 (+)
+            280 LOAD_FAST                0 (self)
+            282 LOAD_ATTR               10 (nl)
+            302 BINARY_OP                0 (+)
+            306 LOAD_FAST                0 (self)
+            308 LOAD_ATTR                6 (text)
+            328 LOAD_FAST                1 (block)
+            330 LOAD_ATTR                2 (close_at)
+            350 LOAD_CONST               2 (None)
+            352 BINARY_SLICE
+            354 BINARY_OP                0 (+)
+            358 STORE_FAST               5 (new)
+            360 JUMP_FORWARD            50 (to 462)
+
+143     >>  362 LOAD_FAST                0 (self)
+            364 LOAD_ATTR                6 (text)
+            384 LOAD_CONST               2 (None)
+            386 LOAD_FAST                4 (ls)
+            388 BINARY_SLICE
+            390 LOAD_FAST                3 (indent)
+            392 BINARY_OP                0 (+)
+            396 LOAD_FAST                2 (line)
+            398 BINARY_OP                0 (+)
+            402 LOAD_FAST                0 (self)
+            404 LOAD_ATTR               10 (nl)
+            424 BINARY_OP                0 (+)
+            428 LOAD_FAST                0 (self)
+            430 LOAD_ATTR                6 (text)
+            450 LOAD_FAST                4 (ls)
+            452 LOAD_CONST               2 (None)
+            454 BINARY_SLICE
+            456 BINARY_OP                0 (+)
+            460 STORE_FAST               5 (new)
+
+144     >>  462 LOAD_FAST                5 (new)
+            464 LOAD_ATTR               13 (NULL|self + encode)
+            484 LOAD_CONST               3 ('utf-8')
+            486 CALL                     1
+            494 RETURN_VALUE
+
+Disassembly of <code object _q at 0x000001EFB8C55FB0, file "modmaker\fps\pc_vdf.py", line 146>:
+146           0 RESUME                   0
+
+148           2 LOAD_CONST               1 ('"')
+              4 LOAD_FAST                0 (s)
+              6 LOAD_ATTR                1 (NULL|self + replace)
+             26 LOAD_CONST               2 ('\\')
+             28 LOAD_CONST               3 ('\\\\')
+             30 CALL                     2
+             38 LOAD_ATTR                1 (NULL|self + replace)
+             58 LOAD_CONST               1 ('"')
+             60 LOAD_CONST               4 ('\\"')
+             62 CALL                     2
+             70 BINARY_OP                0 (+)
+             74 LOAD_CONST               1 ('"')
+             76 BINARY_OP                0 (+)
+             80 RETURN_VALUE
+
+Disassembly of <code object set_value at 0x000001EFB8D3E1F0, file "modmaker\fps\pc_vdf.py", line 150>:
+150           0 RESUME                   0
+
+151           2 LOAD_FAST                1 (block)
+              4 LOAD_ATTR                1 (NULL|self + child)
+             24 LOAD_FAST                2 (key)
+             26 CALL                     1
+             34 STORE_FAST               4 (cur)
+
+152          36 LOAD_FAST                4 (cur)
+             38 POP_JUMP_IF_NONE       105 (to 250)
+
+153          40 LOAD_FAST                4 (cur)
+             42 LOAD_ATTR                2 (value)
+             62 POP_JUMP_IF_NOT_NONE    14 (to 92)
+
+154          64 LOAD_GLOBAL              5 (NULL + VdfError)
+             74 LOAD_CONST               1 ('%s is a block, not a value')
+             76 LOAD_FAST                2 (key)
+             78 BINARY_OP                6 (%)
+             82 CALL                     1
+             90 RAISE_VARARGS            1
+
+155     >>   92 LOAD_FAST                4 (cur)
+             94 LOAD_ATTR                6 (value_span)
+            114 UNPACK_SEQUENCE          2
+            118 STORE_FAST               5 (s)
+            120 STORE_FAST               6 (e)
+
+156         122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR                8 (text)
+            144 LOAD_CONST               0 (None)
+            146 LOAD_FAST                5 (s)
+            148 BINARY_SLICE
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR               11 (NULL|self + _q)
+            172 LOAD_FAST                3 (value)
+            174 CALL                     1
+            182 BINARY_OP                0 (+)
+            186 LOAD_FAST                0 (self)
+            188 LOAD_ATTR                8 (text)
+            208 LOAD_FAST                6 (e)
+            210 LOAD_CONST               0 (None)
+            212 BINARY_SLICE
+            214 BINARY_OP                0 (+)
+            218 LOAD_ATTR               13 (NULL|self + encode)
+            238 LOAD_CONST               2 ('utf-8')
+            240 CALL                     1
+            248 RETURN_VALUE
+
+157     >>  250 LOAD_FAST                0 (self)
+            252 LOAD_ATTR               15 (NULL|self + _insert_line)
+            272 LOAD_FAST                1 (block)
+            274 LOAD_FAST                0 (self)
+            276 LOAD_ATTR               11 (NULL|self + _q)
+            296 LOAD_FAST                2 (key)
+            298 CALL                     1
+            306 LOAD_CONST               3 ('\t\t')
+            308 BINARY_OP                0 (+)
+            312 LOAD_FAST                0 (self)
+            314 LOAD_ATTR               11 (NULL|self + _q)
+            334 LOAD_FAST                3 (value)
+            336 CALL                     1
+            344 BINARY_OP                0 (+)
+            348 CALL                     2
+            356 RETURN_VALUE
+
+Disassembly of <code object add_block at 0x000001EFB8BEF230, file "modmaker\fps\pc_vdf.py", line 159>:
+159           0 RESUME                   0
+
+160           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _indent_of)
+             24 LOAD_FAST                1 (parent)
+             26 LOAD_ATTR                2 (close_at)
+             46 CALL                     1
+             54 LOAD_CONST               1 ('\t')
+             56 BINARY_OP                0 (+)
+             60 STORE_FAST               3 (indent)
+
+161          62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                5 (NULL|self + _insert_line)
+             84 LOAD_FAST                1 (parent)
+             86 LOAD_FAST                0 (self)
+             88 LOAD_ATTR                7 (NULL|self + _q)
+            108 LOAD_FAST                2 (key)
+            110 CALL                     1
+            118 LOAD_FAST                0 (self)
+            120 LOAD_ATTR                8 (nl)
+            140 BINARY_OP                0 (+)
+            144 LOAD_FAST                3 (indent)
+            146 BINARY_OP                0 (+)
+            150 LOAD_CONST               2 ('{')
+            152 BINARY_OP                0 (+)
+            156 LOAD_FAST                0 (self)
+            158 LOAD_ATTR                8 (nl)
+            178 BINARY_OP                0 (+)
+            182 LOAD_FAST                3 (indent)
+            184 BINARY_OP                0 (+)
+            188 LOAD_CONST               3 ('}')
+            190 BINARY_OP                0 (+)
+            194 CALL                     2
+            202 RETURN_VALUE
+
+Disassembly of <code object remove at 0x000001EFB89A8060, file "modmaker\fps\pc_vdf.py", line 163>:
+163           0 RESUME                   0
+
+165           2 LOAD_FAST                1 (block)
+              4 LOAD_ATTR                1 (NULL|self + child)
+             24 LOAD_FAST                2 (key)
+             26 CALL                     1
+             34 STORE_FAST               3 (cur)
+
+166          36 LOAD_FAST                3 (cur)
+             38 POP_JUMP_IF_NOT_NONE    12 (to 64)
+
+167          40 LOAD_FAST                0 (self)
+             42 LOAD_ATTR                2 (raw)
+             62 RETURN_VALUE
+
+168     >>   64 LOAD_FAST                3 (cur)
+             66 LOAD_ATTR                4 (key_span)
+             86 LOAD_CONST               2 (0)
+             88 BINARY_SUBSCR
+             92 STORE_FAST               4 (s)
+
+169          94 LOAD_FAST                3 (cur)
+             96 LOAD_ATTR                6 (value)
+            116 POP_JUMP_IF_NONE        15 (to 148)
+            118 LOAD_FAST                3 (cur)
+            120 LOAD_ATTR                8 (value_span)
+            140 LOAD_CONST               3 (1)
+            142 BINARY_SUBSCR
+            146 JUMP_FORWARD            14 (to 176)
+        >>  148 LOAD_FAST                3 (cur)
+            150 LOAD_ATTR               10 (close_at)
+            170 LOAD_CONST               3 (1)
+            172 BINARY_OP                0 (+)
+        >>  176 STORE_FAST               5 (e)
+
+170         178 LOAD_FAST                0 (self)
+            180 LOAD_ATTR               13 (NULL|self + _line_start)
+            200 LOAD_FAST                4 (s)
+            202 CALL                     1
+            210 STORE_FAST               6 (ls)
+
+171         212 LOAD_FAST                0 (self)
+            214 LOAD_ATTR               14 (text)
+            234 LOAD_ATTR               17 (NULL|self + find)
+            254 LOAD_CONST               4 ('\n')
+            256 LOAD_FAST                5 (e)
+            258 CALL                     2
+            266 STORE_FAST               7 (le)
+
+172         268 LOAD_FAST                7 (le)
+            270 LOAD_CONST               2 (0)
+            272 COMPARE_OP               2 (<)
+            276 POP_JUMP_IF_FALSE       21 (to 320)
+            278 LOAD_GLOBAL             19 (NULL + len)
+            288 LOAD_FAST                0 (self)
+            290 LOAD_ATTR               14 (text)
+            310 CALL                     1
+            318 JUMP_FORWARD             4 (to 328)
+        >>  320 LOAD_FAST                7 (le)
+            322 LOAD_CONST               3 (1)
+            324 BINARY_OP                0 (+)
+        >>  328 STORE_FAST               7 (le)
+
+173         330 LOAD_FAST                0 (self)
+            332 LOAD_ATTR               14 (text)
+            352 LOAD_FAST                6 (ls)
+            354 LOAD_FAST                4 (s)
+            356 BINARY_SLICE
+            358 LOAD_ATTR               21 (NULL|self + strip)
+            378 CALL                     0
+            386 POP_JUMP_IF_TRUE        75 (to 538)
+            388 LOAD_FAST                0 (self)
+            390 LOAD_ATTR               14 (text)
+            410 LOAD_FAST                5 (e)
+            412 LOAD_FAST                7 (le)
+            414 BINARY_SLICE
+            416 LOAD_ATTR               21 (NULL|self + strip)
+            436 CALL                     0
+            444 POP_JUMP_IF_TRUE        46 (to 538)
+
+174         446 LOAD_FAST                0 (self)
+            448 LOAD_ATTR               14 (text)
+            468 LOAD_CONST               1 (None)
+            470 LOAD_FAST                6 (ls)
+            472 BINARY_SLICE
+            474 LOAD_FAST                0 (self)
+            476 LOAD_ATTR               14 (text)
+            496 LOAD_FAST                7 (le)
+            498 LOAD_CONST               1 (None)
+            500 BINARY_SLICE
+            502 BINARY_OP                0 (+)
+            506 LOAD_ATTR               23 (NULL|self + encode)
+            526 LOAD_CONST               5 ('utf-8')
+            528 CALL                     1
+            536 RETURN_VALUE
+
+175     >>  538 LOAD_FAST                0 (self)
+            540 LOAD_ATTR               14 (text)
+            560 LOAD_CONST               1 (None)
+            562 LOAD_FAST                4 (s)
+            564 BINARY_SLICE
+            566 LOAD_FAST                0 (self)
+            568 LOAD_ATTR               14 (text)
+            588 LOAD_FAST                5 (e)
+            590 LOAD_CONST               1 (None)
+            592 BINARY_SLICE
+            594 BINARY_OP                0 (+)
+            598 LOAD_ATTR               23 (NULL|self + encode)
+            618 LOAD_CONST               5 ('utf-8')
+            620 CALL                     1
+            628 RETURN_VALUE
+
+======================================================================
+NESTED: VdfError
+======================================================================
+ 12           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('VdfError')
+              8 STORE_NAME               2 (__qualname__)
+
+ 13          10 RETURN_CONST             1 (None)
+
+======================================================================
+NESTED: Node
+======================================================================
+ 16           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('Node')
+              8 STORE_NAME               2 (__qualname__)
+
+ 17          10 LOAD_CONST               1 (('key', 'value', 'children', 'key_span', 'value_span', 'open_at', 'close_at'))
+             12 STORE_NAME               3 (__slots__)
+
+ 19          14 LOAD_CONST               5 (('key', 'str', 'key_span', 'Tuple[int, int]', 'return', 'None'))
+             16 LOAD_CONST               2 (<code object __init__ at 0x000001EFB8C4CE70, file "modmaker\fps\pc_vdf.py", line 19>)
+             18 MAKE_FUNCTION            4 (annotations)
+             20 STORE_NAME               4 (__init__)
+
+ 27          22 LOAD_CONST               6 (('key', 'str', 'return', "Optional['Node']"))
+             24 LOAD_CONST               3 (<code object child at 0x000001EFB8BFDA70, file "modmaker\fps\pc_vdf.py", line 27>)
+             26 MAKE_FUNCTION            4 (annotations)
+             28 STORE_NAME               5 (child)
+             30 RETURN_CONST             4 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8C4CE70, file "modmaker\fps\pc_vdf.py", line 19>:
+ 19           0 RESUME                   0
+
+ 20           2 LOAD_FAST                1 (key)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (key)
+
+ 21          16 LOAD_FAST                2 (key_span)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (key_span)
+
+ 22          30 LOAD_CONST               0 (None)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (value)
+
+ 23          44 LOAD_CONST               1 ((0, 0))
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (value_span)
+
+ 24          58 BUILD_LIST               0
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (children)
+
+ 25          72 LOAD_CONST               2 (-1)
+             74 COPY                     1
+             76 LOAD_FAST                0 (self)
+             78 STORE_ATTR               5 (open_at)
+             88 LOAD_FAST                0 (self)
+             90 STORE_ATTR               6 (close_at)
+            100 RETURN_CONST             0 (None)
+
+Disassembly of <code object child at 0x000001EFB8BFDA70, file "modmaker\fps\pc_vdf.py", line 27>:
+ 27           0 RESUME                   0
+
+ 28           2 LOAD_FAST                1 (key)
+              4 LOAD_ATTR                1 (NULL|self + lower)
+             24 CALL                     0
+             32 STORE_FAST               2 (k)
+
+ 29          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                2 (children)
+             56 GET_ITER
+        >>   58 FOR_ITER                35 (to 132)
+             62 STORE_FAST               3 (c)
+
+ 30          64 LOAD_FAST                3 (c)
+             66 LOAD_ATTR                4 (key)
+             86 LOAD_ATTR                1 (NULL|self + lower)
+            106 CALL                     0
+            114 LOAD_FAST                2 (k)
+            116 COMPARE_OP              40 (==)
+            120 POP_JUMP_IF_TRUE         1 (to 124)
+            122 JUMP_BACKWARD           33 (to 58)
+
+ 31     >>  124 LOAD_FAST                3 (c)
+            126 SWAP                     2
+            128 POP_TOP
+            130 RETURN_VALUE
+
+ 29     >>  132 END_FOR
+
+ 32         134 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: Node.Node.__init__
+======================================================================
+ 19           0 RESUME                   0
+
+ 20           2 LOAD_FAST                1 (key)
+              4 LOAD_FAST                0 (self)
+              6 STORE_ATTR               0 (key)
+
+ 21          16 LOAD_FAST                2 (key_span)
+             18 LOAD_FAST                0 (self)
+             20 STORE_ATTR               1 (key_span)
+
+ 22          30 LOAD_CONST               0 (None)
+             32 LOAD_FAST                0 (self)
+             34 STORE_ATTR               2 (value)
+
+ 23          44 LOAD_CONST               1 ((0, 0))
+             46 LOAD_FAST                0 (self)
+             48 STORE_ATTR               3 (value_span)
+
+ 24          58 BUILD_LIST               0
+             60 LOAD_FAST                0 (self)
+             62 STORE_ATTR               4 (children)
+
+ 25          72 LOAD_CONST               2 (-1)
+             74 COPY                     1
+             76 LOAD_FAST                0 (self)
+             78 STORE_ATTR               5 (open_at)
+             88 LOAD_FAST                0 (self)
+             90 STORE_ATTR               6 (close_at)
+            100 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: Node.Node.child
+======================================================================
+ 27           0 RESUME                   0
+
+ 28           2 LOAD_FAST                1 (key)
+              4 LOAD_ATTR                1 (NULL|self + lower)
+             24 CALL                     0
+             32 STORE_FAST               2 (k)
+
+ 29          34 LOAD_FAST                0 (self)
+             36 LOAD_ATTR                2 (children)
+             56 GET_ITER
+        >>   58 FOR_ITER                35 (to 132)
+             62 STORE_FAST               3 (c)
+
+ 30          64 LOAD_FAST                3 (c)
+             66 LOAD_ATTR                4 (key)
+             86 LOAD_ATTR                1 (NULL|self + lower)
+            106 CALL                     0
+            114 LOAD_FAST                2 (k)
+            116 COMPARE_OP              40 (==)
+            120 POP_JUMP_IF_TRUE         1 (to 124)
+            122 JUMP_BACKWARD           33 (to 58)
+
+ 31     >>  124 LOAD_FAST                3 (c)
+            126 SWAP                     2
+            128 POP_TOP
+            130 RETURN_VALUE
+
+ 29     >>  132 END_FOR
+
+ 32         134 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: _tokens
+======================================================================
+ 35           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+
+ 36           6 LOAD_CONST               1 (0)
+              8 LOAD_GLOBAL              1 (NULL + len)
+             18 LOAD_FAST                0 (text)
+             20 CALL                     1
+             28 STORE_FAST               2 (n)
+             30 STORE_FAST               1 (i)
+
+ 37          32 LOAD_FAST                1 (i)
+             34 LOAD_FAST                2 (n)
+             36 COMPARE_OP               2 (<)
+             40 EXTENDED_ARG             1
+             42 POP_JUMP_IF_FALSE      354 (to 752)
+
+ 38     >>   44 LOAD_FAST                0 (text)
+             46 LOAD_FAST                1 (i)
+             48 BINARY_SUBSCR
+             52 STORE_FAST               3 (c)
+
+ 39          54 LOAD_FAST                3 (c)
+             56 LOAD_CONST               2 (' \t\r\n\ufeff')
+             58 CONTAINS_OP              0
+             60 POP_JUMP_IF_FALSE        7 (to 76)
+
+ 40          62 LOAD_FAST                1 (i)
+             64 LOAD_CONST               3 (1)
+             66 BINARY_OP               13 (+=)
+             70 STORE_FAST               1 (i)
+             72 EXTENDED_ARG             1
+             74 JUMP_FORWARD           330 (to 736)
+
+ 41     >>   76 LOAD_FAST                0 (text)
+             78 LOAD_ATTR                3 (NULL|self + startswith)
+             98 LOAD_CONST               4 ('//')
+            100 LOAD_FAST                1 (i)
+            102 CALL                     2
+            110 POP_JUMP_IF_FALSE       29 (to 170)
+
+ 42         112 LOAD_FAST                0 (text)
+            114 LOAD_ATTR                5 (NULL|self + find)
+            134 LOAD_CONST               5 ('\n')
+            136 LOAD_FAST                1 (i)
+            138 CALL                     2
+            146 STORE_FAST               4 (j)
+
+ 43         148 LOAD_FAST                4 (j)
+            150 LOAD_CONST               1 (0)
+            152 COMPARE_OP               2 (<)
+            156 POP_JUMP_IF_FALSE        2 (to 162)
+            158 LOAD_FAST                2 (n)
+            160 JUMP_FORWARD             1 (to 164)
+        >>  162 LOAD_FAST                4 (j)
+        >>  164 STORE_FAST               1 (i)
+            166 EXTENDED_ARG             1
+            168 JUMP_FORWARD           283 (to 736)
+
+ 44     >>  170 LOAD_FAST                3 (c)
+            172 LOAD_CONST               6 ('{}')
+            174 CONTAINS_OP              0
+            176 POP_JUMP_IF_FALSE       18 (to 214)
+
+ 45         178 LOAD_FAST                3 (c)
+            180 LOAD_FAST                3 (c)
+            182 LOAD_FAST                1 (i)
+            184 LOAD_FAST                1 (i)
+            186 LOAD_CONST               3 (1)
+            188 BINARY_OP                0 (+)
+            192 BUILD_TUPLE              4
+            194 YIELD_VALUE              1
+            196 RESUME                   1
+            198 POP_TOP
+
+ 46         200 LOAD_FAST                1 (i)
+            202 LOAD_CONST               3 (1)
+            204 BINARY_OP               13 (+=)
+            208 STORE_FAST               1 (i)
+            210 EXTENDED_ARG             1
+            212 JUMP_FORWARD           261 (to 736)
+
+ 47     >>  214 LOAD_FAST                3 (c)
+            216 LOAD_CONST               7 ('"')
+            218 COMPARE_OP              40 (==)
+            222 POP_JUMP_IF_FALSE      165 (to 554)
+
+ 48         224 LOAD_FAST                1 (i)
+            226 LOAD_CONST               3 (1)
+            228 BINARY_OP                0 (+)
+            232 BUILD_LIST               0
+            234 STORE_FAST               5 (buf)
+            236 STORE_FAST               4 (j)
+
+ 49     >>  238 NOP
+
+ 50     >>  240 LOAD_FAST                4 (j)
+            242 LOAD_FAST                2 (n)
+            244 COMPARE_OP              92 (>=)
+            248 POP_JUMP_IF_FALSE       14 (to 278)
+
+ 51         250 LOAD_GLOBAL              7 (NULL + VdfError)
+            260 LOAD_CONST               8 ('a quoted string never ends (from character %d)')
+            262 LOAD_FAST                1 (i)
+            264 BINARY_OP                6 (%)
+            268 CALL                     1
+            276 RAISE_VARARGS            1
+
+ 52     >>  278 LOAD_FAST                0 (text)
+            280 LOAD_FAST                4 (j)
+            282 BINARY_SUBSCR
+            286 STORE_FAST               6 (ch)
+
+ 53         288 LOAD_FAST                6 (ch)
+            290 LOAD_CONST               9 ('\\')
+            292 COMPARE_OP              40 (==)
+            296 POP_JUMP_IF_FALSE       67 (to 432)
+            298 LOAD_FAST                4 (j)
+            300 LOAD_CONST               3 (1)
+            302 BINARY_OP                0 (+)
+            306 LOAD_FAST                2 (n)
+            308 COMPARE_OP               2 (<)
+            312 POP_JUMP_IF_FALSE       59 (to 432)
+
+ 54         314 LOAD_FAST                5 (buf)
+            316 LOAD_ATTR                9 (NULL|self + append)
+            336 LOAD_CONST               5 ('\n')
+            338 LOAD_CONST              10 ('\t')
+            340 LOAD_CONST               9 ('\\')
+            342 LOAD_CONST               7 ('"')
+            344 LOAD_CONST              11 (('n', 't', '\\', '"'))
+            346 BUILD_CONST_KEY_MAP      4
+            348 LOAD_ATTR               11 (NULL|self + get)
+            368 LOAD_FAST                0 (text)
+            370 LOAD_FAST                4 (j)
+            372 LOAD_CONST               3 (1)
+            374 BINARY_OP                0 (+)
+            378 BINARY_SUBSCR
+            382 LOAD_CONST               9 ('\\')
+            384 LOAD_FAST                0 (text)
+            386 LOAD_FAST                4 (j)
+            388 LOAD_CONST               3 (1)
+            390 BINARY_OP                0 (+)
+            394 BINARY_SUBSCR
+            398 BINARY_OP                0 (+)
+            402 CALL                     2
+            410 CALL                     1
+            418 POP_TOP
+
+ 55         420 LOAD_FAST                4 (j)
+            422 LOAD_CONST              12 (2)
+            424 BINARY_OP               13 (+=)
+            428 STORE_FAST               4 (j)
+
+ 56         430 JUMP_BACKWARD           97 (to 238)
+
+ 57     >>  432 LOAD_FAST                6 (ch)
+            434 LOAD_CONST               7 ('"')
+            436 COMPARE_OP              40 (==)
+            440 POP_JUMP_IF_FALSE        1 (to 444)
+
+ 58         442 JUMP_FORWARD            23 (to 490)
+
+ 59     >>  444 LOAD_FAST                5 (buf)
+            446 LOAD_ATTR                9 (NULL|self + append)
+            466 LOAD_FAST                6 (ch)
+            468 CALL                     1
+            476 POP_TOP
+
+ 60         478 LOAD_FAST                4 (j)
+            480 LOAD_CONST               3 (1)
+            482 BINARY_OP               13 (+=)
+            486 STORE_FAST               4 (j)
+
+ 49         488 JUMP_BACKWARD          125 (to 240)
+
+ 61     >>  490 LOAD_CONST              13 ('s')
+            492 LOAD_CONST              14 ('')
+            494 LOAD_ATTR               13 (NULL|self + join)
+            514 LOAD_FAST                5 (buf)
+            516 CALL                     1
+            524 LOAD_FAST                1 (i)
+            526 LOAD_FAST                4 (j)
+            528 LOAD_CONST               3 (1)
+            530 BINARY_OP                0 (+)
+            534 BUILD_TUPLE              4
+            536 YIELD_VALUE              1
+            538 RESUME                   1
+            540 POP_TOP
+
+ 62         542 LOAD_FAST                4 (j)
+            544 LOAD_CONST               3 (1)
+            546 BINARY_OP                0 (+)
+            550 STORE_FAST               1 (i)
+            552 JUMP_FORWARD            91 (to 736)
+
+ 63     >>  554 LOAD_FAST                3 (c)
+            556 LOAD_CONST              15 ('[')
+            558 COMPARE_OP              40 (==)
+            562 POP_JUMP_IF_FALSE       43 (to 650)
+
+ 64         564 LOAD_FAST                0 (text)
+            566 LOAD_ATTR                5 (NULL|self + find)
+            586 LOAD_CONST              16 (']')
+            588 LOAD_FAST                1 (i)
+            590 CALL                     2
+            598 STORE_FAST               4 (j)
+
+ 65         600 LOAD_FAST                4 (j)
+            602 LOAD_CONST               1 (0)
+            604 COMPARE_OP               2 (<)
+            608 POP_JUMP_IF_FALSE       14 (to 638)
+
+ 66         610 LOAD_GLOBAL              7 (NULL + VdfError)
+            620 LOAD_CONST              17 ('an unclosed [ at character %d')
+            622 LOAD_FAST                1 (i)
+            624 BINARY_OP                6 (%)
+            628 CALL                     1
+            636 RAISE_VARARGS            1
+
+ 67     >>  638 LOAD_FAST                4 (j)
+            640 LOAD_CONST               3 (1)
+            642 BINARY_OP                0 (+)
+            646 STORE_FAST               1 (i)
+            648 JUMP_FORWARD            43 (to 736)
+
+ 69     >>  650 LOAD_FAST                1 (i)
+            652 STORE_FAST               4 (j)
+
+ 70         654 LOAD_FAST                4 (j)
+            656 LOAD_FAST                2 (n)
+            658 COMPARE_OP               2 (<)
+            662 POP_JUMP_IF_FALSE       25 (to 714)
+            664 LOAD_FAST                0 (text)
+            666 LOAD_FAST                4 (j)
+            668 BINARY_SUBSCR
+            672 LOAD_CONST              18 (' \t\r\n{}"')
+            674 CONTAINS_OP              1
+            676 POP_JUMP_IF_FALSE       18 (to 714)
+
+ 71     >>  678 LOAD_FAST                4 (j)
+            680 LOAD_CONST               3 (1)
+            682 BINARY_OP               13 (+=)
+            686 STORE_FAST               4 (j)
+
+ 70         688 LOAD_FAST                4 (j)
+            690 LOAD_FAST                2 (n)
+            692 COMPARE_OP               2 (<)
+            696 POP_JUMP_IF_FALSE        8 (to 714)
+            698 LOAD_FAST                0 (text)
+            700 LOAD_FAST                4 (j)
+            702 BINARY_SUBSCR
+            706 LOAD_CONST              18 (' \t\r\n{}"')
+            708 CONTAINS_OP              1
+            710 POP_JUMP_IF_FALSE        1 (to 714)
+            712 JUMP_BACKWARD           18 (to 678)
+
+ 72     >>  714 LOAD_CONST              13 ('s')
+            716 LOAD_FAST                0 (text)
+            718 LOAD_FAST                1 (i)
+            720 LOAD_FAST                4 (j)
+            722 BINARY_SLICE
+            724 LOAD_FAST                1 (i)
+            726 LOAD_FAST                4 (j)
+            728 BUILD_TUPLE              4
+            730 YIELD_VALUE              1
+            732 RESUME                   1
+            734 POP_TOP
+
+ 37     >>  736 LOAD_FAST                1 (i)
+            738 LOAD_FAST                2 (n)
+            740 COMPARE_OP               2 (<)
+            744 POP_JUMP_IF_FALSE        2 (to 750)
+            746 EXTENDED_ARG             1
+            748 JUMP_BACKWARD          353 (to 44)
+        >>  750 RETURN_CONST             0 (None)
+        >>  752 RETURN_CONST             0 (None)
+        >>  754 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            756 RERAISE                  1
+ExceptionTable:
+  4 to 710 -> 754 [0] lasti
+  714 to 744 -> 754 [0] lasti
+  750 to 752 -> 754 [0] lasti
+
+======================================================================
+NESTED: VdfDoc
+======================================================================
+ 75           0 RESUME                   0
+              2 LOAD_NAME                0 (__name__)
+              4 STORE_NAME               1 (__module__)
+              6 LOAD_CONST               0 ('VdfDoc')
+              8 STORE_NAME               2 (__qualname__)
+
+ 76          10 LOAD_CONST              12 (('raw', 'bytes', 'return', 'None'))
+             12 LOAD_CONST               1 (<code object __init__ at 0x000001EFB8C9A440, file "modmaker\fps\pc_vdf.py", line 76>)
+             14 MAKE_FUNCTION            4 (annotations)
+             16 STORE_NAME               3 (__init__)
+
+ 89          18 LOAD_CONST              13 (('return', 'None'))
+             20 LOAD_CONST               2 (<code object _parse at 0x000001EFB89A7D30, file "modmaker\fps\pc_vdf.py", line 89>)
+             22 MAKE_FUNCTION            4 (annotations)
+             24 STORE_NAME               4 (_parse)
+
+117          26 LOAD_CONST              14 (('path', 'str', 'return', 'Optional[Node]'))
+             28 LOAD_CONST               3 (<code object find at 0x000001EFB87BB730, file "modmaker\fps\pc_vdf.py", line 117>)
+             30 MAKE_FUNCTION            4 (annotations)
+             32 STORE_NAME               5 (find)
+
+126          34 LOAD_CONST              15 (('at', 'int', 'return', 'int'))
+             36 LOAD_CONST               4 (<code object _line_start at 0x000001EFB8C3DCE0, file "modmaker\fps\pc_vdf.py", line 126>)
+             38 MAKE_FUNCTION            4 (annotations)
+             40 STORE_NAME               6 (_line_start)
+
+129          42 LOAD_CONST              16 (('at', 'int', 'return', 'str'))
+             44 LOAD_CONST               5 (<code object _indent_of at 0x000001EFB878F4B0, file "modmaker\fps\pc_vdf.py", line 129>)
+             46 MAKE_FUNCTION            4 (annotations)
+             48 STORE_NAME               7 (_indent_of)
+
+136          50 LOAD_CONST              17 (('block', 'Node', 'line', 'str', 'return', 'bytes'))
+             52 LOAD_CONST               6 (<code object _insert_line at 0x000001EFB89A91B0, file "modmaker\fps\pc_vdf.py", line 136>)
+             54 MAKE_FUNCTION            4 (annotations)
+             56 STORE_NAME               8 (_insert_line)
+
+146          58 LOAD_NAME                9 (staticmethod)
+
+147          60 LOAD_CONST              18 (('s', 'str', 'return', 'str'))
+             62 LOAD_CONST               7 (<code object _q at 0x000001EFB8C55FB0, file "modmaker\fps\pc_vdf.py", line 146>)
+             64 MAKE_FUNCTION            4 (annotations)
+
+146          66 CALL                     0
+
+147          74 STORE_NAME              10 (_q)
+
+150          76 LOAD_CONST              19 (('block', 'Node', 'key', 'str', 'value', 'str', 'return', 'bytes'))
+             78 LOAD_CONST               8 (<code object set_value at 0x000001EFB8D3E1F0, file "modmaker\fps\pc_vdf.py", line 150>)
+             80 MAKE_FUNCTION            4 (annotations)
+             82 STORE_NAME              11 (set_value)
+
+159          84 LOAD_CONST              20 (('parent', 'Node', 'key', 'str', 'return', 'bytes'))
+             86 LOAD_CONST               9 (<code object add_block at 0x000001EFB8BEF230, file "modmaker\fps\pc_vdf.py", line 159>)
+             88 MAKE_FUNCTION            4 (annotations)
+             90 STORE_NAME              12 (add_block)
+
+163          92 LOAD_CONST              21 (('block', 'Node', 'key', 'str', 'return', 'bytes'))
+             94 LOAD_CONST              10 (<code object remove at 0x000001EFB89A8060, file "modmaker\fps\pc_vdf.py", line 163>)
+             96 MAKE_FUNCTION            4 (annotations)
+             98 STORE_NAME              13 (remove)
+            100 RETURN_CONST            11 (None)
+
+Disassembly of <code object __init__ at 0x000001EFB8C9A440, file "modmaker\fps\pc_vdf.py", line 76>:
+ 76           0 RESUME                   0
+
+ 77           2 LOAD_GLOBAL              1 (NULL + len)
+             12 LOAD_FAST                1 (raw)
+             14 CALL                     1
+             22 LOAD_GLOBAL              2 (MAX_BYTES)
+             32 COMPARE_OP              68 (>)
+             36 POP_JUMP_IF_FALSE       11 (to 60)
+
+ 78          38 LOAD_GLOBAL              5 (NULL + VdfError)
+             48 LOAD_CONST               1 ('the file is too big to be a Steam config file')
+             50 CALL                     1
+             58 RAISE_VARARGS            1
+
+ 79     >>   60 NOP
+
+ 80          62 LOAD_FAST                1 (raw)
+             64 LOAD_ATTR                7 (NULL|self + decode)
+             84 LOAD_CONST               2 ('utf-8')
+             86 CALL                     1
+             94 LOAD_FAST                0 (self)
+             96 STORE_ATTR               4 (text)
+
+ 83         106 LOAD_FAST                1 (raw)
+            108 LOAD_FAST                0 (self)
+            110 STORE_ATTR               6 (raw)
+
+ 84         120 LOAD_CONST               4 ('\r\n')
+            122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR                8 (text)
+            144 CONTAINS_OP              0
+            146 POP_JUMP_IF_FALSE        2 (to 152)
+            148 LOAD_CONST               4 ('\r\n')
+            150 JUMP_FORWARD             1 (to 154)
+        >>  152 LOAD_CONST               5 ('\n')
+        >>  154 LOAD_FAST                0 (self)
+            156 STORE_ATTR               7 (nl)
+
+ 85         166 LOAD_GLOBAL             17 (NULL + Node)
+            176 LOAD_CONST               6 ('')
+            178 LOAD_CONST               7 ((0, 0))
+            180 CALL                     2
+            188 LOAD_FAST                0 (self)
+            190 STORE_ATTR               9 (root)
+
+ 86         200 LOAD_GLOBAL              1 (NULL + len)
+            210 LOAD_FAST                0 (self)
+            212 LOAD_ATTR                8 (text)
+            232 CALL                     1
+            240 LOAD_FAST                0 (self)
+            242 LOAD_ATTR               18 (root)
+            262 STORE_ATTR              10 (close_at)
+
+ 87         272 LOAD_FAST                0 (self)
+            274 LOAD_ATTR               23 (NULL|self + _parse)
+            294 CALL                     0
+            302 POP_TOP
+            304 RETURN_CONST             0 (None)
+        >>  306 PUSH_EXC_INFO
+
+ 81         308 LOAD_GLOBAL             10 (UnicodeDecodeError)
+            318 CHECK_EXC_MATCH
+            320 POP_JUMP_IF_FALSE       19 (to 360)
+            322 STORE_FAST               2 (exc)
+
+ 82         324 LOAD_GLOBAL              5 (NULL + VdfError)
+            334 LOAD_CONST               3 ("the file isn't UTF-8 text: %s")
+            336 LOAD_FAST                2 (exc)
+            338 BINARY_OP                6 (%)
+            342 CALL                     1
+            350 RAISE_VARARGS            1
+        >>  352 LOAD_CONST               0 (None)
+            354 STORE_FAST               2 (exc)
+            356 DELETE_FAST              2 (exc)
+            358 RERAISE                  1
+
+ 81     >>  360 RERAISE                  0
+        >>  362 COPY                     3
+            364 POP_EXCEPT
+            366 RERAISE                  1
+ExceptionTable:
+  62 to 104 -> 306 [0]
+  306 to 322 -> 362 [1] lasti
+  324 to 350 -> 352 [1] lasti
+  352 to 360 -> 362 [1] lasti
+
+Disassembly of <code object _parse at 0x000001EFB89A7D30, file "modmaker\fps\pc_vdf.py", line 89>:
+ 89           0 RESUME                   0
+
+ 90           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (root)
+             24 BUILD_LIST               1
+             26 STORE_FAST               1 (stack)
+
+ 91          28 LOAD_CONST               0 (None)
+             30 STORE_FAST               2 (pending)
+
+ 92          32 LOAD_GLOBAL              3 (NULL + _tokens)
+             42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                4 (text)
+             64 CALL                     1
+             72 GET_ITER
+        >>   74 FOR_ITER               207 (to 492)
+             78 UNPACK_SEQUENCE          4
+             82 STORE_FAST               3 (kind)
+             84 STORE_FAST               4 (val)
+             86 STORE_FAST               5 (s)
+             88 STORE_FAST               6 (e)
+
+ 93          90 LOAD_FAST                1 (stack)
+             92 LOAD_CONST               1 (-1)
+             94 BINARY_SUBSCR
+             98 STORE_FAST               7 (top)
+
+ 94         100 LOAD_FAST                3 (kind)
+            102 LOAD_CONST               2 ('s')
+            104 COMPARE_OP              40 (==)
+            108 POP_JUMP_IF_FALSE       64 (to 238)
+
+ 95         110 LOAD_FAST                2 (pending)
+            112 POP_JUMP_IF_NOT_NONE    15 (to 144)
+
+ 96         114 LOAD_GLOBAL              7 (NULL + Node)
+            124 LOAD_FAST                4 (val)
+            126 LOAD_FAST                5 (s)
+            128 LOAD_FAST                6 (e)
+            130 BUILD_TUPLE              2
+            132 CALL                     2
+            140 STORE_FAST               2 (pending)
+            142 JUMP_BACKWARD           35 (to 74)
+
+ 98     >>  144 LOAD_FAST                4 (val)
+            146 LOAD_FAST                5 (s)
+            148 LOAD_FAST                6 (e)
+            150 BUILD_TUPLE              2
+            152 SWAP                     2
+            154 LOAD_FAST                2 (pending)
+            156 STORE_ATTR               4 (value)
+            166 LOAD_FAST                2 (pending)
+            168 STORE_ATTR               5 (value_span)
+
+ 99         178 LOAD_FAST                7 (top)
+            180 LOAD_ATTR               12 (children)
+            200 LOAD_ATTR               15 (NULL|self + append)
+            220 LOAD_FAST                2 (pending)
+            222 CALL                     1
+            230 POP_TOP
+
+100         232 LOAD_CONST               0 (None)
+            234 STORE_FAST               2 (pending)
+            236 JUMP_BACKWARD           82 (to 74)
+
+101     >>  238 LOAD_FAST                3 (kind)
+            240 LOAD_CONST               3 ('{')
+            242 COMPARE_OP              40 (==)
+            246 POP_JUMP_IF_FALSE       70 (to 388)
+
+102         248 LOAD_FAST                2 (pending)
+            250 POP_JUMP_IF_NOT_NONE    14 (to 280)
+
+103         252 LOAD_GLOBAL             17 (NULL + VdfError)
+            262 LOAD_CONST               4 ('a { without a name at character %d')
+            264 LOAD_FAST                5 (s)
+            266 BINARY_OP                6 (%)
+            270 CALL                     1
+            278 RAISE_VARARGS            1
+
+104     >>  280 LOAD_FAST                5 (s)
+            282 LOAD_FAST                2 (pending)
+            284 STORE_ATTR               9 (open_at)
+
+105         294 LOAD_FAST                7 (top)
+            296 LOAD_ATTR               12 (children)
+            316 LOAD_ATTR               15 (NULL|self + append)
+            336 LOAD_FAST                2 (pending)
+            338 CALL                     1
+            346 POP_TOP
+
+106         348 LOAD_FAST                1 (stack)
+            350 LOAD_ATTR               15 (NULL|self + append)
+            370 LOAD_FAST                2 (pending)
+            372 CALL                     1
+            380 POP_TOP
+
+107         382 LOAD_CONST               0 (None)
+            384 STORE_FAST               2 (pending)
+            386 JUMP_BACKWARD          157 (to 74)
+
+109     >>  388 LOAD_FAST                2 (pending)
+            390 POP_JUMP_IF_NOT_NONE    14 (to 420)
+            392 LOAD_GLOBAL             21 (NULL + len)
+            402 LOAD_FAST                1 (stack)
+            404 CALL                     1
+            412 LOAD_CONST               5 (1)
+            414 COMPARE_OP              40 (==)
+            418 POP_JUMP_IF_FALSE       14 (to 448)
+
+110     >>  420 LOAD_GLOBAL             17 (NULL + VdfError)
+            430 LOAD_CONST               6 ('an unexpected } at character %d')
+            432 LOAD_FAST                5 (s)
+            434 BINARY_OP                6 (%)
+            438 CALL                     1
+            446 RAISE_VARARGS            1
+
+111     >>  448 LOAD_FAST                5 (s)
+            450 LOAD_FAST                1 (stack)
+            452 LOAD_ATTR               23 (NULL|self + pop)
+            472 CALL                     0
+            480 STORE_ATTR              12 (close_at)
+            490 JUMP_BACKWARD          209 (to 74)
+
+ 92     >>  492 END_FOR
+
+112         494 LOAD_FAST                2 (pending)
+            496 POP_JUMP_IF_NOT_NONE    14 (to 526)
+            498 LOAD_GLOBAL             21 (NULL + len)
+            508 LOAD_FAST                1 (stack)
+            510 CALL                     1
+            518 LOAD_CONST               5 (1)
+            520 COMPARE_OP              55 (!=)
+            524 POP_JUMP_IF_FALSE       11 (to 548)
+
+113     >>  526 LOAD_GLOBAL             17 (NULL + VdfError)
+            536 LOAD_CONST               7 ('the file ends inside a block')
+            538 CALL                     1
+            546 RAISE_VARARGS            1
+
+114     >>  548 LOAD_FAST                0 (self)
+            550 LOAD_ATTR                0 (root)
+            570 LOAD_ATTR               12 (children)
+            590 POP_JUMP_IF_TRUE        11 (to 614)
+
+115         592 LOAD_GLOBAL             17 (NULL + VdfError)
+            602 LOAD_CONST               8 ('the file is empty')
+            604 CALL                     1
+            612 RAISE_VARARGS            1
+
+114     >>  614 RETURN_CONST             0 (None)
+
+Disassembly of <code object find at 0x000001EFB87BB730, file "modmaker\fps\pc_vdf.py", line 117>:
+117           0 RESUME                   0
+
+118           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (root)
+             24 STORE_FAST               2 (node)
+
+119          26 LOAD_FAST                1 (path)
+             28 GET_ITER
+        >>   30 FOR_ITER                39 (to 112)
+             34 STORE_FAST               3 (key)
+
+120          36 LOAD_FAST                2 (node)
+             38 POP_JUMP_IF_NONE        29 (to 98)
+             40 LOAD_FAST                2 (node)
+             42 LOAD_ATTR                2 (value)
+             62 POP_JUMP_IF_NOT_NONE    17 (to 98)
+             64 LOAD_FAST                2 (node)
+             66 LOAD_ATTR                5 (NULL|self + child)
+             86 LOAD_FAST                3 (key)
+             88 CALL                     1
+             96 JUMP_FORWARD             1 (to 100)
+        >>   98 LOAD_CONST               0 (None)
+        >>  100 STORE_FAST               2 (node)
+
+121         102 LOAD_FAST                2 (node)
+            104 POP_JUMP_IF_NONE         1 (to 108)
+            106 JUMP_BACKWARD           39 (to 30)
+
+122     >>  108 POP_TOP
+            110 RETURN_CONST             0 (None)
+
+119     >>  112 END_FOR
+
+123         114 LOAD_FAST                2 (node)
+            116 RETURN_VALUE
+
+Disassembly of <code object _line_start at 0x000001EFB8C3DCE0, file "modmaker\fps\pc_vdf.py", line 126>:
+126           0 RESUME                   0
+
+127           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (text)
+             24 LOAD_ATTR                3 (NULL|self + rfind)
+             44 LOAD_CONST               1 ('\n')
+             46 LOAD_CONST               2 (0)
+             48 LOAD_FAST                1 (at)
+             50 CALL                     3
+             58 LOAD_CONST               3 (1)
+             60 BINARY_OP                0 (+)
+             64 RETURN_VALUE
+
+Disassembly of <code object _indent_of at 0x000001EFB878F4B0, file "modmaker\fps\pc_vdf.py", line 129>:
+129           0 RESUME                   0
+
+130           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _line_start)
+             24 LOAD_FAST                1 (at)
+             26 CALL                     1
+             34 STORE_FAST               2 (ls)
+
+131          36 LOAD_FAST                2 (ls)
+             38 STORE_FAST               3 (j)
+
+132          40 LOAD_FAST                3 (j)
+             42 LOAD_GLOBAL              3 (NULL + len)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                4 (text)
+             74 CALL                     1
+             82 COMPARE_OP               2 (<)
+             86 POP_JUMP_IF_FALSE       64 (to 216)
+             88 LOAD_FAST                0 (self)
+             90 LOAD_ATTR                4 (text)
+            110 LOAD_FAST                3 (j)
+            112 BINARY_SUBSCR
+            116 LOAD_CONST               1 (' \t')
+            118 CONTAINS_OP              0
+            120 POP_JUMP_IF_FALSE       47 (to 216)
+
+133     >>  122 LOAD_FAST                3 (j)
+            124 LOAD_CONST               2 (1)
+            126 BINARY_OP               13 (+=)
+            130 STORE_FAST               3 (j)
+
+132         132 LOAD_FAST                3 (j)
+            134 LOAD_GLOBAL              3 (NULL + len)
+            144 LOAD_FAST                0 (self)
+            146 LOAD_ATTR                4 (text)
+            166 CALL                     1
+            174 COMPARE_OP               2 (<)
+            178 POP_JUMP_IF_FALSE       18 (to 216)
+            180 LOAD_FAST                0 (self)
+            182 LOAD_ATTR                4 (text)
+            202 LOAD_FAST                3 (j)
+            204 BINARY_SUBSCR
+            208 LOAD_CONST               1 (' \t')
+            210 CONTAINS_OP              0
+            212 POP_JUMP_IF_FALSE        1 (to 216)
+            214 JUMP_BACKWARD           47 (to 122)
+
+134     >>  216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR                4 (text)
+            238 LOAD_FAST                2 (ls)
+            240 LOAD_FAST                3 (j)
+            242 BINARY_SLICE
+            244 RETURN_VALUE
+
+Disassembly of <code object _insert_line at 0x000001EFB89A91B0, file "modmaker\fps\pc_vdf.py", line 136>:
+136           0 RESUME                   0
+
+138           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _indent_of)
+             24 LOAD_FAST                1 (block)
+             26 LOAD_ATTR                2 (close_at)
+             46 CALL                     1
+             54 LOAD_CONST               1 ('\t')
+             56 BINARY_OP                0 (+)
+             60 STORE_FAST               3 (indent)
+
+139          62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                5 (NULL|self + _line_start)
+             84 LOAD_FAST                1 (block)
+             86 LOAD_ATTR                2 (close_at)
+            106 CALL                     1
+            114 STORE_FAST               4 (ls)
+
+140         116 LOAD_FAST                0 (self)
+            118 LOAD_ATTR                6 (text)
+            138 LOAD_FAST                4 (ls)
+            140 LOAD_FAST                1 (block)
+            142 LOAD_ATTR                2 (close_at)
+            162 BINARY_SLICE
+            164 LOAD_ATTR                9 (NULL|self + strip)
+            184 CALL                     0
+            192 POP_JUMP_IF_FALSE       84 (to 362)
+
+141         194 LOAD_FAST                0 (self)
+            196 LOAD_ATTR                6 (text)
+            216 LOAD_CONST               2 (None)
+            218 LOAD_FAST                1 (block)
+            220 LOAD_ATTR                2 (close_at)
+            240 BINARY_SLICE
+            242 LOAD_FAST                0 (self)
+            244 LOAD_ATTR               10 (nl)
+            264 BINARY_OP                0 (+)
+            268 LOAD_FAST                3 (indent)
+            270 BINARY_OP                0 (+)
+            274 LOAD_FAST                2 (line)
+            276 BINARY_OP                0 (+)
+            280 LOAD_FAST                0 (self)
+            282 LOAD_ATTR               10 (nl)
+            302 BINARY_OP                0 (+)
+            306 LOAD_FAST                0 (self)
+            308 LOAD_ATTR                6 (text)
+            328 LOAD_FAST                1 (block)
+            330 LOAD_ATTR                2 (close_at)
+            350 LOAD_CONST               2 (None)
+            352 BINARY_SLICE
+            354 BINARY_OP                0 (+)
+            358 STORE_FAST               5 (new)
+            360 JUMP_FORWARD            50 (to 462)
+
+143     >>  362 LOAD_FAST                0 (self)
+            364 LOAD_ATTR                6 (text)
+            384 LOAD_CONST               2 (None)
+            386 LOAD_FAST                4 (ls)
+            388 BINARY_SLICE
+            390 LOAD_FAST                3 (indent)
+            392 BINARY_OP                0 (+)
+            396 LOAD_FAST                2 (line)
+            398 BINARY_OP                0 (+)
+            402 LOAD_FAST                0 (self)
+            404 LOAD_ATTR               10 (nl)
+            424 BINARY_OP                0 (+)
+            428 LOAD_FAST                0 (self)
+            430 LOAD_ATTR                6 (text)
+            450 LOAD_FAST                4 (ls)
+            452 LOAD_CONST               2 (None)
+            454 BINARY_SLICE
+            456 BINARY_OP                0 (+)
+            460 STORE_FAST               5 (new)
+
+144     >>  462 LOAD_FAST                5 (new)
+            464 LOAD_ATTR               13 (NULL|self + encode)
+            484 LOAD_CONST               3 ('utf-8')
+            486 CALL                     1
+            494 RETURN_VALUE
+
+Disassembly of <code object _q at 0x000001EFB8C55FB0, file "modmaker\fps\pc_vdf.py", line 146>:
+146           0 RESUME                   0
+
+148           2 LOAD_CONST               1 ('"')
+              4 LOAD_FAST                0 (s)
+              6 LOAD_ATTR                1 (NULL|self + replace)
+             26 LOAD_CONST               2 ('\\')
+             28 LOAD_CONST               3 ('\\\\')
+             30 CALL                     2
+             38 LOAD_ATTR                1 (NULL|self + replace)
+             58 LOAD_CONST               1 ('"')
+             60 LOAD_CONST               4 ('\\"')
+             62 CALL                     2
+             70 BINARY_OP                0 (+)
+             74 LOAD_CONST               1 ('"')
+             76 BINARY_OP                0 (+)
+             80 RETURN_VALUE
+
+Disassembly of <code object set_value at 0x000001EFB8D3E1F0, file "modmaker\fps\pc_vdf.py", line 150>:
+150           0 RESUME                   0
+
+151           2 LOAD_FAST                1 (block)
+              4 LOAD_ATTR                1 (NULL|self + child)
+             24 LOAD_FAST                2 (key)
+             26 CALL                     1
+             34 STORE_FAST               4 (cur)
+
+152          36 LOAD_FAST                4 (cur)
+             38 POP_JUMP_IF_NONE       105 (to 250)
+
+153          40 LOAD_FAST                4 (cur)
+             42 LOAD_ATTR                2 (value)
+             62 POP_JUMP_IF_NOT_NONE    14 (to 92)
+
+154          64 LOAD_GLOBAL              5 (NULL + VdfError)
+             74 LOAD_CONST               1 ('%s is a block, not a value')
+             76 LOAD_FAST                2 (key)
+             78 BINARY_OP                6 (%)
+             82 CALL                     1
+             90 RAISE_VARARGS            1
+
+155     >>   92 LOAD_FAST                4 (cur)
+             94 LOAD_ATTR                6 (value_span)
+            114 UNPACK_SEQUENCE          2
+            118 STORE_FAST               5 (s)
+            120 STORE_FAST               6 (e)
+
+156         122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR                8 (text)
+            144 LOAD_CONST               0 (None)
+            146 LOAD_FAST                5 (s)
+            148 BINARY_SLICE
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR               11 (NULL|self + _q)
+            172 LOAD_FAST                3 (value)
+            174 CALL                     1
+            182 BINARY_OP                0 (+)
+            186 LOAD_FAST                0 (self)
+            188 LOAD_ATTR                8 (text)
+            208 LOAD_FAST                6 (e)
+            210 LOAD_CONST               0 (None)
+            212 BINARY_SLICE
+            214 BINARY_OP                0 (+)
+            218 LOAD_ATTR               13 (NULL|self + encode)
+            238 LOAD_CONST               2 ('utf-8')
+            240 CALL                     1
+            248 RETURN_VALUE
+
+157     >>  250 LOAD_FAST                0 (self)
+            252 LOAD_ATTR               15 (NULL|self + _insert_line)
+            272 LOAD_FAST                1 (block)
+            274 LOAD_FAST                0 (self)
+            276 LOAD_ATTR               11 (NULL|self + _q)
+            296 LOAD_FAST                2 (key)
+            298 CALL                     1
+            306 LOAD_CONST               3 ('\t\t')
+            308 BINARY_OP                0 (+)
+            312 LOAD_FAST                0 (self)
+            314 LOAD_ATTR               11 (NULL|self + _q)
+            334 LOAD_FAST                3 (value)
+            336 CALL                     1
+            344 BINARY_OP                0 (+)
+            348 CALL                     2
+            356 RETURN_VALUE
+
+Disassembly of <code object add_block at 0x000001EFB8BEF230, file "modmaker\fps\pc_vdf.py", line 159>:
+159           0 RESUME                   0
+
+160           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _indent_of)
+             24 LOAD_FAST                1 (parent)
+             26 LOAD_ATTR                2 (close_at)
+             46 CALL                     1
+             54 LOAD_CONST               1 ('\t')
+             56 BINARY_OP                0 (+)
+             60 STORE_FAST               3 (indent)
+
+161          62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                5 (NULL|self + _insert_line)
+             84 LOAD_FAST                1 (parent)
+             86 LOAD_FAST                0 (self)
+             88 LOAD_ATTR                7 (NULL|self + _q)
+            108 LOAD_FAST                2 (key)
+            110 CALL                     1
+            118 LOAD_FAST                0 (self)
+            120 LOAD_ATTR                8 (nl)
+            140 BINARY_OP                0 (+)
+            144 LOAD_FAST                3 (indent)
+            146 BINARY_OP                0 (+)
+            150 LOAD_CONST               2 ('{')
+            152 BINARY_OP                0 (+)
+            156 LOAD_FAST                0 (self)
+            158 LOAD_ATTR                8 (nl)
+            178 BINARY_OP                0 (+)
+            182 LOAD_FAST                3 (indent)
+            184 BINARY_OP                0 (+)
+            188 LOAD_CONST               3 ('}')
+            190 BINARY_OP                0 (+)
+            194 CALL                     2
+            202 RETURN_VALUE
+
+Disassembly of <code object remove at 0x000001EFB89A8060, file "modmaker\fps\pc_vdf.py", line 163>:
+163           0 RESUME                   0
+
+165           2 LOAD_FAST                1 (block)
+              4 LOAD_ATTR                1 (NULL|self + child)
+             24 LOAD_FAST                2 (key)
+             26 CALL                     1
+             34 STORE_FAST               3 (cur)
+
+166          36 LOAD_FAST                3 (cur)
+             38 POP_JUMP_IF_NOT_NONE    12 (to 64)
+
+167          40 LOAD_FAST                0 (self)
+             42 LOAD_ATTR                2 (raw)
+             62 RETURN_VALUE
+
+168     >>   64 LOAD_FAST                3 (cur)
+             66 LOAD_ATTR                4 (key_span)
+             86 LOAD_CONST               2 (0)
+             88 BINARY_SUBSCR
+             92 STORE_FAST               4 (s)
+
+169          94 LOAD_FAST                3 (cur)
+             96 LOAD_ATTR                6 (value)
+            116 POP_JUMP_IF_NONE        15 (to 148)
+            118 LOAD_FAST                3 (cur)
+            120 LOAD_ATTR                8 (value_span)
+            140 LOAD_CONST               3 (1)
+            142 BINARY_SUBSCR
+            146 JUMP_FORWARD            14 (to 176)
+        >>  148 LOAD_FAST                3 (cur)
+            150 LOAD_ATTR               10 (close_at)
+            170 LOAD_CONST               3 (1)
+            172 BINARY_OP                0 (+)
+        >>  176 STORE_FAST               5 (e)
+
+170         178 LOAD_FAST                0 (self)
+            180 LOAD_ATTR               13 (NULL|self + _line_start)
+            200 LOAD_FAST                4 (s)
+            202 CALL                     1
+            210 STORE_FAST               6 (ls)
+
+171         212 LOAD_FAST                0 (self)
+            214 LOAD_ATTR               14 (text)
+            234 LOAD_ATTR               17 (NULL|self + find)
+            254 LOAD_CONST               4 ('\n')
+            256 LOAD_FAST                5 (e)
+            258 CALL                     2
+            266 STORE_FAST               7 (le)
+
+172         268 LOAD_FAST                7 (le)
+            270 LOAD_CONST               2 (0)
+            272 COMPARE_OP               2 (<)
+            276 POP_JUMP_IF_FALSE       21 (to 320)
+            278 LOAD_GLOBAL             19 (NULL + len)
+            288 LOAD_FAST                0 (self)
+            290 LOAD_ATTR               14 (text)
+            310 CALL                     1
+            318 JUMP_FORWARD             4 (to 328)
+        >>  320 LOAD_FAST                7 (le)
+            322 LOAD_CONST               3 (1)
+            324 BINARY_OP                0 (+)
+        >>  328 STORE_FAST               7 (le)
+
+173         330 LOAD_FAST                0 (self)
+            332 LOAD_ATTR               14 (text)
+            352 LOAD_FAST                6 (ls)
+            354 LOAD_FAST                4 (s)
+            356 BINARY_SLICE
+            358 LOAD_ATTR               21 (NULL|self + strip)
+            378 CALL                     0
+            386 POP_JUMP_IF_TRUE        75 (to 538)
+            388 LOAD_FAST                0 (self)
+            390 LOAD_ATTR               14 (text)
+            410 LOAD_FAST                5 (e)
+            412 LOAD_FAST                7 (le)
+            414 BINARY_SLICE
+            416 LOAD_ATTR               21 (NULL|self + strip)
+            436 CALL                     0
+            444 POP_JUMP_IF_TRUE        46 (to 538)
+
+174         446 LOAD_FAST                0 (self)
+            448 LOAD_ATTR               14 (text)
+            468 LOAD_CONST               1 (None)
+            470 LOAD_FAST                6 (ls)
+            472 BINARY_SLICE
+            474 LOAD_FAST                0 (self)
+            476 LOAD_ATTR               14 (text)
+            496 LOAD_FAST                7 (le)
+            498 LOAD_CONST               1 (None)
+            500 BINARY_SLICE
+            502 BINARY_OP                0 (+)
+            506 LOAD_ATTR               23 (NULL|self + encode)
+            526 LOAD_CONST               5 ('utf-8')
+            528 CALL                     1
+            536 RETURN_VALUE
+
+175     >>  538 LOAD_FAST                0 (self)
+            540 LOAD_ATTR               14 (text)
+            560 LOAD_CONST               1 (None)
+            562 LOAD_FAST                4 (s)
+            564 BINARY_SLICE
+            566 LOAD_FAST                0 (self)
+            568 LOAD_ATTR               14 (text)
+            588 LOAD_FAST                5 (e)
+            590 LOAD_CONST               1 (None)
+            592 BINARY_SLICE
+            594 BINARY_OP                0 (+)
+            598 LOAD_ATTR               23 (NULL|self + encode)
+            618 LOAD_CONST               5 ('utf-8')
+            620 CALL                     1
+            628 RETURN_VALUE
+
+======================================================================
+NESTED: VdfDoc.VdfDoc.__init__
+======================================================================
+ 76           0 RESUME                   0
+
+ 77           2 LOAD_GLOBAL              1 (NULL + len)
+             12 LOAD_FAST                1 (raw)
+             14 CALL                     1
+             22 LOAD_GLOBAL              2 (MAX_BYTES)
+             32 COMPARE_OP              68 (>)
+             36 POP_JUMP_IF_FALSE       11 (to 60)
+
+ 78          38 LOAD_GLOBAL              5 (NULL + VdfError)
+             48 LOAD_CONST               1 ('the file is too big to be a Steam config file')
+             50 CALL                     1
+             58 RAISE_VARARGS            1
+
+ 79     >>   60 NOP
+
+ 80          62 LOAD_FAST                1 (raw)
+             64 LOAD_ATTR                7 (NULL|self + decode)
+             84 LOAD_CONST               2 ('utf-8')
+             86 CALL                     1
+             94 LOAD_FAST                0 (self)
+             96 STORE_ATTR               4 (text)
+
+ 83         106 LOAD_FAST                1 (raw)
+            108 LOAD_FAST                0 (self)
+            110 STORE_ATTR               6 (raw)
+
+ 84         120 LOAD_CONST               4 ('\r\n')
+            122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR                8 (text)
+            144 CONTAINS_OP              0
+            146 POP_JUMP_IF_FALSE        2 (to 152)
+            148 LOAD_CONST               4 ('\r\n')
+            150 JUMP_FORWARD             1 (to 154)
+        >>  152 LOAD_CONST               5 ('\n')
+        >>  154 LOAD_FAST                0 (self)
+            156 STORE_ATTR               7 (nl)
+
+ 85         166 LOAD_GLOBAL             17 (NULL + Node)
+            176 LOAD_CONST               6 ('')
+            178 LOAD_CONST               7 ((0, 0))
+            180 CALL                     2
+            188 LOAD_FAST                0 (self)
+            190 STORE_ATTR               9 (root)
+
+ 86         200 LOAD_GLOBAL              1 (NULL + len)
+            210 LOAD_FAST                0 (self)
+            212 LOAD_ATTR                8 (text)
+            232 CALL                     1
+            240 LOAD_FAST                0 (self)
+            242 LOAD_ATTR               18 (root)
+            262 STORE_ATTR              10 (close_at)
+
+ 87         272 LOAD_FAST                0 (self)
+            274 LOAD_ATTR               23 (NULL|self + _parse)
+            294 CALL                     0
+            302 POP_TOP
+            304 RETURN_CONST             0 (None)
+        >>  306 PUSH_EXC_INFO
+
+ 81         308 LOAD_GLOBAL             10 (UnicodeDecodeError)
+            318 CHECK_EXC_MATCH
+            320 POP_JUMP_IF_FALSE       19 (to 360)
+            322 STORE_FAST               2 (exc)
+
+ 82         324 LOAD_GLOBAL              5 (NULL + VdfError)
+            334 LOAD_CONST               3 ("the file isn't UTF-8 text: %s")
+            336 LOAD_FAST                2 (exc)
+            338 BINARY_OP                6 (%)
+            342 CALL                     1
+            350 RAISE_VARARGS            1
+        >>  352 LOAD_CONST               0 (None)
+            354 STORE_FAST               2 (exc)
+            356 DELETE_FAST              2 (exc)
+            358 RERAISE                  1
+
+ 81     >>  360 RERAISE                  0
+        >>  362 COPY                     3
+            364 POP_EXCEPT
+            366 RERAISE                  1
+ExceptionTable:
+  62 to 104 -> 306 [0]
+  306 to 322 -> 362 [1] lasti
+  324 to 350 -> 352 [1] lasti
+  352 to 360 -> 362 [1] lasti
+
+======================================================================
+NESTED: VdfDoc.VdfDoc._parse
+======================================================================
+ 89           0 RESUME                   0
+
+ 90           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (root)
+             24 BUILD_LIST               1
+             26 STORE_FAST               1 (stack)
+
+ 91          28 LOAD_CONST               0 (None)
+             30 STORE_FAST               2 (pending)
+
+ 92          32 LOAD_GLOBAL              3 (NULL + _tokens)
+             42 LOAD_FAST                0 (self)
+             44 LOAD_ATTR                4 (text)
+             64 CALL                     1
+             72 GET_ITER
+        >>   74 FOR_ITER               207 (to 492)
+             78 UNPACK_SEQUENCE          4
+             82 STORE_FAST               3 (kind)
+             84 STORE_FAST               4 (val)
+             86 STORE_FAST               5 (s)
+             88 STORE_FAST               6 (e)
+
+ 93          90 LOAD_FAST                1 (stack)
+             92 LOAD_CONST               1 (-1)
+             94 BINARY_SUBSCR
+             98 STORE_FAST               7 (top)
+
+ 94         100 LOAD_FAST                3 (kind)
+            102 LOAD_CONST               2 ('s')
+            104 COMPARE_OP              40 (==)
+            108 POP_JUMP_IF_FALSE       64 (to 238)
+
+ 95         110 LOAD_FAST                2 (pending)
+            112 POP_JUMP_IF_NOT_NONE    15 (to 144)
+
+ 96         114 LOAD_GLOBAL              7 (NULL + Node)
+            124 LOAD_FAST                4 (val)
+            126 LOAD_FAST                5 (s)
+            128 LOAD_FAST                6 (e)
+            130 BUILD_TUPLE              2
+            132 CALL                     2
+            140 STORE_FAST               2 (pending)
+            142 JUMP_BACKWARD           35 (to 74)
+
+ 98     >>  144 LOAD_FAST                4 (val)
+            146 LOAD_FAST                5 (s)
+            148 LOAD_FAST                6 (e)
+            150 BUILD_TUPLE              2
+            152 SWAP                     2
+            154 LOAD_FAST                2 (pending)
+            156 STORE_ATTR               4 (value)
+            166 LOAD_FAST                2 (pending)
+            168 STORE_ATTR               5 (value_span)
+
+ 99         178 LOAD_FAST                7 (top)
+            180 LOAD_ATTR               12 (children)
+            200 LOAD_ATTR               15 (NULL|self + append)
+            220 LOAD_FAST                2 (pending)
+            222 CALL                     1
+            230 POP_TOP
+
+100         232 LOAD_CONST               0 (None)
+            234 STORE_FAST               2 (pending)
+            236 JUMP_BACKWARD           82 (to 74)
+
+101     >>  238 LOAD_FAST                3 (kind)
+            240 LOAD_CONST               3 ('{')
+            242 COMPARE_OP              40 (==)
+            246 POP_JUMP_IF_FALSE       70 (to 388)
+
+102         248 LOAD_FAST                2 (pending)
+            250 POP_JUMP_IF_NOT_NONE    14 (to 280)
+
+103         252 LOAD_GLOBAL             17 (NULL + VdfError)
+            262 LOAD_CONST               4 ('a { without a name at character %d')
+            264 LOAD_FAST                5 (s)
+            266 BINARY_OP                6 (%)
+            270 CALL                     1
+            278 RAISE_VARARGS            1
+
+104     >>  280 LOAD_FAST                5 (s)
+            282 LOAD_FAST                2 (pending)
+            284 STORE_ATTR               9 (open_at)
+
+105         294 LOAD_FAST                7 (top)
+            296 LOAD_ATTR               12 (children)
+            316 LOAD_ATTR               15 (NULL|self + append)
+            336 LOAD_FAST                2 (pending)
+            338 CALL                     1
+            346 POP_TOP
+
+106         348 LOAD_FAST                1 (stack)
+            350 LOAD_ATTR               15 (NULL|self + append)
+            370 LOAD_FAST                2 (pending)
+            372 CALL                     1
+            380 POP_TOP
+
+107         382 LOAD_CONST               0 (None)
+            384 STORE_FAST               2 (pending)
+            386 JUMP_BACKWARD          157 (to 74)
+
+109     >>  388 LOAD_FAST                2 (pending)
+            390 POP_JUMP_IF_NOT_NONE    14 (to 420)
+            392 LOAD_GLOBAL             21 (NULL + len)
+            402 LOAD_FAST                1 (stack)
+            404 CALL                     1
+            412 LOAD_CONST               5 (1)
+            414 COMPARE_OP              40 (==)
+            418 POP_JUMP_IF_FALSE       14 (to 448)
+
+110     >>  420 LOAD_GLOBAL             17 (NULL + VdfError)
+            430 LOAD_CONST               6 ('an unexpected } at character %d')
+            432 LOAD_FAST                5 (s)
+            434 BINARY_OP                6 (%)
+            438 CALL                     1
+            446 RAISE_VARARGS            1
+
+111     >>  448 LOAD_FAST                5 (s)
+            450 LOAD_FAST                1 (stack)
+            452 LOAD_ATTR               23 (NULL|self + pop)
+            472 CALL                     0
+            480 STORE_ATTR              12 (close_at)
+            490 JUMP_BACKWARD          209 (to 74)
+
+ 92     >>  492 END_FOR
+
+112         494 LOAD_FAST                2 (pending)
+            496 POP_JUMP_IF_NOT_NONE    14 (to 526)
+            498 LOAD_GLOBAL             21 (NULL + len)
+            508 LOAD_FAST                1 (stack)
+            510 CALL                     1
+            518 LOAD_CONST               5 (1)
+            520 COMPARE_OP              55 (!=)
+            524 POP_JUMP_IF_FALSE       11 (to 548)
+
+113     >>  526 LOAD_GLOBAL             17 (NULL + VdfError)
+            536 LOAD_CONST               7 ('the file ends inside a block')
+            538 CALL                     1
+            546 RAISE_VARARGS            1
+
+114     >>  548 LOAD_FAST                0 (self)
+            550 LOAD_ATTR                0 (root)
+            570 LOAD_ATTR               12 (children)
+            590 POP_JUMP_IF_TRUE        11 (to 614)
+
+115         592 LOAD_GLOBAL             17 (NULL + VdfError)
+            602 LOAD_CONST               8 ('the file is empty')
+            604 CALL                     1
+            612 RAISE_VARARGS            1
+
+114     >>  614 RETURN_CONST             0 (None)
+
+======================================================================
+NESTED: VdfDoc.VdfDoc.find
+======================================================================
+117           0 RESUME                   0
+
+118           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (root)
+             24 STORE_FAST               2 (node)
+
+119          26 LOAD_FAST                1 (path)
+             28 GET_ITER
+        >>   30 FOR_ITER                39 (to 112)
+             34 STORE_FAST               3 (key)
+
+120          36 LOAD_FAST                2 (node)
+             38 POP_JUMP_IF_NONE        29 (to 98)
+             40 LOAD_FAST                2 (node)
+             42 LOAD_ATTR                2 (value)
+             62 POP_JUMP_IF_NOT_NONE    17 (to 98)
+             64 LOAD_FAST                2 (node)
+             66 LOAD_ATTR                5 (NULL|self + child)
+             86 LOAD_FAST                3 (key)
+             88 CALL                     1
+             96 JUMP_FORWARD             1 (to 100)
+        >>   98 LOAD_CONST               0 (None)
+        >>  100 STORE_FAST               2 (node)
+
+121         102 LOAD_FAST                2 (node)
+            104 POP_JUMP_IF_NONE         1 (to 108)
+            106 JUMP_BACKWARD           39 (to 30)
+
+122     >>  108 POP_TOP
+            110 RETURN_CONST             0 (None)
+
+119     >>  112 END_FOR
+
+123         114 LOAD_FAST                2 (node)
+            116 RETURN_VALUE
+
+======================================================================
+NESTED: VdfDoc.VdfDoc._line_start
+======================================================================
+126           0 RESUME                   0
+
+127           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                0 (text)
+             24 LOAD_ATTR                3 (NULL|self + rfind)
+             44 LOAD_CONST               1 ('\n')
+             46 LOAD_CONST               2 (0)
+             48 LOAD_FAST                1 (at)
+             50 CALL                     3
+             58 LOAD_CONST               3 (1)
+             60 BINARY_OP                0 (+)
+             64 RETURN_VALUE
+
+======================================================================
+NESTED: VdfDoc.VdfDoc._indent_of
+======================================================================
+129           0 RESUME                   0
+
+130           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _line_start)
+             24 LOAD_FAST                1 (at)
+             26 CALL                     1
+             34 STORE_FAST               2 (ls)
+
+131          36 LOAD_FAST                2 (ls)
+             38 STORE_FAST               3 (j)
+
+132          40 LOAD_FAST                3 (j)
+             42 LOAD_GLOBAL              3 (NULL + len)
+             52 LOAD_FAST                0 (self)
+             54 LOAD_ATTR                4 (text)
+             74 CALL                     1
+             82 COMPARE_OP               2 (<)
+             86 POP_JUMP_IF_FALSE       64 (to 216)
+             88 LOAD_FAST                0 (self)
+             90 LOAD_ATTR                4 (text)
+            110 LOAD_FAST                3 (j)
+            112 BINARY_SUBSCR
+            116 LOAD_CONST               1 (' \t')
+            118 CONTAINS_OP              0
+            120 POP_JUMP_IF_FALSE       47 (to 216)
+
+133     >>  122 LOAD_FAST                3 (j)
+            124 LOAD_CONST               2 (1)
+            126 BINARY_OP               13 (+=)
+            130 STORE_FAST               3 (j)
+
+132         132 LOAD_FAST                3 (j)
+            134 LOAD_GLOBAL              3 (NULL + len)
+            144 LOAD_FAST                0 (self)
+            146 LOAD_ATTR                4 (text)
+            166 CALL                     1
+            174 COMPARE_OP               2 (<)
+            178 POP_JUMP_IF_FALSE       18 (to 216)
+            180 LOAD_FAST                0 (self)
+            182 LOAD_ATTR                4 (text)
+            202 LOAD_FAST                3 (j)
+            204 BINARY_SUBSCR
+            208 LOAD_CONST               1 (' \t')
+            210 CONTAINS_OP              0
+            212 POP_JUMP_IF_FALSE        1 (to 216)
+            214 JUMP_BACKWARD           47 (to 122)
+
+134     >>  216 LOAD_FAST                0 (self)
+            218 LOAD_ATTR                4 (text)
+            238 LOAD_FAST                2 (ls)
+            240 LOAD_FAST                3 (j)
+            242 BINARY_SLICE
+            244 RETURN_VALUE
+
+======================================================================
+NESTED: VdfDoc.VdfDoc._insert_line
+======================================================================
+136           0 RESUME                   0
+
+138           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _indent_of)
+             24 LOAD_FAST                1 (block)
+             26 LOAD_ATTR                2 (close_at)
+             46 CALL                     1
+             54 LOAD_CONST               1 ('\t')
+             56 BINARY_OP                0 (+)
+             60 STORE_FAST               3 (indent)
+
+139          62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                5 (NULL|self + _line_start)
+             84 LOAD_FAST                1 (block)
+             86 LOAD_ATTR                2 (close_at)
+            106 CALL                     1
+            114 STORE_FAST               4 (ls)
+
+140         116 LOAD_FAST                0 (self)
+            118 LOAD_ATTR                6 (text)
+            138 LOAD_FAST                4 (ls)
+            140 LOAD_FAST                1 (block)
+            142 LOAD_ATTR                2 (close_at)
+            162 BINARY_SLICE
+            164 LOAD_ATTR                9 (NULL|self + strip)
+            184 CALL                     0
+            192 POP_JUMP_IF_FALSE       84 (to 362)
+
+141         194 LOAD_FAST                0 (self)
+            196 LOAD_ATTR                6 (text)
+            216 LOAD_CONST               2 (None)
+            218 LOAD_FAST                1 (block)
+            220 LOAD_ATTR                2 (close_at)
+            240 BINARY_SLICE
+            242 LOAD_FAST                0 (self)
+            244 LOAD_ATTR               10 (nl)
+            264 BINARY_OP                0 (+)
+            268 LOAD_FAST                3 (indent)
+            270 BINARY_OP                0 (+)
+            274 LOAD_FAST                2 (line)
+            276 BINARY_OP                0 (+)
+            280 LOAD_FAST                0 (self)
+            282 LOAD_ATTR               10 (nl)
+            302 BINARY_OP                0 (+)
+            306 LOAD_FAST                0 (self)
+            308 LOAD_ATTR                6 (text)
+            328 LOAD_FAST                1 (block)
+            330 LOAD_ATTR                2 (close_at)
+            350 LOAD_CONST               2 (None)
+            352 BINARY_SLICE
+            354 BINARY_OP                0 (+)
+            358 STORE_FAST               5 (new)
+            360 JUMP_FORWARD            50 (to 462)
+
+143     >>  362 LOAD_FAST                0 (self)
+            364 LOAD_ATTR                6 (text)
+            384 LOAD_CONST               2 (None)
+            386 LOAD_FAST                4 (ls)
+            388 BINARY_SLICE
+            390 LOAD_FAST                3 (indent)
+            392 BINARY_OP                0 (+)
+            396 LOAD_FAST                2 (line)
+            398 BINARY_OP                0 (+)
+            402 LOAD_FAST                0 (self)
+            404 LOAD_ATTR               10 (nl)
+            424 BINARY_OP                0 (+)
+            428 LOAD_FAST                0 (self)
+            430 LOAD_ATTR                6 (text)
+            450 LOAD_FAST                4 (ls)
+            452 LOAD_CONST               2 (None)
+            454 BINARY_SLICE
+            456 BINARY_OP                0 (+)
+            460 STORE_FAST               5 (new)
+
+144     >>  462 LOAD_FAST                5 (new)
+            464 LOAD_ATTR               13 (NULL|self + encode)
+            484 LOAD_CONST               3 ('utf-8')
+            486 CALL                     1
+            494 RETURN_VALUE
+
+======================================================================
+NESTED: VdfDoc.VdfDoc._q
+======================================================================
+146           0 RESUME                   0
+
+148           2 LOAD_CONST               1 ('"')
+              4 LOAD_FAST                0 (s)
+              6 LOAD_ATTR                1 (NULL|self + replace)
+             26 LOAD_CONST               2 ('\\')
+             28 LOAD_CONST               3 ('\\\\')
+             30 CALL                     2
+             38 LOAD_ATTR                1 (NULL|self + replace)
+             58 LOAD_CONST               1 ('"')
+             60 LOAD_CONST               4 ('\\"')
+             62 CALL                     2
+             70 BINARY_OP                0 (+)
+             74 LOAD_CONST               1 ('"')
+             76 BINARY_OP                0 (+)
+             80 RETURN_VALUE
+
+======================================================================
+NESTED: VdfDoc.VdfDoc.set_value
+======================================================================
+150           0 RESUME                   0
+
+151           2 LOAD_FAST                1 (block)
+              4 LOAD_ATTR                1 (NULL|self + child)
+             24 LOAD_FAST                2 (key)
+             26 CALL                     1
+             34 STORE_FAST               4 (cur)
+
+152          36 LOAD_FAST                4 (cur)
+             38 POP_JUMP_IF_NONE       105 (to 250)
+
+153          40 LOAD_FAST                4 (cur)
+             42 LOAD_ATTR                2 (value)
+             62 POP_JUMP_IF_NOT_NONE    14 (to 92)
+
+154          64 LOAD_GLOBAL              5 (NULL + VdfError)
+             74 LOAD_CONST               1 ('%s is a block, not a value')
+             76 LOAD_FAST                2 (key)
+             78 BINARY_OP                6 (%)
+             82 CALL                     1
+             90 RAISE_VARARGS            1
+
+155     >>   92 LOAD_FAST                4 (cur)
+             94 LOAD_ATTR                6 (value_span)
+            114 UNPACK_SEQUENCE          2
+            118 STORE_FAST               5 (s)
+            120 STORE_FAST               6 (e)
+
+156         122 LOAD_FAST                0 (self)
+            124 LOAD_ATTR                8 (text)
+            144 LOAD_CONST               0 (None)
+            146 LOAD_FAST                5 (s)
+            148 BINARY_SLICE
+            150 LOAD_FAST                0 (self)
+            152 LOAD_ATTR               11 (NULL|self + _q)
+            172 LOAD_FAST                3 (value)
+            174 CALL                     1
+            182 BINARY_OP                0 (+)
+            186 LOAD_FAST                0 (self)
+            188 LOAD_ATTR                8 (text)
+            208 LOAD_FAST                6 (e)
+            210 LOAD_CONST               0 (None)
+            212 BINARY_SLICE
+            214 BINARY_OP                0 (+)
+            218 LOAD_ATTR               13 (NULL|self + encode)
+            238 LOAD_CONST               2 ('utf-8')
+            240 CALL                     1
+            248 RETURN_VALUE
+
+157     >>  250 LOAD_FAST                0 (self)
+            252 LOAD_ATTR               15 (NULL|self + _insert_line)
+            272 LOAD_FAST                1 (block)
+            274 LOAD_FAST                0 (self)
+            276 LOAD_ATTR               11 (NULL|self + _q)
+            296 LOAD_FAST                2 (key)
+            298 CALL                     1
+            306 LOAD_CONST               3 ('\t\t')
+            308 BINARY_OP                0 (+)
+            312 LOAD_FAST                0 (self)
+            314 LOAD_ATTR               11 (NULL|self + _q)
+            334 LOAD_FAST                3 (value)
+            336 CALL                     1
+            344 BINARY_OP                0 (+)
+            348 CALL                     2
+            356 RETURN_VALUE
+
+======================================================================
+NESTED: VdfDoc.VdfDoc.add_block
+======================================================================
+159           0 RESUME                   0
+
+160           2 LOAD_FAST                0 (self)
+              4 LOAD_ATTR                1 (NULL|self + _indent_of)
+             24 LOAD_FAST                1 (parent)
+             26 LOAD_ATTR                2 (close_at)
+             46 CALL                     1
+             54 LOAD_CONST               1 ('\t')
+             56 BINARY_OP                0 (+)
+             60 STORE_FAST               3 (indent)
+
+161          62 LOAD_FAST                0 (self)
+             64 LOAD_ATTR                5 (NULL|self + _insert_line)
+             84 LOAD_FAST                1 (parent)
+             86 LOAD_FAST                0 (self)
+             88 LOAD_ATTR                7 (NULL|self + _q)
+            108 LOAD_FAST                2 (key)
+            110 CALL                     1
+            118 LOAD_FAST                0 (self)
+            120 LOAD_ATTR                8 (nl)
+            140 BINARY_OP                0 (+)
+            144 LOAD_FAST                3 (indent)
+            146 BINARY_OP                0 (+)
+            150 LOAD_CONST               2 ('{')
+            152 BINARY_OP                0 (+)
+            156 LOAD_FAST                0 (self)
+            158 LOAD_ATTR                8 (nl)
+            178 BINARY_OP                0 (+)
+            182 LOAD_FAST                3 (indent)
+            184 BINARY_OP                0 (+)
+            188 LOAD_CONST               3 ('}')
+            190 BINARY_OP                0 (+)
+            194 CALL                     2
+            202 RETURN_VALUE
+
+======================================================================
+NESTED: VdfDoc.VdfDoc.remove
+======================================================================
+163           0 RESUME                   0
+
+165           2 LOAD_FAST                1 (block)
+              4 LOAD_ATTR                1 (NULL|self + child)
+             24 LOAD_FAST                2 (key)
+             26 CALL                     1
+             34 STORE_FAST               3 (cur)
+
+166          36 LOAD_FAST                3 (cur)
+             38 POP_JUMP_IF_NOT_NONE    12 (to 64)
+
+167          40 LOAD_FAST                0 (self)
+             42 LOAD_ATTR                2 (raw)
+             62 RETURN_VALUE
+
+168     >>   64 LOAD_FAST                3 (cur)
+             66 LOAD_ATTR                4 (key_span)
+             86 LOAD_CONST               2 (0)
+             88 BINARY_SUBSCR
+             92 STORE_FAST               4 (s)
+
+169          94 LOAD_FAST                3 (cur)
+             96 LOAD_ATTR                6 (value)
+            116 POP_JUMP_IF_NONE        15 (to 148)
+            118 LOAD_FAST                3 (cur)
+            120 LOAD_ATTR                8 (value_span)
+            140 LOAD_CONST               3 (1)
+            142 BINARY_SUBSCR
+            146 JUMP_FORWARD            14 (to 176)
+        >>  148 LOAD_FAST                3 (cur)
+            150 LOAD_ATTR               10 (close_at)
+            170 LOAD_CONST               3 (1)
+            172 BINARY_OP                0 (+)
+        >>  176 STORE_FAST               5 (e)
+
+170         178 LOAD_FAST                0 (self)
+            180 LOAD_ATTR               13 (NULL|self + _line_start)
+            200 LOAD_FAST                4 (s)
+            202 CALL                     1
+            210 STORE_FAST               6 (ls)
+
+171         212 LOAD_FAST                0 (self)
+            214 LOAD_ATTR               14 (text)
+            234 LOAD_ATTR               17 (NULL|self + find)
+            254 LOAD_CONST               4 ('\n')
+            256 LOAD_FAST                5 (e)
+            258 CALL                     2
+            266 STORE_FAST               7 (le)
+
+172         268 LOAD_FAST                7 (le)
+            270 LOAD_CONST               2 (0)
+            272 COMPARE_OP               2 (<)
+            276 POP_JUMP_IF_FALSE       21 (to 320)
+            278 LOAD_GLOBAL             19 (NULL + len)
+            288 LOAD_FAST                0 (self)
+            290 LOAD_ATTR               14 (text)
+            310 CALL                     1
+            318 JUMP_FORWARD             4 (to 328)
+        >>  320 LOAD_FAST                7 (le)
+            322 LOAD_CONST               3 (1)
+            324 BINARY_OP                0 (+)
+        >>  328 STORE_FAST               7 (le)
+
+173         330 LOAD_FAST                0 (self)
+            332 LOAD_ATTR               14 (text)
+            352 LOAD_FAST                6 (ls)
+            354 LOAD_FAST                4 (s)
+            356 BINARY_SLICE
+            358 LOAD_ATTR               21 (NULL|self + strip)
+            378 CALL                     0
+            386 POP_JUMP_IF_TRUE        75 (to 538)
+            388 LOAD_FAST                0 (self)
+            390 LOAD_ATTR               14 (text)
+            410 LOAD_FAST                5 (e)
+            412 LOAD_FAST                7 (le)
+            414 BINARY_SLICE
+            416 LOAD_ATTR               21 (NULL|self + strip)
+            436 CALL                     0
+            444 POP_JUMP_IF_TRUE        46 (to 538)
+
+174         446 LOAD_FAST                0 (self)
+            448 LOAD_ATTR               14 (text)
+            468 LOAD_CONST               1 (None)
+            470 LOAD_FAST                6 (ls)
+            472 BINARY_SLICE
+            474 LOAD_FAST                0 (self)
+            476 LOAD_ATTR               14 (text)
+            496 LOAD_FAST                7 (le)
+            498 LOAD_CONST               1 (None)
+            500 BINARY_SLICE
+            502 BINARY_OP                0 (+)
+            506 LOAD_ATTR               23 (NULL|self + encode)
+            526 LOAD_CONST               5 ('utf-8')
+            528 CALL                     1
+            536 RETURN_VALUE
+
+175     >>  538 LOAD_FAST                0 (self)
+            540 LOAD_ATTR               14 (text)
+            560 LOAD_CONST               1 (None)
+            562 LOAD_FAST                4 (s)
+            564 BINARY_SLICE
+            566 LOAD_FAST                0 (self)
+            568 LOAD_ATTR               14 (text)
+            588 LOAD_FAST                5 (e)
+            590 LOAD_CONST               1 (None)
+            592 BINARY_SLICE
+            594 BINARY_OP                0 (+)
+            598 LOAD_ATTR               23 (NULL|self + encode)
+            618 LOAD_CONST               5 ('utf-8')
+            620 CALL                     1
+            628 RETURN_VALUE

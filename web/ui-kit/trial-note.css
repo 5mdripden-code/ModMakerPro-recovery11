@@ -1,0 +1,12 @@
+/* The trial / plan status line under the Build row (trial-note.js) */
+#export-bar #trial-note{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:0 14px 8px !important;font-size:11.5px;color:var(--sp-text-2,var(--text-2))}
+#export-bar #trial-note[hidden]{display:none}
+#trial-note .ic{flex:none;color:var(--muted)}
+#trial-note[data-state="running"] .ic,#trial-note[data-state="paid"] .ic{color:var(--accent)}
+/* the header pill carries longer words now ("Trial 1 h 35 min"): one line, never squeezed */
+#rs-status.rs-status{white-space:nowrap;flex:none}
+html.hf4 .hd #rs-status.rs-status{font-size:12px;gap:7px}      /* the status keeps its words when the other chips fold to icons */
+html.hf3 #rs-shop.rs-shop{white-space:nowrap;flex:none;padding-left:9px;padding-right:9px}      /* folded header: Shop plans stays on one line beside it */
+#trial-note-text{flex:1 1 260px;min-width:0;line-height:1.35}
+#trial-note .tn-acts{display:flex;flex:none;gap:8px}
+#export-bar #trial-note .btn{flex:none;height:26px;min-height:0;padding:0 10px;font-size:11.5px}

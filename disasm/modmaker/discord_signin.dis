@@ -1,0 +1,1330 @@
+"""1.7.6 Discord sign-in flow (claude/n176-signin; Jay, Dec 14 2026). Behind ``accounts.discordOnlySignIn``, default off.
+
+What the switch changes, and nothing else:
+
+* **Sign in with Discord** (``discordSignIn`` mode ``signin``, or no mode) goes to the accounts Worker's
+  ``/account/api/discord-signin`` instead of ``/account/api/app-session``. That route signs in an account that already
+  has this Discord linked and never creates, adopts or offers anything. A Discord that matches no account answer"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('1.7.6 Discord sign-in flow (claude/n176-signin; Jay, Dec 14 2026). Behind ``accounts.discordOnlySignIn``, default off.\n\nWhat the switch changes, and nothing else:\n\n* **Sign in with Discord** (``discordSignIn`` mode ``signin``, or no mode) goes to the accounts Worker\'s\n  ``/account/api/discord-signin`` instead of ``/account/api/app-session``. That route signs in an account that already\n  has this Discord linked and never creates, adopts or offers anything. A Discord that matches no account answers\n  404 ``discord_no_account`` / ``discord_not_linked`` and nothing was created; the page shows the server\'s own\n  sentence (``NOT_LINKED`` when the server sent none), copyable, with a button back to email sign-in. A Worker\n  that does not have the route cannot be talked into creating an account either: the app then says Discord\n  sign-in is not available yet.\n* **Link Discord** (mode ``link``) always sends the signed-in session as proof (the ``accounts.addDiscord`` code path),\n  so it works whether the Worker\'s ``LINK_PROOF_ENFORCED`` is false or true, and it can only ever attach the Discord\n  to the account this PC is signed in to.\n* An email sign-in to an account without Discord answers ``needsDiscord: True`` so the page can ask for the link.\n* The licence view gets ``signInFlow: {"discordOnly": True}`` so the page shows the new sign-in screens\n  (web/ui-kit/signin-flow.js). Switch off: the key is not there and the page shows what 1.7.5.1 shows.\n\nSign-up is unchanged: ``discordSignIn`` mode ``create`` (email + password + Discord; the account exists only once\nDiscord answered). Nothing in this module stores, reads or deletes the saved session: an update never signs anyone out.\n\nPure functions only, so they are tested without Qt (tests/test_176_signin.py). The bridge hooks are in\nwebbridge.discordSignIn / signIn / _discord_gate.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 25           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 27          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('Any', 'Callable', 'Dict', 'Optional'))
+             22 IMPORT_NAME              3 (typing)
+             24 IMPORT_FROM              4 (Any)
+             26 STORE_NAME               4 (Any)
+             28 IMPORT_FROM              5 (Callable)
+             30 STORE_NAME               5 (Callable)
+             32 IMPORT_FROM              6 (Dict)
+             34 STORE_NAME               6 (Dict)
+             36 IMPORT_FROM              7 (Optional)
+             38 STORE_NAME               7 (Optional)
+             40 POP_TOP
+
+ 29          42 LOAD_CONST               4 ('discordOnlySignIn')
+             44 STORE_NAME               8 (FLAG)
+
+ 30          46 LOAD_CONST               5 ('discordSignInUrl')
+             48 STORE_NAME               9 (URL_KEY)
+
+ 31          50 LOAD_CONST               6 ('https://streamproofed.com/account/api/discord-signin')
+             52 STORE_NAME              10 (DEFAULT_URL)
+
+ 32          54 LOAD_CONST               7 ('app-session')
+             56 STORE_NAME              11 (OLD_ROUTE)
+
+ 33          58 LOAD_CONST               8 ('discord-signin')
+             60 STORE_NAME              12 (NEW_ROUTE)
+
+ 38          62 LOAD_CONST               9 ('discord_no_account')
+             64 STORE_NAME              13 (NO_ACCOUNT_CODE)
+
+ 39          66 LOAD_CONST              10 ('discord_not_linked')
+             68 STORE_NAME              14 (NOT_LINKED_REASON)
+
+ 40          70 LOAD_CONST              11 ('No ModMaker account is linked to this Discord yet. Sign in with your email first, then link Discord in your account.')
+             72 STORE_NAME              15 (NOT_LINKED)
+
+ 42          74 LOAD_CONST              12 (300)
+             76 STORE_NAME              16 (SENTENCE_MAX)
+
+ 43          78 LOAD_CONST              13 ('discord_only')
+             80 STORE_NAME              17 (FLOW)
+
+ 47          82 LOAD_CONST              14 (('license_hash', 'hwid', 'parts'))
+             84 STORE_NAME              18 (STRICT_FIELDS)
+
+ 50          86 LOAD_CONST              15 (('', 'signin'))
+             88 STORE_NAME              19 (SIGNIN_MODES)
+
+ 53          90 LOAD_CONST              28 (('config', 'Any', 'return', 'bool'))
+             92 LOAD_CONST              16 (<code object enabled at 0x000001EFB8733CB0, file "modmaker\discord_signin.py", line 53>)
+             94 MAKE_FUNCTION            4 (annotations)
+             96 STORE_NAME              20 (enabled)
+
+ 59          98 LOAD_CONST              29 (('accounts', 'Any', 'return', 'str'))
+            100 LOAD_CONST              17 (<code object signin_url at 0x000001EFB89C6740, file "modmaker\discord_signin.py", line 59>)
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME              21 (signin_url)
+
+ 73         106 LOAD_CONST              30 (('mode', 'Any', 'return', 'bool'))
+            108 LOAD_CONST              18 (<code object is_signin at 0x000001EFB8ADC030, file "modmaker\discord_signin.py", line 73>)
+            110 MAKE_FUNCTION            4 (annotations)
+            112 STORE_NAME              22 (is_signin)
+
+ 77         114 LOAD_CONST              31 (('extra', 'Any', 'return', 'Dict[str, Any]'))
+            116 LOAD_CONST              19 (<code object strict_extra at 0x000001EFB8BFE250, file "modmaker\discord_signin.py", line 77>)
+            118 MAKE_FUNCTION            4 (annotations)
+            120 STORE_NAME              23 (strict_extra)
+
+ 83         122 LOAD_CONST              32 (('text', 'Any', 'return', 'str'))
+            124 LOAD_CONST              20 (<code object sentence at 0x000001EFB8A965B0, file "modmaker\discord_signin.py", line 83>)
+            126 MAKE_FUNCTION            4 (annotations)
+            128 STORE_NAME              24 (sentence)
+
+ 96         130 LOAD_CONST              33 (('result', 'Any', 'seen', 'Dict[str, Any]', 'return', 'Any'))
+            132 LOAD_CONST              21 (<code object remember at 0x000001EFB89BC540, file "modmaker\discord_signin.py", line 96>)
+            134 MAKE_FUNCTION            4 (annotations)
+            136 STORE_NAME              25 (remember)
+
+106         138 LOAD_CONST              34 ((None,))
+            140 LOAD_CONST              35 (('text', 'Any', 'return', 'Dict[str, Any]'))
+            142 LOAD_CONST              23 (<code object not_linked at 0x000001EFB8C3E010, file "modmaker\discord_signin.py", line 106>)
+            144 MAKE_FUNCTION            5 (defaults, annotations)
+            146 STORE_NAME              26 (not_linked)
+
+113         148 LOAD_CONST              36 ((None, None))
+            150 LOAD_CONST              37 (('got', 'Any', 'end_session', 'Optional[Callable[[str], Any]]', 'seen', 'Optional[Dict[str, Any]]', 'return', 'Any'))
+            152 LOAD_CONST              24 (<code object answer at 0x000001EFB8A32E70, file "modmaker\discord_signin.py", line 113>)
+            154 MAKE_FUNCTION            5 (defaults, annotations)
+            156 STORE_NAME              27 (answer)
+
+140         158 LOAD_CONST              38 (('out', 'Any', 'return', 'Any'))
+            160 LOAD_CONST              25 (<code object page_answer at 0x000001EFB8C5C310, file "modmaker\discord_signin.py", line 140>)
+            162 MAKE_FUNCTION            4 (annotations)
+            164 STORE_NAME              28 (page_answer)
+
+148         166 LOAD_CONST              39 (('return', 'Dict[str, Any]'))
+            168 LOAD_CONST              26 (<code object flow_view at 0x000001EFB8C2B6A0, file "modmaker\discord_signin.py", line 148>)
+            170 MAKE_FUNCTION            4 (annotations)
+            172 STORE_NAME              29 (flow_view)
+
+153         174 LOAD_CONST              40 (('account', 'Any', 'return', 'bool'))
+            176 LOAD_CONST              27 (<code object needs_discord at 0x000001EFB8BFCEA0, file "modmaker\discord_signin.py", line 153>)
+            178 MAKE_FUNCTION            4 (annotations)
+            180 STORE_NAME              30 (needs_discord)
+            182 RETURN_CONST            22 (None)
+
+Disassembly of <code object enabled at 0x000001EFB8733CB0, file "modmaker\discord_signin.py", line 53>:
+ 53           0 RESUME                   0
+
+ 55           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (config)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE       17 (to 68)
+             34 LOAD_FAST                0 (config)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_CONST               1 ('accounts')
+             58 CALL                     1
+             66 JUMP_FORWARD             1 (to 70)
+        >>   68 LOAD_CONST               2 (None)
+        >>   70 STORE_FAST               1 (accounts)
+
+ 56          72 LOAD_GLOBAL              1 (NULL + isinstance)
+             82 LOAD_FAST                1 (accounts)
+             84 LOAD_GLOBAL              2 (dict)
+             94 CALL                     2
+            102 COPY                     1
+            104 POP_JUMP_IF_FALSE       23 (to 152)
+            106 POP_TOP
+            108 LOAD_FAST                1 (accounts)
+            110 LOAD_ATTR                5 (NULL|self + get)
+            130 LOAD_GLOBAL              6 (FLAG)
+            140 CALL                     1
+            148 LOAD_CONST               3 (True)
+            150 IS_OP                    0
+        >>  152 RETURN_VALUE
+
+Disassembly of <code object signin_url at 0x000001EFB89C6740, file "modmaker\discord_signin.py", line 59>:
+ 59           0 RESUME                   0
+
+ 63           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (accounts)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        2 (to 38)
+             34 LOAD_FAST                0 (accounts)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 BUILD_MAP                0
+        >>   40 STORE_FAST               0 (accounts)
+
+ 64          42 LOAD_GLOBAL              5 (NULL + str)
+             52 LOAD_FAST                0 (accounts)
+             54 LOAD_ATTR                7 (NULL|self + get)
+             74 LOAD_GLOBAL              8 (URL_KEY)
+             84 CALL                     1
+             92 COPY                     1
+             94 POP_JUMP_IF_TRUE         2 (to 100)
+             96 POP_TOP
+             98 LOAD_CONST               1 ('')
+        >>  100 CALL                     1
+            108 LOAD_ATTR               11 (NULL|self + strip)
+            128 CALL                     0
+            136 STORE_FAST               1 (url)
+
+ 65         138 LOAD_FAST                1 (url)
+            140 LOAD_ATTR               13 (NULL|self + startswith)
+            160 LOAD_CONST               2 ('https://')
+            162 CALL                     1
+            170 POP_JUMP_IF_FALSE       41 (to 254)
+            172 LOAD_FAST                1 (url)
+            174 LOAD_ATTR               15 (NULL|self + rstrip)
+            194 LOAD_CONST               3 ('/')
+            196 CALL                     1
+            204 LOAD_ATTR               17 (NULL|self + endswith)
+            224 LOAD_CONST               3 ('/')
+            226 LOAD_GLOBAL             18 (OLD_ROUTE)
+            236 BINARY_OP                0 (+)
+            240 CALL                     1
+            248 POP_JUMP_IF_TRUE         2 (to 254)
+
+ 66         250 LOAD_FAST                1 (url)
+            252 RETURN_VALUE
+
+ 67     >>  254 LOAD_GLOBAL              5 (NULL + str)
+            264 LOAD_FAST                0 (accounts)
+            266 LOAD_ATTR                7 (NULL|self + get)
+            286 LOAD_CONST               4 ('appSessionUrl')
+            288 CALL                     1
+            296 COPY                     1
+            298 POP_JUMP_IF_TRUE         2 (to 304)
+            300 POP_TOP
+            302 LOAD_CONST               1 ('')
+        >>  304 CALL                     1
+            312 LOAD_ATTR               11 (NULL|self + strip)
+            332 CALL                     0
+            340 STORE_FAST               2 (base)
+
+ 68         342 LOAD_FAST                2 (base)
+            344 LOAD_ATTR               13 (NULL|self + startswith)
+            364 LOAD_CONST               2 ('https://')
+            366 CALL                     1
+            374 POP_JUMP_IF_FALSE       50 (to 476)
+            376 LOAD_FAST                2 (base)
+            378 LOAD_ATTR               17 (NULL|self + endswith)
+            398 LOAD_CONST               3 ('/')
+            400 LOAD_GLOBAL             18 (OLD_ROUTE)
+            410 BINARY_OP                0 (+)
+            414 CALL                     1
+            422 POP_JUMP_IF_FALSE       26 (to 476)
+
+ 69         424 LOAD_FAST                2 (base)
+            426 LOAD_CONST               5 (None)
+            428 LOAD_GLOBAL             21 (NULL + len)
+            438 LOAD_GLOBAL             18 (OLD_ROUTE)
+            448 CALL                     1
+            456 UNARY_NEGATIVE
+            458 BINARY_SLICE
+            460 LOAD_GLOBAL             22 (NEW_ROUTE)
+            470 BINARY_OP                0 (+)
+            474 RETURN_VALUE
+
+ 70     >>  476 LOAD_GLOBAL             24 (DEFAULT_URL)
+            486 RETURN_VALUE
+
+Disassembly of <code object is_signin at 0x000001EFB8ADC030, file "modmaker\discord_signin.py", line 73>:
+ 73           0 RESUME                   0
+
+ 74           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (mode)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_GLOBAL              2 (SIGNIN_MODES)
+             40 CONTAINS_OP              0
+             42 RETURN_VALUE
+
+Disassembly of <code object strict_extra at 0x000001EFB8BFE250, file "modmaker\discord_signin.py", line 77>:
+ 77           0 RESUME                   0
+
+ 79           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (extra)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        2 (to 38)
+             34 LOAD_FAST                0 (extra)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 BUILD_MAP                0
+        >>   40 STORE_FAST               0 (extra)
+
+ 80          42 LOAD_GLOBAL              4 (STRICT_FIELDS)
+             52 GET_ITER
+             54 LOAD_FAST_AND_CLEAR      1 (key)
+             56 SWAP                     2
+             58 BUILD_MAP                0
+             60 SWAP                     2
+        >>   62 FOR_ITER                26 (to 118)
+             66 STORE_FAST               1 (key)
+             68 LOAD_FAST                0 (extra)
+             70 LOAD_ATTR                7 (NULL|self + get)
+             90 LOAD_FAST                1 (key)
+             92 CALL                     1
+            100 POP_JUMP_IF_TRUE         1 (to 104)
+            102 JUMP_BACKWARD           21 (to 62)
+        >>  104 LOAD_FAST                1 (key)
+            106 LOAD_FAST                0 (extra)
+            108 LOAD_FAST                1 (key)
+            110 BINARY_SUBSCR
+            114 MAP_ADD                  2
+            116 JUMP_BACKWARD           28 (to 62)
+        >>  118 END_FOR
+            120 SWAP                     2
+            122 STORE_FAST               1 (key)
+            124 RETURN_VALUE
+        >>  126 SWAP                     2
+            128 POP_TOP
+            130 SWAP                     2
+            132 STORE_FAST               1 (key)
+            134 RERAISE                  0
+ExceptionTable:
+  58 to 100 -> 126 [2]
+  104 to 118 -> 126 [2]
+
+Disassembly of <code object sentence at 0x000001EFB8A965B0, file "modmaker\discord_signin.py", line 83>:
+              0 MAKE_CELL                0 (text)
+
+ 83           2 RESUME                   0
+
+ 86           4 LOAD_GLOBAL              1 (NULL + isinstance)
+             14 LOAD_DEREF               0 (text)
+             16 LOAD_GLOBAL              2 (str)
+             26 CALL                     2
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+
+ 87          36 RETURN_CONST             1 ('')
+
+ 88     >>   38 LOAD_DEREF               0 (text)
+             40 LOAD_ATTR                5 (NULL|self + strip)
+             60 CALL                     0
+             68 STORE_DEREF              0 (text)
+
+ 89          70 LOAD_DEREF               0 (text)
+             72 POP_JUMP_IF_FALSE       22 (to 118)
+             74 LOAD_CONST               2 (' ')
+             76 LOAD_DEREF               0 (text)
+             78 CONTAINS_OP              1
+             80 POP_JUMP_IF_TRUE        18 (to 118)
+             82 LOAD_GLOBAL              7 (NULL + len)
+             92 LOAD_DEREF               0 (text)
+             94 CALL                     1
+            102 LOAD_GLOBAL              8 (SENTENCE_MAX)
+            112 COMPARE_OP              68 (>)
+            116 POP_JUMP_IF_FALSE        1 (to 120)
+
+ 90     >>  118 RETURN_CONST             1 ('')
+
+ 91     >>  120 LOAD_GLOBAL             11 (NULL + any)
+            130 LOAD_CLOSURE             0 (text)
+            132 BUILD_TUPLE              1
+            134 LOAD_CONST               3 (<code object <genexpr> at 0x000001EFB8C39F20, file "modmaker\discord_signin.py", line 91>)
+            136 MAKE_FUNCTION            8 (closure)
+            138 LOAD_CONST               4 ('<>\r\n\t')
+            140 GET_ITER
+            142 CALL                     0
+            150 CALL                     1
+            158 POP_JUMP_IF_TRUE        18 (to 196)
+            160 LOAD_GLOBAL             11 (NULL + any)
+            170 LOAD_CONST               5 (<code object <genexpr> at 0x000001EFB8C59930, file "modmaker\discord_signin.py", line 91>)
+            172 MAKE_FUNCTION            0
+            174 LOAD_DEREF               0 (text)
+            176 GET_ITER
+            178 CALL                     0
+            186 CALL                     1
+            194 POP_JUMP_IF_FALSE        1 (to 198)
+
+ 92     >>  196 RETURN_CONST             1 ('')
+
+ 93     >>  198 LOAD_DEREF               0 (text)
+            200 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C39F20, file "modmaker\discord_signin.py", line 91>:
+              0 COPY_FREE_VARS           1
+
+ 91           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                 8 (to 30)
+             14 STORE_FAST               1 (ch)
+             16 LOAD_FAST                1 (ch)
+             18 LOAD_DEREF               2 (text)
+             20 CONTAINS_OP              0
+             22 YIELD_VALUE              1
+             24 RESUME                   1
+             26 POP_TOP
+             28 JUMP_BACKWARD           10 (to 10)
+        >>   30 END_FOR
+             32 RETURN_CONST             0 (None)
+        >>   34 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             36 RERAISE                  1
+ExceptionTable:
+  6 to 32 -> 34 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C59930, file "modmaker\discord_signin.py", line 91>:
+ 91           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                18 (to 48)
+             12 STORE_FAST               1 (ch)
+             14 LOAD_GLOBAL              1 (NULL + ord)
+             24 LOAD_FAST                1 (ch)
+             26 CALL                     1
+             34 LOAD_CONST               0 (32)
+             36 COMPARE_OP               2 (<)
+             40 YIELD_VALUE              1
+             42 RESUME                   1
+             44 POP_TOP
+             46 JUMP_BACKWARD           20 (to 8)
+        >>   48 END_FOR
+             50 RETURN_CONST             1 (None)
+        >>   52 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             54 RERAISE                  1
+ExceptionTable:
+  4 to 50 -> 52 [0] lasti
+
+Disassembly of <code object remember at 0x000001EFB89BC540, file "modmaker\discord_signin.py", line 96>:
+ 96           0 RESUME                   0
+
+ 99           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (result)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE      150 (to 334)
+             34 LOAD_GLOBAL              1 (NULL + isinstance)
+             44 LOAD_FAST                1 (seen)
+             46 LOAD_GLOBAL              2 (dict)
+             56 CALL                     2
+             64 POP_JUMP_IF_FALSE      134 (to 334)
+
+100          66 LOAD_GLOBAL              5 (NULL + str)
+             76 LOAD_FAST                0 (result)
+             78 LOAD_ATTR                7 (NULL|self + get)
+             98 LOAD_CONST               1 ('code')
+            100 CALL                     1
+            108 COPY                     1
+            110 POP_JUMP_IF_TRUE        21 (to 154)
+            112 POP_TOP
+            114 LOAD_FAST                0 (result)
+            116 LOAD_ATTR                7 (NULL|self + get)
+            136 LOAD_CONST               2 ('error')
+            138 CALL                     1
+            146 COPY                     1
+            148 POP_JUMP_IF_TRUE         2 (to 154)
+            150 POP_TOP
+            152 LOAD_CONST               3 ('')
+        >>  154 CALL                     1
+            162 STORE_FAST               2 (code)
+
+101         164 LOAD_FAST                0 (result)
+            166 LOAD_ATTR                7 (NULL|self + get)
+            186 LOAD_CONST               4 ('ok')
+            188 CALL                     1
+            196 LOAD_CONST               5 (True)
+            198 IS_OP                    1
+            200 POP_JUMP_IF_FALSE       66 (to 334)
+            202 LOAD_FAST                2 (code)
+            204 LOAD_GLOBAL              8 (NO_ACCOUNT_CODE)
+            214 COMPARE_OP              40 (==)
+            218 POP_JUMP_IF_FALSE       57 (to 334)
+
+102         220 LOAD_GLOBAL             11 (NULL + sentence)
+            230 LOAD_FAST                0 (result)
+            232 LOAD_ATTR                7 (NULL|self + get)
+            252 LOAD_CONST               6 ('message')
+            254 CALL                     1
+            262 CALL                     1
+            270 COPY                     1
+            272 POP_JUMP_IF_TRUE        26 (to 326)
+            274 POP_TOP
+            276 LOAD_GLOBAL             11 (NULL + sentence)
+            286 LOAD_FAST                0 (result)
+            288 LOAD_ATTR                7 (NULL|self + get)
+            308 LOAD_CONST               2 ('error')
+            310 CALL                     1
+            318 CALL                     1
+        >>  326 LOAD_FAST                1 (seen)
+            328 LOAD_CONST               7 ('sentence')
+            330 STORE_SUBSCR
+
+103     >>  334 LOAD_FAST                0 (result)
+            336 RETURN_VALUE
+
+Disassembly of <code object not_linked at 0x000001EFB8C3E010, file "modmaker\discord_signin.py", line 106>:
+106           0 RESUME                   0
+
+109           2 LOAD_CONST               1 (False)
+              4 LOAD_GLOBAL              0 (NO_ACCOUNT_CODE)
+             14 LOAD_GLOBAL              2 (NOT_LINKED_REASON)
+
+110          24 LOAD_GLOBAL              5 (NULL + sentence)
+             34 LOAD_FAST                0 (text)
+             36 CALL                     1
+             44 COPY                     1
+             46 POP_JUMP_IF_TRUE         6 (to 60)
+             48 POP_TOP
+             50 LOAD_GLOBAL              6 (NOT_LINKED)
+        >>   60 LOAD_CONST               2 (True)
+
+109          62 LOAD_CONST               3 (('ok', 'code', 'reason', 'error', 'emailFirst'))
+             64 BUILD_CONST_KEY_MAP      5
+             66 RETURN_VALUE
+
+Disassembly of <code object answer at 0x000001EFB8A32E70, file "modmaker\discord_signin.py", line 113>:
+113           0 RESUME                   0
+
+121           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (got)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_TRUE         2 (to 38)
+
+122          34 LOAD_FAST                0 (got)
+             36 RETURN_VALUE
+
+123     >>   38 LOAD_FAST                0 (got)
+             40 LOAD_ATTR                5 (NULL|self + get)
+             60 LOAD_CONST               1 ('linkOffer')
+             62 CALL                     1
+             70 POP_JUMP_IF_FALSE       10 (to 92)
+
+124          72 LOAD_GLOBAL              7 (NULL + not_linked)
+             82 CALL                     0
+             90 RETURN_VALUE
+
+125     >>   92 LOAD_FAST                0 (got)
+             94 LOAD_ATTR                5 (NULL|self + get)
+            114 LOAD_CONST               2 ('ok')
+            116 CALL                     1
+            124 LOAD_CONST               3 (True)
+            126 IS_OP                    0
+            128 POP_JUMP_IF_FALSE       99 (to 328)
+
+126         130 LOAD_FAST                0 (got)
+            132 LOAD_ATTR                5 (NULL|self + get)
+            152 LOAD_CONST               4 ('created')
+            154 CALL                     1
+            162 LOAD_CONST               3 (True)
+            164 IS_OP                    0
+            166 POP_JUMP_IF_FALSE       78 (to 324)
+
+127         168 LOAD_FAST                0 (got)
+            170 LOAD_ATTR                5 (NULL|self + get)
+            190 LOAD_CONST               5 ('session')
+            192 CALL                     1
+            200 STORE_FAST               3 (token)
+
+128         202 LOAD_FAST                1 (end_session)
+            204 POP_JUMP_IF_NONE        49 (to 304)
+            206 LOAD_GLOBAL              1 (NULL + isinstance)
+            216 LOAD_FAST                3 (token)
+            218 LOAD_GLOBAL              8 (str)
+            228 CALL                     2
+            236 POP_JUMP_IF_FALSE       33 (to 304)
+            238 LOAD_GLOBAL             11 (NULL + len)
+            248 LOAD_FAST                3 (token)
+            250 CALL                     1
+            258 LOAD_CONST               7 (64)
+            260 COMPARE_OP              40 (==)
+            264 POP_JUMP_IF_FALSE       19 (to 304)
+
+129         266 NOP
+
+130         268 PUSH_NULL
+            270 LOAD_FAST                1 (end_session)
+            272 LOAD_FAST                3 (token)
+            274 CALL                     1
+            282 POP_TOP
+
+133         284 LOAD_GLOBAL              7 (NULL + not_linked)
+            294 CALL                     0
+            302 RETURN_VALUE
+        >>  304 LOAD_GLOBAL              7 (NULL + not_linked)
+            314 CALL                     0
+            322 RETURN_VALUE
+
+134     >>  324 LOAD_FAST                0 (got)
+            326 RETURN_VALUE
+
+135     >>  328 LOAD_GLOBAL              9 (NULL + str)
+            338 LOAD_FAST                0 (got)
+            340 LOAD_ATTR                5 (NULL|self + get)
+            360 LOAD_CONST               8 ('code')
+            362 CALL                     1
+            370 COPY                     1
+            372 POP_JUMP_IF_TRUE         2 (to 378)
+            374 POP_TOP
+            376 LOAD_CONST               9 ('')
+        >>  378 CALL                     1
+            386 LOAD_GLOBAL             14 (NO_ACCOUNT_CODE)
+            396 COMPARE_OP              40 (==)
+            400 POP_JUMP_IF_FALSE       48 (to 498)
+
+136         402 LOAD_GLOBAL              7 (NULL + not_linked)
+            412 LOAD_GLOBAL              1 (NULL + isinstance)
+            422 LOAD_FAST                2 (seen)
+            424 LOAD_GLOBAL              2 (dict)
+            434 CALL                     2
+            442 POP_JUMP_IF_FALSE       21 (to 486)
+            444 LOAD_FAST                2 (seen)
+            446 LOAD_ATTR                5 (NULL|self + get)
+            466 LOAD_CONST              10 ('sentence')
+            468 CALL                     1
+            476 CALL                     1
+            484 RETURN_VALUE
+        >>  486 LOAD_CONST               6 (None)
+            488 CALL                     1
+            496 RETURN_VALUE
+
+137     >>  498 LOAD_FAST                0 (got)
+            500 RETURN_VALUE
+        >>  502 PUSH_EXC_INFO
+
+131         504 LOAD_GLOBAL             12 (Exception)
+            514 CHECK_EXC_MATCH
+            516 POP_JUMP_IF_FALSE       12 (to 542)
+            518 POP_TOP
+
+132         520 POP_EXCEPT
+
+133         522 LOAD_GLOBAL              7 (NULL + not_linked)
+            532 CALL                     0
+            540 RETURN_VALUE
+
+131     >>  542 RERAISE                  0
+        >>  544 COPY                     3
+            546 POP_EXCEPT
+            548 RERAISE                  1
+ExceptionTable:
+  268 to 282 -> 502 [0]
+  502 to 518 -> 544 [1] lasti
+  542 to 542 -> 544 [1] lasti
+
+Disassembly of <code object page_answer at 0x000001EFB8C5C310, file "modmaker\discord_signin.py", line 140>:
+140           0 RESUME                   0
+
+143           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (out)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE       69 (to 172)
+             34 LOAD_FAST                0 (out)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_CONST               1 ('ok')
+             58 CALL                     1
+             66 LOAD_CONST               2 (False)
+             68 IS_OP                    0
+             70 POP_JUMP_IF_FALSE       50 (to 172)
+             72 LOAD_FAST                0 (out)
+             74 LOAD_ATTR                5 (NULL|self + get)
+             94 LOAD_CONST               3 ('code')
+             96 CALL                     1
+            104 LOAD_GLOBAL              6 (NO_ACCOUNT_CODE)
+            114 COMPARE_OP              40 (==)
+            118 POP_JUMP_IF_FALSE       26 (to 172)
+
+144         120 LOAD_GLOBAL              9 (NULL + not_linked)
+            130 LOAD_FAST                0 (out)
+            132 LOAD_ATTR                5 (NULL|self + get)
+            152 LOAD_CONST               4 ('error')
+            154 CALL                     1
+            162 CALL                     1
+            170 RETURN_VALUE
+
+145     >>  172 LOAD_FAST                0 (out)
+            174 RETURN_VALUE
+
+Disassembly of <code object flow_view at 0x000001EFB8C2B6A0, file "modmaker\discord_signin.py", line 148>:
+148           0 RESUME                   0
+
+150           2 LOAD_CONST               1 ('discordOnly')
+              4 LOAD_CONST               2 (True)
+              6 BUILD_MAP                1
+              8 RETURN_VALUE
+
+Disassembly of <code object needs_discord at 0x000001EFB8BFCEA0, file "modmaker\discord_signin.py", line 153>:
+153           0 RESUME                   0
+
+155           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (account)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 COPY                     1
+             34 POP_JUMP_IF_FALSE       46 (to 128)
+             36 POP_TOP
+             38 LOAD_GLOBAL              5 (NULL + bool)
+             48 LOAD_FAST                0 (account)
+             50 LOAD_ATTR                7 (NULL|self + get)
+             70 LOAD_CONST               1 ('signedIn')
+             72 CALL                     1
+             80 CALL                     1
+             88 COPY                     1
+             90 POP_JUMP_IF_FALSE       18 (to 128)
+             92 POP_TOP
+             94 LOAD_FAST                0 (account)
+             96 LOAD_ATTR                7 (NULL|self + get)
+            116 LOAD_CONST               2 ('discordLinked')
+            118 CALL                     1
+            126 UNARY_NOT
+        >>  128 RETURN_VALUE
+
+======================================================================
+NESTED: enabled
+======================================================================
+ 53           0 RESUME                   0
+
+ 55           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (config)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE       17 (to 68)
+             34 LOAD_FAST                0 (config)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_CONST               1 ('accounts')
+             58 CALL                     1
+             66 JUMP_FORWARD             1 (to 70)
+        >>   68 LOAD_CONST               2 (None)
+        >>   70 STORE_FAST               1 (accounts)
+
+ 56          72 LOAD_GLOBAL              1 (NULL + isinstance)
+             82 LOAD_FAST                1 (accounts)
+             84 LOAD_GLOBAL              2 (dict)
+             94 CALL                     2
+            102 COPY                     1
+            104 POP_JUMP_IF_FALSE       23 (to 152)
+            106 POP_TOP
+            108 LOAD_FAST                1 (accounts)
+            110 LOAD_ATTR                5 (NULL|self + get)
+            130 LOAD_GLOBAL              6 (FLAG)
+            140 CALL                     1
+            148 LOAD_CONST               3 (True)
+            150 IS_OP                    0
+        >>  152 RETURN_VALUE
+
+======================================================================
+NESTED: signin_url
+======================================================================
+ 59           0 RESUME                   0
+
+ 63           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (accounts)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        2 (to 38)
+             34 LOAD_FAST                0 (accounts)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 BUILD_MAP                0
+        >>   40 STORE_FAST               0 (accounts)
+
+ 64          42 LOAD_GLOBAL              5 (NULL + str)
+             52 LOAD_FAST                0 (accounts)
+             54 LOAD_ATTR                7 (NULL|self + get)
+             74 LOAD_GLOBAL              8 (URL_KEY)
+             84 CALL                     1
+             92 COPY                     1
+             94 POP_JUMP_IF_TRUE         2 (to 100)
+             96 POP_TOP
+             98 LOAD_CONST               1 ('')
+        >>  100 CALL                     1
+            108 LOAD_ATTR               11 (NULL|self + strip)
+            128 CALL                     0
+            136 STORE_FAST               1 (url)
+
+ 65         138 LOAD_FAST                1 (url)
+            140 LOAD_ATTR               13 (NULL|self + startswith)
+            160 LOAD_CONST               2 ('https://')
+            162 CALL                     1
+            170 POP_JUMP_IF_FALSE       41 (to 254)
+            172 LOAD_FAST                1 (url)
+            174 LOAD_ATTR               15 (NULL|self + rstrip)
+            194 LOAD_CONST               3 ('/')
+            196 CALL                     1
+            204 LOAD_ATTR               17 (NULL|self + endswith)
+            224 LOAD_CONST               3 ('/')
+            226 LOAD_GLOBAL             18 (OLD_ROUTE)
+            236 BINARY_OP                0 (+)
+            240 CALL                     1
+            248 POP_JUMP_IF_TRUE         2 (to 254)
+
+ 66         250 LOAD_FAST                1 (url)
+            252 RETURN_VALUE
+
+ 67     >>  254 LOAD_GLOBAL              5 (NULL + str)
+            264 LOAD_FAST                0 (accounts)
+            266 LOAD_ATTR                7 (NULL|self + get)
+            286 LOAD_CONST               4 ('appSessionUrl')
+            288 CALL                     1
+            296 COPY                     1
+            298 POP_JUMP_IF_TRUE         2 (to 304)
+            300 POP_TOP
+            302 LOAD_CONST               1 ('')
+        >>  304 CALL                     1
+            312 LOAD_ATTR               11 (NULL|self + strip)
+            332 CALL                     0
+            340 STORE_FAST               2 (base)
+
+ 68         342 LOAD_FAST                2 (base)
+            344 LOAD_ATTR               13 (NULL|self + startswith)
+            364 LOAD_CONST               2 ('https://')
+            366 CALL                     1
+            374 POP_JUMP_IF_FALSE       50 (to 476)
+            376 LOAD_FAST                2 (base)
+            378 LOAD_ATTR               17 (NULL|self + endswith)
+            398 LOAD_CONST               3 ('/')
+            400 LOAD_GLOBAL             18 (OLD_ROUTE)
+            410 BINARY_OP                0 (+)
+            414 CALL                     1
+            422 POP_JUMP_IF_FALSE       26 (to 476)
+
+ 69         424 LOAD_FAST                2 (base)
+            426 LOAD_CONST               5 (None)
+            428 LOAD_GLOBAL             21 (NULL + len)
+            438 LOAD_GLOBAL             18 (OLD_ROUTE)
+            448 CALL                     1
+            456 UNARY_NEGATIVE
+            458 BINARY_SLICE
+            460 LOAD_GLOBAL             22 (NEW_ROUTE)
+            470 BINARY_OP                0 (+)
+            474 RETURN_VALUE
+
+ 70     >>  476 LOAD_GLOBAL             24 (DEFAULT_URL)
+            486 RETURN_VALUE
+
+======================================================================
+NESTED: is_signin
+======================================================================
+ 73           0 RESUME                   0
+
+ 74           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (mode)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_GLOBAL              2 (SIGNIN_MODES)
+             40 CONTAINS_OP              0
+             42 RETURN_VALUE
+
+======================================================================
+NESTED: strict_extra
+======================================================================
+ 77           0 RESUME                   0
+
+ 79           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (extra)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        2 (to 38)
+             34 LOAD_FAST                0 (extra)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 BUILD_MAP                0
+        >>   40 STORE_FAST               0 (extra)
+
+ 80          42 LOAD_GLOBAL              4 (STRICT_FIELDS)
+             52 GET_ITER
+             54 LOAD_FAST_AND_CLEAR      1 (key)
+             56 SWAP                     2
+             58 BUILD_MAP                0
+             60 SWAP                     2
+        >>   62 FOR_ITER                26 (to 118)
+             66 STORE_FAST               1 (key)
+             68 LOAD_FAST                0 (extra)
+             70 LOAD_ATTR                7 (NULL|self + get)
+             90 LOAD_FAST                1 (key)
+             92 CALL                     1
+            100 POP_JUMP_IF_TRUE         1 (to 104)
+            102 JUMP_BACKWARD           21 (to 62)
+        >>  104 LOAD_FAST                1 (key)
+            106 LOAD_FAST                0 (extra)
+            108 LOAD_FAST                1 (key)
+            110 BINARY_SUBSCR
+            114 MAP_ADD                  2
+            116 JUMP_BACKWARD           28 (to 62)
+        >>  118 END_FOR
+            120 SWAP                     2
+            122 STORE_FAST               1 (key)
+            124 RETURN_VALUE
+        >>  126 SWAP                     2
+            128 POP_TOP
+            130 SWAP                     2
+            132 STORE_FAST               1 (key)
+            134 RERAISE                  0
+ExceptionTable:
+  58 to 100 -> 126 [2]
+  104 to 118 -> 126 [2]
+
+======================================================================
+NESTED: sentence
+======================================================================
+              0 MAKE_CELL                0 (text)
+
+ 83           2 RESUME                   0
+
+ 86           4 LOAD_GLOBAL              1 (NULL + isinstance)
+             14 LOAD_DEREF               0 (text)
+             16 LOAD_GLOBAL              2 (str)
+             26 CALL                     2
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+
+ 87          36 RETURN_CONST             1 ('')
+
+ 88     >>   38 LOAD_DEREF               0 (text)
+             40 LOAD_ATTR                5 (NULL|self + strip)
+             60 CALL                     0
+             68 STORE_DEREF              0 (text)
+
+ 89          70 LOAD_DEREF               0 (text)
+             72 POP_JUMP_IF_FALSE       22 (to 118)
+             74 LOAD_CONST               2 (' ')
+             76 LOAD_DEREF               0 (text)
+             78 CONTAINS_OP              1
+             80 POP_JUMP_IF_TRUE        18 (to 118)
+             82 LOAD_GLOBAL              7 (NULL + len)
+             92 LOAD_DEREF               0 (text)
+             94 CALL                     1
+            102 LOAD_GLOBAL              8 (SENTENCE_MAX)
+            112 COMPARE_OP              68 (>)
+            116 POP_JUMP_IF_FALSE        1 (to 120)
+
+ 90     >>  118 RETURN_CONST             1 ('')
+
+ 91     >>  120 LOAD_GLOBAL             11 (NULL + any)
+            130 LOAD_CLOSURE             0 (text)
+            132 BUILD_TUPLE              1
+            134 LOAD_CONST               3 (<code object <genexpr> at 0x000001EFB8C39F20, file "modmaker\discord_signin.py", line 91>)
+            136 MAKE_FUNCTION            8 (closure)
+            138 LOAD_CONST               4 ('<>\r\n\t')
+            140 GET_ITER
+            142 CALL                     0
+            150 CALL                     1
+            158 POP_JUMP_IF_TRUE        18 (to 196)
+            160 LOAD_GLOBAL             11 (NULL + any)
+            170 LOAD_CONST               5 (<code object <genexpr> at 0x000001EFB8C59930, file "modmaker\discord_signin.py", line 91>)
+            172 MAKE_FUNCTION            0
+            174 LOAD_DEREF               0 (text)
+            176 GET_ITER
+            178 CALL                     0
+            186 CALL                     1
+            194 POP_JUMP_IF_FALSE        1 (to 198)
+
+ 92     >>  196 RETURN_CONST             1 ('')
+
+ 93     >>  198 LOAD_DEREF               0 (text)
+            200 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C39F20, file "modmaker\discord_signin.py", line 91>:
+              0 COPY_FREE_VARS           1
+
+ 91           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                 8 (to 30)
+             14 STORE_FAST               1 (ch)
+             16 LOAD_FAST                1 (ch)
+             18 LOAD_DEREF               2 (text)
+             20 CONTAINS_OP              0
+             22 YIELD_VALUE              1
+             24 RESUME                   1
+             26 POP_TOP
+             28 JUMP_BACKWARD           10 (to 10)
+        >>   30 END_FOR
+             32 RETURN_CONST             0 (None)
+        >>   34 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             36 RERAISE                  1
+ExceptionTable:
+  6 to 32 -> 34 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C59930, file "modmaker\discord_signin.py", line 91>:
+ 91           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                18 (to 48)
+             12 STORE_FAST               1 (ch)
+             14 LOAD_GLOBAL              1 (NULL + ord)
+             24 LOAD_FAST                1 (ch)
+             26 CALL                     1
+             34 LOAD_CONST               0 (32)
+             36 COMPARE_OP               2 (<)
+             40 YIELD_VALUE              1
+             42 RESUME                   1
+             44 POP_TOP
+             46 JUMP_BACKWARD           20 (to 8)
+        >>   48 END_FOR
+             50 RETURN_CONST             1 (None)
+        >>   52 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             54 RERAISE                  1
+ExceptionTable:
+  4 to 50 -> 52 [0] lasti
+
+======================================================================
+NESTED: sentence.sentence.<locals>.<genexpr>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+ 91           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                 8 (to 30)
+             14 STORE_FAST               1 (ch)
+             16 LOAD_FAST                1 (ch)
+             18 LOAD_DEREF               2 (text)
+             20 CONTAINS_OP              0
+             22 YIELD_VALUE              1
+             24 RESUME                   1
+             26 POP_TOP
+             28 JUMP_BACKWARD           10 (to 10)
+        >>   30 END_FOR
+             32 RETURN_CONST             0 (None)
+        >>   34 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             36 RERAISE                  1
+ExceptionTable:
+  6 to 32 -> 34 [0] lasti
+
+======================================================================
+NESTED: sentence.sentence.<locals>.<genexpr>
+======================================================================
+ 91           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                18 (to 48)
+             12 STORE_FAST               1 (ch)
+             14 LOAD_GLOBAL              1 (NULL + ord)
+             24 LOAD_FAST                1 (ch)
+             26 CALL                     1
+             34 LOAD_CONST               0 (32)
+             36 COMPARE_OP               2 (<)
+             40 YIELD_VALUE              1
+             42 RESUME                   1
+             44 POP_TOP
+             46 JUMP_BACKWARD           20 (to 8)
+        >>   48 END_FOR
+             50 RETURN_CONST             1 (None)
+        >>   52 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             54 RERAISE                  1
+ExceptionTable:
+  4 to 50 -> 52 [0] lasti
+
+======================================================================
+NESTED: remember
+======================================================================
+ 96           0 RESUME                   0
+
+ 99           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (result)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE      150 (to 334)
+             34 LOAD_GLOBAL              1 (NULL + isinstance)
+             44 LOAD_FAST                1 (seen)
+             46 LOAD_GLOBAL              2 (dict)
+             56 CALL                     2
+             64 POP_JUMP_IF_FALSE      134 (to 334)
+
+100          66 LOAD_GLOBAL              5 (NULL + str)
+             76 LOAD_FAST                0 (result)
+             78 LOAD_ATTR                7 (NULL|self + get)
+             98 LOAD_CONST               1 ('code')
+            100 CALL                     1
+            108 COPY                     1
+            110 POP_JUMP_IF_TRUE        21 (to 154)
+            112 POP_TOP
+            114 LOAD_FAST                0 (result)
+            116 LOAD_ATTR                7 (NULL|self + get)
+            136 LOAD_CONST               2 ('error')
+            138 CALL                     1
+            146 COPY                     1
+            148 POP_JUMP_IF_TRUE         2 (to 154)
+            150 POP_TOP
+            152 LOAD_CONST               3 ('')
+        >>  154 CALL                     1
+            162 STORE_FAST               2 (code)
+
+101         164 LOAD_FAST                0 (result)
+            166 LOAD_ATTR                7 (NULL|self + get)
+            186 LOAD_CONST               4 ('ok')
+            188 CALL                     1
+            196 LOAD_CONST               5 (True)
+            198 IS_OP                    1
+            200 POP_JUMP_IF_FALSE       66 (to 334)
+            202 LOAD_FAST                2 (code)
+            204 LOAD_GLOBAL              8 (NO_ACCOUNT_CODE)
+            214 COMPARE_OP              40 (==)
+            218 POP_JUMP_IF_FALSE       57 (to 334)
+
+102         220 LOAD_GLOBAL             11 (NULL + sentence)
+            230 LOAD_FAST                0 (result)
+            232 LOAD_ATTR                7 (NULL|self + get)
+            252 LOAD_CONST               6 ('message')
+            254 CALL                     1
+            262 CALL                     1
+            270 COPY                     1
+            272 POP_JUMP_IF_TRUE        26 (to 326)
+            274 POP_TOP
+            276 LOAD_GLOBAL             11 (NULL + sentence)
+            286 LOAD_FAST                0 (result)
+            288 LOAD_ATTR                7 (NULL|self + get)
+            308 LOAD_CONST               2 ('error')
+            310 CALL                     1
+            318 CALL                     1
+        >>  326 LOAD_FAST                1 (seen)
+            328 LOAD_CONST               7 ('sentence')
+            330 STORE_SUBSCR
+
+103     >>  334 LOAD_FAST                0 (result)
+            336 RETURN_VALUE
+
+======================================================================
+NESTED: not_linked
+======================================================================
+106           0 RESUME                   0
+
+109           2 LOAD_CONST               1 (False)
+              4 LOAD_GLOBAL              0 (NO_ACCOUNT_CODE)
+             14 LOAD_GLOBAL              2 (NOT_LINKED_REASON)
+
+110          24 LOAD_GLOBAL              5 (NULL + sentence)
+             34 LOAD_FAST                0 (text)
+             36 CALL                     1
+             44 COPY                     1
+             46 POP_JUMP_IF_TRUE         6 (to 60)
+             48 POP_TOP
+             50 LOAD_GLOBAL              6 (NOT_LINKED)
+        >>   60 LOAD_CONST               2 (True)
+
+109          62 LOAD_CONST               3 (('ok', 'code', 'reason', 'error', 'emailFirst'))
+             64 BUILD_CONST_KEY_MAP      5
+             66 RETURN_VALUE
+
+======================================================================
+NESTED: answer
+======================================================================
+113           0 RESUME                   0
+
+121           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (got)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_TRUE         2 (to 38)
+
+122          34 LOAD_FAST                0 (got)
+             36 RETURN_VALUE
+
+123     >>   38 LOAD_FAST                0 (got)
+             40 LOAD_ATTR                5 (NULL|self + get)
+             60 LOAD_CONST               1 ('linkOffer')
+             62 CALL                     1
+             70 POP_JUMP_IF_FALSE       10 (to 92)
+
+124          72 LOAD_GLOBAL              7 (NULL + not_linked)
+             82 CALL                     0
+             90 RETURN_VALUE
+
+125     >>   92 LOAD_FAST                0 (got)
+             94 LOAD_ATTR                5 (NULL|self + get)
+            114 LOAD_CONST               2 ('ok')
+            116 CALL                     1
+            124 LOAD_CONST               3 (True)
+            126 IS_OP                    0
+            128 POP_JUMP_IF_FALSE       99 (to 328)
+
+126         130 LOAD_FAST                0 (got)
+            132 LOAD_ATTR                5 (NULL|self + get)
+            152 LOAD_CONST               4 ('created')
+            154 CALL                     1
+            162 LOAD_CONST               3 (True)
+            164 IS_OP                    0
+            166 POP_JUMP_IF_FALSE       78 (to 324)
+
+127         168 LOAD_FAST                0 (got)
+            170 LOAD_ATTR                5 (NULL|self + get)
+            190 LOAD_CONST               5 ('session')
+            192 CALL                     1
+            200 STORE_FAST               3 (token)
+
+128         202 LOAD_FAST                1 (end_session)
+            204 POP_JUMP_IF_NONE        49 (to 304)
+            206 LOAD_GLOBAL              1 (NULL + isinstance)
+            216 LOAD_FAST                3 (token)
+            218 LOAD_GLOBAL              8 (str)
+            228 CALL                     2
+            236 POP_JUMP_IF_FALSE       33 (to 304)
+            238 LOAD_GLOBAL             11 (NULL + len)
+            248 LOAD_FAST                3 (token)
+            250 CALL                     1
+            258 LOAD_CONST               7 (64)
+            260 COMPARE_OP              40 (==)
+            264 POP_JUMP_IF_FALSE       19 (to 304)
+
+129         266 NOP
+
+130         268 PUSH_NULL
+            270 LOAD_FAST                1 (end_session)
+            272 LOAD_FAST                3 (token)
+            274 CALL                     1
+            282 POP_TOP
+
+133         284 LOAD_GLOBAL              7 (NULL + not_linked)
+            294 CALL                     0
+            302 RETURN_VALUE
+        >>  304 LOAD_GLOBAL              7 (NULL + not_linked)
+            314 CALL                     0
+            322 RETURN_VALUE
+
+134     >>  324 LOAD_FAST                0 (got)
+            326 RETURN_VALUE
+
+135     >>  328 LOAD_GLOBAL              9 (NULL + str)
+            338 LOAD_FAST                0 (got)
+            340 LOAD_ATTR                5 (NULL|self + get)
+            360 LOAD_CONST               8 ('code')
+            362 CALL                     1
+            370 COPY                     1
+            372 POP_JUMP_IF_TRUE         2 (to 378)
+            374 POP_TOP
+            376 LOAD_CONST               9 ('')
+        >>  378 CALL                     1
+            386 LOAD_GLOBAL             14 (NO_ACCOUNT_CODE)
+            396 COMPARE_OP              40 (==)
+            400 POP_JUMP_IF_FALSE       48 (to 498)
+
+136         402 LOAD_GLOBAL              7 (NULL + not_linked)
+            412 LOAD_GLOBAL              1 (NULL + isinstance)
+            422 LOAD_FAST                2 (seen)
+            424 LOAD_GLOBAL              2 (dict)
+            434 CALL                     2
+            442 POP_JUMP_IF_FALSE       21 (to 486)
+            444 LOAD_FAST                2 (seen)
+            446 LOAD_ATTR                5 (NULL|self + get)
+            466 LOAD_CONST              10 ('sentence')
+            468 CALL                     1
+            476 CALL                     1
+            484 RETURN_VALUE
+        >>  486 LOAD_CONST               6 (None)
+            488 CALL                     1
+            496 RETURN_VALUE
+
+137     >>  498 LOAD_FAST                0 (got)
+            500 RETURN_VALUE
+        >>  502 PUSH_EXC_INFO
+
+131         504 LOAD_GLOBAL             12 (Exception)
+            514 CHECK_EXC_MATCH
+            516 POP_JUMP_IF_FALSE       12 (to 542)
+            518 POP_TOP
+
+132         520 POP_EXCEPT
+
+133         522 LOAD_GLOBAL              7 (NULL + not_linked)
+            532 CALL                     0
+            540 RETURN_VALUE
+
+131     >>  542 RERAISE                  0
+        >>  544 COPY                     3
+            546 POP_EXCEPT
+            548 RERAISE                  1
+ExceptionTable:
+  268 to 282 -> 502 [0]
+  502 to 518 -> 544 [1] lasti
+  542 to 542 -> 544 [1] lasti
+
+======================================================================
+NESTED: page_answer
+======================================================================
+140           0 RESUME                   0
+
+143           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (out)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE       69 (to 172)
+             34 LOAD_FAST                0 (out)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_CONST               1 ('ok')
+             58 CALL                     1
+             66 LOAD_CONST               2 (False)
+             68 IS_OP                    0
+             70 POP_JUMP_IF_FALSE       50 (to 172)
+             72 LOAD_FAST                0 (out)
+             74 LOAD_ATTR                5 (NULL|self + get)
+             94 LOAD_CONST               3 ('code')
+             96 CALL                     1
+            104 LOAD_GLOBAL              6 (NO_ACCOUNT_CODE)
+            114 COMPARE_OP              40 (==)
+            118 POP_JUMP_IF_FALSE       26 (to 172)
+
+144         120 LOAD_GLOBAL              9 (NULL + not_linked)
+            130 LOAD_FAST                0 (out)
+            132 LOAD_ATTR                5 (NULL|self + get)
+            152 LOAD_CONST               4 ('error')
+            154 CALL                     1
+            162 CALL                     1
+            170 RETURN_VALUE
+
+145     >>  172 LOAD_FAST                0 (out)
+            174 RETURN_VALUE
+
+======================================================================
+NESTED: flow_view
+======================================================================
+148           0 RESUME                   0
+
+150           2 LOAD_CONST               1 ('discordOnly')
+              4 LOAD_CONST               2 (True)
+              6 BUILD_MAP                1
+              8 RETURN_VALUE
+
+======================================================================
+NESTED: needs_discord
+======================================================================
+153           0 RESUME                   0
+
+155           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (account)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 COPY                     1
+             34 POP_JUMP_IF_FALSE       46 (to 128)
+             36 POP_TOP
+             38 LOAD_GLOBAL              5 (NULL + bool)
+             48 LOAD_FAST                0 (account)
+             50 LOAD_ATTR                7 (NULL|self + get)
+             70 LOAD_CONST               1 ('signedIn')
+             72 CALL                     1
+             80 CALL                     1
+             88 COPY                     1
+             90 POP_JUMP_IF_FALSE       18 (to 128)
+             92 POP_TOP
+             94 LOAD_FAST                0 (account)
+             96 LOAD_ATTR                7 (NULL|self + get)
+            116 LOAD_CONST               2 ('discordLinked')
+            118 CALL                     1
+            126 UNARY_NOT
+        >>  128 RETURN_VALUE

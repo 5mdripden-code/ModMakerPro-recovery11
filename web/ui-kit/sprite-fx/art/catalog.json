@@ -1,0 +1,42 @@
+{
+ "note": "Built-in sprite animation sets: original ModMaker art (tools/sprite-art/art.mjs).",
+ "sets": [
+  {
+   "id": "fuzzy-crawler",
+   "label": "Fuzzy crawler",
+   "preset": "crawl",
+   "hint": "Two fuzzy critters scuttle in from behind and stop at the body.",
+   "frames": [
+    "f1.png",
+    "f2.png",
+    "f3.png"
+   ]
+  },
+  {
+   "id": "cymbal-monkey",
+   "label": "Cymbal monkey",
+   "preset": "flipbook",
+   "hint": "A wind-up toy monkey crashes its cymbals on the body.",
+   "frames": [
+    "f1.png",
+    "f2.png",
+    "f3.png",
+    "f4.png"
+   ]
+  },
+  {
+   "id": "dizzy-stars",
+   "label": "Dizzy stars",
+   "preset": "halo",
+   "hint": "A ring of stars circles above the head, like a knockout.",
+   "frames": [
+    "f1.png",
+    "f2.png",
+    "f3.png",
+    "f4.png",
+    "f5.png",
+    "f6.png"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1737 @@
+"""Account tab Discord: one-step Link Discord, Unlink Discord and Switch Discord (claude/181-account-discord).
+
+Jay's rules (Dec 19 2026), enforced by the Worker (workers-src/streamproofed-heartbeats/discord-link.js) and kept
+here on the app side:
+
+1. Unlink never signs anybody out. The app keeps its saved session token and its key exactly as they are; only the
+   "Discord linked" mark and the Discord picture change.
+2. When Discord is the account's only way in (no verified email), Unlink is not of"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Account tab Discord: one-step Link Discord, Unlink Discord and Switch Discord (claude/181-account-discord).\n\nJay\'s rules (Dec 19 2026), enforced by the Worker (workers-src/streamproofed-heartbeats/discord-link.js) and kept\nhere on the app side:\n\n1. Unlink never signs anybody out. The app keeps its saved session token and its key exactly as they are; only the\n   "Discord linked" mark and the Discord picture change.\n2. When Discord is the account\'s only way in (no verified email), Unlink is not offered as a plain button: the page\n   explains why and offers Switch Discord (swap to another Discord in one browser round trip) or Add your email.\n   The Worker refuses the unlink as well (409 discord_only_login), so an old page cannot lock anybody out.\n3. The Discord history stays on the server. Nothing here deletes or rewrites it.\n\nOne switch, off by default: product_config ``accounts.discordManage``. Off: Link Discord is exactly what it was\n(the accounts Worker\'s app-session link_only), and the Account tab shows no Unlink / Switch buttons.\nPure helpers only; the bridge (webbridge.py) does the network and the browser.\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 17           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 19          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('Any', 'Dict'))
+             22 IMPORT_NAME              3 (typing)
+             24 IMPORT_FROM              4 (Any)
+             26 STORE_NAME               4 (Any)
+             28 IMPORT_FROM              5 (Dict)
+             30 STORE_NAME               5 (Dict)
+             32 POP_TOP
+
+ 21          34 LOAD_CONST               4 ('discordManage')
+             36 STORE_NAME               6 (FLAG)
+
+ 22          38 LOAD_CONST               5 ('discord/status')
+             40 LOAD_CONST               6 ('discord/unlink')
+             42 LOAD_CONST               7 ('discord/link')
+             44 LOAD_CONST               8 ('discord/switch')
+             46 LOAD_CONST               9 (('status', 'unlink', 'link', 'switch'))
+             48 BUILD_CONST_KEY_MAP      4
+             50 STORE_NAME               7 (ROUTES)
+
+ 23          52 LOAD_CONST              10 (('link', 'switch'))
+             54 STORE_NAME               8 (MODES)
+
+ 25          56 BUILD_MAP                0
+
+ 26          58 LOAD_CONST              11 ('off')
+             60 LOAD_CONST              12 ("Changing your Discord isn't available yet.")
+
+ 25          62 MAP_ADD                  1
+
+ 27          64 LOAD_CONST              13 ('signin')
+             66 LOAD_CONST              14 ('Sign in again, then change your Discord.')
+
+ 25          68 MAP_ADD                  1
+
+ 28          70 LOAD_CONST              15 ('not_linked')
+             72 LOAD_CONST              16 ('This account has no Discord linked.')
+
+ 25          74 MAP_ADD                  1
+
+ 29          76 LOAD_CONST              17 ('only_login')
+             78 LOAD_CONST              18 ("Discord is the only way you sign in to this account, so it can't be unlinked yet. Switch to another Discord instead, or add and verify an email first so you can still sign in.")
+
+ 25          80 MAP_ADD                  1
+
+ 31          82 LOAD_CONST              19 ('only_login_pending')
+             84 LOAD_CONST              20 ('Discord is the only way you sign in to this account until your email is verified. Open the verify link we emailed you, or switch to another Discord instead.')
+
+ 25          86 MAP_ADD                  1
+
+ 33          88 LOAD_CONST              21 ('unlinked')
+             90 LOAD_CONST              22 ("Discord unlinked. You're still signed in, and your keys and PCs are unchanged.")
+
+ 25          92 MAP_ADD                  1
+
+ 34          94 LOAD_CONST              23 ('linked')
+             96 LOAD_CONST              24 ('Discord linked to your account.')
+
+ 25          98 MAP_ADD                  1
+
+ 35         100 LOAD_CONST              25 ('switched')
+            102 LOAD_CONST              26 ("Discord switched. You're still signed in, and your keys and PCs are unchanged.")
+
+ 25         104 MAP_ADD                  1
+
+ 36         106 LOAD_CONST              27 ('same')
+            108 LOAD_CONST              28 ('That Discord is already linked to your account.')
+
+ 25         110 MAP_ADD                  1
+
+ 37         112 LOAD_CONST              29 ('different')
+            114 LOAD_CONST              30 ('Your account already has a different Discord. Use Switch Discord to change it.')
+
+ 25         116 MAP_ADD                  1
+
+ 38         118 LOAD_CONST              31 ('other_account')
+            120 LOAD_CONST              32 ('This Discord is already linked to another StreamProofed account. Sign in to that account instead.')
+
+ 25         122 MAP_ADD                  1
+
+ 39         124 LOAD_CONST              33 ('used_elsewhere')
+            126 LOAD_CONST              34 ("This Discord was linked to another StreamProofed account before, so it can't be linked here. Contact support if this is your Discord.")
+
+ 25         128 MAP_ADD                  1
+
+ 41         130 LOAD_CONST              35 ('locked')
+            132 LOAD_CONST              36 ("This account's Discord can't be changed. Contact support.")
+
+ 25         134 MAP_ADD                  1
+
+ 42         136 LOAD_CONST              37 ('staff')
+            138 LOAD_CONST              38 ("This Discord can't be linked automatically. Contact support.")
+
+ 25         140 MAP_ADD                  1
+
+ 43         142 LOAD_CONST              39 ('changed')
+            144 LOAD_CONST              40 ('Your account changed while this was running. Open the Account tab and try again.')
+
+ 25         146 MAP_ADD                  1
+
+ 44         148 LOAD_CONST              41 ('offline')
+            150 LOAD_CONST              42 ("ModMaker couldn't reach StreamProofed. Check your connection and try again.")
+
+ 25         152 MAP_ADD                  1
+
+ 45         154 LOAD_CONST              43 ('rate_limited')
+            156 LOAD_CONST              44 ('Too many tries. Wait a few minutes and try again.')
+
+ 25         158 MAP_ADD                  1
+
+ 46         160 LOAD_CONST              45 ('StreamProofed is unavailable right now. Wait a moment and try again.')
+
+ 47         162 LOAD_CONST              46 ('Confirm that you want to unlink your Discord.')
+
+ 48         164 LOAD_CONST              47 ("That didn't finish. Try again.")
+
+ 25         166 LOAD_CONST              48 (('unavailable', 'confirm', 'failed'))
+            168 BUILD_CONST_KEY_MAP      3
+            170 DICT_UPDATE              1
+            172 STORE_NAME               9 (COPY)
+
+ 52         174 BUILD_MAP                0
+
+ 53         176 LOAD_CONST              49 ('discord_relink_off')
+            178 LOAD_CONST              11 ('off')
+
+ 52         180 MAP_ADD                  1
+
+ 53         182 LOAD_CONST              50 ('signin_required')
+            184 LOAD_CONST              13 ('signin')
+
+ 52         186 MAP_ADD                  1
+
+ 53         188 LOAD_CONST              51 ('session_expired')
+            190 LOAD_CONST              13 ('signin')
+
+ 52         192 MAP_ADD                  1
+
+ 53         194 LOAD_CONST              15 ('not_linked')
+            196 LOAD_CONST              15 ('not_linked')
+
+ 52         198 MAP_ADD                  1
+
+ 54         200 LOAD_CONST              52 ('discord_only_login')
+            202 LOAD_CONST              17 ('only_login')
+
+ 52         204 MAP_ADD                  1
+
+ 54         206 LOAD_CONST              53 ('different_discord')
+            208 LOAD_CONST              29 ('different')
+
+ 52         210 MAP_ADD                  1
+
+ 54         212 LOAD_CONST              54 ('discord_on_other_account')
+            214 LOAD_CONST              31 ('other_account')
+
+ 52         216 MAP_ADD                  1
+
+ 55         218 LOAD_CONST              55 ('discord_used_elsewhere')
+            220 LOAD_CONST              33 ('used_elsewhere')
+
+ 52         222 MAP_ADD                  1
+
+ 55         224 LOAD_CONST              56 ('discord_locked')
+            226 LOAD_CONST              35 ('locked')
+
+ 52         228 MAP_ADD                  1
+
+ 55         230 LOAD_CONST              57 ('discord_staff')
+            232 LOAD_CONST              37 ('staff')
+
+ 52         234 MAP_ADD                  1
+
+ 56         236 LOAD_CONST              39 ('changed')
+            238 LOAD_CONST              39 ('changed')
+
+ 52         240 MAP_ADD                  1
+
+ 56         242 LOAD_CONST              43 ('rate_limited')
+            244 LOAD_CONST              43 ('rate_limited')
+
+ 52         246 MAP_ADD                  1
+
+ 56         248 LOAD_CONST              41 ('offline')
+            250 LOAD_CONST              41 ('offline')
+
+ 52         252 MAP_ADD                  1
+
+ 56         254 LOAD_CONST              58 ('timeout')
+            256 LOAD_CONST              41 ('offline')
+
+ 52         258 MAP_ADD                  1
+
+ 56         260 LOAD_CONST              59 ('tls')
+            262 LOAD_CONST              41 ('offline')
+
+ 52         264 MAP_ADD                  1
+
+ 57         266 LOAD_CONST              60 ('unavailable')
+            268 LOAD_CONST              60 ('unavailable')
+
+ 52         270 MAP_ADD                  1
+            272 STORE_NAME              10 (_CODES)
+
+ 61         274 LOAD_CONST              61 ("You stay signed in. Your keys, your PCs and your saved designs don't change. ModMaker needs a linked Discord to export, so you'll be asked to link one again before your next export. Your account keeps a record of this Discord, so it can't be moved to another account for a new free trial.")
+            276 STORE_NAME              11 (UNLINK_NOTE)
+
+ 64         278 LOAD_CONST              62 ('Your browser opens Discord. Sign in there with the Discord you want to use instead. If it shows your current Discord, log out of Discord in that browser first. You stay signed in the whole time.')
+            280 STORE_NAME              12 (SWITCH_NOTE)
+
+ 68         282 LOAD_CONST              72 (('config', 'Any', 'return', 'bool'))
+            284 LOAD_CONST              63 (<code object enabled at 0x000001EFB8733B50, file "modmaker\discord_manage.py", line 68>)
+            286 MAKE_FUNCTION            4 (annotations)
+            288 STORE_NAME              13 (enabled)
+
+ 74         290 LOAD_CONST              73 (('accounts_url', 'str', 'name', 'str', 'return', 'str'))
+            292 LOAD_CONST              64 (<code object route_url at 0x000001EFB8BFDD10, file "modmaker\discord_manage.py", line 74>)
+            294 MAKE_FUNCTION            4 (annotations)
+            296 STORE_NAME              14 (route_url)
+
+ 81         298 LOAD_CONST              74 (('value', 'Any', 'return', 'str'))
+            300 LOAD_CONST              65 (<code object sentence at 0x000001EFB8731FD0, file "modmaker\discord_manage.py", line 81>)
+            302 MAKE_FUNCTION            4 (annotations)
+            304 STORE_NAME              15 (sentence)
+
+ 91         306 LOAD_CONST              75 (('failed',))
+            308 LOAD_CONST              76 (('answer', 'Any', 'fallback', 'str', 'return', 'Dict[str, Any]'))
+            310 LOAD_CONST              66 (<code object refusal at 0x000001EFB899F4C0, file "modmaker\discord_manage.py", line 91>)
+            312 MAKE_FUNCTION            5 (defaults, annotations)
+            314 STORE_NAME              16 (refusal)
+
+117         316 LOAD_CONST              77 (('answer', 'Any', 'return', 'Dict[str, Any]'))
+            318 LOAD_CONST              67 (<code object status_view at 0x000001EFB8A5A3E0, file "modmaker\discord_manage.py", line 117>)
+            320 MAKE_FUNCTION            4 (annotations)
+            322 STORE_NAME              17 (status_view)
+
+142         324 LOAD_CONST              77 (('answer', 'Any', 'return', 'Dict[str, Any]'))
+            326 LOAD_CONST              68 (<code object unlink_answer at 0x000001EFB87EFE00, file "modmaker\discord_manage.py", line 142>)
+            328 MAKE_FUNCTION            4 (annotations)
+            330 STORE_NAME              18 (unlink_answer)
+
+149         332 LOAD_CONST              78 (('raw', 'Any', 'local', 'Any', 'mode', 'str', 'return', 'Dict[str, Any]'))
+            334 LOAD_CONST              69 (<code object attach_answer at 0x000001EFB89DDEE0, file "modmaker\discord_manage.py", line 149>)
+            336 MAKE_FUNCTION            4 (annotations)
+            338 STORE_NAME              19 (attach_answer)
+
+171         340 LOAD_CONST              79 (('session', 'str', 'return', 'Dict[str, Any]'))
+            342 LOAD_CONST              70 (<code object manage_extra at 0x000001EFB8C2ACE0, file "modmaker\discord_manage.py", line 171>)
+            344 MAKE_FUNCTION            4 (annotations)
+            346 STORE_NAME              20 (manage_extra)
+            348 RETURN_CONST            71 (None)
+
+Disassembly of <code object enabled at 0x000001EFB8733B50, file "modmaker\discord_manage.py", line 68>:
+ 68           0 RESUME                   0
+
+ 70           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (config)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE       17 (to 68)
+             34 LOAD_FAST                0 (config)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_CONST               1 ('accounts')
+             58 CALL                     1
+             66 JUMP_FORWARD             1 (to 70)
+        >>   68 LOAD_CONST               2 (None)
+        >>   70 STORE_FAST               1 (block)
+
+ 71          72 LOAD_GLOBAL              1 (NULL + isinstance)
+             82 LOAD_FAST                1 (block)
+             84 LOAD_GLOBAL              2 (dict)
+             94 CALL                     2
+            102 COPY                     1
+            104 POP_JUMP_IF_FALSE       23 (to 152)
+            106 POP_TOP
+            108 LOAD_FAST                1 (block)
+            110 LOAD_ATTR                5 (NULL|self + get)
+            130 LOAD_GLOBAL              6 (FLAG)
+            140 CALL                     1
+            148 LOAD_CONST               3 (True)
+            150 IS_OP                    0
+        >>  152 RETURN_VALUE
+
+Disassembly of <code object route_url at 0x000001EFB8BFDD10, file "modmaker\discord_manage.py", line 74>:
+ 74           0 RESUME                   0
+
+ 76           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (accounts_url)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + rstrip)
+             50 LOAD_CONST               2 ('/')
+             52 CALL                     1
+             60 STORE_FAST               2 (base)
+
+ 77          62 LOAD_GLOBAL              4 (ROUTES)
+             72 LOAD_ATTR                7 (NULL|self + get)
+             92 LOAD_FAST                1 (name)
+             94 LOAD_CONST               1 ('')
+             96 CALL                     2
+            104 STORE_FAST               3 (route)
+
+ 78         106 LOAD_FAST                2 (base)
+            108 POP_JUMP_IF_FALSE        9 (to 128)
+            110 LOAD_FAST                3 (route)
+            112 POP_JUMP_IF_FALSE        7 (to 128)
+            114 LOAD_FAST                2 (base)
+            116 FORMAT_VALUE             0
+            118 LOAD_CONST               2 ('/')
+            120 LOAD_FAST                3 (route)
+            122 FORMAT_VALUE             0
+            124 BUILD_STRING             3
+            126 RETURN_VALUE
+        >>  128 LOAD_CONST               1 ('')
+            130 RETURN_VALUE
+
+Disassembly of <code object sentence at 0x000001EFB8731FD0, file "modmaker\discord_manage.py", line 81>:
+              0 MAKE_CELL                1 (text)
+
+ 81           2 RESUME                   0
+
+ 83           4 LOAD_GLOBAL              1 (NULL + isinstance)
+             14 LOAD_FAST                0 (value)
+             16 LOAD_GLOBAL              2 (str)
+             26 CALL                     2
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+
+ 84          36 RETURN_CONST             1 ('')
+
+ 85     >>   38 LOAD_FAST                0 (value)
+             40 LOAD_ATTR                5 (NULL|self + strip)
+             60 CALL                     0
+             68 STORE_DEREF              1 (text)
+
+ 86          70 LOAD_DEREF               1 (text)
+             72 POP_JUMP_IF_FALSE       38 (to 150)
+             74 LOAD_CONST               2 (' ')
+             76 LOAD_DEREF               1 (text)
+             78 CONTAINS_OP              1
+             80 POP_JUMP_IF_TRUE        34 (to 150)
+             82 LOAD_GLOBAL              7 (NULL + len)
+             92 LOAD_DEREF               1 (text)
+             94 CALL                     1
+            102 LOAD_CONST               3 (300)
+            104 COMPARE_OP              68 (>)
+            108 POP_JUMP_IF_TRUE        20 (to 150)
+            110 LOAD_GLOBAL              9 (NULL + any)
+            120 LOAD_CLOSURE             1 (text)
+            122 BUILD_TUPLE              1
+            124 LOAD_CONST               4 (<code object <genexpr> at 0x000001EFB8ADFF00, file "modmaker\discord_manage.py", line 86>)
+            126 MAKE_FUNCTION            8 (closure)
+            128 LOAD_CONST               5 ('<>\n\r\t')
+            130 GET_ITER
+            132 CALL                     0
+            140 CALL                     1
+            148 POP_JUMP_IF_FALSE        1 (to 152)
+
+ 87     >>  150 RETURN_CONST             1 ('')
+
+ 88     >>  152 LOAD_DEREF               1 (text)
+            154 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8ADFF00, file "modmaker\discord_manage.py", line 86>:
+              0 COPY_FREE_VARS           1
+
+ 86           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                 8 (to 30)
+             14 STORE_FAST               1 (c)
+             16 LOAD_FAST                1 (c)
+             18 LOAD_DEREF               2 (text)
+             20 CONTAINS_OP              0
+             22 YIELD_VALUE              1
+             24 RESUME                   1
+             26 POP_TOP
+             28 JUMP_BACKWARD           10 (to 10)
+        >>   30 END_FOR
+             32 RETURN_CONST             0 (None)
+        >>   34 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             36 RERAISE                  1
+ExceptionTable:
+  6 to 32 -> 34 [0] lasti
+
+Disassembly of <code object refusal at 0x000001EFB899F4C0, file "modmaker\discord_manage.py", line 91>:
+ 91           0 RESUME                   0
+
+ 93           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (answer)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        2 (to 38)
+             34 LOAD_FAST                0 (answer)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 BUILD_MAP                0
+        >>   40 STORE_FAST               2 (data)
+
+ 94          42 LOAD_FAST                2 (data)
+             44 LOAD_ATTR                5 (NULL|self + get)
+             64 LOAD_CONST               1 ('_status')
+             66 CALL                     1
+             74 STORE_FAST               3 (status)
+
+ 95          76 LOAD_GLOBAL              7 (NULL + str)
+             86 LOAD_FAST                2 (data)
+             88 LOAD_ATTR                5 (NULL|self + get)
+            108 LOAD_CONST               2 ('code')
+            110 CALL                     1
+            118 COPY                     1
+            120 POP_JUMP_IF_TRUE        21 (to 164)
+            122 POP_TOP
+            124 LOAD_FAST                2 (data)
+            126 LOAD_ATTR                5 (NULL|self + get)
+            146 LOAD_CONST               3 ('error')
+            148 CALL                     1
+            156 COPY                     1
+            158 POP_JUMP_IF_TRUE         2 (to 164)
+            160 POP_TOP
+            162 LOAD_CONST               4 ('')
+        >>  164 CALL                     1
+            172 STORE_FAST               4 (code)
+
+ 96         174 LOAD_FAST                4 (code)
+            176 POP_JUMP_IF_TRUE        36 (to 250)
+            178 LOAD_GLOBAL              1 (NULL + isinstance)
+            188 LOAD_FAST                3 (status)
+            190 LOAD_GLOBAL              8 (int)
+            200 CALL                     2
+            208 POP_JUMP_IF_FALSE       20 (to 250)
+
+ 97         210 LOAD_FAST                3 (status)
+            212 LOAD_CONST               5 (429)
+            214 COMPARE_OP              40 (==)
+            218 POP_JUMP_IF_FALSE        2 (to 224)
+            220 LOAD_CONST               6 ('rate_limited')
+            222 JUMP_FORWARD            12 (to 248)
+        >>  224 LOAD_FAST                3 (status)
+            226 LOAD_CONST               7 (500)
+            228 COMPARE_OP              92 (>=)
+            232 POP_JUMP_IF_TRUE         4 (to 242)
+            234 LOAD_FAST                3 (status)
+            236 LOAD_CONST               8 ((404, 405))
+            238 CONTAINS_OP              0
+            240 POP_JUMP_IF_FALSE        2 (to 246)
+        >>  242 LOAD_CONST               9 ('unavailable')
+            244 JUMP_FORWARD             1 (to 248)
+        >>  246 LOAD_CONST               4 ('')
+        >>  248 STORE_FAST               4 (code)
+
+ 98     >>  250 LOAD_FAST                4 (code)
+            252 LOAD_CONST              10 (('not_found', 'method_not_allowed'))
+            254 CONTAINS_OP              0
+            256 POP_JUMP_IF_FALSE        2 (to 262)
+
+ 99         258 LOAD_CONST               9 ('unavailable')
+            260 STORE_FAST               4 (code)
+
+100     >>  262 LOAD_FAST                4 (code)
+            264 COPY                     1
+            266 POP_JUMP_IF_TRUE         2 (to 272)
+            268 POP_TOP
+            270 LOAD_FAST                1 (fallback)
+        >>  272 STORE_FAST               4 (code)
+
+101         274 LOAD_GLOBAL             10 (_CODES)
+            284 LOAD_ATTR                5 (NULL|self + get)
+            304 LOAD_FAST                4 (code)
+            306 CALL                     1
+            314 STORE_FAST               5 (key)
+
+102         316 LOAD_FAST                4 (code)
+            318 LOAD_CONST              11 ('discord_only_login')
+            320 COMPARE_OP              40 (==)
+            324 POP_JUMP_IF_FALSE       19 (to 364)
+            326 LOAD_FAST                2 (data)
+            328 LOAD_ATTR                5 (NULL|self + get)
+            348 LOAD_CONST              12 ('emailPending')
+            350 CALL                     1
+            358 POP_JUMP_IF_FALSE        2 (to 364)
+
+103         360 LOAD_CONST              13 ('only_login_pending')
+            362 STORE_FAST               5 (key)
+
+104     >>  364 LOAD_GLOBAL             13 (NULL + sentence)
+            374 LOAD_FAST                2 (data)
+            376 LOAD_ATTR                5 (NULL|self + get)
+            396 LOAD_CONST               3 ('error')
+            398 CALL                     1
+            406 CALL                     1
+            414 COPY                     1
+            416 POP_JUMP_IF_TRUE        26 (to 470)
+            418 POP_TOP
+            420 LOAD_GLOBAL             13 (NULL + sentence)
+            430 LOAD_FAST                2 (data)
+            432 LOAD_ATTR                5 (NULL|self + get)
+            452 LOAD_CONST              14 ('message')
+            454 CALL                     1
+            462 CALL                     1
+        >>  470 STORE_FAST               6 (said)
+
+105         472 LOAD_FAST                5 (key)
+            474 POP_JUMP_IF_FALSE        9 (to 494)
+            476 LOAD_GLOBAL             14 (COPY)
+            486 LOAD_FAST                5 (key)
+            488 BINARY_SUBSCR
+            492 JUMP_FORWARD            32 (to 558)
+        >>  494 LOAD_FAST                6 (said)
+            496 COPY                     1
+            498 POP_JUMP_IF_TRUE        29 (to 558)
+            500 POP_TOP
+            502 LOAD_GLOBAL             14 (COPY)
+            512 LOAD_ATTR                5 (NULL|self + get)
+            532 LOAD_FAST                1 (fallback)
+            534 LOAD_GLOBAL             14 (COPY)
+            544 LOAD_CONST              15 ('failed')
+            546 BINARY_SUBSCR
+            550 CALL                     2
+        >>  558 STORE_FAST               7 (error)
+
+106         560 LOAD_CONST              16 (False)
+            562 LOAD_FAST                4 (code)
+            564 LOAD_FAST                7 (error)
+            566 LOAD_CONST              17 (('ok', 'code', 'error'))
+            568 BUILD_CONST_KEY_MAP      3
+            570 STORE_FAST               8 (out)
+
+107         572 LOAD_FAST                4 (code)
+            574 LOAD_CONST              11 ('discord_only_login')
+            576 COMPARE_OP              40 (==)
+            580 POP_JUMP_IF_FALSE       70 (to 722)
+
+108         582 LOAD_CONST              18 (True)
+            584 LOAD_FAST                8 (out)
+            586 LOAD_CONST              19 ('onlyLogin')
+            588 STORE_SUBSCR
+
+109         592 LOAD_CONST              20 ('switch')
+            594 LOAD_CONST              21 ('add_email')
+            596 BUILD_LIST               2
+            598 LOAD_FAST                8 (out)
+            600 LOAD_CONST              22 ('options')
+            602 STORE_SUBSCR
+
+110         606 LOAD_GLOBAL             17 (NULL + bool)
+            616 LOAD_FAST                2 (data)
+            618 LOAD_ATTR                5 (NULL|self + get)
+            638 LOAD_CONST              23 ('needsEmail')
+            640 CALL                     1
+            648 CALL                     1
+            656 LOAD_FAST                8 (out)
+            658 LOAD_CONST              23 ('needsEmail')
+            660 STORE_SUBSCR
+
+111         664 LOAD_GLOBAL             17 (NULL + bool)
+            674 LOAD_FAST                2 (data)
+            676 LOAD_ATTR                5 (NULL|self + get)
+            696 LOAD_CONST              12 ('emailPending')
+            698 CALL                     1
+            706 CALL                     1
+            714 LOAD_FAST                8 (out)
+            716 LOAD_CONST              12 ('emailPending')
+            718 STORE_SUBSCR
+
+112     >>  722 LOAD_FAST                4 (code)
+            724 LOAD_CONST              24 ('different_discord')
+            726 COMPARE_OP              40 (==)
+            730 POP_JUMP_IF_FALSE        5 (to 742)
+
+113         732 LOAD_CONST              18 (True)
+            734 LOAD_FAST                8 (out)
+            736 LOAD_CONST              25 ('canSwitch')
+            738 STORE_SUBSCR
+
+114     >>  742 LOAD_FAST                8 (out)
+            744 RETURN_VALUE
+
+Disassembly of <code object status_view at 0x000001EFB8A5A3E0, file "modmaker\discord_manage.py", line 117>:
+117           0 RESUME                   0
+
+119           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (answer)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        2 (to 38)
+             34 LOAD_FAST                0 (answer)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 BUILD_MAP                0
+        >>   40 STORE_FAST               1 (data)
+
+120          42 LOAD_FAST                1 (data)
+             44 LOAD_ATTR                5 (NULL|self + get)
+             64 LOAD_CONST               1 ('ok')
+             66 CALL                     1
+             74 POP_JUMP_IF_TRUE        12 (to 100)
+
+121          76 LOAD_GLOBAL              7 (NULL + refusal)
+             86 LOAD_FAST                1 (data)
+             88 LOAD_CONST               2 ('unavailable')
+             90 CALL                     2
+             98 RETURN_VALUE
+
+122     >>  100 LOAD_GLOBAL              1 (NULL + isinstance)
+            110 LOAD_FAST                1 (data)
+            112 LOAD_ATTR                5 (NULL|self + get)
+            132 LOAD_CONST               3 ('methods')
+            134 CALL                     1
+            142 LOAD_GLOBAL              2 (dict)
+            152 CALL                     2
+            160 POP_JUMP_IF_FALSE       17 (to 196)
+            162 LOAD_FAST                1 (data)
+            164 LOAD_ATTR                5 (NULL|self + get)
+            184 LOAD_CONST               3 ('methods')
+            186 CALL                     1
+            194 JUMP_FORWARD             1 (to 198)
+        >>  196 BUILD_MAP                0
+        >>  198 STORE_FAST               2 (methods)
+
+123         200 LOAD_FAST                1 (data)
+            202 LOAD_ATTR                5 (NULL|self + get)
+            222 LOAD_CONST               4 ('linked')
+            224 CALL                     1
+            232 LOAD_CONST               5 (True)
+            234 IS_OP                    0
+            236 STORE_FAST               3 (linked)
+
+124         238 LOAD_FAST                3 (linked)
+            240 COPY                     1
+            242 POP_JUMP_IF_FALSE       40 (to 324)
+            244 POP_TOP
+            246 LOAD_FAST                1 (data)
+            248 LOAD_ATTR                5 (NULL|self + get)
+            268 LOAD_CONST               6 ('canUnlink')
+            270 CALL                     1
+            278 LOAD_CONST               5 (True)
+            280 IS_OP                    0
+            282 COPY                     1
+            284 POP_JUMP_IF_FALSE       19 (to 324)
+            286 POP_TOP
+            288 LOAD_FAST                2 (methods)
+            290 LOAD_ATTR                5 (NULL|self + get)
+            310 LOAD_CONST               7 ('email')
+            312 CALL                     1
+            320 LOAD_CONST               5 (True)
+            322 IS_OP                    0
+        >>  324 STORE_FAST               4 (can_unlink)
+
+125         326 LOAD_GLOBAL              1 (NULL + isinstance)
+            336 LOAD_FAST                1 (data)
+            338 LOAD_ATTR                5 (NULL|self + get)
+            358 LOAD_CONST               8 ('username')
+            360 CALL                     1
+            368 LOAD_GLOBAL              8 (str)
+            378 CALL                     2
+            386 POP_JUMP_IF_FALSE       17 (to 422)
+            388 LOAD_FAST                1 (data)
+            390 LOAD_ATTR                5 (NULL|self + get)
+            410 LOAD_CONST               8 ('username')
+            412 CALL                     1
+            420 JUMP_FORWARD             1 (to 424)
+        >>  422 LOAD_CONST               9 ('')
+        >>  424 STORE_FAST               5 (username)
+
+127         426 LOAD_CONST               5 (True)
+
+128         428 LOAD_FAST                1 (data)
+            430 LOAD_ATTR                5 (NULL|self + get)
+            450 LOAD_CONST              10 ('enabled')
+            452 CALL                     1
+            460 LOAD_CONST               5 (True)
+            462 IS_OP                    0
+
+129         464 LOAD_FAST                3 (linked)
+
+130         466 LOAD_FAST                5 (username)
+            468 LOAD_ATTR               11 (NULL|self + strip)
+            488 CALL                     0
+            496 LOAD_CONST              11 (None)
+            498 LOAD_CONST              12 (40)
+            500 BINARY_SLICE
+
+131         502 LOAD_FAST                4 (can_unlink)
+
+132         504 LOAD_FAST                3 (linked)
+            506 COPY                     1
+            508 POP_JUMP_IF_FALSE        3 (to 516)
+            510 POP_TOP
+            512 LOAD_FAST                4 (can_unlink)
+            514 UNARY_NOT
+
+133     >>  516 LOAD_FAST                3 (linked)
+
+134         518 LOAD_FAST                2 (methods)
+            520 LOAD_ATTR                5 (NULL|self + get)
+            540 LOAD_CONST               7 ('email')
+            542 CALL                     1
+            550 LOAD_CONST               5 (True)
+            552 IS_OP                    0
+
+135         554 LOAD_FAST                2 (methods)
+            556 LOAD_ATTR                5 (NULL|self + get)
+            576 LOAD_CONST              13 ('emailPending')
+            578 CALL                     1
+            586 LOAD_CONST               5 (True)
+            588 IS_OP                    0
+
+136         590 LOAD_GLOBAL             12 (UNLINK_NOTE)
+
+137         600 LOAD_GLOBAL             14 (SWITCH_NOTE)
+
+138         610 LOAD_FAST                2 (methods)
+            612 LOAD_ATTR                5 (NULL|self + get)
+            632 LOAD_CONST              13 ('emailPending')
+            634 CALL                     1
+            642 LOAD_CONST               5 (True)
+            644 IS_OP                    0
+            646 POP_JUMP_IF_FALSE       11 (to 670)
+            648 LOAD_GLOBAL             16 (COPY)
+            658 LOAD_CONST              14 ('only_login_pending')
+            660 BINARY_SUBSCR
+
+126         664 LOAD_CONST              16 (('ok', 'enabled', 'linked', 'username', 'canUnlink', 'onlyLogin', 'canSwitch', 'emailLogin', 'emailPending', 'unlinkNote', 'switchNote', 'onlyLoginNote'))
+            666 BUILD_CONST_KEY_MAP     12
+            668 RETURN_VALUE
+
+138     >>  670 LOAD_GLOBAL             16 (COPY)
+            680 LOAD_CONST              15 ('only_login')
+            682 BINARY_SUBSCR
+
+126         686 LOAD_CONST              16 (('ok', 'enabled', 'linked', 'username', 'canUnlink', 'onlyLogin', 'canSwitch', 'emailLogin', 'emailPending', 'unlinkNote', 'switchNote', 'onlyLoginNote'))
+            688 BUILD_CONST_KEY_MAP     12
+            690 RETURN_VALUE
+
+Disassembly of <code object unlink_answer at 0x000001EFB87EFE00, file "modmaker\discord_manage.py", line 142>:
+142           0 RESUME                   0
+
+143           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (answer)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        2 (to 38)
+             34 LOAD_FAST                0 (answer)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 BUILD_MAP                0
+        >>   40 STORE_FAST               1 (data)
+
+144          42 LOAD_FAST                1 (data)
+             44 LOAD_ATTR                5 (NULL|self + get)
+             64 LOAD_CONST               1 ('ok')
+             66 CALL                     1
+             74 LOAD_CONST               2 (True)
+             76 IS_OP                    0
+             78 POP_JUMP_IF_FALSE       33 (to 146)
+             80 LOAD_FAST                1 (data)
+             82 LOAD_ATTR                5 (NULL|self + get)
+            102 LOAD_CONST               3 ('unlinked')
+            104 CALL                     1
+            112 LOAD_CONST               2 (True)
+            114 IS_OP                    0
+            116 POP_JUMP_IF_FALSE       14 (to 146)
+
+145         118 LOAD_CONST               2 (True)
+            120 LOAD_CONST               2 (True)
+            122 LOAD_CONST               4 (False)
+            124 LOAD_GLOBAL              6 (COPY)
+            134 LOAD_CONST               3 ('unlinked')
+            136 BINARY_SUBSCR
+            140 LOAD_CONST               5 (('ok', 'unlinked', 'discordLinked', 'message'))
+            142 BUILD_CONST_KEY_MAP      4
+            144 RETURN_VALUE
+
+146     >>  146 LOAD_GLOBAL              9 (NULL + refusal)
+            156 LOAD_FAST                1 (data)
+            158 CALL                     1
+            166 RETURN_VALUE
+
+Disassembly of <code object attach_answer at 0x000001EFB89DDEE0, file "modmaker\discord_manage.py", line 149>:
+149           0 RESUME                   0
+
+152           2 LOAD_FAST                0 (raw)
+              4 POP_JUMP_IF_NOT_NONE   119 (to 244)
+
+153           6 LOAD_GLOBAL              1 (NULL + isinstance)
+             16 LOAD_FAST                1 (local)
+             18 LOAD_GLOBAL              2 (dict)
+             28 CALL                     2
+             36 POP_JUMP_IF_FALSE        2 (to 42)
+             38 LOAD_FAST                1 (local)
+             40 JUMP_FORWARD             1 (to 44)
+        >>   42 BUILD_MAP                0
+        >>   44 STORE_FAST               3 (got)
+
+154          46 LOAD_FAST                3 (got)
+             48 LOAD_ATTR                5 (NULL|self + get)
+             68 LOAD_CONST               2 ('ok')
+             70 CALL                     1
+             78 POP_JUMP_IF_FALSE       13 (to 106)
+
+155          80 LOAD_CONST               3 (False)
+             82 LOAD_CONST               4 ('failed')
+             84 LOAD_GLOBAL              6 (COPY)
+             94 LOAD_CONST               4 ('failed')
+             96 BINARY_SUBSCR
+            100 LOAD_CONST               5 (('ok', 'code', 'error'))
+            102 BUILD_CONST_KEY_MAP      3
+            104 RETURN_VALUE
+
+156     >>  106 LOAD_CONST               3 (False)
+            108 LOAD_GLOBAL              9 (NULL + str)
+            118 LOAD_FAST                3 (got)
+            120 LOAD_ATTR                5 (NULL|self + get)
+            140 LOAD_CONST               6 ('code')
+            142 CALL                     1
+            150 COPY                     1
+            152 POP_JUMP_IF_TRUE         2 (to 158)
+            154 POP_TOP
+            156 LOAD_CONST               4 ('failed')
+        >>  158 CALL                     1
+
+157         166 LOAD_GLOBAL             11 (NULL + sentence)
+            176 LOAD_FAST                3 (got)
+            178 LOAD_ATTR                5 (NULL|self + get)
+            198 LOAD_CONST               7 ('error')
+            200 CALL                     1
+            208 CALL                     1
+            216 COPY                     1
+            218 POP_JUMP_IF_TRUE         9 (to 238)
+            220 POP_TOP
+            222 LOAD_GLOBAL              6 (COPY)
+            232 LOAD_CONST               4 ('failed')
+            234 BINARY_SUBSCR
+
+156     >>  238 LOAD_CONST               5 (('ok', 'code', 'error'))
+            240 BUILD_CONST_KEY_MAP      3
+            242 RETURN_VALUE
+
+158     >>  244 LOAD_GLOBAL              1 (NULL + isinstance)
+            254 LOAD_FAST                0 (raw)
+            256 LOAD_GLOBAL              2 (dict)
+            266 CALL                     2
+            274 POP_JUMP_IF_FALSE        2 (to 280)
+            276 LOAD_FAST                0 (raw)
+            278 JUMP_FORWARD             1 (to 282)
+        >>  280 BUILD_MAP                0
+        >>  282 STORE_FAST               4 (data)
+
+159         284 LOAD_FAST                4 (data)
+            286 LOAD_ATTR                5 (NULL|self + get)
+            306 LOAD_CONST               2 ('ok')
+            308 CALL                     1
+            316 LOAD_CONST               8 (True)
+            318 IS_OP                    0
+            320 POP_JUMP_IF_FALSE      181 (to 684)
+            322 LOAD_FAST                4 (data)
+            324 LOAD_ATTR                5 (NULL|self + get)
+            344 LOAD_CONST               9 ('linked')
+            346 CALL                     1
+            354 LOAD_CONST               8 (True)
+            356 IS_OP                    0
+            358 POP_JUMP_IF_FALSE      162 (to 684)
+            360 LOAD_FAST                4 (data)
+            362 LOAD_ATTR                5 (NULL|self + get)
+            382 LOAD_CONST              10 ('session')
+            384 CALL                     1
+            392 POP_JUMP_IF_TRUE       145 (to 684)
+
+160         394 LOAD_FAST                4 (data)
+            396 LOAD_ATTR                5 (NULL|self + get)
+            416 LOAD_CONST              11 ('switched')
+            418 CALL                     1
+            426 LOAD_CONST               8 (True)
+            428 IS_OP                    0
+            430 STORE_FAST               5 (switched)
+
+161         432 LOAD_FAST                4 (data)
+            434 LOAD_ATTR                5 (NULL|self + get)
+            454 LOAD_CONST              12 ('unchanged')
+            456 CALL                     1
+            464 POP_JUMP_IF_FALSE        9 (to 484)
+            466 LOAD_GLOBAL              6 (COPY)
+            476 LOAD_CONST              13 ('same')
+            478 BINARY_SUBSCR
+            482 JUMP_FORWARD            19 (to 522)
+        >>  484 LOAD_FAST                5 (switched)
+            486 POP_JUMP_IF_FALSE        9 (to 506)
+            488 LOAD_GLOBAL              6 (COPY)
+            498 LOAD_CONST              11 ('switched')
+            500 BINARY_SUBSCR
+            504 JUMP_FORWARD             8 (to 522)
+        >>  506 LOAD_GLOBAL              6 (COPY)
+            516 LOAD_CONST               9 ('linked')
+            518 BINARY_SUBSCR
+        >>  522 STORE_FAST               6 (message)
+
+162         524 LOAD_GLOBAL              1 (NULL + isinstance)
+            534 LOAD_FAST                4 (data)
+            536 LOAD_ATTR                5 (NULL|self + get)
+            556 LOAD_CONST              14 ('username')
+            558 CALL                     1
+            566 LOAD_GLOBAL              8 (str)
+            576 CALL                     2
+            584 POP_JUMP_IF_FALSE       17 (to 620)
+            586 LOAD_FAST                4 (data)
+            588 LOAD_ATTR                5 (NULL|self + get)
+            608 LOAD_CONST              14 ('username')
+            610 CALL                     1
+            618 JUMP_FORWARD             1 (to 622)
+        >>  620 LOAD_CONST              15 ('')
+        >>  622 STORE_FAST               7 (username)
+
+163         624 LOAD_CONST               8 (True)
+            626 LOAD_FAST                2 (mode)
+            628 LOAD_CONST               8 (True)
+            630 LOAD_FAST                5 (switched)
+
+164         632 LOAD_FAST                4 (data)
+            634 LOAD_ATTR                5 (NULL|self + get)
+            654 LOAD_CONST              12 ('unchanged')
+            656 CALL                     1
+            664 LOAD_CONST               8 (True)
+            666 IS_OP                    0
+            668 LOAD_FAST                7 (username)
+            670 LOAD_CONST               1 (None)
+            672 LOAD_CONST              16 (40)
+            674 BINARY_SLICE
+            676 LOAD_FAST                6 (message)
+
+163         678 LOAD_CONST              17 (('ok', 'manage', 'discordLinked', 'switched', 'unchanged', 'username', 'message'))
+            680 BUILD_CONST_KEY_MAP      7
+            682 RETURN_VALUE
+
+165     >>  684 LOAD_FAST                4 (data)
+            686 LOAD_ATTR                5 (NULL|self + get)
+            706 LOAD_CONST               2 ('ok')
+            708 CALL                     1
+            716 LOAD_CONST               8 (True)
+            718 IS_OP                    0
+            720 POP_JUMP_IF_FALSE       13 (to 748)
+
+167         722 LOAD_CONST               3 (False)
+            724 LOAD_CONST               4 ('failed')
+            726 LOAD_GLOBAL              6 (COPY)
+            736 LOAD_CONST               4 ('failed')
+            738 BINARY_SUBSCR
+            742 LOAD_CONST               5 (('ok', 'code', 'error'))
+            744 BUILD_CONST_KEY_MAP      3
+            746 RETURN_VALUE
+
+168     >>  748 LOAD_GLOBAL             13 (NULL + refusal)
+            758 LOAD_FAST                4 (data)
+            760 CALL                     1
+            768 RETURN_VALUE
+
+Disassembly of <code object manage_extra at 0x000001EFB8C2ACE0, file "modmaker\discord_manage.py", line 171>:
+171           0 RESUME                   0
+
+174           2 LOAD_CONST               1 ('session')
+              4 LOAD_FAST                0 (session)
+              6 BUILD_MAP                1
+              8 RETURN_VALUE
+
+======================================================================
+NESTED: enabled
+======================================================================
+ 68           0 RESUME                   0
+
+ 70           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (config)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE       17 (to 68)
+             34 LOAD_FAST                0 (config)
+             36 LOAD_ATTR                5 (NULL|self + get)
+             56 LOAD_CONST               1 ('accounts')
+             58 CALL                     1
+             66 JUMP_FORWARD             1 (to 70)
+        >>   68 LOAD_CONST               2 (None)
+        >>   70 STORE_FAST               1 (block)
+
+ 71          72 LOAD_GLOBAL              1 (NULL + isinstance)
+             82 LOAD_FAST                1 (block)
+             84 LOAD_GLOBAL              2 (dict)
+             94 CALL                     2
+            102 COPY                     1
+            104 POP_JUMP_IF_FALSE       23 (to 152)
+            106 POP_TOP
+            108 LOAD_FAST                1 (block)
+            110 LOAD_ATTR                5 (NULL|self + get)
+            130 LOAD_GLOBAL              6 (FLAG)
+            140 CALL                     1
+            148 LOAD_CONST               3 (True)
+            150 IS_OP                    0
+        >>  152 RETURN_VALUE
+
+======================================================================
+NESTED: route_url
+======================================================================
+ 74           0 RESUME                   0
+
+ 76           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (accounts_url)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + rstrip)
+             50 LOAD_CONST               2 ('/')
+             52 CALL                     1
+             60 STORE_FAST               2 (base)
+
+ 77          62 LOAD_GLOBAL              4 (ROUTES)
+             72 LOAD_ATTR                7 (NULL|self + get)
+             92 LOAD_FAST                1 (name)
+             94 LOAD_CONST               1 ('')
+             96 CALL                     2
+            104 STORE_FAST               3 (route)
+
+ 78         106 LOAD_FAST                2 (base)
+            108 POP_JUMP_IF_FALSE        9 (to 128)
+            110 LOAD_FAST                3 (route)
+            112 POP_JUMP_IF_FALSE        7 (to 128)
+            114 LOAD_FAST                2 (base)
+            116 FORMAT_VALUE             0
+            118 LOAD_CONST               2 ('/')
+            120 LOAD_FAST                3 (route)
+            122 FORMAT_VALUE             0
+            124 BUILD_STRING             3
+            126 RETURN_VALUE
+        >>  128 LOAD_CONST               1 ('')
+            130 RETURN_VALUE
+
+======================================================================
+NESTED: sentence
+======================================================================
+              0 MAKE_CELL                1 (text)
+
+ 81           2 RESUME                   0
+
+ 83           4 LOAD_GLOBAL              1 (NULL + isinstance)
+             14 LOAD_FAST                0 (value)
+             16 LOAD_GLOBAL              2 (str)
+             26 CALL                     2
+             34 POP_JUMP_IF_TRUE         1 (to 38)
+
+ 84          36 RETURN_CONST             1 ('')
+
+ 85     >>   38 LOAD_FAST                0 (value)
+             40 LOAD_ATTR                5 (NULL|self + strip)
+             60 CALL                     0
+             68 STORE_DEREF              1 (text)
+
+ 86          70 LOAD_DEREF               1 (text)
+             72 POP_JUMP_IF_FALSE       38 (to 150)
+             74 LOAD_CONST               2 (' ')
+             76 LOAD_DEREF               1 (text)
+             78 CONTAINS_OP              1
+             80 POP_JUMP_IF_TRUE        34 (to 150)
+             82 LOAD_GLOBAL              7 (NULL + len)
+             92 LOAD_DEREF               1 (text)
+             94 CALL                     1
+            102 LOAD_CONST               3 (300)
+            104 COMPARE_OP              68 (>)
+            108 POP_JUMP_IF_TRUE        20 (to 150)
+            110 LOAD_GLOBAL              9 (NULL + any)
+            120 LOAD_CLOSURE             1 (text)
+            122 BUILD_TUPLE              1
+            124 LOAD_CONST               4 (<code object <genexpr> at 0x000001EFB8ADFF00, file "modmaker\discord_manage.py", line 86>)
+            126 MAKE_FUNCTION            8 (closure)
+            128 LOAD_CONST               5 ('<>\n\r\t')
+            130 GET_ITER
+            132 CALL                     0
+            140 CALL                     1
+            148 POP_JUMP_IF_FALSE        1 (to 152)
+
+ 87     >>  150 RETURN_CONST             1 ('')
+
+ 88     >>  152 LOAD_DEREF               1 (text)
+            154 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8ADFF00, file "modmaker\discord_manage.py", line 86>:
+              0 COPY_FREE_VARS           1
+
+ 86           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                 8 (to 30)
+             14 STORE_FAST               1 (c)
+             16 LOAD_FAST                1 (c)
+             18 LOAD_DEREF               2 (text)
+             20 CONTAINS_OP              0
+             22 YIELD_VALUE              1
+             24 RESUME                   1
+             26 POP_TOP
+             28 JUMP_BACKWARD           10 (to 10)
+        >>   30 END_FOR
+             32 RETURN_CONST             0 (None)
+        >>   34 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             36 RERAISE                  1
+ExceptionTable:
+  6 to 32 -> 34 [0] lasti
+
+======================================================================
+NESTED: sentence.sentence.<locals>.<genexpr>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+ 86           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                 8 (to 30)
+             14 STORE_FAST               1 (c)
+             16 LOAD_FAST                1 (c)
+             18 LOAD_DEREF               2 (text)
+             20 CONTAINS_OP              0
+             22 YIELD_VALUE              1
+             24 RESUME                   1
+             26 POP_TOP
+             28 JUMP_BACKWARD           10 (to 10)
+        >>   30 END_FOR
+             32 RETURN_CONST             0 (None)
+        >>   34 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             36 RERAISE                  1
+ExceptionTable:
+  6 to 32 -> 34 [0] lasti
+
+======================================================================
+NESTED: refusal
+======================================================================
+ 91           0 RESUME                   0
+
+ 93           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (answer)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        2 (to 38)
+             34 LOAD_FAST                0 (answer)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 BUILD_MAP                0
+        >>   40 STORE_FAST               2 (data)
+
+ 94          42 LOAD_FAST                2 (data)
+             44 LOAD_ATTR                5 (NULL|self + get)
+             64 LOAD_CONST               1 ('_status')
+             66 CALL                     1
+             74 STORE_FAST               3 (status)
+
+ 95          76 LOAD_GLOBAL              7 (NULL + str)
+             86 LOAD_FAST                2 (data)
+             88 LOAD_ATTR                5 (NULL|self + get)
+            108 LOAD_CONST               2 ('code')
+            110 CALL                     1
+            118 COPY                     1
+            120 POP_JUMP_IF_TRUE        21 (to 164)
+            122 POP_TOP
+            124 LOAD_FAST                2 (data)
+            126 LOAD_ATTR                5 (NULL|self + get)
+            146 LOAD_CONST               3 ('error')
+            148 CALL                     1
+            156 COPY                     1
+            158 POP_JUMP_IF_TRUE         2 (to 164)
+            160 POP_TOP
+            162 LOAD_CONST               4 ('')
+        >>  164 CALL                     1
+            172 STORE_FAST               4 (code)
+
+ 96         174 LOAD_FAST                4 (code)
+            176 POP_JUMP_IF_TRUE        36 (to 250)
+            178 LOAD_GLOBAL              1 (NULL + isinstance)
+            188 LOAD_FAST                3 (status)
+            190 LOAD_GLOBAL              8 (int)
+            200 CALL                     2
+            208 POP_JUMP_IF_FALSE       20 (to 250)
+
+ 97         210 LOAD_FAST                3 (status)
+            212 LOAD_CONST               5 (429)
+            214 COMPARE_OP              40 (==)
+            218 POP_JUMP_IF_FALSE        2 (to 224)
+            220 LOAD_CONST               6 ('rate_limited')
+            222 JUMP_FORWARD            12 (to 248)
+        >>  224 LOAD_FAST                3 (status)
+            226 LOAD_CONST               7 (500)
+            228 COMPARE_OP              92 (>=)
+            232 POP_JUMP_IF_TRUE         4 (to 242)
+            234 LOAD_FAST                3 (status)
+            236 LOAD_CONST               8 ((404, 405))
+            238 CONTAINS_OP              0
+            240 POP_JUMP_IF_FALSE        2 (to 246)
+        >>  242 LOAD_CONST               9 ('unavailable')
+            244 JUMP_FORWARD             1 (to 248)
+        >>  246 LOAD_CONST               4 ('')
+        >>  248 STORE_FAST               4 (code)
+
+ 98     >>  250 LOAD_FAST                4 (code)
+            252 LOAD_CONST              10 (('not_found', 'method_not_allowed'))
+            254 CONTAINS_OP              0
+            256 POP_JUMP_IF_FALSE        2 (to 262)
+
+ 99         258 LOAD_CONST               9 ('unavailable')
+            260 STORE_FAST               4 (code)
+
+100     >>  262 LOAD_FAST                4 (code)
+            264 COPY                     1
+            266 POP_JUMP_IF_TRUE         2 (to 272)
+            268 POP_TOP
+            270 LOAD_FAST                1 (fallback)
+        >>  272 STORE_FAST               4 (code)
+
+101         274 LOAD_GLOBAL             10 (_CODES)
+            284 LOAD_ATTR                5 (NULL|self + get)
+            304 LOAD_FAST                4 (code)
+            306 CALL                     1
+            314 STORE_FAST               5 (key)
+
+102         316 LOAD_FAST                4 (code)
+            318 LOAD_CONST              11 ('discord_only_login')
+            320 COMPARE_OP              40 (==)
+            324 POP_JUMP_IF_FALSE       19 (to 364)
+            326 LOAD_FAST                2 (data)
+            328 LOAD_ATTR                5 (NULL|self + get)
+            348 LOAD_CONST              12 ('emailPending')
+            350 CALL                     1
+            358 POP_JUMP_IF_FALSE        2 (to 364)
+
+103         360 LOAD_CONST              13 ('only_login_pending')
+            362 STORE_FAST               5 (key)
+
+104     >>  364 LOAD_GLOBAL             13 (NULL + sentence)
+            374 LOAD_FAST                2 (data)
+            376 LOAD_ATTR                5 (NULL|self + get)
+            396 LOAD_CONST               3 ('error')
+            398 CALL                     1
+            406 CALL                     1
+            414 COPY                     1
+            416 POP_JUMP_IF_TRUE        26 (to 470)
+            418 POP_TOP
+            420 LOAD_GLOBAL             13 (NULL + sentence)
+            430 LOAD_FAST                2 (data)
+            432 LOAD_ATTR                5 (NULL|self + get)
+            452 LOAD_CONST              14 ('message')
+            454 CALL                     1
+            462 CALL                     1
+        >>  470 STORE_FAST               6 (said)
+
+105         472 LOAD_FAST                5 (key)
+            474 POP_JUMP_IF_FALSE        9 (to 494)
+            476 LOAD_GLOBAL             14 (COPY)
+            486 LOAD_FAST                5 (key)
+            488 BINARY_SUBSCR
+            492 JUMP_FORWARD            32 (to 558)
+        >>  494 LOAD_FAST                6 (said)
+            496 COPY                     1
+            498 POP_JUMP_IF_TRUE        29 (to 558)
+            500 POP_TOP
+            502 LOAD_GLOBAL             14 (COPY)
+            512 LOAD_ATTR                5 (NULL|self + get)
+            532 LOAD_FAST                1 (fallback)
+            534 LOAD_GLOBAL             14 (COPY)
+            544 LOAD_CONST              15 ('failed')
+            546 BINARY_SUBSCR
+            550 CALL                     2
+        >>  558 STORE_FAST               7 (error)
+
+106         560 LOAD_CONST              16 (False)
+            562 LOAD_FAST                4 (code)
+            564 LOAD_FAST                7 (error)
+            566 LOAD_CONST              17 (('ok', 'code', 'error'))
+            568 BUILD_CONST_KEY_MAP      3
+            570 STORE_FAST               8 (out)
+
+107         572 LOAD_FAST                4 (code)
+            574 LOAD_CONST              11 ('discord_only_login')
+            576 COMPARE_OP              40 (==)
+            580 POP_JUMP_IF_FALSE       70 (to 722)
+
+108         582 LOAD_CONST              18 (True)
+            584 LOAD_FAST                8 (out)
+            586 LOAD_CONST              19 ('onlyLogin')
+            588 STORE_SUBSCR
+
+109         592 LOAD_CONST              20 ('switch')
+            594 LOAD_CONST              21 ('add_email')
+            596 BUILD_LIST               2
+            598 LOAD_FAST                8 (out)
+            600 LOAD_CONST              22 ('options')
+            602 STORE_SUBSCR
+
+110         606 LOAD_GLOBAL             17 (NULL + bool)
+            616 LOAD_FAST                2 (data)
+            618 LOAD_ATTR                5 (NULL|self + get)
+            638 LOAD_CONST              23 ('needsEmail')
+            640 CALL                     1
+            648 CALL                     1
+            656 LOAD_FAST                8 (out)
+            658 LOAD_CONST              23 ('needsEmail')
+            660 STORE_SUBSCR
+
+111         664 LOAD_GLOBAL             17 (NULL + bool)
+            674 LOAD_FAST                2 (data)
+            676 LOAD_ATTR                5 (NULL|self + get)
+            696 LOAD_CONST              12 ('emailPending')
+            698 CALL                     1
+            706 CALL                     1
+            714 LOAD_FAST                8 (out)
+            716 LOAD_CONST              12 ('emailPending')
+            718 STORE_SUBSCR
+
+112     >>  722 LOAD_FAST                4 (code)
+            724 LOAD_CONST              24 ('different_discord')
+            726 COMPARE_OP              40 (==)
+            730 POP_JUMP_IF_FALSE        5 (to 742)
+
+113         732 LOAD_CONST              18 (True)
+            734 LOAD_FAST                8 (out)
+            736 LOAD_CONST              25 ('canSwitch')
+            738 STORE_SUBSCR
+
+114     >>  742 LOAD_FAST                8 (out)
+            744 RETURN_VALUE
+
+======================================================================
+NESTED: status_view
+======================================================================
+117           0 RESUME                   0
+
+119           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (answer)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        2 (to 38)
+             34 LOAD_FAST                0 (answer)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 BUILD_MAP                0
+        >>   40 STORE_FAST               1 (data)
+
+120          42 LOAD_FAST                1 (data)
+             44 LOAD_ATTR                5 (NULL|self + get)
+             64 LOAD_CONST               1 ('ok')
+             66 CALL                     1
+             74 POP_JUMP_IF_TRUE        12 (to 100)
+
+121          76 LOAD_GLOBAL              7 (NULL + refusal)
+             86 LOAD_FAST                1 (data)
+             88 LOAD_CONST               2 ('unavailable')
+             90 CALL                     2
+             98 RETURN_VALUE
+
+122     >>  100 LOAD_GLOBAL              1 (NULL + isinstance)
+            110 LOAD_FAST                1 (data)
+            112 LOAD_ATTR                5 (NULL|self + get)
+            132 LOAD_CONST               3 ('methods')
+            134 CALL                     1
+            142 LOAD_GLOBAL              2 (dict)
+            152 CALL                     2
+            160 POP_JUMP_IF_FALSE       17 (to 196)
+            162 LOAD_FAST                1 (data)
+            164 LOAD_ATTR                5 (NULL|self + get)
+            184 LOAD_CONST               3 ('methods')
+            186 CALL                     1
+            194 JUMP_FORWARD             1 (to 198)
+        >>  196 BUILD_MAP                0
+        >>  198 STORE_FAST               2 (methods)
+
+123         200 LOAD_FAST                1 (data)
+            202 LOAD_ATTR                5 (NULL|self + get)
+            222 LOAD_CONST               4 ('linked')
+            224 CALL                     1
+            232 LOAD_CONST               5 (True)
+            234 IS_OP                    0
+            236 STORE_FAST               3 (linked)
+
+124         238 LOAD_FAST                3 (linked)
+            240 COPY                     1
+            242 POP_JUMP_IF_FALSE       40 (to 324)
+            244 POP_TOP
+            246 LOAD_FAST                1 (data)
+            248 LOAD_ATTR                5 (NULL|self + get)
+            268 LOAD_CONST               6 ('canUnlink')
+            270 CALL                     1
+            278 LOAD_CONST               5 (True)
+            280 IS_OP                    0
+            282 COPY                     1
+            284 POP_JUMP_IF_FALSE       19 (to 324)
+            286 POP_TOP
+            288 LOAD_FAST                2 (methods)
+            290 LOAD_ATTR                5 (NULL|self + get)
+            310 LOAD_CONST               7 ('email')
+            312 CALL                     1
+            320 LOAD_CONST               5 (True)
+            322 IS_OP                    0
+        >>  324 STORE_FAST               4 (can_unlink)
+
+125         326 LOAD_GLOBAL              1 (NULL + isinstance)
+            336 LOAD_FAST                1 (data)
+            338 LOAD_ATTR                5 (NULL|self + get)
+            358 LOAD_CONST               8 ('username')
+            360 CALL                     1
+            368 LOAD_GLOBAL              8 (str)
+            378 CALL                     2
+            386 POP_JUMP_IF_FALSE       17 (to 422)
+            388 LOAD_FAST                1 (data)
+            390 LOAD_ATTR                5 (NULL|self + get)
+            410 LOAD_CONST               8 ('username')
+            412 CALL                     1
+            420 JUMP_FORWARD             1 (to 424)
+        >>  422 LOAD_CONST               9 ('')
+        >>  424 STORE_FAST               5 (username)
+
+127         426 LOAD_CONST               5 (True)
+
+128         428 LOAD_FAST                1 (data)
+            430 LOAD_ATTR                5 (NULL|self + get)
+            450 LOAD_CONST              10 ('enabled')
+            452 CALL                     1
+            460 LOAD_CONST               5 (True)
+            462 IS_OP                    0
+
+129         464 LOAD_FAST                3 (linked)
+
+130         466 LOAD_FAST                5 (username)
+            468 LOAD_ATTR               11 (NULL|self + strip)
+            488 CALL                     0
+            496 LOAD_CONST              11 (None)
+            498 LOAD_CONST              12 (40)
+            500 BINARY_SLICE
+
+131         502 LOAD_FAST                4 (can_unlink)
+
+132         504 LOAD_FAST                3 (linked)
+            506 COPY                     1
+            508 POP_JUMP_IF_FALSE        3 (to 516)
+            510 POP_TOP
+            512 LOAD_FAST                4 (can_unlink)
+            514 UNARY_NOT
+
+133     >>  516 LOAD_FAST                3 (linked)
+
+134         518 LOAD_FAST                2 (methods)
+            520 LOAD_ATTR                5 (NULL|self + get)
+            540 LOAD_CONST               7 ('email')
+            542 CALL                     1
+            550 LOAD_CONST               5 (True)
+            552 IS_OP                    0
+
+135         554 LOAD_FAST                2 (methods)
+            556 LOAD_ATTR                5 (NULL|self + get)
+            576 LOAD_CONST              13 ('emailPending')
+            578 CALL                     1
+            586 LOAD_CONST               5 (True)
+            588 IS_OP                    0
+
+136         590 LOAD_GLOBAL             12 (UNLINK_NOTE)
+
+137         600 LOAD_GLOBAL             14 (SWITCH_NOTE)
+
+138         610 LOAD_FAST                2 (methods)
+            612 LOAD_ATTR                5 (NULL|self + get)
+            632 LOAD_CONST              13 ('emailPending')
+            634 CALL                     1
+            642 LOAD_CONST               5 (True)
+            644 IS_OP                    0
+            646 POP_JUMP_IF_FALSE       11 (to 670)
+            648 LOAD_GLOBAL             16 (COPY)
+            658 LOAD_CONST              14 ('only_login_pending')
+            660 BINARY_SUBSCR
+
+126         664 LOAD_CONST              16 (('ok', 'enabled', 'linked', 'username', 'canUnlink', 'onlyLogin', 'canSwitch', 'emailLogin', 'emailPending', 'unlinkNote', 'switchNote', 'onlyLoginNote'))
+            666 BUILD_CONST_KEY_MAP     12
+            668 RETURN_VALUE
+
+138     >>  670 LOAD_GLOBAL             16 (COPY)
+            680 LOAD_CONST              15 ('only_login')
+            682 BINARY_SUBSCR
+
+126         686 LOAD_CONST              16 (('ok', 'enabled', 'linked', 'username', 'canUnlink', 'onlyLogin', 'canSwitch', 'emailLogin', 'emailPending', 'unlinkNote', 'switchNote', 'onlyLoginNote'))
+            688 BUILD_CONST_KEY_MAP     12
+            690 RETURN_VALUE
+
+======================================================================
+NESTED: unlink_answer
+======================================================================
+142           0 RESUME                   0
+
+143           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (answer)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_FALSE        2 (to 38)
+             34 LOAD_FAST                0 (answer)
+             36 JUMP_FORWARD             1 (to 40)
+        >>   38 BUILD_MAP                0
+        >>   40 STORE_FAST               1 (data)
+
+144          42 LOAD_FAST                1 (data)
+             44 LOAD_ATTR                5 (NULL|self + get)
+             64 LOAD_CONST               1 ('ok')
+             66 CALL                     1
+             74 LOAD_CONST               2 (True)
+             76 IS_OP                    0
+             78 POP_JUMP_IF_FALSE       33 (to 146)
+             80 LOAD_FAST                1 (data)
+             82 LOAD_ATTR                5 (NULL|self + get)
+            102 LOAD_CONST               3 ('unlinked')
+            104 CALL                     1
+            112 LOAD_CONST               2 (True)
+            114 IS_OP                    0
+            116 POP_JUMP_IF_FALSE       14 (to 146)
+
+145         118 LOAD_CONST               2 (True)
+            120 LOAD_CONST               2 (True)
+            122 LOAD_CONST               4 (False)
+            124 LOAD_GLOBAL              6 (COPY)
+            134 LOAD_CONST               3 ('unlinked')
+            136 BINARY_SUBSCR
+            140 LOAD_CONST               5 (('ok', 'unlinked', 'discordLinked', 'message'))
+            142 BUILD_CONST_KEY_MAP      4
+            144 RETURN_VALUE
+
+146     >>  146 LOAD_GLOBAL              9 (NULL + refusal)
+            156 LOAD_FAST                1 (data)
+            158 CALL                     1
+            166 RETURN_VALUE
+
+======================================================================
+NESTED: attach_answer
+======================================================================
+149           0 RESUME                   0
+
+152           2 LOAD_FAST                0 (raw)
+              4 POP_JUMP_IF_NOT_NONE   119 (to 244)
+
+153           6 LOAD_GLOBAL              1 (NULL + isinstance)
+             16 LOAD_FAST                1 (local)
+             18 LOAD_GLOBAL              2 (dict)
+             28 CALL                     2
+             36 POP_JUMP_IF_FALSE        2 (to 42)
+             38 LOAD_FAST                1 (local)
+             40 JUMP_FORWARD             1 (to 44)
+        >>   42 BUILD_MAP                0
+        >>   44 STORE_FAST               3 (got)
+
+154          46 LOAD_FAST                3 (got)
+             48 LOAD_ATTR                5 (NULL|self + get)
+             68 LOAD_CONST               2 ('ok')
+             70 CALL                     1
+             78 POP_JUMP_IF_FALSE       13 (to 106)
+
+155          80 LOAD_CONST               3 (False)
+             82 LOAD_CONST               4 ('failed')
+             84 LOAD_GLOBAL              6 (COPY)
+             94 LOAD_CONST               4 ('failed')
+             96 BINARY_SUBSCR
+            100 LOAD_CONST               5 (('ok', 'code', 'error'))
+            102 BUILD_CONST_KEY_MAP      3
+            104 RETURN_VALUE
+
+156     >>  106 LOAD_CONST               3 (False)
+            108 LOAD_GLOBAL              9 (NULL + str)
+            118 LOAD_FAST                3 (got)
+            120 LOAD_ATTR                5 (NULL|self + get)
+            140 LOAD_CONST               6 ('code')
+            142 CALL                     1
+            150 COPY                     1
+            152 POP_JUMP_IF_TRUE         2 (to 158)
+            154 POP_TOP
+            156 LOAD_CONST               4 ('failed')
+        >>  158 CALL                     1
+
+157         166 LOAD_GLOBAL             11 (NULL + sentence)
+            176 LOAD_FAST                3 (got)
+            178 LOAD_ATTR                5 (NULL|self + get)
+            198 LOAD_CONST               7 ('error')
+            200 CALL                     1
+            208 CALL                     1
+            216 COPY                     1
+            218 POP_JUMP_IF_TRUE         9 (to 238)
+            220 POP_TOP
+            222 LOAD_GLOBAL              6 (COPY)
+            232 LOAD_CONST               4 ('failed')
+            234 BINARY_SUBSCR
+
+156     >>  238 LOAD_CONST               5 (('ok', 'code', 'error'))
+            240 BUILD_CONST_KEY_MAP      3
+            242 RETURN_VALUE
+
+158     >>  244 LOAD_GLOBAL              1 (NULL + isinstance)
+            254 LOAD_FAST                0 (raw)
+            256 LOAD_GLOBAL              2 (dict)
+            266 CALL                     2
+            274 POP_JUMP_IF_FALSE        2 (to 280)
+            276 LOAD_FAST                0 (raw)
+            278 JUMP_FORWARD             1 (to 282)
+        >>  280 BUILD_MAP                0
+        >>  282 STORE_FAST               4 (data)
+
+159         284 LOAD_FAST                4 (data)
+            286 LOAD_ATTR                5 (NULL|self + get)
+            306 LOAD_CONST               2 ('ok')
+            308 CALL                     1
+            316 LOAD_CONST               8 (True)
+            318 IS_OP                    0
+            320 POP_JUMP_IF_FALSE      181 (to 684)
+            322 LOAD_FAST                4 (data)
+            324 LOAD_ATTR                5 (NULL|self + get)
+            344 LOAD_CONST               9 ('linked')
+            346 CALL                     1
+            354 LOAD_CONST               8 (True)
+            356 IS_OP                    0
+            358 POP_JUMP_IF_FALSE      162 (to 684)
+            360 LOAD_FAST                4 (data)
+            362 LOAD_ATTR                5 (NULL|self + get)
+            382 LOAD_CONST              10 ('session')
+            384 CALL                     1
+            392 POP_JUMP_IF_TRUE       145 (to 684)
+
+160         394 LOAD_FAST                4 (data)
+            396 LOAD_ATTR                5 (NULL|self + get)
+            416 LOAD_CONST              11 ('switched')
+            418 CALL                     1
+            426 LOAD_CONST               8 (True)
+            428 IS_OP                    0
+            430 STORE_FAST               5 (switched)
+
+161         432 LOAD_FAST                4 (data)
+            434 LOAD_ATTR                5 (NULL|self + get)
+            454 LOAD_CONST              12 ('unchanged')
+            456 CALL                     1
+            464 POP_JUMP_IF_FALSE        9 (to 484)
+            466 LOAD_GLOBAL              6 (COPY)
+            476 LOAD_CONST              13 ('same')
+            478 BINARY_SUBSCR
+            482 JUMP_FORWARD            19 (to 522)
+        >>  484 LOAD_FAST                5 (switched)
+            486 POP_JUMP_IF_FALSE        9 (to 506)
+            488 LOAD_GLOBAL              6 (COPY)
+            498 LOAD_CONST              11 ('switched')
+            500 BINARY_SUBSCR
+            504 JUMP_FORWARD             8 (to 522)
+        >>  506 LOAD_GLOBAL              6 (COPY)
+            516 LOAD_CONST               9 ('linked')
+            518 BINARY_SUBSCR
+        >>  522 STORE_FAST               6 (message)
+
+162         524 LOAD_GLOBAL              1 (NULL + isinstance)
+            534 LOAD_FAST                4 (data)
+            536 LOAD_ATTR                5 (NULL|self + get)
+            556 LOAD_CONST              14 ('username')
+            558 CALL                     1
+            566 LOAD_GLOBAL              8 (str)
+            576 CALL                     2
+            584 POP_JUMP_IF_FALSE       17 (to 620)
+            586 LOAD_FAST                4 (data)
+            588 LOAD_ATTR                5 (NULL|self + get)
+            608 LOAD_CONST              14 ('username')
+            610 CALL                     1
+            618 JUMP_FORWARD             1 (to 622)
+        >>  620 LOAD_CONST              15 ('')
+        >>  622 STORE_FAST               7 (username)
+
+163         624 LOAD_CONST               8 (True)
+            626 LOAD_FAST                2 (mode)
+            628 LOAD_CONST               8 (True)
+            630 LOAD_FAST                5 (switched)
+
+164         632 LOAD_FAST                4 (data)
+            634 LOAD_ATTR                5 (NULL|self + get)
+            654 LOAD_CONST              12 ('unchanged')
+            656 CALL                     1
+            664 LOAD_CONST               8 (True)
+            666 IS_OP                    0
+            668 LOAD_FAST                7 (username)
+            670 LOAD_CONST               1 (None)
+            672 LOAD_CONST              16 (40)
+            674 BINARY_SLICE
+            676 LOAD_FAST                6 (message)
+
+163         678 LOAD_CONST              17 (('ok', 'manage', 'discordLinked', 'switched', 'unchanged', 'username', 'message'))
+            680 BUILD_CONST_KEY_MAP      7
+            682 RETURN_VALUE
+
+165     >>  684 LOAD_FAST                4 (data)
+            686 LOAD_ATTR                5 (NULL|self + get)
+            706 LOAD_CONST               2 ('ok')
+            708 CALL                     1
+            716 LOAD_CONST               8 (True)
+            718 IS_OP                    0
+            720 POP_JUMP_IF_FALSE       13 (to 748)
+
+167         722 LOAD_CONST               3 (False)
+            724 LOAD_CONST               4 ('failed')
+            726 LOAD_GLOBAL              6 (COPY)
+            736 LOAD_CONST               4 ('failed')
+            738 BINARY_SUBSCR
+            742 LOAD_CONST               5 (('ok', 'code', 'error'))
+            744 BUILD_CONST_KEY_MAP      3
+            746 RETURN_VALUE
+
+168     >>  748 LOAD_GLOBAL             13 (NULL + refusal)
+            758 LOAD_FAST                4 (data)
+            760 CALL                     1
+            768 RETURN_VALUE
+
+======================================================================
+NESTED: manage_extra
+======================================================================
+171           0 RESUME                   0
+
+174           2 LOAD_CONST               1 ('session')
+              4 LOAD_FAST                0 (session)
+              6 BUILD_MAP                1
+              8 RETURN_VALUE

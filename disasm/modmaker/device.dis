@@ -1,0 +1,3682 @@
+"""Device info for the 1.2.0 app.device event. Nothing here identifies a person.
+
+device_id is SHA-256(DEVICE_SALT + the primary network adapter's MAC), first 32 hex. The MAC itself never
+leaves the PC; when Python can only make up a random MAC (no adapter found), device_id is "" instead.
+The rest is coarse hardware and settings: OS and version, CPU and GPU model names, RAM rounded to whole
+GB, the primary screen's resolution, the UI locale and the time zone. No PC name, user name, serial,
+IP addre"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ('Device info for the 1.2.0 app.device event. Nothing here identifies a person.\n\ndevice_id is SHA-256(DEVICE_SALT + the primary network adapter\'s MAC), first 32 hex. The MAC itself never\nleaves the PC; when Python can only make up a random MAC (no adapter found), device_id is "" instead.\nThe rest is coarse hardware and settings: OS and version, CPU and GPU model names, RAM rounded to whole\nGB, the primary screen\'s resolution, the UI locale and the time zone. No PC name, user name, serial,\nIP address, path or file name.\n')
+              6 STORE_NAME               0 (__doc__)
+
+  9           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+ 11          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (hashlib)
+             26 STORE_NAME               3 (hashlib)
+
+ 12          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (locale)
+             34 STORE_NAME               4 (locale)
+
+ 13          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               3 (None)
+             40 IMPORT_NAME              5 (os)
+             42 STORE_NAME               5 (os)
+
+ 14          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               3 (None)
+             48 IMPORT_NAME              6 (platform)
+             50 STORE_NAME               6 (platform)
+
+ 15          52 LOAD_CONST               1 (0)
+             54 LOAD_CONST               3 (None)
+             56 IMPORT_NAME              7 (re)
+             58 STORE_NAME               7 (re)
+
+ 16          60 LOAD_CONST               1 (0)
+             62 LOAD_CONST               3 (None)
+             64 IMPORT_NAME              8 (sys)
+             66 STORE_NAME               8 (sys)
+
+ 17          68 LOAD_CONST               1 (0)
+             70 LOAD_CONST               3 (None)
+             72 IMPORT_NAME              9 (time)
+             74 STORE_NAME               9 (time)
+
+ 18          76 LOAD_CONST               1 (0)
+             78 LOAD_CONST               3 (None)
+             80 IMPORT_NAME             10 (uuid)
+             82 STORE_NAME              10 (uuid)
+
+ 19          84 LOAD_CONST               1 (0)
+             86 LOAD_CONST               4 (('Any', 'Callable', 'Dict', 'Optional'))
+             88 IMPORT_NAME             11 (typing)
+             90 IMPORT_FROM             12 (Any)
+             92 STORE_NAME              12 (Any)
+             94 IMPORT_FROM             13 (Callable)
+             96 STORE_NAME              13 (Callable)
+             98 IMPORT_FROM             14 (Dict)
+            100 STORE_NAME              14 (Dict)
+            102 IMPORT_FROM             15 (Optional)
+            104 STORE_NAME              15 (Optional)
+            106 POP_TOP
+
+ 21         108 LOAD_CONST               5 ('modmaker-device-v1:')
+            110 STORE_NAME              16 (DEVICE_SALT)
+
+ 22         112 LOAD_CONST               6 (1099511627776)
+            114 STORE_NAME              17 (_MULTICAST)
+
+ 23         116 PUSH_NULL
+            118 LOAD_NAME                7 (re)
+            120 LOAD_ATTR               36 (compile)
+            140 LOAD_CONST               7 ('[^A-Za-z0-9 ()@.+/_-]')
+            142 CALL                     1
+            150 STORE_NAME              19 (_MODEL_BAD)
+
+ 26         152 LOAD_CONST              32 ((None,))
+            154 LOAD_CONST              33 (('node', 'Optional[int]', 'return', 'str'))
+            156 LOAD_CONST               8 (<code object device_id at 0x000001EFB878F670, file "modmaker\device.py", line 26>)
+            158 MAKE_FUNCTION            5 (defaults, annotations)
+            160 STORE_NAME              20 (device_id)
+
+ 36         162 LOAD_CONST               9 ('modmaker-fp-v1:')
+            164 STORE_NAME              21 (FP_SALT)
+
+ 39         166 LOAD_CONST              34 (('return', 'str'))
+            168 LOAD_CONST              10 (<code object machine_guid at 0x000001EFB8C55B30, file "modmaker\device.py", line 39>)
+            170 MAKE_FUNCTION            4 (annotations)
+            172 STORE_NAME              22 (machine_guid)
+
+ 44         174 NOP
+
+ 45         176 NOP
+
+ 44         178 LOAD_CONST              35 ((None, None, None, None))
+
+ 45         180 NOP
+
+ 44         182 NOP
+
+ 45         184 NOP
+
+ 44         186 LOAD_CONST              36 (('node', 'Optional[int]', 'guid', 'Optional[str]', 'cpu', 'Optional[str]', 'ram', 'Optional[int]', 'return', 'str'))
+            188 LOAD_CONST              12 (<code object fingerprint at 0x000001EFB8A32E70, file "modmaker\device.py", line 44>)
+            190 MAKE_FUNCTION            5 (defaults, annotations)
+            192 STORE_NAME              23 (fingerprint)
+
+ 64         194 LOAD_CONST              37 (('return', 'int'))
+            196 LOAD_CONST              13 (<code object cpu_cores at 0x000001EFB8C3DBD0, file "modmaker\device.py", line 64>)
+            198 MAKE_FUNCTION            4 (annotations)
+            200 STORE_NAME              24 (cpu_cores)
+
+ 68         202 LOAD_CONST              32 ((None,))
+            204 LOAD_CONST              38 (('path', 'Optional[str]', 'return', 'Dict[str, int]'))
+            206 LOAD_CONST              14 (<code object disk_space at 0x000001EFB89A8350, file "modmaker\device.py", line 68>)
+            208 MAKE_FUNCTION            5 (defaults, annotations)
+            210 STORE_NAME              25 (disk_space)
+
+ 86         212 LOAD_CONST              39 (('text', 'Any', 'return', 'str'))
+            214 LOAD_CONST              15 (<code object _model at 0x000001EFB8731FD0, file "modmaker\device.py", line 86>)
+            216 MAKE_FUNCTION            4 (annotations)
+            218 STORE_NAME              26 (_model)
+
+ 90         220 LOAD_CONST              40 (('root', 'str', 'key', 'str', 'name', 'str', 'return', 'str'))
+            222 LOAD_CONST              16 (<code object _winreg_value at 0x000001EFB8BEF230, file "modmaker\device.py", line 90>)
+            224 MAKE_FUNCTION            4 (annotations)
+            226 STORE_NAME              27 (_winreg_value)
+
+100         228 LOAD_CONST              34 (('return', 'str'))
+            230 LOAD_CONST              17 (<code object cpu_model at 0x000001EFB8993530, file "modmaker\device.py", line 100>)
+            232 MAKE_FUNCTION            4 (annotations)
+            234 STORE_NAME              28 (cpu_model)
+
+117         236 LOAD_CONST              34 (('return', 'str'))
+            238 LOAD_CONST              18 (<code object gpu_model at 0x000001EFB872FC50, file "modmaker\device.py", line 117>)
+            240 MAKE_FUNCTION            4 (annotations)
+            242 STORE_NAME              29 (gpu_model)
+
+127         244 LOAD_CONST              37 (('return', 'int'))
+            246 LOAD_CONST              19 (<code object ram_gb at 0x000001EFB8A59860, file "modmaker\device.py", line 127>)
+            248 MAKE_FUNCTION            4 (annotations)
+            250 STORE_NAME              30 (ram_gb)
+
+152         252 LOAD_CONST               3 (None)
+            254 STORE_GLOBAL            31 (_WIN_VERSION)
+            256 LOAD_CONST              11 ('Optional[str]')
+            258 LOAD_NAME               32 (__annotations__)
+            260 LOAD_CONST              20 ('_WIN_VERSION')
+            262 STORE_SUBSCR
+
+155         266 LOAD_CONST              34 (('return', 'str'))
+            268 LOAD_CONST              21 (<code object windows_version at 0x000001EFB878F130, file "modmaker\device.py", line 155>)
+            270 MAKE_FUNCTION            4 (annotations)
+            272 STORE_NAME              33 (windows_version)
+
+176         274 LOAD_CONST              34 (('return', 'str'))
+            276 LOAD_CONST              22 (<code object os_label at 0x000001EFB8C9A440, file "modmaker\device.py", line 176>)
+            278 MAKE_FUNCTION            4 (annotations)
+            280 STORE_NAME              34 (os_label)
+
+190         282 LOAD_CONST              41 (('return', 'Dict[str, str]'))
+            284 LOAD_CONST              23 (<code object os_info at 0x000001EFB877A5B0, file "modmaker\device.py", line 190>)
+            286 MAKE_FUNCTION            4 (annotations)
+            288 STORE_NAME              35 (os_info)
+
+196         290 LOAD_CONST              34 (('return', 'str'))
+            292 LOAD_CONST              24 (<code object qt_locale at 0x000001EFB8C4CD40, file "modmaker\device.py", line 196>)
+            294 MAKE_FUNCTION            4 (annotations)
+            296 STORE_NAME              36 (qt_locale)
+
+205         298 LOAD_CONST              39 (('text', 'Any', 'return', 'str'))
+            300 LOAD_CONST              25 (<code object language_name at 0x000001EFB87734B0, file "modmaker\device.py", line 205>)
+            302 MAKE_FUNCTION            4 (annotations)
+            304 STORE_NAME              37 (language_name)
+
+211         306 LOAD_CONST              34 (('return', 'str'))
+            308 LOAD_CONST              26 (<code object _windows_language at 0x000001EFB8BEF6E0, file "modmaker\device.py", line 211>)
+            310 MAKE_FUNCTION            4 (annotations)
+            312 STORE_NAME              38 (_windows_language)
+
+218         314 LOAD_CONST              34 (('return', 'str'))
+            316 LOAD_CONST              27 (<code object _qt_language at 0x000001EFB8C4CE70, file "modmaker\device.py", line 218>)
+            318 MAKE_FUNCTION            4 (annotations)
+            320 STORE_NAME              39 (_qt_language)
+
+223         322 LOAD_CONST              34 (('return', 'str'))
+            324 LOAD_CONST              28 (<code object display_language at 0x000001EFB8BCD7F0, file "modmaker\device.py", line 223>)
+            326 MAKE_FUNCTION            4 (annotations)
+            328 STORE_NAME              40 (display_language)
+
+235         330 LOAD_CONST              32 ((None,))
+            332 LOAD_CONST              42 (('loc', 'Optional[str]', 'return', 'Dict[str, Any]'))
+            334 LOAD_CONST              29 (<code object locale_tz at 0x000001EFB89A8710, file "modmaker\device.py", line 235>)
+            336 MAKE_FUNCTION            5 (defaults, annotations)
+            338 STORE_NAME              41 (locale_tz)
+
+244         340 LOAD_CONST              34 (('return', 'str'))
+            342 LOAD_CONST              30 (<code object screen at 0x000001EFB8773630, file "modmaker\device.py", line 244>)
+            344 MAKE_FUNCTION            4 (annotations)
+            346 STORE_NAME              42 (screen)
+
+256         348 LOAD_NAME               42 (screen)
+            350 LOAD_CONST               3 (None)
+            352 BUILD_TUPLE              2
+            354 LOAD_CONST              43 (('screen_fn', 'Callable[[], str]', 'loc', 'Optional[str]', 'return', 'Dict[str, Any]'))
+            356 LOAD_CONST              31 (<code object info at 0x000001EFB89A8CE0, file "modmaker\device.py", line 256>)
+            358 MAKE_FUNCTION            5 (defaults, annotations)
+            360 STORE_NAME              43 (info)
+            362 RETURN_CONST             3 (None)
+
+Disassembly of <code object device_id at 0x000001EFB878F670, file "modmaker\device.py", line 26>:
+ 26           0 RESUME                   0
+
+ 27           2 NOP
+
+ 28           4 LOAD_FAST                0 (node)
+              6 POP_JUMP_IF_NOT_NONE    20 (to 48)
+              8 LOAD_GLOBAL              1 (NULL + uuid)
+             18 LOAD_ATTR                2 (getnode)
+             38 CALL                     0
+             46 JUMP_FORWARD            10 (to 68)
+        >>   48 LOAD_GLOBAL              5 (NULL + int)
+             58 LOAD_FAST                0 (node)
+             60 CALL                     1
+        >>   68 STORE_FAST               1 (mac)
+
+ 31          70 LOAD_FAST                1 (mac)
+             72 LOAD_CONST               2 (0)
+             74 COMPARE_OP              26 (<=)
+             78 POP_JUMP_IF_TRUE         9 (to 98)
+             80 LOAD_FAST                1 (mac)
+             82 LOAD_GLOBAL              8 (_MULTICAST)
+             92 BINARY_OP                1 (&)
+             96 POP_JUMP_IF_FALSE        1 (to 100)
+
+ 32     >>   98 RETURN_CONST             1 ('')
+
+ 33     >>  100 LOAD_GLOBAL             11 (NULL + hashlib)
+            110 LOAD_ATTR               12 (sha256)
+            130 LOAD_GLOBAL             14 (DEVICE_SALT)
+            140 LOAD_FAST                1 (mac)
+            142 LOAD_CONST               3 ('012x')
+            144 FORMAT_VALUE             4 (with format)
+            146 BINARY_OP                0 (+)
+            150 LOAD_ATTR               17 (NULL|self + encode)
+            170 LOAD_CONST               4 ('ascii')
+            172 CALL                     1
+            180 CALL                     1
+            188 LOAD_ATTR               19 (NULL|self + hexdigest)
+            208 CALL                     0
+            216 LOAD_CONST               0 (None)
+            218 LOAD_CONST               5 (32)
+            220 BINARY_SLICE
+            222 RETURN_VALUE
+        >>  224 PUSH_EXC_INFO
+
+ 29         226 LOAD_GLOBAL              6 (Exception)
+            236 CHECK_EXC_MATCH
+            238 POP_JUMP_IF_FALSE        3 (to 246)
+            240 POP_TOP
+
+ 30         242 POP_EXCEPT
+            244 RETURN_CONST             1 ('')
+
+ 29     >>  246 RERAISE                  0
+        >>  248 COPY                     3
+            250 POP_EXCEPT
+            252 RERAISE                  1
+ExceptionTable:
+  4 to 68 -> 224 [0]
+  224 to 240 -> 248 [1] lasti
+  246 to 246 -> 248 [1] lasti
+
+Disassembly of <code object machine_guid at 0x000001EFB8C55B30, file "modmaker\device.py", line 39>:
+ 39           0 RESUME                   0
+
+ 41           2 LOAD_GLOBAL              1 (NULL + _winreg_value)
+             12 LOAD_CONST               1 ('HKEY_LOCAL_MACHINE')
+             14 LOAD_CONST               2 ('SOFTWARE\\Microsoft\\Cryptography')
+             16 LOAD_CONST               3 ('MachineGuid')
+             18 CALL                     3
+             26 LOAD_ATTR                3 (NULL|self + strip)
+             46 CALL                     0
+             54 LOAD_ATTR                5 (NULL|self + lower)
+             74 CALL                     0
+             82 RETURN_VALUE
+
+Disassembly of <code object fingerprint at 0x000001EFB8A32E70, file "modmaker\device.py", line 44>:
+ 44           0 RESUME                   0
+
+ 50           2 NOP
+
+ 51           4 LOAD_FAST                0 (node)
+              6 POP_JUMP_IF_NOT_NONE    20 (to 48)
+              8 LOAD_GLOBAL              1 (NULL + uuid)
+             18 LOAD_ATTR                2 (getnode)
+             38 CALL                     0
+             46 JUMP_FORWARD            10 (to 68)
+        >>   48 LOAD_GLOBAL              5 (NULL + int)
+             58 LOAD_FAST                0 (node)
+             60 CALL                     1
+        >>   68 STORE_FAST               4 (mac)
+
+ 54     >>   70 LOAD_FAST                4 (mac)
+             72 LOAD_CONST               2 (0)
+             74 COMPARE_OP              68 (>)
+             78 POP_JUMP_IF_FALSE       13 (to 106)
+             80 LOAD_FAST                4 (mac)
+             82 LOAD_GLOBAL              8 (_MULTICAST)
+             92 BINARY_OP                1 (&)
+             96 POP_JUMP_IF_TRUE         4 (to 106)
+             98 LOAD_FAST                4 (mac)
+            100 LOAD_CONST               3 ('012x')
+            102 FORMAT_VALUE             4 (with format)
+            104 JUMP_FORWARD             1 (to 108)
+        >>  106 LOAD_CONST               4 ('')
+        >>  108 STORE_FAST               5 (mac_s)
+
+ 55         110 LOAD_FAST                1 (guid)
+            112 POP_JUMP_IF_NOT_NONE    10 (to 134)
+            114 LOAD_GLOBAL             11 (NULL + machine_guid)
+            124 CALL                     0
+            132 JUMP_FORWARD            42 (to 218)
+        >>  134 LOAD_GLOBAL             13 (NULL + str)
+            144 LOAD_FAST                1 (guid)
+            146 COPY                     1
+            148 POP_JUMP_IF_TRUE         2 (to 154)
+            150 POP_TOP
+            152 LOAD_CONST               4 ('')
+        >>  154 CALL                     1
+            162 LOAD_ATTR               15 (NULL|self + strip)
+            182 CALL                     0
+            190 LOAD_ATTR               17 (NULL|self + lower)
+            210 CALL                     0
+        >>  218 STORE_FAST               1 (guid)
+
+ 56         220 LOAD_FAST                5 (mac_s)
+            222 POP_JUMP_IF_TRUE         3 (to 230)
+            224 LOAD_FAST                1 (guid)
+            226 POP_JUMP_IF_TRUE         1 (to 230)
+
+ 57         228 RETURN_CONST             4 ('')
+
+ 58     >>  230 LOAD_FAST                2 (cpu)
+            232 POP_JUMP_IF_NOT_NONE    10 (to 254)
+            234 LOAD_GLOBAL             19 (NULL + cpu_model)
+            244 CALL                     0
+            252 JUMP_FORWARD             1 (to 256)
+        >>  254 LOAD_FAST                2 (cpu)
+        >>  256 STORE_FAST               2 (cpu)
+
+ 59         258 LOAD_FAST                3 (ram)
+            260 POP_JUMP_IF_NOT_NONE    10 (to 282)
+            262 LOAD_GLOBAL             21 (NULL + ram_gb)
+            272 CALL                     0
+            280 JUMP_FORWARD             1 (to 284)
+        >>  282 LOAD_FAST                3 (ram)
+        >>  284 STORE_FAST               3 (ram)
+
+ 60         286 LOAD_CONST               5 ('|')
+            288 LOAD_ATTR               23 (NULL|self + join)
+            308 LOAD_GLOBAL             24 (FP_SALT)
+            318 LOAD_FAST                5 (mac_s)
+            320 LOAD_FAST                1 (guid)
+            322 LOAD_GLOBAL             13 (NULL + str)
+            332 LOAD_FAST                2 (cpu)
+            334 COPY                     1
+            336 POP_JUMP_IF_TRUE         2 (to 342)
+            338 POP_TOP
+            340 LOAD_CONST               4 ('')
+        >>  342 CALL                     1
+            350 LOAD_GLOBAL             13 (NULL + str)
+            360 LOAD_GLOBAL              5 (NULL + int)
+            370 LOAD_FAST                3 (ram)
+            372 COPY                     1
+            374 POP_JUMP_IF_TRUE         2 (to 380)
+            376 POP_TOP
+            378 LOAD_CONST               2 (0)
+        >>  380 CALL                     1
+            388 CALL                     1
+            396 BUILD_TUPLE              5
+            398 CALL                     1
+            406 STORE_FAST               6 (raw)
+
+ 61         408 LOAD_GLOBAL             27 (NULL + hashlib)
+            418 LOAD_ATTR               28 (sha256)
+            438 LOAD_FAST                6 (raw)
+            440 LOAD_ATTR               31 (NULL|self + encode)
+            460 LOAD_CONST               6 ('utf-8')
+            462 CALL                     1
+            470 CALL                     1
+            478 LOAD_ATTR               33 (NULL|self + hexdigest)
+            498 CALL                     0
+            506 LOAD_CONST               1 (None)
+            508 LOAD_CONST               7 (32)
+            510 BINARY_SLICE
+            512 RETURN_VALUE
+        >>  514 PUSH_EXC_INFO
+
+ 52         516 LOAD_GLOBAL              6 (Exception)
+            526 CHECK_EXC_MATCH
+            528 POP_JUMP_IF_FALSE        5 (to 540)
+            530 POP_TOP
+
+ 53         532 LOAD_CONST               2 (0)
+            534 STORE_FAST               4 (mac)
+            536 POP_EXCEPT
+            538 JUMP_BACKWARD          235 (to 70)
+
+ 52     >>  540 RERAISE                  0
+        >>  542 COPY                     3
+            544 POP_EXCEPT
+            546 RERAISE                  1
+ExceptionTable:
+  4 to 68 -> 514 [0]
+  514 to 534 -> 542 [1] lasti
+  540 to 540 -> 542 [1] lasti
+
+Disassembly of <code object cpu_cores at 0x000001EFB8C3DBD0, file "modmaker\device.py", line 64>:
+ 64           0 RESUME                   0
+
+ 65           2 LOAD_GLOBAL              1 (NULL + int)
+             12 LOAD_GLOBAL              3 (NULL + os)
+             22 LOAD_ATTR                4 (cpu_count)
+             42 CALL                     0
+             50 COPY                     1
+             52 POP_JUMP_IF_TRUE         2 (to 58)
+             54 POP_TOP
+             56 LOAD_CONST               1 (0)
+        >>   58 CALL                     1
+             66 RETURN_VALUE
+
+Disassembly of <code object disk_space at 0x000001EFB89A8350, file "modmaker\device.py", line 68>:
+ 68           0 RESUME                   0
+
+ 70           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (None)
+              6 IMPORT_NAME              0 (shutil)
+              8 STORE_FAST               1 (shutil)
+
+ 71          10 LOAD_FAST                0 (path)
+             12 POP_JUMP_IF_TRUE       160 (to 334)
+
+ 72          14 LOAD_GLOBAL              2 (os)
+             24 LOAD_ATTR                4 (environ)
+             44 LOAD_ATTR                7 (NULL|self + get)
+             64 LOAD_CONST               3 ('APPDATA')
+             66 CALL                     1
+             74 COPY                     1
+             76 POP_JUMP_IF_TRUE        62 (to 202)
+             78 POP_TOP
+             80 LOAD_GLOBAL              2 (os)
+             90 LOAD_ATTR                8 (path)
+            110 LOAD_ATTR               11 (NULL|self + join)
+            130 LOAD_GLOBAL              2 (os)
+            140 LOAD_ATTR                8 (path)
+            160 LOAD_ATTR               13 (NULL|self + expanduser)
+            180 LOAD_CONST               4 ('~')
+            182 CALL                     1
+            190 LOAD_CONST               5 ('AppData')
+            192 LOAD_CONST               6 ('Roaming')
+            194 CALL                     3
+        >>  202 STORE_FAST               2 (appdata)
+
+ 73         204 LOAD_GLOBAL              2 (os)
+            214 LOAD_ATTR                4 (environ)
+            234 LOAD_ATTR                7 (NULL|self + get)
+            254 LOAD_CONST               7 ('MODMAKER_HOME')
+            256 CALL                     1
+            264 COPY                     1
+            266 POP_JUMP_IF_TRUE        32 (to 332)
+            268 POP_TOP
+            270 LOAD_GLOBAL              2 (os)
+            280 LOAD_ATTR                8 (path)
+            300 LOAD_ATTR               11 (NULL|self + join)
+            320 LOAD_FAST                2 (appdata)
+            322 LOAD_CONST               8 ('ModMaker')
+            324 CALL                     2
+        >>  332 STORE_FAST               0 (path)
+
+ 74     >>  334 NOP
+
+ 75         336 LOAD_FAST                0 (path)
+            338 POP_JUMP_IF_FALSE      104 (to 548)
+            340 LOAD_GLOBAL              2 (os)
+            350 LOAD_ATTR                8 (path)
+            370 LOAD_ATTR               15 (NULL|self + exists)
+            390 LOAD_FAST                0 (path)
+            392 CALL                     1
+            400 POP_JUMP_IF_TRUE        73 (to 548)
+
+ 76     >>  402 LOAD_GLOBAL              2 (os)
+            412 LOAD_ATTR                8 (path)
+            432 LOAD_ATTR               17 (NULL|self + dirname)
+            452 LOAD_FAST                0 (path)
+            454 CALL                     1
+            462 STORE_FAST               3 (parent)
+
+ 77         464 LOAD_FAST                3 (parent)
+            466 LOAD_FAST                0 (path)
+            468 COMPARE_OP              40 (==)
+            472 POP_JUMP_IF_FALSE        1 (to 476)
+
+ 78         474 JUMP_FORWARD            36 (to 548)
+
+ 79     >>  476 LOAD_FAST                3 (parent)
+            478 STORE_FAST               0 (path)
+
+ 75         480 LOAD_FAST                0 (path)
+            482 POP_JUMP_IF_FALSE       32 (to 548)
+            484 LOAD_GLOBAL              2 (os)
+            494 LOAD_ATTR                8 (path)
+            514 LOAD_ATTR               15 (NULL|self + exists)
+            534 LOAD_FAST                0 (path)
+            536 CALL                     1
+            544 POP_JUMP_IF_TRUE         1 (to 548)
+            546 JUMP_BACKWARD           73 (to 402)
+
+ 80     >>  548 LOAD_FAST                1 (shutil)
+            550 LOAD_ATTR               19 (NULL|self + disk_usage)
+            570 LOAD_FAST                0 (path)
+            572 COPY                     1
+            574 POP_JUMP_IF_TRUE        16 (to 608)
+            576 POP_TOP
+            578 LOAD_GLOBAL              2 (os)
+            588 LOAD_ATTR               20 (sep)
+        >>  608 CALL                     1
+            616 STORE_FAST               4 (du)
+
+ 81         618 LOAD_GLOBAL             23 (NULL + int)
+            628 LOAD_FAST                4 (du)
+            630 LOAD_ATTR               24 (free)
+            650 LOAD_CONST               9 (1073741824)
+            652 BINARY_OP                2 (//)
+            656 CALL                     1
+            664 LOAD_GLOBAL             23 (NULL + int)
+            674 LOAD_FAST                4 (du)
+            676 LOAD_ATTR               26 (total)
+            696 LOAD_CONST               9 (1073741824)
+            698 BINARY_OP                2 (//)
+            702 CALL                     1
+            710 LOAD_CONST              10 (('disk_free_gb', 'disk_total_gb'))
+            712 BUILD_CONST_KEY_MAP      2
+            714 RETURN_VALUE
+        >>  716 PUSH_EXC_INFO
+
+ 82         718 LOAD_GLOBAL             28 (Exception)
+            728 CHECK_EXC_MATCH
+            730 POP_JUMP_IF_FALSE        8 (to 748)
+            732 POP_TOP
+
+ 83         734 LOAD_CONST               1 (0)
+            736 LOAD_CONST               1 (0)
+            738 LOAD_CONST              10 (('disk_free_gb', 'disk_total_gb'))
+            740 BUILD_CONST_KEY_MAP      2
+            742 SWAP                     2
+            744 POP_EXCEPT
+            746 RETURN_VALUE
+
+ 82     >>  748 RERAISE                  0
+        >>  750 COPY                     3
+            752 POP_EXCEPT
+            754 RERAISE                  1
+ExceptionTable:
+  336 to 544 -> 716 [0]
+  548 to 712 -> 716 [0]
+  716 to 742 -> 750 [1] lasti
+  748 to 748 -> 750 [1] lasti
+
+Disassembly of <code object _model at 0x000001EFB8731FD0, file "modmaker\device.py", line 86>:
+ 86           0 RESUME                   0
+
+ 87           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (sub)
+             32 LOAD_CONST               1 ('\\s+')
+             34 LOAD_CONST               2 (' ')
+             36 LOAD_GLOBAL              4 (_MODEL_BAD)
+             46 LOAD_ATTR                3 (NULL|self + sub)
+             66 LOAD_CONST               2 (' ')
+             68 LOAD_GLOBAL              7 (NULL + str)
+             78 LOAD_FAST                0 (text)
+             80 COPY                     1
+             82 POP_JUMP_IF_TRUE         2 (to 88)
+             84 POP_TOP
+             86 LOAD_CONST               3 ('')
+        >>   88 CALL                     1
+             96 CALL                     2
+            104 CALL                     3
+            112 LOAD_ATTR                9 (NULL|self + strip)
+            132 CALL                     0
+            140 LOAD_CONST               0 (None)
+            142 LOAD_CONST               4 (80)
+            144 BINARY_SLICE
+            146 RETURN_VALUE
+
+Disassembly of <code object _winreg_value at 0x000001EFB8BEF230, file "modmaker\device.py", line 90>:
+ 90           0 RESUME                   0
+
+ 91           2 NOP
+
+ 92           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               0 (None)
+              8 IMPORT_NAME              0 (winreg)
+             10 STORE_FAST               3 (winreg)
+
+ 93          12 LOAD_GLOBAL              3 (NULL + getattr)
+             22 LOAD_FAST                3 (winreg)
+             24 LOAD_FAST                0 (root)
+             26 CALL                     2
+             34 STORE_FAST               4 (hive)
+
+ 94          36 LOAD_FAST                3 (winreg)
+             38 LOAD_ATTR                5 (NULL|self + OpenKey)
+             58 LOAD_FAST                4 (hive)
+             60 LOAD_FAST                1 (key)
+             62 CALL                     2
+             70 BEFORE_WITH
+             72 STORE_FAST               5 (k)
+
+ 95          74 LOAD_GLOBAL              7 (NULL + str)
+             84 LOAD_FAST                3 (winreg)
+             86 LOAD_ATTR                9 (NULL|self + QueryValueEx)
+            106 LOAD_FAST                5 (k)
+            108 LOAD_FAST                2 (name)
+            110 CALL                     2
+            118 LOAD_CONST               1 (0)
+            120 BINARY_SUBSCR
+            124 CALL                     1
+
+ 94         132 SWAP                     2
+            134 LOAD_CONST               0 (None)
+            136 LOAD_CONST               0 (None)
+            138 LOAD_CONST               0 (None)
+            140 CALL                     2
+            148 POP_TOP
+            150 RETURN_VALUE
+        >>  152 PUSH_EXC_INFO
+            154 WITH_EXCEPT_START
+            156 POP_JUMP_IF_TRUE         1 (to 160)
+            158 RERAISE                  2
+        >>  160 POP_TOP
+            162 POP_EXCEPT
+            164 POP_TOP
+            166 POP_TOP
+            168 RETURN_CONST             0 (None)
+        >>  170 COPY                     3
+            172 POP_EXCEPT
+            174 RERAISE                  1
+        >>  176 PUSH_EXC_INFO
+
+ 96         178 LOAD_GLOBAL             10 (Exception)
+            188 CHECK_EXC_MATCH
+            190 POP_JUMP_IF_FALSE        3 (to 198)
+            192 POP_TOP
+
+ 97         194 POP_EXCEPT
+            196 RETURN_CONST             2 ('')
+
+ 96     >>  198 RERAISE                  0
+        >>  200 COPY                     3
+            202 POP_EXCEPT
+            204 RERAISE                  1
+ExceptionTable:
+  4 to 70 -> 176 [0]
+  72 to 130 -> 152 [1] lasti
+  132 to 148 -> 176 [0]
+  152 to 160 -> 170 [3] lasti
+  162 to 166 -> 176 [0]
+  170 to 174 -> 176 [0]
+  176 to 192 -> 200 [1] lasti
+  198 to 198 -> 200 [1] lasti
+
+Disassembly of <code object cpu_model at 0x000001EFB8993530, file "modmaker\device.py", line 100>:
+100           0 RESUME                   0
+
+101           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              40 (==)
+             38 POP_JUMP_IF_FALSE       27 (to 94)
+
+102          40 LOAD_GLOBAL              5 (NULL + _winreg_value)
+             50 LOAD_CONST               2 ('HKEY_LOCAL_MACHINE')
+             52 LOAD_CONST               3 ('HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0')
+
+103          54 LOAD_CONST               4 ('ProcessorNameString')
+
+102          56 CALL                     3
+             64 STORE_FAST               0 (name)
+
+104          66 LOAD_FAST                0 (name)
+             68 POP_JUMP_IF_FALSE       11 (to 92)
+
+105          70 LOAD_GLOBAL              7 (NULL + _model)
+             80 LOAD_FAST                0 (name)
+             82 CALL                     1
+             90 RETURN_VALUE
+
+106     >>   92 RETURN_CONST             5 ('')
+
+107     >>   94 NOP
+
+108          96 LOAD_GLOBAL              9 (NULL + open)
+            106 LOAD_CONST               6 ('/proc/cpuinfo')
+            108 LOAD_CONST               7 ('utf-8')
+            110 LOAD_CONST               8 ('replace')
+            112 KW_NAMES                 9 (('encoding', 'errors'))
+            114 CALL                     3
+            122 BEFORE_WITH
+            124 STORE_FAST               1 (fh)
+
+109         126 LOAD_FAST                1 (fh)
+            128 GET_ITER
+        >>  130 FOR_ITER                74 (to 282)
+            134 STORE_FAST               2 (line)
+
+110         136 LOAD_FAST                2 (line)
+            138 LOAD_ATTR               11 (NULL|self + lower)
+            158 CALL                     0
+            166 LOAD_ATTR               13 (NULL|self + startswith)
+            186 LOAD_CONST              10 ('model name')
+            188 CALL                     1
+            196 POP_JUMP_IF_TRUE         1 (to 200)
+            198 JUMP_BACKWARD           35 (to 130)
+
+111     >>  200 LOAD_GLOBAL              7 (NULL + _model)
+            210 LOAD_FAST                2 (line)
+            212 LOAD_ATTR               15 (NULL|self + split)
+            232 LOAD_CONST              11 (':')
+            234 LOAD_CONST              12 (1)
+            236 CALL                     2
+            244 LOAD_CONST              12 (1)
+            246 BINARY_SUBSCR
+            250 CALL                     1
+            258 SWAP                     2
+            260 POP_TOP
+
+108         262 SWAP                     2
+            264 LOAD_CONST               0 (None)
+            266 LOAD_CONST               0 (None)
+            268 LOAD_CONST               0 (None)
+            270 CALL                     2
+            278 POP_TOP
+            280 RETURN_VALUE
+
+109     >>  282 END_FOR
+            284 NOP
+
+108         286 LOAD_CONST               0 (None)
+            288 LOAD_CONST               0 (None)
+            290 LOAD_CONST               0 (None)
+            292 CALL                     2
+            300 POP_TOP
+
+114     >>  302 LOAD_GLOBAL              7 (NULL + _model)
+            312 LOAD_GLOBAL              3 (NULL + platform)
+            322 LOAD_ATTR               18 (processor)
+            342 CALL                     0
+            350 CALL                     1
+            358 RETURN_VALUE
+
+108     >>  360 PUSH_EXC_INFO
+            362 WITH_EXCEPT_START
+            364 POP_JUMP_IF_TRUE         1 (to 368)
+            366 RERAISE                  2
+        >>  368 POP_TOP
+            370 POP_EXCEPT
+            372 POP_TOP
+            374 POP_TOP
+            376 JUMP_BACKWARD           38 (to 302)
+        >>  378 COPY                     3
+            380 POP_EXCEPT
+            382 RERAISE                  1
+        >>  384 PUSH_EXC_INFO
+
+112         386 LOAD_GLOBAL             16 (OSError)
+            396 CHECK_EXC_MATCH
+            398 POP_JUMP_IF_FALSE        3 (to 406)
+            400 POP_TOP
+
+113         402 POP_EXCEPT
+            404 JUMP_BACKWARD           52 (to 302)
+
+112     >>  406 RERAISE                  0
+        >>  408 COPY                     3
+            410 POP_EXCEPT
+            412 RERAISE                  1
+ExceptionTable:
+  96 to 122 -> 384 [0]
+  124 to 196 -> 360 [1] lasti
+  200 to 260 -> 360 [1] lasti
+  262 to 278 -> 384 [0]
+  282 to 282 -> 360 [1] lasti
+  286 to 300 -> 384 [0]
+  360 to 368 -> 378 [3] lasti
+  370 to 382 -> 384 [0]
+  384 to 400 -> 408 [1] lasti
+  406 to 406 -> 408 [1] lasti
+
+Disassembly of <code object gpu_model at 0x000001EFB872FC50, file "modmaker\device.py", line 117>:
+117           0 RESUME                   0
+
+118           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              40 (==)
+             38 POP_JUMP_IF_FALSE       90 (to 220)
+
+119          40 LOAD_CONST               2 ('SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}')
+             42 STORE_FAST               0 (base)
+
+120          44 LOAD_GLOBAL              5 (NULL + range)
+             54 LOAD_CONST               3 (4)
+             56 CALL                     1
+             64 GET_ITER
+        >>   66 FOR_ITER                74 (to 218)
+             70 STORE_FAST               1 (n)
+
+121          72 LOAD_GLOBAL              7 (NULL + _winreg_value)
+             82 LOAD_CONST               4 ('HKEY_LOCAL_MACHINE')
+             84 LOAD_FAST                0 (base)
+             86 LOAD_CONST               5 ('\\%04d')
+             88 LOAD_FAST                1 (n)
+             90 BINARY_OP                6 (%)
+             94 BINARY_OP                0 (+)
+             98 LOAD_CONST               6 ('DriverDesc')
+            100 CALL                     3
+            108 STORE_FAST               2 (name)
+
+122         110 LOAD_FAST                2 (name)
+            112 POP_JUMP_IF_TRUE         1 (to 116)
+            114 JUMP_BACKWARD           25 (to 66)
+        >>  116 LOAD_CONST               7 ('basic display')
+            118 LOAD_FAST                2 (name)
+            120 LOAD_ATTR                9 (NULL|self + lower)
+            140 CALL                     0
+            148 CONTAINS_OP              1
+            150 POP_JUMP_IF_TRUE         1 (to 154)
+            152 JUMP_BACKWARD           44 (to 66)
+        >>  154 LOAD_CONST               8 ('remote')
+            156 LOAD_FAST                2 (name)
+            158 LOAD_ATTR                9 (NULL|self + lower)
+            178 CALL                     0
+            186 CONTAINS_OP              1
+            188 POP_JUMP_IF_TRUE         1 (to 192)
+            190 JUMP_BACKWARD           63 (to 66)
+
+123     >>  192 LOAD_GLOBAL             11 (NULL + _model)
+            202 LOAD_FAST                2 (name)
+            204 CALL                     1
+            212 SWAP                     2
+            214 POP_TOP
+            216 RETURN_VALUE
+
+120     >>  218 END_FOR
+
+124     >>  220 RETURN_CONST             9 ('')
+
+Disassembly of <code object ram_gb at 0x000001EFB8A59860, file "modmaker\device.py", line 127>:
+              0 MAKE_CELL                4 (ctypes)
+
+127           2 RESUME                   0
+
+128           4 LOAD_GLOBAL              0 (sys)
+             14 LOAD_ATTR                2 (platform)
+             34 LOAD_CONST               1 ('win32')
+             36 COMPARE_OP              40 (==)
+             40 POP_JUMP_IF_FALSE      143 (to 328)
+
+129          42 NOP
+
+130          44 LOAD_CONST               2 (0)
+             46 LOAD_CONST               0 (None)
+             48 IMPORT_NAME              2 (ctypes)
+             50 STORE_DEREF              4 (ctypes)
+
+132          52 PUSH_NULL
+             54 LOAD_BUILD_CLASS
+             56 LOAD_CLOSURE             4 (ctypes)
+             58 BUILD_TUPLE              1
+             60 LOAD_CONST               3 (<code object MemoryStatus at 0x000001EFB8C1CB10, file "modmaker\device.py", line 132>)
+             62 MAKE_FUNCTION            8 (closure)
+             64 LOAD_CONST               4 ('MemoryStatus')
+             66 LOAD_DEREF               4 (ctypes)
+             68 LOAD_ATTR                6 (Structure)
+             88 CALL                     3
+             96 STORE_FAST               0 (MemoryStatus)
+
+138          98 PUSH_NULL
+            100 LOAD_FAST                0 (MemoryStatus)
+            102 CALL                     0
+            110 STORE_FAST               1 (st)
+
+139         112 LOAD_DEREF               4 (ctypes)
+            114 LOAD_ATTR                9 (NULL|self + sizeof)
+            134 LOAD_FAST                0 (MemoryStatus)
+            136 CALL                     1
+            144 LOAD_FAST                1 (st)
+            146 STORE_ATTR               5 (dwLength)
+
+140         156 LOAD_DEREF               4 (ctypes)
+            158 LOAD_ATTR               12 (windll)
+            178 LOAD_ATTR               14 (kernel32)
+            198 LOAD_ATTR               17 (NULL|self + GlobalMemoryStatusEx)
+            218 LOAD_DEREF               4 (ctypes)
+            220 LOAD_ATTR               19 (NULL|self + byref)
+            240 LOAD_FAST                1 (st)
+            242 CALL                     1
+            250 CALL                     1
+            258 POP_JUMP_IF_FALSE       33 (to 326)
+
+141         260 LOAD_GLOBAL             21 (NULL + int)
+            270 LOAD_GLOBAL             23 (NULL + round)
+            280 LOAD_FAST                1 (st)
+            282 LOAD_ATTR               24 (ullTotalPhys)
+            302 LOAD_CONST               5 (1073741824)
+            304 BINARY_OP               11 (/)
+            308 CALL                     1
+            316 CALL                     1
+            324 RETURN_VALUE
+
+140     >>  326 NOP
+
+144     >>  328 NOP
+
+145         330 LOAD_GLOBAL             29 (NULL + open)
+            340 LOAD_CONST               6 ('/proc/meminfo')
+            342 LOAD_CONST               7 ('utf-8')
+            344 KW_NAMES                 8 (('encoding',))
+            346 CALL                     2
+            354 BEFORE_WITH
+            356 STORE_FAST               2 (fh)
+
+146         358 LOAD_GLOBAL             21 (NULL + int)
+            368 LOAD_FAST                2 (fh)
+            370 LOAD_ATTR               31 (NULL|self + readline)
+            390 CALL                     0
+            398 LOAD_ATTR               33 (NULL|self + split)
+            418 CALL                     0
+            426 LOAD_CONST               9 (1)
+            428 BINARY_SUBSCR
+            432 CALL                     1
+            440 STORE_FAST               3 (kb)
+
+145         442 LOAD_CONST               0 (None)
+            444 LOAD_CONST               0 (None)
+            446 LOAD_CONST               0 (None)
+            448 CALL                     2
+            456 POP_TOP
+
+147     >>  458 LOAD_GLOBAL             21 (NULL + int)
+            468 LOAD_GLOBAL             23 (NULL + round)
+            478 LOAD_FAST_CHECK          3 (kb)
+            480 LOAD_CONST              10 (1048576)
+            482 BINARY_OP               11 (/)
+            486 CALL                     1
+            494 CALL                     1
+            502 RETURN_VALUE
+        >>  504 PUSH_EXC_INFO
+
+142         506 LOAD_GLOBAL             26 (Exception)
+            516 CHECK_EXC_MATCH
+            518 POP_JUMP_IF_FALSE        3 (to 526)
+            520 POP_TOP
+
+143         522 POP_EXCEPT
+            524 RETURN_CONST             2 (0)
+
+142     >>  526 RERAISE                  0
+        >>  528 COPY                     3
+            530 POP_EXCEPT
+            532 RERAISE                  1
+
+145     >>  534 PUSH_EXC_INFO
+            536 WITH_EXCEPT_START
+            538 POP_JUMP_IF_TRUE         1 (to 542)
+            540 RERAISE                  2
+        >>  542 POP_TOP
+            544 POP_EXCEPT
+            546 POP_TOP
+            548 POP_TOP
+            550 JUMP_BACKWARD           47 (to 458)
+        >>  552 COPY                     3
+            554 POP_EXCEPT
+            556 RERAISE                  1
+        >>  558 PUSH_EXC_INFO
+
+148         560 LOAD_GLOBAL             34 (OSError)
+            570 LOAD_GLOBAL             36 (ValueError)
+            580 LOAD_GLOBAL             38 (IndexError)
+            590 BUILD_TUPLE              3
+            592 CHECK_EXC_MATCH
+            594 POP_JUMP_IF_FALSE        3 (to 602)
+            596 POP_TOP
+
+149         598 POP_EXCEPT
+            600 RETURN_CONST             2 (0)
+
+148     >>  602 RERAISE                  0
+        >>  604 COPY                     3
+            606 POP_EXCEPT
+            608 RERAISE                  1
+ExceptionTable:
+  44 to 322 -> 504 [0]
+  330 to 354 -> 558 [0]
+  356 to 440 -> 534 [1] lasti
+  442 to 500 -> 558 [0]
+  504 to 520 -> 528 [1] lasti
+  526 to 526 -> 528 [1] lasti
+  534 to 542 -> 552 [3] lasti
+  544 to 556 -> 558 [0]
+  558 to 596 -> 604 [1] lasti
+  602 to 602 -> 604 [1] lasti
+
+Disassembly of <code object MemoryStatus at 0x000001EFB8C1CB10, file "modmaker\device.py", line 132>:
+              0 COPY_FREE_VARS           1
+
+132           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('ram_gb.<locals>.MemoryStatus')
+             10 STORE_NAME               2 (__qualname__)
+
+133          12 LOAD_CONST               1 ('dwLength')
+             14 LOAD_LOCALS
+             16 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+             18 LOAD_ATTR                6 (c_ulong)
+             38 BUILD_TUPLE              2
+             40 LOAD_CONST               2 ('dwMemoryLoad')
+             42 LOAD_LOCALS
+             44 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+             46 LOAD_ATTR                6 (c_ulong)
+             66 BUILD_TUPLE              2
+
+134          68 LOAD_CONST               3 ('ullTotalPhys')
+             70 LOAD_LOCALS
+             72 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+             74 LOAD_ATTR                8 (c_ulonglong)
+             94 BUILD_TUPLE              2
+             96 LOAD_CONST               4 ('ullAvailPhys')
+             98 LOAD_LOCALS
+            100 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            102 LOAD_ATTR                8 (c_ulonglong)
+            122 BUILD_TUPLE              2
+
+135         124 LOAD_CONST               5 ('ullTotalPageFile')
+            126 LOAD_LOCALS
+            128 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            130 LOAD_ATTR                8 (c_ulonglong)
+            150 BUILD_TUPLE              2
+            152 LOAD_CONST               6 ('ullAvailPageFile')
+            154 LOAD_LOCALS
+            156 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            158 LOAD_ATTR                8 (c_ulonglong)
+            178 BUILD_TUPLE              2
+
+136         180 LOAD_CONST               7 ('ullTotalVirtual')
+            182 LOAD_LOCALS
+            184 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            186 LOAD_ATTR                8 (c_ulonglong)
+            206 BUILD_TUPLE              2
+            208 LOAD_CONST               8 ('ullAvailVirtual')
+            210 LOAD_LOCALS
+            212 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            214 LOAD_ATTR                8 (c_ulonglong)
+            234 BUILD_TUPLE              2
+
+137         236 LOAD_CONST               9 ('sullAvailExtendedVirtual')
+            238 LOAD_LOCALS
+            240 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            242 LOAD_ATTR                8 (c_ulonglong)
+            262 BUILD_TUPLE              2
+
+133         264 BUILD_LIST               9
+            266 STORE_NAME               5 (_fields_)
+            268 RETURN_CONST            10 (None)
+
+Disassembly of <code object windows_version at 0x000001EFB878F130, file "modmaker\device.py", line 155>:
+155           0 RESUME                   0
+
+163           2 LOAD_GLOBAL              0 (_WIN_VERSION)
+             12 POP_JUMP_IF_NONE         6 (to 26)
+
+164          14 LOAD_GLOBAL              0 (_WIN_VERSION)
+             24 RETURN_VALUE
+
+165     >>   26 LOAD_CONST               1 ('')
+             28 STORE_FAST               0 (value)
+
+166          30 LOAD_GLOBAL              2 (sys)
+             40 LOAD_ATTR                4 (platform)
+             60 LOAD_CONST               2 ('win32')
+             62 COMPARE_OP              40 (==)
+             66 POP_JUMP_IF_FALSE       65 (to 198)
+
+167          68 NOP
+
+168          70 LOAD_GLOBAL              3 (NULL + sys)
+             80 LOAD_ATTR                6 (getwindowsversion)
+            100 CALL                     0
+            108 STORE_FAST               1 (v)
+
+169         110 LOAD_FAST                1 (v)
+            112 LOAD_ATTR                8 (major)
+            132 FORMAT_VALUE             0
+            134 LOAD_CONST               3 ('.')
+            136 LOAD_FAST                1 (v)
+            138 LOAD_ATTR               10 (minor)
+            158 FORMAT_VALUE             0
+            160 LOAD_CONST               3 ('.')
+            162 LOAD_FAST                1 (v)
+            164 LOAD_ATTR               12 (build)
+            184 FORMAT_VALUE             0
+            186 BUILD_STRING             5
+            188 STORE_FAST               0 (value)
+
+172         190 LOAD_FAST                0 (value)
+            192 STORE_GLOBAL             0 (_WIN_VERSION)
+
+173         194 LOAD_FAST                0 (value)
+            196 RETURN_VALUE
+
+172     >>  198 LOAD_FAST                0 (value)
+            200 STORE_GLOBAL             0 (_WIN_VERSION)
+
+173         202 LOAD_FAST                0 (value)
+            204 RETURN_VALUE
+        >>  206 PUSH_EXC_INFO
+
+170         208 LOAD_GLOBAL             14 (Exception)
+            218 CHECK_EXC_MATCH
+            220 POP_JUMP_IF_FALSE        8 (to 238)
+            222 POP_TOP
+
+171         224 LOAD_CONST               1 ('')
+            226 STORE_FAST               0 (value)
+            228 POP_EXCEPT
+
+172         230 LOAD_FAST                0 (value)
+            232 STORE_GLOBAL             0 (_WIN_VERSION)
+
+173         234 LOAD_FAST                0 (value)
+            236 RETURN_VALUE
+
+170     >>  238 RERAISE                  0
+        >>  240 COPY                     3
+            242 POP_EXCEPT
+            244 RERAISE                  1
+ExceptionTable:
+  70 to 188 -> 206 [0]
+  206 to 226 -> 240 [1] lasti
+  238 to 238 -> 240 [1] lasti
+
+Disassembly of <code object os_label at 0x000001EFB8C9A440, file "modmaker\device.py", line 176>:
+176           0 RESUME                   0
+
+178           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              40 (==)
+             38 POP_JUMP_IF_FALSE       92 (to 224)
+
+179          40 LOAD_GLOBAL              5 (NULL + windows_version)
+             50 CALL                     0
+             58 LOAD_ATTR                7 (NULL|self + split)
+             78 LOAD_CONST               2 ('.')
+             80 CALL                     1
+             88 STORE_FAST               0 (parts)
+
+180          90 NOP
+
+181          92 LOAD_GLOBAL              9 (NULL + len)
+            102 LOAD_FAST                0 (parts)
+            104 CALL                     1
+            112 LOAD_CONST               3 (2)
+            114 COMPARE_OP              68 (>)
+            118 POP_JUMP_IF_FALSE       14 (to 148)
+            120 LOAD_GLOBAL             11 (NULL + int)
+            130 LOAD_FAST                0 (parts)
+            132 LOAD_CONST               3 (2)
+            134 BINARY_SUBSCR
+            138 CALL                     1
+            146 JUMP_FORWARD             1 (to 150)
+        >>  148 LOAD_CONST               4 (0)
+        >>  150 STORE_FAST               1 (build)
+
+184     >>  152 LOAD_FAST                0 (parts)
+            154 POP_JUMP_IF_FALSE       17 (to 190)
+            156 LOAD_FAST                0 (parts)
+            158 LOAD_CONST               4 (0)
+            160 BINARY_SUBSCR
+            164 LOAD_CONST               5 ('10')
+            166 COMPARE_OP              40 (==)
+            170 POP_JUMP_IF_FALSE        9 (to 190)
+
+185         172 LOAD_FAST                1 (build)
+            174 LOAD_CONST               6 (22000)
+            176 COMPARE_OP              92 (>=)
+            180 POP_JUMP_IF_FALSE        2 (to 186)
+            182 LOAD_CONST               7 ('Windows 11')
+            184 RETURN_VALUE
+        >>  186 LOAD_CONST               8 ('Windows 10')
+            188 RETURN_VALUE
+
+186     >>  190 LOAD_FAST                0 (parts)
+            192 POP_JUMP_IF_FALSE       13 (to 220)
+            194 LOAD_FAST                0 (parts)
+            196 LOAD_CONST               4 (0)
+            198 BINARY_SUBSCR
+            202 POP_JUMP_IF_FALSE        8 (to 220)
+            204 LOAD_CONST               9 ('Windows ')
+            206 LOAD_FAST                0 (parts)
+            208 LOAD_CONST               4 (0)
+            210 BINARY_SUBSCR
+            214 BINARY_OP                0 (+)
+            218 RETURN_VALUE
+        >>  220 LOAD_CONST              10 ('Windows')
+            222 RETURN_VALUE
+
+187     >>  224 LOAD_GLOBAL              3 (NULL + platform)
+            234 LOAD_ATTR               14 (system)
+            254 CALL                     0
+            262 FORMAT_VALUE             0
+            264 LOAD_CONST              11 (' ')
+            266 LOAD_GLOBAL              3 (NULL + platform)
+            276 LOAD_ATTR               16 (release)
+            296 CALL                     0
+            304 FORMAT_VALUE             0
+            306 BUILD_STRING             3
+            308 LOAD_ATTR               19 (NULL|self + strip)
+            328 CALL                     0
+            336 RETURN_VALUE
+        >>  338 PUSH_EXC_INFO
+
+182         340 LOAD_GLOBAL             12 (ValueError)
+            350 CHECK_EXC_MATCH
+            352 POP_JUMP_IF_FALSE        5 (to 364)
+            354 POP_TOP
+
+183         356 LOAD_CONST               4 (0)
+            358 STORE_FAST               1 (build)
+            360 POP_EXCEPT
+            362 JUMP_BACKWARD          106 (to 152)
+
+182     >>  364 RERAISE                  0
+        >>  366 COPY                     3
+            368 POP_EXCEPT
+            370 RERAISE                  1
+ExceptionTable:
+  92 to 150 -> 338 [0]
+  338 to 358 -> 366 [1] lasti
+  364 to 364 -> 366 [1] lasti
+
+Disassembly of <code object os_info at 0x000001EFB877A5B0, file "modmaker\device.py", line 190>:
+190           0 RESUME                   0
+
+191           2 LOAD_CONST               1 ('windows')
+              4 LOAD_CONST               2 ('macos')
+              6 LOAD_CONST               3 (('win32', 'darwin'))
+              8 BUILD_CONST_KEY_MAP      2
+             10 LOAD_ATTR                1 (NULL|self + get)
+             30 LOAD_GLOBAL              2 (sys)
+             40 LOAD_ATTR                4 (platform)
+             60 LOAD_GLOBAL              2 (sys)
+             70 LOAD_ATTR                4 (platform)
+             90 LOAD_ATTR                7 (NULL|self + startswith)
+            110 LOAD_CONST               4 ('linux')
+            112 CALL                     1
+            120 POP_JUMP_IF_FALSE        2 (to 126)
+            122 LOAD_CONST               4 ('linux')
+            124 JUMP_FORWARD             1 (to 128)
+        >>  126 LOAD_CONST               5 ('other')
+        >>  128 CALL                     2
+            136 STORE_FAST               0 (name)
+
+192         138 LOAD_FAST                0 (name)
+            140 LOAD_CONST               1 ('windows')
+            142 COMPARE_OP              40 (==)
+            146 POP_JUMP_IF_FALSE       10 (to 168)
+            148 LOAD_GLOBAL              9 (NULL + windows_version)
+            158 CALL                     0
+            166 JUMP_FORWARD            19 (to 206)
+        >>  168 LOAD_GLOBAL              5 (NULL + platform)
+            178 LOAD_ATTR               10 (release)
+            198 CALL                     0
+        >>  206 STORE_FAST               1 (version)
+
+193         208 LOAD_FAST                0 (name)
+            210 LOAD_GLOBAL             13 (NULL + re)
+            220 LOAD_ATTR               14 (sub)
+            240 LOAD_CONST               6 ('[^0-9A-Za-z._-]')
+            242 LOAD_CONST               7 ('_')
+            244 LOAD_FAST                1 (version)
+            246 COPY                     1
+            248 POP_JUMP_IF_TRUE         2 (to 254)
+            250 POP_TOP
+            252 LOAD_CONST               8 ('')
+        >>  254 CALL                     3
+            262 LOAD_CONST               0 (None)
+            264 LOAD_CONST               9 (32)
+            266 BINARY_SLICE
+            268 LOAD_CONST              10 (('os', 'os_version'))
+            270 BUILD_CONST_KEY_MAP      2
+            272 RETURN_VALUE
+
+Disassembly of <code object qt_locale at 0x000001EFB8C4CD40, file "modmaker\device.py", line 196>:
+196           0 RESUME                   0
+
+198           2 NOP
+
+199           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (('QLocale',))
+              8 IMPORT_NAME              0 (PySide6.QtCore)
+             10 IMPORT_FROM              1 (QLocale)
+             12 STORE_FAST               0 (QLocale)
+             14 POP_TOP
+
+200          16 LOAD_FAST                0 (QLocale)
+             18 LOAD_ATTR                5 (NULL|self + system)
+             38 CALL                     0
+             46 LOAD_ATTR                7 (NULL|self + name)
+             66 CALL                     0
+             74 RETURN_VALUE
+        >>   76 PUSH_EXC_INFO
+
+201          78 LOAD_GLOBAL              8 (Exception)
+             88 CHECK_EXC_MATCH
+             90 POP_JUMP_IF_FALSE        3 (to 98)
+             92 POP_TOP
+
+202          94 POP_EXCEPT
+             96 RETURN_CONST             3 ('')
+
+201     >>   98 RERAISE                  0
+        >>  100 COPY                     3
+            102 POP_EXCEPT
+            104 RERAISE                  1
+ExceptionTable:
+  4 to 72 -> 76 [0]
+  76 to 92 -> 100 [1] lasti
+  98 to 98 -> 100 [1] lasti
+
+Disassembly of <code object language_name at 0x000001EFB87734B0, file "modmaker\device.py", line 205>:
+205           0 RESUME                   0
+
+207           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (match)
+             32 LOAD_CONST               1 ('([A-Za-z]{2,3})(?:[-_][A-Za-z]{4})?(?:[-_]([A-Za-z]{2}|[0-9]{3}))?(?:[.@].{0,20})?$')
+             34 LOAD_GLOBAL              5 (NULL + str)
+             44 LOAD_FAST                0 (text)
+             46 COPY                     1
+             48 POP_JUMP_IF_TRUE         2 (to 54)
+             50 POP_TOP
+             52 LOAD_CONST               2 ('')
+        >>   54 CALL                     1
+             62 CALL                     2
+             70 STORE_FAST               1 (got)
+
+208          72 LOAD_FAST                1 (got)
+             74 POP_JUMP_IF_TRUE         2 (to 80)
+             76 LOAD_CONST               2 ('')
+             78 RETURN_VALUE
+        >>   80 LOAD_FAST                1 (got)
+             82 LOAD_CONST               3 (1)
+             84 BINARY_SUBSCR
+             88 LOAD_ATTR                7 (NULL|self + lower)
+            108 CALL                     0
+            116 LOAD_FAST                1 (got)
+            118 LOAD_CONST               4 (2)
+            120 BINARY_SUBSCR
+            124 POP_JUMP_IF_FALSE       22 (to 170)
+            126 LOAD_CONST               5 ('-')
+            128 LOAD_FAST                1 (got)
+            130 LOAD_CONST               4 (2)
+            132 BINARY_SUBSCR
+            136 LOAD_ATTR                9 (NULL|self + upper)
+            156 CALL                     0
+            164 BINARY_OP                0 (+)
+            168 JUMP_FORWARD             1 (to 172)
+        >>  170 LOAD_CONST               2 ('')
+        >>  172 BINARY_OP                0 (+)
+            176 RETURN_VALUE
+
+Disassembly of <code object _windows_language at 0x000001EFB8BEF6E0, file "modmaker\device.py", line 211>:
+211           0 RESUME                   0
+
+213           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (None)
+              6 IMPORT_NAME              0 (ctypes)
+              8 STORE_FAST               0 (ctypes)
+
+214          10 LOAD_FAST                0 (ctypes)
+             12 LOAD_ATTR                2 (windll)
+             32 LOAD_ATTR                4 (kernel32)
+             52 LOAD_FAST                0 (ctypes)
+             54 LOAD_ATTR                7 (NULL|self + create_unicode_buffer)
+             74 LOAD_CONST               3 (85)
+             76 CALL                     1
+             84 STORE_FAST               2 (name)
+             86 STORE_FAST               1 (kernel)
+
+215          88 LOAD_FAST                1 (kernel)
+             90 LOAD_ATTR                9 (NULL|self + LCIDToLocaleName)
+            110 LOAD_FAST                1 (kernel)
+            112 LOAD_ATTR               11 (NULL|self + GetUserDefaultUILanguage)
+            132 CALL                     0
+            140 LOAD_FAST                2 (name)
+            142 LOAD_GLOBAL             13 (NULL + len)
+            152 LOAD_FAST                2 (name)
+            154 CALL                     1
+            162 LOAD_CONST               1 (0)
+            164 CALL                     4
+            172 POP_JUMP_IF_FALSE       12 (to 198)
+            174 LOAD_FAST                2 (name)
+            176 LOAD_ATTR               14 (value)
+            196 RETURN_VALUE
+        >>  198 LOAD_CONST               4 ('')
+            200 RETURN_VALUE
+
+Disassembly of <code object _qt_language at 0x000001EFB8C4CE70, file "modmaker\device.py", line 218>:
+218           0 RESUME                   0
+
+219           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('QLocale',))
+              6 IMPORT_NAME              0 (PySide6.QtCore)
+              8 IMPORT_FROM              1 (QLocale)
+             10 STORE_FAST               0 (QLocale)
+             12 POP_TOP
+
+220          14 LOAD_GLOBAL              5 (NULL + list)
+             24 LOAD_FAST                0 (QLocale)
+             26 LOAD_ATTR                7 (NULL|self + system)
+             46 CALL                     0
+             54 LOAD_ATTR                9 (NULL|self + uiLanguages)
+             74 CALL                     0
+             82 CALL                     1
+             90 COPY                     1
+             92 POP_JUMP_IF_TRUE         3 (to 100)
+             94 POP_TOP
+             96 LOAD_CONST               3 ('')
+             98 BUILD_LIST               1
+        >>  100 LOAD_CONST               1 (0)
+            102 BINARY_SUBSCR
+            106 RETURN_VALUE
+
+Disassembly of <code object display_language at 0x000001EFB8BCD7F0, file "modmaker\device.py", line 223>:
+223           0 RESUME                   0
+
+225           2 LOAD_GLOBAL              0 (_windows_language)
+             12 LOAD_GLOBAL              2 (_qt_language)
+             22 BUILD_TUPLE              2
+             24 GET_ITER
+        >>   26 FOR_ITER                25 (to 80)
+             30 STORE_FAST               0 (read)
+
+226          32 NOP
+
+227          34 LOAD_GLOBAL              5 (NULL + language_name)
+             44 PUSH_NULL
+             46 LOAD_FAST                0 (read)
+             48 CALL                     0
+             56 CALL                     1
+             64 STORE_FAST               1 (got)
+
+230     >>   66 LOAD_FAST                1 (got)
+             68 POP_JUMP_IF_TRUE         1 (to 72)
+             70 JUMP_BACKWARD           23 (to 26)
+
+231     >>   72 LOAD_FAST                1 (got)
+             74 SWAP                     2
+             76 POP_TOP
+             78 RETURN_VALUE
+
+225     >>   80 END_FOR
+
+232          82 RETURN_CONST             1 ('')
+        >>   84 PUSH_EXC_INFO
+
+228          86 LOAD_GLOBAL              6 (Exception)
+             96 CHECK_EXC_MATCH
+             98 POP_JUMP_IF_FALSE        5 (to 110)
+            100 POP_TOP
+
+229         102 LOAD_CONST               1 ('')
+            104 STORE_FAST               1 (got)
+            106 POP_EXCEPT
+            108 JUMP_BACKWARD           22 (to 66)
+
+228     >>  110 RERAISE                  0
+        >>  112 COPY                     3
+            114 POP_EXCEPT
+            116 RERAISE                  1
+ExceptionTable:
+  34 to 64 -> 84 [1]
+  84 to 104 -> 112 [2] lasti
+  110 to 110 -> 112 [2] lasti
+
+Disassembly of <code object locale_tz at 0x000001EFB89A8710, file "modmaker\device.py", line 235>:
+235           0 RESUME                   0
+
+237           2 LOAD_FAST                0 (loc)
+              4 POP_JUMP_IF_NOT_NONE    45 (to 96)
+
+238           6 LOAD_GLOBAL              1 (NULL + hasattr)
+             16 LOAD_GLOBAL              2 (locale)
+             26 LOAD_CONST               2 ('getlocale')
+             28 CALL                     2
+             36 POP_JUMP_IF_FALSE       27 (to 92)
+             38 LOAD_GLOBAL              3 (NULL + locale)
+             48 LOAD_ATTR                4 (getlocale)
+             68 CALL                     0
+             76 LOAD_CONST               3 (0)
+             78 BINARY_SUBSCR
+             82 COPY                     1
+             84 POP_JUMP_IF_TRUE         4 (to 94)
+             86 POP_TOP
+             88 LOAD_CONST               4 ('')
+             90 JUMP_FORWARD             1 (to 94)
+        >>   92 LOAD_CONST               4 ('')
+        >>   94 STORE_FAST               0 (loc)
+
+239     >>   96 LOAD_GLOBAL              7 (NULL + time)
+            106 LOAD_ATTR                8 (localtime)
+            126 CALL                     0
+            134 LOAD_ATTR               10 (tm_isdst)
+            154 LOAD_CONST               3 (0)
+            156 COMPARE_OP              68 (>)
+            160 POP_JUMP_IF_FALSE       16 (to 194)
+            162 LOAD_GLOBAL              6 (time)
+            172 LOAD_ATTR               12 (altzone)
+            192 JUMP_FORWARD            15 (to 224)
+        >>  194 LOAD_GLOBAL              6 (time)
+            204 LOAD_ATTR               14 (timezone)
+        >>  224 UNARY_NEGATIVE
+            226 LOAD_CONST               5 (60)
+            228 BINARY_OP                2 (//)
+            232 STORE_FAST               1 (offset)
+
+240         234 LOAD_GLOBAL              6 (time)
+            244 LOAD_ATTR               16 (tzname)
+            264 POP_JUMP_IF_FALSE       50 (to 366)
+            266 LOAD_GLOBAL              6 (time)
+            276 LOAD_ATTR               16 (tzname)
+            296 LOAD_GLOBAL              7 (NULL + time)
+            306 LOAD_ATTR                8 (localtime)
+            326 CALL                     0
+            334 LOAD_ATTR               10 (tm_isdst)
+            354 LOAD_CONST               3 (0)
+            356 COMPARE_OP              68 (>)
+            360 BINARY_SUBSCR
+            364 JUMP_FORWARD             1 (to 368)
+        >>  366 LOAD_CONST               4 ('')
+        >>  368 COPY                     1
+            370 POP_JUMP_IF_TRUE         2 (to 376)
+            372 POP_TOP
+            374 LOAD_CONST               4 ('')
+        >>  376 STORE_FAST               2 (tz)
+
+241         378 LOAD_GLOBAL             19 (NULL + re)
+            388 LOAD_ATTR               20 (sub)
+            408 LOAD_CONST               6 ('[^A-Za-z_-]')
+            410 LOAD_CONST               4 ('')
+            412 LOAD_FAST                0 (loc)
+            414 COPY                     1
+            416 POP_JUMP_IF_TRUE         2 (to 422)
+            418 POP_TOP
+            420 LOAD_CONST               4 ('')
+        >>  422 CALL                     3
+            430 LOAD_CONST               1 (None)
+            432 LOAD_CONST               7 (16)
+            434 BINARY_SLICE
+            436 LOAD_FAST                2 (tz)
+            438 LOAD_CONST               1 (None)
+            440 LOAD_CONST               8 (40)
+            442 BINARY_SLICE
+            444 LOAD_GLOBAL             23 (NULL + int)
+            454 LOAD_FAST                1 (offset)
+            456 CALL                     1
+            464 LOAD_CONST               9 (('locale', 'tz', 'tz_offset_min'))
+            466 BUILD_CONST_KEY_MAP      3
+            468 RETURN_VALUE
+
+Disassembly of <code object screen at 0x000001EFB8773630, file "modmaker\device.py", line 244>:
+244           0 RESUME                   0
+
+245           2 NOP
+
+246           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (('QGuiApplication',))
+              8 IMPORT_NAME              0 (PySide6.QtGui)
+             10 IMPORT_FROM              1 (QGuiApplication)
+             12 STORE_FAST               0 (QGuiApplication)
+             14 POP_TOP
+
+247          16 LOAD_FAST                0 (QGuiApplication)
+             18 LOAD_ATTR                5 (NULL|self + primaryScreen)
+             38 CALL                     0
+             46 STORE_FAST               1 (s)
+
+248          48 LOAD_FAST                1 (s)
+             50 POP_JUMP_IF_NOT_NONE     1 (to 54)
+
+249          52 RETURN_CONST             3 ('')
+
+250     >>   54 LOAD_FAST                1 (s)
+             56 LOAD_ATTR                7 (NULL|self + size)
+             76 CALL                     0
+             84 STORE_FAST               2 (size)
+
+251          86 LOAD_FAST                2 (size)
+             88 LOAD_ATTR                9 (NULL|self + width)
+            108 CALL                     0
+            116 FORMAT_VALUE             0
+            118 LOAD_CONST               4 ('x')
+            120 LOAD_FAST                2 (size)
+            122 LOAD_ATTR               11 (NULL|self + height)
+            142 CALL                     0
+            150 FORMAT_VALUE             0
+            152 BUILD_STRING             3
+            154 RETURN_VALUE
+        >>  156 PUSH_EXC_INFO
+
+252         158 LOAD_GLOBAL             12 (Exception)
+            168 CHECK_EXC_MATCH
+            170 POP_JUMP_IF_FALSE        3 (to 178)
+            172 POP_TOP
+
+253         174 POP_EXCEPT
+            176 RETURN_CONST             3 ('')
+
+252     >>  178 RERAISE                  0
+        >>  180 COPY                     3
+            182 POP_EXCEPT
+            184 RERAISE                  1
+ExceptionTable:
+  4 to 50 -> 156 [0]
+  54 to 152 -> 156 [0]
+  156 to 172 -> 180 [1] lasti
+  178 to 178 -> 180 [1] lasti
+
+Disassembly of <code object info at 0x000001EFB89A8CE0, file "modmaker\device.py", line 256>:
+              0 MAKE_CELL                1 (loc)
+
+256           2 RESUME                   0
+
+259           4 LOAD_CONST               1 ('device_id')
+              6 LOAD_GLOBAL              1 (NULL + device_id)
+             16 CALL                     0
+             24 BUILD_MAP                1
+             26 STORE_FAST               2 (out)
+
+260          28 LOAD_GLOBAL              2 (disk_space)
+             38 BUILD_TUPLE              1
+             40 GET_ITER
+        >>   42 FOR_ITER                25 (to 96)
+             46 STORE_FAST               3 (part)
+
+261          48 NOP
+
+262          50 LOAD_FAST                2 (out)
+             52 LOAD_ATTR                5 (NULL|self + update)
+             72 PUSH_NULL
+             74 LOAD_FAST                3 (part)
+             76 CALL                     0
+             84 CALL                     1
+             92 POP_TOP
+             94 JUMP_BACKWARD           27 (to 42)
+
+260     >>   96 END_FOR
+
+265          98 LOAD_GLOBAL              8 (os_info)
+            108 LOAD_CLOSURE             1 (loc)
+            110 BUILD_TUPLE              1
+            112 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8BAFC90, file "modmaker\device.py", line 265>)
+            114 MAKE_FUNCTION            8 (closure)
+            116 BUILD_TUPLE              2
+            118 GET_ITER
+        >>  120 FOR_ITER                25 (to 174)
+            124 STORE_FAST               3 (part)
+
+266         126 NOP
+
+267         128 LOAD_FAST                2 (out)
+            130 LOAD_ATTR                5 (NULL|self + update)
+            150 PUSH_NULL
+            152 LOAD_FAST                3 (part)
+            154 CALL                     0
+            162 CALL                     1
+            170 POP_TOP
+            172 JUMP_BACKWARD           27 (to 120)
+
+265     >>  174 END_FOR
+
+270         176 LOAD_CONST               3 ('cpu')
+            178 LOAD_GLOBAL             10 (cpu_model)
+            188 BUILD_TUPLE              2
+            190 LOAD_CONST               4 ('gpu')
+            192 LOAD_GLOBAL             12 (gpu_model)
+            202 BUILD_TUPLE              2
+            204 LOAD_CONST               5 ('ram_gb')
+            206 LOAD_GLOBAL             14 (ram_gb)
+            216 BUILD_TUPLE              2
+            218 LOAD_CONST               6 ('screen')
+            220 LOAD_FAST                0 (screen_fn)
+            222 BUILD_TUPLE              2
+
+271         224 LOAD_CONST               7 ('cpu_cores')
+            226 LOAD_GLOBAL             16 (cpu_cores)
+            236 BUILD_TUPLE              2
+
+270         238 BUILD_TUPLE              5
+            240 GET_ITER
+        >>  242 FOR_ITER                16 (to 278)
+            246 UNPACK_SEQUENCE          2
+            250 STORE_FAST               4 (key)
+            252 STORE_FAST               5 (fn)
+
+272         254 NOP
+
+273         256 PUSH_NULL
+            258 LOAD_FAST                5 (fn)
+            260 CALL                     0
+            268 LOAD_FAST                2 (out)
+            270 LOAD_FAST                4 (key)
+            272 STORE_SUBSCR
+            276 JUMP_BACKWARD           18 (to 242)
+
+270     >>  278 END_FOR
+
+276         280 NOP
+
+277         282 LOAD_GLOBAL             19 (NULL + fingerprint)
+            292 LOAD_FAST                2 (out)
+            294 LOAD_ATTR               21 (NULL|self + get)
+            314 LOAD_CONST               3 ('cpu')
+            316 CALL                     1
+            324 LOAD_FAST                2 (out)
+            326 LOAD_ATTR               21 (NULL|self + get)
+            346 LOAD_CONST               5 ('ram_gb')
+            348 CALL                     1
+            356 KW_NAMES                11 (('cpu', 'ram'))
+            358 CALL                     2
+            366 LOAD_FAST                2 (out)
+            368 LOAD_CONST              12 ('fp')
+            370 STORE_SUBSCR
+
+280     >>  374 LOAD_GLOBAL             22 (os)
+            384 LOAD_ATTR               24 (environ)
+            404 LOAD_ATTR               21 (NULL|self + get)
+            424 LOAD_CONST              13 ('USERNAME')
+            426 CALL                     1
+            434 POP_JUMP_IF_FALSE       87 (to 610)
+
+281         436 LOAD_CONST              14 (('cpu', 'gpu'))
+            438 GET_ITER
+        >>  440 FOR_ITER                82 (to 608)
+            444 STORE_FAST               4 (key)
+
+282         446 LOAD_GLOBAL             22 (os)
+            456 LOAD_ATTR               24 (environ)
+            476 LOAD_CONST              13 ('USERNAME')
+            478 BINARY_SUBSCR
+            482 LOAD_ATTR               27 (NULL|self + lower)
+            502 CALL                     0
+            510 LOAD_GLOBAL             29 (NULL + str)
+            520 LOAD_FAST                2 (out)
+            522 LOAD_ATTR               21 (NULL|self + get)
+            542 LOAD_FAST                4 (key)
+            544 LOAD_CONST               9 ('')
+            546 CALL                     2
+            554 CALL                     1
+            562 LOAD_ATTR               27 (NULL|self + lower)
+            582 CALL                     0
+            590 CONTAINS_OP              0
+            592 POP_JUMP_IF_TRUE         1 (to 596)
+            594 JUMP_BACKWARD           78 (to 440)
+
+283     >>  596 LOAD_CONST               9 ('')
+            598 LOAD_FAST                2 (out)
+            600 LOAD_FAST                4 (key)
+            602 STORE_SUBSCR
+            606 JUMP_BACKWARD           84 (to 440)
+
+281     >>  608 END_FOR
+
+284     >>  610 LOAD_FAST                2 (out)
+            612 RETURN_VALUE
+        >>  614 PUSH_EXC_INFO
+
+263         616 LOAD_GLOBAL              6 (Exception)
+            626 CHECK_EXC_MATCH
+            628 POP_JUMP_IF_FALSE        4 (to 638)
+            630 POP_TOP
+
+264         632 POP_EXCEPT
+            634 EXTENDED_ARG             1
+            636 JUMP_BACKWARD          298 (to 42)
+
+263     >>  638 RERAISE                  0
+        >>  640 COPY                     3
+            642 POP_EXCEPT
+            644 RERAISE                  1
+        >>  646 PUSH_EXC_INFO
+
+268         648 LOAD_GLOBAL              6 (Exception)
+            658 CHECK_EXC_MATCH
+            660 POP_JUMP_IF_FALSE        4 (to 670)
+            662 POP_TOP
+
+269         664 POP_EXCEPT
+            666 EXTENDED_ARG             1
+            668 JUMP_BACKWARD          275 (to 120)
+
+268     >>  670 RERAISE                  0
+        >>  672 COPY                     3
+            674 POP_EXCEPT
+            676 RERAISE                  1
+        >>  678 PUSH_EXC_INFO
+
+274         680 LOAD_GLOBAL              6 (Exception)
+            690 CHECK_EXC_MATCH
+            692 POP_JUMP_IF_FALSE       14 (to 722)
+            694 POP_TOP
+
+275         696 LOAD_FAST                4 (key)
+            698 LOAD_CONST               8 (('ram_gb', 'cpu_cores'))
+            700 CONTAINS_OP              1
+            702 POP_JUMP_IF_FALSE        2 (to 708)
+            704 LOAD_CONST               9 ('')
+            706 JUMP_FORWARD             1 (to 710)
+        >>  708 LOAD_CONST              10 (0)
+        >>  710 LOAD_FAST                2 (out)
+            712 LOAD_FAST                4 (key)
+            714 STORE_SUBSCR
+            718 POP_EXCEPT
+            720 JUMP_BACKWARD          240 (to 242)
+
+274     >>  722 RERAISE                  0
+        >>  724 COPY                     3
+            726 POP_EXCEPT
+            728 RERAISE                  1
+        >>  730 PUSH_EXC_INFO
+
+278         732 LOAD_GLOBAL              6 (Exception)
+            742 CHECK_EXC_MATCH
+            744 POP_JUMP_IF_FALSE        8 (to 762)
+            746 POP_TOP
+
+279         748 LOAD_CONST               9 ('')
+            750 LOAD_FAST                2 (out)
+            752 LOAD_CONST              12 ('fp')
+            754 STORE_SUBSCR
+            758 POP_EXCEPT
+            760 JUMP_BACKWARD          194 (to 374)
+
+278     >>  762 RERAISE                  0
+        >>  764 COPY                     3
+            766 POP_EXCEPT
+            768 RERAISE                  1
+ExceptionTable:
+  50 to 92 -> 614 [1]
+  128 to 170 -> 646 [1]
+  256 to 274 -> 678 [1]
+  282 to 372 -> 730 [0]
+  614 to 630 -> 640 [2] lasti
+  638 to 638 -> 640 [2] lasti
+  646 to 662 -> 672 [2] lasti
+  670 to 670 -> 672 [2] lasti
+  678 to 716 -> 724 [2] lasti
+  722 to 722 -> 724 [2] lasti
+  730 to 756 -> 764 [1] lasti
+  762 to 762 -> 764 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8BAFC90, file "modmaker\device.py", line 265>:
+              0 COPY_FREE_VARS           1
+
+265           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + locale_tz)
+             14 LOAD_DEREF               0 (loc)
+             16 CALL                     1
+             24 RETURN_VALUE
+
+======================================================================
+NESTED: device_id
+======================================================================
+ 26           0 RESUME                   0
+
+ 27           2 NOP
+
+ 28           4 LOAD_FAST                0 (node)
+              6 POP_JUMP_IF_NOT_NONE    20 (to 48)
+              8 LOAD_GLOBAL              1 (NULL + uuid)
+             18 LOAD_ATTR                2 (getnode)
+             38 CALL                     0
+             46 JUMP_FORWARD            10 (to 68)
+        >>   48 LOAD_GLOBAL              5 (NULL + int)
+             58 LOAD_FAST                0 (node)
+             60 CALL                     1
+        >>   68 STORE_FAST               1 (mac)
+
+ 31          70 LOAD_FAST                1 (mac)
+             72 LOAD_CONST               2 (0)
+             74 COMPARE_OP              26 (<=)
+             78 POP_JUMP_IF_TRUE         9 (to 98)
+             80 LOAD_FAST                1 (mac)
+             82 LOAD_GLOBAL              8 (_MULTICAST)
+             92 BINARY_OP                1 (&)
+             96 POP_JUMP_IF_FALSE        1 (to 100)
+
+ 32     >>   98 RETURN_CONST             1 ('')
+
+ 33     >>  100 LOAD_GLOBAL             11 (NULL + hashlib)
+            110 LOAD_ATTR               12 (sha256)
+            130 LOAD_GLOBAL             14 (DEVICE_SALT)
+            140 LOAD_FAST                1 (mac)
+            142 LOAD_CONST               3 ('012x')
+            144 FORMAT_VALUE             4 (with format)
+            146 BINARY_OP                0 (+)
+            150 LOAD_ATTR               17 (NULL|self + encode)
+            170 LOAD_CONST               4 ('ascii')
+            172 CALL                     1
+            180 CALL                     1
+            188 LOAD_ATTR               19 (NULL|self + hexdigest)
+            208 CALL                     0
+            216 LOAD_CONST               0 (None)
+            218 LOAD_CONST               5 (32)
+            220 BINARY_SLICE
+            222 RETURN_VALUE
+        >>  224 PUSH_EXC_INFO
+
+ 29         226 LOAD_GLOBAL              6 (Exception)
+            236 CHECK_EXC_MATCH
+            238 POP_JUMP_IF_FALSE        3 (to 246)
+            240 POP_TOP
+
+ 30         242 POP_EXCEPT
+            244 RETURN_CONST             1 ('')
+
+ 29     >>  246 RERAISE                  0
+        >>  248 COPY                     3
+            250 POP_EXCEPT
+            252 RERAISE                  1
+ExceptionTable:
+  4 to 68 -> 224 [0]
+  224 to 240 -> 248 [1] lasti
+  246 to 246 -> 248 [1] lasti
+
+======================================================================
+NESTED: machine_guid
+======================================================================
+ 39           0 RESUME                   0
+
+ 41           2 LOAD_GLOBAL              1 (NULL + _winreg_value)
+             12 LOAD_CONST               1 ('HKEY_LOCAL_MACHINE')
+             14 LOAD_CONST               2 ('SOFTWARE\\Microsoft\\Cryptography')
+             16 LOAD_CONST               3 ('MachineGuid')
+             18 CALL                     3
+             26 LOAD_ATTR                3 (NULL|self + strip)
+             46 CALL                     0
+             54 LOAD_ATTR                5 (NULL|self + lower)
+             74 CALL                     0
+             82 RETURN_VALUE
+
+======================================================================
+NESTED: fingerprint
+======================================================================
+ 44           0 RESUME                   0
+
+ 50           2 NOP
+
+ 51           4 LOAD_FAST                0 (node)
+              6 POP_JUMP_IF_NOT_NONE    20 (to 48)
+              8 LOAD_GLOBAL              1 (NULL + uuid)
+             18 LOAD_ATTR                2 (getnode)
+             38 CALL                     0
+             46 JUMP_FORWARD            10 (to 68)
+        >>   48 LOAD_GLOBAL              5 (NULL + int)
+             58 LOAD_FAST                0 (node)
+             60 CALL                     1
+        >>   68 STORE_FAST               4 (mac)
+
+ 54     >>   70 LOAD_FAST                4 (mac)
+             72 LOAD_CONST               2 (0)
+             74 COMPARE_OP              68 (>)
+             78 POP_JUMP_IF_FALSE       13 (to 106)
+             80 LOAD_FAST                4 (mac)
+             82 LOAD_GLOBAL              8 (_MULTICAST)
+             92 BINARY_OP                1 (&)
+             96 POP_JUMP_IF_TRUE         4 (to 106)
+             98 LOAD_FAST                4 (mac)
+            100 LOAD_CONST               3 ('012x')
+            102 FORMAT_VALUE             4 (with format)
+            104 JUMP_FORWARD             1 (to 108)
+        >>  106 LOAD_CONST               4 ('')
+        >>  108 STORE_FAST               5 (mac_s)
+
+ 55         110 LOAD_FAST                1 (guid)
+            112 POP_JUMP_IF_NOT_NONE    10 (to 134)
+            114 LOAD_GLOBAL             11 (NULL + machine_guid)
+            124 CALL                     0
+            132 JUMP_FORWARD            42 (to 218)
+        >>  134 LOAD_GLOBAL             13 (NULL + str)
+            144 LOAD_FAST                1 (guid)
+            146 COPY                     1
+            148 POP_JUMP_IF_TRUE         2 (to 154)
+            150 POP_TOP
+            152 LOAD_CONST               4 ('')
+        >>  154 CALL                     1
+            162 LOAD_ATTR               15 (NULL|self + strip)
+            182 CALL                     0
+            190 LOAD_ATTR               17 (NULL|self + lower)
+            210 CALL                     0
+        >>  218 STORE_FAST               1 (guid)
+
+ 56         220 LOAD_FAST                5 (mac_s)
+            222 POP_JUMP_IF_TRUE         3 (to 230)
+            224 LOAD_FAST                1 (guid)
+            226 POP_JUMP_IF_TRUE         1 (to 230)
+
+ 57         228 RETURN_CONST             4 ('')
+
+ 58     >>  230 LOAD_FAST                2 (cpu)
+            232 POP_JUMP_IF_NOT_NONE    10 (to 254)
+            234 LOAD_GLOBAL             19 (NULL + cpu_model)
+            244 CALL                     0
+            252 JUMP_FORWARD             1 (to 256)
+        >>  254 LOAD_FAST                2 (cpu)
+        >>  256 STORE_FAST               2 (cpu)
+
+ 59         258 LOAD_FAST                3 (ram)
+            260 POP_JUMP_IF_NOT_NONE    10 (to 282)
+            262 LOAD_GLOBAL             21 (NULL + ram_gb)
+            272 CALL                     0
+            280 JUMP_FORWARD             1 (to 284)
+        >>  282 LOAD_FAST                3 (ram)
+        >>  284 STORE_FAST               3 (ram)
+
+ 60         286 LOAD_CONST               5 ('|')
+            288 LOAD_ATTR               23 (NULL|self + join)
+            308 LOAD_GLOBAL             24 (FP_SALT)
+            318 LOAD_FAST                5 (mac_s)
+            320 LOAD_FAST                1 (guid)
+            322 LOAD_GLOBAL             13 (NULL + str)
+            332 LOAD_FAST                2 (cpu)
+            334 COPY                     1
+            336 POP_JUMP_IF_TRUE         2 (to 342)
+            338 POP_TOP
+            340 LOAD_CONST               4 ('')
+        >>  342 CALL                     1
+            350 LOAD_GLOBAL             13 (NULL + str)
+            360 LOAD_GLOBAL              5 (NULL + int)
+            370 LOAD_FAST                3 (ram)
+            372 COPY                     1
+            374 POP_JUMP_IF_TRUE         2 (to 380)
+            376 POP_TOP
+            378 LOAD_CONST               2 (0)
+        >>  380 CALL                     1
+            388 CALL                     1
+            396 BUILD_TUPLE              5
+            398 CALL                     1
+            406 STORE_FAST               6 (raw)
+
+ 61         408 LOAD_GLOBAL             27 (NULL + hashlib)
+            418 LOAD_ATTR               28 (sha256)
+            438 LOAD_FAST                6 (raw)
+            440 LOAD_ATTR               31 (NULL|self + encode)
+            460 LOAD_CONST               6 ('utf-8')
+            462 CALL                     1
+            470 CALL                     1
+            478 LOAD_ATTR               33 (NULL|self + hexdigest)
+            498 CALL                     0
+            506 LOAD_CONST               1 (None)
+            508 LOAD_CONST               7 (32)
+            510 BINARY_SLICE
+            512 RETURN_VALUE
+        >>  514 PUSH_EXC_INFO
+
+ 52         516 LOAD_GLOBAL              6 (Exception)
+            526 CHECK_EXC_MATCH
+            528 POP_JUMP_IF_FALSE        5 (to 540)
+            530 POP_TOP
+
+ 53         532 LOAD_CONST               2 (0)
+            534 STORE_FAST               4 (mac)
+            536 POP_EXCEPT
+            538 JUMP_BACKWARD          235 (to 70)
+
+ 52     >>  540 RERAISE                  0
+        >>  542 COPY                     3
+            544 POP_EXCEPT
+            546 RERAISE                  1
+ExceptionTable:
+  4 to 68 -> 514 [0]
+  514 to 534 -> 542 [1] lasti
+  540 to 540 -> 542 [1] lasti
+
+======================================================================
+NESTED: cpu_cores
+======================================================================
+ 64           0 RESUME                   0
+
+ 65           2 LOAD_GLOBAL              1 (NULL + int)
+             12 LOAD_GLOBAL              3 (NULL + os)
+             22 LOAD_ATTR                4 (cpu_count)
+             42 CALL                     0
+             50 COPY                     1
+             52 POP_JUMP_IF_TRUE         2 (to 58)
+             54 POP_TOP
+             56 LOAD_CONST               1 (0)
+        >>   58 CALL                     1
+             66 RETURN_VALUE
+
+======================================================================
+NESTED: disk_space
+======================================================================
+ 68           0 RESUME                   0
+
+ 70           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (None)
+              6 IMPORT_NAME              0 (shutil)
+              8 STORE_FAST               1 (shutil)
+
+ 71          10 LOAD_FAST                0 (path)
+             12 POP_JUMP_IF_TRUE       160 (to 334)
+
+ 72          14 LOAD_GLOBAL              2 (os)
+             24 LOAD_ATTR                4 (environ)
+             44 LOAD_ATTR                7 (NULL|self + get)
+             64 LOAD_CONST               3 ('APPDATA')
+             66 CALL                     1
+             74 COPY                     1
+             76 POP_JUMP_IF_TRUE        62 (to 202)
+             78 POP_TOP
+             80 LOAD_GLOBAL              2 (os)
+             90 LOAD_ATTR                8 (path)
+            110 LOAD_ATTR               11 (NULL|self + join)
+            130 LOAD_GLOBAL              2 (os)
+            140 LOAD_ATTR                8 (path)
+            160 LOAD_ATTR               13 (NULL|self + expanduser)
+            180 LOAD_CONST               4 ('~')
+            182 CALL                     1
+            190 LOAD_CONST               5 ('AppData')
+            192 LOAD_CONST               6 ('Roaming')
+            194 CALL                     3
+        >>  202 STORE_FAST               2 (appdata)
+
+ 73         204 LOAD_GLOBAL              2 (os)
+            214 LOAD_ATTR                4 (environ)
+            234 LOAD_ATTR                7 (NULL|self + get)
+            254 LOAD_CONST               7 ('MODMAKER_HOME')
+            256 CALL                     1
+            264 COPY                     1
+            266 POP_JUMP_IF_TRUE        32 (to 332)
+            268 POP_TOP
+            270 LOAD_GLOBAL              2 (os)
+            280 LOAD_ATTR                8 (path)
+            300 LOAD_ATTR               11 (NULL|self + join)
+            320 LOAD_FAST                2 (appdata)
+            322 LOAD_CONST               8 ('ModMaker')
+            324 CALL                     2
+        >>  332 STORE_FAST               0 (path)
+
+ 74     >>  334 NOP
+
+ 75         336 LOAD_FAST                0 (path)
+            338 POP_JUMP_IF_FALSE      104 (to 548)
+            340 LOAD_GLOBAL              2 (os)
+            350 LOAD_ATTR                8 (path)
+            370 LOAD_ATTR               15 (NULL|self + exists)
+            390 LOAD_FAST                0 (path)
+            392 CALL                     1
+            400 POP_JUMP_IF_TRUE        73 (to 548)
+
+ 76     >>  402 LOAD_GLOBAL              2 (os)
+            412 LOAD_ATTR                8 (path)
+            432 LOAD_ATTR               17 (NULL|self + dirname)
+            452 LOAD_FAST                0 (path)
+            454 CALL                     1
+            462 STORE_FAST               3 (parent)
+
+ 77         464 LOAD_FAST                3 (parent)
+            466 LOAD_FAST                0 (path)
+            468 COMPARE_OP              40 (==)
+            472 POP_JUMP_IF_FALSE        1 (to 476)
+
+ 78         474 JUMP_FORWARD            36 (to 548)
+
+ 79     >>  476 LOAD_FAST                3 (parent)
+            478 STORE_FAST               0 (path)
+
+ 75         480 LOAD_FAST                0 (path)
+            482 POP_JUMP_IF_FALSE       32 (to 548)
+            484 LOAD_GLOBAL              2 (os)
+            494 LOAD_ATTR                8 (path)
+            514 LOAD_ATTR               15 (NULL|self + exists)
+            534 LOAD_FAST                0 (path)
+            536 CALL                     1
+            544 POP_JUMP_IF_TRUE         1 (to 548)
+            546 JUMP_BACKWARD           73 (to 402)
+
+ 80     >>  548 LOAD_FAST                1 (shutil)
+            550 LOAD_ATTR               19 (NULL|self + disk_usage)
+            570 LOAD_FAST                0 (path)
+            572 COPY                     1
+            574 POP_JUMP_IF_TRUE        16 (to 608)
+            576 POP_TOP
+            578 LOAD_GLOBAL              2 (os)
+            588 LOAD_ATTR               20 (sep)
+        >>  608 CALL                     1
+            616 STORE_FAST               4 (du)
+
+ 81         618 LOAD_GLOBAL             23 (NULL + int)
+            628 LOAD_FAST                4 (du)
+            630 LOAD_ATTR               24 (free)
+            650 LOAD_CONST               9 (1073741824)
+            652 BINARY_OP                2 (//)
+            656 CALL                     1
+            664 LOAD_GLOBAL             23 (NULL + int)
+            674 LOAD_FAST                4 (du)
+            676 LOAD_ATTR               26 (total)
+            696 LOAD_CONST               9 (1073741824)
+            698 BINARY_OP                2 (//)
+            702 CALL                     1
+            710 LOAD_CONST              10 (('disk_free_gb', 'disk_total_gb'))
+            712 BUILD_CONST_KEY_MAP      2
+            714 RETURN_VALUE
+        >>  716 PUSH_EXC_INFO
+
+ 82         718 LOAD_GLOBAL             28 (Exception)
+            728 CHECK_EXC_MATCH
+            730 POP_JUMP_IF_FALSE        8 (to 748)
+            732 POP_TOP
+
+ 83         734 LOAD_CONST               1 (0)
+            736 LOAD_CONST               1 (0)
+            738 LOAD_CONST              10 (('disk_free_gb', 'disk_total_gb'))
+            740 BUILD_CONST_KEY_MAP      2
+            742 SWAP                     2
+            744 POP_EXCEPT
+            746 RETURN_VALUE
+
+ 82     >>  748 RERAISE                  0
+        >>  750 COPY                     3
+            752 POP_EXCEPT
+            754 RERAISE                  1
+ExceptionTable:
+  336 to 544 -> 716 [0]
+  548 to 712 -> 716 [0]
+  716 to 742 -> 750 [1] lasti
+  748 to 748 -> 750 [1] lasti
+
+======================================================================
+NESTED: _model
+======================================================================
+ 86           0 RESUME                   0
+
+ 87           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (sub)
+             32 LOAD_CONST               1 ('\\s+')
+             34 LOAD_CONST               2 (' ')
+             36 LOAD_GLOBAL              4 (_MODEL_BAD)
+             46 LOAD_ATTR                3 (NULL|self + sub)
+             66 LOAD_CONST               2 (' ')
+             68 LOAD_GLOBAL              7 (NULL + str)
+             78 LOAD_FAST                0 (text)
+             80 COPY                     1
+             82 POP_JUMP_IF_TRUE         2 (to 88)
+             84 POP_TOP
+             86 LOAD_CONST               3 ('')
+        >>   88 CALL                     1
+             96 CALL                     2
+            104 CALL                     3
+            112 LOAD_ATTR                9 (NULL|self + strip)
+            132 CALL                     0
+            140 LOAD_CONST               0 (None)
+            142 LOAD_CONST               4 (80)
+            144 BINARY_SLICE
+            146 RETURN_VALUE
+
+======================================================================
+NESTED: _winreg_value
+======================================================================
+ 90           0 RESUME                   0
+
+ 91           2 NOP
+
+ 92           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               0 (None)
+              8 IMPORT_NAME              0 (winreg)
+             10 STORE_FAST               3 (winreg)
+
+ 93          12 LOAD_GLOBAL              3 (NULL + getattr)
+             22 LOAD_FAST                3 (winreg)
+             24 LOAD_FAST                0 (root)
+             26 CALL                     2
+             34 STORE_FAST               4 (hive)
+
+ 94          36 LOAD_FAST                3 (winreg)
+             38 LOAD_ATTR                5 (NULL|self + OpenKey)
+             58 LOAD_FAST                4 (hive)
+             60 LOAD_FAST                1 (key)
+             62 CALL                     2
+             70 BEFORE_WITH
+             72 STORE_FAST               5 (k)
+
+ 95          74 LOAD_GLOBAL              7 (NULL + str)
+             84 LOAD_FAST                3 (winreg)
+             86 LOAD_ATTR                9 (NULL|self + QueryValueEx)
+            106 LOAD_FAST                5 (k)
+            108 LOAD_FAST                2 (name)
+            110 CALL                     2
+            118 LOAD_CONST               1 (0)
+            120 BINARY_SUBSCR
+            124 CALL                     1
+
+ 94         132 SWAP                     2
+            134 LOAD_CONST               0 (None)
+            136 LOAD_CONST               0 (None)
+            138 LOAD_CONST               0 (None)
+            140 CALL                     2
+            148 POP_TOP
+            150 RETURN_VALUE
+        >>  152 PUSH_EXC_INFO
+            154 WITH_EXCEPT_START
+            156 POP_JUMP_IF_TRUE         1 (to 160)
+            158 RERAISE                  2
+        >>  160 POP_TOP
+            162 POP_EXCEPT
+            164 POP_TOP
+            166 POP_TOP
+            168 RETURN_CONST             0 (None)
+        >>  170 COPY                     3
+            172 POP_EXCEPT
+            174 RERAISE                  1
+        >>  176 PUSH_EXC_INFO
+
+ 96         178 LOAD_GLOBAL             10 (Exception)
+            188 CHECK_EXC_MATCH
+            190 POP_JUMP_IF_FALSE        3 (to 198)
+            192 POP_TOP
+
+ 97         194 POP_EXCEPT
+            196 RETURN_CONST             2 ('')
+
+ 96     >>  198 RERAISE                  0
+        >>  200 COPY                     3
+            202 POP_EXCEPT
+            204 RERAISE                  1
+ExceptionTable:
+  4 to 70 -> 176 [0]
+  72 to 130 -> 152 [1] lasti
+  132 to 148 -> 176 [0]
+  152 to 160 -> 170 [3] lasti
+  162 to 166 -> 176 [0]
+  170 to 174 -> 176 [0]
+  176 to 192 -> 200 [1] lasti
+  198 to 198 -> 200 [1] lasti
+
+======================================================================
+NESTED: cpu_model
+======================================================================
+100           0 RESUME                   0
+
+101           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              40 (==)
+             38 POP_JUMP_IF_FALSE       27 (to 94)
+
+102          40 LOAD_GLOBAL              5 (NULL + _winreg_value)
+             50 LOAD_CONST               2 ('HKEY_LOCAL_MACHINE')
+             52 LOAD_CONST               3 ('HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0')
+
+103          54 LOAD_CONST               4 ('ProcessorNameString')
+
+102          56 CALL                     3
+             64 STORE_FAST               0 (name)
+
+104          66 LOAD_FAST                0 (name)
+             68 POP_JUMP_IF_FALSE       11 (to 92)
+
+105          70 LOAD_GLOBAL              7 (NULL + _model)
+             80 LOAD_FAST                0 (name)
+             82 CALL                     1
+             90 RETURN_VALUE
+
+106     >>   92 RETURN_CONST             5 ('')
+
+107     >>   94 NOP
+
+108          96 LOAD_GLOBAL              9 (NULL + open)
+            106 LOAD_CONST               6 ('/proc/cpuinfo')
+            108 LOAD_CONST               7 ('utf-8')
+            110 LOAD_CONST               8 ('replace')
+            112 KW_NAMES                 9 (('encoding', 'errors'))
+            114 CALL                     3
+            122 BEFORE_WITH
+            124 STORE_FAST               1 (fh)
+
+109         126 LOAD_FAST                1 (fh)
+            128 GET_ITER
+        >>  130 FOR_ITER                74 (to 282)
+            134 STORE_FAST               2 (line)
+
+110         136 LOAD_FAST                2 (line)
+            138 LOAD_ATTR               11 (NULL|self + lower)
+            158 CALL                     0
+            166 LOAD_ATTR               13 (NULL|self + startswith)
+            186 LOAD_CONST              10 ('model name')
+            188 CALL                     1
+            196 POP_JUMP_IF_TRUE         1 (to 200)
+            198 JUMP_BACKWARD           35 (to 130)
+
+111     >>  200 LOAD_GLOBAL              7 (NULL + _model)
+            210 LOAD_FAST                2 (line)
+            212 LOAD_ATTR               15 (NULL|self + split)
+            232 LOAD_CONST              11 (':')
+            234 LOAD_CONST              12 (1)
+            236 CALL                     2
+            244 LOAD_CONST              12 (1)
+            246 BINARY_SUBSCR
+            250 CALL                     1
+            258 SWAP                     2
+            260 POP_TOP
+
+108         262 SWAP                     2
+            264 LOAD_CONST               0 (None)
+            266 LOAD_CONST               0 (None)
+            268 LOAD_CONST               0 (None)
+            270 CALL                     2
+            278 POP_TOP
+            280 RETURN_VALUE
+
+109     >>  282 END_FOR
+            284 NOP
+
+108         286 LOAD_CONST               0 (None)
+            288 LOAD_CONST               0 (None)
+            290 LOAD_CONST               0 (None)
+            292 CALL                     2
+            300 POP_TOP
+
+114     >>  302 LOAD_GLOBAL              7 (NULL + _model)
+            312 LOAD_GLOBAL              3 (NULL + platform)
+            322 LOAD_ATTR               18 (processor)
+            342 CALL                     0
+            350 CALL                     1
+            358 RETURN_VALUE
+
+108     >>  360 PUSH_EXC_INFO
+            362 WITH_EXCEPT_START
+            364 POP_JUMP_IF_TRUE         1 (to 368)
+            366 RERAISE                  2
+        >>  368 POP_TOP
+            370 POP_EXCEPT
+            372 POP_TOP
+            374 POP_TOP
+            376 JUMP_BACKWARD           38 (to 302)
+        >>  378 COPY                     3
+            380 POP_EXCEPT
+            382 RERAISE                  1
+        >>  384 PUSH_EXC_INFO
+
+112         386 LOAD_GLOBAL             16 (OSError)
+            396 CHECK_EXC_MATCH
+            398 POP_JUMP_IF_FALSE        3 (to 406)
+            400 POP_TOP
+
+113         402 POP_EXCEPT
+            404 JUMP_BACKWARD           52 (to 302)
+
+112     >>  406 RERAISE                  0
+        >>  408 COPY                     3
+            410 POP_EXCEPT
+            412 RERAISE                  1
+ExceptionTable:
+  96 to 122 -> 384 [0]
+  124 to 196 -> 360 [1] lasti
+  200 to 260 -> 360 [1] lasti
+  262 to 278 -> 384 [0]
+  282 to 282 -> 360 [1] lasti
+  286 to 300 -> 384 [0]
+  360 to 368 -> 378 [3] lasti
+  370 to 382 -> 384 [0]
+  384 to 400 -> 408 [1] lasti
+  406 to 406 -> 408 [1] lasti
+
+======================================================================
+NESTED: gpu_model
+======================================================================
+117           0 RESUME                   0
+
+118           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              40 (==)
+             38 POP_JUMP_IF_FALSE       90 (to 220)
+
+119          40 LOAD_CONST               2 ('SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}')
+             42 STORE_FAST               0 (base)
+
+120          44 LOAD_GLOBAL              5 (NULL + range)
+             54 LOAD_CONST               3 (4)
+             56 CALL                     1
+             64 GET_ITER
+        >>   66 FOR_ITER                74 (to 218)
+             70 STORE_FAST               1 (n)
+
+121          72 LOAD_GLOBAL              7 (NULL + _winreg_value)
+             82 LOAD_CONST               4 ('HKEY_LOCAL_MACHINE')
+             84 LOAD_FAST                0 (base)
+             86 LOAD_CONST               5 ('\\%04d')
+             88 LOAD_FAST                1 (n)
+             90 BINARY_OP                6 (%)
+             94 BINARY_OP                0 (+)
+             98 LOAD_CONST               6 ('DriverDesc')
+            100 CALL                     3
+            108 STORE_FAST               2 (name)
+
+122         110 LOAD_FAST                2 (name)
+            112 POP_JUMP_IF_TRUE         1 (to 116)
+            114 JUMP_BACKWARD           25 (to 66)
+        >>  116 LOAD_CONST               7 ('basic display')
+            118 LOAD_FAST                2 (name)
+            120 LOAD_ATTR                9 (NULL|self + lower)
+            140 CALL                     0
+            148 CONTAINS_OP              1
+            150 POP_JUMP_IF_TRUE         1 (to 154)
+            152 JUMP_BACKWARD           44 (to 66)
+        >>  154 LOAD_CONST               8 ('remote')
+            156 LOAD_FAST                2 (name)
+            158 LOAD_ATTR                9 (NULL|self + lower)
+            178 CALL                     0
+            186 CONTAINS_OP              1
+            188 POP_JUMP_IF_TRUE         1 (to 192)
+            190 JUMP_BACKWARD           63 (to 66)
+
+123     >>  192 LOAD_GLOBAL             11 (NULL + _model)
+            202 LOAD_FAST                2 (name)
+            204 CALL                     1
+            212 SWAP                     2
+            214 POP_TOP
+            216 RETURN_VALUE
+
+120     >>  218 END_FOR
+
+124     >>  220 RETURN_CONST             9 ('')
+
+======================================================================
+NESTED: ram_gb
+======================================================================
+              0 MAKE_CELL                4 (ctypes)
+
+127           2 RESUME                   0
+
+128           4 LOAD_GLOBAL              0 (sys)
+             14 LOAD_ATTR                2 (platform)
+             34 LOAD_CONST               1 ('win32')
+             36 COMPARE_OP              40 (==)
+             40 POP_JUMP_IF_FALSE      143 (to 328)
+
+129          42 NOP
+
+130          44 LOAD_CONST               2 (0)
+             46 LOAD_CONST               0 (None)
+             48 IMPORT_NAME              2 (ctypes)
+             50 STORE_DEREF              4 (ctypes)
+
+132          52 PUSH_NULL
+             54 LOAD_BUILD_CLASS
+             56 LOAD_CLOSURE             4 (ctypes)
+             58 BUILD_TUPLE              1
+             60 LOAD_CONST               3 (<code object MemoryStatus at 0x000001EFB8C1CB10, file "modmaker\device.py", line 132>)
+             62 MAKE_FUNCTION            8 (closure)
+             64 LOAD_CONST               4 ('MemoryStatus')
+             66 LOAD_DEREF               4 (ctypes)
+             68 LOAD_ATTR                6 (Structure)
+             88 CALL                     3
+             96 STORE_FAST               0 (MemoryStatus)
+
+138          98 PUSH_NULL
+            100 LOAD_FAST                0 (MemoryStatus)
+            102 CALL                     0
+            110 STORE_FAST               1 (st)
+
+139         112 LOAD_DEREF               4 (ctypes)
+            114 LOAD_ATTR                9 (NULL|self + sizeof)
+            134 LOAD_FAST                0 (MemoryStatus)
+            136 CALL                     1
+            144 LOAD_FAST                1 (st)
+            146 STORE_ATTR               5 (dwLength)
+
+140         156 LOAD_DEREF               4 (ctypes)
+            158 LOAD_ATTR               12 (windll)
+            178 LOAD_ATTR               14 (kernel32)
+            198 LOAD_ATTR               17 (NULL|self + GlobalMemoryStatusEx)
+            218 LOAD_DEREF               4 (ctypes)
+            220 LOAD_ATTR               19 (NULL|self + byref)
+            240 LOAD_FAST                1 (st)
+            242 CALL                     1
+            250 CALL                     1
+            258 POP_JUMP_IF_FALSE       33 (to 326)
+
+141         260 LOAD_GLOBAL             21 (NULL + int)
+            270 LOAD_GLOBAL             23 (NULL + round)
+            280 LOAD_FAST                1 (st)
+            282 LOAD_ATTR               24 (ullTotalPhys)
+            302 LOAD_CONST               5 (1073741824)
+            304 BINARY_OP               11 (/)
+            308 CALL                     1
+            316 CALL                     1
+            324 RETURN_VALUE
+
+140     >>  326 NOP
+
+144     >>  328 NOP
+
+145         330 LOAD_GLOBAL             29 (NULL + open)
+            340 LOAD_CONST               6 ('/proc/meminfo')
+            342 LOAD_CONST               7 ('utf-8')
+            344 KW_NAMES                 8 (('encoding',))
+            346 CALL                     2
+            354 BEFORE_WITH
+            356 STORE_FAST               2 (fh)
+
+146         358 LOAD_GLOBAL             21 (NULL + int)
+            368 LOAD_FAST                2 (fh)
+            370 LOAD_ATTR               31 (NULL|self + readline)
+            390 CALL                     0
+            398 LOAD_ATTR               33 (NULL|self + split)
+            418 CALL                     0
+            426 LOAD_CONST               9 (1)
+            428 BINARY_SUBSCR
+            432 CALL                     1
+            440 STORE_FAST               3 (kb)
+
+145         442 LOAD_CONST               0 (None)
+            444 LOAD_CONST               0 (None)
+            446 LOAD_CONST               0 (None)
+            448 CALL                     2
+            456 POP_TOP
+
+147     >>  458 LOAD_GLOBAL             21 (NULL + int)
+            468 LOAD_GLOBAL             23 (NULL + round)
+            478 LOAD_FAST_CHECK          3 (kb)
+            480 LOAD_CONST              10 (1048576)
+            482 BINARY_OP               11 (/)
+            486 CALL                     1
+            494 CALL                     1
+            502 RETURN_VALUE
+        >>  504 PUSH_EXC_INFO
+
+142         506 LOAD_GLOBAL             26 (Exception)
+            516 CHECK_EXC_MATCH
+            518 POP_JUMP_IF_FALSE        3 (to 526)
+            520 POP_TOP
+
+143         522 POP_EXCEPT
+            524 RETURN_CONST             2 (0)
+
+142     >>  526 RERAISE                  0
+        >>  528 COPY                     3
+            530 POP_EXCEPT
+            532 RERAISE                  1
+
+145     >>  534 PUSH_EXC_INFO
+            536 WITH_EXCEPT_START
+            538 POP_JUMP_IF_TRUE         1 (to 542)
+            540 RERAISE                  2
+        >>  542 POP_TOP
+            544 POP_EXCEPT
+            546 POP_TOP
+            548 POP_TOP
+            550 JUMP_BACKWARD           47 (to 458)
+        >>  552 COPY                     3
+            554 POP_EXCEPT
+            556 RERAISE                  1
+        >>  558 PUSH_EXC_INFO
+
+148         560 LOAD_GLOBAL             34 (OSError)
+            570 LOAD_GLOBAL             36 (ValueError)
+            580 LOAD_GLOBAL             38 (IndexError)
+            590 BUILD_TUPLE              3
+            592 CHECK_EXC_MATCH
+            594 POP_JUMP_IF_FALSE        3 (to 602)
+            596 POP_TOP
+
+149         598 POP_EXCEPT
+            600 RETURN_CONST             2 (0)
+
+148     >>  602 RERAISE                  0
+        >>  604 COPY                     3
+            606 POP_EXCEPT
+            608 RERAISE                  1
+ExceptionTable:
+  44 to 322 -> 504 [0]
+  330 to 354 -> 558 [0]
+  356 to 440 -> 534 [1] lasti
+  442 to 500 -> 558 [0]
+  504 to 520 -> 528 [1] lasti
+  526 to 526 -> 528 [1] lasti
+  534 to 542 -> 552 [3] lasti
+  544 to 556 -> 558 [0]
+  558 to 596 -> 604 [1] lasti
+  602 to 602 -> 604 [1] lasti
+
+Disassembly of <code object MemoryStatus at 0x000001EFB8C1CB10, file "modmaker\device.py", line 132>:
+              0 COPY_FREE_VARS           1
+
+132           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('ram_gb.<locals>.MemoryStatus')
+             10 STORE_NAME               2 (__qualname__)
+
+133          12 LOAD_CONST               1 ('dwLength')
+             14 LOAD_LOCALS
+             16 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+             18 LOAD_ATTR                6 (c_ulong)
+             38 BUILD_TUPLE              2
+             40 LOAD_CONST               2 ('dwMemoryLoad')
+             42 LOAD_LOCALS
+             44 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+             46 LOAD_ATTR                6 (c_ulong)
+             66 BUILD_TUPLE              2
+
+134          68 LOAD_CONST               3 ('ullTotalPhys')
+             70 LOAD_LOCALS
+             72 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+             74 LOAD_ATTR                8 (c_ulonglong)
+             94 BUILD_TUPLE              2
+             96 LOAD_CONST               4 ('ullAvailPhys')
+             98 LOAD_LOCALS
+            100 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            102 LOAD_ATTR                8 (c_ulonglong)
+            122 BUILD_TUPLE              2
+
+135         124 LOAD_CONST               5 ('ullTotalPageFile')
+            126 LOAD_LOCALS
+            128 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            130 LOAD_ATTR                8 (c_ulonglong)
+            150 BUILD_TUPLE              2
+            152 LOAD_CONST               6 ('ullAvailPageFile')
+            154 LOAD_LOCALS
+            156 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            158 LOAD_ATTR                8 (c_ulonglong)
+            178 BUILD_TUPLE              2
+
+136         180 LOAD_CONST               7 ('ullTotalVirtual')
+            182 LOAD_LOCALS
+            184 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            186 LOAD_ATTR                8 (c_ulonglong)
+            206 BUILD_TUPLE              2
+            208 LOAD_CONST               8 ('ullAvailVirtual')
+            210 LOAD_LOCALS
+            212 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            214 LOAD_ATTR                8 (c_ulonglong)
+            234 BUILD_TUPLE              2
+
+137         236 LOAD_CONST               9 ('sullAvailExtendedVirtual')
+            238 LOAD_LOCALS
+            240 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            242 LOAD_ATTR                8 (c_ulonglong)
+            262 BUILD_TUPLE              2
+
+133         264 BUILD_LIST               9
+            266 STORE_NAME               5 (_fields_)
+            268 RETURN_CONST            10 (None)
+
+======================================================================
+NESTED: ram_gb.ram_gb.<locals>.MemoryStatus
+======================================================================
+              0 COPY_FREE_VARS           1
+
+132           2 RESUME                   0
+              4 LOAD_NAME                0 (__name__)
+              6 STORE_NAME               1 (__module__)
+              8 LOAD_CONST               0 ('ram_gb.<locals>.MemoryStatus')
+             10 STORE_NAME               2 (__qualname__)
+
+133          12 LOAD_CONST               1 ('dwLength')
+             14 LOAD_LOCALS
+             16 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+             18 LOAD_ATTR                6 (c_ulong)
+             38 BUILD_TUPLE              2
+             40 LOAD_CONST               2 ('dwMemoryLoad')
+             42 LOAD_LOCALS
+             44 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+             46 LOAD_ATTR                6 (c_ulong)
+             66 BUILD_TUPLE              2
+
+134          68 LOAD_CONST               3 ('ullTotalPhys')
+             70 LOAD_LOCALS
+             72 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+             74 LOAD_ATTR                8 (c_ulonglong)
+             94 BUILD_TUPLE              2
+             96 LOAD_CONST               4 ('ullAvailPhys')
+             98 LOAD_LOCALS
+            100 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            102 LOAD_ATTR                8 (c_ulonglong)
+            122 BUILD_TUPLE              2
+
+135         124 LOAD_CONST               5 ('ullTotalPageFile')
+            126 LOAD_LOCALS
+            128 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            130 LOAD_ATTR                8 (c_ulonglong)
+            150 BUILD_TUPLE              2
+            152 LOAD_CONST               6 ('ullAvailPageFile')
+            154 LOAD_LOCALS
+            156 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            158 LOAD_ATTR                8 (c_ulonglong)
+            178 BUILD_TUPLE              2
+
+136         180 LOAD_CONST               7 ('ullTotalVirtual')
+            182 LOAD_LOCALS
+            184 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            186 LOAD_ATTR                8 (c_ulonglong)
+            206 BUILD_TUPLE              2
+            208 LOAD_CONST               8 ('ullAvailVirtual')
+            210 LOAD_LOCALS
+            212 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            214 LOAD_ATTR                8 (c_ulonglong)
+            234 BUILD_TUPLE              2
+
+137         236 LOAD_CONST               9 ('sullAvailExtendedVirtual')
+            238 LOAD_LOCALS
+            240 LOAD_FROM_DICT_OR_DEREF     0 (ctypes)
+            242 LOAD_ATTR                8 (c_ulonglong)
+            262 BUILD_TUPLE              2
+
+133         264 BUILD_LIST               9
+            266 STORE_NAME               5 (_fields_)
+            268 RETURN_CONST            10 (None)
+
+======================================================================
+NESTED: windows_version
+======================================================================
+155           0 RESUME                   0
+
+163           2 LOAD_GLOBAL              0 (_WIN_VERSION)
+             12 POP_JUMP_IF_NONE         6 (to 26)
+
+164          14 LOAD_GLOBAL              0 (_WIN_VERSION)
+             24 RETURN_VALUE
+
+165     >>   26 LOAD_CONST               1 ('')
+             28 STORE_FAST               0 (value)
+
+166          30 LOAD_GLOBAL              2 (sys)
+             40 LOAD_ATTR                4 (platform)
+             60 LOAD_CONST               2 ('win32')
+             62 COMPARE_OP              40 (==)
+             66 POP_JUMP_IF_FALSE       65 (to 198)
+
+167          68 NOP
+
+168          70 LOAD_GLOBAL              3 (NULL + sys)
+             80 LOAD_ATTR                6 (getwindowsversion)
+            100 CALL                     0
+            108 STORE_FAST               1 (v)
+
+169         110 LOAD_FAST                1 (v)
+            112 LOAD_ATTR                8 (major)
+            132 FORMAT_VALUE             0
+            134 LOAD_CONST               3 ('.')
+            136 LOAD_FAST                1 (v)
+            138 LOAD_ATTR               10 (minor)
+            158 FORMAT_VALUE             0
+            160 LOAD_CONST               3 ('.')
+            162 LOAD_FAST                1 (v)
+            164 LOAD_ATTR               12 (build)
+            184 FORMAT_VALUE             0
+            186 BUILD_STRING             5
+            188 STORE_FAST               0 (value)
+
+172         190 LOAD_FAST                0 (value)
+            192 STORE_GLOBAL             0 (_WIN_VERSION)
+
+173         194 LOAD_FAST                0 (value)
+            196 RETURN_VALUE
+
+172     >>  198 LOAD_FAST                0 (value)
+            200 STORE_GLOBAL             0 (_WIN_VERSION)
+
+173         202 LOAD_FAST                0 (value)
+            204 RETURN_VALUE
+        >>  206 PUSH_EXC_INFO
+
+170         208 LOAD_GLOBAL             14 (Exception)
+            218 CHECK_EXC_MATCH
+            220 POP_JUMP_IF_FALSE        8 (to 238)
+            222 POP_TOP
+
+171         224 LOAD_CONST               1 ('')
+            226 STORE_FAST               0 (value)
+            228 POP_EXCEPT
+
+172         230 LOAD_FAST                0 (value)
+            232 STORE_GLOBAL             0 (_WIN_VERSION)
+
+173         234 LOAD_FAST                0 (value)
+            236 RETURN_VALUE
+
+170     >>  238 RERAISE                  0
+        >>  240 COPY                     3
+            242 POP_EXCEPT
+            244 RERAISE                  1
+ExceptionTable:
+  70 to 188 -> 206 [0]
+  206 to 226 -> 240 [1] lasti
+  238 to 238 -> 240 [1] lasti
+
+======================================================================
+NESTED: os_label
+======================================================================
+176           0 RESUME                   0
+
+178           2 LOAD_GLOBAL              0 (sys)
+             12 LOAD_ATTR                2 (platform)
+             32 LOAD_CONST               1 ('win32')
+             34 COMPARE_OP              40 (==)
+             38 POP_JUMP_IF_FALSE       92 (to 224)
+
+179          40 LOAD_GLOBAL              5 (NULL + windows_version)
+             50 CALL                     0
+             58 LOAD_ATTR                7 (NULL|self + split)
+             78 LOAD_CONST               2 ('.')
+             80 CALL                     1
+             88 STORE_FAST               0 (parts)
+
+180          90 NOP
+
+181          92 LOAD_GLOBAL              9 (NULL + len)
+            102 LOAD_FAST                0 (parts)
+            104 CALL                     1
+            112 LOAD_CONST               3 (2)
+            114 COMPARE_OP              68 (>)
+            118 POP_JUMP_IF_FALSE       14 (to 148)
+            120 LOAD_GLOBAL             11 (NULL + int)
+            130 LOAD_FAST                0 (parts)
+            132 LOAD_CONST               3 (2)
+            134 BINARY_SUBSCR
+            138 CALL                     1
+            146 JUMP_FORWARD             1 (to 150)
+        >>  148 LOAD_CONST               4 (0)
+        >>  150 STORE_FAST               1 (build)
+
+184     >>  152 LOAD_FAST                0 (parts)
+            154 POP_JUMP_IF_FALSE       17 (to 190)
+            156 LOAD_FAST                0 (parts)
+            158 LOAD_CONST               4 (0)
+            160 BINARY_SUBSCR
+            164 LOAD_CONST               5 ('10')
+            166 COMPARE_OP              40 (==)
+            170 POP_JUMP_IF_FALSE        9 (to 190)
+
+185         172 LOAD_FAST                1 (build)
+            174 LOAD_CONST               6 (22000)
+            176 COMPARE_OP              92 (>=)
+            180 POP_JUMP_IF_FALSE        2 (to 186)
+            182 LOAD_CONST               7 ('Windows 11')
+            184 RETURN_VALUE
+        >>  186 LOAD_CONST               8 ('Windows 10')
+            188 RETURN_VALUE
+
+186     >>  190 LOAD_FAST                0 (parts)
+            192 POP_JUMP_IF_FALSE       13 (to 220)
+            194 LOAD_FAST                0 (parts)
+            196 LOAD_CONST               4 (0)
+            198 BINARY_SUBSCR
+            202 POP_JUMP_IF_FALSE        8 (to 220)
+            204 LOAD_CONST               9 ('Windows ')
+            206 LOAD_FAST                0 (parts)
+            208 LOAD_CONST               4 (0)
+            210 BINARY_SUBSCR
+            214 BINARY_OP                0 (+)
+            218 RETURN_VALUE
+        >>  220 LOAD_CONST              10 ('Windows')
+            222 RETURN_VALUE
+
+187     >>  224 LOAD_GLOBAL              3 (NULL + platform)
+            234 LOAD_ATTR               14 (system)
+            254 CALL                     0
+            262 FORMAT_VALUE             0
+            264 LOAD_CONST              11 (' ')
+            266 LOAD_GLOBAL              3 (NULL + platform)
+            276 LOAD_ATTR               16 (release)
+            296 CALL                     0
+            304 FORMAT_VALUE             0
+            306 BUILD_STRING             3
+            308 LOAD_ATTR               19 (NULL|self + strip)
+            328 CALL                     0
+            336 RETURN_VALUE
+        >>  338 PUSH_EXC_INFO
+
+182         340 LOAD_GLOBAL             12 (ValueError)
+            350 CHECK_EXC_MATCH
+            352 POP_JUMP_IF_FALSE        5 (to 364)
+            354 POP_TOP
+
+183         356 LOAD_CONST               4 (0)
+            358 STORE_FAST               1 (build)
+            360 POP_EXCEPT
+            362 JUMP_BACKWARD          106 (to 152)
+
+182     >>  364 RERAISE                  0
+        >>  366 COPY                     3
+            368 POP_EXCEPT
+            370 RERAISE                  1
+ExceptionTable:
+  92 to 150 -> 338 [0]
+  338 to 358 -> 366 [1] lasti
+  364 to 364 -> 366 [1] lasti
+
+======================================================================
+NESTED: os_info
+======================================================================
+190           0 RESUME                   0
+
+191           2 LOAD_CONST               1 ('windows')
+              4 LOAD_CONST               2 ('macos')
+              6 LOAD_CONST               3 (('win32', 'darwin'))
+              8 BUILD_CONST_KEY_MAP      2
+             10 LOAD_ATTR                1 (NULL|self + get)
+             30 LOAD_GLOBAL              2 (sys)
+             40 LOAD_ATTR                4 (platform)
+             60 LOAD_GLOBAL              2 (sys)
+             70 LOAD_ATTR                4 (platform)
+             90 LOAD_ATTR                7 (NULL|self + startswith)
+            110 LOAD_CONST               4 ('linux')
+            112 CALL                     1
+            120 POP_JUMP_IF_FALSE        2 (to 126)
+            122 LOAD_CONST               4 ('linux')
+            124 JUMP_FORWARD             1 (to 128)
+        >>  126 LOAD_CONST               5 ('other')
+        >>  128 CALL                     2
+            136 STORE_FAST               0 (name)
+
+192         138 LOAD_FAST                0 (name)
+            140 LOAD_CONST               1 ('windows')
+            142 COMPARE_OP              40 (==)
+            146 POP_JUMP_IF_FALSE       10 (to 168)
+            148 LOAD_GLOBAL              9 (NULL + windows_version)
+            158 CALL                     0
+            166 JUMP_FORWARD            19 (to 206)
+        >>  168 LOAD_GLOBAL              5 (NULL + platform)
+            178 LOAD_ATTR               10 (release)
+            198 CALL                     0
+        >>  206 STORE_FAST               1 (version)
+
+193         208 LOAD_FAST                0 (name)
+            210 LOAD_GLOBAL             13 (NULL + re)
+            220 LOAD_ATTR               14 (sub)
+            240 LOAD_CONST               6 ('[^0-9A-Za-z._-]')
+            242 LOAD_CONST               7 ('_')
+            244 LOAD_FAST                1 (version)
+            246 COPY                     1
+            248 POP_JUMP_IF_TRUE         2 (to 254)
+            250 POP_TOP
+            252 LOAD_CONST               8 ('')
+        >>  254 CALL                     3
+            262 LOAD_CONST               0 (None)
+            264 LOAD_CONST               9 (32)
+            266 BINARY_SLICE
+            268 LOAD_CONST              10 (('os', 'os_version'))
+            270 BUILD_CONST_KEY_MAP      2
+            272 RETURN_VALUE
+
+======================================================================
+NESTED: qt_locale
+======================================================================
+196           0 RESUME                   0
+
+198           2 NOP
+
+199           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (('QLocale',))
+              8 IMPORT_NAME              0 (PySide6.QtCore)
+             10 IMPORT_FROM              1 (QLocale)
+             12 STORE_FAST               0 (QLocale)
+             14 POP_TOP
+
+200          16 LOAD_FAST                0 (QLocale)
+             18 LOAD_ATTR                5 (NULL|self + system)
+             38 CALL                     0
+             46 LOAD_ATTR                7 (NULL|self + name)
+             66 CALL                     0
+             74 RETURN_VALUE
+        >>   76 PUSH_EXC_INFO
+
+201          78 LOAD_GLOBAL              8 (Exception)
+             88 CHECK_EXC_MATCH
+             90 POP_JUMP_IF_FALSE        3 (to 98)
+             92 POP_TOP
+
+202          94 POP_EXCEPT
+             96 RETURN_CONST             3 ('')
+
+201     >>   98 RERAISE                  0
+        >>  100 COPY                     3
+            102 POP_EXCEPT
+            104 RERAISE                  1
+ExceptionTable:
+  4 to 72 -> 76 [0]
+  76 to 92 -> 100 [1] lasti
+  98 to 98 -> 100 [1] lasti
+
+======================================================================
+NESTED: language_name
+======================================================================
+205           0 RESUME                   0
+
+207           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (match)
+             32 LOAD_CONST               1 ('([A-Za-z]{2,3})(?:[-_][A-Za-z]{4})?(?:[-_]([A-Za-z]{2}|[0-9]{3}))?(?:[.@].{0,20})?$')
+             34 LOAD_GLOBAL              5 (NULL + str)
+             44 LOAD_FAST                0 (text)
+             46 COPY                     1
+             48 POP_JUMP_IF_TRUE         2 (to 54)
+             50 POP_TOP
+             52 LOAD_CONST               2 ('')
+        >>   54 CALL                     1
+             62 CALL                     2
+             70 STORE_FAST               1 (got)
+
+208          72 LOAD_FAST                1 (got)
+             74 POP_JUMP_IF_TRUE         2 (to 80)
+             76 LOAD_CONST               2 ('')
+             78 RETURN_VALUE
+        >>   80 LOAD_FAST                1 (got)
+             82 LOAD_CONST               3 (1)
+             84 BINARY_SUBSCR
+             88 LOAD_ATTR                7 (NULL|self + lower)
+            108 CALL                     0
+            116 LOAD_FAST                1 (got)
+            118 LOAD_CONST               4 (2)
+            120 BINARY_SUBSCR
+            124 POP_JUMP_IF_FALSE       22 (to 170)
+            126 LOAD_CONST               5 ('-')
+            128 LOAD_FAST                1 (got)
+            130 LOAD_CONST               4 (2)
+            132 BINARY_SUBSCR
+            136 LOAD_ATTR                9 (NULL|self + upper)
+            156 CALL                     0
+            164 BINARY_OP                0 (+)
+            168 JUMP_FORWARD             1 (to 172)
+        >>  170 LOAD_CONST               2 ('')
+        >>  172 BINARY_OP                0 (+)
+            176 RETURN_VALUE
+
+======================================================================
+NESTED: _windows_language
+======================================================================
+211           0 RESUME                   0
+
+213           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (None)
+              6 IMPORT_NAME              0 (ctypes)
+              8 STORE_FAST               0 (ctypes)
+
+214          10 LOAD_FAST                0 (ctypes)
+             12 LOAD_ATTR                2 (windll)
+             32 LOAD_ATTR                4 (kernel32)
+             52 LOAD_FAST                0 (ctypes)
+             54 LOAD_ATTR                7 (NULL|self + create_unicode_buffer)
+             74 LOAD_CONST               3 (85)
+             76 CALL                     1
+             84 STORE_FAST               2 (name)
+             86 STORE_FAST               1 (kernel)
+
+215          88 LOAD_FAST                1 (kernel)
+             90 LOAD_ATTR                9 (NULL|self + LCIDToLocaleName)
+            110 LOAD_FAST                1 (kernel)
+            112 LOAD_ATTR               11 (NULL|self + GetUserDefaultUILanguage)
+            132 CALL                     0
+            140 LOAD_FAST                2 (name)
+            142 LOAD_GLOBAL             13 (NULL + len)
+            152 LOAD_FAST                2 (name)
+            154 CALL                     1
+            162 LOAD_CONST               1 (0)
+            164 CALL                     4
+            172 POP_JUMP_IF_FALSE       12 (to 198)
+            174 LOAD_FAST                2 (name)
+            176 LOAD_ATTR               14 (value)
+            196 RETURN_VALUE
+        >>  198 LOAD_CONST               4 ('')
+            200 RETURN_VALUE
+
+======================================================================
+NESTED: _qt_language
+======================================================================
+218           0 RESUME                   0
+
+219           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('QLocale',))
+              6 IMPORT_NAME              0 (PySide6.QtCore)
+              8 IMPORT_FROM              1 (QLocale)
+             10 STORE_FAST               0 (QLocale)
+             12 POP_TOP
+
+220          14 LOAD_GLOBAL              5 (NULL + list)
+             24 LOAD_FAST                0 (QLocale)
+             26 LOAD_ATTR                7 (NULL|self + system)
+             46 CALL                     0
+             54 LOAD_ATTR                9 (NULL|self + uiLanguages)
+             74 CALL                     0
+             82 CALL                     1
+             90 COPY                     1
+             92 POP_JUMP_IF_TRUE         3 (to 100)
+             94 POP_TOP
+             96 LOAD_CONST               3 ('')
+             98 BUILD_LIST               1
+        >>  100 LOAD_CONST               1 (0)
+            102 BINARY_SUBSCR
+            106 RETURN_VALUE
+
+======================================================================
+NESTED: display_language
+======================================================================
+223           0 RESUME                   0
+
+225           2 LOAD_GLOBAL              0 (_windows_language)
+             12 LOAD_GLOBAL              2 (_qt_language)
+             22 BUILD_TUPLE              2
+             24 GET_ITER
+        >>   26 FOR_ITER                25 (to 80)
+             30 STORE_FAST               0 (read)
+
+226          32 NOP
+
+227          34 LOAD_GLOBAL              5 (NULL + language_name)
+             44 PUSH_NULL
+             46 LOAD_FAST                0 (read)
+             48 CALL                     0
+             56 CALL                     1
+             64 STORE_FAST               1 (got)
+
+230     >>   66 LOAD_FAST                1 (got)
+             68 POP_JUMP_IF_TRUE         1 (to 72)
+             70 JUMP_BACKWARD           23 (to 26)
+
+231     >>   72 LOAD_FAST                1 (got)
+             74 SWAP                     2
+             76 POP_TOP
+             78 RETURN_VALUE
+
+225     >>   80 END_FOR
+
+232          82 RETURN_CONST             1 ('')
+        >>   84 PUSH_EXC_INFO
+
+228          86 LOAD_GLOBAL              6 (Exception)
+             96 CHECK_EXC_MATCH
+             98 POP_JUMP_IF_FALSE        5 (to 110)
+            100 POP_TOP
+
+229         102 LOAD_CONST               1 ('')
+            104 STORE_FAST               1 (got)
+            106 POP_EXCEPT
+            108 JUMP_BACKWARD           22 (to 66)
+
+228     >>  110 RERAISE                  0
+        >>  112 COPY                     3
+            114 POP_EXCEPT
+            116 RERAISE                  1
+ExceptionTable:
+  34 to 64 -> 84 [1]
+  84 to 104 -> 112 [2] lasti
+  110 to 110 -> 112 [2] lasti
+
+======================================================================
+NESTED: locale_tz
+======================================================================
+235           0 RESUME                   0
+
+237           2 LOAD_FAST                0 (loc)
+              4 POP_JUMP_IF_NOT_NONE    45 (to 96)
+
+238           6 LOAD_GLOBAL              1 (NULL + hasattr)
+             16 LOAD_GLOBAL              2 (locale)
+             26 LOAD_CONST               2 ('getlocale')
+             28 CALL                     2
+             36 POP_JUMP_IF_FALSE       27 (to 92)
+             38 LOAD_GLOBAL              3 (NULL + locale)
+             48 LOAD_ATTR                4 (getlocale)
+             68 CALL                     0
+             76 LOAD_CONST               3 (0)
+             78 BINARY_SUBSCR
+             82 COPY                     1
+             84 POP_JUMP_IF_TRUE         4 (to 94)
+             86 POP_TOP
+             88 LOAD_CONST               4 ('')
+             90 JUMP_FORWARD             1 (to 94)
+        >>   92 LOAD_CONST               4 ('')
+        >>   94 STORE_FAST               0 (loc)
+
+239     >>   96 LOAD_GLOBAL              7 (NULL + time)
+            106 LOAD_ATTR                8 (localtime)
+            126 CALL                     0
+            134 LOAD_ATTR               10 (tm_isdst)
+            154 LOAD_CONST               3 (0)
+            156 COMPARE_OP              68 (>)
+            160 POP_JUMP_IF_FALSE       16 (to 194)
+            162 LOAD_GLOBAL              6 (time)
+            172 LOAD_ATTR               12 (altzone)
+            192 JUMP_FORWARD            15 (to 224)
+        >>  194 LOAD_GLOBAL              6 (time)
+            204 LOAD_ATTR               14 (timezone)
+        >>  224 UNARY_NEGATIVE
+            226 LOAD_CONST               5 (60)
+            228 BINARY_OP                2 (//)
+            232 STORE_FAST               1 (offset)
+
+240         234 LOAD_GLOBAL              6 (time)
+            244 LOAD_ATTR               16 (tzname)
+            264 POP_JUMP_IF_FALSE       50 (to 366)
+            266 LOAD_GLOBAL              6 (time)
+            276 LOAD_ATTR               16 (tzname)
+            296 LOAD_GLOBAL              7 (NULL + time)
+            306 LOAD_ATTR                8 (localtime)
+            326 CALL                     0
+            334 LOAD_ATTR               10 (tm_isdst)
+            354 LOAD_CONST               3 (0)
+            356 COMPARE_OP              68 (>)
+            360 BINARY_SUBSCR
+            364 JUMP_FORWARD             1 (to 368)
+        >>  366 LOAD_CONST               4 ('')
+        >>  368 COPY                     1
+            370 POP_JUMP_IF_TRUE         2 (to 376)
+            372 POP_TOP
+            374 LOAD_CONST               4 ('')
+        >>  376 STORE_FAST               2 (tz)
+
+241         378 LOAD_GLOBAL             19 (NULL + re)
+            388 LOAD_ATTR               20 (sub)
+            408 LOAD_CONST               6 ('[^A-Za-z_-]')
+            410 LOAD_CONST               4 ('')
+            412 LOAD_FAST                0 (loc)
+            414 COPY                     1
+            416 POP_JUMP_IF_TRUE         2 (to 422)
+            418 POP_TOP
+            420 LOAD_CONST               4 ('')
+        >>  422 CALL                     3
+            430 LOAD_CONST               1 (None)
+            432 LOAD_CONST               7 (16)
+            434 BINARY_SLICE
+            436 LOAD_FAST                2 (tz)
+            438 LOAD_CONST               1 (None)
+            440 LOAD_CONST               8 (40)
+            442 BINARY_SLICE
+            444 LOAD_GLOBAL             23 (NULL + int)
+            454 LOAD_FAST                1 (offset)
+            456 CALL                     1
+            464 LOAD_CONST               9 (('locale', 'tz', 'tz_offset_min'))
+            466 BUILD_CONST_KEY_MAP      3
+            468 RETURN_VALUE
+
+======================================================================
+NESTED: screen
+======================================================================
+244           0 RESUME                   0
+
+245           2 NOP
+
+246           4 LOAD_CONST               1 (0)
+              6 LOAD_CONST               2 (('QGuiApplication',))
+              8 IMPORT_NAME              0 (PySide6.QtGui)
+             10 IMPORT_FROM              1 (QGuiApplication)
+             12 STORE_FAST               0 (QGuiApplication)
+             14 POP_TOP
+
+247          16 LOAD_FAST                0 (QGuiApplication)
+             18 LOAD_ATTR                5 (NULL|self + primaryScreen)
+             38 CALL                     0
+             46 STORE_FAST               1 (s)
+
+248          48 LOAD_FAST                1 (s)
+             50 POP_JUMP_IF_NOT_NONE     1 (to 54)
+
+249          52 RETURN_CONST             3 ('')
+
+250     >>   54 LOAD_FAST                1 (s)
+             56 LOAD_ATTR                7 (NULL|self + size)
+             76 CALL                     0
+             84 STORE_FAST               2 (size)
+
+251          86 LOAD_FAST                2 (size)
+             88 LOAD_ATTR                9 (NULL|self + width)
+            108 CALL                     0
+            116 FORMAT_VALUE             0
+            118 LOAD_CONST               4 ('x')
+            120 LOAD_FAST                2 (size)
+            122 LOAD_ATTR               11 (NULL|self + height)
+            142 CALL                     0
+            150 FORMAT_VALUE             0
+            152 BUILD_STRING             3
+            154 RETURN_VALUE
+        >>  156 PUSH_EXC_INFO
+
+252         158 LOAD_GLOBAL             12 (Exception)
+            168 CHECK_EXC_MATCH
+            170 POP_JUMP_IF_FALSE        3 (to 178)
+            172 POP_TOP
+
+253         174 POP_EXCEPT
+            176 RETURN_CONST             3 ('')
+
+252     >>  178 RERAISE                  0
+        >>  180 COPY                     3
+            182 POP_EXCEPT
+            184 RERAISE                  1
+ExceptionTable:
+  4 to 50 -> 156 [0]
+  54 to 152 -> 156 [0]
+  156 to 172 -> 180 [1] lasti
+  178 to 178 -> 180 [1] lasti
+
+======================================================================
+NESTED: info
+======================================================================
+              0 MAKE_CELL                1 (loc)
+
+256           2 RESUME                   0
+
+259           4 LOAD_CONST               1 ('device_id')
+              6 LOAD_GLOBAL              1 (NULL + device_id)
+             16 CALL                     0
+             24 BUILD_MAP                1
+             26 STORE_FAST               2 (out)
+
+260          28 LOAD_GLOBAL              2 (disk_space)
+             38 BUILD_TUPLE              1
+             40 GET_ITER
+        >>   42 FOR_ITER                25 (to 96)
+             46 STORE_FAST               3 (part)
+
+261          48 NOP
+
+262          50 LOAD_FAST                2 (out)
+             52 LOAD_ATTR                5 (NULL|self + update)
+             72 PUSH_NULL
+             74 LOAD_FAST                3 (part)
+             76 CALL                     0
+             84 CALL                     1
+             92 POP_TOP
+             94 JUMP_BACKWARD           27 (to 42)
+
+260     >>   96 END_FOR
+
+265          98 LOAD_GLOBAL              8 (os_info)
+            108 LOAD_CLOSURE             1 (loc)
+            110 BUILD_TUPLE              1
+            112 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8BAFC90, file "modmaker\device.py", line 265>)
+            114 MAKE_FUNCTION            8 (closure)
+            116 BUILD_TUPLE              2
+            118 GET_ITER
+        >>  120 FOR_ITER                25 (to 174)
+            124 STORE_FAST               3 (part)
+
+266         126 NOP
+
+267         128 LOAD_FAST                2 (out)
+            130 LOAD_ATTR                5 (NULL|self + update)
+            150 PUSH_NULL
+            152 LOAD_FAST                3 (part)
+            154 CALL                     0
+            162 CALL                     1
+            170 POP_TOP
+            172 JUMP_BACKWARD           27 (to 120)
+
+265     >>  174 END_FOR
+
+270         176 LOAD_CONST               3 ('cpu')
+            178 LOAD_GLOBAL             10 (cpu_model)
+            188 BUILD_TUPLE              2
+            190 LOAD_CONST               4 ('gpu')
+            192 LOAD_GLOBAL             12 (gpu_model)
+            202 BUILD_TUPLE              2
+            204 LOAD_CONST               5 ('ram_gb')
+            206 LOAD_GLOBAL             14 (ram_gb)
+            216 BUILD_TUPLE              2
+            218 LOAD_CONST               6 ('screen')
+            220 LOAD_FAST                0 (screen_fn)
+            222 BUILD_TUPLE              2
+
+271         224 LOAD_CONST               7 ('cpu_cores')
+            226 LOAD_GLOBAL             16 (cpu_cores)
+            236 BUILD_TUPLE              2
+
+270         238 BUILD_TUPLE              5
+            240 GET_ITER
+        >>  242 FOR_ITER                16 (to 278)
+            246 UNPACK_SEQUENCE          2
+            250 STORE_FAST               4 (key)
+            252 STORE_FAST               5 (fn)
+
+272         254 NOP
+
+273         256 PUSH_NULL
+            258 LOAD_FAST                5 (fn)
+            260 CALL                     0
+            268 LOAD_FAST                2 (out)
+            270 LOAD_FAST                4 (key)
+            272 STORE_SUBSCR
+            276 JUMP_BACKWARD           18 (to 242)
+
+270     >>  278 END_FOR
+
+276         280 NOP
+
+277         282 LOAD_GLOBAL             19 (NULL + fingerprint)
+            292 LOAD_FAST                2 (out)
+            294 LOAD_ATTR               21 (NULL|self + get)
+            314 LOAD_CONST               3 ('cpu')
+            316 CALL                     1
+            324 LOAD_FAST                2 (out)
+            326 LOAD_ATTR               21 (NULL|self + get)
+            346 LOAD_CONST               5 ('ram_gb')
+            348 CALL                     1
+            356 KW_NAMES                11 (('cpu', 'ram'))
+            358 CALL                     2
+            366 LOAD_FAST                2 (out)
+            368 LOAD_CONST              12 ('fp')
+            370 STORE_SUBSCR
+
+280     >>  374 LOAD_GLOBAL             22 (os)
+            384 LOAD_ATTR               24 (environ)
+            404 LOAD_ATTR               21 (NULL|self + get)
+            424 LOAD_CONST              13 ('USERNAME')
+            426 CALL                     1
+            434 POP_JUMP_IF_FALSE       87 (to 610)
+
+281         436 LOAD_CONST              14 (('cpu', 'gpu'))
+            438 GET_ITER
+        >>  440 FOR_ITER                82 (to 608)
+            444 STORE_FAST               4 (key)
+
+282         446 LOAD_GLOBAL             22 (os)
+            456 LOAD_ATTR               24 (environ)
+            476 LOAD_CONST              13 ('USERNAME')
+            478 BINARY_SUBSCR
+            482 LOAD_ATTR               27 (NULL|self + lower)
+            502 CALL                     0
+            510 LOAD_GLOBAL             29 (NULL + str)
+            520 LOAD_FAST                2 (out)
+            522 LOAD_ATTR               21 (NULL|self + get)
+            542 LOAD_FAST                4 (key)
+            544 LOAD_CONST               9 ('')
+            546 CALL                     2
+            554 CALL                     1
+            562 LOAD_ATTR               27 (NULL|self + lower)
+            582 CALL                     0
+            590 CONTAINS_OP              0
+            592 POP_JUMP_IF_TRUE         1 (to 596)
+            594 JUMP_BACKWARD           78 (to 440)
+
+283     >>  596 LOAD_CONST               9 ('')
+            598 LOAD_FAST                2 (out)
+            600 LOAD_FAST                4 (key)
+            602 STORE_SUBSCR
+            606 JUMP_BACKWARD           84 (to 440)
+
+281     >>  608 END_FOR
+
+284     >>  610 LOAD_FAST                2 (out)
+            612 RETURN_VALUE
+        >>  614 PUSH_EXC_INFO
+
+263         616 LOAD_GLOBAL              6 (Exception)
+            626 CHECK_EXC_MATCH
+            628 POP_JUMP_IF_FALSE        4 (to 638)
+            630 POP_TOP
+
+264         632 POP_EXCEPT
+            634 EXTENDED_ARG             1
+            636 JUMP_BACKWARD          298 (to 42)
+
+263     >>  638 RERAISE                  0
+        >>  640 COPY                     3
+            642 POP_EXCEPT
+            644 RERAISE                  1
+        >>  646 PUSH_EXC_INFO
+
+268         648 LOAD_GLOBAL              6 (Exception)
+            658 CHECK_EXC_MATCH
+            660 POP_JUMP_IF_FALSE        4 (to 670)
+            662 POP_TOP
+
+269         664 POP_EXCEPT
+            666 EXTENDED_ARG             1
+            668 JUMP_BACKWARD          275 (to 120)
+
+268     >>  670 RERAISE                  0
+        >>  672 COPY                     3
+            674 POP_EXCEPT
+            676 RERAISE                  1
+        >>  678 PUSH_EXC_INFO
+
+274         680 LOAD_GLOBAL              6 (Exception)
+            690 CHECK_EXC_MATCH
+            692 POP_JUMP_IF_FALSE       14 (to 722)
+            694 POP_TOP
+
+275         696 LOAD_FAST                4 (key)
+            698 LOAD_CONST               8 (('ram_gb', 'cpu_cores'))
+            700 CONTAINS_OP              1
+            702 POP_JUMP_IF_FALSE        2 (to 708)
+            704 LOAD_CONST               9 ('')
+            706 JUMP_FORWARD             1 (to 710)
+        >>  708 LOAD_CONST              10 (0)
+        >>  710 LOAD_FAST                2 (out)
+            712 LOAD_FAST                4 (key)
+            714 STORE_SUBSCR
+            718 POP_EXCEPT
+            720 JUMP_BACKWARD          240 (to 242)
+
+274     >>  722 RERAISE                  0
+        >>  724 COPY                     3
+            726 POP_EXCEPT
+            728 RERAISE                  1
+        >>  730 PUSH_EXC_INFO
+
+278         732 LOAD_GLOBAL              6 (Exception)
+            742 CHECK_EXC_MATCH
+            744 POP_JUMP_IF_FALSE        8 (to 762)
+            746 POP_TOP
+
+279         748 LOAD_CONST               9 ('')
+            750 LOAD_FAST                2 (out)
+            752 LOAD_CONST              12 ('fp')
+            754 STORE_SUBSCR
+            758 POP_EXCEPT
+            760 JUMP_BACKWARD          194 (to 374)
+
+278     >>  762 RERAISE                  0
+        >>  764 COPY                     3
+            766 POP_EXCEPT
+            768 RERAISE                  1
+ExceptionTable:
+  50 to 92 -> 614 [1]
+  128 to 170 -> 646 [1]
+  256 to 274 -> 678 [1]
+  282 to 372 -> 730 [0]
+  614 to 630 -> 640 [2] lasti
+  638 to 638 -> 640 [2] lasti
+  646 to 662 -> 672 [2] lasti
+  670 to 670 -> 672 [2] lasti
+  678 to 716 -> 724 [2] lasti
+  722 to 722 -> 724 [2] lasti
+  730 to 756 -> 764 [1] lasti
+  762 to 762 -> 764 [1] lasti
+
+Disassembly of <code object <lambda> at 0x000001EFB8BAFC90, file "modmaker\device.py", line 265>:
+              0 COPY_FREE_VARS           1
+
+265           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + locale_tz)
+             14 LOAD_DEREF               0 (loc)
+             16 CALL                     1
+             24 RETURN_VALUE
+
+======================================================================
+NESTED: info.info.<locals>.<lambda>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+265           2 RESUME                   0
+              4 LOAD_GLOBAL              1 (NULL + locale_tz)
+             14 LOAD_DEREF               0 (loc)
+             16 CALL                     1
+             24 RETURN_VALUE

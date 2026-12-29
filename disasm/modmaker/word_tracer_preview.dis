@@ -1,0 +1,1231 @@
+"""1.7.6 word tracer: the preview's picture is the export's picture.
+
+The page asks for a word in a style and spacing (``getWordTracerPicture``); the host draws it with the SAME code the
+export uses (tools/tracer_word.py ``render_word``, loaded by ``tracer_ui._word_module``) and hands back the tracer cell
+(column 4 of the picture, TexFrameID 3) as a PNG data URL. That cell is the pack's picture before its gun-end taper and
+DXT5 encoding; the previews put the same taper on (tracer-look-sim.js ``tape"""
+
+  0           0 RESUME                   0
+
+  1           2 SETUP_ANNOTATIONS
+              4 LOAD_CONST               0 ("1.7.6 word tracer: the preview's picture is the export's picture.\n\nThe page asks for a word in a style and spacing (``getWordTracerPicture``); the host draws it with the SAME code the\nexport uses (tools/tracer_word.py ``render_word``, loaded by ``tracer_ui._word_module``) and hands back the tracer cell\n(column 4 of the picture, TexFrameID 3) as a PNG data URL. That cell is the pack's picture before its gun-end taper and\nDXT5 encoding; the previews put the same taper on (tracer-look-sim.js ``taperCell``), so preview and export share one\nlayout code path (decision 5). The cell is in the pack's layout: y = the last row is the gun end.\n\nDrawing a word takes 0.3-1.5 s, so the bridge runs it off the UI thread and sends the answer as an event; answers are kept\nhere (``CACHE_MAX`` entries) so a word drawn once answers at once.\n")
+              6 STORE_NAME               0 (__doc__)
+
+ 12           8 LOAD_CONST               1 (0)
+             10 LOAD_CONST               2 (('annotations',))
+             12 IMPORT_NAME              1 (__future__)
+             14 IMPORT_FROM              2 (annotations)
+             16 STORE_NAME               2 (annotations)
+             18 POP_TOP
+
+ 14          20 LOAD_CONST               1 (0)
+             22 LOAD_CONST               3 (None)
+             24 IMPORT_NAME              3 (base64)
+             26 STORE_NAME               3 (base64)
+
+ 15          28 LOAD_CONST               1 (0)
+             30 LOAD_CONST               3 (None)
+             32 IMPORT_NAME              4 (io)
+             34 STORE_NAME               4 (io)
+
+ 16          36 LOAD_CONST               1 (0)
+             38 LOAD_CONST               3 (None)
+             40 IMPORT_NAME              5 (threading)
+             42 STORE_NAME               5 (threading)
+
+ 17          44 LOAD_CONST               1 (0)
+             46 LOAD_CONST               4 (('OrderedDict',))
+             48 IMPORT_NAME              6 (collections)
+             50 IMPORT_FROM              7 (OrderedDict)
+             52 STORE_NAME               7 (OrderedDict)
+             54 POP_TOP
+
+ 18          56 LOAD_CONST               1 (0)
+             58 LOAD_CONST               5 (('Any', 'Dict', 'Optional'))
+             60 IMPORT_NAME              8 (typing)
+             62 IMPORT_FROM              9 (Any)
+             64 STORE_NAME               9 (Any)
+             66 IMPORT_FROM             10 (Dict)
+             68 STORE_NAME              10 (Dict)
+             70 IMPORT_FROM             11 (Optional)
+             72 STORE_NAME              11 (Optional)
+             74 POP_TOP
+
+ 20          76 LOAD_CONST               1 (0)
+             78 LOAD_CONST               6 (('tracer_ui',))
+             80 IMPORT_NAME             12 (modmaker)
+             82 IMPORT_FROM             13 (tracer_ui)
+             84 STORE_NAME              13 (tracer_ui)
+             86 POP_TOP
+
+ 22          88 LOAD_CONST               7 (24)
+             90 STORE_NAME              14 (CACHE_MAX)
+
+ 23          92 PUSH_NULL
+             94 LOAD_NAME                7 (OrderedDict)
+             96 CALL                     0
+            104 STORE_NAME              15 (_cache)
+            106 LOAD_CONST               8 ("'OrderedDict[str, Dict[str, Any]]'")
+            108 LOAD_NAME               16 (__annotations__)
+            110 LOAD_CONST               9 ('_cache')
+            112 STORE_SUBSCR
+
+ 24         116 PUSH_NULL
+            118 LOAD_NAME                5 (threading)
+            120 LOAD_ATTR               34 (Lock)
+            140 CALL                     0
+            148 STORE_NAME              18 (_lock)
+
+ 27         150 LOAD_CONST              17 (('request', 'Any', 'return', 'Optional[Dict[str, Any]]'))
+            152 LOAD_CONST              10 (<code object normalise at 0x000001EFB8D90520, file "modmaker\word_tracer_preview.py", line 27>)
+            154 MAKE_FUNCTION            4 (annotations)
+            156 STORE_NAME              19 (normalise)
+
+ 46         158 LOAD_CONST              18 (('req', 'Dict[str, Any]', 'return', 'Optional[Dict[str, Any]]'))
+            160 LOAD_CONST              11 (<code object cached at 0x000001EFB8C5C760, file "modmaker\word_tracer_preview.py", line 46>)
+            162 MAKE_FUNCTION            4 (annotations)
+            164 STORE_NAME              20 (cached)
+
+ 54         166 LOAD_CONST              19 (('return', 'str'))
+            168 LOAD_CONST              12 (<code object _png at 0x000001EFB87734B0, file "modmaker\word_tracer_preview.py", line 54>)
+            170 MAKE_FUNCTION            4 (annotations)
+            172 STORE_NAME              21 (_png)
+
+ 60         174 LOAD_CONST              20 ((None,))
+            176 LOAD_CONST              21 (('req', 'Dict[str, Any]', 'mod', 'Any'))
+            178 LOAD_CONST              13 (<code object cell_image at 0x000001EFB8572F90, file "modmaker\word_tracer_preview.py", line 60>)
+            180 MAKE_FUNCTION            5 (defaults, annotations)
+            182 STORE_NAME              22 (cell_image)
+
+ 73         184 LOAD_CONST              20 ((None,))
+            186 LOAD_CONST              22 (('req', 'Dict[str, Any]', 'mod', 'Any', 'return', 'Dict[str, Any]'))
+            188 LOAD_CONST              14 (<code object render at 0x000001EFB8DEBA10, file "modmaker\word_tracer_preview.py", line 73>)
+            190 MAKE_FUNCTION            5 (defaults, annotations)
+            192 STORE_NAME              23 (render)
+
+ 93         194 LOAD_CONST              23 (('req', 'Optional[Dict[str, Any]]', 'exc', 'BaseException', 'return', 'Dict[str, Any]'))
+            196 LOAD_CONST              15 (<code object failure at 0x000001EFB87CE550, file "modmaker\word_tracer_preview.py", line 93>)
+            198 MAKE_FUNCTION            4 (annotations)
+            200 STORE_NAME              24 (failure)
+
+100         202 LOAD_CONST              24 (('return', 'None'))
+            204 LOAD_CONST              16 (<code object clear at 0x000001EFB87BFDF0, file "modmaker\word_tracer_preview.py", line 100>)
+            206 MAKE_FUNCTION            4 (annotations)
+            208 STORE_NAME              25 (clear)
+            210 RETURN_CONST             3 (None)
+
+Disassembly of <code object normalise at 0x000001EFB8D90520, file "modmaker\word_tracer_preview.py", line 27>:
+ 27           0 RESUME                   0
+
+ 32           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (request)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_TRUE         1 (to 36)
+
+ 33          34 RETURN_CONST             1 (None)
+
+ 34     >>   36 LOAD_GLOBAL              5 (NULL + tracer_ui)
+             46 LOAD_ATTR                6 (split_word_field)
+             66 LOAD_GLOBAL              9 (NULL + str)
+             76 LOAD_FAST                0 (request)
+             78 LOAD_ATTR               11 (NULL|self + get)
+             98 LOAD_CONST               2 ('word')
+            100 CALL                     1
+            108 COPY                     1
+            110 POP_JUMP_IF_TRUE         2 (to 116)
+            112 POP_TOP
+            114 LOAD_CONST               3 ('')
+        >>  116 CALL                     1
+            124 CALL                     1
+            132 UNPACK_SEQUENCE          3
+            136 STORE_FAST               1 (text)
+            138 STORE_FAST               2 (style)
+            140 STORE_FAST               3 (spacing)
+
+ 35         142 LOAD_FAST                0 (request)
+            144 LOAD_ATTR               11 (NULL|self + get)
+            164 LOAD_CONST               4 ('style')
+            166 CALL                     1
+            174 LOAD_GLOBAL              4 (tracer_ui)
+            184 LOAD_ATTR               12 (WORD_STYLES)
+            204 CONTAINS_OP              0
+            206 POP_JUMP_IF_FALSE       17 (to 242)
+            208 LOAD_FAST                0 (request)
+            210 LOAD_ATTR               11 (NULL|self + get)
+            230 LOAD_CONST               4 ('style')
+            232 CALL                     1
+            240 JUMP_FORWARD             1 (to 244)
+        >>  242 LOAD_FAST                2 (style)
+        >>  244 STORE_FAST               2 (style)
+
+ 36         246 LOAD_FAST                0 (request)
+            248 LOAD_ATTR               11 (NULL|self + get)
+            268 LOAD_CONST               5 ('spacing')
+            270 CALL                     1
+            278 LOAD_GLOBAL              4 (tracer_ui)
+            288 LOAD_ATTR               14 (WORD_SPACINGS)
+            308 CONTAINS_OP              0
+            310 POP_JUMP_IF_FALSE       17 (to 346)
+            312 LOAD_FAST                0 (request)
+            314 LOAD_ATTR               11 (NULL|self + get)
+            334 LOAD_CONST               5 ('spacing')
+            336 CALL                     1
+            344 JUMP_FORWARD             1 (to 348)
+        >>  346 LOAD_FAST                3 (spacing)
+        >>  348 STORE_FAST               3 (spacing)
+
+ 37         350 LOAD_GLOBAL              5 (NULL + tracer_ui)
+            360 LOAD_ATTR               16 (clean_word)
+            380 LOAD_FAST                1 (text)
+            382 CALL                     1
+            390 STORE_FAST               4 (word)
+
+ 38         392 LOAD_FAST                4 (word)
+            394 POP_JUMP_IF_TRUE         1 (to 398)
+
+ 39         396 RETURN_CONST             1 (None)
+
+ 40     >>  398 LOAD_FAST                0 (request)
+            400 LOAD_ATTR               11 (NULL|self + get)
+            420 LOAD_CONST               6 ('plain')
+            422 CALL                     1
+            430 LOAD_CONST               7 (True)
+            432 IS_OP                    0
+            434 STORE_FAST               5 (plain)
+
+ 41         436 LOAD_GLOBAL              5 (NULL + tracer_ui)
+            446 LOAD_ATTR               18 (word_field)
+            466 LOAD_FAST                4 (word)
+            468 LOAD_FAST                2 (style)
+            470 LOAD_FAST                3 (spacing)
+            472 CALL                     3
+            480 STORE_FAST               6 (field)
+
+ 42         482 LOAD_FAST                4 (word)
+            484 LOAD_FAST                2 (style)
+            486 LOAD_FAST                3 (spacing)
+            488 LOAD_FAST                5 (plain)
+            490 LOAD_FAST                6 (field)
+
+ 43         492 LOAD_FAST                6 (field)
+            494 LOAD_FAST                5 (plain)
+            496 POP_JUMP_IF_FALSE        6 (to 510)
+            498 LOAD_CONST               8 ('|plain')
+            500 BINARY_OP                0 (+)
+
+ 42         504 LOAD_CONST               9 (('word', 'style', 'spacing', 'plain', 'field', 'key'))
+            506 BUILD_CONST_KEY_MAP      6
+            508 RETURN_VALUE
+
+ 43     >>  510 LOAD_CONST               3 ('')
+            512 BINARY_OP                0 (+)
+
+ 42         516 LOAD_CONST               9 (('word', 'style', 'spacing', 'plain', 'field', 'key'))
+            518 BUILD_CONST_KEY_MAP      6
+            520 RETURN_VALUE
+
+Disassembly of <code object cached at 0x000001EFB8C5C760, file "modmaker\word_tracer_preview.py", line 46>:
+ 46           0 RESUME                   0
+
+ 47           2 LOAD_GLOBAL              0 (_lock)
+             12 BEFORE_WITH
+             14 POP_TOP
+
+ 48          16 LOAD_GLOBAL              2 (_cache)
+             26 LOAD_ATTR                5 (NULL|self + get)
+             46 LOAD_FAST                0 (req)
+             48 LOAD_CONST               1 ('key')
+             50 BINARY_SUBSCR
+             54 CALL                     1
+             62 STORE_FAST               1 (hit)
+
+ 49          64 LOAD_FAST                1 (hit)
+             66 POP_JUMP_IF_NONE        24 (to 116)
+
+ 50          68 LOAD_GLOBAL              2 (_cache)
+             78 LOAD_ATTR                7 (NULL|self + move_to_end)
+             98 LOAD_FAST                0 (req)
+            100 LOAD_CONST               1 ('key')
+            102 BINARY_SUBSCR
+            106 CALL                     1
+            114 POP_TOP
+
+ 51     >>  116 LOAD_FAST                1 (hit)
+
+ 47         118 SWAP                     2
+            120 LOAD_CONST               0 (None)
+            122 LOAD_CONST               0 (None)
+            124 LOAD_CONST               0 (None)
+            126 CALL                     2
+            134 POP_TOP
+            136 RETURN_VALUE
+        >>  138 PUSH_EXC_INFO
+            140 WITH_EXCEPT_START
+            142 POP_JUMP_IF_TRUE         1 (to 146)
+            144 RERAISE                  2
+        >>  146 POP_TOP
+            148 POP_EXCEPT
+            150 POP_TOP
+            152 POP_TOP
+            154 RETURN_CONST             0 (None)
+        >>  156 COPY                     3
+            158 POP_EXCEPT
+            160 RERAISE                  1
+ExceptionTable:
+  14 to 116 -> 138 [1] lasti
+  138 to 146 -> 156 [3] lasti
+
+Disassembly of <code object _png at 0x000001EFB87734B0, file "modmaker\word_tracer_preview.py", line 54>:
+ 54           0 RESUME                   0
+
+ 55           2 LOAD_GLOBAL              1 (NULL + io)
+             12 LOAD_ATTR                2 (BytesIO)
+             32 CALL                     0
+             40 STORE_FAST               1 (buf)
+
+ 56          42 LOAD_FAST                0 (im)
+             44 LOAD_ATTR                5 (NULL|self + save)
+             64 LOAD_FAST                1 (buf)
+             66 LOAD_CONST               1 ('PNG')
+             68 LOAD_CONST               2 (False)
+             70 LOAD_CONST               3 (6)
+             72 KW_NAMES                 4 (('optimize', 'compress_level'))
+             74 CALL                     4
+             82 POP_TOP
+
+ 57          84 LOAD_CONST               5 ('data:image/png;base64,')
+             86 LOAD_GLOBAL              7 (NULL + base64)
+             96 LOAD_ATTR                8 (b64encode)
+            116 LOAD_FAST                1 (buf)
+            118 LOAD_ATTR               11 (NULL|self + getvalue)
+            138 CALL                     0
+            146 CALL                     1
+            154 LOAD_ATTR               13 (NULL|self + decode)
+            174 LOAD_CONST               6 ('ascii')
+            176 CALL                     1
+            184 BINARY_OP                0 (+)
+            188 RETURN_VALUE
+
+Disassembly of <code object cell_image at 0x000001EFB8572F90, file "modmaker\word_tracer_preview.py", line 60>:
+ 60           0 RESUME                   0
+
+ 62           2 LOAD_FAST                1 (mod)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE        20 (to 48)
+              8 POP_TOP
+             10 LOAD_GLOBAL              1 (NULL + tracer_ui)
+             20 LOAD_ATTR                2 (_word_module)
+             40 CALL                     0
+        >>   48 STORE_FAST               1 (mod)
+
+ 63          50 LOAD_FAST                1 (mod)
+             52 POP_JUMP_IF_NOT_NONE    11 (to 76)
+
+ 64          54 LOAD_GLOBAL              5 (NULL + FileNotFoundError)
+             64 LOAD_CONST               1 ('tracer picture tool')
+             66 CALL                     1
+             74 RAISE_VARARGS            1
+
+ 65     >>   76 LOAD_FAST                0 (req)
+             78 LOAD_CONST               2 ('plain')
+             80 BINARY_SUBSCR
+             84 POP_JUMP_IF_FALSE        2 (to 90)
+             86 LOAD_CONST               3 ((0, 0, 0, 0))
+             88 JUMP_FORWARD            11 (to 112)
+        >>   90 LOAD_FAST                1 (mod)
+             92 LOAD_ATTR                6 (BAND)
+        >>  112 STORE_FAST               2 (band)
+
+ 66         114 LOAD_FAST                0 (req)
+            116 LOAD_CONST               4 ('style')
+            118 BINARY_SUBSCR
+            122 LOAD_FAST                0 (req)
+            124 LOAD_CONST               5 ('spacing')
+            126 BINARY_SUBSCR
+            130 BUILD_TUPLE              2
+            132 LOAD_GLOBAL              0 (tracer_ui)
+            142 LOAD_ATTR                8 (WORD_STYLE_DEFAULT)
+            162 LOAD_GLOBAL              0 (tracer_ui)
+            172 LOAD_ATTR               10 (WORD_SPACING_DEFAULT)
+            192 BUILD_TUPLE              2
+            194 COMPARE_OP              40 (==)
+            198 STORE_FAST               3 (default)
+
+ 68         200 LOAD_FAST                3 (default)
+            202 POP_JUMP_IF_FALSE       21 (to 246)
+            204 LOAD_FAST                1 (mod)
+            206 LOAD_ATTR               13 (NULL|self + render_word)
+            226 LOAD_FAST                0 (req)
+            228 LOAD_CONST               6 ('word')
+            230 BINARY_SUBSCR
+            234 LOAD_FAST                2 (band)
+            236 CALL                     2
+            244 JUMP_FORWARD            28 (to 302)
+        >>  246 LOAD_FAST                1 (mod)
+            248 LOAD_ATTR               13 (NULL|self + render_word)
+            268 LOAD_FAST                0 (req)
+            270 LOAD_CONST               6 ('word')
+            272 BINARY_SUBSCR
+            276 LOAD_FAST                2 (band)
+            278 LOAD_FAST                0 (req)
+            280 LOAD_CONST               4 ('style')
+            282 BINARY_SUBSCR
+            286 LOAD_FAST                0 (req)
+            288 LOAD_CONST               5 ('spacing')
+            290 BINARY_SUBSCR
+            294 CALL                     4
+        >>  302 STORE_FAST               4 (im)
+
+ 69         304 LOAD_FAST                4 (im)
+            306 LOAD_ATTR               14 (width)
+            326 LOAD_CONST               7 (4)
+            328 BINARY_OP                2 (//)
+            332 STORE_FAST               5 (cw)
+
+ 70         334 LOAD_FAST                4 (im)
+            336 LOAD_ATTR               17 (NULL|self + crop)
+            356 LOAD_CONST               8 (3)
+            358 LOAD_FAST                5 (cw)
+            360 BINARY_OP                5 (*)
+            364 LOAD_CONST               9 (0)
+            366 LOAD_CONST               7 (4)
+            368 LOAD_FAST                5 (cw)
+            370 BINARY_OP                5 (*)
+            374 LOAD_FAST                4 (im)
+            376 LOAD_ATTR               18 (height)
+            396 BUILD_TUPLE              4
+            398 CALL                     1
+            406 RETURN_VALUE
+
+Disassembly of <code object render at 0x000001EFB8DEBA10, file "modmaker\word_tracer_preview.py", line 73>:
+ 73           0 RESUME                   0
+
+ 75           2 LOAD_FAST                1 (mod)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE        20 (to 48)
+              8 POP_TOP
+             10 LOAD_GLOBAL              1 (NULL + tracer_ui)
+             20 LOAD_ATTR                2 (_word_module)
+             40 CALL                     0
+        >>   48 STORE_FAST               1 (mod)
+
+ 76          50 LOAD_GLOBAL              5 (NULL + cell_image)
+             60 LOAD_FAST                0 (req)
+             62 LOAD_FAST                1 (mod)
+             64 CALL                     2
+             72 STORE_FAST               2 (cell)
+
+ 77          74 BUILD_MAP                0
+             76 STORE_FAST               3 (info)
+
+ 78          78 LOAD_GLOBAL              7 (NULL + hasattr)
+             88 LOAD_FAST                1 (mod)
+             90 LOAD_CONST               1 ('render_master')
+             92 CALL                     2
+            100 POP_JUMP_IF_FALSE       60 (to 222)
+
+ 79         102 NOP
+
+ 80         104 LOAD_FAST                1 (mod)
+            106 LOAD_ATTR                9 (NULL|self + render_master)
+            126 LOAD_FAST                0 (req)
+            128 LOAD_CONST               2 ('word')
+            130 BINARY_SUBSCR
+            134 LOAD_FAST                0 (req)
+            136 LOAD_CONST               3 ('style')
+            138 BINARY_SUBSCR
+            142 LOAD_FAST                0 (req)
+            144 LOAD_CONST               4 ('spacing')
+            146 BINARY_SUBSCR
+            150 LOAD_FAST                0 (req)
+            152 LOAD_CONST               5 ('plain')
+            154 BINARY_SUBSCR
+            158 CALL                     4
+            166 UNPACK_SEQUENCE          2
+            170 STORE_FAST               4 (_m)
+            172 STORE_FAST               5 (raw)
+
+ 81         174 LOAD_CONST               6 (('repeats', 'cap_px', 'word_px', 'gap_px', 'fit_scale', 'condense'))
+            176 GET_ITER
+            178 LOAD_FAST_AND_CLEAR      6 (k)
+            180 SWAP                     2
+            182 BUILD_MAP                0
+            184 SWAP                     2
+        >>  186 FOR_ITER                13 (to 216)
+            190 STORE_FAST               6 (k)
+            192 LOAD_FAST                6 (k)
+            194 LOAD_FAST                5 (raw)
+            196 CONTAINS_OP              0
+            198 POP_JUMP_IF_TRUE         1 (to 202)
+            200 JUMP_BACKWARD            8 (to 186)
+        >>  202 LOAD_FAST                6 (k)
+            204 LOAD_FAST                5 (raw)
+            206 LOAD_FAST                6 (k)
+            208 BINARY_SUBSCR
+            212 MAP_ADD                  2
+            214 JUMP_BACKWARD           15 (to 186)
+        >>  216 END_FOR
+            218 STORE_FAST               3 (info)
+            220 STORE_FAST               6 (k)
+
+ 84     >>  222 LOAD_GLOBAL             13 (NULL + dict)
+            232 LOAD_FAST                0 (req)
+            234 LOAD_CONST               7 (True)
+            236 LOAD_GLOBAL             15 (NULL + _png)
+            246 LOAD_FAST                2 (cell)
+            248 CALL                     1
+            256 LOAD_FAST                2 (cell)
+            258 LOAD_ATTR               16 (width)
+            278 LOAD_FAST                2 (cell)
+            280 LOAD_ATTR               18 (height)
+            300 LOAD_FAST                3 (info)
+            302 KW_NAMES                 8 (('ok', 'cell', 'width', 'height', 'info'))
+            304 CALL                     6
+            312 STORE_FAST               7 (out)
+
+ 85         314 LOAD_GLOBAL             20 (_lock)
+            324 BEFORE_WITH
+            326 POP_TOP
+
+ 86         328 LOAD_FAST                7 (out)
+            330 LOAD_GLOBAL             22 (_cache)
+            340 LOAD_FAST                0 (req)
+            342 LOAD_CONST               9 ('key')
+            344 BINARY_SUBSCR
+            348 STORE_SUBSCR
+
+ 87         352 LOAD_GLOBAL             22 (_cache)
+            362 LOAD_ATTR               25 (NULL|self + move_to_end)
+            382 LOAD_FAST                0 (req)
+            384 LOAD_CONST               9 ('key')
+            386 BINARY_SUBSCR
+            390 CALL                     1
+            398 POP_TOP
+
+ 88         400 LOAD_GLOBAL             27 (NULL + len)
+            410 LOAD_GLOBAL             22 (_cache)
+            420 CALL                     1
+            428 LOAD_GLOBAL             28 (CACHE_MAX)
+            438 COMPARE_OP              68 (>)
+            442 POP_JUMP_IF_FALSE       45 (to 534)
+
+ 89     >>  444 LOAD_GLOBAL             22 (_cache)
+            454 LOAD_ATTR               31 (NULL|self + popitem)
+            474 LOAD_CONST              10 (False)
+            476 KW_NAMES                11 (('last',))
+            478 CALL                     1
+            486 POP_TOP
+
+ 88         488 LOAD_GLOBAL             27 (NULL + len)
+            498 LOAD_GLOBAL             22 (_cache)
+            508 CALL                     1
+            516 LOAD_GLOBAL             28 (CACHE_MAX)
+            526 COMPARE_OP              68 (>)
+            530 POP_JUMP_IF_FALSE        1 (to 534)
+            532 JUMP_BACKWARD           45 (to 444)
+
+ 85     >>  534 LOAD_CONST              12 (None)
+            536 LOAD_CONST              12 (None)
+            538 LOAD_CONST              12 (None)
+            540 CALL                     2
+            548 POP_TOP
+
+ 90         550 LOAD_FAST                7 (out)
+            552 RETURN_VALUE
+        >>  554 SWAP                     2
+            556 POP_TOP
+
+ 81         558 SWAP                     2
+            560 STORE_FAST               6 (k)
+            562 RERAISE                  0
+        >>  564 PUSH_EXC_INFO
+
+ 82         566 LOAD_GLOBAL             10 (Exception)
+            576 CHECK_EXC_MATCH
+            578 POP_JUMP_IF_FALSE        5 (to 590)
+            580 POP_TOP
+
+ 83         582 BUILD_MAP                0
+            584 STORE_FAST               3 (info)
+            586 POP_EXCEPT
+            588 JUMP_BACKWARD          184 (to 222)
+
+ 82     >>  590 RERAISE                  0
+        >>  592 COPY                     3
+            594 POP_EXCEPT
+            596 RERAISE                  1
+
+ 85     >>  598 PUSH_EXC_INFO
+            600 WITH_EXCEPT_START
+            602 POP_JUMP_IF_TRUE         1 (to 606)
+            604 RERAISE                  2
+        >>  606 POP_TOP
+            608 POP_EXCEPT
+            610 POP_TOP
+            612 POP_TOP
+
+ 90         614 LOAD_FAST                7 (out)
+            616 RETURN_VALUE
+        >>  618 COPY                     3
+            620 POP_EXCEPT
+            622 RERAISE                  1
+ExceptionTable:
+  104 to 180 -> 564 [0]
+  182 to 198 -> 554 [2]
+  202 to 216 -> 554 [2]
+  218 to 220 -> 564 [0]
+  326 to 530 -> 598 [1] lasti
+  554 to 562 -> 564 [0]
+  564 to 584 -> 592 [1] lasti
+  590 to 590 -> 592 [1] lasti
+  598 to 606 -> 618 [3] lasti
+
+Disassembly of <code object failure at 0x000001EFB87CE550, file "modmaker\word_tracer_preview.py", line 93>:
+ 93           0 RESUME                   0
+
+ 95           2 LOAD_CONST               1 (' ')
+              4 LOAD_ATTR                1 (NULL|self + join)
+             24 LOAD_GLOBAL              3 (NULL + str)
+             34 LOAD_FAST                1 (exc)
+             36 CALL                     1
+             44 LOAD_ATTR                5 (NULL|self + split)
+             64 CALL                     0
+             72 CALL                     1
+             80 LOAD_CONST               2 (None)
+             82 LOAD_CONST               3 (300)
+             84 BINARY_SLICE
+             86 COPY                     1
+             88 POP_JUMP_IF_TRUE        21 (to 132)
+             90 POP_TOP
+             92 LOAD_GLOBAL              7 (NULL + type)
+            102 LOAD_FAST                1 (exc)
+            104 CALL                     1
+            112 LOAD_ATTR                8 (__name__)
+        >>  132 STORE_FAST               2 (reason)
+
+ 96         134 LOAD_CONST               4 (False)
+            136 LOAD_FAST                0 (req)
+            138 COPY                     1
+            140 POP_JUMP_IF_TRUE         2 (to 146)
+            142 POP_TOP
+            144 BUILD_MAP                0
+        >>  146 LOAD_ATTR               11 (NULL|self + get)
+            166 LOAD_CONST               5 ('key')
+            168 CALL                     1
+            176 LOAD_CONST               6 ('word_picture_failed')
+
+ 97         178 LOAD_CONST               7 ('The word tracer preview could not be drawn (')
+            180 LOAD_GLOBAL              7 (NULL + type)
+            190 LOAD_FAST                1 (exc)
+            192 CALL                     1
+            200 LOAD_ATTR                8 (__name__)
+            220 FORMAT_VALUE             0
+            222 LOAD_CONST               8 (': ')
+            224 LOAD_FAST                2 (reason)
+            226 FORMAT_VALUE             0
+            228 LOAD_CONST               9 (').')
+            230 BUILD_STRING             5
+
+ 96         232 LOAD_CONST              10 (('ok', 'key', 'code', 'error'))
+            234 BUILD_CONST_KEY_MAP      4
+            236 RETURN_VALUE
+
+Disassembly of <code object clear at 0x000001EFB87BFDF0, file "modmaker\word_tracer_preview.py", line 100>:
+100           0 RESUME                   0
+
+101           2 LOAD_GLOBAL              0 (_lock)
+             12 BEFORE_WITH
+             14 POP_TOP
+
+102          16 LOAD_GLOBAL              2 (_cache)
+             26 LOAD_ATTR                5 (NULL|self + clear)
+             46 CALL                     0
+             54 POP_TOP
+
+101          56 LOAD_CONST               0 (None)
+             58 LOAD_CONST               0 (None)
+             60 LOAD_CONST               0 (None)
+             62 CALL                     2
+             70 POP_TOP
+             72 RETURN_CONST             0 (None)
+        >>   74 PUSH_EXC_INFO
+             76 WITH_EXCEPT_START
+             78 POP_JUMP_IF_TRUE         1 (to 82)
+             80 RERAISE                  2
+        >>   82 POP_TOP
+             84 POP_EXCEPT
+             86 POP_TOP
+             88 POP_TOP
+             90 RETURN_CONST             0 (None)
+        >>   92 COPY                     3
+             94 POP_EXCEPT
+             96 RERAISE                  1
+ExceptionTable:
+  14 to 54 -> 74 [1] lasti
+  74 to 82 -> 92 [3] lasti
+
+======================================================================
+NESTED: normalise
+======================================================================
+ 27           0 RESUME                   0
+
+ 32           2 LOAD_GLOBAL              1 (NULL + isinstance)
+             12 LOAD_FAST                0 (request)
+             14 LOAD_GLOBAL              2 (dict)
+             24 CALL                     2
+             32 POP_JUMP_IF_TRUE         1 (to 36)
+
+ 33          34 RETURN_CONST             1 (None)
+
+ 34     >>   36 LOAD_GLOBAL              5 (NULL + tracer_ui)
+             46 LOAD_ATTR                6 (split_word_field)
+             66 LOAD_GLOBAL              9 (NULL + str)
+             76 LOAD_FAST                0 (request)
+             78 LOAD_ATTR               11 (NULL|self + get)
+             98 LOAD_CONST               2 ('word')
+            100 CALL                     1
+            108 COPY                     1
+            110 POP_JUMP_IF_TRUE         2 (to 116)
+            112 POP_TOP
+            114 LOAD_CONST               3 ('')
+        >>  116 CALL                     1
+            124 CALL                     1
+            132 UNPACK_SEQUENCE          3
+            136 STORE_FAST               1 (text)
+            138 STORE_FAST               2 (style)
+            140 STORE_FAST               3 (spacing)
+
+ 35         142 LOAD_FAST                0 (request)
+            144 LOAD_ATTR               11 (NULL|self + get)
+            164 LOAD_CONST               4 ('style')
+            166 CALL                     1
+            174 LOAD_GLOBAL              4 (tracer_ui)
+            184 LOAD_ATTR               12 (WORD_STYLES)
+            204 CONTAINS_OP              0
+            206 POP_JUMP_IF_FALSE       17 (to 242)
+            208 LOAD_FAST                0 (request)
+            210 LOAD_ATTR               11 (NULL|self + get)
+            230 LOAD_CONST               4 ('style')
+            232 CALL                     1
+            240 JUMP_FORWARD             1 (to 244)
+        >>  242 LOAD_FAST                2 (style)
+        >>  244 STORE_FAST               2 (style)
+
+ 36         246 LOAD_FAST                0 (request)
+            248 LOAD_ATTR               11 (NULL|self + get)
+            268 LOAD_CONST               5 ('spacing')
+            270 CALL                     1
+            278 LOAD_GLOBAL              4 (tracer_ui)
+            288 LOAD_ATTR               14 (WORD_SPACINGS)
+            308 CONTAINS_OP              0
+            310 POP_JUMP_IF_FALSE       17 (to 346)
+            312 LOAD_FAST                0 (request)
+            314 LOAD_ATTR               11 (NULL|self + get)
+            334 LOAD_CONST               5 ('spacing')
+            336 CALL                     1
+            344 JUMP_FORWARD             1 (to 348)
+        >>  346 LOAD_FAST                3 (spacing)
+        >>  348 STORE_FAST               3 (spacing)
+
+ 37         350 LOAD_GLOBAL              5 (NULL + tracer_ui)
+            360 LOAD_ATTR               16 (clean_word)
+            380 LOAD_FAST                1 (text)
+            382 CALL                     1
+            390 STORE_FAST               4 (word)
+
+ 38         392 LOAD_FAST                4 (word)
+            394 POP_JUMP_IF_TRUE         1 (to 398)
+
+ 39         396 RETURN_CONST             1 (None)
+
+ 40     >>  398 LOAD_FAST                0 (request)
+            400 LOAD_ATTR               11 (NULL|self + get)
+            420 LOAD_CONST               6 ('plain')
+            422 CALL                     1
+            430 LOAD_CONST               7 (True)
+            432 IS_OP                    0
+            434 STORE_FAST               5 (plain)
+
+ 41         436 LOAD_GLOBAL              5 (NULL + tracer_ui)
+            446 LOAD_ATTR               18 (word_field)
+            466 LOAD_FAST                4 (word)
+            468 LOAD_FAST                2 (style)
+            470 LOAD_FAST                3 (spacing)
+            472 CALL                     3
+            480 STORE_FAST               6 (field)
+
+ 42         482 LOAD_FAST                4 (word)
+            484 LOAD_FAST                2 (style)
+            486 LOAD_FAST                3 (spacing)
+            488 LOAD_FAST                5 (plain)
+            490 LOAD_FAST                6 (field)
+
+ 43         492 LOAD_FAST                6 (field)
+            494 LOAD_FAST                5 (plain)
+            496 POP_JUMP_IF_FALSE        6 (to 510)
+            498 LOAD_CONST               8 ('|plain')
+            500 BINARY_OP                0 (+)
+
+ 42         504 LOAD_CONST               9 (('word', 'style', 'spacing', 'plain', 'field', 'key'))
+            506 BUILD_CONST_KEY_MAP      6
+            508 RETURN_VALUE
+
+ 43     >>  510 LOAD_CONST               3 ('')
+            512 BINARY_OP                0 (+)
+
+ 42         516 LOAD_CONST               9 (('word', 'style', 'spacing', 'plain', 'field', 'key'))
+            518 BUILD_CONST_KEY_MAP      6
+            520 RETURN_VALUE
+
+======================================================================
+NESTED: cached
+======================================================================
+ 46           0 RESUME                   0
+
+ 47           2 LOAD_GLOBAL              0 (_lock)
+             12 BEFORE_WITH
+             14 POP_TOP
+
+ 48          16 LOAD_GLOBAL              2 (_cache)
+             26 LOAD_ATTR                5 (NULL|self + get)
+             46 LOAD_FAST                0 (req)
+             48 LOAD_CONST               1 ('key')
+             50 BINARY_SUBSCR
+             54 CALL                     1
+             62 STORE_FAST               1 (hit)
+
+ 49          64 LOAD_FAST                1 (hit)
+             66 POP_JUMP_IF_NONE        24 (to 116)
+
+ 50          68 LOAD_GLOBAL              2 (_cache)
+             78 LOAD_ATTR                7 (NULL|self + move_to_end)
+             98 LOAD_FAST                0 (req)
+            100 LOAD_CONST               1 ('key')
+            102 BINARY_SUBSCR
+            106 CALL                     1
+            114 POP_TOP
+
+ 51     >>  116 LOAD_FAST                1 (hit)
+
+ 47         118 SWAP                     2
+            120 LOAD_CONST               0 (None)
+            122 LOAD_CONST               0 (None)
+            124 LOAD_CONST               0 (None)
+            126 CALL                     2
+            134 POP_TOP
+            136 RETURN_VALUE
+        >>  138 PUSH_EXC_INFO
+            140 WITH_EXCEPT_START
+            142 POP_JUMP_IF_TRUE         1 (to 146)
+            144 RERAISE                  2
+        >>  146 POP_TOP
+            148 POP_EXCEPT
+            150 POP_TOP
+            152 POP_TOP
+            154 RETURN_CONST             0 (None)
+        >>  156 COPY                     3
+            158 POP_EXCEPT
+            160 RERAISE                  1
+ExceptionTable:
+  14 to 116 -> 138 [1] lasti
+  138 to 146 -> 156 [3] lasti
+
+======================================================================
+NESTED: _png
+======================================================================
+ 54           0 RESUME                   0
+
+ 55           2 LOAD_GLOBAL              1 (NULL + io)
+             12 LOAD_ATTR                2 (BytesIO)
+             32 CALL                     0
+             40 STORE_FAST               1 (buf)
+
+ 56          42 LOAD_FAST                0 (im)
+             44 LOAD_ATTR                5 (NULL|self + save)
+             64 LOAD_FAST                1 (buf)
+             66 LOAD_CONST               1 ('PNG')
+             68 LOAD_CONST               2 (False)
+             70 LOAD_CONST               3 (6)
+             72 KW_NAMES                 4 (('optimize', 'compress_level'))
+             74 CALL                     4
+             82 POP_TOP
+
+ 57          84 LOAD_CONST               5 ('data:image/png;base64,')
+             86 LOAD_GLOBAL              7 (NULL + base64)
+             96 LOAD_ATTR                8 (b64encode)
+            116 LOAD_FAST                1 (buf)
+            118 LOAD_ATTR               11 (NULL|self + getvalue)
+            138 CALL                     0
+            146 CALL                     1
+            154 LOAD_ATTR               13 (NULL|self + decode)
+            174 LOAD_CONST               6 ('ascii')
+            176 CALL                     1
+            184 BINARY_OP                0 (+)
+            188 RETURN_VALUE
+
+======================================================================
+NESTED: cell_image
+======================================================================
+ 60           0 RESUME                   0
+
+ 62           2 LOAD_FAST                1 (mod)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE        20 (to 48)
+              8 POP_TOP
+             10 LOAD_GLOBAL              1 (NULL + tracer_ui)
+             20 LOAD_ATTR                2 (_word_module)
+             40 CALL                     0
+        >>   48 STORE_FAST               1 (mod)
+
+ 63          50 LOAD_FAST                1 (mod)
+             52 POP_JUMP_IF_NOT_NONE    11 (to 76)
+
+ 64          54 LOAD_GLOBAL              5 (NULL + FileNotFoundError)
+             64 LOAD_CONST               1 ('tracer picture tool')
+             66 CALL                     1
+             74 RAISE_VARARGS            1
+
+ 65     >>   76 LOAD_FAST                0 (req)
+             78 LOAD_CONST               2 ('plain')
+             80 BINARY_SUBSCR
+             84 POP_JUMP_IF_FALSE        2 (to 90)
+             86 LOAD_CONST               3 ((0, 0, 0, 0))
+             88 JUMP_FORWARD            11 (to 112)
+        >>   90 LOAD_FAST                1 (mod)
+             92 LOAD_ATTR                6 (BAND)
+        >>  112 STORE_FAST               2 (band)
+
+ 66         114 LOAD_FAST                0 (req)
+            116 LOAD_CONST               4 ('style')
+            118 BINARY_SUBSCR
+            122 LOAD_FAST                0 (req)
+            124 LOAD_CONST               5 ('spacing')
+            126 BINARY_SUBSCR
+            130 BUILD_TUPLE              2
+            132 LOAD_GLOBAL              0 (tracer_ui)
+            142 LOAD_ATTR                8 (WORD_STYLE_DEFAULT)
+            162 LOAD_GLOBAL              0 (tracer_ui)
+            172 LOAD_ATTR               10 (WORD_SPACING_DEFAULT)
+            192 BUILD_TUPLE              2
+            194 COMPARE_OP              40 (==)
+            198 STORE_FAST               3 (default)
+
+ 68         200 LOAD_FAST                3 (default)
+            202 POP_JUMP_IF_FALSE       21 (to 246)
+            204 LOAD_FAST                1 (mod)
+            206 LOAD_ATTR               13 (NULL|self + render_word)
+            226 LOAD_FAST                0 (req)
+            228 LOAD_CONST               6 ('word')
+            230 BINARY_SUBSCR
+            234 LOAD_FAST                2 (band)
+            236 CALL                     2
+            244 JUMP_FORWARD            28 (to 302)
+        >>  246 LOAD_FAST                1 (mod)
+            248 LOAD_ATTR               13 (NULL|self + render_word)
+            268 LOAD_FAST                0 (req)
+            270 LOAD_CONST               6 ('word')
+            272 BINARY_SUBSCR
+            276 LOAD_FAST                2 (band)
+            278 LOAD_FAST                0 (req)
+            280 LOAD_CONST               4 ('style')
+            282 BINARY_SUBSCR
+            286 LOAD_FAST                0 (req)
+            288 LOAD_CONST               5 ('spacing')
+            290 BINARY_SUBSCR
+            294 CALL                     4
+        >>  302 STORE_FAST               4 (im)
+
+ 69         304 LOAD_FAST                4 (im)
+            306 LOAD_ATTR               14 (width)
+            326 LOAD_CONST               7 (4)
+            328 BINARY_OP                2 (//)
+            332 STORE_FAST               5 (cw)
+
+ 70         334 LOAD_FAST                4 (im)
+            336 LOAD_ATTR               17 (NULL|self + crop)
+            356 LOAD_CONST               8 (3)
+            358 LOAD_FAST                5 (cw)
+            360 BINARY_OP                5 (*)
+            364 LOAD_CONST               9 (0)
+            366 LOAD_CONST               7 (4)
+            368 LOAD_FAST                5 (cw)
+            370 BINARY_OP                5 (*)
+            374 LOAD_FAST                4 (im)
+            376 LOAD_ATTR               18 (height)
+            396 BUILD_TUPLE              4
+            398 CALL                     1
+            406 RETURN_VALUE
+
+======================================================================
+NESTED: render
+======================================================================
+ 73           0 RESUME                   0
+
+ 75           2 LOAD_FAST                1 (mod)
+              4 COPY                     1
+              6 POP_JUMP_IF_TRUE        20 (to 48)
+              8 POP_TOP
+             10 LOAD_GLOBAL              1 (NULL + tracer_ui)
+             20 LOAD_ATTR                2 (_word_module)
+             40 CALL                     0
+        >>   48 STORE_FAST               1 (mod)
+
+ 76          50 LOAD_GLOBAL              5 (NULL + cell_image)
+             60 LOAD_FAST                0 (req)
+             62 LOAD_FAST                1 (mod)
+             64 CALL                     2
+             72 STORE_FAST               2 (cell)
+
+ 77          74 BUILD_MAP                0
+             76 STORE_FAST               3 (info)
+
+ 78          78 LOAD_GLOBAL              7 (NULL + hasattr)
+             88 LOAD_FAST                1 (mod)
+             90 LOAD_CONST               1 ('render_master')
+             92 CALL                     2
+            100 POP_JUMP_IF_FALSE       60 (to 222)
+
+ 79         102 NOP
+
+ 80         104 LOAD_FAST                1 (mod)
+            106 LOAD_ATTR                9 (NULL|self + render_master)
+            126 LOAD_FAST                0 (req)
+            128 LOAD_CONST               2 ('word')
+            130 BINARY_SUBSCR
+            134 LOAD_FAST                0 (req)
+            136 LOAD_CONST               3 ('style')
+            138 BINARY_SUBSCR
+            142 LOAD_FAST                0 (req)
+            144 LOAD_CONST               4 ('spacing')
+            146 BINARY_SUBSCR
+            150 LOAD_FAST                0 (req)
+            152 LOAD_CONST               5 ('plain')
+            154 BINARY_SUBSCR
+            158 CALL                     4
+            166 UNPACK_SEQUENCE          2
+            170 STORE_FAST               4 (_m)
+            172 STORE_FAST               5 (raw)
+
+ 81         174 LOAD_CONST               6 (('repeats', 'cap_px', 'word_px', 'gap_px', 'fit_scale', 'condense'))
+            176 GET_ITER
+            178 LOAD_FAST_AND_CLEAR      6 (k)
+            180 SWAP                     2
+            182 BUILD_MAP                0
+            184 SWAP                     2
+        >>  186 FOR_ITER                13 (to 216)
+            190 STORE_FAST               6 (k)
+            192 LOAD_FAST                6 (k)
+            194 LOAD_FAST                5 (raw)
+            196 CONTAINS_OP              0
+            198 POP_JUMP_IF_TRUE         1 (to 202)
+            200 JUMP_BACKWARD            8 (to 186)
+        >>  202 LOAD_FAST                6 (k)
+            204 LOAD_FAST                5 (raw)
+            206 LOAD_FAST                6 (k)
+            208 BINARY_SUBSCR
+            212 MAP_ADD                  2
+            214 JUMP_BACKWARD           15 (to 186)
+        >>  216 END_FOR
+            218 STORE_FAST               3 (info)
+            220 STORE_FAST               6 (k)
+
+ 84     >>  222 LOAD_GLOBAL             13 (NULL + dict)
+            232 LOAD_FAST                0 (req)
+            234 LOAD_CONST               7 (True)
+            236 LOAD_GLOBAL             15 (NULL + _png)
+            246 LOAD_FAST                2 (cell)
+            248 CALL                     1
+            256 LOAD_FAST                2 (cell)
+            258 LOAD_ATTR               16 (width)
+            278 LOAD_FAST                2 (cell)
+            280 LOAD_ATTR               18 (height)
+            300 LOAD_FAST                3 (info)
+            302 KW_NAMES                 8 (('ok', 'cell', 'width', 'height', 'info'))
+            304 CALL                     6
+            312 STORE_FAST               7 (out)
+
+ 85         314 LOAD_GLOBAL             20 (_lock)
+            324 BEFORE_WITH
+            326 POP_TOP
+
+ 86         328 LOAD_FAST                7 (out)
+            330 LOAD_GLOBAL             22 (_cache)
+            340 LOAD_FAST                0 (req)
+            342 LOAD_CONST               9 ('key')
+            344 BINARY_SUBSCR
+            348 STORE_SUBSCR
+
+ 87         352 LOAD_GLOBAL             22 (_cache)
+            362 LOAD_ATTR               25 (NULL|self + move_to_end)
+            382 LOAD_FAST                0 (req)
+            384 LOAD_CONST               9 ('key')
+            386 BINARY_SUBSCR
+            390 CALL                     1
+            398 POP_TOP
+
+ 88         400 LOAD_GLOBAL             27 (NULL + len)
+            410 LOAD_GLOBAL             22 (_cache)
+            420 CALL                     1
+            428 LOAD_GLOBAL             28 (CACHE_MAX)
+            438 COMPARE_OP              68 (>)
+            442 POP_JUMP_IF_FALSE       45 (to 534)
+
+ 89     >>  444 LOAD_GLOBAL             22 (_cache)
+            454 LOAD_ATTR               31 (NULL|self + popitem)
+            474 LOAD_CONST              10 (False)
+            476 KW_NAMES                11 (('last',))
+            478 CALL                     1
+            486 POP_TOP
+
+ 88         488 LOAD_GLOBAL             27 (NULL + len)
+            498 LOAD_GLOBAL             22 (_cache)
+            508 CALL                     1
+            516 LOAD_GLOBAL             28 (CACHE_MAX)
+            526 COMPARE_OP              68 (>)
+            530 POP_JUMP_IF_FALSE        1 (to 534)
+            532 JUMP_BACKWARD           45 (to 444)
+
+ 85     >>  534 LOAD_CONST              12 (None)
+            536 LOAD_CONST              12 (None)
+            538 LOAD_CONST              12 (None)
+            540 CALL                     2
+            548 POP_TOP
+
+ 90         550 LOAD_FAST                7 (out)
+            552 RETURN_VALUE
+        >>  554 SWAP                     2
+            556 POP_TOP
+
+ 81         558 SWAP                     2
+            560 STORE_FAST               6 (k)
+            562 RERAISE                  0
+        >>  564 PUSH_EXC_INFO
+
+ 82         566 LOAD_GLOBAL             10 (Exception)
+            576 CHECK_EXC_MATCH
+            578 POP_JUMP_IF_FALSE        5 (to 590)
+            580 POP_TOP
+
+ 83         582 BUILD_MAP                0
+            584 STORE_FAST               3 (info)
+            586 POP_EXCEPT
+            588 JUMP_BACKWARD          184 (to 222)
+
+ 82     >>  590 RERAISE                  0
+        >>  592 COPY                     3
+            594 POP_EXCEPT
+            596 RERAISE                  1
+
+ 85     >>  598 PUSH_EXC_INFO
+            600 WITH_EXCEPT_START
+            602 POP_JUMP_IF_TRUE         1 (to 606)
+            604 RERAISE                  2
+        >>  606 POP_TOP
+            608 POP_EXCEPT
+            610 POP_TOP
+            612 POP_TOP
+
+ 90         614 LOAD_FAST                7 (out)
+            616 RETURN_VALUE
+        >>  618 COPY                     3
+            620 POP_EXCEPT
+            622 RERAISE                  1
+ExceptionTable:
+  104 to 180 -> 564 [0]
+  182 to 198 -> 554 [2]
+  202 to 216 -> 554 [2]
+  218 to 220 -> 564 [0]
+  326 to 530 -> 598 [1] lasti
+  554 to 562 -> 564 [0]
+  564 to 584 -> 592 [1] lasti
+  590 to 590 -> 592 [1] lasti
+  598 to 606 -> 618 [3] lasti
+
+======================================================================
+NESTED: failure
+======================================================================
+ 93           0 RESUME                   0
+
+ 95           2 LOAD_CONST               1 (' ')
+              4 LOAD_ATTR                1 (NULL|self + join)
+             24 LOAD_GLOBAL              3 (NULL + str)
+             34 LOAD_FAST                1 (exc)
+             36 CALL                     1
+             44 LOAD_ATTR                5 (NULL|self + split)
+             64 CALL                     0
+             72 CALL                     1
+             80 LOAD_CONST               2 (None)
+             82 LOAD_CONST               3 (300)
+             84 BINARY_SLICE
+             86 COPY                     1
+             88 POP_JUMP_IF_TRUE        21 (to 132)
+             90 POP_TOP
+             92 LOAD_GLOBAL              7 (NULL + type)
+            102 LOAD_FAST                1 (exc)
+            104 CALL                     1
+            112 LOAD_ATTR                8 (__name__)
+        >>  132 STORE_FAST               2 (reason)
+
+ 96         134 LOAD_CONST               4 (False)
+            136 LOAD_FAST                0 (req)
+            138 COPY                     1
+            140 POP_JUMP_IF_TRUE         2 (to 146)
+            142 POP_TOP
+            144 BUILD_MAP                0
+        >>  146 LOAD_ATTR               11 (NULL|self + get)
+            166 LOAD_CONST               5 ('key')
+            168 CALL                     1
+            176 LOAD_CONST               6 ('word_picture_failed')
+
+ 97         178 LOAD_CONST               7 ('The word tracer preview could not be drawn (')
+            180 LOAD_GLOBAL              7 (NULL + type)
+            190 LOAD_FAST                1 (exc)
+            192 CALL                     1
+            200 LOAD_ATTR                8 (__name__)
+            220 FORMAT_VALUE             0
+            222 LOAD_CONST               8 (': ')
+            224 LOAD_FAST                2 (reason)
+            226 FORMAT_VALUE             0
+            228 LOAD_CONST               9 (').')
+            230 BUILD_STRING             5
+
+ 96         232 LOAD_CONST              10 (('ok', 'key', 'code', 'error'))
+            234 BUILD_CONST_KEY_MAP      4
+            236 RETURN_VALUE
+
+======================================================================
+NESTED: clear
+======================================================================
+100           0 RESUME                   0
+
+101           2 LOAD_GLOBAL              0 (_lock)
+             12 BEFORE_WITH
+             14 POP_TOP
+
+102          16 LOAD_GLOBAL              2 (_cache)
+             26 LOAD_ATTR                5 (NULL|self + clear)
+             46 CALL                     0
+             54 POP_TOP
+
+101          56 LOAD_CONST               0 (None)
+             58 LOAD_CONST               0 (None)
+             60 LOAD_CONST               0 (None)
+             62 CALL                     2
+             70 POP_TOP
+             72 RETURN_CONST             0 (None)
+        >>   74 PUSH_EXC_INFO
+             76 WITH_EXCEPT_START
+             78 POP_JUMP_IF_TRUE         1 (to 82)
+             80 RERAISE                  2
+        >>   82 POP_TOP
+             84 POP_EXCEPT
+             86 POP_TOP
+             88 POP_TOP
+             90 RETURN_CONST             0 (None)
+        >>   92 COPY                     3
+             94 POP_EXCEPT
+             96 RERAISE                  1
+ExceptionTable:
+  14 to 54 -> 74 [1] lasti
+  74 to 82 -> 92 [3] lasti

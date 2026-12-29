@@ -1,0 +1,25 @@
+/* Animated name tag (anim-nametag.js): the "Name tag" tile in Confetti's Animation part */
+.an-tile{border:1px solid var(--edge);border-radius:10px;background:var(--field)}
+.an-head{display:flex;flex-direction:column;gap:2px;align-items:flex-start;width:100%;padding:10px 12px;text-align:left;color:var(--text)}
+.an-head b{font-size:13px;font-weight:600}.an-head small{font-size:12px;color:var(--text-2)}
+.an-tile:not(.open) .an-head:hover{background:rgba(255,255,255,.04);border-radius:10px}
+.an-body{display:flex;flex-direction:column;gap:9px;padding:0 12px 12px}
+.an-name,.an-font{flex:1 1 0;min-width:0;max-width:230px}
+.an-looks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.an-looks button{min-height:42px;padding:4px 2px;border-radius:8px;border:1px solid var(--edge);font-size:11px;line-height:1.2;font-weight:600;color:var(--text-2);text-align:center}
+.an-looks button:hover{color:var(--text)}
+.an-looks button.on{color:var(--text);border-color:var(--accent);background:var(--accent-soft)}
+.bfx-cin input[data-an-key]:disabled{opacity:.35;cursor:default}
+/* one cell of the 4 x 4 picture at a time: across four times while it goes down once */
+.an-live{align-self:center;width:168px;height:168px;border-radius:8px;background-color:#3a3f48;background-size:400% 400%;
+  animation:an-x calc(var(--an-t)/4) steps(4,jump-none) infinite,an-y var(--an-t) steps(4,jump-none) infinite}
+.an-live.an-once{animation-iteration-count:4,1;animation-fill-mode:forwards}
+@keyframes an-x{from{background-position-x:0}to{background-position-x:100%}}
+@keyframes an-y{from{background-position-y:0}to{background-position-y:100%}}
+.an-tile{margin-bottom:8px}
+.an-over .an-body{padding:0}
+/* the name tag's own picture has 6 rows of 6; the first 16 play */
+.an-live.an-six{background-size:600% 600%;animation:an-six var(--an-t) step-end infinite}
+.an-live.an-six.an-once{animation-iteration-count:1;animation-fill-mode:forwards}
+@keyframes an-six{0%{background-position:0% 0%}6.25%{background-position:20% 0%}12.5%{background-position:40% 0%}18.75%{background-position:60% 0%}25%{background-position:80% 0%}31.25%{background-position:100% 0%}37.5%{background-position:0% 20%}43.75%{background-position:20% 20%}50%{background-position:40% 20%}56.25%{background-position:60% 20%}62.5%{background-position:80% 20%}68.75%{background-position:100% 20%}75%{background-position:0% 40%}81.25%{background-position:20% 40%}87.5%{background-position:40% 40%}93.75%{background-position:60% 40%}100%{background-position:60% 40%}}
+.an-over .bfx-seg small{margin-left:5px}

@@ -1,0 +1,626 @@
+"""Keep every enabled layer visible in game.
+
+Flash, Glitter and Sparks draw additive (RGB_soft, BlendSet 1), so a black or
+near-black colour adds no light and the layer disappears. The brightest channel
+is lifted to ``FLOOR`` keeping the hue; pure black becomes a dark grey.
+``web/ui-kit/visibility.js`` does the same for the preview. Change them together.
+
+Alpha floors keep see-through layers out of the pack: smoke opacity and the
+glitter opacity slider cannot go low enough to leave a peak alpha un"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ("Keep every enabled layer visible in game.\n\nFlash, Glitter and Sparks draw additive (RGB_soft, BlendSet 1), so a black or\nnear-black colour adds no light and the layer disappears. The brightest channel\nis lifted to ``FLOOR`` keeping the hue; pure black becomes a dark grey.\n``web/ui-kit/visibility.js`` does the same for the preview. Change them together.\n\nAlpha floors keep see-through layers out of the pack: smoke opacity and the\nglitter opacity slider cannot go low enough to leave a peak alpha under the\nvalidator's 0.15.\n")
+              4 STORE_NAME               0 (__doc__)
+
+ 12           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 14          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (('Optional', 'Tuple'))
+             22 IMPORT_NAME              3 (typing)
+             24 IMPORT_FROM              4 (Optional)
+             26 STORE_NAME               4 (Optional)
+             28 IMPORT_FROM              5 (Tuple)
+             30 STORE_NAME               5 (Tuple)
+             32 POP_TOP
+
+ 16          34 LOAD_CONST               4 (0.35)
+             36 STORE_NAME               6 (FLOOR)
+
+ 17          38 LOAD_CONST               5 (('flash', 'glitter', 'sparks'))
+             40 STORE_NAME               7 (ADDITIVE)
+
+ 18          42 LOAD_CONST               6 ('Black does not glow in game. This layer adds light, so it exports a little brighter.')
+             44 STORE_NAME               8 (NOTE)
+
+ 21          46 LOAD_CONST               7 (0.25)
+             48 STORE_NAME               9 (SMOKE_OPACITY_MIN)
+
+ 22          50 LOAD_CONST               8 (0.4)
+             52 STORE_NAME              10 (GLITTER_OPACITY_MIN)
+
+ 25          54 LOAD_CONST              14 (('colour', 'str', 'return', 'Optional[Tuple[float, float, float]]'))
+             56 LOAD_CONST               9 (<code object _parse at 0x000001EFB87CF120, file "modmaker\visibility.py", line 25>)
+             58 MAKE_FUNCTION            4 (annotations)
+             60 STORE_NAME              11 (_parse)
+
+ 36          62 LOAD_CONST              15 (('rgb', 'Tuple[float, float, float]', 'return', 'str'))
+             64 LOAD_CONST              10 (<code object _hex at 0x000001EFB8C59130, file "modmaker\visibility.py", line 36>)
+             66 MAKE_FUNCTION            4 (annotations)
+             68 STORE_NAME              12 (_hex)
+
+ 41          70 LOAD_CONST              16 (('colour', 'Optional[str]', 'return', 'bool'))
+             72 LOAD_CONST              11 (<code object too_dark at 0x000001EFB8C560D0, file "modmaker\visibility.py", line 41>)
+             74 MAKE_FUNCTION            4 (annotations)
+             76 STORE_NAME              13 (too_dark)
+
+ 46          78 LOAD_CONST              17 (('colour', 'Optional[str]', 'return', 'Tuple[Optional[str], bool]'))
+             80 LOAD_CONST              12 (<code object lift at 0x000001EFB878F830, file "modmaker\visibility.py", line 46>)
+             82 MAKE_FUNCTION            4 (annotations)
+             84 STORE_NAME              14 (lift)
+             86 RETURN_CONST            13 (None)
+
+Disassembly of <code object _parse at 0x000001EFB87CF120, file "modmaker\visibility.py", line 25>:
+ 25           0 RESUME                   0
+
+ 26           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (colour)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + strip)
+             50 CALL                     0
+             58 LOAD_ATTR                5 (NULL|self + lstrip)
+             78 LOAD_CONST               2 ('#')
+             80 CALL                     1
+             88 STORE_FAST               1 (text)
+
+ 27          90 LOAD_GLOBAL              7 (NULL + len)
+            100 LOAD_FAST                1 (text)
+            102 CALL                     1
+            110 LOAD_CONST               3 (6)
+            112 COMPARE_OP              55 (!=)
+            116 POP_JUMP_IF_FALSE        1 (to 120)
+
+ 28         118 RETURN_CONST             0 (None)
+
+ 29     >>  120 NOP
+
+ 30         122 LOAD_GLOBAL              9 (NULL + int)
+            132 LOAD_FAST                1 (text)
+            134 LOAD_CONST               4 (16)
+            136 CALL                     2
+            144 STORE_FAST               2 (n)
+
+ 33         146 LOAD_FAST                2 (n)
+            148 LOAD_CONST               4 (16)
+            150 BINARY_OP                9 (>>)
+            154 LOAD_CONST               5 (255)
+            156 BINARY_OP                1 (&)
+            160 LOAD_CONST               6 (255.0)
+            162 BINARY_OP               11 (/)
+            166 LOAD_FAST                2 (n)
+            168 LOAD_CONST               7 (8)
+            170 BINARY_OP                9 (>>)
+            174 LOAD_CONST               5 (255)
+            176 BINARY_OP                1 (&)
+            180 LOAD_CONST               6 (255.0)
+            182 BINARY_OP               11 (/)
+            186 LOAD_FAST                2 (n)
+            188 LOAD_CONST               5 (255)
+            190 BINARY_OP                1 (&)
+            194 LOAD_CONST               6 (255.0)
+            196 BINARY_OP               11 (/)
+            200 BUILD_TUPLE              3
+            202 RETURN_VALUE
+        >>  204 PUSH_EXC_INFO
+
+ 31         206 LOAD_GLOBAL             10 (ValueError)
+            216 CHECK_EXC_MATCH
+            218 POP_JUMP_IF_FALSE        3 (to 226)
+            220 POP_TOP
+
+ 32         222 POP_EXCEPT
+            224 RETURN_CONST             0 (None)
+
+ 31     >>  226 RERAISE                  0
+        >>  228 COPY                     3
+            230 POP_EXCEPT
+            232 RERAISE                  1
+ExceptionTable:
+  122 to 144 -> 204 [0]
+  204 to 220 -> 228 [1] lasti
+  226 to 226 -> 228 [1] lasti
+
+Disassembly of <code object _hex at 0x000001EFB8C59130, file "modmaker\visibility.py", line 36>:
+ 36           0 RESUME                   0
+
+ 38           2 LOAD_CONST               1 ('#')
+              4 LOAD_CONST               2 ('')
+              6 LOAD_ATTR                1 (NULL|self + join)
+             26 LOAD_CONST               3 (<code object <genexpr> at 0x000001EFB87BFDF0, file "modmaker\visibility.py", line 38>)
+             28 MAKE_FUNCTION            0
+             30 LOAD_FAST                0 (rgb)
+             32 GET_ITER
+             34 CALL                     0
+             42 CALL                     1
+             50 BINARY_OP                0 (+)
+             54 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB87BFDF0, file "modmaker\visibility.py", line 38>:
+ 38           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                43 (to 98)
+             12 STORE_FAST               1 (v)
+             14 LOAD_GLOBAL              1 (NULL + max)
+             24 LOAD_CONST               0 (0)
+             26 LOAD_GLOBAL              3 (NULL + min)
+             36 LOAD_CONST               1 (255)
+             38 LOAD_GLOBAL              5 (NULL + int)
+             48 LOAD_FAST                1 (v)
+             50 LOAD_CONST               1 (255)
+             52 BINARY_OP                5 (*)
+             56 LOAD_CONST               2 (0.5)
+             58 BINARY_OP                0 (+)
+             62 CALL                     1
+             70 CALL                     2
+             78 CALL                     2
+             86 LOAD_CONST               3 ('02X')
+             88 FORMAT_VALUE             4 (with format)
+             90 YIELD_VALUE              1
+             92 RESUME                   1
+             94 POP_TOP
+             96 JUMP_BACKWARD           45 (to 8)
+        >>   98 END_FOR
+            100 RETURN_CONST             4 (None)
+        >>  102 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            104 RERAISE                  1
+ExceptionTable:
+  4 to 100 -> 102 [0] lasti
+
+Disassembly of <code object too_dark at 0x000001EFB8C560D0, file "modmaker\visibility.py", line 41>:
+ 41           0 RESUME                   0
+
+ 42           2 LOAD_GLOBAL              1 (NULL + _parse)
+             12 LOAD_FAST                0 (colour)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 STORE_FAST               1 (rgb)
+
+ 43          32 LOAD_FAST                1 (rgb)
+             34 LOAD_CONST               0 (None)
+             36 IS_OP                    1
+             38 COPY                     1
+             40 POP_JUMP_IF_FALSE       21 (to 84)
+             42 POP_TOP
+             44 LOAD_GLOBAL              3 (NULL + max)
+             54 LOAD_FAST                1 (rgb)
+             56 CALL                     1
+             64 LOAD_GLOBAL              4 (FLOOR)
+             74 LOAD_CONST               2 (1e-09)
+             76 BINARY_OP               10 (-)
+             80 COMPARE_OP               2 (<)
+        >>   84 RETURN_VALUE
+
+Disassembly of <code object lift at 0x000001EFB878F830, file "modmaker\visibility.py", line 46>:
+              0 MAKE_CELL                2 (peak)
+
+ 46           2 RESUME                   0
+
+ 48           4 LOAD_GLOBAL              1 (NULL + _parse)
+             14 LOAD_FAST                0 (colour)
+             16 COPY                     1
+             18 POP_JUMP_IF_TRUE         2 (to 24)
+             20 POP_TOP
+             22 LOAD_CONST               1 ('')
+        >>   24 CALL                     1
+             32 STORE_FAST               1 (rgb)
+
+ 49          34 LOAD_FAST                1 (rgb)
+             36 POP_JUMP_IF_NOT_NONE     4 (to 46)
+
+ 50          38 LOAD_FAST                0 (colour)
+             40 LOAD_CONST               2 (False)
+             42 BUILD_TUPLE              2
+             44 RETURN_VALUE
+
+ 51     >>   46 LOAD_GLOBAL              3 (NULL + max)
+             56 LOAD_FAST                1 (rgb)
+             58 CALL                     1
+             66 STORE_DEREF              2 (peak)
+
+ 52          68 LOAD_DEREF               2 (peak)
+             70 LOAD_GLOBAL              4 (FLOOR)
+             80 LOAD_CONST               3 (1e-09)
+             82 BINARY_OP               10 (-)
+             86 COMPARE_OP              92 (>=)
+             90 POP_JUMP_IF_FALSE       13 (to 118)
+
+ 53          92 LOAD_GLOBAL              7 (NULL + _hex)
+            102 LOAD_FAST                1 (rgb)
+            104 CALL                     1
+            112 LOAD_CONST               2 (False)
+            114 BUILD_TUPLE              2
+            116 RETURN_VALUE
+
+ 54     >>  118 LOAD_DEREF               2 (peak)
+            120 LOAD_CONST               4 (0.00392156862745098)
+            122 COMPARE_OP              26 (<=)
+            126 POP_JUMP_IF_FALSE       28 (to 184)
+
+ 55         128 LOAD_GLOBAL              7 (NULL + _hex)
+            138 LOAD_GLOBAL              4 (FLOOR)
+            148 LOAD_GLOBAL              4 (FLOOR)
+            158 LOAD_GLOBAL              4 (FLOOR)
+            168 BUILD_TUPLE              3
+            170 CALL                     1
+            178 LOAD_CONST               5 (True)
+            180 BUILD_TUPLE              2
+            182 RETURN_VALUE
+
+ 56     >>  184 LOAD_GLOBAL              7 (NULL + _hex)
+            194 LOAD_GLOBAL              9 (NULL + tuple)
+            204 LOAD_CLOSURE             2 (peak)
+            206 BUILD_TUPLE              1
+            208 LOAD_CONST               6 (<code object <genexpr> at 0x000001EFB8C59630, file "modmaker\visibility.py", line 56>)
+            210 MAKE_FUNCTION            8 (closure)
+            212 LOAD_FAST                1 (rgb)
+            214 GET_ITER
+            216 CALL                     0
+            224 CALL                     1
+            232 CALL                     1
+            240 LOAD_CONST               5 (True)
+            242 BUILD_TUPLE              2
+            244 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C59630, file "modmaker\visibility.py", line 56>:
+              0 COPY_FREE_VARS           1
+
+ 56           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                16 (to 46)
+             14 STORE_FAST               1 (v)
+             16 LOAD_FAST                1 (v)
+             18 LOAD_GLOBAL              0 (FLOOR)
+             28 BINARY_OP                5 (*)
+             32 LOAD_DEREF               2 (peak)
+             34 BINARY_OP               11 (/)
+             38 YIELD_VALUE              1
+             40 RESUME                   1
+             42 POP_TOP
+             44 JUMP_BACKWARD           18 (to 10)
+        >>   46 END_FOR
+             48 RETURN_CONST             0 (None)
+        >>   50 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             52 RERAISE                  1
+ExceptionTable:
+  6 to 48 -> 50 [0] lasti
+
+======================================================================
+NESTED: _parse
+======================================================================
+ 25           0 RESUME                   0
+
+ 26           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (colour)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 LOAD_ATTR                3 (NULL|self + strip)
+             50 CALL                     0
+             58 LOAD_ATTR                5 (NULL|self + lstrip)
+             78 LOAD_CONST               2 ('#')
+             80 CALL                     1
+             88 STORE_FAST               1 (text)
+
+ 27          90 LOAD_GLOBAL              7 (NULL + len)
+            100 LOAD_FAST                1 (text)
+            102 CALL                     1
+            110 LOAD_CONST               3 (6)
+            112 COMPARE_OP              55 (!=)
+            116 POP_JUMP_IF_FALSE        1 (to 120)
+
+ 28         118 RETURN_CONST             0 (None)
+
+ 29     >>  120 NOP
+
+ 30         122 LOAD_GLOBAL              9 (NULL + int)
+            132 LOAD_FAST                1 (text)
+            134 LOAD_CONST               4 (16)
+            136 CALL                     2
+            144 STORE_FAST               2 (n)
+
+ 33         146 LOAD_FAST                2 (n)
+            148 LOAD_CONST               4 (16)
+            150 BINARY_OP                9 (>>)
+            154 LOAD_CONST               5 (255)
+            156 BINARY_OP                1 (&)
+            160 LOAD_CONST               6 (255.0)
+            162 BINARY_OP               11 (/)
+            166 LOAD_FAST                2 (n)
+            168 LOAD_CONST               7 (8)
+            170 BINARY_OP                9 (>>)
+            174 LOAD_CONST               5 (255)
+            176 BINARY_OP                1 (&)
+            180 LOAD_CONST               6 (255.0)
+            182 BINARY_OP               11 (/)
+            186 LOAD_FAST                2 (n)
+            188 LOAD_CONST               5 (255)
+            190 BINARY_OP                1 (&)
+            194 LOAD_CONST               6 (255.0)
+            196 BINARY_OP               11 (/)
+            200 BUILD_TUPLE              3
+            202 RETURN_VALUE
+        >>  204 PUSH_EXC_INFO
+
+ 31         206 LOAD_GLOBAL             10 (ValueError)
+            216 CHECK_EXC_MATCH
+            218 POP_JUMP_IF_FALSE        3 (to 226)
+            220 POP_TOP
+
+ 32         222 POP_EXCEPT
+            224 RETURN_CONST             0 (None)
+
+ 31     >>  226 RERAISE                  0
+        >>  228 COPY                     3
+            230 POP_EXCEPT
+            232 RERAISE                  1
+ExceptionTable:
+  122 to 144 -> 204 [0]
+  204 to 220 -> 228 [1] lasti
+  226 to 226 -> 228 [1] lasti
+
+======================================================================
+NESTED: _hex
+======================================================================
+ 36           0 RESUME                   0
+
+ 38           2 LOAD_CONST               1 ('#')
+              4 LOAD_CONST               2 ('')
+              6 LOAD_ATTR                1 (NULL|self + join)
+             26 LOAD_CONST               3 (<code object <genexpr> at 0x000001EFB87BFDF0, file "modmaker\visibility.py", line 38>)
+             28 MAKE_FUNCTION            0
+             30 LOAD_FAST                0 (rgb)
+             32 GET_ITER
+             34 CALL                     0
+             42 CALL                     1
+             50 BINARY_OP                0 (+)
+             54 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB87BFDF0, file "modmaker\visibility.py", line 38>:
+ 38           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                43 (to 98)
+             12 STORE_FAST               1 (v)
+             14 LOAD_GLOBAL              1 (NULL + max)
+             24 LOAD_CONST               0 (0)
+             26 LOAD_GLOBAL              3 (NULL + min)
+             36 LOAD_CONST               1 (255)
+             38 LOAD_GLOBAL              5 (NULL + int)
+             48 LOAD_FAST                1 (v)
+             50 LOAD_CONST               1 (255)
+             52 BINARY_OP                5 (*)
+             56 LOAD_CONST               2 (0.5)
+             58 BINARY_OP                0 (+)
+             62 CALL                     1
+             70 CALL                     2
+             78 CALL                     2
+             86 LOAD_CONST               3 ('02X')
+             88 FORMAT_VALUE             4 (with format)
+             90 YIELD_VALUE              1
+             92 RESUME                   1
+             94 POP_TOP
+             96 JUMP_BACKWARD           45 (to 8)
+        >>   98 END_FOR
+            100 RETURN_CONST             4 (None)
+        >>  102 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            104 RERAISE                  1
+ExceptionTable:
+  4 to 100 -> 102 [0] lasti
+
+======================================================================
+NESTED: _hex._hex.<locals>.<genexpr>
+======================================================================
+ 38           0 RETURN_GENERATOR
+              2 POP_TOP
+              4 RESUME                   0
+              6 LOAD_FAST                0 (.0)
+        >>    8 FOR_ITER                43 (to 98)
+             12 STORE_FAST               1 (v)
+             14 LOAD_GLOBAL              1 (NULL + max)
+             24 LOAD_CONST               0 (0)
+             26 LOAD_GLOBAL              3 (NULL + min)
+             36 LOAD_CONST               1 (255)
+             38 LOAD_GLOBAL              5 (NULL + int)
+             48 LOAD_FAST                1 (v)
+             50 LOAD_CONST               1 (255)
+             52 BINARY_OP                5 (*)
+             56 LOAD_CONST               2 (0.5)
+             58 BINARY_OP                0 (+)
+             62 CALL                     1
+             70 CALL                     2
+             78 CALL                     2
+             86 LOAD_CONST               3 ('02X')
+             88 FORMAT_VALUE             4 (with format)
+             90 YIELD_VALUE              1
+             92 RESUME                   1
+             94 POP_TOP
+             96 JUMP_BACKWARD           45 (to 8)
+        >>   98 END_FOR
+            100 RETURN_CONST             4 (None)
+        >>  102 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            104 RERAISE                  1
+ExceptionTable:
+  4 to 100 -> 102 [0] lasti
+
+======================================================================
+NESTED: too_dark
+======================================================================
+ 41           0 RESUME                   0
+
+ 42           2 LOAD_GLOBAL              1 (NULL + _parse)
+             12 LOAD_FAST                0 (colour)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 STORE_FAST               1 (rgb)
+
+ 43          32 LOAD_FAST                1 (rgb)
+             34 LOAD_CONST               0 (None)
+             36 IS_OP                    1
+             38 COPY                     1
+             40 POP_JUMP_IF_FALSE       21 (to 84)
+             42 POP_TOP
+             44 LOAD_GLOBAL              3 (NULL + max)
+             54 LOAD_FAST                1 (rgb)
+             56 CALL                     1
+             64 LOAD_GLOBAL              4 (FLOOR)
+             74 LOAD_CONST               2 (1e-09)
+             76 BINARY_OP               10 (-)
+             80 COMPARE_OP               2 (<)
+        >>   84 RETURN_VALUE
+
+======================================================================
+NESTED: lift
+======================================================================
+              0 MAKE_CELL                2 (peak)
+
+ 46           2 RESUME                   0
+
+ 48           4 LOAD_GLOBAL              1 (NULL + _parse)
+             14 LOAD_FAST                0 (colour)
+             16 COPY                     1
+             18 POP_JUMP_IF_TRUE         2 (to 24)
+             20 POP_TOP
+             22 LOAD_CONST               1 ('')
+        >>   24 CALL                     1
+             32 STORE_FAST               1 (rgb)
+
+ 49          34 LOAD_FAST                1 (rgb)
+             36 POP_JUMP_IF_NOT_NONE     4 (to 46)
+
+ 50          38 LOAD_FAST                0 (colour)
+             40 LOAD_CONST               2 (False)
+             42 BUILD_TUPLE              2
+             44 RETURN_VALUE
+
+ 51     >>   46 LOAD_GLOBAL              3 (NULL + max)
+             56 LOAD_FAST                1 (rgb)
+             58 CALL                     1
+             66 STORE_DEREF              2 (peak)
+
+ 52          68 LOAD_DEREF               2 (peak)
+             70 LOAD_GLOBAL              4 (FLOOR)
+             80 LOAD_CONST               3 (1e-09)
+             82 BINARY_OP               10 (-)
+             86 COMPARE_OP              92 (>=)
+             90 POP_JUMP_IF_FALSE       13 (to 118)
+
+ 53          92 LOAD_GLOBAL              7 (NULL + _hex)
+            102 LOAD_FAST                1 (rgb)
+            104 CALL                     1
+            112 LOAD_CONST               2 (False)
+            114 BUILD_TUPLE              2
+            116 RETURN_VALUE
+
+ 54     >>  118 LOAD_DEREF               2 (peak)
+            120 LOAD_CONST               4 (0.00392156862745098)
+            122 COMPARE_OP              26 (<=)
+            126 POP_JUMP_IF_FALSE       28 (to 184)
+
+ 55         128 LOAD_GLOBAL              7 (NULL + _hex)
+            138 LOAD_GLOBAL              4 (FLOOR)
+            148 LOAD_GLOBAL              4 (FLOOR)
+            158 LOAD_GLOBAL              4 (FLOOR)
+            168 BUILD_TUPLE              3
+            170 CALL                     1
+            178 LOAD_CONST               5 (True)
+            180 BUILD_TUPLE              2
+            182 RETURN_VALUE
+
+ 56     >>  184 LOAD_GLOBAL              7 (NULL + _hex)
+            194 LOAD_GLOBAL              9 (NULL + tuple)
+            204 LOAD_CLOSURE             2 (peak)
+            206 BUILD_TUPLE              1
+            208 LOAD_CONST               6 (<code object <genexpr> at 0x000001EFB8C59630, file "modmaker\visibility.py", line 56>)
+            210 MAKE_FUNCTION            8 (closure)
+            212 LOAD_FAST                1 (rgb)
+            214 GET_ITER
+            216 CALL                     0
+            224 CALL                     1
+            232 CALL                     1
+            240 LOAD_CONST               5 (True)
+            242 BUILD_TUPLE              2
+            244 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C59630, file "modmaker\visibility.py", line 56>:
+              0 COPY_FREE_VARS           1
+
+ 56           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                16 (to 46)
+             14 STORE_FAST               1 (v)
+             16 LOAD_FAST                1 (v)
+             18 LOAD_GLOBAL              0 (FLOOR)
+             28 BINARY_OP                5 (*)
+             32 LOAD_DEREF               2 (peak)
+             34 BINARY_OP               11 (/)
+             38 YIELD_VALUE              1
+             40 RESUME                   1
+             42 POP_TOP
+             44 JUMP_BACKWARD           18 (to 10)
+        >>   46 END_FOR
+             48 RETURN_CONST             0 (None)
+        >>   50 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             52 RERAISE                  1
+ExceptionTable:
+  6 to 48 -> 50 [0] lasti
+
+======================================================================
+NESTED: lift.lift.<locals>.<genexpr>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+ 56           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                16 (to 46)
+             14 STORE_FAST               1 (v)
+             16 LOAD_FAST                1 (v)
+             18 LOAD_GLOBAL              0 (FLOOR)
+             28 BINARY_OP                5 (*)
+             32 LOAD_DEREF               2 (peak)
+             34 BINARY_OP               11 (/)
+             38 YIELD_VALUE              1
+             40 RESUME                   1
+             42 POP_TOP
+             44 JUMP_BACKWARD           18 (to 10)
+        >>   46 END_FOR
+             48 RETURN_CONST             0 (None)
+        >>   50 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             52 RERAISE                  1
+ExceptionTable:
+  6 to 48 -> 50 [0] lasti

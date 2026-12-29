@@ -1,0 +1,1681 @@
+"""PNG tracers (1.8.1 track): the person's own PNG as a tracer Style, on this PC only.
+
+It extends the path a library tracer already takes (modmaker/texlib/tracer_bridge.py): the PNG is saved in the texture
+library's user folder (<home>/texlib/user/tracers, texlib.sources.UserLibrary, id "my-<sha256 first 12>") and picked as
+the tracer style "tex:my-<...>". From there it is a texture style like any other: tracer_textures.get finds it through the
+library bridge, the export runs it through the same a"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('PNG tracers (1.8.1 track): the person\'s own PNG as a tracer Style, on this PC only.\n\nIt extends the path a library tracer already takes (modmaker/texlib/tracer_bridge.py): the PNG is saved in the texture\nlibrary\'s user folder (<home>/texlib/user/tracers, texlib.sources.UserLibrary, id "my-<sha256 first 12>") and picked as\nthe tracer style "tex:my-<...>". From there it is a texture style like any other: tracer_textures.get finds it through the\nlibrary bridge, the export runs it through the same auto-format pipeline (tracer_textures.format_png: 512 x 1024 since 1.8.2, art in\ncolumn 4, DXT5) with the template\'s smoke frames kept, and every colour preset, colour mode, Thickness and Stay work on it.\n\nThe server texture gate is NOT involved: tracer_textures.SERVER_TEXTURES_ON stays False and nothing here downloads,\nuploads or enables a server texture. A PNG tracer is the person\'s own file on their own PC, like a typed word.\n\nThe settings are the library\'s automatic ones (texlib.pipeline.auto_tracer_settings): art wider than tall runs across the\nfile with the gun end on the left, otherwise down it with the gun end at the bottom; grey levels are kept so a white-hot\ncore stays brighter. The same PNG always gives the same picture and the same id (a second add is the same entry).\n')
+              4 STORE_NAME               0 (__doc__)
+
+ 16           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 18          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (base64)
+             24 STORE_NAME               3 (base64)
+
+ 19          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               4 (('Any', 'Dict', 'List', 'Optional'))
+             30 IMPORT_NAME              4 (typing)
+             32 IMPORT_FROM              5 (Any)
+             34 STORE_NAME               5 (Any)
+             36 IMPORT_FROM              6 (Dict)
+             38 STORE_NAME               6 (Dict)
+             40 IMPORT_FROM              7 (List)
+             42 STORE_NAME               7 (List)
+             44 IMPORT_FROM              8 (Optional)
+             46 STORE_NAME               8 (Optional)
+             48 POP_TOP
+
+ 21          50 LOAD_CONST               5 ('tracers')
+             52 STORE_NAME               9 (CATEGORY)
+
+ 22          54 LOAD_CONST               6 (1048576)
+             56 STORE_NAME              10 (MAX_BYTES)
+
+ 25          58 LOAD_CONST              18 (('code', 'str', 'text', 'str', 'return', 'Dict[str, Any]'))
+             60 LOAD_CONST               7 (<code object _err at 0x000001EFB8C2A8D0, file "modmaker\tracer_png.py", line 25>)
+             62 MAKE_FUNCTION            4 (annotations)
+             64 STORE_NAME              11 (_err)
+
+ 29          66 LOAD_CONST              19 (('data_url', 'Any', 'return', 'bytes'))
+             68 LOAD_CONST               8 (<code object decode at 0x000001EFB87CEF70, file "modmaker\tracer_png.py", line 29>)
+             70 MAKE_FUNCTION            4 (annotations)
+             72 STORE_NAME              12 (decode)
+
+ 42          74 LOAD_CONST              20 (('data', 'bytes', 'return', 'Dict[str, Any]'))
+             76 LOAD_CONST               9 (<code object check at 0x000001EFB8D94170, file "modmaker\tracer_png.py", line 42>)
+             78 MAKE_FUNCTION            4 (annotations)
+             80 STORE_NAME              13 (check)
+
+ 61          82 LOAD_CONST              21 ((None,))
+             84 LOAD_CONST              22 (('args', 'Dict[str, Any]', 'return', 'Dict[str, Any]'))
+             86 LOAD_CONST              10 (<code object add at 0x000001EFB8D0A460, file "modmaker\tracer_png.py", line 61>)
+             88 MAKE_FUNCTION            5 (defaults, annotations)
+             90 STORE_NAME              14 (add)
+
+ 86          92 LOAD_CONST              21 ((None,))
+             94 LOAD_CONST              22 (('args', 'Dict[str, Any]', 'return', 'Dict[str, Any]'))
+             96 LOAD_CONST              11 (<code object remove at 0x000001EFB8D8E030, file "modmaker\tracer_png.py", line 86>)
+             98 MAKE_FUNCTION            5 (defaults, annotations)
+            100 STORE_NAME              15 (remove)
+
+106         102 LOAD_CONST              21 ((None,))
+            104 LOAD_CONST              23 (('return', 'List[Dict[str, Any]]'))
+            106 LOAD_CONST              12 (<code object mine at 0x000001EFB87BB730, file "modmaker\tracer_png.py", line 106>)
+            108 MAKE_FUNCTION            5 (defaults, annotations)
+            110 STORE_NAME              16 (mine)
+
+112         112 LOAD_NAME               14 (add)
+            114 LOAD_NAME               15 (remove)
+            116 LOAD_CONST              13 (<code object <lambda> at 0x000001EFB8A82170, file "modmaker\tracer_png.py", line 112>)
+            118 MAKE_FUNCTION            0
+
+113         120 LOAD_CONST              14 (<code object <lambda> at 0x000001EFB8BAF9F0, file "modmaker\tracer_png.py", line 113>)
+            122 MAKE_FUNCTION            0
+
+112         124 LOAD_CONST              15 (('add', 'remove', 'list', 'check'))
+            126 BUILD_CONST_KEY_MAP      4
+            128 STORE_NAME              17 (OPS)
+
+116         130 LOAD_CONST              22 (('args', 'Dict[str, Any]', 'return', 'Dict[str, Any]'))
+            132 LOAD_CONST              16 (<code object _check_url at 0x000001EFB8BFCEA0, file "modmaker\tracer_png.py", line 116>)
+            134 MAKE_FUNCTION            4 (annotations)
+            136 STORE_NAME              18 (_check_url)
+
+123         138 LOAD_CONST              21 ((None,))
+            140 LOAD_CONST              24 (('op', 'Any', 'args', 'Optional[Dict[str, Any]]', 'return', 'Dict[str, Any]'))
+            142 LOAD_CONST              17 (<code object call at 0x000001EFB87794D0, file "modmaker\tracer_png.py", line 123>)
+            144 MAKE_FUNCTION            5 (defaults, annotations)
+            146 STORE_NAME              19 (call)
+            148 RETURN_CONST             3 (None)
+
+Disassembly of <code object _err at 0x000001EFB8C2A8D0, file "modmaker\tracer_png.py", line 25>:
+ 25           0 RESUME                   0
+
+ 26           2 LOAD_CONST               1 (False)
+              4 LOAD_FAST                0 (code)
+              6 LOAD_FAST                1 (text)
+              8 LOAD_CONST               2 (('ok', 'code', 'error'))
+             10 BUILD_CONST_KEY_MAP      3
+             12 RETURN_VALUE
+
+Disassembly of <code object decode at 0x000001EFB87CEF70, file "modmaker\tracer_png.py", line 29>:
+ 29           0 RESUME                   0
+
+ 31           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (data_url)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 STORE_FAST               1 (text)
+
+ 32          32 LOAD_FAST                1 (text)
+             34 LOAD_ATTR                3 (NULL|self + startswith)
+             54 LOAD_CONST               2 ('data:')
+             56 CALL                     1
+             64 POP_JUMP_IF_FALSE       36 (to 138)
+
+ 33          66 LOAD_FAST                1 (text)
+             68 LOAD_ATTR                5 (NULL|self + partition)
+             88 LOAD_CONST               3 (',')
+             90 CALL                     1
+             98 UNPACK_SEQUENCE          3
+            102 STORE_FAST               2 (head)
+            104 STORE_FAST               3 (_)
+            106 STORE_FAST               1 (text)
+
+ 34         108 LOAD_CONST               4 (';base64')
+            110 LOAD_FAST                2 (head)
+            112 CONTAINS_OP              1
+            114 POP_JUMP_IF_FALSE       11 (to 138)
+
+ 35         116 LOAD_GLOBAL              7 (NULL + ValueError)
+            126 LOAD_CONST               5 ('not base64')
+            128 CALL                     1
+            136 RAISE_VARARGS            1
+
+ 36     >>  138 NOP
+
+ 37         140 LOAD_GLOBAL              9 (NULL + base64)
+            150 LOAD_ATTR               10 (b64decode)
+            170 LOAD_FAST                1 (text)
+            172 LOAD_CONST               6 (True)
+            174 KW_NAMES                 7 (('validate',))
+            176 CALL                     2
+            184 RETURN_VALUE
+        >>  186 PUSH_EXC_INFO
+
+ 38         188 LOAD_GLOBAL             12 (Exception)
+            198 CHECK_EXC_MATCH
+            200 POP_JUMP_IF_FALSE       13 (to 228)
+            202 POP_TOP
+
+ 39         204 LOAD_GLOBAL              7 (NULL + ValueError)
+            214 LOAD_CONST               5 ('not base64')
+            216 CALL                     1
+            224 LOAD_CONST               8 (None)
+            226 RAISE_VARARGS            2
+
+ 38     >>  228 RERAISE                  0
+        >>  230 COPY                     3
+            232 POP_EXCEPT
+            234 RERAISE                  1
+ExceptionTable:
+  140 to 182 -> 186 [0]
+  186 to 228 -> 230 [1] lasti
+
+Disassembly of <code object check at 0x000001EFB8D94170, file "modmaker\tracer_png.py", line 42>:
+ 42           0 RESUME                   0
+
+ 44           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('tracer_textures',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (tracer_textures)
+             10 STORE_FAST               1 (tt)
+             12 POP_TOP
+
+ 45          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               3 (('pipeline',))
+             18 IMPORT_NAME              2 (modmaker.texlib)
+             20 IMPORT_FROM              3 (pipeline)
+             22 STORE_FAST               2 (pipeline)
+             24 POP_TOP
+
+ 46          26 LOAD_GLOBAL              9 (NULL + isinstance)
+             36 LOAD_FAST                0 (data)
+             38 LOAD_GLOBAL             10 (bytes)
+             48 LOAD_GLOBAL             12 (bytearray)
+             58 BUILD_TUPLE              2
+             60 CALL                     2
+             68 POP_JUMP_IF_FALSE        2 (to 74)
+             70 LOAD_FAST                0 (data)
+             72 POP_JUMP_IF_TRUE        12 (to 98)
+
+ 47     >>   74 LOAD_GLOBAL             15 (NULL + _err)
+             84 LOAD_CONST               4 ('bad_png')
+             86 LOAD_CONST               5 ('The file is empty.')
+             88 CALL                     2
+             96 RETURN_VALUE
+
+ 48     >>   98 LOAD_GLOBAL             17 (NULL + len)
+            108 LOAD_FAST                0 (data)
+            110 CALL                     1
+            118 LOAD_GLOBAL             18 (MAX_BYTES)
+            128 COMPARE_OP              68 (>)
+            132 POP_JUMP_IF_FALSE       12 (to 158)
+
+ 49         134 LOAD_GLOBAL             15 (NULL + _err)
+            144 LOAD_CONST               6 ('too_big')
+            146 LOAD_CONST               7 ('The PNG is over 1 MiB. Save it smaller (a tracer picture ends up 128 x 1024 pixels).')
+            148 CALL                     2
+            156 RETURN_VALUE
+
+ 50     >>  158 LOAD_FAST                2 (pipeline)
+            160 LOAD_ATTR               21 (NULL|self + auto_tracer_settings)
+            180 LOAD_GLOBAL             11 (NULL + bytes)
+            190 LOAD_FAST                0 (data)
+            192 CALL                     1
+            200 CALL                     1
+            208 STORE_FAST               3 (settings)
+
+ 51         210 NOP
+
+ 52         212 LOAD_FAST                1 (tt)
+            214 LOAD_ATTR               23 (NULL|self + format_png)
+            234 LOAD_GLOBAL             11 (NULL + bytes)
+            244 LOAD_FAST                0 (data)
+            246 CALL                     1
+            254 LOAD_FAST                3 (settings)
+            256 CALL                     2
+            264 STORE_FAST               4 (pic)
+
+ 57         266 LOAD_FAST                1 (tt)
+            268 LOAD_ATTR               31 (NULL|self + cell_png)
+            288 LOAD_FAST                4 (pic)
+            290 CALL                     1
+            298 STORE_FAST               6 (cell)
+
+ 58         300 LOAD_CONST              11 (True)
+            302 LOAD_FAST                3 (settings)
+            304 LOAD_CONST              12 ('data:image/png;base64,')
+            306 LOAD_GLOBAL             33 (NULL + base64)
+            316 LOAD_ATTR               34 (b64encode)
+            336 LOAD_FAST                6 (cell)
+            338 CALL                     1
+            346 LOAD_ATTR               37 (NULL|self + decode)
+            366 LOAD_CONST              13 ('ascii')
+            368 CALL                     1
+            376 BINARY_OP                0 (+)
+            380 LOAD_CONST              14 (('ok', 'settings', 'cell'))
+            382 BUILD_CONST_KEY_MAP      3
+            384 RETURN_VALUE
+        >>  386 PUSH_EXC_INFO
+
+ 53         388 LOAD_FAST                1 (tt)
+            390 LOAD_ATTR               24 (PictureError)
+            410 CHECK_EXC_MATCH
+            412 POP_JUMP_IF_FALSE       31 (to 476)
+            414 STORE_FAST               5 (exc)
+
+ 54         416 LOAD_GLOBAL             15 (NULL + _err)
+            426 LOAD_CONST               4 ('bad_png')
+            428 LOAD_GLOBAL             27 (NULL + str)
+            438 LOAD_FAST                5 (exc)
+            440 CALL                     1
+            448 CALL                     2
+            456 SWAP                     2
+            458 POP_EXCEPT
+            460 LOAD_CONST               8 (None)
+            462 STORE_FAST               5 (exc)
+            464 DELETE_FAST              5 (exc)
+            466 RETURN_VALUE
+        >>  468 LOAD_CONST               8 (None)
+            470 STORE_FAST               5 (exc)
+            472 DELETE_FAST              5 (exc)
+            474 RERAISE                  1
+
+ 55     >>  476 LOAD_GLOBAL             28 (FileNotFoundError)
+            486 CHECK_EXC_MATCH
+            488 POP_JUMP_IF_FALSE       15 (to 520)
+            490 POP_TOP
+
+ 56         492 LOAD_GLOBAL             15 (NULL + _err)
+            502 LOAD_CONST               9 ('no_tool')
+            504 LOAD_CONST              10 ('The tracer picture tool is missing. Repair the app install and try again.')
+            506 CALL                     2
+            514 SWAP                     2
+            516 POP_EXCEPT
+            518 RETURN_VALUE
+
+ 55     >>  520 RERAISE                  0
+        >>  522 COPY                     3
+            524 POP_EXCEPT
+            526 RERAISE                  1
+ExceptionTable:
+  212 to 264 -> 386 [0]
+  386 to 414 -> 522 [1] lasti
+  416 to 454 -> 468 [1] lasti
+  456 to 456 -> 522 [1] lasti
+  468 to 514 -> 522 [1] lasti
+  520 to 520 -> 522 [1] lasti
+
+Disassembly of <code object add at 0x000001EFB8D0A460, file "modmaker\tracer_png.py", line 61>:
+ 61           0 RESUME                   0
+
+ 63           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('tracer_textures',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (tracer_textures)
+             10 STORE_FAST               2 (tt)
+             12 POP_TOP
+
+ 64          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               3 (('sources',))
+             18 IMPORT_NAME              2 (modmaker.texlib)
+             20 IMPORT_FROM              3 (sources)
+             22 STORE_FAST               3 (sources)
+             24 POP_TOP
+
+ 65          26 NOP
+
+ 66          28 LOAD_GLOBAL              9 (NULL + decode)
+             38 LOAD_FAST                0 (args)
+             40 COPY                     1
+             42 POP_JUMP_IF_TRUE         2 (to 48)
+             44 POP_TOP
+             46 BUILD_MAP                0
+        >>   48 LOAD_ATTR               11 (NULL|self + get)
+             68 LOAD_CONST               4 ('dataUrl')
+             70 CALL                     1
+             78 CALL                     1
+             86 STORE_FAST               4 (data)
+
+ 69          88 LOAD_GLOBAL             17 (NULL + check)
+             98 LOAD_FAST                4 (data)
+            100 CALL                     1
+            108 STORE_FAST               5 (got)
+
+ 70         110 LOAD_FAST                5 (got)
+            112 LOAD_ATTR               11 (NULL|self + get)
+            132 LOAD_CONST               7 ('ok')
+            134 CALL                     1
+            142 POP_JUMP_IF_TRUE         2 (to 148)
+
+ 71         144 LOAD_FAST                5 (got)
+            146 RETURN_VALUE
+
+ 72     >>  148 LOAD_GLOBAL             19 (NULL + str)
+            158 LOAD_FAST                0 (args)
+            160 COPY                     1
+            162 POP_JUMP_IF_TRUE         2 (to 168)
+            164 POP_TOP
+            166 BUILD_MAP                0
+        >>  168 LOAD_ATTR               11 (NULL|self + get)
+            188 LOAD_CONST               8 ('name')
+            190 CALL                     1
+            198 COPY                     1
+            200 POP_JUMP_IF_TRUE         2 (to 206)
+            202 POP_TOP
+            204 LOAD_CONST               9 ('')
+        >>  206 CALL                     1
+            214 LOAD_ATTR               21 (NULL|self + strip)
+            234 CALL                     0
+            242 STORE_FAST               6 (name)
+
+ 73         244 LOAD_FAST                6 (name)
+            246 POP_JUMP_IF_FALSE       21 (to 290)
+            248 LOAD_FAST                6 (name)
+            250 LOAD_ATTR               23 (NULL|self + rsplit)
+            270 LOAD_CONST              10 ('.')
+            272 LOAD_CONST              11 (1)
+            274 CALL                     2
+            282 LOAD_CONST               1 (0)
+            284 BINARY_SUBSCR
+            288 JUMP_FORWARD             1 (to 292)
+        >>  290 LOAD_CONST              12 ('My tracer')
+        >>  292 LOAD_CONST              13 (None)
+            294 LOAD_CONST              14 (60)
+            296 BINARY_SLICE
+            298 COPY                     1
+            300 POP_JUMP_IF_TRUE         2 (to 306)
+            302 POP_TOP
+            304 LOAD_CONST              12 ('My tracer')
+        >>  306 STORE_FAST               7 (label)
+
+ 74         308 NOP
+
+ 75         310 LOAD_FAST                1 (user)
+            312 COPY                     1
+            314 POP_JUMP_IF_TRUE        16 (to 348)
+            316 POP_TOP
+            318 LOAD_FAST                3 (sources)
+            320 LOAD_ATTR               25 (NULL|self + UserLibrary)
+            340 CALL                     0
+        >>  348 STORE_FAST               8 (lib)
+
+ 76         350 LOAD_FAST                8 (lib)
+            352 LOAD_ATTR               27 (NULL|self + add)
+            372 LOAD_GLOBAL             28 (CATEGORY)
+            382 LOAD_GLOBAL             31 (NULL + bytes)
+            392 LOAD_FAST                4 (data)
+            394 CALL                     1
+            402 LOAD_FAST                7 (label)
+            404 CALL                     3
+            412 STORE_FAST               9 (entry)
+
+ 81         414 LOAD_FAST                1 (user)
+            416 POP_JUMP_IF_NOT_NONE    18 (to 454)
+
+ 82         418 LOAD_FAST                3 (sources)
+            420 LOAD_ATTR               43 (NULL|self + store)
+            440 LOAD_CONST              15 (True)
+            442 KW_NAMES                16 (('reload',))
+            444 CALL                     1
+            452 POP_TOP
+
+ 83     >>  454 LOAD_CONST              15 (True)
+            456 LOAD_FAST                9 (entry)
+            458 LOAD_CONST              17 ('id')
+            460 BINARY_SUBSCR
+            464 LOAD_FAST                2 (tt)
+            466 LOAD_ATTR               44 (PREFIX)
+            486 LOAD_FAST                9 (entry)
+            488 LOAD_CONST              17 ('id')
+            490 BINARY_SUBSCR
+            494 BINARY_OP                0 (+)
+            498 LOAD_FAST                9 (entry)
+            500 LOAD_CONST              18 ('label')
+            502 BINARY_SUBSCR
+            506 LOAD_FAST                5 (got)
+            508 LOAD_CONST              19 ('cell')
+            510 BINARY_SUBSCR
+            514 LOAD_CONST              20 (('ok', 'id', 'style', 'name', 'cell'))
+            516 BUILD_CONST_KEY_MAP      5
+            518 RETURN_VALUE
+        >>  520 PUSH_EXC_INFO
+
+ 67         522 LOAD_GLOBAL             12 (ValueError)
+            532 CHECK_EXC_MATCH
+            534 POP_JUMP_IF_FALSE       15 (to 566)
+            536 POP_TOP
+
+ 68         538 LOAD_GLOBAL             15 (NULL + _err)
+            548 LOAD_CONST               5 ('bad_png')
+            550 LOAD_CONST               6 ('The file could not be read. Save it as PNG and add it again.')
+            552 CALL                     2
+            560 SWAP                     2
+            562 POP_EXCEPT
+            564 RETURN_VALUE
+
+ 67     >>  566 RERAISE                  0
+        >>  568 COPY                     3
+            570 POP_EXCEPT
+            572 RERAISE                  1
+        >>  574 PUSH_EXC_INFO
+
+ 77         576 LOAD_FAST                3 (sources)
+            578 LOAD_ATTR               32 (SourceError)
+            598 CHECK_EXC_MATCH
+            600 POP_JUMP_IF_FALSE       42 (to 686)
+            602 STORE_FAST              10 (exc)
+
+ 78         604 LOAD_GLOBAL             15 (NULL + _err)
+            614 LOAD_FAST               10 (exc)
+            616 LOAD_ATTR               34 (code)
+            636 LOAD_FAST               10 (exc)
+            638 LOAD_ATTR               36 (message)
+            658 CALL                     2
+            666 SWAP                     2
+            668 POP_EXCEPT
+            670 LOAD_CONST              13 (None)
+            672 STORE_FAST              10 (exc)
+            674 DELETE_FAST             10 (exc)
+            676 RETURN_VALUE
+        >>  678 LOAD_CONST              13 (None)
+            680 STORE_FAST              10 (exc)
+            682 DELETE_FAST             10 (exc)
+            684 RERAISE                  1
+
+ 79     >>  686 LOAD_GLOBAL             38 (OSError)
+            696 CHECK_EXC_MATCH
+            698 POP_JUMP_IF_FALSE       33 (to 766)
+            700 STORE_FAST              10 (exc)
+
+ 80         702 LOAD_GLOBAL             15 (NULL + _err)
+            712 LOAD_FAST                3 (sources)
+            714 LOAD_ATTR               41 (NULL|self + not_saved)
+            734 LOAD_FAST               10 (exc)
+            736 CALL                     1
+            744 CALL_FUNCTION_EX         0
+            746 SWAP                     2
+            748 POP_EXCEPT
+            750 LOAD_CONST              13 (None)
+            752 STORE_FAST              10 (exc)
+            754 DELETE_FAST             10 (exc)
+            756 RETURN_VALUE
+        >>  758 LOAD_CONST              13 (None)
+            760 STORE_FAST              10 (exc)
+            762 DELETE_FAST             10 (exc)
+            764 RERAISE                  1
+
+ 79     >>  766 RERAISE                  0
+        >>  768 COPY                     3
+            770 POP_EXCEPT
+            772 RERAISE                  1
+ExceptionTable:
+  28 to 86 -> 520 [0]
+  310 to 412 -> 574 [0]
+  520 to 560 -> 568 [1] lasti
+  566 to 566 -> 568 [1] lasti
+  574 to 602 -> 768 [1] lasti
+  604 to 664 -> 678 [1] lasti
+  666 to 666 -> 768 [1] lasti
+  678 to 700 -> 768 [1] lasti
+  702 to 744 -> 758 [1] lasti
+  746 to 746 -> 768 [1] lasti
+  758 to 766 -> 768 [1] lasti
+
+Disassembly of <code object remove at 0x000001EFB8D8E030, file "modmaker\tracer_png.py", line 86>:
+ 86           0 RESUME                   0
+
+ 88           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('tracer_textures',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (tracer_textures)
+             10 STORE_FAST               2 (tt)
+             12 POP_TOP
+
+ 89          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               3 (('sources',))
+             18 IMPORT_NAME              2 (modmaker.texlib)
+             20 IMPORT_FROM              3 (sources)
+             22 STORE_FAST               3 (sources)
+             24 POP_TOP
+
+ 90          26 LOAD_GLOBAL              9 (NULL + str)
+             36 LOAD_FAST                0 (args)
+             38 COPY                     1
+             40 POP_JUMP_IF_TRUE         2 (to 46)
+             42 POP_TOP
+             44 BUILD_MAP                0
+        >>   46 LOAD_ATTR               11 (NULL|self + get)
+             66 LOAD_CONST               4 ('style')
+             68 CALL                     1
+             76 COPY                     1
+             78 POP_JUMP_IF_TRUE        25 (to 130)
+             80 POP_TOP
+             82 LOAD_FAST                0 (args)
+             84 COPY                     1
+             86 POP_JUMP_IF_TRUE         2 (to 92)
+             88 POP_TOP
+             90 BUILD_MAP                0
+        >>   92 LOAD_ATTR               11 (NULL|self + get)
+            112 LOAD_CONST               5 ('id')
+            114 CALL                     1
+            122 COPY                     1
+            124 POP_JUMP_IF_TRUE         2 (to 130)
+            126 POP_TOP
+            128 LOAD_CONST               6 ('')
+        >>  130 CALL                     1
+            138 STORE_FAST               4 (raw)
+
+ 91         140 LOAD_FAST                2 (tt)
+            142 LOAD_ATTR               13 (NULL|self + tex_id)
+            162 LOAD_FAST                4 (raw)
+            164 CALL                     1
+            172 COPY                     1
+            174 POP_JUMP_IF_TRUE         2 (to 180)
+            176 POP_TOP
+            178 LOAD_FAST                4 (raw)
+        >>  180 STORE_FAST               5 (tid)
+
+ 92         182 LOAD_FAST                5 (tid)
+            184 LOAD_ATTR               15 (NULL|self + startswith)
+            204 LOAD_CONST               7 ('my-')
+            206 CALL                     1
+            214 POP_JUMP_IF_FALSE       27 (to 270)
+            216 LOAD_FAST                2 (tt)
+            218 LOAD_ATTR               16 (ID_RE)
+            238 LOAD_ATTR               19 (NULL|self + match)
+            258 LOAD_FAST                5 (tid)
+            260 CALL                     1
+            268 POP_JUMP_IF_TRUE        12 (to 294)
+
+ 93     >>  270 LOAD_GLOBAL             21 (NULL + _err)
+            280 LOAD_CONST               8 ('not_mine')
+            282 LOAD_CONST               9 ('Only your own PNG tracers can be removed.')
+            284 CALL                     2
+            292 RETURN_VALUE
+
+ 94     >>  294 LOAD_FAST                1 (user)
+            296 COPY                     1
+            298 POP_JUMP_IF_TRUE        16 (to 332)
+            300 POP_TOP
+            302 LOAD_FAST                3 (sources)
+            304 LOAD_ATTR               23 (NULL|self + UserLibrary)
+            324 CALL                     0
+        >>  332 STORE_FAST               6 (lib)
+
+ 95         334 NOP
+
+ 96         336 LOAD_FAST                6 (lib)
+            338 LOAD_ATTR               25 (NULL|self + remove)
+            358 LOAD_GLOBAL             26 (CATEGORY)
+            368 LOAD_FAST                5 (tid)
+            370 CALL                     2
+            378 STORE_FAST               7 (gone)
+
+101         380 LOAD_FAST                1 (user)
+            382 POP_JUMP_IF_NOT_NONE    18 (to 420)
+
+102         384 LOAD_FAST                3 (sources)
+            386 LOAD_ATTR               39 (NULL|self + store)
+            406 LOAD_CONST              11 (True)
+            408 KW_NAMES                12 (('reload',))
+            410 CALL                     1
+            418 POP_TOP
+
+103     >>  420 LOAD_CONST              11 (True)
+            422 LOAD_GLOBAL             41 (NULL + bool)
+            432 LOAD_FAST                7 (gone)
+            434 CALL                     1
+            442 LOAD_CONST              13 (('ok', 'removed'))
+            444 BUILD_CONST_KEY_MAP      2
+            446 RETURN_VALUE
+        >>  448 PUSH_EXC_INFO
+
+ 97         450 LOAD_FAST                3 (sources)
+            452 LOAD_ATTR               28 (SourceError)
+            472 CHECK_EXC_MATCH
+            474 POP_JUMP_IF_FALSE       42 (to 560)
+            476 STORE_FAST               8 (exc)
+
+ 98         478 LOAD_GLOBAL             21 (NULL + _err)
+            488 LOAD_FAST                8 (exc)
+            490 LOAD_ATTR               30 (code)
+            510 LOAD_FAST                8 (exc)
+            512 LOAD_ATTR               32 (message)
+            532 CALL                     2
+            540 SWAP                     2
+            542 POP_EXCEPT
+            544 LOAD_CONST              10 (None)
+            546 STORE_FAST               8 (exc)
+            548 DELETE_FAST              8 (exc)
+            550 RETURN_VALUE
+        >>  552 LOAD_CONST              10 (None)
+            554 STORE_FAST               8 (exc)
+            556 DELETE_FAST              8 (exc)
+            558 RERAISE                  1
+
+ 99     >>  560 LOAD_GLOBAL             34 (OSError)
+            570 CHECK_EXC_MATCH
+            572 POP_JUMP_IF_FALSE       33 (to 640)
+            574 STORE_FAST               8 (exc)
+
+100         576 LOAD_GLOBAL             21 (NULL + _err)
+            586 LOAD_FAST                3 (sources)
+            588 LOAD_ATTR               37 (NULL|self + not_saved)
+            608 LOAD_FAST                8 (exc)
+            610 CALL                     1
+            618 CALL_FUNCTION_EX         0
+            620 SWAP                     2
+            622 POP_EXCEPT
+            624 LOAD_CONST              10 (None)
+            626 STORE_FAST               8 (exc)
+            628 DELETE_FAST              8 (exc)
+            630 RETURN_VALUE
+        >>  632 LOAD_CONST              10 (None)
+            634 STORE_FAST               8 (exc)
+            636 DELETE_FAST              8 (exc)
+            638 RERAISE                  1
+
+ 99     >>  640 RERAISE                  0
+        >>  642 COPY                     3
+            644 POP_EXCEPT
+            646 RERAISE                  1
+ExceptionTable:
+  336 to 378 -> 448 [0]
+  448 to 476 -> 642 [1] lasti
+  478 to 538 -> 552 [1] lasti
+  540 to 540 -> 642 [1] lasti
+  552 to 574 -> 642 [1] lasti
+  576 to 618 -> 632 [1] lasti
+  620 to 620 -> 642 [1] lasti
+  632 to 640 -> 642 [1] lasti
+
+Disassembly of <code object mine at 0x000001EFB87BB730, file "modmaker\tracer_png.py", line 106>:
+106           0 RESUME                   0
+
+108           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('tracer_bridge',))
+              6 IMPORT_NAME              0 (modmaker.texlib)
+              8 IMPORT_FROM              1 (tracer_bridge)
+             10 STORE_FAST               1 (tracer_bridge)
+             12 POP_TOP
+
+109          14 LOAD_FAST                1 (tracer_bridge)
+             16 LOAD_ATTR                5 (NULL|self + page_rows)
+             36 LOAD_FAST                0 (store)
+             38 CALL                     1
+             46 GET_ITER
+             48 LOAD_FAST_AND_CLEAR      2 (r)
+             50 SWAP                     2
+             52 BUILD_LIST               0
+             54 SWAP                     2
+        >>   56 FOR_ITER                22 (to 104)
+             60 STORE_FAST               2 (r)
+             62 LOAD_FAST                2 (r)
+             64 LOAD_ATTR                7 (NULL|self + get)
+             84 LOAD_CONST               3 ('mine')
+             86 CALL                     1
+             94 POP_JUMP_IF_TRUE         1 (to 98)
+             96 JUMP_BACKWARD           21 (to 56)
+        >>   98 LOAD_FAST                2 (r)
+            100 LIST_APPEND              2
+            102 JUMP_BACKWARD           24 (to 56)
+        >>  104 END_FOR
+            106 SWAP                     2
+            108 STORE_FAST               2 (r)
+            110 RETURN_VALUE
+        >>  112 SWAP                     2
+            114 POP_TOP
+            116 SWAP                     2
+            118 STORE_FAST               2 (r)
+            120 RERAISE                  0
+ExceptionTable:
+  52 to 94 -> 112 [2]
+  98 to 104 -> 112 [2]
+
+Disassembly of <code object <lambda> at 0x000001EFB8A82170, file "modmaker\tracer_png.py", line 112>:
+112           0 RESUME                   0
+              2 LOAD_CONST               1 (True)
+              4 LOAD_GLOBAL              1 (NULL + mine)
+             14 CALL                     0
+             22 LOAD_CONST               2 (('ok', 'tracers'))
+             24 BUILD_CONST_KEY_MAP      2
+             26 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8BAF9F0, file "modmaker\tracer_png.py", line 113>:
+113           0 RESUME                   0
+              2 LOAD_GLOBAL              1 (NULL + _check_url)
+             12 LOAD_FAST                0 (a)
+             14 CALL                     1
+             22 RETURN_VALUE
+
+Disassembly of <code object _check_url at 0x000001EFB8BFCEA0, file "modmaker\tracer_png.py", line 116>:
+116           0 RESUME                   0
+
+117           2 NOP
+
+118           4 LOAD_GLOBAL              1 (NULL + check)
+             14 LOAD_GLOBAL              3 (NULL + decode)
+             24 LOAD_FAST                0 (args)
+             26 COPY                     1
+             28 POP_JUMP_IF_TRUE         2 (to 34)
+             30 POP_TOP
+             32 BUILD_MAP                0
+        >>   34 LOAD_ATTR                5 (NULL|self + get)
+             54 LOAD_CONST               1 ('dataUrl')
+             56 CALL                     1
+             64 CALL                     1
+             72 CALL                     1
+             80 RETURN_VALUE
+        >>   82 PUSH_EXC_INFO
+
+119          84 LOAD_GLOBAL              6 (ValueError)
+             94 CHECK_EXC_MATCH
+             96 POP_JUMP_IF_FALSE       15 (to 128)
+             98 POP_TOP
+
+120         100 LOAD_GLOBAL              9 (NULL + _err)
+            110 LOAD_CONST               2 ('bad_png')
+            112 LOAD_CONST               3 ('The file could not be read. Save it as PNG and add it again.')
+            114 CALL                     2
+            122 SWAP                     2
+            124 POP_EXCEPT
+            126 RETURN_VALUE
+
+119     >>  128 RERAISE                  0
+        >>  130 COPY                     3
+            132 POP_EXCEPT
+            134 RERAISE                  1
+ExceptionTable:
+  4 to 78 -> 82 [0]
+  82 to 122 -> 130 [1] lasti
+  128 to 128 -> 130 [1] lasti
+
+Disassembly of <code object call at 0x000001EFB87794D0, file "modmaker\tracer_png.py", line 123>:
+123           0 RESUME                   0
+
+124           2 LOAD_GLOBAL              0 (OPS)
+             12 LOAD_ATTR                3 (NULL|self + get)
+             32 LOAD_GLOBAL              5 (NULL + str)
+             42 LOAD_FAST                0 (op)
+             44 COPY                     1
+             46 POP_JUMP_IF_TRUE         2 (to 52)
+             48 POP_TOP
+             50 LOAD_CONST               1 ('')
+        >>   52 CALL                     1
+             60 CALL                     1
+             68 STORE_FAST               2 (fn)
+
+125          70 LOAD_FAST                2 (fn)
+             72 POP_JUMP_IF_NOT_NONE    16 (to 106)
+
+126          74 LOAD_GLOBAL              7 (NULL + _err)
+             84 LOAD_CONST               2 ('bad_op')
+             86 LOAD_CONST               3 ('Unknown PNG tracer request ')
+             88 LOAD_FAST                0 (op)
+             90 FORMAT_VALUE             0
+             92 LOAD_CONST               4 ('.')
+             94 BUILD_STRING             3
+             96 CALL                     2
+            104 RETURN_VALUE
+
+127     >>  106 NOP
+
+128         108 PUSH_NULL
+            110 LOAD_FAST                2 (fn)
+            112 LOAD_GLOBAL              9 (NULL + isinstance)
+            122 LOAD_FAST                1 (args)
+            124 LOAD_GLOBAL             10 (dict)
+            134 CALL                     2
+            142 POP_JUMP_IF_FALSE        6 (to 156)
+            144 LOAD_FAST                1 (args)
+            146 CALL                     1
+            154 RETURN_VALUE
+        >>  156 BUILD_MAP                0
+            158 CALL                     1
+            166 RETURN_VALUE
+        >>  168 PUSH_EXC_INFO
+
+129         170 LOAD_GLOBAL             12 (Exception)
+            180 CHECK_EXC_MATCH
+            182 POP_JUMP_IF_FALSE       45 (to 274)
+            184 STORE_FAST               3 (exc)
+
+130         186 LOAD_GLOBAL              7 (NULL + _err)
+            196 LOAD_CONST               5 ('failed')
+            198 LOAD_CONST               6 ('The PNG tracer could not be saved (')
+            200 LOAD_GLOBAL             15 (NULL + type)
+            210 LOAD_FAST                3 (exc)
+            212 CALL                     1
+            220 LOAD_ATTR               16 (__name__)
+            240 FORMAT_VALUE             0
+            242 LOAD_CONST               7 ('). Try again.')
+            244 BUILD_STRING             3
+            246 CALL                     2
+            254 SWAP                     2
+            256 POP_EXCEPT
+            258 LOAD_CONST               0 (None)
+            260 STORE_FAST               3 (exc)
+            262 DELETE_FAST              3 (exc)
+            264 RETURN_VALUE
+        >>  266 LOAD_CONST               0 (None)
+            268 STORE_FAST               3 (exc)
+            270 DELETE_FAST              3 (exc)
+            272 RERAISE                  1
+
+129     >>  274 RERAISE                  0
+        >>  276 COPY                     3
+            278 POP_EXCEPT
+            280 RERAISE                  1
+ExceptionTable:
+  108 to 152 -> 168 [0]
+  156 to 164 -> 168 [0]
+  168 to 184 -> 276 [1] lasti
+  186 to 252 -> 266 [1] lasti
+  254 to 254 -> 276 [1] lasti
+  266 to 274 -> 276 [1] lasti
+
+======================================================================
+NESTED: _err
+======================================================================
+ 25           0 RESUME                   0
+
+ 26           2 LOAD_CONST               1 (False)
+              4 LOAD_FAST                0 (code)
+              6 LOAD_FAST                1 (text)
+              8 LOAD_CONST               2 (('ok', 'code', 'error'))
+             10 BUILD_CONST_KEY_MAP      3
+             12 RETURN_VALUE
+
+======================================================================
+NESTED: decode
+======================================================================
+ 29           0 RESUME                   0
+
+ 31           2 LOAD_GLOBAL              1 (NULL + str)
+             12 LOAD_FAST                0 (data_url)
+             14 COPY                     1
+             16 POP_JUMP_IF_TRUE         2 (to 22)
+             18 POP_TOP
+             20 LOAD_CONST               1 ('')
+        >>   22 CALL                     1
+             30 STORE_FAST               1 (text)
+
+ 32          32 LOAD_FAST                1 (text)
+             34 LOAD_ATTR                3 (NULL|self + startswith)
+             54 LOAD_CONST               2 ('data:')
+             56 CALL                     1
+             64 POP_JUMP_IF_FALSE       36 (to 138)
+
+ 33          66 LOAD_FAST                1 (text)
+             68 LOAD_ATTR                5 (NULL|self + partition)
+             88 LOAD_CONST               3 (',')
+             90 CALL                     1
+             98 UNPACK_SEQUENCE          3
+            102 STORE_FAST               2 (head)
+            104 STORE_FAST               3 (_)
+            106 STORE_FAST               1 (text)
+
+ 34         108 LOAD_CONST               4 (';base64')
+            110 LOAD_FAST                2 (head)
+            112 CONTAINS_OP              1
+            114 POP_JUMP_IF_FALSE       11 (to 138)
+
+ 35         116 LOAD_GLOBAL              7 (NULL + ValueError)
+            126 LOAD_CONST               5 ('not base64')
+            128 CALL                     1
+            136 RAISE_VARARGS            1
+
+ 36     >>  138 NOP
+
+ 37         140 LOAD_GLOBAL              9 (NULL + base64)
+            150 LOAD_ATTR               10 (b64decode)
+            170 LOAD_FAST                1 (text)
+            172 LOAD_CONST               6 (True)
+            174 KW_NAMES                 7 (('validate',))
+            176 CALL                     2
+            184 RETURN_VALUE
+        >>  186 PUSH_EXC_INFO
+
+ 38         188 LOAD_GLOBAL             12 (Exception)
+            198 CHECK_EXC_MATCH
+            200 POP_JUMP_IF_FALSE       13 (to 228)
+            202 POP_TOP
+
+ 39         204 LOAD_GLOBAL              7 (NULL + ValueError)
+            214 LOAD_CONST               5 ('not base64')
+            216 CALL                     1
+            224 LOAD_CONST               8 (None)
+            226 RAISE_VARARGS            2
+
+ 38     >>  228 RERAISE                  0
+        >>  230 COPY                     3
+            232 POP_EXCEPT
+            234 RERAISE                  1
+ExceptionTable:
+  140 to 182 -> 186 [0]
+  186 to 228 -> 230 [1] lasti
+
+======================================================================
+NESTED: check
+======================================================================
+ 42           0 RESUME                   0
+
+ 44           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('tracer_textures',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (tracer_textures)
+             10 STORE_FAST               1 (tt)
+             12 POP_TOP
+
+ 45          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               3 (('pipeline',))
+             18 IMPORT_NAME              2 (modmaker.texlib)
+             20 IMPORT_FROM              3 (pipeline)
+             22 STORE_FAST               2 (pipeline)
+             24 POP_TOP
+
+ 46          26 LOAD_GLOBAL              9 (NULL + isinstance)
+             36 LOAD_FAST                0 (data)
+             38 LOAD_GLOBAL             10 (bytes)
+             48 LOAD_GLOBAL             12 (bytearray)
+             58 BUILD_TUPLE              2
+             60 CALL                     2
+             68 POP_JUMP_IF_FALSE        2 (to 74)
+             70 LOAD_FAST                0 (data)
+             72 POP_JUMP_IF_TRUE        12 (to 98)
+
+ 47     >>   74 LOAD_GLOBAL             15 (NULL + _err)
+             84 LOAD_CONST               4 ('bad_png')
+             86 LOAD_CONST               5 ('The file is empty.')
+             88 CALL                     2
+             96 RETURN_VALUE
+
+ 48     >>   98 LOAD_GLOBAL             17 (NULL + len)
+            108 LOAD_FAST                0 (data)
+            110 CALL                     1
+            118 LOAD_GLOBAL             18 (MAX_BYTES)
+            128 COMPARE_OP              68 (>)
+            132 POP_JUMP_IF_FALSE       12 (to 158)
+
+ 49         134 LOAD_GLOBAL             15 (NULL + _err)
+            144 LOAD_CONST               6 ('too_big')
+            146 LOAD_CONST               7 ('The PNG is over 1 MiB. Save it smaller (a tracer picture ends up 128 x 1024 pixels).')
+            148 CALL                     2
+            156 RETURN_VALUE
+
+ 50     >>  158 LOAD_FAST                2 (pipeline)
+            160 LOAD_ATTR               21 (NULL|self + auto_tracer_settings)
+            180 LOAD_GLOBAL             11 (NULL + bytes)
+            190 LOAD_FAST                0 (data)
+            192 CALL                     1
+            200 CALL                     1
+            208 STORE_FAST               3 (settings)
+
+ 51         210 NOP
+
+ 52         212 LOAD_FAST                1 (tt)
+            214 LOAD_ATTR               23 (NULL|self + format_png)
+            234 LOAD_GLOBAL             11 (NULL + bytes)
+            244 LOAD_FAST                0 (data)
+            246 CALL                     1
+            254 LOAD_FAST                3 (settings)
+            256 CALL                     2
+            264 STORE_FAST               4 (pic)
+
+ 57         266 LOAD_FAST                1 (tt)
+            268 LOAD_ATTR               31 (NULL|self + cell_png)
+            288 LOAD_FAST                4 (pic)
+            290 CALL                     1
+            298 STORE_FAST               6 (cell)
+
+ 58         300 LOAD_CONST              11 (True)
+            302 LOAD_FAST                3 (settings)
+            304 LOAD_CONST              12 ('data:image/png;base64,')
+            306 LOAD_GLOBAL             33 (NULL + base64)
+            316 LOAD_ATTR               34 (b64encode)
+            336 LOAD_FAST                6 (cell)
+            338 CALL                     1
+            346 LOAD_ATTR               37 (NULL|self + decode)
+            366 LOAD_CONST              13 ('ascii')
+            368 CALL                     1
+            376 BINARY_OP                0 (+)
+            380 LOAD_CONST              14 (('ok', 'settings', 'cell'))
+            382 BUILD_CONST_KEY_MAP      3
+            384 RETURN_VALUE
+        >>  386 PUSH_EXC_INFO
+
+ 53         388 LOAD_FAST                1 (tt)
+            390 LOAD_ATTR               24 (PictureError)
+            410 CHECK_EXC_MATCH
+            412 POP_JUMP_IF_FALSE       31 (to 476)
+            414 STORE_FAST               5 (exc)
+
+ 54         416 LOAD_GLOBAL             15 (NULL + _err)
+            426 LOAD_CONST               4 ('bad_png')
+            428 LOAD_GLOBAL             27 (NULL + str)
+            438 LOAD_FAST                5 (exc)
+            440 CALL                     1
+            448 CALL                     2
+            456 SWAP                     2
+            458 POP_EXCEPT
+            460 LOAD_CONST               8 (None)
+            462 STORE_FAST               5 (exc)
+            464 DELETE_FAST              5 (exc)
+            466 RETURN_VALUE
+        >>  468 LOAD_CONST               8 (None)
+            470 STORE_FAST               5 (exc)
+            472 DELETE_FAST              5 (exc)
+            474 RERAISE                  1
+
+ 55     >>  476 LOAD_GLOBAL             28 (FileNotFoundError)
+            486 CHECK_EXC_MATCH
+            488 POP_JUMP_IF_FALSE       15 (to 520)
+            490 POP_TOP
+
+ 56         492 LOAD_GLOBAL             15 (NULL + _err)
+            502 LOAD_CONST               9 ('no_tool')
+            504 LOAD_CONST              10 ('The tracer picture tool is missing. Repair the app install and try again.')
+            506 CALL                     2
+            514 SWAP                     2
+            516 POP_EXCEPT
+            518 RETURN_VALUE
+
+ 55     >>  520 RERAISE                  0
+        >>  522 COPY                     3
+            524 POP_EXCEPT
+            526 RERAISE                  1
+ExceptionTable:
+  212 to 264 -> 386 [0]
+  386 to 414 -> 522 [1] lasti
+  416 to 454 -> 468 [1] lasti
+  456 to 456 -> 522 [1] lasti
+  468 to 514 -> 522 [1] lasti
+  520 to 520 -> 522 [1] lasti
+
+======================================================================
+NESTED: add
+======================================================================
+ 61           0 RESUME                   0
+
+ 63           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('tracer_textures',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (tracer_textures)
+             10 STORE_FAST               2 (tt)
+             12 POP_TOP
+
+ 64          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               3 (('sources',))
+             18 IMPORT_NAME              2 (modmaker.texlib)
+             20 IMPORT_FROM              3 (sources)
+             22 STORE_FAST               3 (sources)
+             24 POP_TOP
+
+ 65          26 NOP
+
+ 66          28 LOAD_GLOBAL              9 (NULL + decode)
+             38 LOAD_FAST                0 (args)
+             40 COPY                     1
+             42 POP_JUMP_IF_TRUE         2 (to 48)
+             44 POP_TOP
+             46 BUILD_MAP                0
+        >>   48 LOAD_ATTR               11 (NULL|self + get)
+             68 LOAD_CONST               4 ('dataUrl')
+             70 CALL                     1
+             78 CALL                     1
+             86 STORE_FAST               4 (data)
+
+ 69          88 LOAD_GLOBAL             17 (NULL + check)
+             98 LOAD_FAST                4 (data)
+            100 CALL                     1
+            108 STORE_FAST               5 (got)
+
+ 70         110 LOAD_FAST                5 (got)
+            112 LOAD_ATTR               11 (NULL|self + get)
+            132 LOAD_CONST               7 ('ok')
+            134 CALL                     1
+            142 POP_JUMP_IF_TRUE         2 (to 148)
+
+ 71         144 LOAD_FAST                5 (got)
+            146 RETURN_VALUE
+
+ 72     >>  148 LOAD_GLOBAL             19 (NULL + str)
+            158 LOAD_FAST                0 (args)
+            160 COPY                     1
+            162 POP_JUMP_IF_TRUE         2 (to 168)
+            164 POP_TOP
+            166 BUILD_MAP                0
+        >>  168 LOAD_ATTR               11 (NULL|self + get)
+            188 LOAD_CONST               8 ('name')
+            190 CALL                     1
+            198 COPY                     1
+            200 POP_JUMP_IF_TRUE         2 (to 206)
+            202 POP_TOP
+            204 LOAD_CONST               9 ('')
+        >>  206 CALL                     1
+            214 LOAD_ATTR               21 (NULL|self + strip)
+            234 CALL                     0
+            242 STORE_FAST               6 (name)
+
+ 73         244 LOAD_FAST                6 (name)
+            246 POP_JUMP_IF_FALSE       21 (to 290)
+            248 LOAD_FAST                6 (name)
+            250 LOAD_ATTR               23 (NULL|self + rsplit)
+            270 LOAD_CONST              10 ('.')
+            272 LOAD_CONST              11 (1)
+            274 CALL                     2
+            282 LOAD_CONST               1 (0)
+            284 BINARY_SUBSCR
+            288 JUMP_FORWARD             1 (to 292)
+        >>  290 LOAD_CONST              12 ('My tracer')
+        >>  292 LOAD_CONST              13 (None)
+            294 LOAD_CONST              14 (60)
+            296 BINARY_SLICE
+            298 COPY                     1
+            300 POP_JUMP_IF_TRUE         2 (to 306)
+            302 POP_TOP
+            304 LOAD_CONST              12 ('My tracer')
+        >>  306 STORE_FAST               7 (label)
+
+ 74         308 NOP
+
+ 75         310 LOAD_FAST                1 (user)
+            312 COPY                     1
+            314 POP_JUMP_IF_TRUE        16 (to 348)
+            316 POP_TOP
+            318 LOAD_FAST                3 (sources)
+            320 LOAD_ATTR               25 (NULL|self + UserLibrary)
+            340 CALL                     0
+        >>  348 STORE_FAST               8 (lib)
+
+ 76         350 LOAD_FAST                8 (lib)
+            352 LOAD_ATTR               27 (NULL|self + add)
+            372 LOAD_GLOBAL             28 (CATEGORY)
+            382 LOAD_GLOBAL             31 (NULL + bytes)
+            392 LOAD_FAST                4 (data)
+            394 CALL                     1
+            402 LOAD_FAST                7 (label)
+            404 CALL                     3
+            412 STORE_FAST               9 (entry)
+
+ 81         414 LOAD_FAST                1 (user)
+            416 POP_JUMP_IF_NOT_NONE    18 (to 454)
+
+ 82         418 LOAD_FAST                3 (sources)
+            420 LOAD_ATTR               43 (NULL|self + store)
+            440 LOAD_CONST              15 (True)
+            442 KW_NAMES                16 (('reload',))
+            444 CALL                     1
+            452 POP_TOP
+
+ 83     >>  454 LOAD_CONST              15 (True)
+            456 LOAD_FAST                9 (entry)
+            458 LOAD_CONST              17 ('id')
+            460 BINARY_SUBSCR
+            464 LOAD_FAST                2 (tt)
+            466 LOAD_ATTR               44 (PREFIX)
+            486 LOAD_FAST                9 (entry)
+            488 LOAD_CONST              17 ('id')
+            490 BINARY_SUBSCR
+            494 BINARY_OP                0 (+)
+            498 LOAD_FAST                9 (entry)
+            500 LOAD_CONST              18 ('label')
+            502 BINARY_SUBSCR
+            506 LOAD_FAST                5 (got)
+            508 LOAD_CONST              19 ('cell')
+            510 BINARY_SUBSCR
+            514 LOAD_CONST              20 (('ok', 'id', 'style', 'name', 'cell'))
+            516 BUILD_CONST_KEY_MAP      5
+            518 RETURN_VALUE
+        >>  520 PUSH_EXC_INFO
+
+ 67         522 LOAD_GLOBAL             12 (ValueError)
+            532 CHECK_EXC_MATCH
+            534 POP_JUMP_IF_FALSE       15 (to 566)
+            536 POP_TOP
+
+ 68         538 LOAD_GLOBAL             15 (NULL + _err)
+            548 LOAD_CONST               5 ('bad_png')
+            550 LOAD_CONST               6 ('The file could not be read. Save it as PNG and add it again.')
+            552 CALL                     2
+            560 SWAP                     2
+            562 POP_EXCEPT
+            564 RETURN_VALUE
+
+ 67     >>  566 RERAISE                  0
+        >>  568 COPY                     3
+            570 POP_EXCEPT
+            572 RERAISE                  1
+        >>  574 PUSH_EXC_INFO
+
+ 77         576 LOAD_FAST                3 (sources)
+            578 LOAD_ATTR               32 (SourceError)
+            598 CHECK_EXC_MATCH
+            600 POP_JUMP_IF_FALSE       42 (to 686)
+            602 STORE_FAST              10 (exc)
+
+ 78         604 LOAD_GLOBAL             15 (NULL + _err)
+            614 LOAD_FAST               10 (exc)
+            616 LOAD_ATTR               34 (code)
+            636 LOAD_FAST               10 (exc)
+            638 LOAD_ATTR               36 (message)
+            658 CALL                     2
+            666 SWAP                     2
+            668 POP_EXCEPT
+            670 LOAD_CONST              13 (None)
+            672 STORE_FAST              10 (exc)
+            674 DELETE_FAST             10 (exc)
+            676 RETURN_VALUE
+        >>  678 LOAD_CONST              13 (None)
+            680 STORE_FAST              10 (exc)
+            682 DELETE_FAST             10 (exc)
+            684 RERAISE                  1
+
+ 79     >>  686 LOAD_GLOBAL             38 (OSError)
+            696 CHECK_EXC_MATCH
+            698 POP_JUMP_IF_FALSE       33 (to 766)
+            700 STORE_FAST              10 (exc)
+
+ 80         702 LOAD_GLOBAL             15 (NULL + _err)
+            712 LOAD_FAST                3 (sources)
+            714 LOAD_ATTR               41 (NULL|self + not_saved)
+            734 LOAD_FAST               10 (exc)
+            736 CALL                     1
+            744 CALL_FUNCTION_EX         0
+            746 SWAP                     2
+            748 POP_EXCEPT
+            750 LOAD_CONST              13 (None)
+            752 STORE_FAST              10 (exc)
+            754 DELETE_FAST             10 (exc)
+            756 RETURN_VALUE
+        >>  758 LOAD_CONST              13 (None)
+            760 STORE_FAST              10 (exc)
+            762 DELETE_FAST             10 (exc)
+            764 RERAISE                  1
+
+ 79     >>  766 RERAISE                  0
+        >>  768 COPY                     3
+            770 POP_EXCEPT
+            772 RERAISE                  1
+ExceptionTable:
+  28 to 86 -> 520 [0]
+  310 to 412 -> 574 [0]
+  520 to 560 -> 568 [1] lasti
+  566 to 566 -> 568 [1] lasti
+  574 to 602 -> 768 [1] lasti
+  604 to 664 -> 678 [1] lasti
+  666 to 666 -> 768 [1] lasti
+  678 to 700 -> 768 [1] lasti
+  702 to 744 -> 758 [1] lasti
+  746 to 746 -> 768 [1] lasti
+  758 to 766 -> 768 [1] lasti
+
+======================================================================
+NESTED: remove
+======================================================================
+ 86           0 RESUME                   0
+
+ 88           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('tracer_textures',))
+              6 IMPORT_NAME              0 (modmaker)
+              8 IMPORT_FROM              1 (tracer_textures)
+             10 STORE_FAST               2 (tt)
+             12 POP_TOP
+
+ 89          14 LOAD_CONST               1 (0)
+             16 LOAD_CONST               3 (('sources',))
+             18 IMPORT_NAME              2 (modmaker.texlib)
+             20 IMPORT_FROM              3 (sources)
+             22 STORE_FAST               3 (sources)
+             24 POP_TOP
+
+ 90          26 LOAD_GLOBAL              9 (NULL + str)
+             36 LOAD_FAST                0 (args)
+             38 COPY                     1
+             40 POP_JUMP_IF_TRUE         2 (to 46)
+             42 POP_TOP
+             44 BUILD_MAP                0
+        >>   46 LOAD_ATTR               11 (NULL|self + get)
+             66 LOAD_CONST               4 ('style')
+             68 CALL                     1
+             76 COPY                     1
+             78 POP_JUMP_IF_TRUE        25 (to 130)
+             80 POP_TOP
+             82 LOAD_FAST                0 (args)
+             84 COPY                     1
+             86 POP_JUMP_IF_TRUE         2 (to 92)
+             88 POP_TOP
+             90 BUILD_MAP                0
+        >>   92 LOAD_ATTR               11 (NULL|self + get)
+            112 LOAD_CONST               5 ('id')
+            114 CALL                     1
+            122 COPY                     1
+            124 POP_JUMP_IF_TRUE         2 (to 130)
+            126 POP_TOP
+            128 LOAD_CONST               6 ('')
+        >>  130 CALL                     1
+            138 STORE_FAST               4 (raw)
+
+ 91         140 LOAD_FAST                2 (tt)
+            142 LOAD_ATTR               13 (NULL|self + tex_id)
+            162 LOAD_FAST                4 (raw)
+            164 CALL                     1
+            172 COPY                     1
+            174 POP_JUMP_IF_TRUE         2 (to 180)
+            176 POP_TOP
+            178 LOAD_FAST                4 (raw)
+        >>  180 STORE_FAST               5 (tid)
+
+ 92         182 LOAD_FAST                5 (tid)
+            184 LOAD_ATTR               15 (NULL|self + startswith)
+            204 LOAD_CONST               7 ('my-')
+            206 CALL                     1
+            214 POP_JUMP_IF_FALSE       27 (to 270)
+            216 LOAD_FAST                2 (tt)
+            218 LOAD_ATTR               16 (ID_RE)
+            238 LOAD_ATTR               19 (NULL|self + match)
+            258 LOAD_FAST                5 (tid)
+            260 CALL                     1
+            268 POP_JUMP_IF_TRUE        12 (to 294)
+
+ 93     >>  270 LOAD_GLOBAL             21 (NULL + _err)
+            280 LOAD_CONST               8 ('not_mine')
+            282 LOAD_CONST               9 ('Only your own PNG tracers can be removed.')
+            284 CALL                     2
+            292 RETURN_VALUE
+
+ 94     >>  294 LOAD_FAST                1 (user)
+            296 COPY                     1
+            298 POP_JUMP_IF_TRUE        16 (to 332)
+            300 POP_TOP
+            302 LOAD_FAST                3 (sources)
+            304 LOAD_ATTR               23 (NULL|self + UserLibrary)
+            324 CALL                     0
+        >>  332 STORE_FAST               6 (lib)
+
+ 95         334 NOP
+
+ 96         336 LOAD_FAST                6 (lib)
+            338 LOAD_ATTR               25 (NULL|self + remove)
+            358 LOAD_GLOBAL             26 (CATEGORY)
+            368 LOAD_FAST                5 (tid)
+            370 CALL                     2
+            378 STORE_FAST               7 (gone)
+
+101         380 LOAD_FAST                1 (user)
+            382 POP_JUMP_IF_NOT_NONE    18 (to 420)
+
+102         384 LOAD_FAST                3 (sources)
+            386 LOAD_ATTR               39 (NULL|self + store)
+            406 LOAD_CONST              11 (True)
+            408 KW_NAMES                12 (('reload',))
+            410 CALL                     1
+            418 POP_TOP
+
+103     >>  420 LOAD_CONST              11 (True)
+            422 LOAD_GLOBAL             41 (NULL + bool)
+            432 LOAD_FAST                7 (gone)
+            434 CALL                     1
+            442 LOAD_CONST              13 (('ok', 'removed'))
+            444 BUILD_CONST_KEY_MAP      2
+            446 RETURN_VALUE
+        >>  448 PUSH_EXC_INFO
+
+ 97         450 LOAD_FAST                3 (sources)
+            452 LOAD_ATTR               28 (SourceError)
+            472 CHECK_EXC_MATCH
+            474 POP_JUMP_IF_FALSE       42 (to 560)
+            476 STORE_FAST               8 (exc)
+
+ 98         478 LOAD_GLOBAL             21 (NULL + _err)
+            488 LOAD_FAST                8 (exc)
+            490 LOAD_ATTR               30 (code)
+            510 LOAD_FAST                8 (exc)
+            512 LOAD_ATTR               32 (message)
+            532 CALL                     2
+            540 SWAP                     2
+            542 POP_EXCEPT
+            544 LOAD_CONST              10 (None)
+            546 STORE_FAST               8 (exc)
+            548 DELETE_FAST              8 (exc)
+            550 RETURN_VALUE
+        >>  552 LOAD_CONST              10 (None)
+            554 STORE_FAST               8 (exc)
+            556 DELETE_FAST              8 (exc)
+            558 RERAISE                  1
+
+ 99     >>  560 LOAD_GLOBAL             34 (OSError)
+            570 CHECK_EXC_MATCH
+            572 POP_JUMP_IF_FALSE       33 (to 640)
+            574 STORE_FAST               8 (exc)
+
+100         576 LOAD_GLOBAL             21 (NULL + _err)
+            586 LOAD_FAST                3 (sources)
+            588 LOAD_ATTR               37 (NULL|self + not_saved)
+            608 LOAD_FAST                8 (exc)
+            610 CALL                     1
+            618 CALL_FUNCTION_EX         0
+            620 SWAP                     2
+            622 POP_EXCEPT
+            624 LOAD_CONST              10 (None)
+            626 STORE_FAST               8 (exc)
+            628 DELETE_FAST              8 (exc)
+            630 RETURN_VALUE
+        >>  632 LOAD_CONST              10 (None)
+            634 STORE_FAST               8 (exc)
+            636 DELETE_FAST              8 (exc)
+            638 RERAISE                  1
+
+ 99     >>  640 RERAISE                  0
+        >>  642 COPY                     3
+            644 POP_EXCEPT
+            646 RERAISE                  1
+ExceptionTable:
+  336 to 378 -> 448 [0]
+  448 to 476 -> 642 [1] lasti
+  478 to 538 -> 552 [1] lasti
+  540 to 540 -> 642 [1] lasti
+  552 to 574 -> 642 [1] lasti
+  576 to 618 -> 632 [1] lasti
+  620 to 620 -> 642 [1] lasti
+  632 to 640 -> 642 [1] lasti
+
+======================================================================
+NESTED: mine
+======================================================================
+106           0 RESUME                   0
+
+108           2 LOAD_CONST               1 (0)
+              4 LOAD_CONST               2 (('tracer_bridge',))
+              6 IMPORT_NAME              0 (modmaker.texlib)
+              8 IMPORT_FROM              1 (tracer_bridge)
+             10 STORE_FAST               1 (tracer_bridge)
+             12 POP_TOP
+
+109          14 LOAD_FAST                1 (tracer_bridge)
+             16 LOAD_ATTR                5 (NULL|self + page_rows)
+             36 LOAD_FAST                0 (store)
+             38 CALL                     1
+             46 GET_ITER
+             48 LOAD_FAST_AND_CLEAR      2 (r)
+             50 SWAP                     2
+             52 BUILD_LIST               0
+             54 SWAP                     2
+        >>   56 FOR_ITER                22 (to 104)
+             60 STORE_FAST               2 (r)
+             62 LOAD_FAST                2 (r)
+             64 LOAD_ATTR                7 (NULL|self + get)
+             84 LOAD_CONST               3 ('mine')
+             86 CALL                     1
+             94 POP_JUMP_IF_TRUE         1 (to 98)
+             96 JUMP_BACKWARD           21 (to 56)
+        >>   98 LOAD_FAST                2 (r)
+            100 LIST_APPEND              2
+            102 JUMP_BACKWARD           24 (to 56)
+        >>  104 END_FOR
+            106 SWAP                     2
+            108 STORE_FAST               2 (r)
+            110 RETURN_VALUE
+        >>  112 SWAP                     2
+            114 POP_TOP
+            116 SWAP                     2
+            118 STORE_FAST               2 (r)
+            120 RERAISE                  0
+ExceptionTable:
+  52 to 94 -> 112 [2]
+  98 to 104 -> 112 [2]
+
+======================================================================
+NESTED: <lambda>
+======================================================================
+112           0 RESUME                   0
+              2 LOAD_CONST               1 (True)
+              4 LOAD_GLOBAL              1 (NULL + mine)
+             14 CALL                     0
+             22 LOAD_CONST               2 (('ok', 'tracers'))
+             24 BUILD_CONST_KEY_MAP      2
+             26 RETURN_VALUE
+
+======================================================================
+NESTED: <lambda>
+======================================================================
+113           0 RESUME                   0
+              2 LOAD_GLOBAL              1 (NULL + _check_url)
+             12 LOAD_FAST                0 (a)
+             14 CALL                     1
+             22 RETURN_VALUE
+
+======================================================================
+NESTED: _check_url
+======================================================================
+116           0 RESUME                   0
+
+117           2 NOP
+
+118           4 LOAD_GLOBAL              1 (NULL + check)
+             14 LOAD_GLOBAL              3 (NULL + decode)
+             24 LOAD_FAST                0 (args)
+             26 COPY                     1
+             28 POP_JUMP_IF_TRUE         2 (to 34)
+             30 POP_TOP
+             32 BUILD_MAP                0
+        >>   34 LOAD_ATTR                5 (NULL|self + get)
+             54 LOAD_CONST               1 ('dataUrl')
+             56 CALL                     1
+             64 CALL                     1
+             72 CALL                     1
+             80 RETURN_VALUE
+        >>   82 PUSH_EXC_INFO
+
+119          84 LOAD_GLOBAL              6 (ValueError)
+             94 CHECK_EXC_MATCH
+             96 POP_JUMP_IF_FALSE       15 (to 128)
+             98 POP_TOP
+
+120         100 LOAD_GLOBAL              9 (NULL + _err)
+            110 LOAD_CONST               2 ('bad_png')
+            112 LOAD_CONST               3 ('The file could not be read. Save it as PNG and add it again.')
+            114 CALL                     2
+            122 SWAP                     2
+            124 POP_EXCEPT
+            126 RETURN_VALUE
+
+119     >>  128 RERAISE                  0
+        >>  130 COPY                     3
+            132 POP_EXCEPT
+            134 RERAISE                  1
+ExceptionTable:
+  4 to 78 -> 82 [0]
+  82 to 122 -> 130 [1] lasti
+  128 to 128 -> 130 [1] lasti
+
+======================================================================
+NESTED: call
+======================================================================
+123           0 RESUME                   0
+
+124           2 LOAD_GLOBAL              0 (OPS)
+             12 LOAD_ATTR                3 (NULL|self + get)
+             32 LOAD_GLOBAL              5 (NULL + str)
+             42 LOAD_FAST                0 (op)
+             44 COPY                     1
+             46 POP_JUMP_IF_TRUE         2 (to 52)
+             48 POP_TOP
+             50 LOAD_CONST               1 ('')
+        >>   52 CALL                     1
+             60 CALL                     1
+             68 STORE_FAST               2 (fn)
+
+125          70 LOAD_FAST                2 (fn)
+             72 POP_JUMP_IF_NOT_NONE    16 (to 106)
+
+126          74 LOAD_GLOBAL              7 (NULL + _err)
+             84 LOAD_CONST               2 ('bad_op')
+             86 LOAD_CONST               3 ('Unknown PNG tracer request ')
+             88 LOAD_FAST                0 (op)
+             90 FORMAT_VALUE             0
+             92 LOAD_CONST               4 ('.')
+             94 BUILD_STRING             3
+             96 CALL                     2
+            104 RETURN_VALUE
+
+127     >>  106 NOP
+
+128         108 PUSH_NULL
+            110 LOAD_FAST                2 (fn)
+            112 LOAD_GLOBAL              9 (NULL + isinstance)
+            122 LOAD_FAST                1 (args)
+            124 LOAD_GLOBAL             10 (dict)
+            134 CALL                     2
+            142 POP_JUMP_IF_FALSE        6 (to 156)
+            144 LOAD_FAST                1 (args)
+            146 CALL                     1
+            154 RETURN_VALUE
+        >>  156 BUILD_MAP                0
+            158 CALL                     1
+            166 RETURN_VALUE
+        >>  168 PUSH_EXC_INFO
+
+129         170 LOAD_GLOBAL             12 (Exception)
+            180 CHECK_EXC_MATCH
+            182 POP_JUMP_IF_FALSE       45 (to 274)
+            184 STORE_FAST               3 (exc)
+
+130         186 LOAD_GLOBAL              7 (NULL + _err)
+            196 LOAD_CONST               5 ('failed')
+            198 LOAD_CONST               6 ('The PNG tracer could not be saved (')
+            200 LOAD_GLOBAL             15 (NULL + type)
+            210 LOAD_FAST                3 (exc)
+            212 CALL                     1
+            220 LOAD_ATTR               16 (__name__)
+            240 FORMAT_VALUE             0
+            242 LOAD_CONST               7 ('). Try again.')
+            244 BUILD_STRING             3
+            246 CALL                     2
+            254 SWAP                     2
+            256 POP_EXCEPT
+            258 LOAD_CONST               0 (None)
+            260 STORE_FAST               3 (exc)
+            262 DELETE_FAST              3 (exc)
+            264 RETURN_VALUE
+        >>  266 LOAD_CONST               0 (None)
+            268 STORE_FAST               3 (exc)
+            270 DELETE_FAST              3 (exc)
+            272 RERAISE                  1
+
+129     >>  274 RERAISE                  0
+        >>  276 COPY                     3
+            278 POP_EXCEPT
+            280 RERAISE                  1
+ExceptionTable:
+  108 to 152 -> 168 [0]
+  156 to 164 -> 168 [0]
+  168 to 184 -> 276 [1] lasti
+  186 to 252 -> 266 [1] lasti
+  254 to 254 -> 276 [1] lasti
+  266 to 274 -> 276 [1] lasti

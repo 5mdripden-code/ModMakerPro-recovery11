@@ -1,0 +1,88 @@
+/* 1.25.0 Export options (export-options-ui.js). From mockups/export-options/kit/export.css, scoped to #dlg-xo. Uses app.css + stepper.css tokens. */
+#dlg-xo{position:absolute;left:0;right:0;bottom:0;top:64px;z-index:18;display:flex;flex-direction:column;gap:16px;padding:6px 28px 22px;min-height:0;
+  background:radial-gradient(1200px 600px at 70% -10%,rgba(169,173,182,.10),transparent 60%),var(--bg)}
+#dlg-xo[hidden]{display:none}
+#dlg-xo .xo-top{display:flex;align-items:flex-end;gap:16px}
+#dlg-xo .xo-top h1{font-size:26px;font-weight:780;letter-spacing:-.025em;margin:0}
+#dlg-xo .xo-top p{font-size:14px;color:var(--text-2);margin:4px 0 0}
+#dlg-xo .sp{flex:1}
+#dlg-xo .back{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:var(--r-btn);color:var(--text-2);font-weight:650;border:1px solid var(--edge);background:var(--raise)}
+#dlg-xo .back:hover:not(:disabled){background:var(--raise-hi);color:var(--text)}
+#dlg-xo .packchip{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:var(--r-btn);background:var(--field);border:1px solid var(--edge);font-size:13px;color:var(--text-2)}
+#dlg-xo .packchip b{color:var(--text);font-weight:700}
+#dlg-xo .cards{flex:1;display:flex;gap:18px;min-height:0}
+#dlg-xo .oc{flex:1 1 0;display:flex;flex-direction:column;padding:22px 24px;border-radius:18px;background:var(--glass);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);position:relative;min-width:0;min-height:0;overflow:auto}
+#dlg-xo .chg{overflow-y:auto;flex:0 1 auto;min-height:72px;max-height:calc(100vh - 380px)}
+#dlg-xo .acts{flex:none;position:sticky;bottom:0;z-index:2;background:var(--bg);padding-top:8px}
+#dlg-xo .oc.sel{border-color:rgba(212,215,221,.65);box-shadow:0 0 0 1px rgba(212,215,221,.4),0 0 38px rgba(169,173,182,.32),inset 0 1px 0 rgba(255,255,255,.06);background:linear-gradient(160deg,rgba(64,18,110,.55),rgba(18,14,34,.75) 55%)}
+#dlg-xo .oc.wide{flex:1.45 1 0}
+#dlg-xo .h{display:flex;align-items:center;gap:14px}
+#dlg-xo .oci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--raise-hi);color:var(--text);flex:none}
+#dlg-xo .oc.sel .oci{background:var(--sp-grad);color:var(--ink);box-shadow:0 0 22px rgba(212,215,221,.45)}
+#dlg-xo .t{font-size:22px;font-weight:780;letter-spacing:-.02em}
+#dlg-xo .s{font-size:14px;color:var(--text-2);margin-top:2px}
+#dlg-xo .tag{margin-left:auto;align-self:flex-start;font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(212,215,221,.14);color:#ff9be9;border:1px solid rgba(212,215,221,.45)}
+#dlg-xo .pts{list-style:none;display:flex;flex-direction:column;gap:11px;margin:22px 0 0;padding:0}
+#dlg-xo .lite .pts{margin-top:16px}
+#dlg-xo .pts li{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--text-2)}
+#dlg-xo .pts li svg{color:var(--sp-violet-text);flex:none}
+#dlg-xo .lbl{font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px;display:flex;align-items:center;gap:8px}
+#dlg-xo .lbl .found{text-transform:none;letter-spacing:0;font-size:12px;color:var(--accent);font-weight:650;display:inline-flex;gap:5px;align-items:center}
+#dlg-xo .fld{display:flex;align-items:center;gap:10px;height:44px;border-radius:var(--r-btn);background:var(--field);border:1px solid var(--edge);padding:0 6px 0 12px}
+#dlg-xo .fld .p{flex:1;font-family:var(--mono);font-size:12.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dlg-xo .fld .b{height:32px;padding:0 12px;border-radius:8px;background:var(--raise-hi);font-weight:650;font-size:12.5px;color:var(--text);display:inline-flex;align-items:center;gap:6px;flex:none}
+#dlg-xo .fld .b:hover{background:rgba(255,255,255,.12)}
+#dlg-xo .fld svg{color:var(--muted);flex:none}
+#dlg-xo .sp1{flex:1;min-height:8px}
+#dlg-xo .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+#dlg-xo .acts .btn.primary{flex:1}
+#dlg-xo .acts .btn{height:48px;font-size:15px}
+#dlg-xo .btn.undo{flex:1;background:rgba(169,173,182,.22);border:1px solid rgba(196,199,206,.7);color:#f4f4f6;box-shadow:0 0 26px rgba(169,173,182,.35)}
+#dlg-xo .btn.undo:hover:not(:disabled){background:rgba(169,173,182,.32)}
+#dlg-xo .hint{font-size:12.5px;color:var(--muted);margin-top:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#dlg-xo .lnk{color:var(--sp-violet-text);font-weight:650;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font-size:12.5px;cursor:pointer}
+#dlg-xo .chg{display:flex;flex-direction:column;gap:6px}
+#dlg-xo .chg .r{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.035);font-size:13.5px;color:var(--text-2);min-width:0}
+#dlg-xo .chg .r .v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dlg-xo .chg .r code{font-family:var(--mono);font-size:12.5px;color:var(--text)}
+#dlg-xo .chg .r .w{color:var(--muted);font-size:12.5px}
+#dlg-xo .chg .r .k{font-weight:700;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:6px;flex:none;width:92px;text-align:center;white-space:nowrap}
+#dlg-xo .k.rep{background:rgba(212,215,221,.14);color:#e6e8ec}
+#dlg-xo .k.bak,#dlg-xo .k.res{background:rgba(212,215,221,.12);color:var(--accent)}
+#dlg-xo .k.add{background:rgba(196,199,206,.14);color:var(--sp-violet-text)}
+#dlg-xo .chg .r small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap;padding-left:8px}
+#dlg-xo .chg .r.two{flex-wrap:wrap;row-gap:4px}
+#dlg-xo .chg .r.two .v{flex:1 1 0;white-space:normal;overflow-wrap:anywhere}
+#dlg-xo .chg .r.two small{flex:1 0 100%;margin-left:102px;padding-left:0;white-space:normal}
+/* 1.7.5 Q4: rows wrap instead of being cut ("No tracers pack installed", "Blood FX is off for this pack" were "No tracers pack ins…" at
+   150 / 200 %): the text wraps in its column, a note that does not fit beside it goes to the next line. One line as before when it fits. */
+#dlg-xo .chg .r{flex-wrap:wrap;row-gap:4px}
+#dlg-xo .chg .r .v{flex:1 1 0;min-width:min(120px,100%);overflow:visible;white-space:normal;overflow-wrap:anywhere}
+#dlg-xo .chg .r small{white-space:normal}
+#dlg-xo .chg .r.two small{flex-basis:calc(100% - 102px)}   /* the note under two files: its 102 px indent no longer pushes it past the row */
+#dlg-xo .gate{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;background:rgba(212,215,221,.07);border:1px solid rgba(212,215,221,.3);color:var(--text)}
+#dlg-xo .gate svg{flex:none;color:var(--accent)}
+#dlg-xo .gate small{display:block;color:var(--text-2);font-size:12.5px;margin-top:1px}
+#dlg-xo .gate.warn{background:rgba(255,200,97,.09);border-color:rgba(255,200,97,.5)}
+#dlg-xo .gate.warn svg{color:var(--warn)}
+#dlg-xo .gate .btn,#dlg-xo .xerr .btn{margin-left:auto;height:36px;font-size:13.5px;flex:none}
+#dlg-xo .xerr{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:12px;font-size:13.5px;background:rgba(255,92,112,.09);border:1px solid rgba(255,92,112,.45);color:var(--text)}
+#dlg-xo .xerr svg{flex:none;color:var(--danger)}
+/* 1.7.5 (Q3): install / undo errors and the FiveM check line stay copyable */
+#dlg-xo .xerr span,#dlg-xo .gate>div{user-select:text;-webkit-user-select:text;cursor:text}
+#dlg-xo .done{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px 16px;border-radius:14px;background:rgba(212,215,221,.08);border:1px solid rgba(212,215,221,.4)}
+#dlg-xo .done .ok{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;box-shadow:0 0 24px rgba(212,215,221,.35);flex:none}
+#dlg-xo .done b{font-size:17px;font-weight:760;display:block}
+#dlg-xo .done small{font-size:13px;color:var(--text-2)}
+#dlg-xo .done.rest{background:rgba(196,199,206,.08);border-color:rgba(196,199,206,.45)}
+#dlg-xo .done.rest .ok{background:var(--sp-violet-text);box-shadow:0 0 24px rgba(196,199,206,.35)}
+#dlg-xo .done.bad{background:rgba(255,200,97,.09);border-color:rgba(255,200,97,.5)}
+#dlg-xo .done.bad .ok{background:var(--warn)}
+#dlg-xo .files{margin-top:0}
+#dlg-xo .stable{font-size:12.5px;color:var(--muted);margin-top:10px;display:flex;align-items:center;gap:6px}
+#dlg-xo .stable svg{color:var(--sp-violet-text)}
+#dlg-xo .xprog{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:12.5px;color:var(--text-2)}
+#dlg-xo .xprog .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+#dlg-xo .xprog .bar i{display:block;height:100%;background:var(--sp-grad);transition:width .2s}
+body.xo-open .preview-stage{visibility:hidden}
+/* save destination chips (Desktop | Downloads | Other folder…), shown only when the host sends getSpecialFolders */

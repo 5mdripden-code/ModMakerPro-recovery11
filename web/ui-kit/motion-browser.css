@@ -1,0 +1,44 @@
+/* 1.8.7 motion browser (motion-browser.js): the button that shows the motion in use, and the inline panel with its compact
+   grid of name tiles under it. Colours are the app's own variables (orange reskin: --accent). Nothing outside .mb-* is styled here. */
+.mb-row select[data-plain-move-select]{display:none !important}   /* the old menu stays on the page as the value a pick changes */
+.mb-row{min-width:0}
+.mb-tagrow{display:flex;margin:6px 0 2px}
+.mb-btn{display:flex;align-items:center;gap:12px;min-width:0;max-width:100%;min-height:38px;padding:4px 10px 4px 11px;border-radius:10px;
+  background:var(--field);box-shadow:inset 0 0 0 1px var(--edge);color:var(--text);text-align:left;cursor:pointer}
+.mb-tagrow .mb-btn{flex:1 1 auto}
+.mb-btn:hover{box-shadow:inset 0 0 0 1px var(--edge-hi)}
+.mb-btn[aria-expanded="true"]{box-shadow:inset 0 0 0 1px var(--accent-edge);background:var(--accent-soft)}
+.mb-btn:focus-visible,.mb-pick:focus-visible,.mb-fav:focus-visible,.mb-q:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mb-cur{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;line-height:1.2}
+.mb-cur b{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-go{flex:none;font-size:11.5px;font-weight:600;color:var(--accent)}
+.mb-go::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 2px 6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.mb-btn[aria-expanded="true"] .mb-go::after{transform:rotate(-135deg);margin-bottom:-2px}
+
+.mb-panel{margin:8px 0 10px;padding:10px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--edge)}
+.mb-panel[hidden]{display:none !important}
+.mb-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:9px}
+.mb-q{flex:1 1 130px;min-width:110px;height:32px;padding:0 10px;border:0;border-radius:9px;background:var(--field);box-shadow:inset 0 0 0 1px var(--edge);
+  color:var(--text);font-size:12.5px;user-select:text;-webkit-appearance:none;appearance:none}
+.mb-q::placeholder{color:var(--dim)}
+.mb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:5px;max-height:min(268px,42vh);overflow-y:auto;padding:1px;scrollbar-width:thin}   /* every motion of the effect: five and a half rows, then it scrolls in place (the half row says there is more) */
+.mb-tile{position:relative;display:flex;min-width:0;height:44px;border-radius:8px;background:var(--field);box-shadow:inset 0 0 0 1px var(--edge)}
+.mb-tile[hidden]{display:none !important}
+.mb-under{grid-column:1/-1;font-size:11px;color:var(--dim);padding:5px 1px 0}.mb-under:first-child{padding-top:0}.mb-under[hidden]{display:none}   /* "Above the head", "On the ground": the 3D shape's movements only */
+.mb-tile:hover{box-shadow:inset 0 0 0 1px var(--edge-hi)}
+.mb-tile.on{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-edge)}
+.mb-pick{display:flex;flex-direction:column;justify-content:center;gap:2px;flex:1 1 auto;min-width:0;padding:0 22px 0 9px;border-radius:8px;color:var(--text);text-align:left;cursor:pointer}
+.mb-pick b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:11.5px;font-weight:650;line-height:1.15;overflow:hidden;overflow-wrap:anywhere}   /* a long name takes a second line */
+.mb-tile.on .mb-pick b{color:var(--accent)}
+.mb-dim b{opacity:.5}
+.mb-pick[aria-disabled="true"]{cursor:not-allowed}
+.mb-badge{align-self:flex-start;font-size:9.5px;font-style:normal;font-weight:650;line-height:1.1;letter-spacing:.02em;white-space:nowrap;color:var(--dim)}
+.mb-layers{color:var(--accent)}
+.mb-fav{position:absolute;right:1px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:6px;font-size:12px;line-height:22px;text-align:center;color:var(--disabled);cursor:pointer}
+.mb-fav:hover{color:var(--text-2)}
+.mb-fav[aria-pressed="true"]{color:var(--accent)}
+.mb-say{min-height:17px;margin-top:8px;padding:0 3px;font-size:11.5px;line-height:1.45;color:var(--text-2)}
+.mb-empty{padding:10px 6px 2px;font-size:12px;color:var(--dim);text-align:center}
+.mb-empty[hidden]{display:none !important}
+body.bfx-busy #bfx .mb-pick{pointer-events:none}
+body.bfx-wait #bfx .mb-pick{opacity:.7}

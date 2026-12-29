@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "note": "Preview scene themes (scene-themes.js). Each picture theme is a folder: themes/<id>/theme.json and its art. To add a theme, add the folder and one line here. No code changes. tests/test_174_scene_themes.py fails when a folder and this list disagree. builtin entries have no folder: 3d is the Blood FX 3D scene, classic is the drawn grid.",
+  "default": "la-night",
+  "themes": [
+    { "id": "la-night", "label": "LS Night" },
+    { "id": "sunset3d", "label": "Sunset 3D", "builtin": "3d" },
+    { "id": "winter", "label": "Winter" },
+    { "id": "golden-hour", "label": "Golden hour" },
+    { "id": "classic", "label": "Classic", "builtin": "classic" }
+  ]
+}

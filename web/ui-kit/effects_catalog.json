@@ -1,0 +1,2224 @@
+{
+  "version": "1+1.2.5",
+  "date": "2026-11-04",
+  "cap": 7,
+  "dropOrder": [
+    "glitter",
+    "flash",
+    "sparks",
+    "picture"
+  ],
+  "protected": [
+    "sign",
+    "tag"
+  ],
+  "layerEvents": {
+    "flash": [
+      "sp_flash"
+    ],
+    "smoke": [
+      "sp_smoke_big",
+      "sp_smoke"
+    ],
+    "sparks": [
+      "sp_sparks"
+    ],
+    "glitter": [
+      "sp_glitter"
+    ],
+    "picture": [
+      "sp_picture"
+    ],
+    "sign": [
+      "sp_sign"
+    ],
+    "tag": [
+      "sp_tag"
+    ]
+  },
+  "sizeControl": {
+    "id": "fx-size",
+    "unit": "x",
+    "min": 0.5,
+    "max": 1.0,
+    "default": 1.0,
+    "step": 0.05,
+    "provenAt": [
+      1.0
+    ],
+    "note": "multiplies every effect event ZoomScalarMin/Max (on top of the base zoom). Capped at 1.0 (100%) for every effect (Jay, 2026-11-01). Sizes below 1.0 not proven in game. Starts at 0.5 (50 %, the minimum) for every effect with a Size row (Jay, 2026-11-03, m8). Smoke and None have no Size row and always ship at 1.0."
+  },
+  "effects": {
+    "smoke": {
+      "id": "smoke",
+      "label": "Smoke",
+      "builtin": "smoke",
+      "events": [
+        {
+          "emitter": "sp_smoke_big",
+          "particle": "sp_smoke_big"
+        },
+        {
+          "emitter": "sp_smoke",
+          "particle": "sp_smoke"
+        }
+      ],
+      "zoom": 1.0,
+      "size": {
+        "min": 0.5,
+        "max": 1.0,
+        "default": 1.0,
+        "step": 0.05,
+        "provenAt": [
+          1.0
+        ]
+      },
+      "proven": true,
+      "status": "shipped (ModMaker 1.2.3 smoke)",
+      "slotCost": 2,
+      "numLoops": "0x0",
+      "durationS": null,
+      "golden": null
+    },
+    "none": {
+      "id": "none",
+      "label": "None",
+      "builtin": "none",
+      "events": [],
+      "zoom": 1.0,
+      "size": {
+        "min": 0.5,
+        "max": 1.0,
+        "default": 1.0,
+        "step": 0.05,
+        "provenAt": [
+          1.0
+        ]
+      },
+      "proven": true,
+      "status": "= smoke layer off in 1.2.3",
+      "slotCost": 0,
+      "numLoops": "0x0",
+      "golden": null
+    },
+    "emp": {
+      "id": "emp",
+      "label": "EMP",
+      "stock": "exp_xs_mine_emp",
+      "zoom": 0.15,
+      "events": [
+        {
+          "emitter": "exp_xs_mine_emp_shock",
+          "particle": "exp_xs_mine_emp_shock",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 1.0
+        },
+        {
+          "emitter": "exp_xs_mine_emp_glow",
+          "particle": "exp_xs_mine_emp_glow",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 1.0
+        },
+        {
+          "emitter": "exp_xs_mine_emp_glow_dots",
+          "particle": "exp_xs_mine_emp_glow_dots",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.038,
+          "end": 1.0
+        },
+        {
+          "emitter": "exp_xs_mine_emp_sparks",
+          "particle": "exp_xs_mine_emp_sparks",
+          "stockZoom": [
+            2.0,
+            2.0
+          ],
+          "start": 0.022,
+          "end": 1.0
+        },
+        {
+          "emitter": "exp_xs_mine_emp_core",
+          "particle": "exp_xs_mine_emp_core",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.022,
+          "end": 1.0
+        }
+      ],
+      "duration": null,
+      "stockHeader": {
+        "NumLoops": "0x0",
+        "DurationMin": "1",
+        "DurationMax": "1",
+        "PlaybackRateScalarMin": "1",
+        "PlaybackRateScalarMax": "1",
+        "DrawListID": "2",
+        "SortEventsByDistance": "0",
+        "CollisionRange": "0",
+        "CollisionProbeDistance": "0",
+        "CollisionType": "0",
+        "ShareEntityCollisions": "0",
+        "OnlyUseBVHCollisions": "0",
+        "effectZoomKFP": []
+      },
+      "numLoops": "0x0",
+      "size": {
+        "min": 0.5,
+        "max": 1.0,
+        "default": 1.0,
+        "step": 0.05,
+        "provenAt": [
+          1.0
+        ]
+      },
+      "proven": true,
+      "status": "approved in game (EMP x0.15)",
+      "golden": "EMP",
+      "slotCost": 5,
+      "durationS": 1.0,
+      "flag": "fx.emp",
+      "hidden": true,
+      "onHold": "Cut in 1.3.0 rc3 (Jay, Nov 6 2026): not offered in the Blood FX picker, the Effects dropdown or presets. Code and data kept; shown only with the fx.emp flag. Old designs with it load with the Effects step on None and a note."
+    },
+    "snow": {
+      "id": "snow",
+      "label": "Snow",
+      "flag": "fx.snow",
+      "hidden": true,
+      "onHold": "Cut from 1.3 (Jay, Nov 5 2026 9:32 PM PT): not offered in the Blood FX picker, the Effects dropdown, presets or any export. Code and data kept; shown only with the fx.snow flag. May come back in 1.3.1 with our own textures. Old designs with it load with the Effects step on None and a note.",
+      "stock": "ent_dst_xt_snowman",
+      "zoom": 1.0,
+      "events": [
+        {
+          "emitter": "ent_dst_xt_snowman_bits",
+          "particle": "ent_dst_xt_snowman_bits",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 1.0,
+          "particleColourAs": "sp_snow_bits"
+        },
+        {
+          "emitter": "ent_dst_xt_snowman_dust_head",
+          "particle": "ent_dst_xt_snowman_dust",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 0.15,
+          "drop": true
+        },
+        {
+          "emitter": "ent_dst_xt_snowman_chunks",
+          "particle": "ent_dst_xt_snowman_chunks",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 1.0,
+          "particleColourAs": "sp_snow_chunks"
+        },
+        {
+          "emitter": "ent_dst_xt_snowman_dust_body",
+          "particle": "ent_dst_xt_snowman_dust",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 0.15,
+          "as": "sp_snow_dust_body",
+          "particleAs": "sp_snow_dust"
+        }
+      ],
+      "duration": [
+        3.0,
+        3.0
+      ],
+      "stockHeader": {
+        "NumLoops": "0x0",
+        "DurationMin": "3",
+        "DurationMax": "3",
+        "PlaybackRateScalarMin": "0.4",
+        "PlaybackRateScalarMax": "0.4",
+        "DrawListID": "0",
+        "SortEventsByDistance": "1",
+        "CollisionRange": "2",
+        "CollisionProbeDistance": "2",
+        "CollisionType": "2",
+        "ShareEntityCollisions": "0",
+        "OnlyUseBVHCollisions": "1",
+        "effectZoomKFP": []
+      },
+      "numLoops": "0x0",
+      "size": {
+        "min": 0.5,
+        "max": 1.0,
+        "default": 1.0,
+        "step": 0.05,
+        "provenAt": [
+          1.0
+        ]
+      },
+      "proven": false,
+      "status": "1.2.6.1: v1.1 retune (rate x0.6, duration 3 s, playback 0.4)",
+      "golden": "Snowman-smash-soft",
+      "derive": [
+        {
+          "dict": "EmitterRuleDictionary",
+          "from": "ent_dst_xt_snowman_dust_body",
+          "to": "sp_snow_dust_body",
+          "ops": [
+            {
+              "op": "scale_kfp",
+              "kfp": "ptxEmitterRule:m_sizeScalarKFP",
+              "f": 0.4
+            },
+            {
+              "op": "scale_kfp",
+              "kfp": "ptxEmitterRule:m_spawnRateOverTimeKFP",
+              "f": 0.6,
+              "comps": "xy"
+            }
+          ]
+        },
+        {
+          "dict": "ParticleRuleDictionary",
+          "from": "ent_dst_xt_snowman_dust",
+          "to": "sp_snow_dust",
+          "ops": [
+            {
+              "op": "scale_alpha",
+              "f": 0.35
+            },
+            {
+              "op": "tint_rgb"
+            }
+          ]
+        },
+        {
+          "dict": "ParticleRuleDictionary",
+          "from": "ent_dst_xt_snowman_bits",
+          "to": "sp_snow_bits",
+          "colourOnly": true,
+          "ops": [
+            {
+              "op": "tint_rgb"
+            },
+            {
+              "op": "size_variation"
+            }
+          ]
+        },
+        {
+          "dict": "ParticleRuleDictionary",
+          "from": "ent_dst_xt_snowman_chunks",
+          "to": "sp_snow_chunks",
+          "colourOnly": true,
+          "ops": [
+            {
+              "op": "tint_rgb"
+            },
+            {
+              "op": "size_variation"
+            }
+          ]
+        }
+      ],
+      "slotCost": 3,
+      "durationS": 3.0,
+      "note": "Ships as the puff-toned-down soft version (Jay, Nov 1: tone the puff down a lot, keep the chunks). Not yet looked at in game.",
+      "colour": true,
+      "colourStock": "#F4F6FA",
+      "variation": {
+        "stock": 0.4,
+        "min": 0,
+        "max": 1
+      },
+      "colourNote": "1.2.5 test1: colour tints the snow pieces and the soft puff (stock shading x colour); size variation moves the smallest pieces (whdMin) only, so the largest never grows past stock. First swatch + 40 = stock pack. Copied rules sp_snow_bits / sp_snow_chunks: still 3 layers."
+    },
+    "snow-native": {
+      "id": "snow-native",
+      "label": "Snow (native)",
+      "stock": "ent_dst_xt_snowman",
+      "zoom": 1.0,
+      "events": [
+        {
+          "emitter": "ent_dst_xt_snowman_bits",
+          "particle": "ent_dst_xt_snowman_bits",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 1.0
+        },
+        {
+          "emitter": "ent_dst_xt_snowman_dust_head",
+          "particle": "ent_dst_xt_snowman_dust",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 0.15
+        },
+        {
+          "emitter": "ent_dst_xt_snowman_chunks",
+          "particle": "ent_dst_xt_snowman_chunks",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 1.0
+        },
+        {
+          "emitter": "ent_dst_xt_snowman_dust_body",
+          "particle": "ent_dst_xt_snowman_dust",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 0.15
+        }
+      ],
+      "duration": null,
+      "stockHeader": {
+        "NumLoops": "0x0",
+        "DurationMin": "2",
+        "DurationMax": "2",
+        "PlaybackRateScalarMin": "1",
+        "PlaybackRateScalarMax": "1",
+        "DrawListID": "0",
+        "SortEventsByDistance": "1",
+        "CollisionRange": "2",
+        "CollisionProbeDistance": "2",
+        "CollisionType": "2",
+        "ShareEntityCollisions": "0",
+        "OnlyUseBVHCollisions": "1",
+        "effectZoomKFP": []
+      },
+      "numLoops": "0x0",
+      "size": {
+        "min": 0.5,
+        "max": 1.0,
+        "default": 1.0,
+        "step": 0.05,
+        "provenAt": [
+          1.0
+        ]
+      },
+      "proven": true,
+      "status": "approved in game (Snowman-smash; puff felt heavy). Hidden fallback.",
+      "golden": "Snowman-smash",
+      "hidden": true,
+      "slotCost": 4,
+      "durationS": 2.0,
+      "flag": "fx.snow-native"
+    },
+    "stun": {
+      "id": "stun",
+      "label": "Stun gun",
+      "stock": "blood_stungun",
+      "zoom": 1.0,
+      "events": [
+        {
+          "emitter": "bul_stungun_smoke",
+          "particle": "bul_stungun_smoke",
+          "stockZoom": [
+            1.2,
+            1.2
+          ],
+          "start": 0.0,
+          "end": 1.0
+        },
+        {
+          "emitter": "blood_stungun_arcs",
+          "particle": "blood_stungun_arcs",
+          "stockZoom": [
+            0.55,
+            0.6
+          ],
+          "start": 0.0,
+          "end": 0.8
+        },
+        {
+          "emitter": "blood_stungun_glow_lit",
+          "particle": "blood_stungun_glow_lit",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 0.75
+        }
+      ],
+      "duration": null,
+      "stockHeader": {
+        "NumLoops": "0x0",
+        "DurationMin": "3",
+        "DurationMax": "3",
+        "PlaybackRateScalarMin": "1.5",
+        "PlaybackRateScalarMax": "1.5",
+        "DrawListID": "0",
+        "SortEventsByDistance": "0",
+        "CollisionRange": "0",
+        "CollisionProbeDistance": "0",
+        "CollisionType": "0",
+        "ShareEntityCollisions": "0",
+        "OnlyUseBVHCollisions": "0",
+        "effectZoomKFP": [
+          7.0
+        ]
+      },
+      "numLoops": "0x0",
+      "size": {
+        "min": 0.5,
+        "max": 1.0,
+        "default": 1.0,
+        "step": 0.05,
+        "provenAt": [
+          1.0
+        ]
+      },
+      "proven": true,
+      "status": "approved in game (StunGun native)",
+      "golden": "StunGun",
+      "slotCost": 3,
+      "durationS": 3.0
+    },
+    "ray": {
+      "id": "ray",
+      "label": "Ray blast",
+      "stock": "exp_xs_ray",
+      "zoom": 0.14,
+      "events": [
+        {
+          "emitter": "exp_xs_ray_shock",
+          "particle": "exp_xs_ray_shock",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 1.0
+        },
+        {
+          "emitter": "exp_xs_ray_glow",
+          "particle": "exp_xs_ray_glow",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 1.0
+        },
+        {
+          "emitter": "exp_xs_ray_glow_dots",
+          "particle": "exp_xs_ray_glow_dots",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.038,
+          "end": 1.0
+        },
+        {
+          "emitter": "exp_xs_ray_sparks",
+          "particle": "exp_xs_ray_sparks",
+          "stockZoom": [
+            2.0,
+            2.0
+          ],
+          "start": 0.022,
+          "end": 1.0
+        },
+        {
+          "emitter": "exp_xs_ray_distortion",
+          "particle": "exp_xs_ray_distortion",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 1.0
+        }
+      ],
+      "duration": null,
+      "stockHeader": {
+        "NumLoops": "0x0",
+        "DurationMin": "1",
+        "DurationMax": "1",
+        "PlaybackRateScalarMin": "1",
+        "PlaybackRateScalarMax": "1",
+        "DrawListID": "2",
+        "SortEventsByDistance": "0",
+        "CollisionRange": "0",
+        "CollisionProbeDistance": "0",
+        "CollisionType": "0",
+        "ShareEntityCollisions": "0",
+        "OnlyUseBVHCollisions": "0",
+        "effectZoomKFP": []
+      },
+      "numLoops": "0x0",
+      "size": {
+        "min": 0.5,
+        "max": 1.0,
+        "default": 1.0,
+        "step": 0.05,
+        "provenAt": [
+          1.0
+        ]
+      },
+      "proven": true,
+      "status": "approved in game (RayBlast x0.14)",
+      "golden": "RayBlast",
+      "slotCost": 5,
+      "durationS": 1.0,
+      "flag": "fx.ray",
+      "hidden": true,
+      "onHold": "Hidden in 1.2.5 (Jay, Nov 4 2026 8:12 PM: ship now, fix later; the square-with-a-circle sprite edge shows again). Code kept; shown only with the fx.ray flag. Old designs with it load with the Effects step on None and a note."
+    },
+    "cash": {
+      "id": "cash",
+      "label": "Cash burst",
+      "stock": "ent_brk_banknotes",
+      "zoom": 2.0,
+      "events": [
+        {
+          "emitter": "ent_brk_banknotes",
+          "particle": "ent_brk_banknotes",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 1.0,
+          "as": "sp_cash_notes",
+          "eventSizeScale": 3.0
+        }
+      ],
+      "duration": null,
+      "stockHeader": {
+        "NumLoops": "0x0",
+        "DurationMin": "0.1",
+        "DurationMax": "0.1",
+        "PlaybackRateScalarMin": "1.2",
+        "PlaybackRateScalarMax": "1.2",
+        "DrawListID": "0",
+        "SortEventsByDistance": "0",
+        "CollisionRange": "2",
+        "CollisionProbeDistance": "2",
+        "CollisionType": "0",
+        "ShareEntityCollisions": "0",
+        "OnlyUseBVHCollisions": "0",
+        "effectZoomKFP": []
+      },
+      "numLoops": "0x0",
+      "size": {
+        "min": 0.5,
+        "max": 1.0,
+        "default": 1.0,
+        "step": 0.05,
+        "provenAt": [
+          1.0
+        ]
+      },
+      "proven": true,
+      "status": "approved in game (CashBurst native)",
+      "golden": "CashBurst",
+      "slotCost": 1,
+      "durationS": 0.1,
+      "carryScalars": true,
+      "zoomNote": "1.2.5 test1d (Jay 6:48 PM 'still way too small'): event zoom 2x stock + notes 3x bigger (sp_cash_notes sizeScalar 33 %) and 2x as many (81) = 6x stock note size, ~18x the screen area of test1c; size 50-100% scales from there",
+      "derive": [
+        {
+          "dict": "EmitterRuleDictionary",
+          "from": "ent_brk_banknotes",
+          "to": "sp_cash_notes",
+          "ops": [
+            {
+              "op": "scale_kfp",
+              "kfp": "ptxEmitterRule:m_sizeScalarKFP",
+              "f": 3.0
+            },
+            {
+              "op": "scale_kfp",
+              "kfp": "ptxEmitterRule:m_spawnRateOverTimeKFP",
+              "f": 2.0,
+              "comps": "xy"
+            }
+          ]
+        }
+      ],
+      "flag": "fx.cash",
+      "hidden": true,
+      "onHold": "Hidden in 1.2.5 (Jay, Nov 4 2026 8:12 PM: ship now, fix later; notes look long and skinny, not like real cash). Code kept; shown only with the fx.cash flag. Old designs with it load with the Effects step on None and a note."
+    },
+    "confetti": {
+      "id": "confetti",
+      "label": "Confetti",
+      "stock": "ent_dst_inflate_ball_clr",
+      "zoom": 0.2,
+      "events": [
+        {
+          "emitter": "ent_dst_inf_ball_clr_w_torn",
+          "particle": "ent_dst_inf_ball_clr_w_torn",
+          "stockZoom": [
+            0.75,
+            0.85
+          ],
+          "start": 0.0,
+          "end": 1.0,
+          "as": "sp_confetti_w_torn",
+          "eventSizeScale": 0.35,
+          "particleColourAs": "sp_confetti_w_torn_tint"
+        },
+        {
+          "emitter": "ent_dst_inf_ball_clr_g_torn",
+          "particle": "ent_dst_inf_ball_clr_g_torn",
+          "stockZoom": [
+            0.75,
+            0.85
+          ],
+          "start": 0.0,
+          "end": 1.0,
+          "as": "sp_confetti_g_torn",
+          "eventSizeScale": 0.35,
+          "particleColourAs": "sp_confetti_g_torn_tint"
+        },
+        {
+          "emitter": "ent_dst_inf_ball_clr_r_torn",
+          "particle": "ent_dst_inf_ball_clr_r_torn",
+          "stockZoom": [
+            0.75,
+            0.85
+          ],
+          "start": 0.0,
+          "end": 1.0,
+          "as": "sp_confetti_r_torn",
+          "eventSizeScale": 0.35,
+          "particleColourAs": "sp_confetti_r_torn_tint"
+        },
+        {
+          "emitter": "ent_dst_inf_ball_clr_y_torn",
+          "particle": "ent_dst_inf_ball_clr_y_torn",
+          "stockZoom": [
+            0.75,
+            0.85
+          ],
+          "start": 0.0,
+          "end": 1.0,
+          "as": "sp_confetti_y_torn",
+          "eventSizeScale": 0.35,
+          "particleColourAs": "sp_confetti_y_torn_tint"
+        },
+        {
+          "emitter": "ent_dst_inf_ball_clr_b_torn",
+          "particle": "ent_dst_inf_ball_clr_b_torn",
+          "stockZoom": [
+            0.75,
+            0.85
+          ],
+          "start": 0.0,
+          "end": 1.0,
+          "as": "sp_confetti_b_torn",
+          "eventSizeScale": 0.35,
+          "particleColourAs": "sp_confetti_b_torn_tint"
+        },
+        {
+          "emitter": "ent_dst_inf_ball_clr_mist",
+          "particle": "ent_dst_inf_ball_mist",
+          "stockZoom": [
+            0.75,
+            0.85
+          ],
+          "start": 0.0,
+          "end": 1.0,
+          "as": "sp_confetti_mist",
+          "eventSizeScale": 0.5,
+          "drop": true
+        },
+        {
+          "emitter": "ent_dst_inf_ball_clr_dots",
+          "particle": "ent_dst_inf_ball_dots",
+          "stockZoom": [
+            0.65,
+            0.7
+          ],
+          "start": 0.0,
+          "end": 1.0,
+          "as": "sp_confetti_dots",
+          "eventSizeScale": 0.35,
+          "drop": true
+        }
+      ],
+      "duration": null,
+      "stockHeader": {
+        "NumLoops": "0x0",
+        "DurationMin": "1",
+        "DurationMax": "1",
+        "PlaybackRateScalarMin": "1.9",
+        "PlaybackRateScalarMax": "2.5",
+        "DrawListID": "0",
+        "SortEventsByDistance": "0",
+        "CollisionRange": "2",
+        "CollisionProbeDistance": "2",
+        "CollisionType": "1",
+        "ShareEntityCollisions": "0",
+        "OnlyUseBVHCollisions": "0",
+        "effectZoomKFP": [
+          10.0
+        ]
+      },
+      "numLoops": "0x0",
+      "size": {
+        "min": 0.5,
+        "max": 1.0,
+        "default": 1.0,
+        "step": 0.05,
+        "provenAt": [
+          1.0
+        ]
+      },
+      "proven": false,
+      "status": "SHIPPED 1.2.4 as the fixed 5-event form (mist + dots dropped; m8 box test: budget 6/7 with the name tag, pack_validator ok, fxsize within limits). In-game look still pending.",
+      "golden": "ConfettiPop-small",
+      "trimOrder": [
+        "sp_confetti_mist",
+        "sp_confetti_dots"
+      ],
+      "minEvents": 5,
+      "colour": {
+        "default": null,
+        "note": "None = stock multicolour. #RRGGBB = every torn piece recoloured (copied particle rules; torn pieces have RGBCanTint=0).",
+        "swatches": [
+          "#FFFFFF",
+          "#FFD700",
+          "#E8112D",
+          "#1E90FF",
+          "#2ECC40",
+          "#FF69B4"
+        ]
+      },
+      "derive": [
+        {
+          "dict": "EmitterRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_w_torn",
+          "to": "sp_confetti_w_torn",
+          "ops": [
+            {
+              "op": "scale_kfp",
+              "kfp": "ptxEmitterRule:m_sizeScalarKFP",
+              "f": 0.35
+            }
+          ]
+        },
+        {
+          "dict": "EmitterRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_g_torn",
+          "to": "sp_confetti_g_torn",
+          "ops": [
+            {
+              "op": "scale_kfp",
+              "kfp": "ptxEmitterRule:m_sizeScalarKFP",
+              "f": 0.35
+            }
+          ]
+        },
+        {
+          "dict": "EmitterRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_r_torn",
+          "to": "sp_confetti_r_torn",
+          "ops": [
+            {
+              "op": "scale_kfp",
+              "kfp": "ptxEmitterRule:m_sizeScalarKFP",
+              "f": 0.35
+            }
+          ]
+        },
+        {
+          "dict": "EmitterRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_y_torn",
+          "to": "sp_confetti_y_torn",
+          "ops": [
+            {
+              "op": "scale_kfp",
+              "kfp": "ptxEmitterRule:m_sizeScalarKFP",
+              "f": 0.35
+            }
+          ]
+        },
+        {
+          "dict": "EmitterRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_b_torn",
+          "to": "sp_confetti_b_torn",
+          "ops": [
+            {
+              "op": "scale_kfp",
+              "kfp": "ptxEmitterRule:m_sizeScalarKFP",
+              "f": 0.35
+            }
+          ]
+        },
+        {
+          "dict": "EmitterRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_dots",
+          "to": "sp_confetti_dots",
+          "ops": [
+            {
+              "op": "scale_kfp",
+              "kfp": "ptxEmitterRule:m_sizeScalarKFP",
+              "f": 0.35
+            }
+          ]
+        },
+        {
+          "dict": "EmitterRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_mist",
+          "to": "sp_confetti_mist",
+          "ops": [
+            {
+              "op": "scale_kfp",
+              "kfp": "ptxEmitterRule:m_sizeScalarKFP",
+              "f": 0.5
+            }
+          ]
+        },
+        {
+          "dict": "ParticleRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_w_torn",
+          "to": "sp_confetti_w_torn_tint",
+          "ops": [
+            {
+              "op": "set_rgb"
+            }
+          ],
+          "colourOnly": true
+        },
+        {
+          "dict": "ParticleRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_g_torn",
+          "to": "sp_confetti_g_torn_tint",
+          "ops": [
+            {
+              "op": "set_rgb"
+            }
+          ],
+          "colourOnly": true
+        },
+        {
+          "dict": "ParticleRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_r_torn",
+          "to": "sp_confetti_r_torn_tint",
+          "ops": [
+            {
+              "op": "set_rgb"
+            }
+          ],
+          "colourOnly": true
+        },
+        {
+          "dict": "ParticleRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_y_torn",
+          "to": "sp_confetti_y_torn_tint",
+          "ops": [
+            {
+              "op": "set_rgb"
+            }
+          ],
+          "colourOnly": true
+        },
+        {
+          "dict": "ParticleRuleDictionary",
+          "from": "ent_dst_inf_ball_clr_b_torn",
+          "to": "sp_confetti_b_torn_tint",
+          "ops": [
+            {
+              "op": "set_rgb"
+            }
+          ],
+          "colourOnly": true
+        }
+      ],
+      "slotCost": 7,
+      "durationS": 1.0,
+      "carryScalars": true,
+      "flag": "fx.confetti",
+      "hidden": true,
+      "onHold": "Not ready (Jay, Nov 3 2026): proportions too big. Code kept; shown only with the fx.confetti flag."
+    },
+    "dir_sparks": {
+      "id": "dir_sparks",
+      "label": "Directional sparks",
+      "blurb": "Cone of sparks along the kill direction (crest light clamped).",
+      "stock": "scr_firework_indep_spiral_burst_rwb",
+      "zoom": 1.0,
+      "events": [
+        {
+          "emitter": "sp_sparks",
+          "particle": "sp_sparks",
+          "stockZoom": [
+            1.0,
+            1.0
+          ],
+          "start": 0.0,
+          "end": 1.0,
+          "as": "sp_dir_sparks",
+          "particleAs": "sp_dir_sparks"
+        }
+      ],
+      "duration": [
+        0.7,
+        0.7
+      ],
+      "stockHeader": {
+        "NumLoops": "0x0",
+        "DurationMin": "0.4",
+        "DurationMax": "0.7",
+        "PlaybackRateScalarMin": "2",
+        "PlaybackRateScalarMax": "2",
+        "DrawListID": "0",
+        "SortEventsByDistance": "1",
+        "CollisionRange": "2",
+        "CollisionProbeDistance": "2",
+        "CollisionType": "2",
+        "ShareEntityCollisions": "0",
+        "OnlyUseBVHCollisions": "1",
+        "effectZoomKFP": []
+      },
+      "numLoops": "0x0",
+      "size": {
+        "min": 0.5,
+        "max": 1.0,
+        "default": 1.0,
+        "step": 0.05,
+        "provenAt": [
+          1.0
+        ]
+      },
+      "proven": true,
+      "status": "1.2.6.1 micro: cone sparks from proven CONE-SPARKS + crest light clamp",
+      "durationS": 0.7,
+      "slotCost": 1,
+      "derive": [
+        {
+          "dict": "EmitterRuleDictionary",
+          "from": "sp_sparks",
+          "to": "sp_dir_sparks",
+          "ops": [
+            {
+              "op": "set_attr",
+              "tag": "IsOneShot",
+              "value": "0"
+            },
+            {
+              "op": "set_domain_attr",
+              "domain": "CreationDomainObj",
+              "tag": "DomainType",
+              "value": "Sphere"
+            },
+            {
+              "op": "set_domain_attr",
+              "domain": "CreationDomainObj",
+              "tag": "IsWorldSpace",
+              "value": "0"
+            },
+            {
+              "op": "set_domain_attr",
+              "domain": "CreationDomainObj",
+              "tag": "IsPointRelative",
+              "value": "0"
+            },
+            {
+              "op": "set_domain_attr",
+              "domain": "TargetDomainObj",
+              "tag": "DomainType",
+              "value": "Box"
+            },
+            {
+              "op": "set_domain_attr",
+              "domain": "TargetDomainObj",
+              "tag": "IsWorldSpace",
+              "value": "0"
+            },
+            {
+              "op": "set_domain_attr",
+              "domain": "TargetDomainObj",
+              "tag": "IsPointRelative",
+              "value": "1"
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxCreationDomain:m_positionKFP",
+              "frames": [
+                [
+                  0,
+                  0,
+                  0,
+                  -0.03,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxCreationDomain:m_rotationKFP",
+              "frames": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxCreationDomain:m_sizeOuterKFP",
+              "frames": [
+                [
+                  0,
+                  0.02,
+                  0.02,
+                  0.02,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxCreationDomain:m_sizeInnerKFP",
+              "frames": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxTargetDomain:m_positionKFP",
+              "frames": [
+                [
+                  0,
+                  0,
+                  0,
+                  1.5,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0.6,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxTargetDomain:m_rotationKFP",
+              "frames": [
+                [
+                  0,
+                  90,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxTargetDomain:m_sizeOuterKFP",
+              "frames": [
+                [
+                  0,
+                  0.18,
+                  0.54,
+                  0.18,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxTargetDomain:m_sizeInnerKFP",
+              "frames": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxEmitterRule:m_spawnRateOverTimeKFP",
+              "frames": [
+                [
+                  0,
+                  50,
+                  80,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxEmitterRule:m_particleLifeKFP",
+              "frames": [
+                [
+                  0,
+                  0.8,
+                  2.2,
+                  0.01,
+                  0.01
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxEmitterRule:m_speedScalarKFP",
+              "frames": [
+                [
+                  0,
+                  1.2,
+                  2.6,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxEmitterRule:m_dampeningScalarKFP",
+              "frames": [
+                [
+                  0,
+                  100,
+                  100,
+                  100,
+                  100
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "dict": "ParticleRuleDictionary",
+          "from": "sp_sparks",
+          "to": "sp_dir_sparks",
+          "ops": [
+            {
+              "op": "set_attr",
+              "tag": "TexFrameIDMin",
+              "value": "2"
+            },
+            {
+              "op": "set_attr",
+              "tag": "TexFrameIDMax",
+              "value": "3"
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "hash_53708FA6",
+              "frames": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "optional": true
+            },
+            {
+              "op": "set_beh_attr",
+              "beh": "Acceleration",
+              "tag": "IsAffectedByZoom",
+              "value": "0",
+              "optional": true
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxu_Acceleration:m_xyzMinKFP",
+              "frames": [
+                [
+                  0,
+                  0,
+                  0,
+                  -2.0,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxu_Acceleration:m_xyzMaxKFP",
+              "frames": [
+                [
+                  0,
+                  0,
+                  0,
+                  -1.5,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxu_Size:m_whdMinKFP",
+              "frames": [
+                [
+                  0,
+                  0.13,
+                  0.19,
+                  0.13,
+                  0
+                ],
+                [
+                  0.7,
+                  0.13,
+                  0.19,
+                  0.13,
+                  0
+                ],
+                [
+                  1,
+                  0.03,
+                  0.03,
+                  0.03,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxu_Size:m_whdMaxKFP",
+              "frames": [
+                [
+                  0,
+                  0.29,
+                  0.48,
+                  0.29,
+                  0
+                ],
+                [
+                  0.4,
+                  0.29,
+                  0.35,
+                  0.29,
+                  0
+                ],
+                [
+                  0.7,
+                  0.29,
+                  0.35,
+                  0.29,
+                  0
+                ],
+                [
+                  1,
+                  0.08,
+                  0.08,
+                  0.08,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxu_Size:m_tblrVelScalarKFP",
+              "frames": [
+                [
+                  0,
+                  0.12,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0.6,
+                  0.0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxu_Dampening:m_xyzMinKFP",
+              "frames": [
+                [
+                  0,
+                  0.54,
+                  0.54,
+                  0.54,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxu_Dampening:m_xyzMaxKFP",
+              "frames": [
+                [
+                  0,
+                  0.73,
+                  0.73,
+                  0.73,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_beh_attr",
+              "beh": "MatrixWeight",
+              "tag": "ReferenceSpace",
+              "value": "1",
+              "optional": true
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxu_MatrixWeight:m_mtxWeightKFP",
+              "frames": [
+                [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0.7,
+                  0,
+                  0.125,
+                  0,
+                  0
+                ],
+                [
+                  0.8,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "optional": true
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxu_Colour:m_rgbaMinKFP",
+              "frames": [
+                [
+                  0,
+                  0.55,
+                  0.65,
+                  1.0,
+                  0
+                ],
+                [
+                  0.05,
+                  0.55,
+                  0.65,
+                  1.0,
+                  1
+                ],
+                [
+                  0.7,
+                  0.55,
+                  0.65,
+                  1.0,
+                  1
+                ],
+                [
+                  1,
+                  0.55,
+                  0.65,
+                  1.0,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxu_Colour:m_rgbaMaxKFP",
+              "frames": [
+                [
+                  0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  0
+                ],
+                [
+                  0.05,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1
+                ],
+                [
+                  0.7,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1
+                ],
+                [
+                  1,
+                  1.0,
+                  1.0,
+                  1.0,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_kfp",
+              "kfp": "ptxu_Colour:m_emissiveIntensityKFP",
+              "frames": [
+                [
+                  0,
+                  16,
+                  16,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  5,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "set_beh_attr",
+              "beh": "Sprite",
+              "tag": "AlignmentMode",
+              "value": "1",
+              "optional": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "presets": {
+    "lightning": {
+      "id": "lightning",
+      "label": "Lightning",
+      "reference": "Lightning v2 (approved structure)",
+      "header": {
+        "DurationMin": "1.6",
+        "DurationMax": "1.6",
+        "DrawListID": "0",
+        "SortEventsByDistance": "0",
+        "CollisionRange": "0",
+        "CollisionProbeDistance": "0",
+        "CollisionType": "0",
+        "ShareEntityCollisions": "0",
+        "OnlyUseBVHCollisions": "0",
+        "PlaybackRateScalarMin": "1",
+        "PlaybackRateScalarMax": "1"
+      },
+      "events": [
+        {
+          "emitter": "sp_smoke",
+          "particle": "sp_smoke",
+          "start": 0.125,
+          "end": 0.375,
+          "zoom": 1.0
+        },
+        {
+          "emitter": "sp_impact",
+          "particle": "sp_impact",
+          "start": 0.125,
+          "end": 0.375,
+          "zoom": 1.0
+        },
+        {
+          "emitter": "sp_bolt",
+          "particle": "sp_bolt",
+          "start": 0.125,
+          "end": 0.375,
+          "zoom": 1.0
+        },
+        {
+          "emitter": "sp_bolt_b",
+          "particle": "sp_bolt_b",
+          "start": 0.175,
+          "end": 0.425,
+          "zoom": 1.0
+        },
+        {
+          "emitter": "sp_cloud",
+          "particle": "sp_cloud",
+          "start": 0.0,
+          "end": 0.25,
+          "zoom": 1.0
+        },
+        {
+          "emitter": "sp_flash",
+          "particle": "sp_flash",
+          "start": 0.125,
+          "end": 0.375,
+          "zoom": 1.0
+        }
+      ],
+      "rules": [
+        "EmitterRuleDictionary/sp_smoke",
+        "EmitterRuleDictionary/sp_impact",
+        "EmitterRuleDictionary/sp_bolt",
+        "EmitterRuleDictionary/sp_bolt_b",
+        "EmitterRuleDictionary/sp_cloud",
+        "EmitterRuleDictionary/sp_flash",
+        "ParticleRuleDictionary/sp_smoke",
+        "ParticleRuleDictionary/sp_impact",
+        "ParticleRuleDictionary/sp_bolt",
+        "ParticleRuleDictionary/sp_bolt_b",
+        "ParticleRuleDictionary/sp_cloud",
+        "ParticleRuleDictionary/sp_flash"
+      ],
+      "textures": [
+        "ptfx_sp_bolt",
+        "ptfx_sp_bolt_b",
+        "ptfx_sp_cloud",
+        "ptfx_sp_impact"
+      ],
+      "fixedTextures": {
+        "ptfx_sp_bolt": "d8358ac6332df886aee28f2c1a5c8a811ca95ae7006665f5f3d43e700f29dc34",
+        "ptfx_sp_bolt_b": "925ee4f858abcc94a80d54075a757c3a1d32f4e4c6ae5ff1ad14a37f83007294",
+        "ptfx_sp_impact": "2eb554495ff1bbdd93ecc6bf2e2c4e94430df465d3764b6527ad425ffa32847d"
+      },
+      "slots": {
+        "cloud": {
+          "texture": "ptfx_sp_cloud",
+          "size": 1024,
+          "bold": "light",
+          "required": true,
+          "label": "Cloud PNG",
+          "aspect": [
+            3.2,
+            1.33
+          ],
+          "placeholder": "placeholder-cloud.png"
+        }
+      },
+      "omit": [
+        "sp_smoke_big",
+        "sp_sparks",
+        "sp_glitter",
+        "sp_sign",
+        "sp_picture"
+      ],
+      "proven": true,
+      "status": "structure = Jay-approved Lightning v2 (approved structure); art replaced by PNG slots",
+      "effectDropdown": "hidden while a preset is on (the preset owns every event)",
+      "count": 6,
+      "onHold": false,
+      "shipped": "1.2.4 (Jay, Nov 3 2026 4:26 AM PT: full presets)"
+    },
+    "firework": {
+      "id": "firework",
+      "label": "Firework",
+      "reference": "Firework v4 (approved structure)",
+      "header": {
+        "DurationMin": "1.65",
+        "DurationMax": "1.65",
+        "DrawListID": "0",
+        "SortEventsByDistance": "0",
+        "CollisionRange": "0",
+        "CollisionProbeDistance": "0",
+        "CollisionType": "0",
+        "ShareEntityCollisions": "0",
+        "OnlyUseBVHCollisions": "0",
+        "PlaybackRateScalarMin": "1",
+        "PlaybackRateScalarMax": "1"
+      },
+      "events": [
+        {
+          "emitter": "sp_flash",
+          "particle": "sp_flash",
+          "start": 0.69697,
+          "end": 0.939394,
+          "zoom": 1.0
+        },
+        {
+          "emitter": "sp_sparks",
+          "particle": "sp_sparks",
+          "start": 0.242424,
+          "end": 0.484848,
+          "zoom": 1.0
+        },
+        {
+          "emitter": "sp_picture",
+          "particle": "sp_picture",
+          "start": 0.69697,
+          "end": 0.939394,
+          "zoom": 1.0
+        },
+        {
+          "emitter": "sp_sign",
+          "particle": "sp_sign",
+          "start": 0.606061,
+          "end": 0.848485,
+          "zoom": 1.0
+        }
+      ],
+      "rules": [
+        "EmitterRuleDictionary/sp_flash",
+        "EmitterRuleDictionary/sp_sparks",
+        "EmitterRuleDictionary/sp_picture",
+        "EmitterRuleDictionary/sp_sign",
+        "ParticleRuleDictionary/sp_flash",
+        "ParticleRuleDictionary/sp_sparks",
+        "ParticleRuleDictionary/sp_picture",
+        "ParticleRuleDictionary/sp_sign"
+      ],
+      "textures": [
+        "ptfx_sp_picture",
+        "ptfx_sp_sign"
+      ],
+      "fixedTextures": {},
+      "slots": {
+        "shell": {
+          "texture": "ptfx_sp_picture",
+          "size": 128,
+          "bold": "off",
+          "required": true,
+          "label": "Shell / burst PNG",
+          "aspect": [
+            1,
+            1
+          ],
+          "placeholder": "placeholder-shell.png"
+        },
+        "logo": {
+          "texture": "ptfx_sp_sign",
+          "size": 512,
+          "bold": null,
+          "required": false,
+          "label": "Name tag (uses the export's sign when empty)",
+          "aspect": [
+            1,
+            1
+          ],
+          "placeholder": "placeholder-logo.png"
+        }
+      },
+      "omit": [
+        "sp_smoke_big",
+        "sp_smoke",
+        "sp_glitter"
+      ],
+      "proven": true,
+      "status": "structure = Jay-approved Firework v4 (approved structure); art replaced by PNG slots",
+      "effectDropdown": "hidden while a preset is on (the preset owns every event)",
+      "count": 4,
+      "onHold": false,
+      "shipped": "1.2.4 (Jay, Nov 3 2026 4:26 AM PT: full presets)",
+      "minPngs": 2,
+      "minPngsNote": "Jay: Firework needs 2 PNGs (shell + name tag). The name tag slot counts as filled by the export's own sign; a 3rd optional slot is still to design."
+    }
+  },
+  "order": [
+    "smoke",
+    "emp",
+    "snow",
+    "stun",
+    "dir_sparks",
+    "ray",
+    "cash",
+    "confetti",
+    "none"
+  ],
+  "excluded": {
+    "electrical": "ent_sht_electrical_box - on hold (TOO STRONG in game)"
+  },
+  "fxsizeLimits": {
+    "motion_diam_p90_m": 8.0,
+    "solid_piece_visible_p90_m": 0.4,
+    "top_m": 3.0,
+    "longest_s": 3.5,
+    "note": "soft glow size is not a size signal"
+  },
+  "dropOrderDeprecated": "dropOrder is superseded (Jay 2026-11-01): no layer is auto-dropped; sliders are capped so every combination fits, the user turns another slider down to free space. Kept only so the tested patch still loads; remove when plan() is rewritten.",
+  "budgetMode": {
+    "mode": "cap-sliders",
+    "nameTagAlwaysOn": true,
+    "noAutoDrop": true,
+    "runningMeter": "Layers N/7 + file size",
+    "uiStatus": "Built in 1.2.4 (H2). Look needs Jay OK (mockup shots in big-fixes/h2-shots)."
+  },
+  "presetsNote": "SHIPPED in 1.2.4 (Jay, Nov 3 2026): Lightning and Firework as full presets. Firework needs 2 PNGs (shell + logo); a 3rd optional slot is still to design. Lightning-stun stays in PRESETS-BACKLOG.md.",
+  "noneOption": "Keep a None option in each section (Jay 2026-11-01).",
+  "excludedNote": "Electrical short: ON HOLD (Jay). No effect definition ships; nothing to flag in code.",
+  "flags": {
+    "fx.confetti": false,
+    "fx.snow-native": false,
+    "fx.cash": false,
+    "fx.ray": false,
+    "fx.emp": false,
+    "fx.snow": false,
+    "fx.hs-marbles": true,
+    "fx.hs-confetti": true,
+    "fx.lightning": false,
+    "fx.lightning-card": false,
+    "fx.firework": false,
+    "fx.primary-storm": true
+  },
+  "fileSizeCap": {
+    "bytes": 16777216,
+    "label": "16 MB",
+    "mode": "warn",
+    "measuredMinBytes": 13739008,
+    "measuredMaxBytes": 15154176,
+    "source": "Jay's PC, 16 real 1.2.4 exports (big-fixes/h2-pc/results-124.jsonl, 2026-11-03). FiveM has no hard .rpf limit; it warns per streamed asset over 16 MiB of memory. The 1.2.3 default (14,405,120 bytes) is what has been played in FiveM.",
+    "decision": "Jay: warn (current) or refuse over the cap"
+  },
+  "combo": {
+    "schema": "modmaker.combo/1",
+    "version": "1.3.0",
+    "budget": 7,
+    "note": "Combo Controls (1.3.0). Every value tuned in the Nov 4-5 2026 test packs is its own control; presets only fill controls. 'sug' = the range tested in game. Kill FX is its own timecycle file and costs 0 (outside the 7-point head budget). LOD costs 0.",
+    "recipeSchema": {
+      "schema": "modmaker.combo.recipe/1",
+      "id": "string",
+      "name": "string",
+      "layers": "{layerId: {knobId: value}}  (a layer listed = on; a knob left out = its default)"
+    },
+    "fixed": "Muzzle + tracer colour and Kill FX sit OUTSIDE the 7-pt head budget (cost 0).",
+    "layers": [
+      {
+        "id": "dir_sparks",
+        "name": "Directional Sparks",
+        "cost": 2,
+        "effect": "dir_sparks",
+        "proven": "CONE-SPARKS, in game 2026-11-05 03:22 PT",
+        "knobs": [
+          {
+            "id": "cone_width",
+            "l": "Cone width",
+            "min": 0.1,
+            "max": 0.4,
+            "step": 0.01,
+            "def": 0.18,
+            "sug": [
+              0.18,
+              0.3
+            ],
+            "unit": "m",
+            "hint": "0.18 proven · 0.24–0.30 wider",
+            "engine": "sp_sparks ptxTargetDomain:m_sizeOuterKFP x/z"
+          },
+          {
+            "id": "direction",
+            "l": "Direction",
+            "min": -90,
+            "max": 90,
+            "step": 5,
+            "def": 0,
+            "sug": [
+              0,
+              0
+            ],
+            "unit": "°",
+            "hint": "0 = along the shot (proven) · tilts the cone up/down",
+            "engine": "sp_sparks target domain position + rotation (tilt about local X)"
+          },
+          {
+            "id": "rate",
+            "l": "Rate",
+            "min": 30,
+            "max": 120,
+            "step": 1,
+            "def": 64,
+            "sug": [
+              50,
+              80
+            ],
+            "unit": "/s",
+            "engine": "sp_sparks m_spawnRateOverTimeKFP [max(50,v-15), min(80,v+15)]"
+          },
+          {
+            "id": "life",
+            "l": "Life",
+            "min": 0.4,
+            "max": 3,
+            "step": 0.1,
+            "def": 2.2,
+            "sug": [
+              0.8,
+              2.2
+            ],
+            "unit": "s",
+            "engine": "sp_sparks m_particleLifeKFP [min(0.8,v), v]"
+          },
+          {
+            "id": "speed",
+            "l": "Speed",
+            "min": 0.6,
+            "max": 3.4,
+            "step": 0.1,
+            "def": 2.6,
+            "sug": [
+              1.2,
+              2.6
+            ],
+            "engine": "sp_sparks m_speedScalarKFP [min(1.2,v), v]"
+          }
+        ]
+      },
+      {
+        "id": "color_morph",
+        "name": "Color Morph",
+        "cost": 1,
+        "proven": "RING4-MORPH (nebula), Jay approved 2026-11-05",
+        "knobs": [
+          {
+            "id": "start",
+            "l": "Start colour",
+            "type": "color",
+            "def": "#D933FF",
+            "engine": "ptxu_Colour rgba keys at 0"
+          },
+          {
+            "id": "end",
+            "l": "End colour",
+            "type": "color",
+            "def": "#26CCFF",
+            "engine": "ptxu_Colour rgba keys from morph_time"
+          },
+          {
+            "id": "morph_time",
+            "l": "Hold start colour",
+            "min": 0.35,
+            "max": 0.4,
+            "step": 0.01,
+            "def": 0.38,
+            "sug": [
+              0.35,
+              0.4
+            ],
+            "unit": "of life",
+            "hint": "Holds the start colour, then shifts to the end colour by 85% of life",
+            "engine": "fx_types colour mode fade, fade_hold v, fade_at 0.85"
+          }
+        ]
+      },
+      {
+        "id": "reverse",
+        "name": "Reverse suction",
+        "cost": 2,
+        "headOnly": true,
+        "proven": "RING4-MORPH method (TARGET-PACK.md): speed x (head - spawn), dampening = speed, m_dampeningScalarKFP 100",
+        "knobs": [
+          {
+            "id": "strength_ramp",
+            "l": "Strength ramp",
+            "type": "lock",
+            "def": "Off",
+            "hint": "no attractor in the template · the pull is speed + dampening (approved RING4 method)",
+            "engine": "none (template has no ptxu_Attractor)"
+          },
+          {
+            "id": "spawn_ring",
+            "l": "Spawn ring",
+            "min": 0.5,
+            "max": 2.0,
+            "step": 0.05,
+            "def": 1.5,
+            "sug": [
+              0.75,
+              1.5
+            ],
+            "unit": "m",
+            "hint": "1.5 RING4 · 0.75 SNAP (half)",
+            "engine": "creation sphere outer (sparks/glitter v, smoke 1.07v, smoke_big 1.27v; inner v/3, 0.4v, 0.6v)"
+          },
+          {
+            "id": "inward_speed",
+            "l": "Inward speed",
+            "min": 0.8,
+            "max": 4.0,
+            "step": 0.1,
+            "def": 2.5,
+            "sug": [
+              1.5,
+              2.5
+            ],
+            "hint": "dampening follows speed (lands on the head)",
+            "engine": "m_speedScalarKFP + ptxu_Dampening xyz (smoke x1.36)"
+          },
+          {
+            "id": "life",
+            "l": "Life",
+            "min": 0.6,
+            "max": 3.0,
+            "step": 0.05,
+            "def": 1.5,
+            "sug": [
+              0.75,
+              1.5
+            ],
+            "unit": "s",
+            "hint": "1.5 RING4 · 0.75 SNAP (half)",
+            "engine": "m_particleLifeKFP (sparks/glitter [0.8v,v], smoke [v,1.33v])"
+          },
+          {
+            "id": "fade_window",
+            "l": "Fade window",
+            "min": 0.05,
+            "max": 0.6,
+            "step": 0.01,
+            "def": 0.4,
+            "sug": [
+              0.22,
+              0.4
+            ],
+            "unit": "of life",
+            "hint": "fade out over the last part of life",
+            "engine": "rgba alpha hold to 1-v, 0 at 1"
+          },
+          {
+            "id": "attach",
+            "l": "Attach",
+            "type": "lock",
+            "def": "Head",
+            "hint": "only head proven on Reverse"
+          }
+        ]
+      },
+      {
+        "id": "crest",
+        "name": "Crest / centre logo",
+        "cost": 1,
+        "proven": "RING4-MORPH-CREST-OUTLINE (whd 1.15, centre) + CONE-SPARKS-CREST light clamp",
+        "knobs": [
+          {
+            "id": "placement",
+            "l": "Placement",
+            "type": "seg",
+            "opts": [
+              "Centre",
+              "Above",
+              "Behind"
+            ],
+            "def": "Centre",
+            "hint": "Centre proven · Above/Behind not tested in game",
+            "engine": "sp_sign creation domain position"
+          },
+          {
+            "id": "size",
+            "l": "Size",
+            "min": 0.2,
+            "max": 1.2,
+            "step": 0.05,
+            "def": 1.15,
+            "sug": [
+              1.15,
+              1.15
+            ],
+            "unit": "m",
+            "engine": "sp_sign ptxu_Size whd constant"
+          },
+          {
+            "id": "light",
+            "l": "Light",
+            "min": 0,
+            "max": 0.8,
+            "step": 0.05,
+            "def": 0.8,
+            "sug": [
+              0.6,
+              0.8
+            ],
+            "hint": "capped ≤0.8 · gone by 20%",
+            "engine": "sp_sign ptxu_Light:m_intensityKFP [max(0,v-0.2), v] -> 0 at 0.2"
+          },
+          {
+            "id": "light_range",
+            "l": "Light range",
+            "min": 0.2,
+            "max": 1.0,
+            "step": 0.05,
+            "def": 1.0,
+            "sug": [
+              0.8,
+              1.0
+            ],
+            "unit": "m",
+            "engine": "sp_sign ptxu_Light:m_rangeKFP [0.8v, v]"
+          },
+          {
+            "id": "life",
+            "l": "Hold",
+            "min": 1.0,
+            "max": 6.0,
+            "step": 0.1,
+            "def": 2.6,
+            "sug": [
+              2.6,
+              5.2
+            ],
+            "unit": "s",
+            "hint": "2.6 RING4 · 5.2 cone crest",
+            "engine": "sp_sign m_particleLifeKFP"
+          }
+        ]
+      },
+      {
+        "id": "kill_fx",
+        "name": "Kill FX pairing",
+        "cost": 0,
+        "costNote": "own timecycle file · never touches bloodfx.dat or the rpf · stacks with any head effect",
+        "knobs": [
+          {
+            "id": "timecycle",
+            "l": "Timecycle",
+            "type": "seg",
+            "opts": [
+              "Mono",
+              "Chroma",
+              "Flash"
+            ],
+            "def": "Flash",
+            "hint": "Flash = white flash · Chroma = flash in the morph end colour · Mono = grey-out + dark edges",
+            "engine": "killfx_modifier preset flash/flash+colour/mono -> killfx/timecycle_mods_4.xml"
+          },
+          {
+            "id": "size",
+            "l": "Size",
+            "min": 0.5,
+            "max": 1.6,
+            "step": 0.1,
+            "def": 1.0,
+            "sug": [
+              1.0,
+              1.0
+            ],
+            "hint": "strength = 0.6 x size (max 1)",
+            "engine": "killfx_modifier strength"
+          }
+        ]
+      },
+      {
+        "id": "lod",
+        "name": "LOD distance",
+        "cost": 0,
+        "knobs": [
+          {
+            "id": "dist",
+            "l": "LOD distance",
+            "min": 40,
+            "max": 120,
+            "step": 5,
+            "def": 100,
+            "sug": [
+              70,
+              100
+            ],
+            "unit": "m",
+            "hint": "full detail to 40% of this, fades to it (stock 10–70 m)",
+            "engine": "hook LodEvoDistanceMax = v, LodEvoDistanceMin = 0.4v"
+          }
+        ]
+      }
+    ],
+    "recipes": [
+      {
+        "schema": "modmaker.combo.recipe/1",
+        "id": "ring4-morph-crest",
+        "name": "Nebula Reverse (RING4-MORPH)",
+        "from": "RING4-MORPH-CREST-OUTLINE (installed, Jay approved)",
+        "layers": {
+          "reverse": {},
+          "color_morph": {},
+          "lod": {}
+        }
+      },
+      {
+        "schema": "modmaker.combo.recipe/1",
+        "id": "snap-reverse",
+        "name": "SNAP Reverse",
+        "from": "SNAP (half ring, half life, inward 1.5, fade 40%)",
+        "layers": {
+          "reverse": {
+            "spawn_ring": 0.75,
+            "life": 0.75,
+            "inward_speed": 1.5,
+            "fade_window": 0.4
+          },
+          "color_morph": {}
+        }
+      },
+      {
+        "schema": "modmaker.combo.recipe/1",
+        "id": "cone-sparks-crest",
+        "name": "Cone Sparks",
+        "from": "CONE-SPARKS-CREST (in game 2026-11-05)",
+        "layers": {
+          "dir_sparks": {}
+        }
+      },
+      {
+        "schema": "modmaker.combo.recipe/1",
+        "id": "cone-crest-kill",
+        "name": "Cone + Kill FX",
+        "from": "CONE-SPARKS-CREST + Kill FX flash",
+        "layers": {
+          "dir_sparks": {},
+          "kill_fx": {},
+          "lod": {}
+        }
+      },
+      {
+        "schema": "modmaker.combo.recipe/1",
+        "id": "full-combo",
+        "name": "Full combo (all ingredients)",
+        "from": "every layer at its proven default",
+        "layers": {
+          "dir_sparks": {},
+          "color_morph": {},
+          "reverse": {},
+          "kill_fx": {},
+          "lod": {}
+        }
+      }
+    ]
+  }
+}

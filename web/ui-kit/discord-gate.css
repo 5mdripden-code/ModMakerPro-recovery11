@@ -1,0 +1,90 @@
+/* ModMaker 1.7.4 (claude/n174-discord): the required-Discord screen and the "2 hours started" screen.
+   Brand accent orange #f97316. Sizes in px with max-width/max-height in vw/vh so 50/100/150/200 % scaling all fit.
+   Above the app (z 75/76), below the account screens (#mm-account z 80) and the sign-in popout (.rs-plans z 9999). */
+.dg-scrim{position:fixed;inset:0;z-index:75;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;
+  background:radial-gradient(ellipse at 50% 30%,rgba(249,115,22,.10),rgba(5,5,5,.0) 55%),rgba(5,5,6,.94);
+  color:#fafafa;font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;overflow:auto}
+.dg-scrim *{box-sizing:border-box}
+/* The frameless title bar (40px, minimise/maximise/close/drag) stays above the screen, so the window can still be
+   moved and closed; the screen starts below it. body.native-frame has no title bar (the OS draws one). */
+html.dg-open #titlebar{position:relative;z-index:77}
+body:not(.native-frame) .dg-scrim{top:40px}
+body:not(.native-frame) .dg-card{max-height:calc(100vh - 72px)}
+.dt-scrim{z-index:76;background:rgba(5,5,6,.82)}
+.dg-card{position:relative;width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;margin:auto;padding:28px 30px 22px;border-radius:18px;
+  background:linear-gradient(180deg,#17181c,#111214);border:1px solid #2a2b31;box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(249,115,22,.08);text-align:left}
+.dg-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,#f97316,#fb923c 60%,rgba(249,115,22,0))}
+.dg-badge{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  color:#f97316;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35)}
+.dg-badge svg{width:24px;height:24px}
+.dt-badge.on{color:#fff;background:#f97316;border-color:#f97316;box-shadow:0 0 0 6px rgba(249,115,22,.14)}
+.dg-card h2{margin:0 0 6px;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:#fafafa}
+.dg-who{margin:0 0 8px;color:#a1a1aa;font-size:13px}
+.dg-who b{color:#e4e4e7;font-weight:600}
+.dg-lead{margin:0 0 14px;color:#c4c4cc;font-size:14px}
+.dg-safe{list-style:none;margin:0 0 18px;padding:12px 14px;border-radius:12px;background:#0c0c0e;border:1px solid #232327;display:grid;gap:7px}
+.dg-safe li{display:flex;align-items:center;gap:9px;color:#d4d4d8;font-size:13px}
+.dg-ok{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#22c55e;background:rgba(34,197,94,.12)}
+.dg-acts{display:flex;flex-direction:column;gap:10px}
+.dg-row{display:flex;gap:10px;flex-wrap:wrap}
+.dg-row>*{flex:1 1 140px}
+.dg-go,.dg-alt,.dg-bar-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:10px 16px;border-radius:11px;
+  font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;transition:filter .12s,background .12s,border-color .12s}
+.dg-go{width:100%;border:1px solid #f97316;background:#f97316;color:#111}
+.dg-go:hover:not([disabled]){filter:brightness(1.08)}
+.dg-alt{border:1px solid #34343b;background:#18181b;color:#f4f4f5}
+.dg-alt:hover:not([disabled]){border-color:#f97316;color:#fff}
+.dg-go[disabled],.dg-alt[disabled]{opacity:.5;cursor:default}
+.dg-go:focus-visible,.dg-alt:focus-visible,.dg-copy:focus-visible,.dg-link:focus-visible,.dg-bar-btn:focus-visible{outline:2px solid #fb923c;outline-offset:2px}
+.dg-wait{margin-top:12px;color:#fdba74;font-size:13px}
+.dg-wait[hidden]{display:none}
+.dg-link{border:0;background:none;color:#fb923c;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.dg-err{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35)}
+.dg-err-text{flex:1 1 auto;color:#fecaca;font-size:13px;user-select:text;-webkit-user-select:text;cursor:text;word-break:break-word}
+.dg-copy{flex:0 0 auto;border:1px solid #3f3f46;background:#18181b;color:#e4e4e7;border-radius:8px;padding:4px 10px;font-family:inherit;font-weight:600;font-size:12px;line-height:1.3;cursor:pointer}
+.dg-copy:hover{border-color:#f97316}
+.dt-err{background:rgba(249,115,22,.07);border-color:rgba(249,115,22,.35)}
+.dt-err .dg-err-text{color:#fed7aa}
+.dg-grace{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px dashed #3f3f46;background:#0e0e10}
+.dg-grace p{margin:0 0 10px;color:#a1a1aa;font-size:13px}
+.dg-why{margin:16px 0 0;color:#71717a;font-size:12px}
+.dg-spin{width:34px;height:34px;margin:6px 0 4px;border-radius:50%;border:3px solid rgba(249,115,22,.22);border-top-color:#f97316;animation:dgspin .9s linear infinite}
+@keyframes dgspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.dg-spin{animation-duration:3s}}
+/* the countdown */
+.dt-clock{margin:4px 0 12px;padding:16px 16px 14px;border-radius:14px;background:#0c0c0e;border:1px solid rgba(249,115,22,.3);text-align:center}
+.dt-time{font:700 44px/1.05 "Segoe UI",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em;color:#f97316}
+.dt-sub{margin-top:2px;color:#a1a1aa;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+.dt-bar{margin-top:12px;height:6px;border-radius:6px;background:#232327;overflow:hidden}
+.dt-bar i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#f97316,#fb923c)}
+.dt-note{margin:0 0 16px;color:#a1a1aa;font-size:12.5px}
+.dt-acts{margin-top:4px}
+/* the offline-grace bar */
+.dg-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:74;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);
+  padding:8px 8px 8px 14px;border-radius:12px;background:#141417;border:1px solid rgba(249,115,22,.45);box-shadow:0 10px 30px rgba(0,0,0,.5);
+  color:#e4e4e7;font:13px/1.35 Inter,"Segoe UI",system-ui,sans-serif}
+.dg-bar-dot{width:8px;height:8px;border-radius:50%;background:#f97316;flex:0 0 auto}
+.dg-bar-btn{min-height:32px;padding:6px 12px;border:1px solid #f97316;background:#f97316;color:#111;font-size:13px}
+.dg-bar-btn svg{width:15px;height:15px}
+/* short windows (200 % on a 900 px screen = 450 px): the action, the error and Continue offline come first, no scrolling for them */
+@media (max-height:640px){
+  .dg-card{display:flex;flex-direction:column;padding:16px 20px 14px}
+  .dg-card>*{flex-shrink:0}
+  .dg-badge{width:36px;height:36px;border-radius:10px;margin-bottom:8px}
+  .dg-badge svg{width:19px;height:19px}
+  .dg-card h2{font-size:18px;margin-bottom:4px}
+  .dg-who{margin-bottom:4px}
+  .dg-lead{font-size:13px;margin-bottom:10px}
+  .dg-go,.dg-alt{min-height:36px;padding:7px 14px}
+  .dg-err{margin-top:8px;padding:8px 10px}
+  .dg-grace{margin-top:8px;padding:8px 12px}
+  .dg-grace p{margin-bottom:6px;font-size:12.5px}
+  .dg-safe{order:5;margin:12px 0 0;padding:8px 12px;gap:4px}
+  .dg-safe li{font-size:12.5px}
+  .dg-why{order:6;margin-top:10px}
+  .dt-clock{margin-bottom:8px;padding:10px 12px}
+  .dt-time{font-size:34px}
+  .dt-note{margin-bottom:10px}
+}
+.dg-upd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border-radius:12px;border:1px solid rgba(249,115,22,.35);background:rgba(249,115,22,.06);color:#fed7aa;font-size:13px}
+.dg-upd span{flex:1 1 160px}

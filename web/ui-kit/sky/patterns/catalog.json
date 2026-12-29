@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "_note": "Sky patterns (1.7.6). Each pattern is ONE seamless greyscale PNG (1024, made by tools/sky-patterns/make_patterns.py). The app tints it, scales it by Strength and tiles it Scale x Scale into the pack's starfield (the sky dome texture, additive, night only). Adding a pattern = its PNG here + one line below; no code. The host (modmaker/sky_pattern.py) reads this same file.",
+  "sheetPx": 1024,
+  "dome": {
+    "sheetDegrees": 90,
+    "status": "provisional",
+    "why": "One starfield sheet is drawn as 90 degrees around and horizon to zenith. The game's own mapping is not measured yet (rig check), so this one number is the place to change it.",
+    "looks": {"day": 0, "sunset": 0.25, "dark": 1}
+  },
+  "limits": {"strength": [5, 100], "scale": [1, 4]},
+  "groups": [
+    {"id": "stars", "label": "Stars"},
+    {"id": "galaxy", "label": "Galaxy"},
+    {"id": "clouds", "label": "Clouds"},
+    {"id": "grids", "label": "Grids"}
+  ],
+  "patterns": [
+    {"id": "starfield", "label": "Starfield", "group": "stars", "file": "starfield.png", "tint": "#FFFFFF", "strength": 80, "scale": 1, "blurb": "Thousands of fine stars in natural clusters."},
+    {"id": "stars-bright", "label": "Bright stars", "group": "stars", "file": "stars-bright.png", "tint": "#FFFFFF", "strength": 90, "scale": 1, "blurb": "Fewer, bigger stars with a soft glow."},
+    {"id": "nebula", "label": "Nebula", "group": "galaxy", "file": "nebula.png", "tint": "#9B7BFF", "strength": 45, "scale": 1, "blurb": "Glowing gas clouds and dark dust."},
+    {"id": "galaxy-band", "label": "Galaxy band", "group": "galaxy", "file": "galaxy-band.png", "tint": "#DCE6FF", "strength": 70, "scale": 1, "blurb": "A Milky Way band of star dust round the sky."},
+    {"id": "clouds-soft", "label": "Soft clouds", "group": "clouds", "file": "clouds-soft.png", "tint": "#C9D6EA", "strength": 50, "scale": 1, "blurb": "Puffy clouds lit by the moon."},
+    {"id": "clouds-wispy", "label": "Wispy clouds", "group": "clouds", "file": "clouds-wispy.png", "tint": "#DDE6F2", "strength": 55, "scale": 1, "blurb": "Thin high streaks."},
+    {"id": "grid-lines", "label": "Grid", "group": "grids", "file": "grid-lines.png", "tint": "#2EC8FF", "strength": 60, "scale": 1, "blurb": "Glowing square grid lines."},
+    {"id": "hex", "label": "Hex", "group": "grids", "file": "hex.png", "tint": "#F97316", "strength": 60, "scale": 1, "blurb": "Honeycomb outlines."},
+    {"id": "dots", "label": "Dots", "group": "grids", "file": "dots.png", "tint": "#FFD166", "strength": 60, "scale": 1, "blurb": "A staggered dot matrix."},
+    {"id": "diamond", "label": "Diamond", "group": "grids", "file": "diamond.png", "tint": "#B784FF", "strength": 60, "scale": 1, "blurb": "Diagonal lattice with bright nodes."},
+    {"id": "triangles", "label": "Triangles", "group": "grids", "file": "triangles.png", "tint": "#2EF2C8", "strength": 60, "scale": 1, "blurb": "Isometric triangle lattice."}
+  ]
+}

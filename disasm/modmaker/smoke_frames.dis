@@ -1,0 +1,3185 @@
+"""Keep sp_smoke on the clean cells of the 6x6 billow sheet.
+
+Frames 9-24 are cut off at the cell edge. Faint alpha there turns into a
+square once the smoke is bright. Spawn and the animation stay inside 0-8,
+or inside 25-35 when the rule already starts on that later run. sp_smoke_big
+is not an effect event, so this does not retarget it.
+"""
+
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 ('Keep sp_smoke on the clean cells of the 6x6 billow sheet.\n\nFrames 9-24 are cut off at the cell edge. Faint alpha there turns into a\nsquare once the smoke is bright. Spawn and the animation stay inside 0-8,\nor inside 25-35 when the rule already starts on that later run. sp_smoke_big\nis not an effect event, so this does not retarget it.\n')
+              4 STORE_NAME               0 (__doc__)
+
+  8           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('annotations',))
+             10 IMPORT_NAME              1 (__future__)
+             12 IMPORT_FROM              2 (annotations)
+             14 STORE_NAME               2 (annotations)
+             16 POP_TOP
+
+ 10          18 LOAD_CONST               1 (0)
+             20 LOAD_CONST               3 (None)
+             22 IMPORT_NAME              3 (re)
+             24 STORE_NAME               3 (re)
+
+ 12          26 LOAD_CONST               1 (0)
+             28 LOAD_CONST               4 (('find_item', 'splice'))
+             30 IMPORT_NAME              4 (modmaker.glitter_layer)
+             32 IMPORT_FROM              5 (find_item)
+             34 STORE_NAME               5 (find_item)
+             36 IMPORT_FROM              6 (splice)
+             38 STORE_NAME               6 (splice)
+             40 POP_TOP
+
+ 14          42 LOAD_CONST               5 ('sp_smoke')
+             44 STORE_NAME               7 (RULE)
+
+ 16          46 LOAD_CONST               6 (((0, 8), (25, 35)))
+             48 STORE_NAME               8 (CLEAN)
+
+ 19          50 LOAD_CONST              15 (('lo', 'float', 'hi', 'float', 'return', 'tuple'))
+             52 LOAD_CONST               7 (<code object restrict at 0x000001EFB8DB0310, file "modmaker\smoke_frames.py", line 19>)
+             54 MAKE_FUNCTION            4 (annotations)
+             56 STORE_NAME               9 (restrict)
+
+ 36          58 LOAD_CONST              16 (('lo', 'int', 'return', 'tuple'))
+             60 LOAD_CONST               8 (<code object _clean_band at 0x000001EFB8A82170, file "modmaker\smoke_frames.py", line 36>)
+             62 MAKE_FUNCTION            4 (annotations)
+             64 STORE_NAME              10 (_clean_band)
+
+ 40          66 LOAD_CONST              17 (('item', 'str', 'tag', 'str', 'value', 'int', 'return', 'str'))
+             68 LOAD_CONST               9 (<code object _set_value at 0x000001EFB8C09430, file "modmaker\smoke_frames.py", line 40>)
+             70 MAKE_FUNCTION            4 (annotations)
+             72 STORE_NAME              11 (_set_value)
+
+ 50          74 LOAD_CONST              18 (('item', 'str', 'return', 'str'))
+             76 LOAD_CONST              10 (<code object _clamp_item at 0x000001EFB89BC120, file "modmaker\smoke_frames.py", line 50>)
+             78 MAKE_FUNCTION            4 (annotations)
+             80 STORE_NAME              12 (_clamp_item)
+
+ 72          82 LOAD_CONST              19 (('xml', 'str', 'return', 'str'))
+             84 LOAD_CONST              11 (<code object clamp_xml at 0x000001EFB8C5CD20, file "modmaker\smoke_frames.py", line 72>)
+             86 MAKE_FUNCTION            4 (annotations)
+             88 STORE_NAME              13 (clamp_xml)
+
+ 86          90 LOAD_CONST              12 (4.0)
+             92 STORE_NAME              14 (SPREAD_MAX)
+
+ 89          94 LOAD_CONST              19 (('xml', 'str', 'return', 'str'))
+             96 LOAD_CONST              13 (<code object scale_smoke at 0x000001EFB87B28E0, file "modmaker\smoke_frames.py", line 89>)
+             98 MAKE_FUNCTION            4 (annotations)
+            100 STORE_NAME              15 (scale_smoke)
+
+118         102 LOAD_CONST              20 ((3.5, 1.0))
+            104 LOAD_CONST              21 (('xml', 'str', 'cap', 'float', 'spread', 'float', 'return', 'str'))
+            106 LOAD_CONST              14 (<code object clamp_smoke_edges at 0x000001EFB8D21770, file "modmaker\smoke_frames.py", line 118>)
+            108 MAKE_FUNCTION            5 (defaults, annotations)
+            110 STORE_NAME              16 (clamp_smoke_edges)
+            112 RETURN_CONST             3 (None)
+
+Disassembly of <code object restrict at 0x000001EFB8DB0310, file "modmaker\smoke_frames.py", line 19>:
+ 19           0 RESUME                   0
+
+ 21           2 LOAD_GLOBAL              1 (NULL + int)
+             12 LOAD_GLOBAL              3 (NULL + round)
+             22 LOAD_GLOBAL              5 (NULL + float)
+             32 LOAD_FAST                0 (lo)
+             34 CALL                     1
+             42 CALL                     1
+             50 CALL                     1
+             58 LOAD_GLOBAL              1 (NULL + int)
+             68 LOAD_GLOBAL              3 (NULL + round)
+             78 LOAD_GLOBAL              5 (NULL + float)
+             88 LOAD_FAST                1 (hi)
+             90 CALL                     1
+             98 CALL                     1
+            106 CALL                     1
+            114 STORE_FAST               3 (hi_i)
+            116 STORE_FAST               2 (lo_i)
+
+ 22         118 LOAD_FAST                2 (lo_i)
+            120 LOAD_FAST                3 (hi_i)
+            122 COMPARE_OP              68 (>)
+            126 POP_JUMP_IF_FALSE        4 (to 136)
+
+ 23         128 LOAD_FAST                3 (hi_i)
+            130 LOAD_FAST                2 (lo_i)
+            132 STORE_FAST               3 (hi_i)
+            134 STORE_FAST               2 (lo_i)
+
+ 24     >>  136 LOAD_GLOBAL              6 (CLEAN)
+            146 GET_ITER
+        >>  148 FOR_ITER                31 (to 214)
+            152 UNPACK_SEQUENCE          2
+            156 STORE_FAST               4 (start)
+            158 STORE_FAST               5 (end)
+
+ 25         160 LOAD_FAST                4 (start)
+            162 LOAD_FAST                2 (lo_i)
+            164 SWAP                     2
+            166 COPY                     2
+            168 COMPARE_OP              26 (<=)
+            172 POP_JUMP_IF_FALSE       12 (to 198)
+            174 LOAD_FAST                3 (hi_i)
+            176 SWAP                     2
+            178 COPY                     2
+            180 COMPARE_OP              26 (<=)
+            184 POP_JUMP_IF_FALSE        6 (to 198)
+            186 LOAD_FAST                5 (end)
+            188 COMPARE_OP              26 (<=)
+            192 POP_JUMP_IF_TRUE         1 (to 196)
+            194 JUMP_BACKWARD           24 (to 148)
+        >>  196 JUMP_FORWARD             2 (to 202)
+        >>  198 POP_TOP
+            200 JUMP_BACKWARD           27 (to 148)
+
+ 26     >>  202 LOAD_FAST                2 (lo_i)
+            204 LOAD_FAST                3 (hi_i)
+            206 BUILD_TUPLE              2
+            208 SWAP                     2
+            210 POP_TOP
+            212 RETURN_VALUE
+
+ 24     >>  214 END_FOR
+
+ 27         216 LOAD_FAST                2 (lo_i)
+            218 LOAD_CONST               1 (8)
+            220 COMPARE_OP              26 (<=)
+            224 POP_JUMP_IF_FALSE       14 (to 254)
+
+ 28         226 LOAD_GLOBAL              9 (NULL + max)
+            236 LOAD_CONST               2 (0)
+            238 LOAD_FAST                2 (lo_i)
+            240 CALL                     2
+            248 LOAD_CONST               1 (8)
+            250 BUILD_TUPLE              2
+            252 RETURN_VALUE
+
+ 29     >>  254 LOAD_FAST                2 (lo_i)
+            256 LOAD_CONST               3 (25)
+            258 COMPARE_OP              92 (>=)
+            262 POP_JUMP_IF_FALSE       24 (to 312)
+
+ 30         264 LOAD_GLOBAL              9 (NULL + max)
+            274 LOAD_CONST               3 (25)
+            276 LOAD_FAST                2 (lo_i)
+            278 CALL                     2
+            286 LOAD_GLOBAL             11 (NULL + min)
+            296 LOAD_CONST               4 (35)
+            298 LOAD_FAST                3 (hi_i)
+            300 CALL                     2
+            308 BUILD_TUPLE              2
+            310 RETURN_VALUE
+
+ 31     >>  312 LOAD_FAST                3 (hi_i)
+            314 LOAD_CONST               3 (25)
+            316 COMPARE_OP              92 (>=)
+            320 POP_JUMP_IF_FALSE       14 (to 350)
+
+ 32         322 LOAD_CONST               3 (25)
+            324 LOAD_GLOBAL             11 (NULL + min)
+            334 LOAD_CONST               4 (35)
+            336 LOAD_FAST                3 (hi_i)
+            338 CALL                     2
+            346 BUILD_TUPLE              2
+            348 RETURN_VALUE
+
+ 33     >>  350 RETURN_CONST             5 ((0, 8))
+
+Disassembly of <code object _clean_band at 0x000001EFB8A82170, file "modmaker\smoke_frames.py", line 36>:
+ 36           0 RESUME                   0
+
+ 37           2 LOAD_FAST                0 (lo)
+              4 LOAD_CONST               1 (25)
+              6 COMPARE_OP              92 (>=)
+             10 POP_JUMP_IF_FALSE        2 (to 16)
+             12 LOAD_CONST               2 ((25, 35))
+             14 RETURN_VALUE
+        >>   16 LOAD_CONST               3 ((0, 8))
+             18 RETURN_VALUE
+
+Disassembly of <code object _set_value at 0x000001EFB8C09430, file "modmaker\smoke_frames.py", line 40>:
+ 40           0 RESUME                   0
+
+ 41           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (compile)
+             32 LOAD_CONST               1 ('(<')
+             34 LOAD_FAST                1 (tag)
+             36 FORMAT_VALUE             0
+             38 LOAD_CONST               2 ('\\s+value=")[^"]*("\\s*/>)')
+             40 BUILD_STRING             3
+             42 CALL                     1
+             50 STORE_FAST               3 (attr)
+
+ 42          52 LOAD_FAST                3 (attr)
+             54 LOAD_ATTR                5 (NULL|self + search)
+             74 LOAD_FAST                0 (item)
+             76 CALL                     1
+             84 POP_JUMP_IF_FALSE       33 (to 152)
+
+ 43          86 LOAD_FAST                3 (attr)
+             88 LOAD_ATTR                7 (NULL|self + sub)
+            108 LOAD_CONST               3 ('\\g<1>')
+            110 LOAD_GLOBAL              9 (NULL + int)
+            120 LOAD_FAST                2 (value)
+            122 CALL                     1
+            130 FORMAT_VALUE             0
+            132 LOAD_CONST               4 ('\\2')
+            134 BUILD_STRING             3
+            136 LOAD_FAST                0 (item)
+            138 LOAD_CONST               5 (1)
+            140 KW_NAMES                 6 (('count',))
+            142 CALL                     3
+            150 RETURN_VALUE
+
+ 44     >>  152 LOAD_GLOBAL              1 (NULL + re)
+            162 LOAD_ATTR                2 (compile)
+            182 LOAD_CONST               1 ('(<')
+            184 LOAD_FAST                1 (tag)
+            186 FORMAT_VALUE             0
+            188 LOAD_CONST               7 ('>)[^<]*(</')
+            190 LOAD_FAST                1 (tag)
+            192 FORMAT_VALUE             0
+            194 LOAD_CONST               8 ('>)')
+            196 BUILD_STRING             5
+            198 CALL                     1
+            206 STORE_FAST               4 (body)
+
+ 45         208 LOAD_FAST                4 (body)
+            210 LOAD_ATTR                5 (NULL|self + search)
+            230 LOAD_FAST                0 (item)
+            232 CALL                     1
+            240 POP_JUMP_IF_FALSE       33 (to 308)
+
+ 46         242 LOAD_FAST                4 (body)
+            244 LOAD_ATTR                7 (NULL|self + sub)
+            264 LOAD_CONST               3 ('\\g<1>')
+            266 LOAD_GLOBAL              9 (NULL + int)
+            276 LOAD_FAST                2 (value)
+            278 CALL                     1
+            286 FORMAT_VALUE             0
+            288 LOAD_CONST               4 ('\\2')
+            290 BUILD_STRING             3
+            292 LOAD_FAST                0 (item)
+            294 LOAD_CONST               5 (1)
+            296 KW_NAMES                 6 (('count',))
+            298 CALL                     3
+            306 RETURN_VALUE
+
+ 47     >>  308 LOAD_FAST                0 (item)
+            310 RETURN_VALUE
+
+Disassembly of <code object _clamp_item at 0x000001EFB89BC120, file "modmaker\smoke_frames.py", line 50>:
+ 50           0 RESUME                   0
+
+ 51           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (search)
+             32 LOAD_CONST               1 ('<TexFrameIDMin\\s+value="([^"]*)"')
+             34 LOAD_FAST                0 (item)
+             36 CALL                     2
+             44 STORE_FAST               1 (mins)
+
+ 52          46 LOAD_GLOBAL              1 (NULL + re)
+             56 LOAD_ATTR                2 (search)
+             76 LOAD_CONST               2 ('<TexFrameIDMax\\s+value="([^"]*)"')
+             78 LOAD_FAST                0 (item)
+             80 CALL                     2
+             88 STORE_FAST               2 (maxs)
+
+ 53          90 LOAD_FAST                1 (mins)
+             92 POP_JUMP_IF_FALSE       74 (to 242)
+             94 LOAD_FAST                2 (maxs)
+             96 POP_JUMP_IF_FALSE       72 (to 242)
+
+ 54          98 LOAD_GLOBAL              5 (NULL + restrict)
+            108 LOAD_FAST                1 (mins)
+            110 LOAD_ATTR                7 (NULL|self + group)
+            130 LOAD_CONST               3 (1)
+            132 CALL                     1
+            140 LOAD_FAST                2 (maxs)
+            142 LOAD_ATTR                7 (NULL|self + group)
+            162 LOAD_CONST               3 (1)
+            164 CALL                     1
+            172 CALL                     2
+            180 UNPACK_SEQUENCE          2
+            184 STORE_FAST               3 (lo)
+            186 STORE_FAST               4 (hi)
+
+ 55         188 LOAD_GLOBAL              9 (NULL + _set_value)
+            198 LOAD_FAST                0 (item)
+            200 LOAD_CONST               4 ('TexFrameIDMin')
+            202 LOAD_FAST                3 (lo)
+            204 CALL                     3
+            212 STORE_FAST               0 (item)
+
+ 56         214 LOAD_GLOBAL              9 (NULL + _set_value)
+            224 LOAD_FAST                0 (item)
+            226 LOAD_CONST               5 ('TexFrameIDMax')
+            228 LOAD_FAST                4 (hi)
+            230 CALL                     3
+            238 STORE_FAST               0 (item)
+            240 JUMP_FORWARD             5 (to 252)
+
+ 58     >>  242 LOAD_CONST               6 ((0, 8))
+            244 UNPACK_SEQUENCE          2
+            248 STORE_FAST               3 (lo)
+            250 STORE_FAST               4 (hi)
+
+ 59     >>  252 LOAD_GLOBAL              1 (NULL + re)
+            262 LOAD_ATTR                2 (search)
+            282 LOAD_CONST               7 ('<LastFrameID\\s+value="([^"]*)"')
+            284 LOAD_FAST                0 (item)
+            286 CALL                     2
+            294 STORE_FAST               5 (last)
+
+ 60         296 LOAD_FAST                5 (last)
+            298 POP_JUMP_IF_FALSE       88 (to 476)
+
+ 61         300 LOAD_GLOBAL             11 (NULL + _clean_band)
+            310 LOAD_FAST                1 (mins)
+            312 POP_JUMP_IF_FALSE        2 (to 318)
+            314 LOAD_FAST                3 (lo)
+            316 JUMP_FORWARD             1 (to 320)
+        >>  318 LOAD_CONST               8 (0)
+        >>  320 CALL                     1
+            328 UNPACK_SEQUENCE          2
+            332 STORE_FAST               6 (band_lo)
+            334 STORE_FAST               7 (band_hi)
+
+ 62         336 NOP
+
+ 63         338 LOAD_GLOBAL             13 (NULL + int)
+            348 LOAD_GLOBAL             15 (NULL + round)
+            358 LOAD_GLOBAL             17 (NULL + float)
+            368 LOAD_FAST                5 (last)
+            370 LOAD_ATTR                7 (NULL|self + group)
+            390 LOAD_CONST               3 (1)
+            392 CALL                     1
+            400 CALL                     1
+            408 CALL                     1
+            416 CALL                     1
+            424 STORE_FAST               8 (current)
+
+ 66     >>  426 LOAD_FAST                8 (current)
+            428 LOAD_FAST                6 (band_lo)
+            430 COMPARE_OP               2 (<)
+            434 POP_JUMP_IF_TRUE         5 (to 446)
+            436 LOAD_FAST                8 (current)
+            438 LOAD_FAST                7 (band_hi)
+            440 COMPARE_OP              68 (>)
+            444 POP_JUMP_IF_FALSE        2 (to 450)
+
+ 67     >>  446 LOAD_FAST                4 (hi)
+            448 STORE_FAST               8 (current)
+
+ 68     >>  450 LOAD_GLOBAL              9 (NULL + _set_value)
+            460 LOAD_FAST                0 (item)
+            462 LOAD_CONST               9 ('LastFrameID')
+            464 LOAD_FAST                8 (current)
+            466 CALL                     3
+            474 STORE_FAST               0 (item)
+
+ 69     >>  476 LOAD_FAST                0 (item)
+            478 RETURN_VALUE
+        >>  480 PUSH_EXC_INFO
+
+ 64         482 LOAD_GLOBAL             18 (TypeError)
+            492 LOAD_GLOBAL             20 (ValueError)
+            502 BUILD_TUPLE              2
+            504 CHECK_EXC_MATCH
+            506 POP_JUMP_IF_FALSE        5 (to 518)
+            508 POP_TOP
+
+ 65         510 LOAD_FAST                4 (hi)
+            512 STORE_FAST               8 (current)
+            514 POP_EXCEPT
+            516 JUMP_BACKWARD           46 (to 426)
+
+ 64     >>  518 RERAISE                  0
+        >>  520 COPY                     3
+            522 POP_EXCEPT
+            524 RERAISE                  1
+ExceptionTable:
+  338 to 424 -> 480 [0]
+  480 to 512 -> 520 [1] lasti
+  518 to 518 -> 520 [1] lasti
+
+Disassembly of <code object clamp_xml at 0x000001EFB8C5CD20, file "modmaker\smoke_frames.py", line 72>:
+ 72           0 RESUME                   0
+
+ 74           2 NOP
+
+ 75           4 LOAD_GLOBAL              1 (NULL + find_item)
+             14 LOAD_FAST                0 (xml)
+             16 LOAD_CONST               1 ('ParticleRuleDictionary')
+             18 LOAD_GLOBAL              2 (RULE)
+             28 CALL                     3
+             36 STORE_FAST               1 (found)
+
+ 78          38 LOAD_FAST                1 (found)
+             40 POP_JUMP_IF_NOT_NONE     2 (to 46)
+
+ 79          42 LOAD_FAST                0 (xml)
+             44 RETURN_VALUE
+
+ 80     >>   46 LOAD_GLOBAL              7 (NULL + _clamp_item)
+             56 LOAD_FAST                1 (found)
+             58 LOAD_CONST               2 (2)
+             60 BINARY_SUBSCR
+             64 CALL                     1
+             72 STORE_FAST               2 (updated)
+
+ 81          74 LOAD_FAST                2 (updated)
+             76 LOAD_FAST                1 (found)
+             78 LOAD_CONST               2 (2)
+             80 BINARY_SUBSCR
+             84 COMPARE_OP              40 (==)
+             88 POP_JUMP_IF_FALSE        2 (to 94)
+
+ 82          90 LOAD_FAST                0 (xml)
+             92 RETURN_VALUE
+
+ 83     >>   94 LOAD_GLOBAL              9 (NULL + splice)
+            104 LOAD_FAST                0 (xml)
+            106 LOAD_FAST                1 (found)
+            108 LOAD_CONST               3 (0)
+            110 BINARY_SUBSCR
+            114 LOAD_FAST                1 (found)
+            116 LOAD_CONST               4 (1)
+            118 BINARY_SUBSCR
+            122 LOAD_FAST                2 (updated)
+            124 CALL                     4
+            132 RETURN_VALUE
+        >>  134 PUSH_EXC_INFO
+
+ 76         136 LOAD_GLOBAL              4 (ValueError)
+            146 CHECK_EXC_MATCH
+            148 POP_JUMP_IF_FALSE        5 (to 160)
+            150 POP_TOP
+
+ 77         152 LOAD_FAST                0 (xml)
+            154 SWAP                     2
+            156 POP_EXCEPT
+            158 RETURN_VALUE
+
+ 76     >>  160 RERAISE                  0
+        >>  162 COPY                     3
+            164 POP_EXCEPT
+            166 RERAISE                  1
+ExceptionTable:
+  4 to 36 -> 134 [0]
+  134 to 154 -> 162 [1] lasti
+  160 to 160 -> 162 [1] lasti
+
+Disassembly of <code object scale_smoke at 0x000001EFB87B28E0, file "modmaker\smoke_frames.py", line 89>:
+              0 MAKE_CELL                8 (_map)
+              2 MAKE_CELL                9 (_rows)
+
+ 89           4 RESUME                   0
+
+ 92           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('_edit', '_map', '_rows'))
+             10 IMPORT_NAME              0 (modmaker.host_motion)
+             12 IMPORT_FROM              1 (_edit)
+             14 STORE_FAST               2 (_edit)
+             16 IMPORT_FROM              2 (_map)
+             18 STORE_DEREF              8 (_map)
+             20 IMPORT_FROM              3 (_rows)
+             22 STORE_DEREF              9 (_rows)
+             24 POP_TOP
+
+ 93          26 NOP
+
+ 94          28 LOAD_GLOBAL              9 (NULL + float)
+             38 LOAD_FAST                1 (factor)
+             40 COPY                     1
+             42 POP_JUMP_IF_TRUE         2 (to 48)
+             44 POP_TOP
+             46 LOAD_CONST               3 (1.0)
+        >>   48 CALL                     1
+             56 STORE_FAST               3 (f)
+
+ 97          58 LOAD_FAST                3 (f)
+             60 LOAD_CONST               1 (0)
+             62 COMPARE_OP              68 (>)
+             66 POP_JUMP_IF_FALSE       17 (to 102)
+             68 LOAD_GLOBAL             15 (NULL + abs)
+             78 LOAD_FAST                3 (f)
+             80 LOAD_CONST               3 (1.0)
+             82 BINARY_OP               10 (-)
+             86 CALL                     1
+             94 LOAD_CONST               4 (1e-09)
+             96 COMPARE_OP               2 (<)
+            100 POP_JUMP_IF_FALSE        2 (to 106)
+
+ 98     >>  102 LOAD_FAST                0 (xml)
+            104 RETURN_VALUE
+
+ 99     >>  106 LOAD_CONST               5 (('sp_smoke', 'sp_smoke_big'))
+            108 GET_ITER
+        >>  110 FOR_ITER                64 (to 242)
+            114 STORE_FAST               4 (rule)
+
+100         116 LOAD_CONST               6 ('scalar')
+            118 LOAD_CONST               7 (False)
+            120 BUILD_MAP                1
+            122 STORE_FAST               5 (box)
+
+102         124 LOAD_FAST                5 (box)
+            126 BUILD_TUPLE              1
+            128 LOAD_CLOSURE             9 (_rows)
+            130 BUILD_TUPLE              1
+            132 LOAD_CONST               8 (<code object peek at 0x000001EFB8AC6830, file "modmaker\smoke_frames.py", line 102>)
+            134 MAKE_FUNCTION            9 (defaults, closure)
+            136 STORE_FAST               6 (peek)
+
+105         138 PUSH_NULL
+            140 LOAD_FAST                2 (_edit)
+            142 LOAD_FAST                0 (xml)
+            144 LOAD_CONST               9 ('EmitterRuleDictionary')
+            146 LOAD_FAST                4 (rule)
+            148 LOAD_FAST                6 (peek)
+            150 CALL                     4
+            158 POP_TOP
+
+106         160 LOAD_FAST                5 (box)
+            162 LOAD_CONST               6 ('scalar')
+            164 BINARY_SUBSCR
+            168 POP_JUMP_IF_FALSE       17 (to 204)
+
+107         170 PUSH_NULL
+            172 LOAD_FAST                2 (_edit)
+            174 LOAD_FAST                0 (xml)
+            176 LOAD_CONST               9 ('EmitterRuleDictionary')
+            178 LOAD_FAST                4 (rule)
+            180 LOAD_FAST                3 (f)
+            182 BUILD_TUPLE              1
+            184 LOAD_CLOSURE             8 (_map)
+            186 BUILD_TUPLE              1
+            188 LOAD_CONST              10 (<code object <lambda> at 0x000001EFB8A82BF0, file "modmaker\smoke_frames.py", line 107>)
+            190 MAKE_FUNCTION            9 (defaults, closure)
+            192 CALL                     4
+            200 STORE_FAST               0 (xml)
+            202 JUMP_BACKWARD           47 (to 110)
+
+110     >>  204 LOAD_FAST                3 (f)
+            206 BUILD_TUPLE              1
+            208 LOAD_CLOSURE             8 (_map)
+            210 BUILD_TUPLE              1
+            212 LOAD_CONST              11 (<code object sp at 0x000001EFB8C39E30, file "modmaker\smoke_frames.py", line 110>)
+            214 MAKE_FUNCTION            9 (defaults, closure)
+            216 STORE_FAST               7 (sp)
+
+114         218 PUSH_NULL
+            220 LOAD_FAST                2 (_edit)
+            222 LOAD_FAST                0 (xml)
+            224 LOAD_CONST              12 ('ParticleRuleDictionary')
+            226 LOAD_FAST                4 (rule)
+            228 LOAD_FAST                7 (sp)
+            230 CALL                     4
+            238 STORE_FAST               0 (xml)
+            240 JUMP_BACKWARD           66 (to 110)
+
+ 99     >>  242 END_FOR
+
+115         244 LOAD_FAST                0 (xml)
+            246 RETURN_VALUE
+        >>  248 PUSH_EXC_INFO
+
+ 95         250 LOAD_GLOBAL             10 (TypeError)
+            260 LOAD_GLOBAL             12 (ValueError)
+            270 BUILD_TUPLE              2
+            272 CHECK_EXC_MATCH
+            274 POP_JUMP_IF_FALSE        5 (to 286)
+            276 POP_TOP
+
+ 96         278 LOAD_FAST                0 (xml)
+            280 SWAP                     2
+            282 POP_EXCEPT
+            284 RETURN_VALUE
+
+ 95     >>  286 RERAISE                  0
+        >>  288 COPY                     3
+            290 POP_EXCEPT
+            292 RERAISE                  1
+ExceptionTable:
+  28 to 56 -> 248 [0]
+  248 to 280 -> 288 [1] lasti
+  286 to 286 -> 288 [1] lasti
+
+Disassembly of <code object peek at 0x000001EFB8AC6830, file "modmaker\smoke_frames.py", line 102>:
+              0 COPY_FREE_VARS           1
+
+102           2 RESUME                   0
+
+103           4 LOAD_GLOBAL              1 (NULL + bool)
+             14 PUSH_NULL
+             16 LOAD_DEREF               2 (_rows)
+             18 LOAD_FAST                0 (e)
+             20 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             22 CALL                     2
+             30 CALL                     1
+             38 LOAD_FAST                1 (box)
+             40 LOAD_CONST               2 ('scalar')
+             42 STORE_SUBSCR
+
+104          46 LOAD_FAST                0 (e)
+             48 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8A82BF0, file "modmaker\smoke_frames.py", line 107>:
+              0 COPY_FREE_VARS           1
+              2 MAKE_CELL                1 (f)
+
+107           4 RESUME                   0
+              6 PUSH_NULL
+              8 LOAD_DEREF               2 (_map)
+
+108          10 LOAD_FAST                0 (e)
+             12 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             14 LOAD_CLOSURE             1 (f)
+             16 BUILD_TUPLE              1
+             18 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C58830, file "modmaker\smoke_frames.py", line 108>)
+             20 MAKE_FUNCTION            8 (closure)
+
+107          22 CALL                     3
+             30 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C58830, file "modmaker\smoke_frames.py", line 108>:
+              0 COPY_FREE_VARS           1
+
+108           2 RESUME                   0
+              4 LOAD_FAST                0 (v)
+              6 LOAD_CONST               1 (0)
+              8 BINARY_SUBSCR
+             12 LOAD_DEREF               1 (f)
+             14 BINARY_OP                5 (*)
+             18 LOAD_FAST                0 (v)
+             20 LOAD_CONST               2 (1)
+             22 BINARY_SUBSCR
+             26 LOAD_DEREF               1 (f)
+             28 BINARY_OP                5 (*)
+             32 LOAD_FAST                0 (v)
+             34 LOAD_CONST               3 (2)
+             36 BINARY_SUBSCR
+             40 LOAD_DEREF               1 (f)
+             42 BINARY_OP                5 (*)
+             46 LOAD_FAST                0 (v)
+             48 LOAD_CONST               4 (3)
+             50 BINARY_SUBSCR
+             54 BUILD_LIST               4
+             56 RETURN_VALUE
+
+Disassembly of <code object sp at 0x000001EFB8C39E30, file "modmaker\smoke_frames.py", line 110>:
+              0 COPY_FREE_VARS           1
+
+110           2 RESUME                   0
+
+111           4 LOAD_CONST               1 (('ptxu_Size:m_whdMinKFP', 'ptxu_Size:m_whdMaxKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               2 (name)
+
+112          14 PUSH_NULL
+             16 LOAD_DEREF               3 (_map)
+             18 LOAD_FAST                0 (p)
+             20 LOAD_FAST                2 (name)
+             22 LOAD_FAST                1 (f)
+             24 BUILD_TUPLE              1
+             26 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59530, file "modmaker\smoke_frames.py", line 112>)
+             28 MAKE_FUNCTION            1 (defaults)
+             30 CALL                     3
+             38 STORE_FAST               0 (p)
+             40 JUMP_BACKWARD           17 (to 8)
+
+111     >>   42 END_FOR
+
+113          44 LOAD_FAST                0 (p)
+             46 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59530, file "modmaker\smoke_frames.py", line 112>:
+112           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (f)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (f)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (f)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE
+
+Disassembly of <code object clamp_smoke_edges at 0x000001EFB8D21770, file "modmaker\smoke_frames.py", line 118>:
+              0 MAKE_CELL               13 (_map)
+              2 MAKE_CELL               14 (_rows)
+
+118           4 RESUME                   0
+
+122           6 NOP
+
+123           8 LOAD_GLOBAL              1 (NULL + max)
+             18 LOAD_CONST               1 (1.0)
+             20 LOAD_GLOBAL              3 (NULL + float)
+             30 LOAD_FAST                2 (spread)
+             32 COPY                     1
+             34 POP_JUMP_IF_TRUE         2 (to 40)
+             36 POP_TOP
+             38 LOAD_CONST               1 (1.0)
+        >>   40 CALL                     1
+             48 CALL                     2
+             56 STORE_FAST               2 (spread)
+
+126     >>   58 LOAD_CONST               2 (0)
+             60 LOAD_CONST               3 (('_edit', '_map', '_rows'))
+             62 IMPORT_NAME              4 (modmaker.host_motion)
+             64 IMPORT_FROM              5 (_edit)
+             66 STORE_FAST               3 (_edit)
+             68 IMPORT_FROM              6 (_map)
+             70 STORE_DEREF             13 (_map)
+             72 IMPORT_FROM              7 (_rows)
+             74 STORE_DEREF             14 (_rows)
+             76 POP_TOP
+
+128          78 LOAD_CONST               4 (('sp_smoke', 'sp_smoke_big'))
+             80 GET_ITER
+        >>   82 FOR_ITER               177 (to 440)
+             86 STORE_FAST               4 (rule)
+
+129          88 LOAD_CONST               5 (0.0)
+             90 LOAD_CONST               1 (1.0)
+             92 LOAD_CONST               6 (False)
+             94 LOAD_CONST               7 (('whd', 'scalar', 'has_scalar'))
+             96 BUILD_CONST_KEY_MAP      3
+             98 STORE_FAST               5 (box)
+
+131         100 LOAD_FAST                5 (box)
+            102 BUILD_TUPLE              1
+            104 LOAD_CLOSURE            14 (_rows)
+            106 BUILD_TUPLE              1
+            108 LOAD_CONST               8 (<code object peek_e at 0x000001EFB8C556B0, file "modmaker\smoke_frames.py", line 131>)
+            110 MAKE_FUNCTION            9 (defaults, closure)
+            112 STORE_FAST               6 (peek_e)
+
+138         114 LOAD_FAST                5 (box)
+            116 BUILD_TUPLE              1
+            118 LOAD_CLOSURE            14 (_rows)
+            120 BUILD_TUPLE              1
+            122 LOAD_CONST               9 (<code object peek_p at 0x000001EFB8C5C8D0, file "modmaker\smoke_frames.py", line 138>)
+            124 MAKE_FUNCTION            9 (defaults, closure)
+            126 STORE_FAST               7 (peek_p)
+
+145         128 PUSH_NULL
+            130 LOAD_FAST                3 (_edit)
+            132 LOAD_FAST                0 (xml)
+            134 LOAD_CONST              10 ('EmitterRuleDictionary')
+            136 LOAD_FAST                4 (rule)
+            138 LOAD_FAST                6 (peek_e)
+            140 CALL                     4
+            148 POP_TOP
+
+146         150 PUSH_NULL
+            152 LOAD_FAST                3 (_edit)
+            154 LOAD_FAST                0 (xml)
+            156 LOAD_CONST              11 ('ParticleRuleDictionary')
+            158 LOAD_FAST                4 (rule)
+            160 LOAD_FAST                7 (peek_p)
+            162 CALL                     4
+            170 POP_TOP
+
+147         172 LOAD_FAST                5 (box)
+            174 LOAD_CONST              12 ('whd')
+            176 BINARY_SUBSCR
+            180 LOAD_FAST                5 (box)
+            182 LOAD_CONST              13 ('scalar')
+            184 BINARY_SUBSCR
+            188 COPY                     1
+            190 POP_JUMP_IF_TRUE         2 (to 196)
+            192 POP_TOP
+            194 LOAD_CONST               1 (1.0)
+        >>  196 BINARY_OP                5 (*)
+            200 STORE_FAST               8 (edge)
+
+148         202 LOAD_FAST                8 (edge)
+            204 LOAD_CONST               2 (0)
+            206 COMPARE_OP              26 (<=)
+            210 POP_JUMP_IF_FALSE        1 (to 214)
+
+149         212 JUMP_BACKWARD           66 (to 82)
+
+150     >>  214 LOAD_FAST                8 (edge)
+            216 LOAD_FAST                1 (cap)
+            218 LOAD_CONST              14 (1e-06)
+            220 BINARY_OP                0 (+)
+            224 COMPARE_OP              68 (>)
+            228 POP_JUMP_IF_FALSE        5 (to 240)
+            230 LOAD_FAST                1 (cap)
+            232 LOAD_FAST                8 (edge)
+            234 BINARY_OP               11 (/)
+            238 JUMP_FORWARD             1 (to 242)
+        >>  240 LOAD_CONST               1 (1.0)
+        >>  242 STORE_FAST               9 (factor)
+
+151         244 LOAD_FAST                9 (factor)
+            246 LOAD_CONST               1 (1.0)
+            248 COMPARE_OP              92 (>=)
+            252 POP_JUMP_IF_FALSE        6 (to 266)
+            254 LOAD_FAST                2 (spread)
+            256 LOAD_CONST              15 (1.000000001)
+            258 COMPARE_OP              26 (<=)
+            262 POP_JUMP_IF_FALSE        1 (to 266)
+
+152         264 JUMP_BACKWARD           92 (to 82)
+
+155     >>  266 LOAD_GLOBAL             17 (NULL + min)
+            276 LOAD_GLOBAL             18 (SPREAD_MAX)
+            286 LOAD_FAST                2 (spread)
+            288 LOAD_FAST                9 (factor)
+            290 BINARY_OP               11 (/)
+            294 LOAD_CONST              16 (1.5)
+            296 BINARY_OP                8 (**)
+            300 CALL                     2
+            308 STORE_FAST              10 (grow)
+
+157         310 LOAD_FAST               10 (grow)
+            312 BUILD_TUPLE              1
+            314 LOAD_CLOSURE            13 (_map)
+            316 BUILD_TUPLE              1
+            318 LOAD_CONST              17 (<code object spread_e at 0x000001EFB8C3E010, file "modmaker\smoke_frames.py", line 157>)
+            320 MAKE_FUNCTION            9 (defaults, closure)
+            322 STORE_FAST              11 (spread_e)
+
+161         324 PUSH_NULL
+            326 LOAD_FAST                3 (_edit)
+            328 LOAD_FAST                0 (xml)
+            330 LOAD_CONST              10 ('EmitterRuleDictionary')
+            332 LOAD_FAST                4 (rule)
+            334 LOAD_FAST               11 (spread_e)
+            336 CALL                     4
+            344 STORE_FAST               0 (xml)
+
+162         346 LOAD_FAST                9 (factor)
+            348 LOAD_CONST               1 (1.0)
+            350 COMPARE_OP              92 (>=)
+            354 POP_JUMP_IF_FALSE        1 (to 358)
+
+163         356 JUMP_BACKWARD          138 (to 82)
+
+164     >>  358 LOAD_FAST                5 (box)
+            360 LOAD_CONST              18 ('has_scalar')
+            362 BINARY_SUBSCR
+            366 POP_JUMP_IF_FALSE       17 (to 402)
+
+165         368 PUSH_NULL
+            370 LOAD_FAST                3 (_edit)
+            372 LOAD_FAST                0 (xml)
+            374 LOAD_CONST              10 ('EmitterRuleDictionary')
+            376 LOAD_FAST                4 (rule)
+            378 LOAD_FAST                9 (factor)
+            380 BUILD_TUPLE              1
+            382 LOAD_CLOSURE            13 (_map)
+            384 BUILD_TUPLE              1
+            386 LOAD_CONST              19 (<code object <lambda> at 0x000001EFB8A83E50, file "modmaker\smoke_frames.py", line 165>)
+            388 MAKE_FUNCTION            9 (defaults, closure)
+            390 CALL                     4
+            398 STORE_FAST               0 (xml)
+            400 JUMP_BACKWARD          160 (to 82)
+
+168     >>  402 LOAD_FAST                9 (factor)
+            404 BUILD_TUPLE              1
+            406 LOAD_CLOSURE            13 (_map)
+            408 BUILD_TUPLE              1
+            410 LOAD_CONST              20 (<code object scale_p at 0x000001EFB8C3A5B0, file "modmaker\smoke_frames.py", line 168>)
+            412 MAKE_FUNCTION            9 (defaults, closure)
+            414 STORE_FAST              12 (scale_p)
+
+172         416 PUSH_NULL
+            418 LOAD_FAST                3 (_edit)
+            420 LOAD_FAST                0 (xml)
+            422 LOAD_CONST              11 ('ParticleRuleDictionary')
+            424 LOAD_FAST                4 (rule)
+            426 LOAD_FAST               12 (scale_p)
+            428 CALL                     4
+            436 STORE_FAST               0 (xml)
+            438 JUMP_BACKWARD          179 (to 82)
+
+128     >>  440 END_FOR
+
+173         442 LOAD_FAST                0 (xml)
+            444 RETURN_VALUE
+        >>  446 PUSH_EXC_INFO
+
+124         448 LOAD_GLOBAL              4 (TypeError)
+            458 LOAD_GLOBAL              6 (ValueError)
+            468 BUILD_TUPLE              2
+            470 CHECK_EXC_MATCH
+            472 POP_JUMP_IF_FALSE        5 (to 484)
+            474 POP_TOP
+
+125         476 LOAD_CONST               1 (1.0)
+            478 STORE_FAST               2 (spread)
+            480 POP_EXCEPT
+            482 JUMP_BACKWARD          213 (to 58)
+
+124     >>  484 RERAISE                  0
+        >>  486 COPY                     3
+            488 POP_EXCEPT
+            490 RERAISE                  1
+ExceptionTable:
+  8 to 56 -> 446 [0]
+  446 to 478 -> 486 [1] lasti
+  484 to 484 -> 486 [1] lasti
+
+Disassembly of <code object peek_e at 0x000001EFB8C556B0, file "modmaker\smoke_frames.py", line 131>:
+              0 COPY_FREE_VARS           1
+
+131           2 RESUME                   0
+
+132           4 PUSH_NULL
+              6 LOAD_DEREF               3 (_rows)
+              8 LOAD_FAST                0 (e)
+             10 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             12 CALL                     2
+             20 STORE_FAST               2 (rows)
+
+133          22 LOAD_FAST                2 (rows)
+             24 POP_JUMP_IF_FALSE       29 (to 84)
+
+134          26 LOAD_CONST               2 (True)
+             28 LOAD_FAST                1 (box)
+             30 LOAD_CONST               3 ('has_scalar')
+             32 STORE_SUBSCR
+
+135          36 LOAD_GLOBAL              1 (NULL + max)
+             46 LOAD_CONST               4 (<code object <genexpr> at 0x000001EFB8BCE330, file "modmaker\smoke_frames.py", line 135>)
+             48 MAKE_FUNCTION            0
+             50 LOAD_FAST                2 (rows)
+             52 GET_ITER
+             54 CALL                     0
+             62 CALL                     1
+             70 LOAD_CONST               5 (100.0)
+             72 BINARY_OP               11 (/)
+             76 LOAD_FAST                1 (box)
+             78 LOAD_CONST               6 ('scalar')
+             80 STORE_SUBSCR
+
+136     >>   84 LOAD_FAST                0 (e)
+             86 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8BCE330, file "modmaker\smoke_frames.py", line 135>:
+              0 MAKE_CELL                2 (v)
+
+135           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                51 (to 116)
+             14 UNPACK_SEQUENCE          2
+             18 STORE_FAST               1 (_t)
+             20 STORE_DEREF              2 (v)
+             22 LOAD_GLOBAL              1 (NULL + len)
+             32 LOAD_DEREF               2 (v)
+             34 CALL                     1
+             42 LOAD_CONST               0 (3)
+             44 COMPARE_OP              92 (>=)
+             48 POP_JUMP_IF_TRUE         1 (to 52)
+             50 JUMP_BACKWARD           21 (to 10)
+        >>   52 LOAD_GLOBAL              3 (NULL + max)
+             62 LOAD_CLOSURE             2 (v)
+             64 BUILD_TUPLE              1
+             66 LOAD_CONST               1 (<code object <genexpr> at 0x000001EFB8C59430, file "modmaker\smoke_frames.py", line 135>)
+             68 MAKE_FUNCTION            8 (closure)
+             70 LOAD_GLOBAL              5 (NULL + range)
+             80 LOAD_CONST               0 (3)
+             82 CALL                     1
+             90 GET_ITER
+             92 CALL                     0
+            100 CALL                     1
+            108 YIELD_VALUE              1
+            110 RESUME                   1
+            112 POP_TOP
+            114 JUMP_BACKWARD           53 (to 10)
+        >>  116 END_FOR
+            118 RETURN_CONST             2 (None)
+        >>  120 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            122 RERAISE                  1
+ExceptionTable:
+  6 to 48 -> 120 [0] lasti
+  52 to 118 -> 120 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C59430, file "modmaker\smoke_frames.py", line 135>:
+              0 COPY_FREE_VARS           1
+
+135           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                18 (to 50)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + abs)
+             26 LOAD_DEREF               2 (v)
+             28 LOAD_FAST                1 (i)
+             30 BINARY_SUBSCR
+             34 CALL                     1
+             42 YIELD_VALUE              1
+             44 RESUME                   1
+             46 POP_TOP
+             48 JUMP_BACKWARD           20 (to 10)
+        >>   50 END_FOR
+             52 RETURN_CONST             0 (None)
+        >>   54 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             56 RERAISE                  1
+ExceptionTable:
+  6 to 52 -> 54 [0] lasti
+
+Disassembly of <code object peek_p at 0x000001EFB8C5C8D0, file "modmaker\smoke_frames.py", line 138>:
+              0 COPY_FREE_VARS           1
+
+138           2 RESUME                   0
+
+139           4 LOAD_CONST               1 (('ptxu_Size:m_whdMinKFP', 'ptxu_Size:m_whdMaxKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                77 (to 166)
+             12 STORE_FAST               2 (name)
+
+140          14 PUSH_NULL
+             16 LOAD_DEREF               5 (_rows)
+             18 LOAD_FAST                0 (p)
+             20 LOAD_FAST                2 (name)
+             22 CALL                     2
+             30 GET_ITER
+        >>   32 FOR_ITER                63 (to 162)
+             36 UNPACK_SEQUENCE          2
+             40 STORE_FAST               3 (_t)
+             42 STORE_FAST               4 (v)
+
+141          44 LOAD_GLOBAL              1 (NULL + len)
+             54 LOAD_FAST                4 (v)
+             56 CALL                     1
+             64 LOAD_CONST               2 (2)
+             66 COMPARE_OP              92 (>=)
+             70 POP_JUMP_IF_TRUE         1 (to 74)
+             72 JUMP_BACKWARD           21 (to 32)
+
+142     >>   74 LOAD_GLOBAL              3 (NULL + max)
+             84 LOAD_FAST                1 (box)
+             86 LOAD_CONST               3 ('whd')
+             88 BINARY_SUBSCR
+             92 LOAD_GLOBAL              5 (NULL + abs)
+            102 LOAD_FAST                4 (v)
+            104 LOAD_CONST               4 (0)
+            106 BINARY_SUBSCR
+            110 CALL                     1
+            118 LOAD_GLOBAL              5 (NULL + abs)
+            128 LOAD_FAST                4 (v)
+            130 LOAD_CONST               5 (1)
+            132 BINARY_SUBSCR
+            136 CALL                     1
+            144 CALL                     3
+            152 LOAD_FAST                1 (box)
+            154 LOAD_CONST               3 ('whd')
+            156 STORE_SUBSCR
+            160 JUMP_BACKWARD           65 (to 32)
+
+140     >>  162 END_FOR
+            164 JUMP_BACKWARD           79 (to 8)
+
+139     >>  166 END_FOR
+
+143         168 LOAD_FAST                0 (p)
+            170 RETURN_VALUE
+
+Disassembly of <code object spread_e at 0x000001EFB8C3E010, file "modmaker\smoke_frames.py", line 157>:
+              0 COPY_FREE_VARS           1
+
+157           2 RESUME                   0
+
+158           4 LOAD_CONST               1 (('ptxCreationDomain:m_sizeOuterKFP', 'ptxTargetDomain:m_sizeOuterKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               2 (name)
+
+159          14 PUSH_NULL
+             16 LOAD_DEREF               3 (_map)
+             18 LOAD_FAST                0 (e)
+             20 LOAD_FAST                2 (name)
+             22 LOAD_FAST                1 (grow)
+             24 BUILD_TUPLE              1
+             26 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59C30, file "modmaker\smoke_frames.py", line 159>)
+             28 MAKE_FUNCTION            1 (defaults)
+             30 CALL                     3
+             38 STORE_FAST               0 (e)
+             40 JUMP_BACKWARD           17 (to 8)
+
+158     >>   42 END_FOR
+
+160          44 PUSH_NULL
+             46 LOAD_DEREF               3 (_map)
+             48 LOAD_FAST                0 (e)
+             50 LOAD_CONST               3 ('ptxEmitterRule:m_speedScalarKFP')
+             52 LOAD_FAST                1 (grow)
+             54 BUILD_TUPLE              1
+             56 LOAD_CONST               4 (<code object <lambda> at 0x000001EFB8C59330, file "modmaker\smoke_frames.py", line 160>)
+             58 MAKE_FUNCTION            1 (defaults)
+             60 CALL                     3
+             68 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59C30, file "modmaker\smoke_frames.py", line 159>:
+159           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (grow)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (grow)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (grow)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59330, file "modmaker\smoke_frames.py", line 160>:
+160           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (grow)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (grow)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                0 (v)
+             40 LOAD_CONST               4 (3)
+             42 BINARY_SUBSCR
+             46 BUILD_LIST               4
+             48 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8A83E50, file "modmaker\smoke_frames.py", line 165>:
+              0 COPY_FREE_VARS           1
+              2 MAKE_CELL                1 (factor)
+
+165           4 RESUME                   0
+              6 PUSH_NULL
+              8 LOAD_DEREF               2 (_map)
+
+166          10 LOAD_FAST                0 (e)
+             12 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             14 LOAD_CLOSURE             1 (factor)
+             16 BUILD_TUPLE              1
+             18 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59830, file "modmaker\smoke_frames.py", line 166>)
+             20 MAKE_FUNCTION            8 (closure)
+
+165          22 CALL                     3
+             30 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59830, file "modmaker\smoke_frames.py", line 166>:
+              0 COPY_FREE_VARS           1
+
+166           2 RESUME                   0
+              4 LOAD_FAST                0 (v)
+              6 LOAD_CONST               1 (0)
+              8 BINARY_SUBSCR
+             12 LOAD_DEREF               1 (factor)
+             14 BINARY_OP                5 (*)
+             18 LOAD_FAST                0 (v)
+             20 LOAD_CONST               2 (1)
+             22 BINARY_SUBSCR
+             26 LOAD_DEREF               1 (factor)
+             28 BINARY_OP                5 (*)
+             32 LOAD_FAST                0 (v)
+             34 LOAD_CONST               3 (2)
+             36 BINARY_SUBSCR
+             40 LOAD_DEREF               1 (factor)
+             42 BINARY_OP                5 (*)
+             46 LOAD_FAST                0 (v)
+             48 LOAD_CONST               4 (3)
+             50 BINARY_SUBSCR
+             54 BUILD_LIST               4
+             56 RETURN_VALUE
+
+Disassembly of <code object scale_p at 0x000001EFB8C3A5B0, file "modmaker\smoke_frames.py", line 168>:
+              0 COPY_FREE_VARS           1
+
+168           2 RESUME                   0
+
+169           4 LOAD_CONST               1 (('ptxu_Size:m_whdMinKFP', 'ptxu_Size:m_whdMaxKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               2 (name)
+
+170          14 PUSH_NULL
+             16 LOAD_DEREF               3 (_map)
+             18 LOAD_FAST                0 (p)
+             20 LOAD_FAST                2 (name)
+             22 LOAD_FAST                1 (factor)
+             24 BUILD_TUPLE              1
+             26 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59A30, file "modmaker\smoke_frames.py", line 170>)
+             28 MAKE_FUNCTION            1 (defaults)
+             30 CALL                     3
+             38 STORE_FAST               0 (p)
+             40 JUMP_BACKWARD           17 (to 8)
+
+169     >>   42 END_FOR
+
+171          44 LOAD_FAST                0 (p)
+             46 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59A30, file "modmaker\smoke_frames.py", line 170>:
+170           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (factor)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (factor)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (factor)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE
+
+======================================================================
+NESTED: restrict
+======================================================================
+ 19           0 RESUME                   0
+
+ 21           2 LOAD_GLOBAL              1 (NULL + int)
+             12 LOAD_GLOBAL              3 (NULL + round)
+             22 LOAD_GLOBAL              5 (NULL + float)
+             32 LOAD_FAST                0 (lo)
+             34 CALL                     1
+             42 CALL                     1
+             50 CALL                     1
+             58 LOAD_GLOBAL              1 (NULL + int)
+             68 LOAD_GLOBAL              3 (NULL + round)
+             78 LOAD_GLOBAL              5 (NULL + float)
+             88 LOAD_FAST                1 (hi)
+             90 CALL                     1
+             98 CALL                     1
+            106 CALL                     1
+            114 STORE_FAST               3 (hi_i)
+            116 STORE_FAST               2 (lo_i)
+
+ 22         118 LOAD_FAST                2 (lo_i)
+            120 LOAD_FAST                3 (hi_i)
+            122 COMPARE_OP              68 (>)
+            126 POP_JUMP_IF_FALSE        4 (to 136)
+
+ 23         128 LOAD_FAST                3 (hi_i)
+            130 LOAD_FAST                2 (lo_i)
+            132 STORE_FAST               3 (hi_i)
+            134 STORE_FAST               2 (lo_i)
+
+ 24     >>  136 LOAD_GLOBAL              6 (CLEAN)
+            146 GET_ITER
+        >>  148 FOR_ITER                31 (to 214)
+            152 UNPACK_SEQUENCE          2
+            156 STORE_FAST               4 (start)
+            158 STORE_FAST               5 (end)
+
+ 25         160 LOAD_FAST                4 (start)
+            162 LOAD_FAST                2 (lo_i)
+            164 SWAP                     2
+            166 COPY                     2
+            168 COMPARE_OP              26 (<=)
+            172 POP_JUMP_IF_FALSE       12 (to 198)
+            174 LOAD_FAST                3 (hi_i)
+            176 SWAP                     2
+            178 COPY                     2
+            180 COMPARE_OP              26 (<=)
+            184 POP_JUMP_IF_FALSE        6 (to 198)
+            186 LOAD_FAST                5 (end)
+            188 COMPARE_OP              26 (<=)
+            192 POP_JUMP_IF_TRUE         1 (to 196)
+            194 JUMP_BACKWARD           24 (to 148)
+        >>  196 JUMP_FORWARD             2 (to 202)
+        >>  198 POP_TOP
+            200 JUMP_BACKWARD           27 (to 148)
+
+ 26     >>  202 LOAD_FAST                2 (lo_i)
+            204 LOAD_FAST                3 (hi_i)
+            206 BUILD_TUPLE              2
+            208 SWAP                     2
+            210 POP_TOP
+            212 RETURN_VALUE
+
+ 24     >>  214 END_FOR
+
+ 27         216 LOAD_FAST                2 (lo_i)
+            218 LOAD_CONST               1 (8)
+            220 COMPARE_OP              26 (<=)
+            224 POP_JUMP_IF_FALSE       14 (to 254)
+
+ 28         226 LOAD_GLOBAL              9 (NULL + max)
+            236 LOAD_CONST               2 (0)
+            238 LOAD_FAST                2 (lo_i)
+            240 CALL                     2
+            248 LOAD_CONST               1 (8)
+            250 BUILD_TUPLE              2
+            252 RETURN_VALUE
+
+ 29     >>  254 LOAD_FAST                2 (lo_i)
+            256 LOAD_CONST               3 (25)
+            258 COMPARE_OP              92 (>=)
+            262 POP_JUMP_IF_FALSE       24 (to 312)
+
+ 30         264 LOAD_GLOBAL              9 (NULL + max)
+            274 LOAD_CONST               3 (25)
+            276 LOAD_FAST                2 (lo_i)
+            278 CALL                     2
+            286 LOAD_GLOBAL             11 (NULL + min)
+            296 LOAD_CONST               4 (35)
+            298 LOAD_FAST                3 (hi_i)
+            300 CALL                     2
+            308 BUILD_TUPLE              2
+            310 RETURN_VALUE
+
+ 31     >>  312 LOAD_FAST                3 (hi_i)
+            314 LOAD_CONST               3 (25)
+            316 COMPARE_OP              92 (>=)
+            320 POP_JUMP_IF_FALSE       14 (to 350)
+
+ 32         322 LOAD_CONST               3 (25)
+            324 LOAD_GLOBAL             11 (NULL + min)
+            334 LOAD_CONST               4 (35)
+            336 LOAD_FAST                3 (hi_i)
+            338 CALL                     2
+            346 BUILD_TUPLE              2
+            348 RETURN_VALUE
+
+ 33     >>  350 RETURN_CONST             5 ((0, 8))
+
+======================================================================
+NESTED: _clean_band
+======================================================================
+ 36           0 RESUME                   0
+
+ 37           2 LOAD_FAST                0 (lo)
+              4 LOAD_CONST               1 (25)
+              6 COMPARE_OP              92 (>=)
+             10 POP_JUMP_IF_FALSE        2 (to 16)
+             12 LOAD_CONST               2 ((25, 35))
+             14 RETURN_VALUE
+        >>   16 LOAD_CONST               3 ((0, 8))
+             18 RETURN_VALUE
+
+======================================================================
+NESTED: _set_value
+======================================================================
+ 40           0 RESUME                   0
+
+ 41           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (compile)
+             32 LOAD_CONST               1 ('(<')
+             34 LOAD_FAST                1 (tag)
+             36 FORMAT_VALUE             0
+             38 LOAD_CONST               2 ('\\s+value=")[^"]*("\\s*/>)')
+             40 BUILD_STRING             3
+             42 CALL                     1
+             50 STORE_FAST               3 (attr)
+
+ 42          52 LOAD_FAST                3 (attr)
+             54 LOAD_ATTR                5 (NULL|self + search)
+             74 LOAD_FAST                0 (item)
+             76 CALL                     1
+             84 POP_JUMP_IF_FALSE       33 (to 152)
+
+ 43          86 LOAD_FAST                3 (attr)
+             88 LOAD_ATTR                7 (NULL|self + sub)
+            108 LOAD_CONST               3 ('\\g<1>')
+            110 LOAD_GLOBAL              9 (NULL + int)
+            120 LOAD_FAST                2 (value)
+            122 CALL                     1
+            130 FORMAT_VALUE             0
+            132 LOAD_CONST               4 ('\\2')
+            134 BUILD_STRING             3
+            136 LOAD_FAST                0 (item)
+            138 LOAD_CONST               5 (1)
+            140 KW_NAMES                 6 (('count',))
+            142 CALL                     3
+            150 RETURN_VALUE
+
+ 44     >>  152 LOAD_GLOBAL              1 (NULL + re)
+            162 LOAD_ATTR                2 (compile)
+            182 LOAD_CONST               1 ('(<')
+            184 LOAD_FAST                1 (tag)
+            186 FORMAT_VALUE             0
+            188 LOAD_CONST               7 ('>)[^<]*(</')
+            190 LOAD_FAST                1 (tag)
+            192 FORMAT_VALUE             0
+            194 LOAD_CONST               8 ('>)')
+            196 BUILD_STRING             5
+            198 CALL                     1
+            206 STORE_FAST               4 (body)
+
+ 45         208 LOAD_FAST                4 (body)
+            210 LOAD_ATTR                5 (NULL|self + search)
+            230 LOAD_FAST                0 (item)
+            232 CALL                     1
+            240 POP_JUMP_IF_FALSE       33 (to 308)
+
+ 46         242 LOAD_FAST                4 (body)
+            244 LOAD_ATTR                7 (NULL|self + sub)
+            264 LOAD_CONST               3 ('\\g<1>')
+            266 LOAD_GLOBAL              9 (NULL + int)
+            276 LOAD_FAST                2 (value)
+            278 CALL                     1
+            286 FORMAT_VALUE             0
+            288 LOAD_CONST               4 ('\\2')
+            290 BUILD_STRING             3
+            292 LOAD_FAST                0 (item)
+            294 LOAD_CONST               5 (1)
+            296 KW_NAMES                 6 (('count',))
+            298 CALL                     3
+            306 RETURN_VALUE
+
+ 47     >>  308 LOAD_FAST                0 (item)
+            310 RETURN_VALUE
+
+======================================================================
+NESTED: _clamp_item
+======================================================================
+ 50           0 RESUME                   0
+
+ 51           2 LOAD_GLOBAL              1 (NULL + re)
+             12 LOAD_ATTR                2 (search)
+             32 LOAD_CONST               1 ('<TexFrameIDMin\\s+value="([^"]*)"')
+             34 LOAD_FAST                0 (item)
+             36 CALL                     2
+             44 STORE_FAST               1 (mins)
+
+ 52          46 LOAD_GLOBAL              1 (NULL + re)
+             56 LOAD_ATTR                2 (search)
+             76 LOAD_CONST               2 ('<TexFrameIDMax\\s+value="([^"]*)"')
+             78 LOAD_FAST                0 (item)
+             80 CALL                     2
+             88 STORE_FAST               2 (maxs)
+
+ 53          90 LOAD_FAST                1 (mins)
+             92 POP_JUMP_IF_FALSE       74 (to 242)
+             94 LOAD_FAST                2 (maxs)
+             96 POP_JUMP_IF_FALSE       72 (to 242)
+
+ 54          98 LOAD_GLOBAL              5 (NULL + restrict)
+            108 LOAD_FAST                1 (mins)
+            110 LOAD_ATTR                7 (NULL|self + group)
+            130 LOAD_CONST               3 (1)
+            132 CALL                     1
+            140 LOAD_FAST                2 (maxs)
+            142 LOAD_ATTR                7 (NULL|self + group)
+            162 LOAD_CONST               3 (1)
+            164 CALL                     1
+            172 CALL                     2
+            180 UNPACK_SEQUENCE          2
+            184 STORE_FAST               3 (lo)
+            186 STORE_FAST               4 (hi)
+
+ 55         188 LOAD_GLOBAL              9 (NULL + _set_value)
+            198 LOAD_FAST                0 (item)
+            200 LOAD_CONST               4 ('TexFrameIDMin')
+            202 LOAD_FAST                3 (lo)
+            204 CALL                     3
+            212 STORE_FAST               0 (item)
+
+ 56         214 LOAD_GLOBAL              9 (NULL + _set_value)
+            224 LOAD_FAST                0 (item)
+            226 LOAD_CONST               5 ('TexFrameIDMax')
+            228 LOAD_FAST                4 (hi)
+            230 CALL                     3
+            238 STORE_FAST               0 (item)
+            240 JUMP_FORWARD             5 (to 252)
+
+ 58     >>  242 LOAD_CONST               6 ((0, 8))
+            244 UNPACK_SEQUENCE          2
+            248 STORE_FAST               3 (lo)
+            250 STORE_FAST               4 (hi)
+
+ 59     >>  252 LOAD_GLOBAL              1 (NULL + re)
+            262 LOAD_ATTR                2 (search)
+            282 LOAD_CONST               7 ('<LastFrameID\\s+value="([^"]*)"')
+            284 LOAD_FAST                0 (item)
+            286 CALL                     2
+            294 STORE_FAST               5 (last)
+
+ 60         296 LOAD_FAST                5 (last)
+            298 POP_JUMP_IF_FALSE       88 (to 476)
+
+ 61         300 LOAD_GLOBAL             11 (NULL + _clean_band)
+            310 LOAD_FAST                1 (mins)
+            312 POP_JUMP_IF_FALSE        2 (to 318)
+            314 LOAD_FAST                3 (lo)
+            316 JUMP_FORWARD             1 (to 320)
+        >>  318 LOAD_CONST               8 (0)
+        >>  320 CALL                     1
+            328 UNPACK_SEQUENCE          2
+            332 STORE_FAST               6 (band_lo)
+            334 STORE_FAST               7 (band_hi)
+
+ 62         336 NOP
+
+ 63         338 LOAD_GLOBAL             13 (NULL + int)
+            348 LOAD_GLOBAL             15 (NULL + round)
+            358 LOAD_GLOBAL             17 (NULL + float)
+            368 LOAD_FAST                5 (last)
+            370 LOAD_ATTR                7 (NULL|self + group)
+            390 LOAD_CONST               3 (1)
+            392 CALL                     1
+            400 CALL                     1
+            408 CALL                     1
+            416 CALL                     1
+            424 STORE_FAST               8 (current)
+
+ 66     >>  426 LOAD_FAST                8 (current)
+            428 LOAD_FAST                6 (band_lo)
+            430 COMPARE_OP               2 (<)
+            434 POP_JUMP_IF_TRUE         5 (to 446)
+            436 LOAD_FAST                8 (current)
+            438 LOAD_FAST                7 (band_hi)
+            440 COMPARE_OP              68 (>)
+            444 POP_JUMP_IF_FALSE        2 (to 450)
+
+ 67     >>  446 LOAD_FAST                4 (hi)
+            448 STORE_FAST               8 (current)
+
+ 68     >>  450 LOAD_GLOBAL              9 (NULL + _set_value)
+            460 LOAD_FAST                0 (item)
+            462 LOAD_CONST               9 ('LastFrameID')
+            464 LOAD_FAST                8 (current)
+            466 CALL                     3
+            474 STORE_FAST               0 (item)
+
+ 69     >>  476 LOAD_FAST                0 (item)
+            478 RETURN_VALUE
+        >>  480 PUSH_EXC_INFO
+
+ 64         482 LOAD_GLOBAL             18 (TypeError)
+            492 LOAD_GLOBAL             20 (ValueError)
+            502 BUILD_TUPLE              2
+            504 CHECK_EXC_MATCH
+            506 POP_JUMP_IF_FALSE        5 (to 518)
+            508 POP_TOP
+
+ 65         510 LOAD_FAST                4 (hi)
+            512 STORE_FAST               8 (current)
+            514 POP_EXCEPT
+            516 JUMP_BACKWARD           46 (to 426)
+
+ 64     >>  518 RERAISE                  0
+        >>  520 COPY                     3
+            522 POP_EXCEPT
+            524 RERAISE                  1
+ExceptionTable:
+  338 to 424 -> 480 [0]
+  480 to 512 -> 520 [1] lasti
+  518 to 518 -> 520 [1] lasti
+
+======================================================================
+NESTED: clamp_xml
+======================================================================
+ 72           0 RESUME                   0
+
+ 74           2 NOP
+
+ 75           4 LOAD_GLOBAL              1 (NULL + find_item)
+             14 LOAD_FAST                0 (xml)
+             16 LOAD_CONST               1 ('ParticleRuleDictionary')
+             18 LOAD_GLOBAL              2 (RULE)
+             28 CALL                     3
+             36 STORE_FAST               1 (found)
+
+ 78          38 LOAD_FAST                1 (found)
+             40 POP_JUMP_IF_NOT_NONE     2 (to 46)
+
+ 79          42 LOAD_FAST                0 (xml)
+             44 RETURN_VALUE
+
+ 80     >>   46 LOAD_GLOBAL              7 (NULL + _clamp_item)
+             56 LOAD_FAST                1 (found)
+             58 LOAD_CONST               2 (2)
+             60 BINARY_SUBSCR
+             64 CALL                     1
+             72 STORE_FAST               2 (updated)
+
+ 81          74 LOAD_FAST                2 (updated)
+             76 LOAD_FAST                1 (found)
+             78 LOAD_CONST               2 (2)
+             80 BINARY_SUBSCR
+             84 COMPARE_OP              40 (==)
+             88 POP_JUMP_IF_FALSE        2 (to 94)
+
+ 82          90 LOAD_FAST                0 (xml)
+             92 RETURN_VALUE
+
+ 83     >>   94 LOAD_GLOBAL              9 (NULL + splice)
+            104 LOAD_FAST                0 (xml)
+            106 LOAD_FAST                1 (found)
+            108 LOAD_CONST               3 (0)
+            110 BINARY_SUBSCR
+            114 LOAD_FAST                1 (found)
+            116 LOAD_CONST               4 (1)
+            118 BINARY_SUBSCR
+            122 LOAD_FAST                2 (updated)
+            124 CALL                     4
+            132 RETURN_VALUE
+        >>  134 PUSH_EXC_INFO
+
+ 76         136 LOAD_GLOBAL              4 (ValueError)
+            146 CHECK_EXC_MATCH
+            148 POP_JUMP_IF_FALSE        5 (to 160)
+            150 POP_TOP
+
+ 77         152 LOAD_FAST                0 (xml)
+            154 SWAP                     2
+            156 POP_EXCEPT
+            158 RETURN_VALUE
+
+ 76     >>  160 RERAISE                  0
+        >>  162 COPY                     3
+            164 POP_EXCEPT
+            166 RERAISE                  1
+ExceptionTable:
+  4 to 36 -> 134 [0]
+  134 to 154 -> 162 [1] lasti
+  160 to 160 -> 162 [1] lasti
+
+======================================================================
+NESTED: scale_smoke
+======================================================================
+              0 MAKE_CELL                8 (_map)
+              2 MAKE_CELL                9 (_rows)
+
+ 89           4 RESUME                   0
+
+ 92           6 LOAD_CONST               1 (0)
+              8 LOAD_CONST               2 (('_edit', '_map', '_rows'))
+             10 IMPORT_NAME              0 (modmaker.host_motion)
+             12 IMPORT_FROM              1 (_edit)
+             14 STORE_FAST               2 (_edit)
+             16 IMPORT_FROM              2 (_map)
+             18 STORE_DEREF              8 (_map)
+             20 IMPORT_FROM              3 (_rows)
+             22 STORE_DEREF              9 (_rows)
+             24 POP_TOP
+
+ 93          26 NOP
+
+ 94          28 LOAD_GLOBAL              9 (NULL + float)
+             38 LOAD_FAST                1 (factor)
+             40 COPY                     1
+             42 POP_JUMP_IF_TRUE         2 (to 48)
+             44 POP_TOP
+             46 LOAD_CONST               3 (1.0)
+        >>   48 CALL                     1
+             56 STORE_FAST               3 (f)
+
+ 97          58 LOAD_FAST                3 (f)
+             60 LOAD_CONST               1 (0)
+             62 COMPARE_OP              68 (>)
+             66 POP_JUMP_IF_FALSE       17 (to 102)
+             68 LOAD_GLOBAL             15 (NULL + abs)
+             78 LOAD_FAST                3 (f)
+             80 LOAD_CONST               3 (1.0)
+             82 BINARY_OP               10 (-)
+             86 CALL                     1
+             94 LOAD_CONST               4 (1e-09)
+             96 COMPARE_OP               2 (<)
+            100 POP_JUMP_IF_FALSE        2 (to 106)
+
+ 98     >>  102 LOAD_FAST                0 (xml)
+            104 RETURN_VALUE
+
+ 99     >>  106 LOAD_CONST               5 (('sp_smoke', 'sp_smoke_big'))
+            108 GET_ITER
+        >>  110 FOR_ITER                64 (to 242)
+            114 STORE_FAST               4 (rule)
+
+100         116 LOAD_CONST               6 ('scalar')
+            118 LOAD_CONST               7 (False)
+            120 BUILD_MAP                1
+            122 STORE_FAST               5 (box)
+
+102         124 LOAD_FAST                5 (box)
+            126 BUILD_TUPLE              1
+            128 LOAD_CLOSURE             9 (_rows)
+            130 BUILD_TUPLE              1
+            132 LOAD_CONST               8 (<code object peek at 0x000001EFB8AC6830, file "modmaker\smoke_frames.py", line 102>)
+            134 MAKE_FUNCTION            9 (defaults, closure)
+            136 STORE_FAST               6 (peek)
+
+105         138 PUSH_NULL
+            140 LOAD_FAST                2 (_edit)
+            142 LOAD_FAST                0 (xml)
+            144 LOAD_CONST               9 ('EmitterRuleDictionary')
+            146 LOAD_FAST                4 (rule)
+            148 LOAD_FAST                6 (peek)
+            150 CALL                     4
+            158 POP_TOP
+
+106         160 LOAD_FAST                5 (box)
+            162 LOAD_CONST               6 ('scalar')
+            164 BINARY_SUBSCR
+            168 POP_JUMP_IF_FALSE       17 (to 204)
+
+107         170 PUSH_NULL
+            172 LOAD_FAST                2 (_edit)
+            174 LOAD_FAST                0 (xml)
+            176 LOAD_CONST               9 ('EmitterRuleDictionary')
+            178 LOAD_FAST                4 (rule)
+            180 LOAD_FAST                3 (f)
+            182 BUILD_TUPLE              1
+            184 LOAD_CLOSURE             8 (_map)
+            186 BUILD_TUPLE              1
+            188 LOAD_CONST              10 (<code object <lambda> at 0x000001EFB8A82BF0, file "modmaker\smoke_frames.py", line 107>)
+            190 MAKE_FUNCTION            9 (defaults, closure)
+            192 CALL                     4
+            200 STORE_FAST               0 (xml)
+            202 JUMP_BACKWARD           47 (to 110)
+
+110     >>  204 LOAD_FAST                3 (f)
+            206 BUILD_TUPLE              1
+            208 LOAD_CLOSURE             8 (_map)
+            210 BUILD_TUPLE              1
+            212 LOAD_CONST              11 (<code object sp at 0x000001EFB8C39E30, file "modmaker\smoke_frames.py", line 110>)
+            214 MAKE_FUNCTION            9 (defaults, closure)
+            216 STORE_FAST               7 (sp)
+
+114         218 PUSH_NULL
+            220 LOAD_FAST                2 (_edit)
+            222 LOAD_FAST                0 (xml)
+            224 LOAD_CONST              12 ('ParticleRuleDictionary')
+            226 LOAD_FAST                4 (rule)
+            228 LOAD_FAST                7 (sp)
+            230 CALL                     4
+            238 STORE_FAST               0 (xml)
+            240 JUMP_BACKWARD           66 (to 110)
+
+ 99     >>  242 END_FOR
+
+115         244 LOAD_FAST                0 (xml)
+            246 RETURN_VALUE
+        >>  248 PUSH_EXC_INFO
+
+ 95         250 LOAD_GLOBAL             10 (TypeError)
+            260 LOAD_GLOBAL             12 (ValueError)
+            270 BUILD_TUPLE              2
+            272 CHECK_EXC_MATCH
+            274 POP_JUMP_IF_FALSE        5 (to 286)
+            276 POP_TOP
+
+ 96         278 LOAD_FAST                0 (xml)
+            280 SWAP                     2
+            282 POP_EXCEPT
+            284 RETURN_VALUE
+
+ 95     >>  286 RERAISE                  0
+        >>  288 COPY                     3
+            290 POP_EXCEPT
+            292 RERAISE                  1
+ExceptionTable:
+  28 to 56 -> 248 [0]
+  248 to 280 -> 288 [1] lasti
+  286 to 286 -> 288 [1] lasti
+
+Disassembly of <code object peek at 0x000001EFB8AC6830, file "modmaker\smoke_frames.py", line 102>:
+              0 COPY_FREE_VARS           1
+
+102           2 RESUME                   0
+
+103           4 LOAD_GLOBAL              1 (NULL + bool)
+             14 PUSH_NULL
+             16 LOAD_DEREF               2 (_rows)
+             18 LOAD_FAST                0 (e)
+             20 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             22 CALL                     2
+             30 CALL                     1
+             38 LOAD_FAST                1 (box)
+             40 LOAD_CONST               2 ('scalar')
+             42 STORE_SUBSCR
+
+104          46 LOAD_FAST                0 (e)
+             48 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8A82BF0, file "modmaker\smoke_frames.py", line 107>:
+              0 COPY_FREE_VARS           1
+              2 MAKE_CELL                1 (f)
+
+107           4 RESUME                   0
+              6 PUSH_NULL
+              8 LOAD_DEREF               2 (_map)
+
+108          10 LOAD_FAST                0 (e)
+             12 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             14 LOAD_CLOSURE             1 (f)
+             16 BUILD_TUPLE              1
+             18 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C58830, file "modmaker\smoke_frames.py", line 108>)
+             20 MAKE_FUNCTION            8 (closure)
+
+107          22 CALL                     3
+             30 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C58830, file "modmaker\smoke_frames.py", line 108>:
+              0 COPY_FREE_VARS           1
+
+108           2 RESUME                   0
+              4 LOAD_FAST                0 (v)
+              6 LOAD_CONST               1 (0)
+              8 BINARY_SUBSCR
+             12 LOAD_DEREF               1 (f)
+             14 BINARY_OP                5 (*)
+             18 LOAD_FAST                0 (v)
+             20 LOAD_CONST               2 (1)
+             22 BINARY_SUBSCR
+             26 LOAD_DEREF               1 (f)
+             28 BINARY_OP                5 (*)
+             32 LOAD_FAST                0 (v)
+             34 LOAD_CONST               3 (2)
+             36 BINARY_SUBSCR
+             40 LOAD_DEREF               1 (f)
+             42 BINARY_OP                5 (*)
+             46 LOAD_FAST                0 (v)
+             48 LOAD_CONST               4 (3)
+             50 BINARY_SUBSCR
+             54 BUILD_LIST               4
+             56 RETURN_VALUE
+
+Disassembly of <code object sp at 0x000001EFB8C39E30, file "modmaker\smoke_frames.py", line 110>:
+              0 COPY_FREE_VARS           1
+
+110           2 RESUME                   0
+
+111           4 LOAD_CONST               1 (('ptxu_Size:m_whdMinKFP', 'ptxu_Size:m_whdMaxKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               2 (name)
+
+112          14 PUSH_NULL
+             16 LOAD_DEREF               3 (_map)
+             18 LOAD_FAST                0 (p)
+             20 LOAD_FAST                2 (name)
+             22 LOAD_FAST                1 (f)
+             24 BUILD_TUPLE              1
+             26 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59530, file "modmaker\smoke_frames.py", line 112>)
+             28 MAKE_FUNCTION            1 (defaults)
+             30 CALL                     3
+             38 STORE_FAST               0 (p)
+             40 JUMP_BACKWARD           17 (to 8)
+
+111     >>   42 END_FOR
+
+113          44 LOAD_FAST                0 (p)
+             46 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59530, file "modmaker\smoke_frames.py", line 112>:
+112           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (f)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (f)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (f)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE
+
+======================================================================
+NESTED: scale_smoke.scale_smoke.<locals>.peek
+======================================================================
+              0 COPY_FREE_VARS           1
+
+102           2 RESUME                   0
+
+103           4 LOAD_GLOBAL              1 (NULL + bool)
+             14 PUSH_NULL
+             16 LOAD_DEREF               2 (_rows)
+             18 LOAD_FAST                0 (e)
+             20 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             22 CALL                     2
+             30 CALL                     1
+             38 LOAD_FAST                1 (box)
+             40 LOAD_CONST               2 ('scalar')
+             42 STORE_SUBSCR
+
+104          46 LOAD_FAST                0 (e)
+             48 RETURN_VALUE
+
+======================================================================
+NESTED: scale_smoke.scale_smoke.<locals>.<lambda>
+======================================================================
+              0 COPY_FREE_VARS           1
+              2 MAKE_CELL                1 (f)
+
+107           4 RESUME                   0
+              6 PUSH_NULL
+              8 LOAD_DEREF               2 (_map)
+
+108          10 LOAD_FAST                0 (e)
+             12 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             14 LOAD_CLOSURE             1 (f)
+             16 BUILD_TUPLE              1
+             18 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C58830, file "modmaker\smoke_frames.py", line 108>)
+             20 MAKE_FUNCTION            8 (closure)
+
+107          22 CALL                     3
+             30 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C58830, file "modmaker\smoke_frames.py", line 108>:
+              0 COPY_FREE_VARS           1
+
+108           2 RESUME                   0
+              4 LOAD_FAST                0 (v)
+              6 LOAD_CONST               1 (0)
+              8 BINARY_SUBSCR
+             12 LOAD_DEREF               1 (f)
+             14 BINARY_OP                5 (*)
+             18 LOAD_FAST                0 (v)
+             20 LOAD_CONST               2 (1)
+             22 BINARY_SUBSCR
+             26 LOAD_DEREF               1 (f)
+             28 BINARY_OP                5 (*)
+             32 LOAD_FAST                0 (v)
+             34 LOAD_CONST               3 (2)
+             36 BINARY_SUBSCR
+             40 LOAD_DEREF               1 (f)
+             42 BINARY_OP                5 (*)
+             46 LOAD_FAST                0 (v)
+             48 LOAD_CONST               4 (3)
+             50 BINARY_SUBSCR
+             54 BUILD_LIST               4
+             56 RETURN_VALUE
+
+======================================================================
+NESTED: scale_smoke.<lambda>.scale_smoke.<locals>.<lambda>.<locals>.<lambda>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+108           2 RESUME                   0
+              4 LOAD_FAST                0 (v)
+              6 LOAD_CONST               1 (0)
+              8 BINARY_SUBSCR
+             12 LOAD_DEREF               1 (f)
+             14 BINARY_OP                5 (*)
+             18 LOAD_FAST                0 (v)
+             20 LOAD_CONST               2 (1)
+             22 BINARY_SUBSCR
+             26 LOAD_DEREF               1 (f)
+             28 BINARY_OP                5 (*)
+             32 LOAD_FAST                0 (v)
+             34 LOAD_CONST               3 (2)
+             36 BINARY_SUBSCR
+             40 LOAD_DEREF               1 (f)
+             42 BINARY_OP                5 (*)
+             46 LOAD_FAST                0 (v)
+             48 LOAD_CONST               4 (3)
+             50 BINARY_SUBSCR
+             54 BUILD_LIST               4
+             56 RETURN_VALUE
+
+======================================================================
+NESTED: scale_smoke.scale_smoke.<locals>.sp
+======================================================================
+              0 COPY_FREE_VARS           1
+
+110           2 RESUME                   0
+
+111           4 LOAD_CONST               1 (('ptxu_Size:m_whdMinKFP', 'ptxu_Size:m_whdMaxKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               2 (name)
+
+112          14 PUSH_NULL
+             16 LOAD_DEREF               3 (_map)
+             18 LOAD_FAST                0 (p)
+             20 LOAD_FAST                2 (name)
+             22 LOAD_FAST                1 (f)
+             24 BUILD_TUPLE              1
+             26 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59530, file "modmaker\smoke_frames.py", line 112>)
+             28 MAKE_FUNCTION            1 (defaults)
+             30 CALL                     3
+             38 STORE_FAST               0 (p)
+             40 JUMP_BACKWARD           17 (to 8)
+
+111     >>   42 END_FOR
+
+113          44 LOAD_FAST                0 (p)
+             46 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59530, file "modmaker\smoke_frames.py", line 112>:
+112           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (f)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (f)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (f)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE
+
+======================================================================
+NESTED: scale_smoke.sp.scale_smoke.<locals>.sp.<locals>.<lambda>
+======================================================================
+112           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (f)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (f)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (f)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE
+
+======================================================================
+NESTED: clamp_smoke_edges
+======================================================================
+              0 MAKE_CELL               13 (_map)
+              2 MAKE_CELL               14 (_rows)
+
+118           4 RESUME                   0
+
+122           6 NOP
+
+123           8 LOAD_GLOBAL              1 (NULL + max)
+             18 LOAD_CONST               1 (1.0)
+             20 LOAD_GLOBAL              3 (NULL + float)
+             30 LOAD_FAST                2 (spread)
+             32 COPY                     1
+             34 POP_JUMP_IF_TRUE         2 (to 40)
+             36 POP_TOP
+             38 LOAD_CONST               1 (1.0)
+        >>   40 CALL                     1
+             48 CALL                     2
+             56 STORE_FAST               2 (spread)
+
+126     >>   58 LOAD_CONST               2 (0)
+             60 LOAD_CONST               3 (('_edit', '_map', '_rows'))
+             62 IMPORT_NAME              4 (modmaker.host_motion)
+             64 IMPORT_FROM              5 (_edit)
+             66 STORE_FAST               3 (_edit)
+             68 IMPORT_FROM              6 (_map)
+             70 STORE_DEREF             13 (_map)
+             72 IMPORT_FROM              7 (_rows)
+             74 STORE_DEREF             14 (_rows)
+             76 POP_TOP
+
+128          78 LOAD_CONST               4 (('sp_smoke', 'sp_smoke_big'))
+             80 GET_ITER
+        >>   82 FOR_ITER               177 (to 440)
+             86 STORE_FAST               4 (rule)
+
+129          88 LOAD_CONST               5 (0.0)
+             90 LOAD_CONST               1 (1.0)
+             92 LOAD_CONST               6 (False)
+             94 LOAD_CONST               7 (('whd', 'scalar', 'has_scalar'))
+             96 BUILD_CONST_KEY_MAP      3
+             98 STORE_FAST               5 (box)
+
+131         100 LOAD_FAST                5 (box)
+            102 BUILD_TUPLE              1
+            104 LOAD_CLOSURE            14 (_rows)
+            106 BUILD_TUPLE              1
+            108 LOAD_CONST               8 (<code object peek_e at 0x000001EFB8C556B0, file "modmaker\smoke_frames.py", line 131>)
+            110 MAKE_FUNCTION            9 (defaults, closure)
+            112 STORE_FAST               6 (peek_e)
+
+138         114 LOAD_FAST                5 (box)
+            116 BUILD_TUPLE              1
+            118 LOAD_CLOSURE            14 (_rows)
+            120 BUILD_TUPLE              1
+            122 LOAD_CONST               9 (<code object peek_p at 0x000001EFB8C5C8D0, file "modmaker\smoke_frames.py", line 138>)
+            124 MAKE_FUNCTION            9 (defaults, closure)
+            126 STORE_FAST               7 (peek_p)
+
+145         128 PUSH_NULL
+            130 LOAD_FAST                3 (_edit)
+            132 LOAD_FAST                0 (xml)
+            134 LOAD_CONST              10 ('EmitterRuleDictionary')
+            136 LOAD_FAST                4 (rule)
+            138 LOAD_FAST                6 (peek_e)
+            140 CALL                     4
+            148 POP_TOP
+
+146         150 PUSH_NULL
+            152 LOAD_FAST                3 (_edit)
+            154 LOAD_FAST                0 (xml)
+            156 LOAD_CONST              11 ('ParticleRuleDictionary')
+            158 LOAD_FAST                4 (rule)
+            160 LOAD_FAST                7 (peek_p)
+            162 CALL                     4
+            170 POP_TOP
+
+147         172 LOAD_FAST                5 (box)
+            174 LOAD_CONST              12 ('whd')
+            176 BINARY_SUBSCR
+            180 LOAD_FAST                5 (box)
+            182 LOAD_CONST              13 ('scalar')
+            184 BINARY_SUBSCR
+            188 COPY                     1
+            190 POP_JUMP_IF_TRUE         2 (to 196)
+            192 POP_TOP
+            194 LOAD_CONST               1 (1.0)
+        >>  196 BINARY_OP                5 (*)
+            200 STORE_FAST               8 (edge)
+
+148         202 LOAD_FAST                8 (edge)
+            204 LOAD_CONST               2 (0)
+            206 COMPARE_OP              26 (<=)
+            210 POP_JUMP_IF_FALSE        1 (to 214)
+
+149         212 JUMP_BACKWARD           66 (to 82)
+
+150     >>  214 LOAD_FAST                8 (edge)
+            216 LOAD_FAST                1 (cap)
+            218 LOAD_CONST              14 (1e-06)
+            220 BINARY_OP                0 (+)
+            224 COMPARE_OP              68 (>)
+            228 POP_JUMP_IF_FALSE        5 (to 240)
+            230 LOAD_FAST                1 (cap)
+            232 LOAD_FAST                8 (edge)
+            234 BINARY_OP               11 (/)
+            238 JUMP_FORWARD             1 (to 242)
+        >>  240 LOAD_CONST               1 (1.0)
+        >>  242 STORE_FAST               9 (factor)
+
+151         244 LOAD_FAST                9 (factor)
+            246 LOAD_CONST               1 (1.0)
+            248 COMPARE_OP              92 (>=)
+            252 POP_JUMP_IF_FALSE        6 (to 266)
+            254 LOAD_FAST                2 (spread)
+            256 LOAD_CONST              15 (1.000000001)
+            258 COMPARE_OP              26 (<=)
+            262 POP_JUMP_IF_FALSE        1 (to 266)
+
+152         264 JUMP_BACKWARD           92 (to 82)
+
+155     >>  266 LOAD_GLOBAL             17 (NULL + min)
+            276 LOAD_GLOBAL             18 (SPREAD_MAX)
+            286 LOAD_FAST                2 (spread)
+            288 LOAD_FAST                9 (factor)
+            290 BINARY_OP               11 (/)
+            294 LOAD_CONST              16 (1.5)
+            296 BINARY_OP                8 (**)
+            300 CALL                     2
+            308 STORE_FAST              10 (grow)
+
+157         310 LOAD_FAST               10 (grow)
+            312 BUILD_TUPLE              1
+            314 LOAD_CLOSURE            13 (_map)
+            316 BUILD_TUPLE              1
+            318 LOAD_CONST              17 (<code object spread_e at 0x000001EFB8C3E010, file "modmaker\smoke_frames.py", line 157>)
+            320 MAKE_FUNCTION            9 (defaults, closure)
+            322 STORE_FAST              11 (spread_e)
+
+161         324 PUSH_NULL
+            326 LOAD_FAST                3 (_edit)
+            328 LOAD_FAST                0 (xml)
+            330 LOAD_CONST              10 ('EmitterRuleDictionary')
+            332 LOAD_FAST                4 (rule)
+            334 LOAD_FAST               11 (spread_e)
+            336 CALL                     4
+            344 STORE_FAST               0 (xml)
+
+162         346 LOAD_FAST                9 (factor)
+            348 LOAD_CONST               1 (1.0)
+            350 COMPARE_OP              92 (>=)
+            354 POP_JUMP_IF_FALSE        1 (to 358)
+
+163         356 JUMP_BACKWARD          138 (to 82)
+
+164     >>  358 LOAD_FAST                5 (box)
+            360 LOAD_CONST              18 ('has_scalar')
+            362 BINARY_SUBSCR
+            366 POP_JUMP_IF_FALSE       17 (to 402)
+
+165         368 PUSH_NULL
+            370 LOAD_FAST                3 (_edit)
+            372 LOAD_FAST                0 (xml)
+            374 LOAD_CONST              10 ('EmitterRuleDictionary')
+            376 LOAD_FAST                4 (rule)
+            378 LOAD_FAST                9 (factor)
+            380 BUILD_TUPLE              1
+            382 LOAD_CLOSURE            13 (_map)
+            384 BUILD_TUPLE              1
+            386 LOAD_CONST              19 (<code object <lambda> at 0x000001EFB8A83E50, file "modmaker\smoke_frames.py", line 165>)
+            388 MAKE_FUNCTION            9 (defaults, closure)
+            390 CALL                     4
+            398 STORE_FAST               0 (xml)
+            400 JUMP_BACKWARD          160 (to 82)
+
+168     >>  402 LOAD_FAST                9 (factor)
+            404 BUILD_TUPLE              1
+            406 LOAD_CLOSURE            13 (_map)
+            408 BUILD_TUPLE              1
+            410 LOAD_CONST              20 (<code object scale_p at 0x000001EFB8C3A5B0, file "modmaker\smoke_frames.py", line 168>)
+            412 MAKE_FUNCTION            9 (defaults, closure)
+            414 STORE_FAST              12 (scale_p)
+
+172         416 PUSH_NULL
+            418 LOAD_FAST                3 (_edit)
+            420 LOAD_FAST                0 (xml)
+            422 LOAD_CONST              11 ('ParticleRuleDictionary')
+            424 LOAD_FAST                4 (rule)
+            426 LOAD_FAST               12 (scale_p)
+            428 CALL                     4
+            436 STORE_FAST               0 (xml)
+            438 JUMP_BACKWARD          179 (to 82)
+
+128     >>  440 END_FOR
+
+173         442 LOAD_FAST                0 (xml)
+            444 RETURN_VALUE
+        >>  446 PUSH_EXC_INFO
+
+124         448 LOAD_GLOBAL              4 (TypeError)
+            458 LOAD_GLOBAL              6 (ValueError)
+            468 BUILD_TUPLE              2
+            470 CHECK_EXC_MATCH
+            472 POP_JUMP_IF_FALSE        5 (to 484)
+            474 POP_TOP
+
+125         476 LOAD_CONST               1 (1.0)
+            478 STORE_FAST               2 (spread)
+            480 POP_EXCEPT
+            482 JUMP_BACKWARD          213 (to 58)
+
+124     >>  484 RERAISE                  0
+        >>  486 COPY                     3
+            488 POP_EXCEPT
+            490 RERAISE                  1
+ExceptionTable:
+  8 to 56 -> 446 [0]
+  446 to 478 -> 486 [1] lasti
+  484 to 484 -> 486 [1] lasti
+
+Disassembly of <code object peek_e at 0x000001EFB8C556B0, file "modmaker\smoke_frames.py", line 131>:
+              0 COPY_FREE_VARS           1
+
+131           2 RESUME                   0
+
+132           4 PUSH_NULL
+              6 LOAD_DEREF               3 (_rows)
+              8 LOAD_FAST                0 (e)
+             10 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             12 CALL                     2
+             20 STORE_FAST               2 (rows)
+
+133          22 LOAD_FAST                2 (rows)
+             24 POP_JUMP_IF_FALSE       29 (to 84)
+
+134          26 LOAD_CONST               2 (True)
+             28 LOAD_FAST                1 (box)
+             30 LOAD_CONST               3 ('has_scalar')
+             32 STORE_SUBSCR
+
+135          36 LOAD_GLOBAL              1 (NULL + max)
+             46 LOAD_CONST               4 (<code object <genexpr> at 0x000001EFB8BCE330, file "modmaker\smoke_frames.py", line 135>)
+             48 MAKE_FUNCTION            0
+             50 LOAD_FAST                2 (rows)
+             52 GET_ITER
+             54 CALL                     0
+             62 CALL                     1
+             70 LOAD_CONST               5 (100.0)
+             72 BINARY_OP               11 (/)
+             76 LOAD_FAST                1 (box)
+             78 LOAD_CONST               6 ('scalar')
+             80 STORE_SUBSCR
+
+136     >>   84 LOAD_FAST                0 (e)
+             86 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8BCE330, file "modmaker\smoke_frames.py", line 135>:
+              0 MAKE_CELL                2 (v)
+
+135           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                51 (to 116)
+             14 UNPACK_SEQUENCE          2
+             18 STORE_FAST               1 (_t)
+             20 STORE_DEREF              2 (v)
+             22 LOAD_GLOBAL              1 (NULL + len)
+             32 LOAD_DEREF               2 (v)
+             34 CALL                     1
+             42 LOAD_CONST               0 (3)
+             44 COMPARE_OP              92 (>=)
+             48 POP_JUMP_IF_TRUE         1 (to 52)
+             50 JUMP_BACKWARD           21 (to 10)
+        >>   52 LOAD_GLOBAL              3 (NULL + max)
+             62 LOAD_CLOSURE             2 (v)
+             64 BUILD_TUPLE              1
+             66 LOAD_CONST               1 (<code object <genexpr> at 0x000001EFB8C59430, file "modmaker\smoke_frames.py", line 135>)
+             68 MAKE_FUNCTION            8 (closure)
+             70 LOAD_GLOBAL              5 (NULL + range)
+             80 LOAD_CONST               0 (3)
+             82 CALL                     1
+             90 GET_ITER
+             92 CALL                     0
+            100 CALL                     1
+            108 YIELD_VALUE              1
+            110 RESUME                   1
+            112 POP_TOP
+            114 JUMP_BACKWARD           53 (to 10)
+        >>  116 END_FOR
+            118 RETURN_CONST             2 (None)
+        >>  120 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            122 RERAISE                  1
+ExceptionTable:
+  6 to 48 -> 120 [0] lasti
+  52 to 118 -> 120 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C59430, file "modmaker\smoke_frames.py", line 135>:
+              0 COPY_FREE_VARS           1
+
+135           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                18 (to 50)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + abs)
+             26 LOAD_DEREF               2 (v)
+             28 LOAD_FAST                1 (i)
+             30 BINARY_SUBSCR
+             34 CALL                     1
+             42 YIELD_VALUE              1
+             44 RESUME                   1
+             46 POP_TOP
+             48 JUMP_BACKWARD           20 (to 10)
+        >>   50 END_FOR
+             52 RETURN_CONST             0 (None)
+        >>   54 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             56 RERAISE                  1
+ExceptionTable:
+  6 to 52 -> 54 [0] lasti
+
+Disassembly of <code object peek_p at 0x000001EFB8C5C8D0, file "modmaker\smoke_frames.py", line 138>:
+              0 COPY_FREE_VARS           1
+
+138           2 RESUME                   0
+
+139           4 LOAD_CONST               1 (('ptxu_Size:m_whdMinKFP', 'ptxu_Size:m_whdMaxKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                77 (to 166)
+             12 STORE_FAST               2 (name)
+
+140          14 PUSH_NULL
+             16 LOAD_DEREF               5 (_rows)
+             18 LOAD_FAST                0 (p)
+             20 LOAD_FAST                2 (name)
+             22 CALL                     2
+             30 GET_ITER
+        >>   32 FOR_ITER                63 (to 162)
+             36 UNPACK_SEQUENCE          2
+             40 STORE_FAST               3 (_t)
+             42 STORE_FAST               4 (v)
+
+141          44 LOAD_GLOBAL              1 (NULL + len)
+             54 LOAD_FAST                4 (v)
+             56 CALL                     1
+             64 LOAD_CONST               2 (2)
+             66 COMPARE_OP              92 (>=)
+             70 POP_JUMP_IF_TRUE         1 (to 74)
+             72 JUMP_BACKWARD           21 (to 32)
+
+142     >>   74 LOAD_GLOBAL              3 (NULL + max)
+             84 LOAD_FAST                1 (box)
+             86 LOAD_CONST               3 ('whd')
+             88 BINARY_SUBSCR
+             92 LOAD_GLOBAL              5 (NULL + abs)
+            102 LOAD_FAST                4 (v)
+            104 LOAD_CONST               4 (0)
+            106 BINARY_SUBSCR
+            110 CALL                     1
+            118 LOAD_GLOBAL              5 (NULL + abs)
+            128 LOAD_FAST                4 (v)
+            130 LOAD_CONST               5 (1)
+            132 BINARY_SUBSCR
+            136 CALL                     1
+            144 CALL                     3
+            152 LOAD_FAST                1 (box)
+            154 LOAD_CONST               3 ('whd')
+            156 STORE_SUBSCR
+            160 JUMP_BACKWARD           65 (to 32)
+
+140     >>  162 END_FOR
+            164 JUMP_BACKWARD           79 (to 8)
+
+139     >>  166 END_FOR
+
+143         168 LOAD_FAST                0 (p)
+            170 RETURN_VALUE
+
+Disassembly of <code object spread_e at 0x000001EFB8C3E010, file "modmaker\smoke_frames.py", line 157>:
+              0 COPY_FREE_VARS           1
+
+157           2 RESUME                   0
+
+158           4 LOAD_CONST               1 (('ptxCreationDomain:m_sizeOuterKFP', 'ptxTargetDomain:m_sizeOuterKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               2 (name)
+
+159          14 PUSH_NULL
+             16 LOAD_DEREF               3 (_map)
+             18 LOAD_FAST                0 (e)
+             20 LOAD_FAST                2 (name)
+             22 LOAD_FAST                1 (grow)
+             24 BUILD_TUPLE              1
+             26 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59C30, file "modmaker\smoke_frames.py", line 159>)
+             28 MAKE_FUNCTION            1 (defaults)
+             30 CALL                     3
+             38 STORE_FAST               0 (e)
+             40 JUMP_BACKWARD           17 (to 8)
+
+158     >>   42 END_FOR
+
+160          44 PUSH_NULL
+             46 LOAD_DEREF               3 (_map)
+             48 LOAD_FAST                0 (e)
+             50 LOAD_CONST               3 ('ptxEmitterRule:m_speedScalarKFP')
+             52 LOAD_FAST                1 (grow)
+             54 BUILD_TUPLE              1
+             56 LOAD_CONST               4 (<code object <lambda> at 0x000001EFB8C59330, file "modmaker\smoke_frames.py", line 160>)
+             58 MAKE_FUNCTION            1 (defaults)
+             60 CALL                     3
+             68 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59C30, file "modmaker\smoke_frames.py", line 159>:
+159           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (grow)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (grow)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (grow)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59330, file "modmaker\smoke_frames.py", line 160>:
+160           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (grow)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (grow)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                0 (v)
+             40 LOAD_CONST               4 (3)
+             42 BINARY_SUBSCR
+             46 BUILD_LIST               4
+             48 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8A83E50, file "modmaker\smoke_frames.py", line 165>:
+              0 COPY_FREE_VARS           1
+              2 MAKE_CELL                1 (factor)
+
+165           4 RESUME                   0
+              6 PUSH_NULL
+              8 LOAD_DEREF               2 (_map)
+
+166          10 LOAD_FAST                0 (e)
+             12 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             14 LOAD_CLOSURE             1 (factor)
+             16 BUILD_TUPLE              1
+             18 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59830, file "modmaker\smoke_frames.py", line 166>)
+             20 MAKE_FUNCTION            8 (closure)
+
+165          22 CALL                     3
+             30 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59830, file "modmaker\smoke_frames.py", line 166>:
+              0 COPY_FREE_VARS           1
+
+166           2 RESUME                   0
+              4 LOAD_FAST                0 (v)
+              6 LOAD_CONST               1 (0)
+              8 BINARY_SUBSCR
+             12 LOAD_DEREF               1 (factor)
+             14 BINARY_OP                5 (*)
+             18 LOAD_FAST                0 (v)
+             20 LOAD_CONST               2 (1)
+             22 BINARY_SUBSCR
+             26 LOAD_DEREF               1 (factor)
+             28 BINARY_OP                5 (*)
+             32 LOAD_FAST                0 (v)
+             34 LOAD_CONST               3 (2)
+             36 BINARY_SUBSCR
+             40 LOAD_DEREF               1 (factor)
+             42 BINARY_OP                5 (*)
+             46 LOAD_FAST                0 (v)
+             48 LOAD_CONST               4 (3)
+             50 BINARY_SUBSCR
+             54 BUILD_LIST               4
+             56 RETURN_VALUE
+
+Disassembly of <code object scale_p at 0x000001EFB8C3A5B0, file "modmaker\smoke_frames.py", line 168>:
+              0 COPY_FREE_VARS           1
+
+168           2 RESUME                   0
+
+169           4 LOAD_CONST               1 (('ptxu_Size:m_whdMinKFP', 'ptxu_Size:m_whdMaxKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               2 (name)
+
+170          14 PUSH_NULL
+             16 LOAD_DEREF               3 (_map)
+             18 LOAD_FAST                0 (p)
+             20 LOAD_FAST                2 (name)
+             22 LOAD_FAST                1 (factor)
+             24 BUILD_TUPLE              1
+             26 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59A30, file "modmaker\smoke_frames.py", line 170>)
+             28 MAKE_FUNCTION            1 (defaults)
+             30 CALL                     3
+             38 STORE_FAST               0 (p)
+             40 JUMP_BACKWARD           17 (to 8)
+
+169     >>   42 END_FOR
+
+171          44 LOAD_FAST                0 (p)
+             46 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59A30, file "modmaker\smoke_frames.py", line 170>:
+170           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (factor)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (factor)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (factor)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE
+
+======================================================================
+NESTED: clamp_smoke_edges.clamp_smoke_edges.<locals>.peek_e
+======================================================================
+              0 COPY_FREE_VARS           1
+
+131           2 RESUME                   0
+
+132           4 PUSH_NULL
+              6 LOAD_DEREF               3 (_rows)
+              8 LOAD_FAST                0 (e)
+             10 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             12 CALL                     2
+             20 STORE_FAST               2 (rows)
+
+133          22 LOAD_FAST                2 (rows)
+             24 POP_JUMP_IF_FALSE       29 (to 84)
+
+134          26 LOAD_CONST               2 (True)
+             28 LOAD_FAST                1 (box)
+             30 LOAD_CONST               3 ('has_scalar')
+             32 STORE_SUBSCR
+
+135          36 LOAD_GLOBAL              1 (NULL + max)
+             46 LOAD_CONST               4 (<code object <genexpr> at 0x000001EFB8BCE330, file "modmaker\smoke_frames.py", line 135>)
+             48 MAKE_FUNCTION            0
+             50 LOAD_FAST                2 (rows)
+             52 GET_ITER
+             54 CALL                     0
+             62 CALL                     1
+             70 LOAD_CONST               5 (100.0)
+             72 BINARY_OP               11 (/)
+             76 LOAD_FAST                1 (box)
+             78 LOAD_CONST               6 ('scalar')
+             80 STORE_SUBSCR
+
+136     >>   84 LOAD_FAST                0 (e)
+             86 RETURN_VALUE
+
+Disassembly of <code object <genexpr> at 0x000001EFB8BCE330, file "modmaker\smoke_frames.py", line 135>:
+              0 MAKE_CELL                2 (v)
+
+135           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                51 (to 116)
+             14 UNPACK_SEQUENCE          2
+             18 STORE_FAST               1 (_t)
+             20 STORE_DEREF              2 (v)
+             22 LOAD_GLOBAL              1 (NULL + len)
+             32 LOAD_DEREF               2 (v)
+             34 CALL                     1
+             42 LOAD_CONST               0 (3)
+             44 COMPARE_OP              92 (>=)
+             48 POP_JUMP_IF_TRUE         1 (to 52)
+             50 JUMP_BACKWARD           21 (to 10)
+        >>   52 LOAD_GLOBAL              3 (NULL + max)
+             62 LOAD_CLOSURE             2 (v)
+             64 BUILD_TUPLE              1
+             66 LOAD_CONST               1 (<code object <genexpr> at 0x000001EFB8C59430, file "modmaker\smoke_frames.py", line 135>)
+             68 MAKE_FUNCTION            8 (closure)
+             70 LOAD_GLOBAL              5 (NULL + range)
+             80 LOAD_CONST               0 (3)
+             82 CALL                     1
+             90 GET_ITER
+             92 CALL                     0
+            100 CALL                     1
+            108 YIELD_VALUE              1
+            110 RESUME                   1
+            112 POP_TOP
+            114 JUMP_BACKWARD           53 (to 10)
+        >>  116 END_FOR
+            118 RETURN_CONST             2 (None)
+        >>  120 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            122 RERAISE                  1
+ExceptionTable:
+  6 to 48 -> 120 [0] lasti
+  52 to 118 -> 120 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C59430, file "modmaker\smoke_frames.py", line 135>:
+              0 COPY_FREE_VARS           1
+
+135           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                18 (to 50)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + abs)
+             26 LOAD_DEREF               2 (v)
+             28 LOAD_FAST                1 (i)
+             30 BINARY_SUBSCR
+             34 CALL                     1
+             42 YIELD_VALUE              1
+             44 RESUME                   1
+             46 POP_TOP
+             48 JUMP_BACKWARD           20 (to 10)
+        >>   50 END_FOR
+             52 RETURN_CONST             0 (None)
+        >>   54 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             56 RERAISE                  1
+ExceptionTable:
+  6 to 52 -> 54 [0] lasti
+
+======================================================================
+NESTED: clamp_smoke_edges.peek_e.clamp_smoke_edges.<locals>.peek_e.<locals>.<genexpr>
+======================================================================
+              0 MAKE_CELL                2 (v)
+
+135           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                51 (to 116)
+             14 UNPACK_SEQUENCE          2
+             18 STORE_FAST               1 (_t)
+             20 STORE_DEREF              2 (v)
+             22 LOAD_GLOBAL              1 (NULL + len)
+             32 LOAD_DEREF               2 (v)
+             34 CALL                     1
+             42 LOAD_CONST               0 (3)
+             44 COMPARE_OP              92 (>=)
+             48 POP_JUMP_IF_TRUE         1 (to 52)
+             50 JUMP_BACKWARD           21 (to 10)
+        >>   52 LOAD_GLOBAL              3 (NULL + max)
+             62 LOAD_CLOSURE             2 (v)
+             64 BUILD_TUPLE              1
+             66 LOAD_CONST               1 (<code object <genexpr> at 0x000001EFB8C59430, file "modmaker\smoke_frames.py", line 135>)
+             68 MAKE_FUNCTION            8 (closure)
+             70 LOAD_GLOBAL              5 (NULL + range)
+             80 LOAD_CONST               0 (3)
+             82 CALL                     1
+             90 GET_ITER
+             92 CALL                     0
+            100 CALL                     1
+            108 YIELD_VALUE              1
+            110 RESUME                   1
+            112 POP_TOP
+            114 JUMP_BACKWARD           53 (to 10)
+        >>  116 END_FOR
+            118 RETURN_CONST             2 (None)
+        >>  120 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+            122 RERAISE                  1
+ExceptionTable:
+  6 to 48 -> 120 [0] lasti
+  52 to 118 -> 120 [0] lasti
+
+Disassembly of <code object <genexpr> at 0x000001EFB8C59430, file "modmaker\smoke_frames.py", line 135>:
+              0 COPY_FREE_VARS           1
+
+135           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                18 (to 50)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + abs)
+             26 LOAD_DEREF               2 (v)
+             28 LOAD_FAST                1 (i)
+             30 BINARY_SUBSCR
+             34 CALL                     1
+             42 YIELD_VALUE              1
+             44 RESUME                   1
+             46 POP_TOP
+             48 JUMP_BACKWARD           20 (to 10)
+        >>   50 END_FOR
+             52 RETURN_CONST             0 (None)
+        >>   54 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             56 RERAISE                  1
+ExceptionTable:
+  6 to 52 -> 54 [0] lasti
+
+======================================================================
+NESTED: clamp_smoke_edges.peek_e.<genexpr>.clamp_smoke_edges.<locals>.peek_e.<locals>.<genexpr>.<genexpr>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+135           2 RETURN_GENERATOR
+              4 POP_TOP
+              6 RESUME                   0
+              8 LOAD_FAST                0 (.0)
+        >>   10 FOR_ITER                18 (to 50)
+             14 STORE_FAST               1 (i)
+             16 LOAD_GLOBAL              1 (NULL + abs)
+             26 LOAD_DEREF               2 (v)
+             28 LOAD_FAST                1 (i)
+             30 BINARY_SUBSCR
+             34 CALL                     1
+             42 YIELD_VALUE              1
+             44 RESUME                   1
+             46 POP_TOP
+             48 JUMP_BACKWARD           20 (to 10)
+        >>   50 END_FOR
+             52 RETURN_CONST             0 (None)
+        >>   54 CALL_INTRINSIC_1         3 (INTRINSIC_STOPITERATION_ERROR)
+             56 RERAISE                  1
+ExceptionTable:
+  6 to 52 -> 54 [0] lasti
+
+======================================================================
+NESTED: clamp_smoke_edges.clamp_smoke_edges.<locals>.peek_p
+======================================================================
+              0 COPY_FREE_VARS           1
+
+138           2 RESUME                   0
+
+139           4 LOAD_CONST               1 (('ptxu_Size:m_whdMinKFP', 'ptxu_Size:m_whdMaxKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                77 (to 166)
+             12 STORE_FAST               2 (name)
+
+140          14 PUSH_NULL
+             16 LOAD_DEREF               5 (_rows)
+             18 LOAD_FAST                0 (p)
+             20 LOAD_FAST                2 (name)
+             22 CALL                     2
+             30 GET_ITER
+        >>   32 FOR_ITER                63 (to 162)
+             36 UNPACK_SEQUENCE          2
+             40 STORE_FAST               3 (_t)
+             42 STORE_FAST               4 (v)
+
+141          44 LOAD_GLOBAL              1 (NULL + len)
+             54 LOAD_FAST                4 (v)
+             56 CALL                     1
+             64 LOAD_CONST               2 (2)
+             66 COMPARE_OP              92 (>=)
+             70 POP_JUMP_IF_TRUE         1 (to 74)
+             72 JUMP_BACKWARD           21 (to 32)
+
+142     >>   74 LOAD_GLOBAL              3 (NULL + max)
+             84 LOAD_FAST                1 (box)
+             86 LOAD_CONST               3 ('whd')
+             88 BINARY_SUBSCR
+             92 LOAD_GLOBAL              5 (NULL + abs)
+            102 LOAD_FAST                4 (v)
+            104 LOAD_CONST               4 (0)
+            106 BINARY_SUBSCR
+            110 CALL                     1
+            118 LOAD_GLOBAL              5 (NULL + abs)
+            128 LOAD_FAST                4 (v)
+            130 LOAD_CONST               5 (1)
+            132 BINARY_SUBSCR
+            136 CALL                     1
+            144 CALL                     3
+            152 LOAD_FAST                1 (box)
+            154 LOAD_CONST               3 ('whd')
+            156 STORE_SUBSCR
+            160 JUMP_BACKWARD           65 (to 32)
+
+140     >>  162 END_FOR
+            164 JUMP_BACKWARD           79 (to 8)
+
+139     >>  166 END_FOR
+
+143         168 LOAD_FAST                0 (p)
+            170 RETURN_VALUE
+
+======================================================================
+NESTED: clamp_smoke_edges.clamp_smoke_edges.<locals>.spread_e
+======================================================================
+              0 COPY_FREE_VARS           1
+
+157           2 RESUME                   0
+
+158           4 LOAD_CONST               1 (('ptxCreationDomain:m_sizeOuterKFP', 'ptxTargetDomain:m_sizeOuterKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               2 (name)
+
+159          14 PUSH_NULL
+             16 LOAD_DEREF               3 (_map)
+             18 LOAD_FAST                0 (e)
+             20 LOAD_FAST                2 (name)
+             22 LOAD_FAST                1 (grow)
+             24 BUILD_TUPLE              1
+             26 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59C30, file "modmaker\smoke_frames.py", line 159>)
+             28 MAKE_FUNCTION            1 (defaults)
+             30 CALL                     3
+             38 STORE_FAST               0 (e)
+             40 JUMP_BACKWARD           17 (to 8)
+
+158     >>   42 END_FOR
+
+160          44 PUSH_NULL
+             46 LOAD_DEREF               3 (_map)
+             48 LOAD_FAST                0 (e)
+             50 LOAD_CONST               3 ('ptxEmitterRule:m_speedScalarKFP')
+             52 LOAD_FAST                1 (grow)
+             54 BUILD_TUPLE              1
+             56 LOAD_CONST               4 (<code object <lambda> at 0x000001EFB8C59330, file "modmaker\smoke_frames.py", line 160>)
+             58 MAKE_FUNCTION            1 (defaults)
+             60 CALL                     3
+             68 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59C30, file "modmaker\smoke_frames.py", line 159>:
+159           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (grow)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (grow)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (grow)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59330, file "modmaker\smoke_frames.py", line 160>:
+160           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (grow)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (grow)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                0 (v)
+             40 LOAD_CONST               4 (3)
+             42 BINARY_SUBSCR
+             46 BUILD_LIST               4
+             48 RETURN_VALUE
+
+======================================================================
+NESTED: clamp_smoke_edges.spread_e.clamp_smoke_edges.<locals>.spread_e.<locals>.<lambda>
+======================================================================
+159           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (grow)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (grow)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (grow)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE
+
+======================================================================
+NESTED: clamp_smoke_edges.spread_e.clamp_smoke_edges.<locals>.spread_e.<locals>.<lambda>
+======================================================================
+160           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (grow)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (grow)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                0 (v)
+             40 LOAD_CONST               4 (3)
+             42 BINARY_SUBSCR
+             46 BUILD_LIST               4
+             48 RETURN_VALUE
+
+======================================================================
+NESTED: clamp_smoke_edges.clamp_smoke_edges.<locals>.<lambda>
+======================================================================
+              0 COPY_FREE_VARS           1
+              2 MAKE_CELL                1 (factor)
+
+165           4 RESUME                   0
+              6 PUSH_NULL
+              8 LOAD_DEREF               2 (_map)
+
+166          10 LOAD_FAST                0 (e)
+             12 LOAD_CONST               1 ('ptxEmitterRule:m_sizeScalarKFP')
+             14 LOAD_CLOSURE             1 (factor)
+             16 BUILD_TUPLE              1
+             18 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59830, file "modmaker\smoke_frames.py", line 166>)
+             20 MAKE_FUNCTION            8 (closure)
+
+165          22 CALL                     3
+             30 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59830, file "modmaker\smoke_frames.py", line 166>:
+              0 COPY_FREE_VARS           1
+
+166           2 RESUME                   0
+              4 LOAD_FAST                0 (v)
+              6 LOAD_CONST               1 (0)
+              8 BINARY_SUBSCR
+             12 LOAD_DEREF               1 (factor)
+             14 BINARY_OP                5 (*)
+             18 LOAD_FAST                0 (v)
+             20 LOAD_CONST               2 (1)
+             22 BINARY_SUBSCR
+             26 LOAD_DEREF               1 (factor)
+             28 BINARY_OP                5 (*)
+             32 LOAD_FAST                0 (v)
+             34 LOAD_CONST               3 (2)
+             36 BINARY_SUBSCR
+             40 LOAD_DEREF               1 (factor)
+             42 BINARY_OP                5 (*)
+             46 LOAD_FAST                0 (v)
+             48 LOAD_CONST               4 (3)
+             50 BINARY_SUBSCR
+             54 BUILD_LIST               4
+             56 RETURN_VALUE
+
+======================================================================
+NESTED: clamp_smoke_edges.<lambda>.clamp_smoke_edges.<locals>.<lambda>.<locals>.<lambda>
+======================================================================
+              0 COPY_FREE_VARS           1
+
+166           2 RESUME                   0
+              4 LOAD_FAST                0 (v)
+              6 LOAD_CONST               1 (0)
+              8 BINARY_SUBSCR
+             12 LOAD_DEREF               1 (factor)
+             14 BINARY_OP                5 (*)
+             18 LOAD_FAST                0 (v)
+             20 LOAD_CONST               2 (1)
+             22 BINARY_SUBSCR
+             26 LOAD_DEREF               1 (factor)
+             28 BINARY_OP                5 (*)
+             32 LOAD_FAST                0 (v)
+             34 LOAD_CONST               3 (2)
+             36 BINARY_SUBSCR
+             40 LOAD_DEREF               1 (factor)
+             42 BINARY_OP                5 (*)
+             46 LOAD_FAST                0 (v)
+             48 LOAD_CONST               4 (3)
+             50 BINARY_SUBSCR
+             54 BUILD_LIST               4
+             56 RETURN_VALUE
+
+======================================================================
+NESTED: clamp_smoke_edges.clamp_smoke_edges.<locals>.scale_p
+======================================================================
+              0 COPY_FREE_VARS           1
+
+168           2 RESUME                   0
+
+169           4 LOAD_CONST               1 (('ptxu_Size:m_whdMinKFP', 'ptxu_Size:m_whdMaxKFP'))
+              6 GET_ITER
+        >>    8 FOR_ITER                15 (to 42)
+             12 STORE_FAST               2 (name)
+
+170          14 PUSH_NULL
+             16 LOAD_DEREF               3 (_map)
+             18 LOAD_FAST                0 (p)
+             20 LOAD_FAST                2 (name)
+             22 LOAD_FAST                1 (factor)
+             24 BUILD_TUPLE              1
+             26 LOAD_CONST               2 (<code object <lambda> at 0x000001EFB8C59A30, file "modmaker\smoke_frames.py", line 170>)
+             28 MAKE_FUNCTION            1 (defaults)
+             30 CALL                     3
+             38 STORE_FAST               0 (p)
+             40 JUMP_BACKWARD           17 (to 8)
+
+169     >>   42 END_FOR
+
+171          44 LOAD_FAST                0 (p)
+             46 RETURN_VALUE
+
+Disassembly of <code object <lambda> at 0x000001EFB8C59A30, file "modmaker\smoke_frames.py", line 170>:
+170           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (factor)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (factor)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (factor)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE
+
+======================================================================
+NESTED: clamp_smoke_edges.scale_p.clamp_smoke_edges.<locals>.scale_p.<locals>.<lambda>
+======================================================================
+170           0 RESUME                   0
+              2 LOAD_FAST                0 (v)
+              4 LOAD_CONST               1 (0)
+              6 BINARY_SUBSCR
+             10 LOAD_FAST                1 (factor)
+             12 BINARY_OP                5 (*)
+             16 LOAD_FAST                0 (v)
+             18 LOAD_CONST               2 (1)
+             20 BINARY_SUBSCR
+             24 LOAD_FAST                1 (factor)
+             26 BINARY_OP                5 (*)
+             30 LOAD_FAST                0 (v)
+             32 LOAD_CONST               3 (2)
+             34 BINARY_SUBSCR
+             38 LOAD_FAST                1 (factor)
+             40 BINARY_OP                5 (*)
+             44 LOAD_FAST                0 (v)
+             46 LOAD_CONST               4 (3)
+             48 BINARY_SUBSCR
+             52 BUILD_LIST               4
+             54 RETURN_VALUE

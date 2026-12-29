@@ -1,0 +1,149 @@
+/* Tracer look (1.7): Style, Word, Thickness, Stay, Colour, Smoke, and the Tracers On/Off switch.
+   Laid out like the approved tracer-sliders mockup (Expanded): preview on the left, these controls on the right. */
+.tl-row{display:flex;align-items:center;gap:14px;min-height:34px}
+.tl-row>label,.tl-row>.tl-lab{width:84px;flex:none;font-size:13px;font-weight:600;color:var(--text-2)}
+.tl-main{display:flex;flex-direction:column;gap:12px}
+.tl-main[hidden],.tl-row[hidden]{display:none}
+.tl-chips{display:flex;gap:8px;flex-wrap:wrap}
+.tl-chip{height:32px;padding:0 14px;border-radius:8px;background:var(--raise,rgba(255,255,255,.04));border:1px solid var(--edge,rgba(255,255,255,.08));color:var(--muted);font-weight:600;font-size:13px;cursor:pointer}
+.tl-chip:hover{background:var(--raise-hi,rgba(255,255,255,.07));color:var(--text)}
+.tl-chip.on{background:var(--accent-soft,rgba(212,215,221,.12));border-color:var(--accent-edge,rgba(212,215,221,.45));color:var(--text)}
+.tl-word{display:flex;align-items:center;min-width:0}
+.tl-word input{width:236px;max-width:100%;min-width:0;height:32px;padding:0 12px;border-radius:8px;background:var(--field);border:1px solid var(--edge-hi,rgba(255,255,255,.14));color:var(--text);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tl-cnt{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;margin-left:8px}
+/* 1.7.6: a narrow window (150 % / 200 % scale: the controls column is about 270 px): a 16-character word still fits its box, and the
+   slider ticks keep their first and last label with every other one between (Thickness has 8 stops since the 25 % floor) */
+@media (max-width:1100px){
+  .tl-word input{font-size:11px;letter-spacing:0;padding:0 8px}
+  .tl-ticks:not(.tk-thin) span:nth-child(even):not(:last-child),.tl-ticks:not(.tk-thin) span:nth-last-child(2){visibility:hidden} /* wordtracer2: steps aside when 1.7.5's layout-fit.js thins the row itself (.tk-thin / .tk-off), so the two never hide labels twice */
+}
+.tl-sl{flex:1;position:relative;height:40px;min-width:0}
+.tl-sl input{width:100%;height:24px;appearance:none;-webkit-appearance:none;background:none;cursor:pointer;position:relative;z-index:1;margin:0}
+.tl-sl input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--edge-hi,rgba(255,255,255,.14))}
+.tl-sl input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);margin-top:-7px;border:0;box-shadow:0 0 0 4px var(--ring,rgba(212,215,221,.18))}
+.tl-ticks{display:flex;justify-content:space-between;position:absolute;left:9px;right:9px;top:24px;height:14px;font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums}
+/* 1.7.5 Q4: when the labels do not fit (150 / 200 %: "0.12s0.24s...", "50100150..."), layout-fit.js adds .tk-thin: each label sits under its
+   own stop (first and last flush with the track ends) and every other one is hidden (.tk-off, text kept) until no two shown labels touch.
+   When they fit (100 %) the row is exactly as before. */
+.tl-ticks.tk-thin{display:block;height:14px}
+.tl-ticks.tk-thin span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.tl-ticks.tk-thin span:first-child{transform:none}
+.tl-ticks.tk-thin span:last-child{transform:translateX(-100%)}
+.tl-ticks.tk-thin span.tk-off{visibility:hidden}
+.tl-val{width:52px;text-align:right;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.tl-sw{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tl-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--edge-hi,rgba(255,255,255,.14));padding:0;cursor:pointer;transition:transform .12s}
+.tl-dot:hover{transform:scale(1.08)}
+.tl-dot.on,.tl-pick.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.tl-pick{position:relative;width:28px;height:28px;border-radius:50%;border:2px dashed var(--edge-hi,rgba(255,255,255,.14));display:grid;place-items:center;overflow:hidden;color:var(--muted);font-weight:700;cursor:pointer}
+.tl-pick.on{border-style:solid}
+.tl-pick input{position:absolute;inset:-6px;width:40px;height:40px;opacity:0;cursor:pointer}
+.tl-msg{font-size:12px;color:var(--text-2)}
+.tl-msg[hidden]{display:none}
+/* a design that names a texture this PC does not have: one calm line under Style */
+.tl-row.tl-note{min-height:0;margin-top:-6px}
+/* 1.8.2 tracer texture library: the Texture row (was the Style chips). The picture + name is the Texture Library button, the way a
+   Blood FX card shows its texture (texlib-picker.css .txl-row-btn); Reset to Stock sits beside it while the tracer is not Stock. */
+.tl-tex{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+.tl-texbtn{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:4px 12px 4px 5px;border-radius:11px;cursor:pointer;
+  border:1px solid var(--edge,rgba(255,255,255,.08));background:var(--raise,rgba(255,255,255,.04));color:var(--text);font:inherit;max-width:100%;min-width:0;flex:0 1 auto}
+.tl-texbtn:hover{border-color:var(--accent-edge,#f97316);background:var(--raise-hi,rgba(255,255,255,.07))}
+.tl-texbtn:focus-visible{outline:2px solid var(--accent-edge,#f97316);outline-offset:2px}
+.tl-tex-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.2}
+.tl-tex-txt b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.tl-tex-txt small{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.tl-texbtn em{font-style:normal;font-weight:600;font-size:12px;color:var(--accent,#f97316);margin-left:14px;white-space:nowrap}
+.tl-tex-reset[hidden]{display:none}
+.tl-tex-face{display:inline-flex;flex:none}
+.tl-face{position:relative;display:inline-flex;align-items:center;justify-content:center;width:72px;height:28px;border-radius:7px;overflow:hidden;
+  background:#050506 radial-gradient(ellipse at 50% 50%,#1b1b20,#050506 75%);border:1px solid #2a2b31}
+.tl-face.stock{background:#1c1917;border-color:#44403c}
+.tl-face.stock b{font-size:10px;letter-spacing:.08em;color:#fdba74}
+.tl-face.wave i{position:absolute;left:4px;right:4px;top:50%;height:12px;margin-top:-6px;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 12'%3E%3Cpath d='M1 6 Q5 0 9 6 T17 6 T25 6 T33 6 T41 6 T49 6 T57 6 T63 6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 12'%3E%3Cpath d='M1 6 Q5 0 9 6 T17 6 T25 6 T33 6 T41 6 T49 6 T57 6 T63 6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.tl-face.word b{font-size:13px;font-weight:800;letter-spacing:.04em;max-width:66px;overflow:hidden;white-space:nowrap}
+/* a texture's cell is 32 x 256 with the muzzle end at the bottom: turned a quarter so the gun end is on the left */
+.tl-face.tex i{position:absolute;left:50%;top:50%;width:9px;height:70px;transform:translate(-50%,-50%) rotate(90deg);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.tl-face.empty b{color:var(--muted);font-size:13px}
+.tl-msg .lnk{margin-left:6px}
+/* Tracers Off: the look is hidden and the other tracer sections are switched off */
+#tracers-body.tl-off .tr-sec:not(#sec-tr-look){opacity:.4;pointer-events:none}
+#tracers-body.tl-off .tr-sec:not(#sec-tr-look) .tr-stock{pointer-events:none}
+/* Colour preset bubbles (approved mockup, Dec 13 2026): Black, White, RGB, Custom on the first line, the quick swatches under them.
+   Every bubble has an instant tooltip with its name (data-tip). */
+#tl-colours.tp-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tp-grp{display:flex;align-items:center;gap:14px;flex-basis:100%;margin-bottom:2px}
+.tp-sep{display:none}
+#tl-colours.tp-row .tp-sep{order:1}
+#tl-colours.tp-row .tp-grp{order:0}
+#tl-colours.tp-row .tp-q{order:2}
+.tp-b,.tl-pick.tp-b{position:relative;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge-hi,rgba(255,255,255,.22));padding:0;cursor:pointer;overflow:visible;transition:transform .12s,box-shadow .12s;flex:none}
+.tp-b:hover{transform:scale(1.1)}
+.tp-black{background:#000}
+.tp-white{background:#fff}
+/* RGB: the cycle starts on WHITE (top of the bubble), then red, yellow, green, cyan, blue, purple, the order along the line in game */
+.tp-rgb{--tp-rgb-start:#ffffff;/* the start colour of the standard RGB tracer (tracer-look-sim.js RGB_START) */background:conic-gradient(from 0deg,var(--tp-rgb-start) 0deg 40deg,#ff0000 72deg,#ffff00 124deg,#00ff00 176deg,#00ffff 228deg,#0000ff 280deg,#ff00ff 330deg,var(--tp-rgb-start) 360deg)}
+/* the small RGB / RGB Cycle choice under the bubbles, only while RGB is selected */
+.tp-mode{display:flex;gap:6px;flex-basis:100%;margin:2px 0 4px}
+.tp-mode[hidden]{display:none}
+#tl-colours.tp-row .tp-mode{order:0}
+.tp-mode .tp-m{height:26px;padding:0 10px;font-size:12px;border-radius:7px;white-space:nowrap}
+/* Start: White | Black, the second small row, only while the standard RGB is chosen (not RGB Cycle) */
+.tp-start .tp-lab{align-self:center;font-size:12px;color:var(--muted);margin-right:2px;white-space:nowrap}
+.tl-pick.tp-b{display:grid;place-items:center;border-style:dashed;color:var(--muted);font-weight:700;font-size:18px;background:transparent}
+.tl-pick.tp-b.on{border-style:solid}
+.tp-b.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+.tp-black.on{border-color:#fff}
+.tp-b[data-tip],.tp-q[data-tip],.tp-m[data-tip]{position:relative}
+.tp-b[data-tip]::after,.tp-q[data-tip]::after,.tp-m[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%) translateY(3px);background:#0b0c10;color:#f4f5f7;border:1px solid rgba(255,255,255,.18);padding:4px 9px;border-radius:7px;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .1s,transform .1s;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.tp-b[data-tip]:hover::after,.tp-b[data-tip]:focus-visible::after,.tp-q[data-tip]:hover::after,.tp-q[data-tip]:focus-visible::after,.tp-m[data-tip]:hover::after,.tp-m[data-tip]:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+/* the RGB / RGB Cycle chips: the tip is a sentence ("RGB Cycle: a different colour every shot"), anchored to the chip's left edge so the panel never cuts it off */
+.tp-m[data-tip]::after{left:0;transform:translateY(3px)}
+.tp-m[data-tip]:hover::after,.tp-m[data-tip]:focus-visible::after{transform:translateY(0)}
+/* the RGB / RGB Cycle tips are whole sentences: they hang from the left edge of the chip ROW (not of the chip) and wrap inside the row, so the panel edge never cuts them off (seen at 100 %: the RGB Cycle tip ended "...every sho"; at 150 % and 200 % the RGB tip was cut too) */
+#tl-rgb-mode{position:relative}
+#tl-rgb-mode .tp-m[data-tip]{position:static}
+#tl-rgb-mode .tp-m[data-tip]::after{left:0;right:auto;width:max-content;max-width:100%;box-sizing:border-box;white-space:normal}
+/* the Custom bubble is the last one and its tip is the longest ("Custom #RRGGBB"): anchored to the bubble's right edge so the panel never cuts it off (seen at 200% scale) */
+.tl-pick.tp-b[data-tip]::after{left:auto;right:-8px;transform:translateY(3px)}
+.tl-pick.tp-b[data-tip]:hover::after,.tl-pick.tp-b[data-tip]:focus-visible::after,.tl-pick.tp-b[data-tip]:focus-within::after{transform:translateY(0)}
+.tl-pick.tp-b input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+/* 1.7.6 Word style / Spacing chips: their tips are short sentences; like the RGB row's they hang from the left edge of the chip ROW and wrap
+   inside it, so the panel edge never cuts the last chip's tip (seen at 100 %: "Long: ..." ran 39 px past the panel) */
+#tl-wstyles,#tl-wspaces{position:relative}
+#tl-wstyles .tl-wchip[data-tip],#tl-wspaces .tl-wchip[data-tip]{position:static}
+#tl-wstyles .tl-wchip[data-tip]:hover::after,#tl-wstyles .tl-wchip[data-tip]:focus-visible::after,#tl-wspaces .tl-wchip[data-tip]:hover::after,#tl-wspaces .tl-wchip[data-tip]:focus-visible::after{left:0;right:auto;transform:none;width:max-content;max-width:100%;box-sizing:border-box;white-space:normal}
+
+/* ---- 1.7.6 tracerstab: the Tracer pack card at the top of the Tracers tab (approved mockup, Dec 14 2026). Colours come from the theme
+   variables (orange reference look through reskin-orange.css); px sizes like the rest of the panel, so it scales with it at 50-200 %. */
+.tr-pack{margin:0 0 10px;padding:12px 14px 12px;border-radius:14px;background:var(--raise,rgba(255,255,255,.03));border:1px solid var(--edge,rgba(255,255,255,.08));display:flex;flex-direction:column;gap:10px;min-width:0}
+.tr-pack-h{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;min-width:0}
+.tr-pack-h .sp{flex:1 1 0;min-width:0}
+.tr-pack-t{font-size:14px;font-weight:700;color:var(--text);white-space:nowrap}
+.tr-pack-f{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:12px;font-weight:600;color:var(--text);background:var(--field,rgba(0,0,0,.35));border:1px solid var(--edge,rgba(255,255,255,.08));border-radius:7px;padding:2px 8px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tr-pack-n{flex:none;font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--edge-hi,rgba(255,255,255,.14));border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tr-pack-n.on{color:var(--accent);border-color:var(--accent-edge,rgba(249,115,22,.55))}
+.tr-pack-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.tr-pack-p{display:flex;align-items:center;gap:8px;min-width:0;height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--edge,rgba(255,255,255,.08));background:var(--field,rgba(0,0,0,.25));font-size:12.5px;color:var(--muted)}
+.tr-pack-p.on{border-color:var(--accent-edge,rgba(249,115,22,.55));color:var(--text)}
+.tr-pack-dot{flex:none;width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--edge-hi,rgba(255,255,255,.22))}
+.tr-pack-p.on .tr-pack-dot{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23140a02' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 7.3l2.2 2.2 4.6-4.9'/%3E%3C/svg%3E") center/12px 12px no-repeat}
+.tr-pack-pl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr-pack-p em{flex:none;font-style:normal;font-size:11px;color:var(--dim);white-space:nowrap}
+.tr-pack-p.on em{color:var(--accent)}
+.tr-pack-note{font-size:12px;line-height:1.4;color:var(--muted);min-width:0}
+.tr-pack-note:empty{display:none}
+.tr-pack-note b{color:var(--text);font-weight:700}
+/* a narrow controls column (150 / 200 % scale): the three parts stack their value under nothing, they just get tighter; the file chip may shorten */
+@media (max-width:1100px){
+  .tr-pack{padding:10px 10px;gap:8px}
+  .tr-pack-parts{gap:6px}
+  .tr-pack-p{padding:0 7px;gap:6px;font-size:12px}
+}
+.tr-texlib:empty{display:none}
+.tr-texlib{margin:8px 0 0}/* 1.7.6.1: Tracers On / Off pill at the top of the pack card */
+.tr-pill{display:inline-flex;border:1px solid var(--edge-hi,rgba(255,255,255,.14));border-radius:999px;padding:2px;gap:2px;flex:none}
+.tr-pill button{font-size:12px;font-weight:700;color:var(--muted);padding:3px 11px;border-radius:999px}
+.tr-pill button.on{background:var(--accent-soft,rgba(249,115,22,.18));color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-edge,rgba(249,115,22,.55))}
